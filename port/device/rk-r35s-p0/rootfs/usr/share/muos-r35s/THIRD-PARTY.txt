@@ -34,13 +34,20 @@ System
 - Buildroot 2025.02 root filesystem packages: licences and sources per package (Buildroot legal-info in the source bundle)
 - Mali-G31 r13p0 userspace driver (c) Arm Limited, as published by Hardkernel for the ODROID-GO Advance
   (rk3326_r13p0_gbm_with_vulkan_and_cl.zip), unmodified; proprietary, no terms were supplied with it
-- Fonts: Noto Sans SC/TC/JP/KR (SIL OFL-1.1), M+ (M+ FONT LICENSE), shipped by MustardOS
+- Fonts: Noto Sans SC/TC/JP/KR and Noto Sans, JetBrains Mono (SIL OFL-1.1), M+ (M+ FONT LICENSE), shipped by MustardOS
+- MustardOS background music and credits media (share/media/music, share/media/credits), Pickles shaders,
+  colour filters and overlay images: from MustardOS internal, CC BY-NC 4.0 like the themes
+- dfrotz 2.55 (Frotz), GPL-2.0-or-later: https://gitlab.com/DavidGriffith/frotz acf205585a9472d27c07c0fe62da4b8bc89d1ec7
+- ttyd 1.7.7 (web terminal), MIT: https://github.com/tsl0922/ttyd (the official ttyd.aarch64 release binary;
+  its static libraries: libwebsockets and libuv MIT, json-c MIT, mbedTLS Apache-2.0, zlib)
 - Model device trees (experimental, 23 R36S models): from dArkOSen (MIT, https://github.com/djparentx/dArkOSen-R36S
   28f5427f7ae9) with the port's changes; derived from the GPL-2.0 kernel device trees, their source is in the bundle
 - Wi-Fi firmware for the mainline USB drivers (mt7601u, rt2800usb, rt73usb, rtl8192cu, r8712u, r8723au):
   linux-firmware 20261019, unmodified, (c) MediaTek/Ralink and Realtek, redistributable
   (LICENCE.ralink-firmware.txt, LICENCE.ralink_a_mediatek_company_firmware, LICENCE.rtlwifi_firmware.txt
   in /usr/share/licenses/linux-firmware): https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+- Syncthing is NOT included: Connectivity -> Web Services -> Syncthing downloads the official v2.0.2 release
+  (MPL-2.0, https://github.com/syncthing/syncthing) to the card on its first start
 - PortMaster is NOT included: Applications -> PortMaster downloads it on its first start from
   https://github.com/PortsMaster/PortMaster-GUI (MIT; its tools carry their own licences in
   MUOS/PortMaster/licenses); its runtimes and ports come from the PortMaster project and their authors

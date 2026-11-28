@@ -1,0 +1,32 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# M15: Syncthing for upstream's web service (web/upstream-service.sh runs
+# /opt/muos/bin/syncthing, a link to p3). Not in the image (24 MB on the
+# 1 GiB root): the first start of the service downloads the official
+# release (pinned version and SHA256, MPL-2.0) to MUOS/port/syncthing.
+#   muos-syncthing install   download, check, unpack (needs the network)
+#   muos-syncthing status    installed VERSION | missing
+set -u
+ver=v2.0.2
+url=https://github.com/syncthing/syncthing/releases/download/$ver/syncthing-linux-arm64-$ver.tar.gz
+sha=f39727522af80c92866f596a0b2d68962fd3165cb4e92a603d094812912b6d0c
+d=/userdata/MUOS/port/syncthing
+bin=$d/bin/syncthing
+say() { echo "muos-syncthing: $*" >&2; }
+case "${1:-status}" in
+status) if [ -x "$bin" ]; then echo "installed $(cat "$d/bin/version" 2>/dev/null)"; else echo missing; fi ;;
+install)
+    [ -x "$bin" ] && [ "$(cat "$d/bin/version" 2>/dev/null)" = "$ver" ] && exit 0
+    mkdir -p "$d/bin" || exit 1
+    part=$d/syncthing.tar.gz.part
+    rm -f "$part"
+    curl -fsSL --connect-timeout 15 --retry 2 -o "$part" "$url" || { rm -f "$part"; say "download failed"; exit 2; }
+    [ "$(sha256sum "$part" | cut -d' ' -f1)" = "$sha" ] || { rm -f "$part"; say "download damaged (SHA256)"; exit 3; }
+    tar -xzf "$part" -O "syncthing-linux-arm64-$ver/syncthing" > "$bin.new" &&
+        tar -xzf "$part" -O "syncthing-linux-arm64-$ver/LICENSE.txt" > "$d/bin/LICENSE.txt" &&
+        chmod 755 "$bin.new" && mv -f "$bin.new" "$bin" || { rm -f "$part" "$bin.new"; say "unpack failed"; exit 4; }
+    echo "$ver" > "$d/bin/version"
+    rm -f "$part"; sync
+    say "installed $ver" ;;
+*) echo "usage: $0 install|status" >&2; exit 1 ;;
+esac

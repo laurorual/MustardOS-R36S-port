@@ -94,6 +94,13 @@
     "PortMaster restored": "PortMaster geri yüklendi",
     "Configuration restored": "Yapılandırma geri yüklendi",
     "Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.": "PortMaster'ı yeniden kurar (Wi-Fi veya MUOS/update içinde muos.portmaster.zip gerekir). Portlarınız ve kayıtları korunur.",
-    "Restore the emulator's default settings and controls. Saves and save states stay.": "Emülatörün varsayılan ayarlarını ve kontrollerini geri yükler. Kayıtlar ve durumlar korunur."
+    "Restore the emulator's default settings and controls. Saves and save states stay.": "Emülatörün varsayılan ayarlarını ve kontrollerini geri yükler. Kayıtlar ve durumlar korunur.",
+    "Syncthing Tasks": "Syncthing görevleri",
+    "Manual Syncthing Scan": "Manuel Syncthing taraması",
+    "Toggle Syncthing Auto-Scan": "Otomatik Syncthing taramasını aç/kapat",
+    "Mount USB External Storage": "Harici USB depolamayı bağla",
+    "Eject USB External Storage": "Harici USB depolamayı çıkar",
+    "Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb": "USB bağlantı noktasındaki USB depolamayı (exFAT, FAT32 veya ext4) /mnt/usb konumuna bağlar",
+    "Eject the USB storage before you unplug it": "USB depolamayı çıkarmadan önce güvenle çıkarır"
   }
 }

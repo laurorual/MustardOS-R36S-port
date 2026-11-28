@@ -94,6 +94,13 @@
     "PortMaster restored": "PortMaster restaurat",
     "Configuration restored": "Configuració restaurada",
     "Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.": "Reinstal·la PortMaster (cal Wi-Fi o muos.portmaster.zip a MUOS/update). Els teus ports i les seves partides es conserven.",
-    "Restore the emulator's default settings and controls. Saves and save states stay.": "Restaura la configuració i els controls per defecte de l'emulador. Les partides i els estats desats es conserven."
+    "Restore the emulator's default settings and controls. Saves and save states stay.": "Restaura la configuració i els controls per defecte de l'emulador. Les partides i els estats desats es conserven.",
+    "Syncthing Tasks": "Tasques de Syncthing",
+    "Manual Syncthing Scan": "Escaneig manual de Syncthing",
+    "Toggle Syncthing Auto-Scan": "Alterna l'escaneig automàtic de Syncthing",
+    "Mount USB External Storage": "Munta l'emmagatzematge USB extern",
+    "Eject USB External Storage": "Expulsa l'emmagatzematge USB extern",
+    "Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb": "Munta l'emmagatzematge USB connectat al port USB (exFAT, FAT32 o ext4) a /mnt/usb",
+    "Eject the USB storage before you unplug it": "Expulsa l'emmagatzematge USB abans de desconnectar-lo"
   }
 }

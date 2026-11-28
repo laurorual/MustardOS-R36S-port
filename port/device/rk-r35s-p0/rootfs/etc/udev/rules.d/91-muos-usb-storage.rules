@@ -1,0 +1,2 @@
+# M15: USB storage plugged into / pulled from the OTG port (usb-storage, uas)
+ACTION=="add|remove", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="sd[a-z]", ENV{ID_BUS}=="usb", RUN+="/usr/libexec/muos-sdcard-hotplug %E{ACTION} usb"

@@ -94,6 +94,13 @@
     "PortMaster restored": "PortMaster gendannet",
     "Configuration restored": "Konfiguration gendannet",
     "Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.": "Geninstallerer PortMaster (kræver Wi-Fi eller muos.portmaster.zip i MUOS/update). Dine ports og deres gemte spil bevares.",
-    "Restore the emulator's default settings and controls. Saves and save states stay.": "Gendanner emulatorens standardindstillinger og -styring. Gemte spil og tilstande bevares."
+    "Restore the emulator's default settings and controls. Saves and save states stay.": "Gendanner emulatorens standardindstillinger og -styring. Gemte spil og tilstande bevares.",
+    "Syncthing Tasks": "Syncthing-opgaver",
+    "Manual Syncthing Scan": "Manuel Syncthing-scanning",
+    "Toggle Syncthing Auto-Scan": "Slå automatisk Syncthing-scanning til/fra",
+    "Mount USB External Storage": "Monter eksternt USB-lager",
+    "Eject USB External Storage": "Skub eksternt USB-lager ud",
+    "Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb": "Monterer USB-lageret på USB-porten (exFAT, FAT32 eller ext4) i /mnt/usb",
+    "Eject the USB storage before you unplug it": "Skubber USB-lageret ud, før du tager det ud"
   }
 }

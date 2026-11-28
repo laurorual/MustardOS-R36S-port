@@ -88,10 +88,13 @@ case "${1:-}" in
     # M5: a card in slot 2 at boot (later ones: 91-muos-sdcard.rules)
     sd2=/opt/muos/script/device/storage.sh
     [ ! -x "$sd2" ] || (setsid "$sd2" sdcard mount 1 < /dev/null >> /run/muos/sdcard.log 2>&1 &)
+    # M15: USB storage at boot (later ones: 91-muos-usb-storage.rules)
+    [ ! -x "$sd2" ] || (setsid "$sd2" usb mount 1 < /dev/null >> /run/muos/usb.log 2>&1 &)
     status_storage
     ;;
  stop)
     [ ! -x /opt/muos/script/device/storage.sh ] || /opt/muos/script/device/storage.sh sdcard down > /dev/null 2>&1 || :
+    [ ! -x /opt/muos/script/device/storage.sh ] || /opt/muos/script/device/storage.sh usb down > /dev/null 2>&1 || :
     stop_storage ;;
  status) status_storage ;;
  *) echo 'Usage: S90muos-storage start|stop|status' >&2; exit 2 ;;

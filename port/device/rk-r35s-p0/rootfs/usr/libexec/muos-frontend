@@ -178,6 +178,8 @@ launch_content() {
         *ext-scummvm*) ext=scummvm ;; # M8 item 5
         *ext-flycast*) ext=flycast ;; # M8 thermal block T9
         *ext-pico8*) ext=pico8 ;; # M12: the user's own official PICO-8
+        *ext-frotz*) ext=frotz ;; # M14: upstream ext-frotz.sh (dfrotz in Mustard Terminal)
+        *ext-terminal*) ext=terminal ;; # M14: upstream ext-terminal.sh (a script in Mustard Terminal)
         *ext-*) say "external launcher $launch not supported yet"; return 1 ;;
     esac
     [ -n "$ext" ] || [ -f "/opt/muos/share/core/$core" ] || { say "missing core $core"; return 1; }
@@ -197,6 +199,12 @@ launch_content() {
         elif [ "$ext" = pico8 ]; then
             m=scale; case "$core" in *pixel*) m=pixel ;; esac
             run_child env LD_PRELOAD="$levelbar" /usr/libexec/muos-pico8 "$m" "$content" >> /opt/muos/log/frontend.log 2>&1
+        elif [ "$ext" = frotz ] || [ "$ext" = terminal ]; then
+            # upstream: one terminal profile per game in info/config/Terminal
+            tc=/opt/muos/share/info/config/Terminal; mkdir -p "$tc"
+            if [ "$ext" = frotz ]; then set -- /opt/muos/bin/dfrotz "$content"; else set -- "$content"; fi
+            foreground muxterm
+            run_child /opt/muos/frontend/muxterm --gl -c "$tc/$name.conf" -- "$@" >> /opt/muos/log/frontend.log 2>&1
         elif [ "$ext" = port ]; then
             foreground external
             pulse_server

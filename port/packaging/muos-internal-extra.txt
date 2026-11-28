@@ -65,3 +65,15 @@ fc70318cb694fc6093f29dd1a67a55911e516b14f110a8b0c978571350c41936  script/archive
 5f5685ee3e44bd463dd818f5d12f82ec18a89a24e088ec4dac78d4f5dfc04a50  script/archive/track.sh
 53aead3f439dec9dede2c9d6b8814cf95d2483cf42fc4a846884595df8fad855  script/archive/wasabi.sh
 68b33186ee10bf835adeb09deae95987e23c84f714515cab3d5c864fd22958d9  share/hotkey/screenshot.json
+# M15: the web services (Web Dashboard muweb, Local DNS mudns, ttyd,
+# Syncthing). Upstream's service.sh goes in as web/upstream-service.sh: the
+# port's web/service.sh adapter keeps SSH/SFTP in the network worker and
+# hands each other service to it ("PATH -> DEST" installs PATH at DEST).
+a8ad06408dca5a19b6968030ed8c7db771ffa80d28767b805356e8296ffb6ed3  script/web/service.sh -> script/web/upstream-service.sh
+6775b81bb92e282fc7b73c037809a0ad9d8ae7d70eede677164e5ef846443099  script/web/status.sh
+affc598a92c51ad4ab1e6e6199169dff860f84d4a3595820d7179cdca16cd455  script/web/detail.sh
+4e135f8baa3862619f3845493dac050c6e01c3ff2fedefbf84d02b58606d316c  script/web/keepalive.sh
+51063aa0b64f7a5ed395be1242091000a0419a91a6b28b55b46921f8794d77be  script/web/screen.sh
+913fd3463e48ab954a5cb9eabbc29d090d0730c4cf70afd6a370490206df14f0  script/web/audio.sh
+81d6fb87b2645e55940c9cd6d0c7e6713d8fa3b74a7d4d14d5ab400293abb97e  script/web/macchange.sh
+0e80a6984297f8b32c2a124a26d1bc0956bd77249998a940b3115dbffca291cd  script/var/process.sh

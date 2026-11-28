@@ -689,6 +689,13 @@
     "PortMaster restored": "PortMaster 已恢复",
     "Configuration restored": "配置已恢复",
     "Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.": "重新安装 PortMaster（需要 Wi-Fi，或 MUOS/update 中的 muos.portmaster.zip）。你的移植游戏及其存档会保留。",
-    "Restore the emulator's default settings and controls. Saves and save states stay.": "恢复模拟器的默认设置和按键。存档和即时存档会保留。"
+    "Restore the emulator's default settings and controls. Saves and save states stay.": "恢复模拟器的默认设置和按键。存档和即时存档会保留。",
+    "Syncthing Tasks": "Syncthing 任务",
+    "Manual Syncthing Scan": "手动扫描 Syncthing",
+    "Toggle Syncthing Auto-Scan": "切换 Syncthing 自动扫描",
+    "Mount USB External Storage": "挂载外部 USB 存储",
+    "Eject USB External Storage": "弹出外部 USB 存储",
+    "Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb": "将 USB 端口上的 USB 存储（exFAT、FAT32 或 ext4）挂载到 /mnt/usb",
+    "Eject the USB storage before you unplug it": "拔出前先弹出 USB 存储"
   }
 }

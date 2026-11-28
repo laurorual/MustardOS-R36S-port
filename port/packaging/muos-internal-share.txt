@@ -25,3 +25,5 @@ eb038b59671eb6a9f6f529c03cdb17d450bdf76a share/shader
 # JetBrainsMono-Medium.ttf)
 4f82de7e32721d3255dc53505dff137649998b1a share/font/NotoSans
 bd44c76f6a69c801efc6f131a26da47e59536249 share/font/JetBrainsMono
+# M15: the Web Dashboard's page (muweb serves a copy in /run/muos/landing)
+3b556d1375ddd8fa115f6b30c00cf861e892cbcb share/web

@@ -94,6 +94,13 @@
     "PortMaster restored": "Đã khôi phục PortMaster",
     "Configuration restored": "Đã khôi phục cấu hình",
     "Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.": "Cài lại PortMaster (cần Wi-Fi hoặc muos.portmaster.zip trong MUOS/update). Các port và bản lưu của chúng được giữ nguyên.",
-    "Restore the emulator's default settings and controls. Saves and save states stay.": "Khôi phục cài đặt và điều khiển mặc định của trình giả lập. Bản lưu và trạng thái được giữ nguyên."
+    "Restore the emulator's default settings and controls. Saves and save states stay.": "Khôi phục cài đặt và điều khiển mặc định của trình giả lập. Bản lưu và trạng thái được giữ nguyên.",
+    "Syncthing Tasks": "Tác vụ Syncthing",
+    "Manual Syncthing Scan": "Quét Syncthing thủ công",
+    "Toggle Syncthing Auto-Scan": "Bật/tắt quét tự động Syncthing",
+    "Mount USB External Storage": "Gắn bộ nhớ USB ngoài",
+    "Eject USB External Storage": "Đẩy bộ nhớ USB ngoài",
+    "Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb": "Gắn bộ nhớ USB cắm vào cổng USB (exFAT, FAT32 hoặc ext4) vào /mnt/usb",
+    "Eject the USB storage before you unplug it": "Đẩy bộ nhớ USB ra trước khi rút"
   }
 }

@@ -94,6 +94,13 @@
     "PortMaster restored": "PortMaster przywrócony",
     "Configuration restored": "Konfiguracja przywrócona",
     "Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.": "Instaluje ponownie PortMaster (wymaga Wi-Fi lub muos.portmaster.zip w MUOS/update). Twoje porty i ich zapisy pozostają.",
-    "Restore the emulator's default settings and controls. Saves and save states stay.": "Przywraca domyślne ustawienia i sterowanie emulatora. Zapisy i stany gry pozostają."
+    "Restore the emulator's default settings and controls. Saves and save states stay.": "Przywraca domyślne ustawienia i sterowanie emulatora. Zapisy i stany gry pozostają.",
+    "Syncthing Tasks": "Zadania Syncthing",
+    "Manual Syncthing Scan": "Ręczne skanowanie Syncthing",
+    "Toggle Syncthing Auto-Scan": "Przełącz automatyczne skanowanie Syncthing",
+    "Mount USB External Storage": "Zamontuj zewnętrzną pamięć USB",
+    "Eject USB External Storage": "Wysuń zewnętrzną pamięć USB",
+    "Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb": "Montuje pamięć USB podłączoną do portu USB (exFAT, FAT32 lub ext4) w /mnt/usb",
+    "Eject the USB storage before you unplug it": "Wysuwa pamięć USB przed jej odłączeniem"
   }
 }

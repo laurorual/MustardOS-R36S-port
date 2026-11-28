@@ -14,4 +14,3 @@ share/task/Restore Tasks/Restore RetroArch Overrides.sh
 share/task/Restore Tasks/Restore YabaSanshiro Configuration.sh
 share/task/Storage Tasks/Eject USB External Storage.sh
 share/task/Storage Tasks/Mount USB External Storage.sh
-share/task/Syncthing Tasks

@@ -94,6 +94,13 @@
     "PortMaster restored": "PortMaster враћен",
     "Configuration restored": "Конфигурација враћена",
     "Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.": "Поново инсталира PortMaster (потребан је Wi-Fi или muos.portmaster.zip у MUOS/update). Ваши портови и њихова снимања остају.",
-    "Restore the emulator's default settings and controls. Saves and save states stay.": "Враћа подразумевана подешавања и контроле емулатора. Снимања и стања остају."
+    "Restore the emulator's default settings and controls. Saves and save states stay.": "Враћа подразумевана подешавања и контроле емулатора. Снимања и стања остају.",
+    "Syncthing Tasks": "Syncthing задаци",
+    "Manual Syncthing Scan": "Ручно скенирање Syncthing-а",
+    "Toggle Syncthing Auto-Scan": "Укључи/искључи аутоматско скенирање Syncthing-а",
+    "Mount USB External Storage": "Монтирај спољни USB простор",
+    "Eject USB External Storage": "Избаци спољни USB простор",
+    "Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb": "Монтира USB простор повезан на USB прикључак (exFAT, FAT32 или ext4) у /mnt/usb",
+    "Eject the USB storage before you unplug it": "Избацује USB простор пре искључивања"
   }
 }

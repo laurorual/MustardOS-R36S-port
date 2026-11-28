@@ -94,6 +94,13 @@
     "PortMaster restored": "PortMaster بازیابی شد",
     "Configuration restored": "پیکربندی بازیابی شد",
     "Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.": "PortMaster را دوباره نصب می‌کند (به Wi-Fi یا muos.portmaster.zip در MUOS/update نیاز دارد). پورت‌ها و ذخیره‌هایشان می‌مانند.",
-    "Restore the emulator's default settings and controls. Saves and save states stay.": "تنظیمات و کنترل‌های پیش‌فرض شبیه‌ساز را بازیابی می‌کند. ذخیره‌ها و وضعیت‌ها می‌مانند."
+    "Restore the emulator's default settings and controls. Saves and save states stay.": "تنظیمات و کنترل‌های پیش‌فرض شبیه‌ساز را بازیابی می‌کند. ذخیره‌ها و وضعیت‌ها می‌مانند.",
+    "Syncthing Tasks": "وظایف Syncthing",
+    "Manual Syncthing Scan": "اسکن دستی Syncthing",
+    "Toggle Syncthing Auto-Scan": "روشن/خاموش کردن اسکن خودکار Syncthing",
+    "Mount USB External Storage": "سوار کردن حافظه USB خارجی",
+    "Eject USB External Storage": "خارج کردن حافظه USB خارجی",
+    "Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb": "حافظه USB متصل به درگاه USB را (exFAT، FAT32 یا ext4) در /mnt/usb سوار می‌کند",
+    "Eject the USB storage before you unplug it": "حافظه USB را پیش از جدا کردن خارج می‌کند"
   }
 }

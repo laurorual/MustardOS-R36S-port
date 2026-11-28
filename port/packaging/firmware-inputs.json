@@ -5279,7 +5279,7 @@
    "path": "/opt/muos/frontend/lib/libmuxmod.so",
    "type": "file",
    "mode": "755",
-   "sha256": "f3e81e91e583fd180a0f68af01235f47ae060f9151a5d3b8eea63818c15fe389",
+   "sha256": "9fdf955857588d209caee2818dc90e9a71a64bbb89df858619eb3b62c0266c26",
    "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/lib/libmuxmod.so"
   },
   {
@@ -17399,6 +17399,20 @@
    "mode": "755",
    "sha256": "8f57c1aea6280775f8572c53c926c2fc9dc7cc302c8b8f922811d892baadcd45",
    "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/mulink"
+  },
+  {
+   "path": "/opt/muos/bin/ttyd",
+   "type": "file",
+   "mode": "755",
+   "sha256": "b38acadd89d1d396a0f5649aa52c539edbad07f4bc7348b27b4f4b7219dd4165",
+   "origin": "build/m15/bin/ttyd"
+  },
+  {
+   "path": "/opt/muos/bin/dfrotz",
+   "type": "file",
+   "mode": "755",
+   "sha256": "422c760fa9ff2e705eca43376aff4a99a6ef9840db0bdac59ede190db85e2736",
+   "origin": "build/m15/frotz/out/dfrotz"
   }
  ],
  "remove": [

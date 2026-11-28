@@ -91,3 +91,10 @@ PortMaster restored	PortMaster відновлено
 Configuration restored	Налаштування відновлено
 Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.	Перевстановлює PortMaster (потрібен Wi-Fi або muos.portmaster.zip у MUOS/update). Ваші порти та їхні збереження залишаться.
 Restore the emulator's default settings and controls. Saves and save states stay.	Відновлює стандартні налаштування та керування емулятора. Збереження та стани залишаться.
+Syncthing Tasks	Завдання Syncthing
+Manual Syncthing Scan	Ручне сканування Syncthing
+Toggle Syncthing Auto-Scan	Перемкнути автосканування Syncthing
+Mount USB External Storage	Підключити зовнішній USB-накопичувач
+Eject USB External Storage	Вилучити зовнішній USB-накопичувач
+Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb	Підключає USB-накопичувач із USB-порту (exFAT, FAT32 або ext4) у /mnt/usb
+Eject the USB storage before you unplug it	Вилучає USB-накопичувач перед від'єднанням

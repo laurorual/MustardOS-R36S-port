@@ -94,6 +94,13 @@
     "PortMaster restored": "تمت استعادة PortMaster",
     "Configuration restored": "تمت استعادة الإعدادات",
     "Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.": "يعيد تثبيت PortMaster (يحتاج إلى Wi-Fi أو muos.portmaster.zip في MUOS/update). تبقى المنافذ وحفظها.",
-    "Restore the emulator's default settings and controls. Saves and save states stay.": "يستعيد الإعدادات وأزرار التحكم الافتراضية للمحاكي. تبقى ملفات الحفظ وحالات الحفظ."
+    "Restore the emulator's default settings and controls. Saves and save states stay.": "يستعيد الإعدادات وأزرار التحكم الافتراضية للمحاكي. تبقى ملفات الحفظ وحالات الحفظ.",
+    "Syncthing Tasks": "مهام Syncthing",
+    "Manual Syncthing Scan": "فحص Syncthing يدويًا",
+    "Toggle Syncthing Auto-Scan": "تبديل الفحص التلقائي لـ Syncthing",
+    "Mount USB External Storage": "تركيب وحدة تخزين USB خارجية",
+    "Eject USB External Storage": "إخراج وحدة تخزين USB الخارجية",
+    "Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb": "يركّب وحدة تخزين USB الموصولة بمنفذ USB (exFAT أو FAT32 أو ext4) في /mnt/usb",
+    "Eject the USB storage before you unplug it": "يُخرج وحدة تخزين USB قبل فصلها"
   }
 }

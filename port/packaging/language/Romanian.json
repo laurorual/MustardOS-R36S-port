@@ -94,6 +94,13 @@
     "PortMaster restored": "PortMaster restaurat",
     "Configuration restored": "Configurație restaurată",
     "Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.": "Reinstalează PortMaster (necesită Wi-Fi sau muos.portmaster.zip în MUOS/update). Porturile tale și salvările lor rămân.",
-    "Restore the emulator's default settings and controls. Saves and save states stay.": "Restaurează setările și controalele implicite ale emulatorului. Salvările și stările rămân."
+    "Restore the emulator's default settings and controls. Saves and save states stay.": "Restaurează setările și controalele implicite ale emulatorului. Salvările și stările rămân.",
+    "Syncthing Tasks": "Sarcini Syncthing",
+    "Manual Syncthing Scan": "Scanare manuală Syncthing",
+    "Toggle Syncthing Auto-Scan": "Comută scanarea automată Syncthing",
+    "Mount USB External Storage": "Montează stocarea USB externă",
+    "Eject USB External Storage": "Scoate stocarea USB externă",
+    "Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb": "Montează stocarea USB conectată la portul USB (exFAT, FAT32 sau ext4) în /mnt/usb",
+    "Eject the USB storage before you unplug it": "Scoate stocarea USB înainte de a o deconecta"
   }
 }

@@ -150,6 +150,7 @@ adapter() {
 down() {
     rm -f "$state/ready" "$state/radio" "$state/idle"
     for s in dropbear sshd sftp action dhcp wpa; do stop_pid "$s"; done
+    /opt/muos/script/web/service.sh stopextra
     rm -f "$state/address"
 }
 
@@ -402,7 +403,13 @@ service() { # KEY: dev | sshd | sftp
     sleep 0.5
     alive "$pidn" || { say "$pidn did not start"; return 1; }
 }
-services() { service dev; service sshd; service sftp; }
+# M15: then upstream's other web services (Web Dashboard, Local DNS, ttyd,
+# Syncthing) through the web/service.sh adapter, in the background: muweb
+# gathers its first reading before it listens.
+services() {
+    service dev; service sshd; service sftp
+    setsid /opt/muos/script/web/service.sh extra < /dev/null > /dev/null 2>&1 7>&- 8>&- &
+}
 
 # ---- connect
 status_file() { [ -z "$cur" ] || { mkdir -p "$state"; printf '%s' "$1" > "$state/$cur.status"; }; }

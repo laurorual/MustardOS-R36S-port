@@ -91,3 +91,10 @@ PortMaster restored	PortMaster を復元しました
 Configuration restored	設定を復元しました
 Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.	PortMaster を再インストールします（Wi-Fi または MUOS/update の muos.portmaster.zip が必要）。ポートとそのセーブは残ります。
 Restore the emulator's default settings and controls. Saves and save states stay.	エミュレーターの既定の設定と操作を復元します。セーブとステートは残ります。
+Syncthing Tasks	Syncthing タスク
+Manual Syncthing Scan	Syncthing を手動スキャン
+Toggle Syncthing Auto-Scan	Syncthing の自動スキャンを切り替え
+Mount USB External Storage	外部 USB ストレージをマウント
+Eject USB External Storage	外部 USB ストレージを取り出す
+Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb	USB ポートの USB ストレージ（exFAT、FAT32、ext4）を /mnt/usb にマウントします
+Eject the USB storage before you unplug it	抜く前に USB ストレージを取り出します

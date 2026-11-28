@@ -94,6 +94,13 @@
     "PortMaster restored": "PortMaster obnoven",
     "Configuration restored": "Konfigurace obnovena",
     "Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.": "Znovu nainstaluje PortMaster (potřebuje Wi-Fi nebo muos.portmaster.zip v MUOS/update). Vaše porty a jejich uložené hry zůstanou.",
-    "Restore the emulator's default settings and controls. Saves and save states stay.": "Obnoví výchozí nastavení a ovládání emulátoru. Uložené hry a stavy zůstanou."
+    "Restore the emulator's default settings and controls. Saves and save states stay.": "Obnoví výchozí nastavení a ovládání emulátoru. Uložené hry a stavy zůstanou.",
+    "Syncthing Tasks": "Úlohy Syncthing",
+    "Manual Syncthing Scan": "Ruční prohledání Syncthing",
+    "Toggle Syncthing Auto-Scan": "Přepnout automatické prohledávání Syncthing",
+    "Mount USB External Storage": "Připojit externí úložiště USB",
+    "Eject USB External Storage": "Vysunout externí úložiště USB",
+    "Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb": "Připojí úložiště USB v portu USB (exFAT, FAT32 nebo ext4) do /mnt/usb",
+    "Eject the USB storage before you unplug it": "Vysune úložiště USB před jeho odpojením"
   }
 }

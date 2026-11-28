@@ -53,12 +53,15 @@ stage_overlay() { # the port rootfs with its init-script symlinks resolved
     cp -a -L --reflink=auto "$repo/port/device/rk-r35s-p0/rootfs" "$m3a/overlay.tmp"
     # M4f: upstream muOS scripts the pinned set lacked (hash-checked list).
     local want path src
+    local dest
     while read -r want path; do
         case "$want" in ''|'#'*) continue ;; esac
+        # M15: "PATH -> DEST" installs PATH under another name
+        dest=${path#* -> }; path=${path%% -> *}
         src=$repo/refs/muos/internal/$path
         [ "$(sha256sum < "$src" | cut -d' ' -f1)" = "$want" ] ||
             { echo "stage_overlay: $src does not match $want" >&2; return 1; }
-        install -D -m 0755 "$src" "$m3a/overlay.tmp/opt/muos/$path"
+        install -D -m 0755 "$src" "$m3a/overlay.tmp/opt/muos/$dest"
     done < "$repo/port/packaging/muos-internal-extra.txt"
     # M5: upstream share/ trees (themes, profiles, lookup/name tables,
     # media, tasks, languages), tree-id checked; the pinned inputs that
@@ -68,6 +71,8 @@ stage_overlay() { # the port rootfs with its init-script symlinks resolved
     # Latin JetBrains Mono: the CJK one is 21 MB, not fetched)
     ln -sfn NotoSans/NotoSans-SemiBold.ttf "$m3a/overlay.tmp/opt/muos/share/font/mucredits.ttf"
     ln -sfn JetBrainsMono/JetBrainsMono-Medium.ttf "$m3a/overlay.tmp/opt/muos/share/font/muterm.ttf"
+    # M15: Syncthing lives on p3 (muos-syncthing downloads its release)
+    ln -sfn /userdata/MUOS/port/syncthing/bin/syncthing "$m3a/overlay.tmp/opt/muos/bin/syncthing"
     # M14: blueMSX system data from upstream's init/MUOS/bios (S91 seeds it
     # into MUOS/bios): the machine configs, C-BIOS (BSD-2, its own ROMs) and
     # the databases; upstream's proprietary machine ROMs are left out (the

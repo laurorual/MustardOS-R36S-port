@@ -44,6 +44,7 @@ trees=("linux:$b/phase4/linux-base:d8402159c04b1044106b4f27b7ed7c22ed09228f"
        "yaba-dep-zlib:$b/yabasanshiro-sa-deps/zlib:50893291621658f355bc5b4d450a8d06a563053d"
        "yaba-dep-json:$b/yabasanshiro-sa-deps/json:359f98d14065bf4e53eeb274f5987fd08f16e5bf"
        "yaba-dep-libchdr:$b/yabasanshiro-sa-deps/libchdr:074ff1614f2a685f2b5a95b0e788bff6297d5680"
+       "frotz:$b/m15/frotz/src:acf205585a9472d27c07c0fe62da4b8bc89d1ec7"
        "buildroot:$b/phase4/buildroot:")
 # name:dir (plain source trees)
 plain=("frontend-libs:$b/phase4/frontend-libs/source" "muxretro-provider:$b/phase4/muxretro-provider/source"

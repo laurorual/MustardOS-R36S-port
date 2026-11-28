@@ -91,3 +91,10 @@ PortMaster restored	PortMaster athchóirithe
 Configuration restored	Cumraíocht athchóirithe
 Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.	Athshuiteáil PortMaster (teastaíonn Wi-Fi, nó muos.portmaster.zip in MUOS/update). Fanann do phortanna agus a sábhálacha.
 Restore the emulator's default settings and controls. Saves and save states stay.	Athchóirigh socruithe agus rialuithe réamhshocraithe an aithriseora. Fanann sábhálacha agus staideanna.
+Syncthing Tasks	Tascanna Syncthing
+Manual Syncthing Scan	Scanadh láimhe Syncthing
+Toggle Syncthing Auto-Scan	Scoránaigh scanadh uathoibríoch Syncthing
+Mount USB External Storage	Feistigh stóras USB seachtrach
+Eject USB External Storage	Díchuir stóras USB seachtrach
+Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb	Feistíonn sé an stóras USB sa phort USB (exFAT, FAT32 nó ext4) ag /mnt/usb
+Eject the USB storage before you unplug it	Díchuireann sé an stóras USB sula mbaineann tú amach é
