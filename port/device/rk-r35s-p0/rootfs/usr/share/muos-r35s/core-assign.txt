@@ -110,3 +110,6 @@ TIC80|tic80_libretro.so|TIC-80|mu-tic-80|schedutil
 ARDUBOY|ardens_libretro.so|Arduboy|mu-ardens|schedutil
 VIRCON32|vircon32_libretro.so|Vircon32|mu-vircon32|performance
 CHAILOVE|chailove_libretro.so|ChaiLove|mu-chailove|schedutil
+# M17: Wasabi, upstream's media player (video, music, playlists, radio and
+# TV streams), for the Media Player system
+MEDIA|ext-video|Media Player|ext-wasabi|schedutil

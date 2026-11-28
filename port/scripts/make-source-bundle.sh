@@ -49,7 +49,7 @@ trees=("linux:$b/phase4/linux-base:d8402159c04b1044106b4f27b7ed7c22ed09228f"
 # name:dir (plain source trees)
 plain=("frontend-libs:$b/phase4/frontend-libs/source" "muxretro-provider:$b/phase4/muxretro-provider/source"
        "darkos-patches:$b/rk3326-core-builds/patches" "scummvm-libretro-deps:$b/scummvm-src/backends/platform/libretro/deps")
-caches=("$b/m3c/cores/cache" "$b/m7/mupen64plus/cache" "$b/m8f/dl" "$b/m8/dl")
+caches=("$b/m3c/cores/cache" "$b/m7/mupen64plus/cache" "$b/m8f/dl" "$b/m8/dl" "$b/m17/external/dist")
 legal=$b/m3a/output/legal-info
 core_tarballs() { # every tarball build-cores.sh pins
     bash -c 'source <(sed -n "/^table()/,/^}/p" "$1"); table' _ "$repo/port/scripts/build-cores.sh" |

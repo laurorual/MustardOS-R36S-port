@@ -180,6 +180,7 @@ launch_content() {
         *ext-pico8*) ext=pico8 ;; # M12: the user's own official PICO-8
         *ext-frotz*) ext=frotz ;; # M14: upstream ext-frotz.sh (dfrotz in Mustard Terminal)
         *ext-terminal*) ext=terminal ;; # M14: upstream ext-terminal.sh (a script in Mustard Terminal)
+        *ext-video*) ext=video ;; # M17: upstream ext-video.sh (Wasabi, muxmedia)
         *ext-*) say "external launcher $launch not supported yet"; return 1 ;;
     esac
     [ -n "$ext" ] || [ -f "/opt/muos/share/core/$core" ] || { say "missing core $core"; return 1; }
@@ -199,6 +200,15 @@ launch_content() {
         elif [ "$ext" = pico8 ]; then
             m=scale; case "$core" in *pixel*) m=pixel ;; esac
             run_child env LD_PRELOAD="$levelbar" /usr/libexec/muos-pico8 "$m" "$content" >> /opt/muos/log/frontend.log 2>&1
+        elif [ "$ext" = video ]; then
+            # History -> a Wasabi entry resumes it (upstream's flag file)
+            foreground muxmedia
+            if [ -f /tmp/muos/wasabi_history_launch ]; then
+                rm -f /tmp/muos/wasabi_history_launch
+                run_child /opt/muos/frontend/muxmedia --history "$content" >> /opt/muos/log/frontend.log 2>&1
+            else
+                run_child /opt/muos/frontend/muxmedia "$content" >> /opt/muos/log/frontend.log 2>&1
+            fi
         elif [ "$ext" = frotz ] || [ "$ext" = terminal ]; then
             # upstream: one terminal profile per game in info/config/Terminal
             tc=/opt/muos/share/info/config/Terminal; mkdir -p "$tc"

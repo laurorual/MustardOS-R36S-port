@@ -151,12 +151,6 @@ power-cut recovery. Full list per milestone in milestones.md.
 
 ## Decisions for the user
 
-- **Decision 55 (needed by M16):** large optional content (most new
-  cores, game data, soundfonts, big applications) on p3 through a pack
-  store (Core Management online + Archive Manager offline), because p2
-  (~260 MB free) can't grow through updates. Recommended: yes.
-  Alternative: a compressed (squashfs) root, a bigger change to the
-  update and trial-root paths.
 - Which [emulator-survey.md](emulator-survey.md) items go into P3
   (decision 53, after P2).
 
@@ -203,8 +197,9 @@ M15 (commit 08d82c7):
    200, status/detail/activity/history/pickles/catalogue, file
    browse/upload/download/remove, `muos.local` resolves, ttyd 200,
    Syncthing v2.0.2 downloaded to p3 and 200, autostart after a
-   reboot). Remote View: not ported (fb0 does not show the KMS plane;
-   needs a DRM capture tool).
+   reboot). Remote View works (68546b5: `muos-kmsgrab`, also installed
+   as `mufbset -g`, grabs the KMS plane); the same grab gives in-game
+   screenshots (X+L2+R2 in any game/app; known issue removed).
 2. USB storage at /mnt/usb (boot, udev, Mount/Eject tasks) — **done to
    T1**; USB audio auto-switch (`muos-usbaudio`, udev) and USB Ethernet
    (`muos-network/ether`, udev, DHCP next to Wi-Fi) — **done to T1**
@@ -217,16 +212,27 @@ M15 (commit 08d82c7):
    second card for T3.
 4. Direct Link — hidden (see M14 item 9; no second console).
 
-M16 (started; decision 55 still open, batch 1-2 fit p2):
+M16 (decisions 55-56: large content on p3; Core Management downloads
+upstream's signed cores):
 1. Batch 1 (74bc0e8): 19 cores for the default-visible systems (Doom,
    Wolf3D, Cave Story with its data, Quake I/II, Amiga, C64, Atari
    ST/800/5200, Amstrad, PC-88, PC-98, SuperGrafx, PC-FX, Neo Geo CD,
    Virtual Boy, Supervision, Game & Watch) — **T2 smoke**: Cave Story
    60 fps, C64/Amiga 50 Hz, SuperGrafx 60. p2 free 146 MB.
-2. Batch 2 (building): TIC-80, Arduboy, Vircon32, ChaiLove; alternatives
-   mGBA, Genesis Plus GX, Snes9x, Nestopia, Mesen, SwanStation, Gearboy.
-3. Later: EasyRPG, Zelda Classic, J2ME (needs a JRE: pack store), MAME
-   2010/FBA 2012 (large: pack store), the Extra systems.
+2. Batch 2 (68546b5): TIC-80, Arduboy, Vircon32, ChaiLove; alternatives
+   mGBA, Genesis Plus GX, Snes9x, SwanStation, Gearboy — **T2 60 fps**
+   (Minish Cap, UMK3, CTR, a GB game); Nestopia (58 fps) and Mesen
+   (segfault) not shipped. p2 free ~116 MB.
+3. Core Management (4c1f160): upstream's 197 signed cores download to
+   p3 (`muos-cores` merges them into /opt/muos/share/core; port
+   `archive/core.sh`; `muverify`) — **T2**: manifest signature, package
+   SHA256, unpack, Pac-Man 60 fps with the downloaded Stella. The screen
+   itself is T3.
+4. Still open: EasyRPG, Zelda Classic, J2ME (JRE) — or via Core
+   Management where upstream has them.
+
+M17 (started): Wasabi (`build-wasabi.sh`: upstream's static FFmpeg 9 and
+chiptune libraries, muxmedia) — building.
 
 T3 checklist (draft, grows with the milestone):
 1. In a game: L2+R2+START restarts, L2+R2+SELECT powers off (state

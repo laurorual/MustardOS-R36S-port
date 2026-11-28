@@ -17630,6 +17630,13 @@
    "mode": "755",
    "sha256": "7d91b1cea26ad7a99bf965957f4727fb508bb7e36705668c5574ca73962ff211",
    "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/muverify"
+  },
+  {
+   "path": "/opt/muos/frontend/muxmedia",
+   "type": "file",
+   "mode": "755",
+   "sha256": "a5518cea8676f5112088d1619bfa2f57692e2319e259580fc6e7f1cf96ba4fae",
+   "origin": "build/m17/wasabi/opt/muos/frontend/muxmedia"
   }
  ],
  "remove": [

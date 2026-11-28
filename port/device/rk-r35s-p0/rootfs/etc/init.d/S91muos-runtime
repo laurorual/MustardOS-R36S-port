@@ -219,6 +219,7 @@ case "${1:-}" in
     while IFS='|' read -r dir core sys launch gov; do
         [ -n "$dir" ] || continue
         case $core in
+            ext-video) [ -x /opt/muos/frontend/muxmedia ] || continue ;; # M17: Wasabi
             ext-*) e=${core#ext-}; [ -d "/opt/muos/share/emulator/${e%%-*}" ] || continue ;;
             external) ;; # M11: ports (PortMaster)
             *) [ -f "/opt/muos/share/core/$core" ] || continue ;;

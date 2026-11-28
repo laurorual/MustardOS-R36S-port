@@ -79,7 +79,7 @@ stage_overlay() { # the port rootfs with its init-script symlinks resolved
     # user's own ROMs complete those machines). File list hash-checked.
     local bm=$repo/refs/muos/internal/init/MUOS/bios bl
     bl=$(cd "$bm" && find Machines Databases -type f \( ! -iname '*.rom' -o -path '*C-BIOS*' \) -print0 | sort -z | xargs -0 sha256sum)
-    [ "$(printf '%s\n' "$bl" | sha256sum | cut -d' ' -f1)" = 4829a6c3be9229f8ba1c21337ada02342fd6dad013686b3870f9cdf8a0c4f166 ] ||
+    [ "$(printf '%s\n' "$bl" | sha256sum | cut -d' ' -f1)" = b43ccf8728b07070fbf0bac6871fd87b6bdffd9f8065a5b1cd643e8592fd51a2 ] ||
         { echo "stage_overlay: blueMSX data list changed" >&2; return 1; }
     printf '%s\n' "$bl" | while read -r _ f; do
         install -D -m 0644 "$bm/$f" "$m3a/overlay.tmp/usr/share/muos-r35s/bluemsx/$f"
@@ -89,7 +89,7 @@ stage_overlay() { # the port rootfs with its init-script symlinks resolved
     # Cave Story freeware data for NXEngine (upstream downloads the same
     # files from libretro on the first start). File list hash-checked.
     bl=$(cd "$bm" && find prboom.wad ecwolf.pk3 nxengine -type f -print0 | sort -z | xargs -0 sha256sum)
-    [ "$(printf '%s\n' "$bl" | sha256sum | cut -d' ' -f1)" = 5706a432ea8de176a5576d35b0b9db7e60be8467e8f6d53fd160f612dd8fadf7 ] ||
+    [ "$(printf '%s\n' "$bl" | sha256sum | cut -d' ' -f1)" = 81cd966c6f53b2766c38f7613dde0ef87525f6d98fa4b993cc8f7cfca488dcc8 ] ||
         { echo "stage_overlay: engine data list changed" >&2; return 1; }
     printf '%s\n' "$bl" | while read -r _ f; do
         install -D -m 0644 "$bm/$f" "$m3a/overlay.tmp/usr/share/muos-r35s/bios-data/$f"

@@ -26,8 +26,13 @@ say "start: console at $wifi_ip (Wi-Fi). Swap the dongle for the Ethernet adapte
 # wait until the Wi-Fi address is gone
 while timeout 8 "$dev" run true < /dev/null > /dev/null 2>&1; do sleep 5; done
 say "Wi-Fi gone; waiting for the console on Ethernet"
+ip=
 for _ in $(seq 120); do
-    ip=$(timeout 60 "$dev" find 2>/dev/null) && [ -n "$ip" ] && break; sleep 5
+    ip=$(timeout 60 "$dev" find 2>/dev/null) && [ -n "$ip" ] || { sleep 5; continue; }
+    # a reboot brings it back on Wi-Fi: only the wire counts here
+    r 'test -s /run/muos/network/ether-address' > /dev/null 2>&1 && break
+    say "back at $ip but not on Ethernet (a reboot?): waiting again"; ip=
+    while timeout 8 "$dev" run true < /dev/null > /dev/null 2>&1; do sleep 5; done
 done
 [ -n "${ip:-}" ] || { say "FAIL: not found on Ethernet within ~10 min"; exit 1; }
 say "found at $ip"
