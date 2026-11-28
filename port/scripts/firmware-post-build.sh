@@ -133,7 +133,10 @@ cp "$mali" "$1/usr/lib/libmali-bifrost-g31-rxp0-gbm.so"
 chmod 755 "$1/usr/lib/libmali-bifrost-g31-rxp0-gbm.so"
 # v1.1.2: the versioned names Mesa systems have (PortMaster ports and the
 # prebuilt standalone emulators link libGLESv2.so.2 / libEGL.so.1)
-for l in libEGL.so.1 libGLESv2.so.2 libGLESv1_CM.so.1 libgbm.so.1; do
+# M17: libmali.so too, the name upstream applications look for to point SDL
+# at the Mali EGL (2048 Plus: SDL_VIDEO_EGL_DRIVER, else its bundled glvnd
+# libEGL wins)
+for l in libEGL.so.1 libGLESv2.so.2 libGLESv1_CM.so.1 libgbm.so.1 libmali.so; do
     ln -sfn libmali-bifrost-g31-rxp0-gbm.so "$1/usr/lib/$l"
 done
 # M9 rc1 T3: first-boot defaults of a fresh card (p3 seeds its config from

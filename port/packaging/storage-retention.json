@@ -40,6 +40,14 @@
         "dist/firmware/test128-m13e.manifest",
         "build/m3a/test128-m13e.p2.img"
       ]
+    },
+    "test128-m16a": {
+      "reason": "M14-M17 checkpoint (P1 parity: hotkeys, Restore tasks, credits/terminal, web services, USB, Storage, 30 cores, Core Management, KMS grab, Wasabi, extras); trial-root T2 next",
+      "files": [
+        "dist/firmware/test128-m16a.img.zst",
+        "dist/firmware/test128-m16a.img.zst.sha256",
+        "build/m3a/test128-m16a.p2.img"
+      ]
     }
   },
   "keep": {

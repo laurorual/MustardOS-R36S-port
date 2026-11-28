@@ -80,6 +80,8 @@ BR2_PACKAGE_UNZIP=y
 BR2_PACKAGE_ZIP=y
 # M15: upstream var/transfer.sh (Storage migrate/sync) copies with rsync
 BR2_PACKAGE_RSYNC=y
+# M17: 2048 Plus (upstream application, LOVE) links libtheoradec
+BR2_PACKAGE_LIBTHEORA=y
 BR2_PACKAGE_WPA_SUPPLICANT=y
 BR2_PACKAGE_WPA_SUPPLICANT_WEXT=y
 BR2_PACKAGE_WPA_SUPPLICANT_CLI=y
