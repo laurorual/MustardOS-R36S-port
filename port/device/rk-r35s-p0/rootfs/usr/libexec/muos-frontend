@@ -181,6 +181,7 @@ launch_content() {
         *ext-frotz*) ext=frotz ;; # M14: upstream ext-frotz.sh (dfrotz in Mustard Terminal)
         *ext-terminal*) ext=terminal ;; # M14: upstream ext-terminal.sh (a script in Mustard Terminal)
         *ext-video*) ext=video ;; # M17: upstream ext-video.sh (Wasabi, muxmedia)
+        *\ lr-*) ext=retroarch ;; # M18: the RetroArch runtime (upstream lr-general.sh)
         *ext-*) say "external launcher $launch not supported yet"; return 1 ;;
     esac
     [ -n "$ext" ] || [ -f "/opt/muos/share/core/$core" ] || { say "missing core $core"; return 1; }
@@ -200,6 +201,16 @@ launch_content() {
         elif [ "$ext" = pico8 ]; then
             m=scale; case "$core" in *pixel*) m=pixel ;; esac
             run_child env LD_PRELOAD="$levelbar" /usr/libexec/muos-pico8 "$m" "$content" >> /opt/muos/log/frontend.log 2>&1
+        elif [ "$ext" = retroarch ]; then
+            # its data folder comes from Extras -> Install RetroArch
+            if [ "$(/usr/libexec/muos-extra status RetroArch 2>/dev/null)" != installed ]; then
+                say "RetroArch data missing: install task"
+                printf '%s\n%s\n' "/opt/muos/share/task/Extras/Install RetroArch.sh" "RetroArch" > "$run/task_autorun"
+                echo task > "$act"
+            else
+                foreground retroarch
+                run_child env LD_PRELOAD="$levelbar" /opt/muos/script/launch/lr-general.sh "$name" "$core" "$content" >> /opt/muos/log/frontend.log 2>&1
+            fi
         elif [ "$ext" = video ]; then
             # History -> a Wasabi entry resumes it (upstream's flag file)
             foreground muxmedia

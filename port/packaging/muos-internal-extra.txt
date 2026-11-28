@@ -87,3 +87,6 @@ a02520eb11e43ea06d32d09efdfa1ee0e3b8d18702a4621e5d40943ab9214501  script/var/tra
 # M18: RetroArch: the RK3326 G350 control files (the same muOS-Keys pad)
 5642df7773eb490276446cdfd46e6fb76a919dae9b02cde5a25bcfddccff3804  device/rk-g350-v/control/retroarch.device.cfg -> device/control/retroarch.device.cfg
 c0afc0d807ba9be926c9786d2a717699c058adb69ef6eb9f3ba6f0b96bbaf9b2  device/rk-g350-v/control/retroarch.resolution.cfg -> device/control/retroarch.resolution.cfg
+# M18: the RetroArch runtime (lr-* assignments): upstream's general launcher
+7c9e43e18073b1b27b69204c3a568cb7d782349721d4d52e3920458b8004ddc0  script/launch/lr-general.sh
+266bfbd7cb33dd933fddf00ce06415579e18b42513b13cfb3ce22b3695a1d80b  script/var/launch.sh
