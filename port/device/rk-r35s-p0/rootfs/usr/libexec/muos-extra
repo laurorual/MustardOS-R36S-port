@@ -67,17 +67,20 @@ def install(name):
     work = target + '.part'
     shutil.rmtree(work, ignore_errors=True)
     os.makedirs(work, exist_ok=True)
-    for n, e in enumerate(files, 1):
-        rel = e['path']
+    def fetch(e):
         url = 'https://raw.githubusercontent.com/{}/{}/{}'.format(
-            REPO, COMMIT, urllib.parse.quote(f'{path}/{rel}'))
-        data = get(url, timeout=120)
-        blob = data  # a symbolic link's blob is its target path
+            REPO, COMMIT, urllib.parse.quote(f"{path}/{e['path']}"))
+        for attempt in range(3):
+            try:
+                blob = get(url, timeout=120)  # a symbolic link's blob is its target path
+                break
+            except OSError:
+                if attempt == 2:
+                    raise
         if len(blob) != e.get('size', len(blob)) or \
                 hashlib.sha1(b'blob %d\0' % len(blob) + blob).hexdigest() != e['sha']:
-            shutil.rmtree(work, ignore_errors=True)
-            sys.exit(f'muos-extra: {rel}: does not match the pinned tree')
-        out = os.path.join(work, rel)
+            raise ValueError(f"{e['path']}: does not match the pinned tree")
+        out = os.path.join(work, e['path'])
         os.makedirs(os.path.dirname(out), exist_ok=True)
         if e['mode'] == '120000':
             try:
@@ -90,7 +93,22 @@ def install(name):
                 f.write(blob)
             if e['mode'] == '100755':
                 os.chmod(out, 0o755)
-        print(f'progress {n} {total}', flush=True)
+    # 8 downloads at a time (raw.githubusercontent.com serves one file per
+    # request; a big folder took one request after the other before)
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    done = 0
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = [pool.submit(fetch, e) for e in files]
+        for fut in as_completed(futures):
+            try:
+                fut.result()
+            except Exception as err:  # noqa: BLE001 - any failure aborts the install
+                for f in futures:
+                    f.cancel()
+                shutil.rmtree(work, ignore_errors=True)
+                sys.exit(f'muos-extra: {err}')
+            done += 1
+            print(f'progress {done} {total}', flush=True)
     # links that could not be made (exFAT/FAT32): copy what they point at
     for e in links:
         stub = os.path.join(work, e['path']) + '.muos-link'
