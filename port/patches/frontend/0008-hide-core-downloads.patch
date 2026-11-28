@@ -1,24 +1,11 @@
 From: muOS R35S port
-Subject: [PATCH] 0008-hide-unported-storage-and-core-screens
+Subject: [PATCH] 0008-hide-core-downloads
 
 SPDX-License-Identifier: GPL-3.0
 ---
---- a/frontend/module/muxspace.c
-+++ b/frontend/module/muxspace.c
-@@ -741,6 +741,10 @@
- }
- 
- static const char *prepare_target(void) {
-+    /* R35S port: no card preparation (script/system/prepare.sh is not
-+       shipped); cards are numbered in detection order here, so a format
-+       by device name could hit the boot card. X stays hidden. */
-+    if (1) return NULL;
-     const int index = focused_storage();
-     if (index < 0 || !storage_attached[index]) return NULL;
- 
 --- a/frontend/module/muxconfig.c
 +++ b/frontend/module/muxconfig.c
-@@ -123,7 +123,16 @@
+@@ -123,6 +123,12 @@
      gen_help(current_item_index, help_messages, A_SIZE(help_messages), ui_group, items);
  }
  
@@ -29,13 +16,9 @@ SPDX-License-Identifier: GPL-3.0
 +}
 +
  static int storage_available(void) {
-+    /* R35S port: the MUOS folders stay on the card in slot 1 (no bind.sh,
-+       migrate.sh or sync.sh); a card in slot 2 only adds content. */
-+    if (1) return 0;
      return is_partition_mounted(device.storage.sdcard.mount);
  }
- 
-@@ -149,6 +158,9 @@
+@@ -149,6 +155,9 @@
      add_ui_groups(ui_objects, NULL, ui_objects_glyph, ui_objects_panel, 0);
  
      if (!storage_available()) HIDE_STATIC_ITEM(config, storage);
@@ -45,7 +28,7 @@ SPDX-License-Identifier: GPL-3.0
      if (!connectivity_available()) HIDE_STATIC_ITEM(config, connect);
  
      gen_step_movement(direct_to_previous(ui_objects, ui_count_dynamic, &nav_moved), +1, 1, 0, 1);
-@@ -193,7 +205,7 @@
+@@ -193,7 +202,7 @@
          {"custom", &kiosk.config.customisation, NULL},
          {"connect", &kiosk.config.connectivity, connectivity_available},
          {"profile", &kiosk.config.accessibility, NULL},

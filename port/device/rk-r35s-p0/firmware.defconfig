@@ -78,6 +78,8 @@ BR2_PACKAGE_GESFTPSERVER=y
 # M5: Info-ZIP zip/unzip for muOS extract.sh/backup.sh (unzip -Z; BusyBox unzip lacks it)
 BR2_PACKAGE_UNZIP=y
 BR2_PACKAGE_ZIP=y
+# M15: upstream var/transfer.sh (Storage migrate/sync) copies with rsync
+BR2_PACKAGE_RSYNC=y
 BR2_PACKAGE_WPA_SUPPLICANT=y
 BR2_PACKAGE_WPA_SUPPLICANT_WEXT=y
 BR2_PACKAGE_WPA_SUPPLICANT_CLI=y

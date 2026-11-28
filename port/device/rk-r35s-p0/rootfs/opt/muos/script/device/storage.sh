@@ -4,6 +4,7 @@
 # (550cc58f) device/storage.sh, for the second card slot and (M15) USB
 # storage on the OTG port (through a hub next to the Wi-Fi dongle).
 #   storage.sh sdcard|usb mount|eject|down|status [DURING_BOOT]
+#   storage.sh sdcard|usb disk   the disk's kernel name (prepare.sh)
 #   storage.sh rom status
 # M15: USB storage is the first USB disk (sd*, usb-storage/uas), partition
 # 1 or the whole disk, at /mnt/usb like upstream (device storage/usb);
@@ -196,6 +197,14 @@ case "$TYPE:$ACTION" in
 		}
 		usb_disk >/dev/null && echo present || echo absent
 		exit 1
+		;;
+	sdcard:disk)
+		slot2_disk
+		exit $?
+		;;
+	usb:disk)
+		usb_disk
+		exit $?
 		;;
 	rom:status)
 		grep -q " $(GET_VAR "device" "storage/rom/mount") " /proc/mounts && echo mounted && exit 0

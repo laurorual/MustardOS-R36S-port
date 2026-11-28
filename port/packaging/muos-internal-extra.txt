@@ -77,3 +77,9 @@ affc598a92c51ad4ab1e6e6199169dff860f84d4a3595820d7179cdca16cd455  script/web/det
 913fd3463e48ab954a5cb9eabbc29d090d0730c4cf70afd6a370490206df14f0  script/web/audio.sh
 81d6fb87b2645e55940c9cd6d0c7e6713d8fa3b74a7d4d14d5ab400293abb97e  script/web/macchange.sh
 0e80a6984297f8b32c2a124a26d1bc0956bd77249998a940b3115dbffca291cd  script/var/process.sh
+# M15: Storage (muxstorage) migrate/sync/purge between the cards; device/bind.sh
+# is the port's (S90muos-storage rebind).
+d87b103eee17adaf7ae7691e61f21240539a0150eb8b106e011965a7c9b43810  script/mux/migrate.sh
+13607f371e0711f855d02b4bc7b19f0ad5a4017ed13e707b1b841f9c686774f5  script/mux/sync.sh
+c1d48b603777f67e59e67b1a68040f0596f26ed4b7b1e29f458f5bd9dda3f577  script/mux/purge.sh
+a02520eb11e43ea06d32d09efdfa1ee0e3b8d18702a4621e5d40943ab9214501  script/var/transfer.sh

@@ -45,6 +45,34 @@ bind_path() {
     mount -o remount,bind,nosuid,nodev "$dest"
     same "$src" "$dest"
 }
+# M15: upstream bind.sh's SELECT_SOURCE: a location comes from the card in
+# slot 2 when it is mounted and has MUOS/<location> (Storage -> migrate),
+# else from p3.
+sd2=/mnt/sdcard
+locations='application bios init info/manifest info/track music pickles save theme wasabi info/catalogue info/name info/launch info/collection info/history info/override network profile screenshot syncthing package/catalogue package/config'
+source_of() { # LOC -> "BACKEND|SRC"
+    if mounted "$sd2" && [ -d "$sd2/MUOS/$1" ] && [ ! -L "$sd2/MUOS/$1" ]; then echo "SDCARD|$sd2/MUOS/$1"
+    else echo "ROM|$rom/MUOS/$1"; fi
+}
+map_key() { case "$1" in info/*) echo "${1#info/}" ;; package/*) echo package ;; *) echo "$1" ;; esac; }
+# M15: upstream bind.sh after a migrate/sync/purge (script/device/bind.sh):
+# every location whose source changed is bound again; the map is rewritten.
+rebind() {
+    [ -f "$state/ready" ] || return 3
+    : > "$state/map.tmp"
+    for loc in $locations; do
+        sel=$(source_of "$loc"); backend=${sel%%|*} src=${sel#*|} dest=$store/$loc
+        mkdir -p "$src"
+        if ! { mounted "$dest" && same "$src" "$dest"; }; then
+            if mounted "$dest"; then umount "$dest" 2>/dev/null || umount -l "$dest"; fi
+            grep -qx "$dest" "$state/mounts" && sed -i "\\|^$dest\$|d" "$state/mounts"
+            bind_path "$src" "$dest" && echo "storage: $loc from $backend"
+        fi
+        key=$(map_key "$loc")
+        grep -q "^$key|" "$state/map.tmp" || printf '%s|%s|%s\n' "$key" "$backend" "$src" >> "$state/map.tmp"
+    done
+    mv "$state/map.tmp" "$store/bindmap"
+}
 status_storage() {
     [ -f "$state/ready" ] && [ -f "$store/mount_ready" ] || return 3
     mounted "$rom" && same "$data" "$rom" || return 1
@@ -73,29 +101,32 @@ case "${1:-}" in
     : > "$state/mounts"
     : > "$state/map.tmp"
     bind_path "$data" "$rom"
-    locations='application bios init info/manifest info/track music pickles save theme wasabi info/catalogue info/name info/launch info/collection info/history info/override network profile screenshot syncthing package/catalogue package/config'
+    # M15: the card in slot 2 first (its MUOS locations win, as upstream)
+    st=/opt/muos/script/device/storage.sh
+    [ ! -x "$st" ] || timeout 15 "$st" sdcard mount 1 < /dev/null >> /run/muos/sdcard.log 2>&1 || :
     for loc in $locations; do
-        bind_path "$rom/MUOS/$loc" "$store/$loc"
-        case "$loc" in info/*) key=${loc#info/} ;; package/*) key=package ;; *) key=$loc ;; esac
+        sel=$(source_of "$loc")
+        bind_path "${sel#*|}" "$store/$loc"
+        key=$(map_key "$loc")
         if ! grep -q "^$key|" "$state/map.tmp"; then
-            printf '%s|ROM|%s\n' "$key" "$rom/MUOS/$loc" >> "$state/map.tmp"
+            printf '%s|%s|%s\n' "$key" "${sel%%|*}" "${sel#*|}" >> "$state/map.tmp"
         fi
     done
     mv "$state/map.tmp" "$store/bindmap"
     touch "$store/mount_ready" "$state/ready"
     # M5: bundled themes and name files into p3 (upstream's factory reset)
     [ ! -x /usr/libexec/muos-seed-share ] || /usr/libexec/muos-seed-share || :
-    # M5: a card in slot 2 at boot (later ones: 91-muos-sdcard.rules)
-    sd2=/opt/muos/script/device/storage.sh
-    [ ! -x "$sd2" ] || (setsid "$sd2" sdcard mount 1 < /dev/null >> /run/muos/sdcard.log 2>&1 &)
-    # M15: USB storage at boot (later ones: 91-muos-usb-storage.rules)
-    [ ! -x "$sd2" ] || (setsid "$sd2" usb mount 1 < /dev/null >> /run/muos/usb.log 2>&1 &)
+    # M15: USB storage at boot (later ones: 91-muos-usb-storage.rules; the
+    # slot-2 card was mounted above, later ones by 91-muos-sdcard.rules)
+    [ ! -x "$st" ] || (setsid "$st" usb mount 1 < /dev/null >> /run/muos/usb.log 2>&1 &)
     status_storage
     ;;
  stop)
+    # M15: the binds first (they may come from the slot-2 card)
+    stop_storage
     [ ! -x /opt/muos/script/device/storage.sh ] || /opt/muos/script/device/storage.sh sdcard down > /dev/null 2>&1 || :
-    [ ! -x /opt/muos/script/device/storage.sh ] || /opt/muos/script/device/storage.sh usb down > /dev/null 2>&1 || :
-    stop_storage ;;
+    [ ! -x /opt/muos/script/device/storage.sh ] || /opt/muos/script/device/storage.sh usb down > /dev/null 2>&1 || : ;;
+ rebind) rebind ;;
  status) status_storage ;;
- *) echo 'Usage: S90muos-storage start|stop|status' >&2; exit 2 ;;
+ *) echo 'Usage: S90muos-storage start|stop|status|rebind' >&2; exit 2 ;;
 esac
