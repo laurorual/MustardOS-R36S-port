@@ -110,6 +110,11 @@
     "Could not be installed": "Kunne ikke installeres",
     "Installed: open it from Applications": "Installert: åpne fra Programmer",
     "Install RetroArch": "Installer RetroArch",
-    "Download RetroArch's data (menus, controller and shader files, about 110 MB) to the card (needs Wi-Fi). Then open it from Applications.": "Laster ned RetroArch-data (menyer, kontroller og shadere, ca. 110 MB) til kortet (krever Wi-Fi). Åpne det så fra Programmer."
+    "Download RetroArch's data (menus, controller and shader files, about 110 MB) to the card (needs Wi-Fi). Then open it from Applications.": "Laster ned RetroArch-data (menyer, kontroller og shadere, ca. 110 MB) til kortet (krever Wi-Fi). Åpne det så fra Programmer.",
+    "Migration Tasks": "Migreringsoppgaver",
+    "Import RetroArch Saves to Pickles": "Importer RetroArch-lagringer til Pickles",
+    "Restore RetroArch Configuration": "Gjenopprett RetroArch-konfigurasjon",
+    "Copy compatible RetroArch save games and optional save states into Pickles. Existing Pickles saves are never replaced and the RetroArch originals are left untouched.": "Kopierer kompatible RetroArch-lagringer og eventuelt tilstander til Pickles. Pickles' egne erstattes aldri, og RetroArch-originalene beholdes.",
+    "Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.": "Gjenoppretter RetroArchs globale standardinnstillinger og hurtigtaster (retroarch.cfg). Innstillinger per system endres ikke."
   }
 }

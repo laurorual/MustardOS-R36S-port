@@ -110,6 +110,11 @@
     "Could not be installed": "No s'ha pogut instal·lar",
     "Installed: open it from Applications": "Instal·lat: obre-ho des d'Aplicacions",
     "Install RetroArch": "Instal·la RetroArch",
-    "Download RetroArch's data (menus, controller and shader files, about 110 MB) to the card (needs Wi-Fi). Then open it from Applications.": "Baixa les dades de RetroArch (menús, controls i shaders, uns 110 MB) a la targeta (cal Wi-Fi). Després obre'l des d'Aplicacions."
+    "Download RetroArch's data (menus, controller and shader files, about 110 MB) to the card (needs Wi-Fi). Then open it from Applications.": "Baixa les dades de RetroArch (menús, controls i shaders, uns 110 MB) a la targeta (cal Wi-Fi). Després obre'l des d'Aplicacions.",
+    "Migration Tasks": "Tasques de migració",
+    "Import RetroArch Saves to Pickles": "Importa partides de RetroArch a Pickles",
+    "Restore RetroArch Configuration": "Restaura la configuració de RetroArch",
+    "Copy compatible RetroArch save games and optional save states into Pickles. Existing Pickles saves are never replaced and the RetroArch originals are left untouched.": "Copia a Pickles les partides compatibles de RetroArch i, opcionalment, els estats desats. Les de Pickles no es substitueixen mai i els originals de RetroArch queden intactes.",
+    "Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.": "Restaura la configuració global i les dreceres per defecte de RetroArch (retroarch.cfg). La configuració per sistema no canvia."
   }
 }

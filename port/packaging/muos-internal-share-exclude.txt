@@ -3,13 +3,11 @@
 # the port doesn't have. One path per line, spaces allowed.
 share/task/Diagnostics/Bluetooth Report.sh
 share/task/Diagnostics/Battery Gauge Repair.sh
-share/task/Migration Tasks
 share/task/Network Tasks
 share/task/Refresh Bootlogo.sh
 share/task/Restore Tasks/Restore DraStic Configuration.sh
 share/task/Restore Tasks/Restore PortMaster.sh
 share/task/Restore Tasks/Restore PPSSPP Configuration.sh
-share/task/Restore Tasks/Restore RetroArch Configuration.sh
 share/task/Restore Tasks/Restore RetroArch Overrides.sh
 share/task/Restore Tasks/Restore YabaSanshiro Configuration.sh
 share/task/Storage Tasks/Eject USB External Storage.sh

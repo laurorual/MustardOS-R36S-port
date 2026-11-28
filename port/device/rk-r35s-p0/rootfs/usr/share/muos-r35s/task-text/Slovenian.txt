@@ -107,3 +107,8 @@ Could not be installed	Namestitev ni uspela
 Installed: open it from Applications	Nameščeno: odprite v Aplikacijah
 Install RetroArch	Namesti RetroArch
 Download RetroArch's data (menus, controller and shader files, about 110 MB) to the card (needs Wi-Fi). Then open it from Applications.	Prenese podatke RetroArch (meniji, kontrolniki in senčilniki, približno 110 MB) na kartico (potrebuje Wi-Fi). Nato ga odprite v Aplikacijah.
+Migration Tasks	Opravila selitve
+Import RetroArch Saves to Pickles	Uvozi shranjevanja RetroArch v Pickles
+Restore RetroArch Configuration	Obnovi nastavitve RetroArch
+Copy compatible RetroArch save games and optional save states into Pickles. Existing Pickles saves are never replaced and the RetroArch originals are left untouched.	Kopira združljiva shranjevanja RetroArch in po želji stanja v Pickles. Shranjevanja Pickles se nikoli ne zamenjajo, izvirniki RetroArch ostanejo.
+Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.	Obnovi privzete globalne nastavitve in bližnjice RetroArch (retroarch.cfg). Nastavitve po sistemih se ne spremenijo.
