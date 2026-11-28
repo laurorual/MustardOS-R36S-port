@@ -45,14 +45,16 @@ System
 - dfrotz 2.55 (Frotz), GPL-2.0-or-later: https://gitlab.com/DavidGriffith/frotz acf205585a9472d27c07c0fe62da4b8bc89d1ec7
 - ttyd 1.7.7 (web terminal), MIT: https://github.com/tsl0922/ttyd (the official ttyd.aarch64 release binary;
   its static libraries: libwebsockets and libuv MIT, json-c MIT, mbedTLS Apache-2.0, zlib)
+- Syncthing is NOT included: Connectivity -> Web Services -> Syncthing downloads the official v2.0.2 release
+  (MPL-2.0, https://github.com/syncthing/syncthing) to the card on its first start
+- vTree Gold, 2048 Plus, RetroArch's data are NOT included: Task Toolkit -> Extras downloads them from
+  MustardOS (https://github.com/MustardOS/internal, the pinned commit) to the card
 - Model device trees (experimental, 23 R36S models): from dArkOSen (MIT, https://github.com/djparentx/dArkOSen-R36S
   28f5427f7ae9) with the port's changes; derived from the GPL-2.0 kernel device trees, their source is in the bundle
 - Wi-Fi firmware for the mainline USB drivers (mt7601u, rt2800usb, rt73usb, rtl8192cu, r8712u, r8723au):
   linux-firmware 20261019, unmodified, (c) MediaTek/Ralink and Realtek, redistributable
   (LICENCE.ralink-firmware.txt, LICENCE.ralink_a_mediatek_company_firmware, LICENCE.rtlwifi_firmware.txt
   in /usr/share/licenses/linux-firmware): https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
-- Syncthing is NOT included: Connectivity -> Web Services -> Syncthing downloads the official v2.0.2 release
-  (MPL-2.0, https://github.com/syncthing/syncthing) to the card on its first start
 - PortMaster is NOT included: Applications -> PortMaster downloads it on its first start from
   https://github.com/PortsMaster/PortMaster-GUI (MIT; its tools carry their own licences in
   MUOS/PortMaster/licenses); its runtimes and ports come from the PortMaster project and their authors
@@ -69,14 +71,6 @@ Libretro cores
 - ngp, GPL-2.0: https://github.com/libretro/beetle-ngp-libretro a50d5ac288a81f2104ddf43195a4efdd15c72227
 - wswan, GPL-2.0: https://github.com/libretro/beetle-wswan-libretro 4b01295838ea89e3f1355bbe4cb5cf98aa6108cd
 - bluemsx, GPL-2.0: https://github.com/libretro/blueMSX-libretro e3086eb5d36d77fa11704cf53dc176686e70127d
-  M14: its system data in MUOS/bios (Machines, Databases) as shipped by
-  MustardOS, with C-BIOS 0.23 (BSD-2-Clause, http://cbios.sourceforge.net/,
-  licence in each C-BIOS folder); no proprietary machine ROMs.
-- M16 cores (sources and commits in the bundle, port/scripts/build-cores.sh): prboom, ecwolf, tyrquake,
-  vitaquake2, atari800, a5200, cap32, beetle-supergrafx, beetle-pcfx, beetle-vb, vice (x64), hatari, PUAE 2021
-  (GPL-2.0); nxengine (GPL-3.0); quasi88 (BSD-3-Clause); potator (Unlicense); gw (Zlib); neocd (LGPL-3.0);
-  NP2kai (MIT); batch 2: TIC-80, Ardens, ChaiLove (MIT), Vircon32 (BSD-3-Clause), mGBA (MPL-2.0), SwanStation,
-  Gearboy (GPL-3.0), Genesis Plus GX and Snes9x (non-commercial). Data in MUOS/bios: prboom.wad and ecwolf.pk3 (GPL-2.0); Cave Story (freeware, Studio Pixel)
 - gearcoleco, GPL-3.0: https://github.com/drhelius/Gearcoleco 8e86678387d0818e87a5b437d74390bf2ad82596
 - gearsystem, GPL-3.0: https://github.com/drhelius/Gearsystem 4b3b1b266e536848ab23b8733f783ae17f0126a6
 - pokemini, GPL-3.0: https://github.com/libretro/PokeMini 132111b76343559860532a1ccc094f93f1ed5650
@@ -95,6 +89,39 @@ Libretro cores
 - fceumm, GPL-2.0: https://github.com/libretro/libretro-fceumm ac0d00a7fc01166f84c7bac01d1084ebfd2b865e
 - picante8, GPL-3.0: https://github.com/MustardOS/picante8 86236842fd65500544fba0cf705ca35a379604d3
 - fake08, MIT (z8lua MIT): https://github.com/jtothebell/fake-08 814991a2571ad3970e386cef48f3b148aa1c27b9
+- prboom, GPL-2.0: https://github.com/libretro/libretro-prboom ab781e69a8bdb1e8b086df960b09a786f69850f1
+- ecwolf, GPL-2.0: https://github.com/libretro/ecwolf 0cccd9a85d7ffa33fb695691a8a5db246606518c
+- nxengine, GPL-3.0: https://github.com/libretro/nxengine-libretro fd1c0686f8b4c0aea9b5addbc077e3ad7da23bb7
+- tyrquake, GPL-2.0: https://github.com/libretro/tyrquake 67db338ff4d27fdbcead61d4e54938d758ae62cb
+- vitaquake2, GPL-2.0: https://github.com/libretro/vitaquake2 4b333fe18e8816974f04432af01f87654ae16e21
+- atari800, GPL-2.0: https://github.com/libretro/libretro-atari800 87ed799f7c7f4366f4253169a1cddc7efb9ab80d
+- a5200, GPL-2.0: https://github.com/libretro/a5200 40c6f2f1ad4a3145b328d5baaf010fae6c7e752b
+- cap32, GPL-2.0: https://github.com/libretro/libretro-cap32 06ad0da5d003ab8f2359300ebce4cf31d4c55b6e
+- quasi88, BSD-3-Clause: https://github.com/libretro/quasi88-libretro 94ff9bbd03090699749e2098bb0d1c281ac4ea06
+- supergrafx, GPL-2.0: https://github.com/libretro/beetle-supergrafx-libretro 9c11dcd213a79d57d2c86313971631af801f2cdc
+- pcfx, GPL-2.0: https://github.com/libretro/beetle-pcfx-libretro c1650bad5fbdcc3c3ccd45e29e3983e1ccf16cff
+- vb, GPL-2.0: https://github.com/libretro/beetle-vb-libretro d5ae54c8e23b573a3b34e888b2d48a588027e92c
+- potator, Unlicense: https://github.com/libretro/potator 227c5f6f3ce74d32e9002ce24c1420288559a860
+- gw, Zlib: https://github.com/libretro/gw-libretro 91d599b951e7bfe7e040347f58667cba20074adc
+- vice_x64, GPL-2.0: https://github.com/libretro/vice-libretro 9dba3735d988a857a596cabcc0281ad20bcc90e4
+- hatari, GPL-2.0: https://github.com/libretro/hatari 12166de654c35a8af31abd80de1365910ba80ec8
+- neocd, LGPL-3.0: https://github.com/libretro/neocd_libretro b1e04c738cb48a1dae0574b8877f6a116d270ca1
+- np2kai, MIT: https://github.com/AZO234/NP2kai 5939e0c6d5985c4c08fc70f289a83290e5d3e6f7
+- puae2021, GPL-2.0: https://github.com/libretro/libretro-uae 5dbac2bf90b2dddf9d3f8d5b2ccad0651f798c1d
+- tic80, MIT: https://github.com/nesbox/TIC-80 3fa64c3afb4a666e95f61dc77b8b55fd722ba118
+- ardens, MIT: https://github.com/tiberiusbrown/ardens 0af7b20e99fc98352c3f2eab8d76a50cbf6613d2
+- vircon32, BSD-3-Clause: https://github.com/vircon32/vircon32-libretro 8b4ff35efb0f3a4c2599fa85ec0e588713f83182
+- chailove, MIT: https://github.com/libretro/libretro-chailove d5cd5c8d27bb83e339fc3c68e7a70d44e6d85cdd
+- mgba, MPL-2.0: https://github.com/libretro/mgba 7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6
+- genesis_plus_gx, Genesis Plus GX licence (non-commercial): https://github.com/libretro/Genesis-Plus-GX 51348f65738b0c75f4b8b4488fbc67645e3769af
+- snes9x, Snes9x licence (non-commercial): https://github.com/libretro/snes9x 204ea1c0b851f960cbf223075eb1c25641cb483c
+- swanstation, GPL-3.0: https://github.com/libretro/swanstation 631f0fb31b809e0f889d7c551fe695788e39c1d3
+- gearboy, GPL-3.0: https://github.com/drhelius/Gearboy d931cc2af9e66bc96c14c06789d129d8cec61367
+  (np2kai with port/patches/cores/np2kai). Data in MUOS/bios: prboom.wad and ecwolf.pk3 (GPL-2.0), the
+  Cave Story data (freeware, Studio Pixel), blueMSX's Machines and Databases with C-BIOS 0.23 (BSD-2-Clause,
+  http://cbios.sourceforge.net/, licence in each C-BIOS folder; no proprietary machine ROMs).
+- Configuration -> Cores (Core Management) downloads are MustardOS's own (MustardOS/extra releases), not
+  distributed with this image.
 
 Standalone emulators
 - Mupen64Plus (core, ui-console, audio/input-sdl, rsp-hle, video-rice) and GLideN64, GPL-2.0: https://github.com/mupen64plus, https://github.com/gonetz/GLideN64 (revisions in build-mupen64plus-sa.sh)

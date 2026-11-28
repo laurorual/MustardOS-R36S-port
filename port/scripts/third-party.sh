@@ -11,7 +11,15 @@ declare -A lic=([picante8]=GPL-3.0 [fake08]="MIT (z8lua MIT)" [snes9x2005]="Snes
   [wswan]=GPL-2.0 [bluemsx]=GPL-2.0 [gearcoleco]=GPL-3.0 [gearsystem]=GPL-3.0 [pokemini]=GPL-3.0
   [fbneo]="FBNeo licence (non-commercial)" [mame2003_plus]="MAME licence (non-commercial)" [mupen64plus_next]=GPL-2.0
   [dosbox_pure]=GPL-2.0 [flycast]=GPL-2.0 [ppsspp]=GPL-2.0+ [flycast2]=GPL-2.0 [ppsspp2021]=GPL-2.0+
-  [melonds]=GPL-3.0 [flycast2022]=GPL-2.0 [yabasanshiro]=GPL-2.0 [gambatte]=GPL-2.0 [fceumm]=GPL-2.0)
+  [melonds]=GPL-3.0 [flycast2022]=GPL-2.0 [yabasanshiro]=GPL-2.0 [gambatte]=GPL-2.0 [fceumm]=GPL-2.0
+  [prboom]=GPL-2.0 [ecwolf]=GPL-2.0 [nxengine]=GPL-3.0 [tyrquake]=GPL-2.0 [vitaquake2]=GPL-2.0 [atari800]=GPL-2.0
+  [a5200]=GPL-2.0 [cap32]=GPL-2.0 [quasi88]=BSD-3-Clause [supergrafx]=GPL-2.0 [pcfx]=GPL-2.0 [vb]=GPL-2.0
+  [potator]=Unlicense [gw]=Zlib [vice_x64]=GPL-2.0 [hatari]=GPL-2.0 [neocd]=LGPL-3.0 [np2kai]=MIT [puae2021]=GPL-2.0
+  [tic80]=MIT [ardens]=MIT [vircon32]=BSD-3-Clause [chailove]=MIT [mgba]=MPL-2.0
+  [genesis_plus_gx]="Genesis Plus GX licence (non-commercial)" [snes9x]="Snes9x licence (non-commercial)"
+  [swanstation]=GPL-3.0 [gearboy]=GPL-3.0)
+# M16: built by build-cores.sh but not in the image (Nestopia 58 fps, Mesen crashes)
+declare -A unshipped=([nestopia]=1 [mesen]=1)
 rev() { awk -v p="$1" '$1 == p {print $2}' "$repo/docs/upstream-revisions.txt"; }
 {
 cat <<EOF
@@ -51,7 +59,21 @@ System
 - Buildroot 2025.02 root filesystem packages: licences and sources per package (Buildroot legal-info in the source bundle)
 - Mali-G31 r13p0 userspace driver (c) Arm Limited, as published by Hardkernel for the ODROID-GO Advance
   (rk3326_r13p0_gbm_with_vulkan_and_cl.zip), unmodified; proprietary, no terms were supplied with it
-- Fonts: Noto Sans SC/TC/JP/KR (SIL OFL-1.1), M+ (M+ FONT LICENSE), shipped by MustardOS
+- Fonts: Noto Sans SC/TC/JP/KR and Noto Sans, JetBrains Mono (SIL OFL-1.1), M+ (M+ FONT LICENSE), shipped by MustardOS
+- MustardOS background music and credits media (share/media/music, share/media/credits), Pickles shaders,
+  colour filters and overlay images: from MustardOS internal, CC BY-NC 4.0 like the themes
+- Wasabi media player (muxmedia, GPL-3.0) with static FFmpeg 9.0.1 (GPLv3 build), libopenmpt 0.8.9 (BSD-3-Clause),
+  libgme 0.6.5 (LGPL-2.1), libsidplayfp 3.1.1 (GPL-2.0+), vgmstream r2117 (ISC), OpenSSL 3.5.7 (Apache-2.0);
+  sources in the bundle
+- RetroArch v1.21.0, GPL-3.0: https://github.com/libretro/RetroArch baee906ef35b99283f9a1a060a2ce5ac86159b63 + the port's
+  patches (MustardOS's Ozone scale and menu overlay flag); its data folder is downloaded from MustardOS
+- dfrotz 2.55 (Frotz), GPL-2.0-or-later: https://gitlab.com/DavidGriffith/frotz acf205585a9472d27c07c0fe62da4b8bc89d1ec7
+- ttyd 1.7.7 (web terminal), MIT: https://github.com/tsl0922/ttyd (the official ttyd.aarch64 release binary;
+  its static libraries: libwebsockets and libuv MIT, json-c MIT, mbedTLS Apache-2.0, zlib)
+- Syncthing is NOT included: Connectivity -> Web Services -> Syncthing downloads the official v2.0.2 release
+  (MPL-2.0, https://github.com/syncthing/syncthing) to the card on its first start
+- vTree Gold, 2048 Plus, RetroArch's data are NOT included: Task Toolkit -> Extras downloads them from
+  MustardOS (https://github.com/MustardOS/internal, the pinned commit) to the card
 - Model device trees (experimental, $(grep -vc '^#' "$repo/port/packaging/models.txt") R36S models): from dArkOSen (MIT, https://github.com/djparentx/dArkOSen-R36S
   $(awk '$1 == "refs/darkosen" {print substr($2, 1, 12)}' "$repo/docs/upstream-revisions.txt")) with the port's changes; derived from the GPL-2.0 kernel device trees, their source is in the bundle
 - Wi-Fi firmware for the mainline USB drivers (mt7601u, rt2800usb, rt73usb, rtl8192cu, r8712u, r8723au):
@@ -65,7 +87,14 @@ System
 Libretro cores
 EOF
 bash -c 'source <(sed -n "/^table()/,/^}/p" "$1"); table' _ "$repo/port/scripts/build-cores.sh" |
-while read -r n url commit _; do echo "- $n, ${lic[$n]:-see source}: $url $commit"; done
+while read -r n url commit _; do [ -z "${unshipped[$n]:-}" ] || continue; echo "- $n, ${lic[$n]:-see source}: $url $commit"; done
+cat <<EOF
+  (np2kai with port/patches/cores/np2kai). Data in MUOS/bios: prboom.wad and ecwolf.pk3 (GPL-2.0), the
+  Cave Story data (freeware, Studio Pixel), blueMSX's Machines and Databases with C-BIOS 0.23 (BSD-2-Clause,
+  http://cbios.sourceforge.net/, licence in each C-BIOS folder; no proprietary machine ROMs).
+- Configuration -> Cores (Core Management) downloads are MustardOS's own (MustardOS/extra releases), not
+  distributed with this image.
+EOF
 cat <<EOF
 
 Standalone emulators
