@@ -1,0 +1,2 @@
+# M15: a USB Ethernet adapter's interface comes or goes (not Wi-Fi)
+ACTION=="add|remove", SUBSYSTEM=="net", ENV{DEVTYPE}!="wlan", KERNEL!="lo|wlan*|p2p*", DEVPATH=="*/usb*", RUN+="/usr/libexec/muos-network/ether %E{ACTION} %k"

@@ -1,0 +1,51 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# M15: wired Ethernet through a USB adapter (r8152, ax88179, asix,
+# cdc_ether; on the OTG port through a hub), upstream's "Toggle Ethernet"
+# made automatic: udev (91-muos-ethernet.rules) runs this when the adapter's
+# interface comes or goes. DHCP on it with the worker's udhcpc hook (its
+# own address file, /run/muos/network/ether-address; the resolver and the
+# default route follow the wire), then the web services: SSH/SFTP when
+# Wi-Fi is not up already (the worker's Dropbear listens on every
+# interface), the Dashboard, Local DNS, ttyd and Syncthing refreshed.
+# Wi-Fi keeps working next to it.
+#   ether add|remove IFACE   (udev, detached)   ether status
+state=/run/muos/network lib=/usr/libexec/muos-network
+say() { echo "$(cut -d' ' -f1 /proc/uptime) ether: $*"; }
+case "${1:-}" in
+add|remove)
+    if [ -z "${MUOS_ETHER_DETACHED:-}" ]; then
+        MUOS_ETHER_DETACHED=1 setsid "$0" "$1" "${2:-}" < /dev/null >> /run/muos/ether.log 2>&1 &
+        exit 0
+    fi ;;
+status) [ -s "$state/ether-address" ] && cat "$state/ether-address" || { echo down; exit 1; }; exit 0 ;;
+*) echo "usage: $0 add|remove IFACE | status" >&2; exit 2 ;;
+esac
+i=${2:-}
+case "$i" in ''|*[!A-Za-z0-9_.-]*) exit 2 ;; esac
+mkdir -p "$state/private"
+exec 9> "$state/ether.lock"; flock -w 30 9 || exit 1
+pidf=$state/ether-dhcp.pid
+stop_dhcp() { [ -s "$pidf" ] && kill "$(cat "$pidf")" 2>/dev/null; rm -f "$pidf"; }
+case $1 in
+add)
+    stop_dhcp
+    ifconfig "$i" up || { say "$i: no such interface"; exit 1; }
+    printf '%s\n' "$i" > "$state/ether-interface"
+    MUOS_DHCP_ADDRESS=$state/ether-address setsid udhcpc -f -i "$i" -s "$lib/dhcp" -t 10 -T 3 -A 5 \
+        > "$state/private/ether-dhcp.log" 2>&1 9>&- &
+    echo $! > "$pidf"
+    n=0; while [ "$n" -lt 40 ] && [ ! -s "$state/ether-address" ]; do sleep 0.5; n=$((n + 1)); done
+    [ -s "$state/ether-address" ] || { say "$i: no DHCP lease yet (udhcpc keeps trying)"; exit 0; }
+    say "$i: $(cat "$state/ether-address")"
+    [ -s "$state/address" ] || /usr/libexec/muos-network/worker service all
+    /opt/muos/script/web/service.sh extra ;;
+remove)
+    [ "$(cat "$state/ether-interface" 2>/dev/null)" = "$i" ] || exit 0
+    stop_dhcp
+    rm -f "$state/ether-address" "$state/ether-interface"
+    say "$i: removed"
+    # the resolver and route go back to Wi-Fi with its next lease renewal;
+    # refresh the web services' addresses now
+    [ ! -s "$state/address" ] || /opt/muos/script/web/service.sh extra ;;
+esac

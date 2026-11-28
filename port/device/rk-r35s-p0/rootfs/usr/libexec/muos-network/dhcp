@@ -4,10 +4,12 @@
 # udhcpc hook: address, default route and the resolver (/etc/resolv.conf
 # is a link to /tmp/resolv.conf).
 state=/run/muos/network
+# M15: the Ethernet adapter (ether) keeps its own address file
+addr=${MUOS_DHCP_ADDRESS:-$state/address}
 case "${1:-}" in
     deconfig)
         ifconfig "$interface" 0.0.0.0
-        rm -f "$state/address" ;;
+        rm -f "$addr" ;;
     bound|renew)
         ifconfig "$interface" "$ip" netmask "${subnet:-255.255.255.0}" up
         if [ -n "${router:-}" ]; then
@@ -17,7 +19,7 @@ case "${1:-}" in
         if [ -n "${dns:-}" ]; then
             for d in $dns; do echo "nameserver $d"; done > /tmp/resolv.conf.tmp && mv /tmp/resolv.conf.tmp /tmp/resolv.conf
         fi
-        printf '%s\n' "$ip" > "$state/address.tmp" && mv "$state/address.tmp" "$state/address"
+        printf '%s\n' "$ip" > "$addr.tmp" && mv "$addr.tmp" "$addr"
         # M4d: the clock (rate-limited, detached from udhcpc).
         (setsid /usr/libexec/muos-clock sync < /dev/null > /dev/null 2>&1 &) ;;
 esac

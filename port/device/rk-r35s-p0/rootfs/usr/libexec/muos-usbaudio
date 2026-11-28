@@ -1,0 +1,56 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# M15: USB audio (headphones, headsets, USB-C earbuds, sound cards), after
+# MustardOS internal script/device/usbaudio.sh, but event-driven: udev
+# (91-muos-usb-audio.rules) runs it when a USB sound card comes or goes
+# instead of a loop polling /proc/asound every 0.3 s. Uses upstream's
+# helpers (GPL-3, called at run time): mux/audio_sink.sh (list, set,
+# set-builtin) and var/audio.sh SAVE_SINK_VOLUME (per-sink volume).
+# muos-volumed is restarted on a switch: it holds the default sink's node.
+#   muos-usbaudio add|remove   (udev, detached)
+# Log: /run/muos/usbaudio.log
+case "${1:-}" in add | remove) ;; *) exit 2 ;; esac
+if [ -z "${MUOS_USBAUDIO_DETACHED:-}" ]; then
+    MUOS_USBAUDIO_DETACHED=1 setsid "$0" "$1" < /dev/null >> /run/muos/usbaudio.log 2>&1 &
+    exit 0
+fi
+export PIPEWIRE_RUNTIME_DIR=/run XDG_RUNTIME_DIR=/run
+# shellcheck disable=SC1091
+. /opt/muos/script/var/audio.sh
+sink=/opt/muos/script/mux/audio_sink.sh sinks=/run/muos/audio_sinks
+say() { echo "$(cut -d' ' -f1 /proc/uptime) usbaudio: $*"; }
+exec 9> /run/muos/usbaudio.lock
+flock -w 30 9 || exit 1
+pidof pipewire > /dev/null || { say "$1: no PipeWire (the menu sets up audio at start)"; exit 0; }
+usb_card() { awk -F' - ' '/USB-Audio/ { sub(/[ \t]+$/, "", $2); print $2; exit }' /proc/asound/cards 2>/dev/null; }
+usb_sink_index() {
+    n=$(usb_card)
+    if [ -n "$n" ]; then
+        i=$(awk -v n="$n" 'index($0, n) > 0 { print NR - 1; exit }' "$sinks" 2>/dev/null)
+        [ -n "$i" ] && { printf '%s' "$i"; return 0; }
+    fi
+    awk 'tolower($0) ~ /usb|headset|earbud|earphone/ { print NR - 1; exit }' "$sinks" 2>/dev/null
+}
+case $1 in
+add)
+    i='' t=0
+    while [ "$t" -lt 20 ]; do # PipeWire needs a moment to register the card
+        "$sink" list > /dev/null 2>&1
+        i=$(usb_sink_index); [ -n "$i" ] && break
+        t=$((t + 1)); sleep 0.5
+    done
+    [ -n "$i" ] || { say "add: no USB sink ($(usb_card))"; exit 1; }
+    SAVE_SINK_VOLUME
+    "$sink" set "$i" > /dev/null 2>&1
+    SET_VAR "config" "settings/general/audiosink" "$i"
+    /usr/libexec/muos-volumed stop > /dev/null 2>&1
+    say "add: USB sink $i ($(sed -n "$((i + 1))p" "$sinks"))" ;;
+remove)
+    grep -q USB-Audio /proc/asound/cards 2>/dev/null && { say "remove: another USB card is still there"; exit 0; }
+    SAVE_SINK_VOLUME
+    "$sink" set-builtin > /dev/null 2>&1
+    "$sink" list > /dev/null 2>&1
+    SET_VAR "config" "settings/general/audiosink" "0"
+    /usr/libexec/muos-volumed stop > /dev/null 2>&1
+    say "remove: back to the built-in output" ;;
+esac

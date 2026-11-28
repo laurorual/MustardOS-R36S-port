@@ -1,0 +1,2 @@
+# M15: a USB sound card (headphones, headset, USB-C earbuds) comes or goes
+ACTION=="add|remove", SUBSYSTEM=="sound", KERNEL=="card[0-9]*", DEVPATH=="*/usb*", RUN+="/usr/libexec/muos-usbaudio %E{ACTION}"
