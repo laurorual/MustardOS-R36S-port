@@ -289,6 +289,17 @@ case "${1:-}" in
         # (busybox cp -n copies nothing from "DIR/."; whole folders merge)
         mkdir -p "$b" && cp -R -n "$s/Machines" "$s/Databases" "$b/" && echo "runtime: blueMSX data seeded"
     fi
+    # M16: game-engine data (PrBoom, ECWolf, Cave Story) into MUOS/bios,
+    # missing files only; Cave Story's folder gets its start entry
+    # (muos-frontend runs bios/nxengine/Doukutsu.exe for it, as upstream's
+    # mu-nxengine.sh).
+    s=/usr/share/muos-r35s/bios-data
+    if [ -d "$s" ] && { [ ! -e "$b/prboom.wad" ] || [ ! -e "$b/ecwolf.pk3" ] || [ ! -e "$b/nxengine/Doukutsu.exe" ]; }; then
+        mkdir -p "$b" && cp -R -n "$s/prboom.wad" "$s/ecwolf.pk3" "$s/nxengine" "$b/" && echo "runtime: engine data seeded"
+    fi
+    if [ -d /mnt/mmc/ROMS/CAVESTORY ] && [ -z "$(ls -A /mnt/mmc/ROMS/CAVESTORY 2>/dev/null)" ]; then
+        : > "/mnt/mmc/ROMS/CAVESTORY/Cave Story.exe"
+    fi
     # game-governor (M3d): M3c seeded schedutil, which idles at the 1008 MHz
     # floor through per-frame bursts (PSX 59.1 fps, missed vsyncs); games
     # now default to performance (muos-governor also pins GPU and DDR).

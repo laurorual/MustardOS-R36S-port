@@ -77,3 +77,28 @@ Ports|external|External - Ports|external|performance
 # M12: PICO-8 carts (.p8, .p8.png) with muOS's default core Picante8
 # (FAKE-08 and the user's own official PICO-8 as the other choices)
 PICO-8|picante8_libretro.so|PICO-8|mu-picante8|schedutil
+# M16 (P1 parity): the systems MustardOS shows by default that had no core
+# here, with upstream's default core; folder names upstream auto-assigns.
+# Game engines: Doom (IWADs from the user; prboom.wad seeded in MUOS/bios),
+# Wolfenstein 3D (the user's data files; ecwolf.pk3 seeded), Cave Story
+# (freeware data seeded, "Cave Story.exe" starts it), Quake/Quake II (the
+# user's pak files).
+DOOM|prboom_libretro.so|Doom|mu-prboom|performance
+WOLF3D|ecwolf_libretro.so|Wolfenstein 3D|mu-ecwolf|schedutil
+CAVESTORY|nxengine_libretro.so|Cave Story|mu-nxengine|schedutil
+QUAKE|tyrquake_libretro.so|Quake|mu-tyrquake|performance
+QUAKE2|vitaquake2_libretro.so|Quake II|mu-vitaquake2|performance
+AMIGA|puae2021_libretro.so|Commodore Amiga|mu-puae 2021|performance
+C64|vice_x64_libretro.so|Commodore C64|mu-vice x64 fast|performance
+ATARIST|hatari_libretro.so|Atari ST-STE-TT-Falcon|mu-hatari|performance
+ATARI800|atari800_libretro.so|Atari 800|mu-atari 800|schedutil
+ATARI5200|a5200_libretro.so|Atari 5200|mu-a5200|schedutil
+AMSTRAD|cap32_libretro.so|Amstrad|mu-cpc gx4000 caprice|schedutil
+PC8000|quasi88_libretro.so|NEC PC-8000 - PC-8800 Series|mu-quasi8800|schedutil
+PC98|np2kai_libretro.so|NEC PC98|mu-neko project ii kai|performance
+SGFX|mednafen_supergrafx_libretro.so|NEC PC Engine SuperGrafx|mu-beetle supergrafx|schedutil
+PCFX|mednafen_pcfx_libretro.so|NEC PC-FX|mu-beetle pc-fx|performance
+NEOGEOCD|neocd_libretro.so|SNK Neo Geo CD|mu-neocd|performance
+VIRTUALBOY|mednafen_vb_libretro.so|Nintendo Virtual Boy|mu-beetle vb|performance
+SUPERVISION|potator_libretro.so|Watara Supervision|mu-potator|schedutil
+GAMEANDWATCH|gw_libretro.so|Handheld Electronic - Game and Watch|mu-handheld electronic|schedutil

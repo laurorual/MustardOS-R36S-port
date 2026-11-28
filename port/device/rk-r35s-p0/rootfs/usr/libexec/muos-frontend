@@ -242,6 +242,13 @@ launch_content() {
         fi
         say "scummvm content $content"
     fi
+    # M16: Cave Story, as upstream's mu-nxengine.sh: whatever entry of the
+    # folder was picked, the core runs the freeware data in MUOS/bios
+    # (S91 seeds it and the folder's "Cave Story.exe" entry)
+    if [ "$core" = nxengine_libretro.so ]; then
+        content=/mnt/mmc/MUOS/bios/nxengine/Doukutsu.exe
+        [ -f "$content" ] || { say "no Cave Story data in MUOS/bios/nxengine"; return 1; }
+    fi
     foreground muxretro
     # T2 hook: /run/muos/perf-capture arms muxretro's own frame-time capture
     # (writes /run/muos/storage/pickles/performance.csv periodically).

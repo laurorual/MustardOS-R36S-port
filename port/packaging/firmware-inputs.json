@@ -17413,6 +17413,139 @@
    "mode": "755",
    "sha256": "422c760fa9ff2e705eca43376aff4a99a6ef9840db0bdac59ede190db85e2736",
    "origin": "build/m15/frotz/out/dfrotz"
+  },
+  {
+   "path": "/opt/muos/share/core/prboom_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "b4001f8fb221cdb4dafc246c8e420e1f30ccb91d6b2edd910659e0a875099461",
+   "origin": "build/m3c/cores/out/prboom_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/ecwolf_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "40f5b09d4ea3c10ce04153bd6f28841929a7e0e28231da26f24568d87740e762",
+   "origin": "build/m3c/cores/out/ecwolf_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/nxengine_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "884739c2025f864f0d642cba8342480cabfefaa1ca347868782e1d3f72c7e3d1",
+   "origin": "build/m3c/cores/out/nxengine_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/tyrquake_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "1b7dfd423d63e47cb546fded03642ea86c6d126fff5b9ac6789967e017e81881",
+   "origin": "build/m3c/cores/out/tyrquake_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/vitaquake2_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "3f5c27106577c6e2fe2afaaee7eceba8ff61e90945c0b4b7d6fb22aca724b6d5",
+   "origin": "build/m3c/cores/out/vitaquake2_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/atari800_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "85fd996e3e0f7ac31101c9d00876d18e3125b562842a025f73f25691e2b670a9",
+   "origin": "build/m3c/cores/out/atari800_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/a5200_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "8a49f5a8cfa3c73f9290ee7d6ee9e37aa12aaec39ad5b9cd3fc9dd1d73beb539",
+   "origin": "build/m3c/cores/out/a5200_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/cap32_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "81906b9b15e11d9dd2b909be48c125a4605371e3d828b32c5a67e7b4017edbc6",
+   "origin": "build/m3c/cores/out/cap32_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/quasi88_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "4ae1cbe2092549067a44c9f5d44aad61eccd210b501b9f4171711a0a9717b4e8",
+   "origin": "build/m3c/cores/out/quasi88_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/mednafen_supergrafx_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "3ceec64b4f37a4b4cbcb6d5be08ce6b63ab76054834b7aa9962dc6d26b7883b8",
+   "origin": "build/m3c/cores/out/mednafen_supergrafx_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/mednafen_pcfx_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "76b660461e3b18c2bc1fe282a347789872783a4658bc080085318a1d395b1cf3",
+   "origin": "build/m3c/cores/out/mednafen_pcfx_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/mednafen_vb_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "bc01b6fecf1cfbf9106e95e965564237d5d6314042228caae3fc36cf27e4d6b3",
+   "origin": "build/m3c/cores/out/mednafen_vb_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/potator_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "e17cbf61f5dd39a82969afcbc129d7ee72a19d2f8b19fb2346fa4ba53652e5f9",
+   "origin": "build/m3c/cores/out/potator_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/gw_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "b0b6e4bb7cd86cbc90a79d4e1fa2803d36ea6204d0012b829d593b527f5935ff",
+   "origin": "build/m3c/cores/out/gw_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/vice_x64_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "3e378e323ad647387dc16f284e06f200f9b2bec771e11fe46a8989b64787924b",
+   "origin": "build/m3c/cores/out/vice_x64_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/hatari_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "6dd19c06eafe42d33fce313dc9d23c515d14844d1ff48dc2091be736151c03d3",
+   "origin": "build/m3c/cores/out/hatari_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/neocd_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "189e703bb22c3c9c821ec2f5d6f3d1900d24bc30320f1c047fd9411b5e115991",
+   "origin": "build/m3c/cores/out/neocd_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/np2kai_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "bd0558847c1a517a6e49dfd2ced4a6de78ac9cce829c085218ce6396efdd4433",
+   "origin": "build/m3c/cores/out/np2kai_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/puae2021_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "af4e96ffece92e235014a0dabc60c1d0e12a49c9d6baeb030324236ae352d68a",
+   "origin": "build/m3c/cores/out/puae2021_libretro.so"
   }
  ],
  "remove": [

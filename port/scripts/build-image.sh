@@ -84,6 +84,16 @@ stage_overlay() { # the port rootfs with its init-script symlinks resolved
     printf '%s\n' "$bl" | while read -r _ f; do
         install -D -m 0644 "$bm/$f" "$m3a/overlay.tmp/usr/share/muos-r35s/bluemsx/$f"
     done
+    # M16: game-engine data from upstream's init/MUOS/bios (S91 seeds it):
+    # prboom.wad (PrBoom, GPL-2.0), ecwolf.pk3 (ECWolf, GPL-2.0) and the
+    # Cave Story freeware data for NXEngine (upstream downloads the same
+    # files from libretro on the first start). File list hash-checked.
+    bl=$(cd "$bm" && find prboom.wad ecwolf.pk3 nxengine -type f -print0 | sort -z | xargs -0 sha256sum)
+    [ "$(printf '%s\n' "$bl" | sha256sum | cut -d' ' -f1)" = 5706a432ea8de176a5576d35b0b9db7e60be8467e8f6d53fd160f612dd8fadf7 ] ||
+        { echo "stage_overlay: engine data list changed" >&2; return 1; }
+    printf '%s\n' "$bl" | while read -r _ f; do
+        install -D -m 0644 "$bm/$f" "$m3a/overlay.tmp/usr/share/muos-r35s/bios-data/$f"
+    done
     # M14: the port's own tasks win over upstream's (its Restore Tasks
     # replace upstream ones of the same name, which the exclude list drops)
     cp -a -L --reflink=auto "$repo/port/device/rk-r35s-p0/rootfs/opt/muos/share/task/." "$m3a/overlay.tmp/opt/muos/share/task/"

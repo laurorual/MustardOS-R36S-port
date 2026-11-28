@@ -56,6 +56,36 @@ gambatte https://github.com/libretro/gambatte-libretro 77f2567d718b8973d02caa2da
 fceumm https://github.com/libretro/libretro-fceumm ac0d00a7fc01166f84c7bac01d1084ebfd2b865e ffe8948ad138dc11fb523c05fe678b2e3c0b2b25bcde2f78fd82743ca433efd3 fceumm_libretro.so GPL-2.0
 picante8 https://github.com/MustardOS/picante8 86236842fd65500544fba0cf705ca35a379604d3 abf47ac1f82c1802f305ed540b871a063bb148ecf05892cbdd24596d8dadd054 picante8_libretro.so GPL-3.0
 fake08 https://github.com/jtothebell/fake-08 814991a2571ad3970e386cef48f3b148aa1c27b9 120cd07b26c8e7264bac4973360314cde2672e6b862b4d4a0050eceb452a024c platform/libretro/fake08_libretro.so MIT
+prboom https://github.com/libretro/libretro-prboom ab781e69a8bdb1e8b086df960b09a786f69850f1 5ea3a3bcdf85399e8abfcda80173669440bd062c7d31e38e30af93a3951265e7 prboom_libretro.so GPL-2.0
+ecwolf https://github.com/libretro/ecwolf 0cccd9a85d7ffa33fb695691a8a5db246606518c 9f182ad889048b38d67b3e5052e50cc824a779c2c270592eaf6f5b0ab3d8e0f9 src/libretro/ecwolf_libretro.so GPL-2.0
+nxengine https://github.com/libretro/nxengine-libretro fd1c0686f8b4c0aea9b5addbc077e3ad7da23bb7 66b972e8b33efe28df5534b09fc2af981ce44c973273916806332f3b52e1af93 nxengine_libretro.so GPL-3.0
+tyrquake https://github.com/libretro/tyrquake 67db338ff4d27fdbcead61d4e54938d758ae62cb 5e4ad009c94f300b278bfee91f6c89d59192b73f24a08779d9b13251a60e9ea6 tyrquake_libretro.so GPL-2.0
+vitaquake2 https://github.com/libretro/vitaquake2 4b333fe18e8816974f04432af01f87654ae16e21 453fcb0ec0abbec7a4217ab5b72db1ee7f496c7f411c339d74d51b4263a37258 vitaquake2_libretro.so GPL-2.0
+atari800 https://github.com/libretro/libretro-atari800 87ed799f7c7f4366f4253169a1cddc7efb9ab80d 29a621a15bc891328107931efbc75cf0045a8ce68a00e0d59799caf5b920fabc atari800_libretro.so GPL-2.0
+a5200 https://github.com/libretro/a5200 40c6f2f1ad4a3145b328d5baaf010fae6c7e752b 45b91741278cc44ac48fbcaff1c6c2e99d25820194d4861955c958eb2f483978 a5200_libretro.so GPL-2.0
+cap32 https://github.com/libretro/libretro-cap32 06ad0da5d003ab8f2359300ebce4cf31d4c55b6e 4edcbba3af2f60999036603d56f3473424d1d4da6d0076d8a0267820db0adf51 cap32_libretro.so GPL-2.0
+quasi88 https://github.com/libretro/quasi88-libretro 94ff9bbd03090699749e2098bb0d1c281ac4ea06 2910265b9bb5cfebb5abc8b930d65879f8ace8703ba6c693ce19beab8b344193 quasi88_libretro.so BSD-3-Clause
+supergrafx https://github.com/libretro/beetle-supergrafx-libretro 9c11dcd213a79d57d2c86313971631af801f2cdc e2731975bccd3fa7cba9ae3d42b99258dd42423294e8dda2261781c268a56417 mednafen_supergrafx_libretro.so GPL-2.0
+pcfx https://github.com/libretro/beetle-pcfx-libretro c1650bad5fbdcc3c3ccd45e29e3983e1ccf16cff 31398f244c64c6a839e196623a1b11cefa0773266344bdb3d46c4499f6ea9596 mednafen_pcfx_libretro.so GPL-2.0
+vb https://github.com/libretro/beetle-vb-libretro d5ae54c8e23b573a3b34e888b2d48a588027e92c d773f01c522874d33ea622ad88ba1e3d07fb39d811fcf0f09baa2b0739159d42 mednafen_vb_libretro.so GPL-2.0
+potator https://github.com/libretro/potator 227c5f6f3ce74d32e9002ce24c1420288559a860 b01b155ac973452da85773c27929dacb31cac0ddb1103ab74be65b41c5a4b5f3 platform/libretro/potator_libretro.so Unlicense
+gw https://github.com/libretro/gw-libretro 91d599b951e7bfe7e040347f58667cba20074adc cc07377d2ffda0ce71cd5ba21382346982986b445d175440b5cce3e15564f942 gw_libretro.so Zlib
+vice_x64 https://github.com/libretro/vice-libretro 9dba3735d988a857a596cabcc0281ad20bcc90e4 68b7a3f996de1dc741be8402a6b6e0f140564186a94d57e4ec39da41b42c43a1 vice_x64_libretro.so GPL-2.0
+hatari https://github.com/libretro/hatari 12166de654c35a8af31abd80de1365910ba80ec8 619c7a8433e665cd7942cad3e0dc1d2048c2c8999b533ccc5287a73b3bb0b85c b/src/hatari_libretro.so GPL-2.0
+neocd https://github.com/libretro/neocd_libretro b1e04c738cb48a1dae0574b8877f6a116d270ca1 9111c20a2a8a2829564c65693cfa54d5f65358495d3ded6c3a9871e845391462 neocd_libretro.so LGPL-3.0
+np2kai https://github.com/AZO234/NP2kai 5939e0c6d5985c4c08fc70f289a83290e5d3e6f7 e4644079a51c61faf7e1777c8a00e7a643f85a3142a12e9873613ff9b7395a0f sdl/np2kai_libretro.so MIT
+puae2021 https://github.com/libretro/libretro-uae 5dbac2bf90b2dddf9d3f8d5b2ccad0651f798c1d 48dcceda769f4c626da68ad65a59d314bb832e69fb376385ed7a3f76a523475d puae2021_libretro.so GPL-2.0
+tic80 https://github.com/nesbox/TIC-80 3fa64c3afb4a666e95f61dc77b8b55fd722ba118 - b/lib/tic80_libretro.so MIT
+ardens https://github.com/tiberiusbrown/ardens 0af7b20e99fc98352c3f2eab8d76a50cbf6613d2 - b/ardens_libretro.so MIT
+vircon32 https://github.com/vircon32/vircon32-libretro 8b4ff35efb0f3a4c2599fa85ec0e588713f83182 - vircon32_libretro.so BSD-3-Clause
+chailove https://github.com/libretro/libretro-chailove d5cd5c8d27bb83e339fc3c68e7a70d44e6d85cdd - chailove_libretro.so MIT
+mgba https://github.com/libretro/mgba 7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6 - mgba_libretro.so MPL-2.0
+genesis_plus_gx https://github.com/libretro/Genesis-Plus-GX 51348f65738b0c75f4b8b4488fbc67645e3769af - genesis_plus_gx_libretro.so non-commercial(gpgx)
+snes9x https://github.com/libretro/snes9x 204ea1c0b851f960cbf223075eb1c25641cb483c - libretro/snes9x_libretro.so non-commercial(snes9x)
+nestopia https://github.com/libretro/nestopia 349bc90ce4963b73120104590b3d6d893c9df8ce - libretro/nestopia_libretro.so GPL-2.0
+mesen https://github.com/libretro/Mesen db07fcfce64cb09e95b4c61bff39d94c457eeddb - Libretro/mesen_libretro.so GPL-3.0
+swanstation https://github.com/libretro/swanstation 631f0fb31b809e0f889d7c551fe695788e39c1d3 - b/swanstation_libretro.so GPL-3.0
+gearboy https://github.com/drhelius/Gearboy d931cc2af9e66bc96c14c06789d129d8cec61367 - platforms/libretro/gearboy_libretro.so GPL-3.0
 EOF
 }
 # make invocation per core (inside the container, in the source dir)
@@ -103,6 +133,26 @@ make_cmd() {
         # second libretro core)
         picante8) echo 'make -j8 platform=unix' ;;
         fake08) echo 'make -j8 -C platform/libretro platform=unix' ;;
+        # M16: the systems MustardOS shows by default that had no core here
+        prboom|nxengine|tyrquake|atari800|a5200|cap32|quasi88|supergrafx|pcfx|vb|gw|neocd) echo 'make -j8 platform=unix' ;;
+        ecwolf) echo 'make -j8 -C src/libretro platform=unix' ;;
+        vitaquake2) echo 'make -j8 platform=rockchip' ;; # GLES (unix = desktop GL)
+        potator) echo 'make -j8 -C platform/libretro platform=unix' ;;
+        vice_x64) echo 'make -j8 platform=unix EMUTYPE=x64' ;;
+        np2kai) echo 'make -j8 -C sdl -f Makefile.libretro platform=unix NP2KAI_VERSION=5939e0c NP2KAI_HASH=5939e0c' ;;
+        # libretro's own CI flags (.gitlab-ci-libretro.yml); zlib and capsimage from the system/off (no network)
+        hatari) echo 'mkdir -p b && (cd b && $sdk/bin/cmake .. -DCMAKE_TOOLCHAIN_FILE=$sdk/share/buildroot/toolchainfile.cmake -DCMAKE_BUILD_TYPE=Release -DENABLE_LIBRETRO=ON -DENABLE_HATARI=OFF -DENABLE_TOOLS=OFF -DENABLE_STATIC_ZLIB=OFF -DENABLE_STATIC_CAPSIMAGE=OFF -DCMAKE_DISABLE_FIND_PACKAGE_Udev=ON -DENABLE_TRACING=OFF && make -j8 hatari_libretro)' ;;
+        puae2021) echo 'make -j8 platform=unix TARGET_NAME=puae2021' ;;
+        # M16 batch 2: fantasy consoles and the alternative cores
+        tic80) echo 'mkdir -p b && (cd b && $sdk/bin/cmake .. -DCMAKE_TOOLCHAIN_FILE=$sdk/share/buildroot/toolchainfile.cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_LIBRETRO=ON -DBUILD_PLAYER=OFF -DBUILD_SDL=OFF -DBUILD_SOKOL=OFF -DBUILD_DEMO_CARTS=OFF -DBUILD_TOOLS=OFF -DBUILD_WITH_MRUBY=OFF -DBUILD_STATIC=ON && make -j8 tic80_libretro)' ;;
+        ardens) echo 'mkdir -p b && (cd b && $sdk/bin/cmake .. -DCMAKE_TOOLCHAIN_FILE=$sdk/share/buildroot/toolchainfile.cmake -DCMAKE_BUILD_TYPE=Release -DARDENS_LIBRETRO=ON -DARDENS_PLAYER=OFF -DARDENS_DEBUGGER=OFF -DARDENS_WEB_JS=OFF && make -j8 ardens_libretro)' ;;
+        vircon32) echo 'make -j8 platform=unix-armv8 GLES=1' ;;
+        chailove|mgba|mesen) echo 'make -j8 platform=unix' ;;
+        genesis_plus_gx) echo 'make -j8 -f Makefile.libretro platform=unix' ;;
+        snes9x) echo 'make -j8 -C libretro platform=unix' ;;
+        nestopia) echo 'make -j8 -C libretro platform=unix' ;;
+        swanstation) echo 'mkdir -p b && (cd b && $sdk/bin/cmake .. -DCMAKE_TOOLCHAIN_FILE=$sdk/share/buildroot/toolchainfile.cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_LIBRETRO_CORE=ON && make -j8 swanstation_libretro)' ;;
+        gearboy) echo 'make -j8 -C platforms/libretro platform=unix' ;;
     esac
 }
 # T1: every undefined dynamic symbol must be defined by the target's libc,

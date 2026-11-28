@@ -64,6 +64,9 @@ the bundle), patches in `port/patches/cores`.
 | prosystem | libretro/prosystem-libretro `8a880142` | GPL-2.0 | open |
 | handy | libretro/libretro-handy `bc55d462` | Zlib | open |
 | pce_fast, ngp, wswan | libretro/beetle-* `2de1ce1c`, `a50d5ac2`, `4b012958` | GPL-2.0 | open |
+| prboom, ecwolf, nxengine, tyrquake, vitaquake2, atari800, a5200, cap32, supergrafx, pcfx, vb, vice_x64, hatari, puae2021 (M16) | pinned in `build-cores.sh` | GPL-2.0 (nxengine GPL-3.0) | open |
+| quasi88 (BSD-3-Clause), potator (Unlicense), gw (Zlib), neocd (LGPL-3.0), np2kai (MIT) (M16) | pinned in `build-cores.sh` (np2kai with `port/patches/cores/np2kai`) | as listed | open |
+| PrBoom `prboom.wad`, ECWolf `ecwolf.pk3`, Cave Story data (M16) | internal `550cc58f` init/MUOS/bios (hash-checked in `build-image.sh`) | GPL-2.0 (the two engine files); Cave Story: freeware by Studio Pixel, redistributed as by libretro and MustardOS | open (engine files); community practice (Cave Story) |
 | bluemsx | libretro/blueMSX-libretro `e3086eb5` | GPL-2.0 | open |
 | gearcoleco, gearsystem | drhelius `8e866783`, `4b3b1b26` | GPL-3.0 | open |
 | pokemini | libretro/PokeMini `132111b7` | GPL-3.0 | open |
