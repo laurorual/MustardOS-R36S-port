@@ -98,3 +98,10 @@ Mount USB External Storage	बाहरी USB स्टोरेज माउ�
 Eject USB External Storage	बाहरी USB स्टोरेज निकालें
 Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb	USB पोर्ट से जुड़े USB स्टोरेज (exFAT, FAT32 या ext4) को /mnt/usb पर माउंट करता है
 Eject the USB storage before you unplug it	USB स्टोरेज को अनप्लग करने से पहले निकालता है
+Extras	अतिरिक्त
+Install vTree Gold	vTree Gold इंस्टॉल करें
+Install 2048 Plus	2048 Plus इंस्टॉल करें
+Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.	इस MustardOS ऐप को कार्ड पर डाउनलोड करता है (Wi-Fi चाहिए)। फिर इसे ऐप्लिकेशन से खोलें।
+Keep Wi-Fi on until it finishes	पूरा होने तक Wi-Fi चालू रखें
+Could not be installed	इंस्टॉल नहीं हो सका
+Installed: open it from Applications	इंस्टॉल हो गया: ऐप्लिकेशन से खोलें

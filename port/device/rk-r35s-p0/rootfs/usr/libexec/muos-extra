@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# M17 (decisions 55-56): upstream applications and external emulators that
+# MustardOS keeps as folders of its internal repository (vTree Gold, 2048
+# Plus, mReader, OpenBOR, XRoar, ...), installed on p3 from MustardOS's own
+# GitHub at the port's pinned internal commit: the user downloads them from
+# MustardOS, the port does not redistribute them (as Core Management and
+# PortMaster). Every file is checked against the pinned tree: its git blob
+# id (sha1 of "blob SIZE\0" + content) and size.
+#   muos-extra list                  NAME  installed|missing
+#   muos-extra install NAME          "progress N M" lines, then installed
+#   muos-extra remove NAME
+#   muos-extra status NAME
+# Catalogue: /usr/share/muos-r35s/extras.txt  NAME|PATH|TREE|DEST
+#   PATH  the folder in MustardOS/internal, TREE its git tree id at the pin,
+#   DEST  where it goes, relative to /userdata/MUOS
+import hashlib, json, os, shutil, sys, urllib.parse, urllib.request
+
+REPO = 'MustardOS/internal'
+COMMIT = '550cc58f9cd3449a17f53ca55efcdc6c473b5a89'
+CATALOGUE = '/usr/share/muos-r35s/extras.txt'
+ROOT = '/userdata/MUOS'
+UA = {'User-Agent': 'muos-r35s-port-extra'}
+
+
+def catalogue():
+    out = {}
+    with open(CATALOGUE, encoding='utf-8') as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            name, path, tree, dest = line.split('|')
+            out[name] = (path, tree, dest)
+    return out
+
+
+def get(url, timeout=60):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+        return r.read()
+
+
+def marker(dest):
+    return os.path.join(ROOT, dest, '.muos-extra')
+
+
+def installed(tree, dest):
+    try:
+        with open(marker(dest)) as f:
+            return f.read().strip() == tree
+    except OSError:
+        return False
+
+
+def install(name):
+    path, tree, dest = catalogue()[name]
+    if installed(tree, dest):
+        print('progress 1 1', flush=True)
+        return 0
+    listing = json.loads(get(f'https://api.github.com/repos/{REPO}/git/trees/{tree}?recursive=1'))
+    if listing.get('sha') != tree or listing.get('truncated'):
+        sys.exit('muos-extra: unexpected tree listing')
+    files = [e for e in listing['tree'] if e['type'] == 'blob']
+    links = [e for e in listing['tree'] if e['type'] == 'blob' and e['mode'] == '120000']
+    total = len(files)
+    target = os.path.join(ROOT, dest)
+    work = target + '.part'
+    shutil.rmtree(work, ignore_errors=True)
+    os.makedirs(work, exist_ok=True)
+    for n, e in enumerate(files, 1):
+        rel = e['path']
+        url = 'https://raw.githubusercontent.com/{}/{}/{}'.format(
+            REPO, COMMIT, urllib.parse.quote(f'{path}/{rel}'))
+        data = get(url, timeout=120)
+        blob = data  # a symbolic link's blob is its target path
+        if len(blob) != e.get('size', len(blob)) or \
+                hashlib.sha1(b'blob %d\0' % len(blob) + blob).hexdigest() != e['sha']:
+            shutil.rmtree(work, ignore_errors=True)
+            sys.exit(f'muos-extra: {rel}: does not match the pinned tree')
+        out = os.path.join(work, rel)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        if e['mode'] == '120000':
+            try:
+                os.symlink(blob.decode(), out)
+            except OSError:  # exFAT/FAT32: a copy of the target later
+                with open(out + '.muos-link', 'wb') as f:
+                    f.write(blob)
+        else:
+            with open(out, 'wb') as f:
+                f.write(blob)
+            if e['mode'] == '100755':
+                os.chmod(out, 0o755)
+        print(f'progress {n} {total}', flush=True)
+    # links that could not be made (exFAT/FAT32): copy what they point at
+    for e in links:
+        stub = os.path.join(work, e['path']) + '.muos-link'
+        if os.path.exists(stub):
+            with open(stub) as f:
+                tgt = os.path.normpath(os.path.join(os.path.dirname(e['path']), f.read()))
+            src = os.path.join(work, tgt)
+            if os.path.isfile(src):
+                shutil.copy2(src, os.path.join(work, e['path']))
+            os.unlink(stub)
+    with open(os.path.join(work, '.muos-extra'), 'w') as f:
+        f.write(tree + '\n')
+    shutil.rmtree(target, ignore_errors=True)
+    os.rename(work, target)
+    os.sync()
+    return 0
+
+
+def main():
+    a = sys.argv[1:]
+    if a == ['list']:
+        for name, (_, tree, dest) in catalogue().items():
+            print(name, 'installed' if installed(tree, dest) else 'missing')
+        return 0
+    if len(a) == 2 and a[0] in ('install', 'remove', 'status'):
+        cat = catalogue()
+        if a[1] not in cat:
+            sys.exit(f'muos-extra: no extra named {a[1]}')
+        _, tree, dest = cat[a[1]]
+        if a[0] == 'install':
+            return install(a[1])
+        if a[0] == 'remove':
+            shutil.rmtree(os.path.join(ROOT, dest), ignore_errors=True)
+            os.sync()
+            return 0
+        print('installed' if installed(tree, dest) else 'missing')
+        return 0
+    sys.exit('usage: muos-extra list | install|remove|status NAME')
+
+
+if __name__ == '__main__':
+    sys.exit(main())

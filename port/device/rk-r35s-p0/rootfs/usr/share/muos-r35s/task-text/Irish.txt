@@ -98,3 +98,10 @@ Mount USB External Storage	Feistigh stóras USB seachtrach
 Eject USB External Storage	Díchuir stóras USB seachtrach
 Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb	Feistíonn sé an stóras USB sa phort USB (exFAT, FAT32 nó ext4) ag /mnt/usb
 Eject the USB storage before you unplug it	Díchuireann sé an stóras USB sula mbaineann tú amach é
+Extras	Breiseáin
+Install vTree Gold	Suiteáil vTree Gold
+Install 2048 Plus	Suiteáil 2048 Plus
+Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.	Íoslódálann sé an feidhmchlár MustardOS seo chuig an gcárta (teastaíonn Wi-Fi). Ansin oscail é ó Feidhmchláir.
+Keep Wi-Fi on until it finishes	Coinnigh an Wi-Fi ar siúl go dtí go gcríochnaíonn sé
+Could not be installed	Níorbh fhéidir é a shuiteáil
+Installed: open it from Applications	Suiteáilte: oscail é ó Feidhmchláir

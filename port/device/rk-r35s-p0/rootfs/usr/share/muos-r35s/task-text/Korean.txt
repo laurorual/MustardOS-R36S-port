@@ -98,3 +98,10 @@ Mount USB External Storage	외부 USB 저장소 마운트
 Eject USB External Storage	외부 USB 저장소 꺼내기
 Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb	USB 포트에 연결된 USB 저장소(exFAT, FAT32, ext4)를 /mnt/usb에 마운트합니다
 Eject the USB storage before you unplug it	분리하기 전에 USB 저장소를 꺼냅니다
+Extras	추가 항목
+Install vTree Gold	vTree Gold 설치
+Install 2048 Plus	2048 Plus 설치
+Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.	이 MustardOS 앱을 카드에 다운로드합니다(Wi-Fi 필요). 그런 다음 응용 프로그램에서 여세요.
+Keep Wi-Fi on until it finishes	끝날 때까지 Wi-Fi를 켜 두세요
+Could not be installed	설치할 수 없습니다
+Installed: open it from Applications	설치됨: 응용 프로그램에서 여세요

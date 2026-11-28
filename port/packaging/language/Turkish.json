@@ -101,6 +101,13 @@
     "Mount USB External Storage": "Harici USB depolamayı bağla",
     "Eject USB External Storage": "Harici USB depolamayı çıkar",
     "Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb": "USB bağlantı noktasındaki USB depolamayı (exFAT, FAT32 veya ext4) /mnt/usb konumuna bağlar",
-    "Eject the USB storage before you unplug it": "USB depolamayı çıkarmadan önce güvenle çıkarır"
+    "Eject the USB storage before you unplug it": "USB depolamayı çıkarmadan önce güvenle çıkarır",
+    "Extras": "Ekstralar",
+    "Install vTree Gold": "vTree Gold'u yükle",
+    "Install 2048 Plus": "2048 Plus'ı yükle",
+    "Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.": "Bu MustardOS uygulamasını karta indirir (Wi-Fi gerekir). Ardından Uygulamalar'dan açın.",
+    "Keep Wi-Fi on until it finishes": "Bitene kadar Wi-Fi'yi açık tutun",
+    "Could not be installed": "Yüklenemedi",
+    "Installed: open it from Applications": "Yüklendi: Uygulamalar'dan açın"
   }
 }

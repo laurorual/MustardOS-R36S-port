@@ -101,6 +101,13 @@
     "Mount USB External Storage": "Монтиране на външно USB хранилище",
     "Eject USB External Storage": "Изваждане на външно USB хранилище",
     "Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb": "Монтира USB хранилището в USB порта (exFAT, FAT32 или ext4) в /mnt/usb",
-    "Eject the USB storage before you unplug it": "Изважда USB хранилището, преди да го изключите"
+    "Eject the USB storage before you unplug it": "Изважда USB хранилището, преди да го изключите",
+    "Extras": "Допълнения",
+    "Install vTree Gold": "Инсталиране на vTree Gold",
+    "Install 2048 Plus": "Инсталиране на 2048 Plus",
+    "Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.": "Изтегля това приложение на MustardOS на картата (нужен е Wi-Fi). След това го отворете от Приложения.",
+    "Keep Wi-Fi on until it finishes": "Дръжте Wi-Fi включен до края",
+    "Could not be installed": "Не можа да се инсталира",
+    "Installed: open it from Applications": "Инсталирано: отворете от Приложения"
   }
 }

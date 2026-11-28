@@ -101,6 +101,13 @@
     "Mount USB External Storage": "Externe USB-opslag koppelen",
     "Eject USB External Storage": "Externe USB-opslag uitwerpen",
     "Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb": "Koppelt de USB-opslag aan de USB-poort (exFAT, FAT32 of ext4) aan /mnt/usb",
-    "Eject the USB storage before you unplug it": "Werpt de USB-opslag uit voordat je hem loskoppelt"
+    "Eject the USB storage before you unplug it": "Werpt de USB-opslag uit voordat je hem loskoppelt",
+    "Extras": "Extra's",
+    "Install vTree Gold": "vTree Gold installeren",
+    "Install 2048 Plus": "2048 Plus installeren",
+    "Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.": "Downloadt deze MustardOS-app naar de kaart (wifi nodig). Open hem daarna via Applicaties.",
+    "Keep Wi-Fi on until it finishes": "Laat wifi aan tot het klaar is",
+    "Could not be installed": "Kon niet worden geïnstalleerd",
+    "Installed: open it from Applications": "Geïnstalleerd: open via Applicaties"
   }
 }

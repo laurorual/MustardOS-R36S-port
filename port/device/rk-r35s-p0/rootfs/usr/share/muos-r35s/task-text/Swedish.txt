@@ -98,3 +98,10 @@ Mount USB External Storage	Montera extern USB-lagring
 Eject USB External Storage	Mata ut extern USB-lagring
 Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb	Monterar USB-lagringen i USB-porten (exFAT, FAT32 eller ext4) på /mnt/usb
 Eject the USB storage before you unplug it	Matar ut USB-lagringen innan du kopplar ur den
+Extras	Extra
+Install vTree Gold	Installera vTree Gold
+Install 2048 Plus	Installera 2048 Plus
+Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.	Laddar ner den här MustardOS-appen till kortet (kräver Wi-Fi). Öppna den sedan från Program.
+Keep Wi-Fi on until it finishes	Håll Wi-Fi på tills det är klart
+Could not be installed	Kunde inte installeras
+Installed: open it from Applications	Installerat: öppna från Program

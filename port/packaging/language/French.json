@@ -101,6 +101,13 @@
     "Mount USB External Storage": "Monter le stockage USB externe",
     "Eject USB External Storage": "Éjecter le stockage USB externe",
     "Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb": "Monte le stockage USB branché sur le port USB (exFAT, FAT32 ou ext4) dans /mnt/usb",
-    "Eject the USB storage before you unplug it": "Éjecte le stockage USB avant de le débrancher"
+    "Eject the USB storage before you unplug it": "Éjecte le stockage USB avant de le débrancher",
+    "Extras": "Extras",
+    "Install vTree Gold": "Installer vTree Gold",
+    "Install 2048 Plus": "Installer 2048 Plus",
+    "Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.": "Télécharge cette application MustardOS sur la carte (Wi-Fi requis). Ouvrez-la ensuite depuis Applications.",
+    "Keep Wi-Fi on until it finishes": "Gardez le Wi-Fi activé jusqu'à la fin",
+    "Could not be installed": "Installation impossible",
+    "Installed: open it from Applications": "Installé : ouvrez-le depuis Applications"
   }
 }

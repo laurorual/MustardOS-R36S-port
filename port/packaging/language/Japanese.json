@@ -1972,7 +1972,14 @@
     "Mount USB External Storage": "外部 USB ストレージをマウント",
     "Eject USB External Storage": "外部 USB ストレージを取り出す",
     "Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb": "USB ポートの USB ストレージ（exFAT、FAT32、ext4）を /mnt/usb にマウントします",
-    "Eject the USB storage before you unplug it": "抜く前に USB ストレージを取り出します"
+    "Eject the USB storage before you unplug it": "抜く前に USB ストレージを取り出します",
+    "Extras": "エクストラ",
+    "Install vTree Gold": "vTree Gold をインストール",
+    "Install 2048 Plus": "2048 Plus をインストール",
+    "Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.": "この MustardOS アプリをカードにダウンロードします（Wi-Fi が必要）。その後アプリケーションから開きます。",
+    "Keep Wi-Fi on until it finishes": "完了するまで Wi-Fi をオンのままにしてください",
+    "Could not be installed": "インストールできませんでした",
+    "Installed: open it from Applications": "インストール完了：アプリケーションから開けます"
   },
   "muxterm": {
     "Black": "黒",

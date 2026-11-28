@@ -2050,7 +2050,14 @@
     "Mount USB External Storage": "掛載外部 USB 儲存裝置",
     "Eject USB External Storage": "退出外部 USB 儲存裝置",
     "Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb": "將 USB 連接埠上的 USB 儲存裝置（exFAT、FAT32 或 ext4）掛載到 /mnt/usb",
-    "Eject the USB storage before you unplug it": "拔除前先退出 USB 儲存裝置"
+    "Eject the USB storage before you unplug it": "拔除前先退出 USB 儲存裝置",
+    "Extras": "擴充",
+    "Install vTree Gold": "安裝 vTree Gold",
+    "Install 2048 Plus": "安裝 2048 Plus",
+    "Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.": "將此 MustardOS 應用程式下載到記憶卡（需要 Wi-Fi）。然後從應用程式中開啟。",
+    "Keep Wi-Fi on until it finishes": "完成前請保持 Wi-Fi 開啟",
+    "Could not be installed": "無法安裝",
+    "Installed: open it from Applications": "已安裝：從應用程式中開啟"
   },
   "muxterm": {
     "Mustard Terminal": "Mustard 終端"

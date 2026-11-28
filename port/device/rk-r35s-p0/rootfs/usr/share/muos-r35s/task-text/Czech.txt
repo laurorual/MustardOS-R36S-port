@@ -98,3 +98,10 @@ Mount USB External Storage	Připojit externí úložiště USB
 Eject USB External Storage	Vysunout externí úložiště USB
 Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb	Připojí úložiště USB v portu USB (exFAT, FAT32 nebo ext4) do /mnt/usb
 Eject the USB storage before you unplug it	Vysune úložiště USB před jeho odpojením
+Extras	Doplňky
+Install vTree Gold	Nainstalovat vTree Gold
+Install 2048 Plus	Nainstalovat 2048 Plus
+Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.	Stáhne tuto aplikaci MustardOS na kartu (potřebuje Wi-Fi). Pak ji otevřete z Aplikací.
+Keep Wi-Fi on until it finishes	Nechte Wi-Fi zapnuté až do konce
+Could not be installed	Nelze nainstalovat
+Installed: open it from Applications	Nainstalováno: otevřete z Aplikací

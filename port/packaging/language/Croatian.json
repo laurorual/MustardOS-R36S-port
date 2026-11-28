@@ -101,6 +101,13 @@
     "Mount USB External Storage": "Montiraj vanjsku USB pohranu",
     "Eject USB External Storage": "Izbaci vanjsku USB pohranu",
     "Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb": "Montira USB pohranu spojenu na USB priključak (exFAT, FAT32 ili ext4) u /mnt/usb",
-    "Eject the USB storage before you unplug it": "Izbacuje USB pohranu prije odspajanja"
+    "Eject the USB storage before you unplug it": "Izbacuje USB pohranu prije odspajanja",
+    "Extras": "Dodaci",
+    "Install vTree Gold": "Instaliraj vTree Gold",
+    "Install 2048 Plus": "Instaliraj 2048 Plus",
+    "Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.": "Preuzima ovu MustardOS aplikaciju na karticu (treba Wi-Fi). Zatim je otvorite iz Aplikacija.",
+    "Keep Wi-Fi on until it finishes": "Držite Wi-Fi uključen do kraja",
+    "Could not be installed": "Instalacija nije uspjela",
+    "Installed: open it from Applications": "Instalirano: otvorite iz Aplikacija"
   }
 }

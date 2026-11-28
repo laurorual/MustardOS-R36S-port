@@ -82,3 +82,5 @@ d87b103eee17adaf7ae7691e61f21240539a0150eb8b106e011965a7c9b43810  script/mux/mig
 13607f371e0711f855d02b4bc7b19f0ad5a4017ed13e707b1b841f9c686774f5  script/mux/sync.sh
 c1d48b603777f67e59e67b1a68040f0596f26ed4b7b1e29f458f5bd9dda3f577  script/mux/purge.sh
 a02520eb11e43ea06d32d09efdfa1ee0e3b8d18702a4621e5d40943ab9214501  script/var/transfer.sh
+# M17: upstream applications' mux_launch.sh source var/retro.sh (SETUP_APP)
+8dc42818ef8604f5e1b99d842663548b4bb56eba980a64e366d6155fd30dc040  script/var/retro.sh

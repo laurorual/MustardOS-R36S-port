@@ -98,3 +98,10 @@ Mount USB External Storage	Монтирај спољни USB простор
 Eject USB External Storage	Избаци спољни USB простор
 Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb	Монтира USB простор повезан на USB прикључак (exFAT, FAT32 или ext4) у /mnt/usb
 Eject the USB storage before you unplug it	Избацује USB простор пре искључивања
+Extras	Додаци
+Install vTree Gold	Инсталирај vTree Gold
+Install 2048 Plus	Инсталирај 2048 Plus
+Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.	Преузима ову MustardOS апликацију на картицу (потребан је Wi-Fi). Затим је отворите из Апликација.
+Keep Wi-Fi on until it finishes	Држите Wi-Fi укључен до краја
+Could not be installed	Инсталација није успела
+Installed: open it from Applications	Инсталирано: отворите из Апликација

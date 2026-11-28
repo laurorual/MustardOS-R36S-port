@@ -98,3 +98,10 @@ Mount USB External Storage	Gắn bộ nhớ USB ngoài
 Eject USB External Storage	Đẩy bộ nhớ USB ngoài
 Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb	Gắn bộ nhớ USB cắm vào cổng USB (exFAT, FAT32 hoặc ext4) vào /mnt/usb
 Eject the USB storage before you unplug it	Đẩy bộ nhớ USB ra trước khi rút
+Extras	Bổ sung
+Install vTree Gold	Cài đặt vTree Gold
+Install 2048 Plus	Cài đặt 2048 Plus
+Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.	Tải ứng dụng MustardOS này về thẻ (cần Wi-Fi). Sau đó mở nó trong Ứng dụng.
+Keep Wi-Fi on until it finishes	Giữ Wi-Fi bật cho đến khi xong
+Could not be installed	Không thể cài đặt
+Installed: open it from Applications	Đã cài đặt: mở trong Ứng dụng
