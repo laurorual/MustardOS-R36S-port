@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# shellcheck disable=SC2016 # device-side commands in single quotes
+# shellcheck disable=SC2016,SC2015 # device-side commands in single quotes
 # M15 T2 with the console's single USB port (no OTG hub: it draws too much),
 # the user swapping devices by hand while this runs on the host:
 #   1. Wi-Fi dongle out, USB Ethernet adapter (with cable) in: the console

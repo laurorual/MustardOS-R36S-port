@@ -20,15 +20,15 @@ re-prioritised by decision 54 (roadmap.md: P1 parity with MustardOS
 
 ## Device and bench
 
-- **Bench (2026-11-28, v1.1.2 T3):** **test128 in slot 1**, p2 = the
-  developer `test128-m13e` (trial-root T2 passed, written by write-p2;
-  p2-previous = m12f in `MUOS/trial`, the only m12f copy left), p3 ext4 with all the test content
-  (PortMaster with the T2 ports incl. Nonny, Dueling Dragons, Rockdodger,
-  Cosmosmash, Jump'n'Bump; PICO-8 with the user's private official
-  PICO-8, ROMs, T2 states); boot records main = `Image-494d1c3d5ebd` +
-  the undervolt DTB, previous = the stock DTB. original32 (out) holds the
-  public v1.1.2 candidate 2 on exFAT from T3 round 2. Wi-Fi dongle
-  0bda:c820.
+- **Bench (2026-11-28, M14-M17 checkpoint):** **test128 in slot 1**, p2
+  = `test128-m16b` (trial-root T2 `t2-m16.sh` 13/13, written by write-p2;
+  p2-previous = m13e plus the M14-M17 install-rootfs changes, in
+  `MUOS/trial`); p3 as before plus vTree Gold and 2048 Plus (muos-extra),
+  Stella from Core Management, test media in ROMS/MEDIA, Dashboard and
+  Local DNS on. original32 (out) holds the public v1.1.2 candidate 2.
+  Wi-Fi dongle 0bda:c820; the OTG hub does not work on the console (it
+  draws too much): USB devices are tested one at a time
+  (`t2-usb-single-port.sh` waits for the swaps).
 - **Device:** R35S Panel 0 (DT model R36S-V12 2023-08-18 Panel 0), the
   bench card in slot 1 (mmcblk0 by DT alias), slot 2 empty. `user_init` = 0, time
   zone −03. Access, identity and card layout: procedures.md.
@@ -62,10 +62,11 @@ card, bootloader included (procedures.md).
 | (v1.1.0 public, m10a) | on GitHub (release); local files and m10a retired 2026-11-27 | T3 ok 2026-11-26 |
 | (v1.0.0 public, m9k) | on GitHub (release); local files and m9k retired 2026-11-26 (m10a recovery) | T3 ok 2026-11-26 |
 | (v1.0.0-rc2 public) | on GitHub (pre-release); local files deleted 2026-11-26 | T3 ok 2026-11-25 |
+| `dist/firmware/test128-m16b.img.zst` (raw `66027258…`, p2 `a00f50ff…`, `build/m3a/test128-m16b.p2.img`) | M14-M17 checkpoint (f36b006 tree) | on the test128 p2; trial-root T2 13/13; T3 pending |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 
-4/5 versions in `storage-retention.json` (M2, p4test, m13e,
-v1.1.2-public; m12f, m13b–m13d and earlier retired). `build/release`:
+5/5 versions in `storage-retention.json` (M2, p4test, m13e,
+v1.1.2-public, m16b; m16a, m12f, m13b–m13d and earlier retired). `build/release`:
 the v1.1.2 source zips, notes and publish script (v1.1.1's as the
 template).
 
@@ -156,7 +157,30 @@ power-cut recovery. Full list per milestone in milestones.md.
 
 ## T3 queue
 
-Empty (v1.1.2 T3 round 2 ok, 2026-11-28). After the publish: none.
+M14-M17 checkpoint on test128 (m16b), one round:
+1. Explorar conteúdo → NES → Super Mario Bros. 3: L2+R2+START reinicia
+   e o jogo volta do save; R2+SELECT+B fecha na hora; X+L2+R2 tira foto
+   (a tela pisca; Informações → Capturas de tela mostra a foto do jogo).
+2. No mesmo jogo, Fn → menu do Pickles → Exibição: Shader `crt-dreams` e
+   Filtro de cor `warm tone`: a imagem muda, sem lentidão.
+3. Informações → Apoiadores e créditos: rola com música; B volta.
+4. Aplicativos → Mustard Terminal: digitar `ls` no teclado virtual, sair.
+5. Configurações → Personalização → Música de fundo → Global: toca.
+6. Ferramentas de sistema → Tarefas de restauração → Restaurar
+   PortMaster (Wi-Fi ligado); depois Aplicativos → PortMaster abre.
+7. Aplicativos → vTree Gold e 2048 Plus abrem (Ferramentas de sistema →
+   Extras instala-os em outro cartão); Fn+Start sai.
+8. Explorar conteúdo → MEDIA → test-video.mp4 e test-audio.mp3 (Wasabi):
+   imagem e som; MENU+START sai.
+9. Explorar conteúdo → CAVESTORY → Cave Story; C64/AMIGA/novas pastas
+   com jogos seus se tiver (WAD de Doom em DOOM etc.).
+10. Configurações → Núcleos (Gerenciar núcleos): a lista carrega;
+    baixar um núcleo e escolhê-lo num jogo (Opções de conteúdo → Núcleo).
+11. PC na mesma rede: http://muos.local abre o Dashboard; Arquivos lista
+    ROMS (Conectividade → Serviços web: Web Dashboard e DNS local ligados).
+12. USB, um por vez (o monitor no PC espera): dongle fora + adaptador
+    Ethernet com cabo (1 min); pendrive 15 s; fone USB-C com um jogo
+    (som no fone); dongle de volta.
 
 ## Current milestone: M14 + M15 — P1 quick wins, web and USB (v1.1.3)
 
