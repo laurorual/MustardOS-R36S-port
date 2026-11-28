@@ -17637,6 +17637,13 @@
    "mode": "755",
    "sha256": "a5518cea8676f5112088d1619bfa2f57692e2319e259580fc6e7f1cf96ba4fae",
    "origin": "build/m17/wasabi/opt/muos/frontend/muxmedia"
+  },
+  {
+   "path": "/usr/bin/retroarch",
+   "type": "file",
+   "mode": "755",
+   "sha256": "be2ef971ca5c2efec34aeeee9262cd03fbf18af3a66025d1efc6d7f755b0c3cb",
+   "origin": "build/m18/retroarch/usr/bin/retroarch"
   }
  ],
  "remove": [

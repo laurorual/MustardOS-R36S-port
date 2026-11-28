@@ -2057,7 +2057,9 @@
     "Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.": "將此 MustardOS 應用程式下載到記憶卡（需要 Wi-Fi）。然後從應用程式中開啟。",
     "Keep Wi-Fi on until it finishes": "完成前請保持 Wi-Fi 開啟",
     "Could not be installed": "無法安裝",
-    "Installed: open it from Applications": "已安裝：從應用程式中開啟"
+    "Installed: open it from Applications": "已安裝：從應用程式中開啟",
+    "Install RetroArch": "安裝 RetroArch",
+    "Download RetroArch's data (menus, controller and shader files, about 110 MB) to the card (needs Wi-Fi). Then open it from Applications.": "將 RetroArch 的資料（選單、控制器與著色器檔案，約 110 MB）下載到記憶卡（需要 Wi-Fi）。然後從應用程式中開啟。"
   },
   "muxterm": {
     "Mustard Terminal": "Mustard 終端"

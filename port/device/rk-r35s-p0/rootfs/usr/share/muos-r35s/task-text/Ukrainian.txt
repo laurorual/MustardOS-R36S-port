@@ -105,3 +105,5 @@ Download this MustardOS application to the card (needs Wi-Fi). Then open it from
 Keep Wi-Fi on until it finishes	Не вимикайте Wi-Fi до кінця
 Could not be installed	Не вдалося встановити
 Installed: open it from Applications	Встановлено: відкрийте в Програмах
+Install RetroArch	Установити RetroArch
+Download RetroArch's data (menus, controller and shader files, about 110 MB) to the card (needs Wi-Fi). Then open it from Applications.	Завантажує дані RetroArch (меню, керування та шейдери, близько 110 МБ) на картку (потрібен Wi-Fi). Потім відкрийте його в Програмах.

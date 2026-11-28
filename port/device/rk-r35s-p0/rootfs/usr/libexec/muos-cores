@@ -12,30 +12,47 @@
 #                        /run/muos/core-image, bind the link folder over it
 #   muos-cores refresh   rebuild the links (after an install or removal)
 #   muos-cores status
+# M18: /opt/muos/share/emulator the same way, with the standalone folders
+# muos-extra installs on p3 (MUOS/port/emulator: RetroArch's data folder),
+# where upstream's scripts look for them.
 set -u
 img=/run/muos/core-image view=/run/muos/core-view dest=/opt/muos/share/core
 p3=/userdata/MUOS/port/core
+eimg=/run/muos/emulator-image eview=/run/muos/emulator-view edest=/opt/muos/share/emulator
+ep3=/userdata/MUOS/port/emulator
 say() { echo "muos-cores: $*"; }
 mounted() { grep -q " $1 " /proc/mounts; }
+# link NAME/IMAGE/VIEW/P3 kind: f = files (cores), d = folders (emulators)
+link_view() { # IMG VIEW P3 KIND
+    find "$2" -mindepth 1 -maxdepth 1 -type l -exec rm -f {} + 2>/dev/null
+    for f in "$1"/*; do [ -e "$f" ] && ln -sfn "$f" "$2/${f##*/}"; done
+    n=0
+    for f in "$3"/*; do
+        if [ "$4" = f ]; then [ -f "$f" ] || continue; else [ -d "$f" ] || continue; fi
+        ln -sfn "$f" "$2/${f##*/}"; n=$((n + 1))
+    done
+    echo "$n"
+}
 refresh() {
     [ -d "$img" ] && [ -d "$view" ] || return 1
-    mkdir -p "$p3" 2>/dev/null
-    find "$view" -mindepth 1 -maxdepth 1 -type l -exec rm -f {} + 2>/dev/null
-    for f in "$img"/*; do [ -e "$f" ] && ln -sfn "$f" "$view/${f##*/}"; done
-    n=0
-    for f in "$p3"/*; do
-        [ -f "$f" ] || continue
-        ln -sfn "$f" "$view/${f##*/}"; n=$((n + 1))
-    done
+    mkdir -p "$p3" "$ep3" 2>/dev/null
+    n=$(link_view "$img" "$view" "$p3" f)
     say "$(find "$view" -mindepth 1 -maxdepth 1 | wc -l) cores, $n from p3"
+    if [ -d "$eimg" ] && [ -d "$eview" ]; then
+        n=$(link_view "$eimg" "$eview" "$ep3" d)
+        say "$(find "$eview" -mindepth 1 -maxdepth 1 | wc -l) emulator folders, $n from p3"
+    fi
 }
 case "${1:-}" in
 setup)
     mounted "$dest" && { refresh; exit 0; }
-    mkdir -p "$img" "$view" || exit 1
+    mkdir -p "$img" "$view" "$eimg" "$eview" || exit 1
+    chmod 755 "$view" "$eview"
     mount --bind "$dest" "$img" || exit 1
+    mount --bind "$edest" "$eimg" || { umount "$img"; exit 1; }
     refresh
-    mount --bind "$view" "$dest" || { umount "$img"; exit 1; } ;;
+    mount --bind "$view" "$dest" || { umount "$img" "$eimg"; exit 1; }
+    mount --bind "$eview" "$edest" || { umount "$eimg"; exit 1; } ;;
 refresh) refresh ;;
 status) mounted "$dest" && echo "merged: $(find "$dest" -mindepth 1 -maxdepth 1 | wc -l) cores, $(find "$p3" -mindepth 1 -maxdepth 1 -type f 2>/dev/null | wc -l) from p3" || { echo plain; exit 1; } ;;
 *) echo "usage: $0 setup|refresh|status" >&2; exit 2 ;;

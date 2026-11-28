@@ -11,10 +11,11 @@
 #   muos-extra install NAME          "progress N M" lines, then installed
 #   muos-extra remove NAME
 #   muos-extra status NAME
-# Catalogue: /usr/share/muos-r35s/extras.txt  NAME|PATH|TREE|DEST
+# Catalogue: /usr/share/muos-r35s/extras.txt  NAME|PATH|TREE|DEST[|SKIP]
 #   PATH  the folder in MustardOS/internal, TREE its git tree id at the pin,
-#   DEST  where it goes, relative to /userdata/MUOS
-import hashlib, json, os, shutil, sys, urllib.parse, urllib.request
+#   DEST  where it goes, relative to /userdata/MUOS, SKIP space-separated
+#   glob patterns of files left out (relative to PATH)
+import fnmatch, hashlib, json, os, shutil, sys, urllib.parse, urllib.request
 
 REPO = 'MustardOS/internal'
 COMMIT = '550cc58f9cd3449a17f53ca55efcdc6c473b5a89'
@@ -30,8 +31,8 @@ def catalogue():
             line = line.strip()
             if not line or line.startswith('#'):
                 continue
-            name, path, tree, dest = line.split('|')
-            out[name] = (path, tree, dest)
+            f = line.split('|')
+            out[f[0]] = (f[1], f[2], f[3], f[4].split() if len(f) > 4 else [])
     return out
 
 
@@ -53,15 +54,16 @@ def installed(tree, dest):
 
 
 def install(name):
-    path, tree, dest = catalogue()[name]
+    path, tree, dest, skip = catalogue()[name]
     if installed(tree, dest):
         print('progress 1 1', flush=True)
         return 0
     listing = json.loads(get(f'https://api.github.com/repos/{REPO}/git/trees/{tree}?recursive=1'))
     if listing.get('sha') != tree or listing.get('truncated'):
         sys.exit('muos-extra: unexpected tree listing')
-    files = [e for e in listing['tree'] if e['type'] == 'blob']
-    links = [e for e in listing['tree'] if e['type'] == 'blob' and e['mode'] == '120000']
+    files = [e for e in listing['tree'] if e['type'] == 'blob'
+             and not any(fnmatch.fnmatch(e['path'], g) for g in skip)]
+    links = [e for e in files if e['mode'] == '120000']
     total = len(files)
     target = os.path.join(ROOT, dest)
     work = target + '.part'
@@ -130,14 +132,14 @@ def install(name):
 def main():
     a = sys.argv[1:]
     if a == ['list']:
-        for name, (_, tree, dest) in catalogue().items():
+        for name, (_, tree, dest, _) in catalogue().items():
             print(name, 'installed' if installed(tree, dest) else 'missing')
         return 0
     if len(a) == 2 and a[0] in ('install', 'remove', 'status'):
         cat = catalogue()
         if a[1] not in cat:
             sys.exit(f'muos-extra: no extra named {a[1]}')
-        _, tree, dest = cat[a[1]]
+        _, tree, dest, _ = cat[a[1]]
         if a[0] == 'install':
             return install(a[1])
         if a[0] == 'remove':

@@ -27,3 +27,6 @@ eb038b59671eb6a9f6f529c03cdb17d450bdf76a share/shader
 bd44c76f6a69c801efc6f131a26da47e59536249 share/font/JetBrainsMono
 # M15: the Web Dashboard's page (muweb serves a copy in /run/muos/landing)
 3b556d1375ddd8fa115f6b30c00cf861e892cbcb share/web
+# M18: upstream's RetroArch application (build-image renames its launcher to
+# mux_launch.upstream.sh; the port's mux_launch.sh installs the data first)
+6060c587b5b425200d0625f54cd924b1735167d0 share/application/RetroArch

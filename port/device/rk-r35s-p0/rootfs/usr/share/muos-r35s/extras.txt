@@ -3,3 +3,7 @@
 # NAME|PATH|TREE|DEST (relative to /userdata/MUOS)
 vTree Gold|share/application/vTree Gold|ef11138be5f1f4c6d0b2b1e3b1f131073a43fee1|application/vTree Gold
 2048 Plus|share/application/2048 Plus|9be616a8039c0e3fbc8a047dce5814fc957d3f68|application/2048 Plus
+# M18: RetroArch's data (assets, autoconfig, cheats, filters, info,
+# overlays, shaders, the default config) for the port's own RetroArch build
+# (/usr/bin/retroarch); upstream's prebuilt binaries are left out
+RetroArch|share/emulator/retroarch|9aaccbac6d8c3e7853b1da2a7147dda8216f485c|port/emulator/retroarch|retroarch-rg retroarch-rg.md5 retroarch-rk retroarch-rk.md5 retroarch-tui retroarch-tui.md5 retroarch-vita retroarch-vita.md5

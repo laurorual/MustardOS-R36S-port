@@ -108,6 +108,8 @@
     "Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.": "Preuzima ovu MustardOS aplikaciju na karticu (treba Wi-Fi). Zatim je otvorite iz Aplikacija.",
     "Keep Wi-Fi on until it finishes": "Držite Wi-Fi uključen do kraja",
     "Could not be installed": "Instalacija nije uspjela",
-    "Installed: open it from Applications": "Instalirano: otvorite iz Aplikacija"
+    "Installed: open it from Applications": "Instalirano: otvorite iz Aplikacija",
+    "Install RetroArch": "Instaliraj RetroArch",
+    "Download RetroArch's data (menus, controller and shader files, about 110 MB) to the card (needs Wi-Fi). Then open it from Applications.": "Preuzima podatke RetroArcha (izbornici, kontrole i shaderi, oko 110 MB) na karticu (treba Wi-Fi). Zatim ga otvorite iz Aplikacija."
   }
 }

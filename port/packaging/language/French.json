@@ -108,6 +108,8 @@
     "Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.": "Télécharge cette application MustardOS sur la carte (Wi-Fi requis). Ouvrez-la ensuite depuis Applications.",
     "Keep Wi-Fi on until it finishes": "Gardez le Wi-Fi activé jusqu'à la fin",
     "Could not be installed": "Installation impossible",
-    "Installed: open it from Applications": "Installé : ouvrez-le depuis Applications"
+    "Installed: open it from Applications": "Installé : ouvrez-le depuis Applications",
+    "Install RetroArch": "Installer RetroArch",
+    "Download RetroArch's data (menus, controller and shader files, about 110 MB) to the card (needs Wi-Fi). Then open it from Applications.": "Télécharge les données de RetroArch (menus, manettes et shaders, environ 110 Mo) sur la carte (Wi-Fi requis). Ouvrez-le ensuite depuis Applications."
   }
 }

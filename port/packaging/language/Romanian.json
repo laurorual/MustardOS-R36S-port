@@ -108,6 +108,8 @@
     "Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.": "Descarcă această aplicație MustardOS pe card (necesită Wi-Fi). Apoi deschide-o din Aplicații.",
     "Keep Wi-Fi on until it finishes": "Ține Wi-Fi pornit până la final",
     "Could not be installed": "Nu a putut fi instalat",
-    "Installed: open it from Applications": "Instalat: deschide-l din Aplicații"
+    "Installed: open it from Applications": "Instalat: deschide-l din Aplicații",
+    "Install RetroArch": "Instalează RetroArch",
+    "Download RetroArch's data (menus, controller and shader files, about 110 MB) to the card (needs Wi-Fi). Then open it from Applications.": "Descarcă datele RetroArch (meniuri, controale și shadere, circa 110 MB) pe card (necesită Wi-Fi). Apoi deschide-l din Aplicații."
   }
 }

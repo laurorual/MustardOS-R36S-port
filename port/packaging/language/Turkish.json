@@ -108,6 +108,8 @@
     "Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.": "Bu MustardOS uygulamasını karta indirir (Wi-Fi gerekir). Ardından Uygulamalar'dan açın.",
     "Keep Wi-Fi on until it finishes": "Bitene kadar Wi-Fi'yi açık tutun",
     "Could not be installed": "Yüklenemedi",
-    "Installed: open it from Applications": "Yüklendi: Uygulamalar'dan açın"
+    "Installed: open it from Applications": "Yüklendi: Uygulamalar'dan açın",
+    "Install RetroArch": "RetroArch'ı yükle",
+    "Download RetroArch's data (menus, controller and shader files, about 110 MB) to the card (needs Wi-Fi). Then open it from Applications.": "RetroArch verilerini (menüler, kontrol ve shader dosyaları, yaklaşık 110 MB) karta indirir (Wi-Fi gerekir). Ardından Uygulamalar'dan açın."
   }
 }

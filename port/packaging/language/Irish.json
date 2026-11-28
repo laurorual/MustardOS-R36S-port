@@ -108,6 +108,8 @@
     "Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.": "Íoslódálann sé an feidhmchlár MustardOS seo chuig an gcárta (teastaíonn Wi-Fi). Ansin oscail é ó Feidhmchláir.",
     "Keep Wi-Fi on until it finishes": "Coinnigh an Wi-Fi ar siúl go dtí go gcríochnaíonn sé",
     "Could not be installed": "Níorbh fhéidir é a shuiteáil",
-    "Installed: open it from Applications": "Suiteáilte: oscail é ó Feidhmchláir"
+    "Installed: open it from Applications": "Suiteáilte: oscail é ó Feidhmchláir",
+    "Install RetroArch": "Suiteáil RetroArch",
+    "Download RetroArch's data (menus, controller and shader files, about 110 MB) to the card (needs Wi-Fi). Then open it from Applications.": "Íoslódálann sé sonraí RetroArch (roghchláir, rialtáin agus scáthóirí, thart ar 110 MB) chuig an gcárta (teastaíonn Wi-Fi). Ansin oscail é ó Feidhmchláir."
   }
 }

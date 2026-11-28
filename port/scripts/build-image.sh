@@ -97,6 +97,10 @@ stage_overlay() { # the port rootfs with its init-script symlinks resolved
     # M14: the port's own tasks win over upstream's (its Restore Tasks
     # replace upstream ones of the same name, which the exclude list drops)
     cp -a -L --reflink=auto "$repo/port/device/rk-r35s-p0/rootfs/opt/muos/share/task/." "$m3a/overlay.tmp/opt/muos/share/task/"
+    # M18: upstream's RetroArch launcher runs from the port's (data first)
+    local ra=$m3a/overlay.tmp/opt/muos/share/application/RetroArch
+    mv "$ra/mux_launch.sh" "$ra/mux_launch.upstream.sh"
+    cp -a -L "$repo/port/device/rk-r35s-p0/rootfs/opt/muos/share/application/RetroArch/mux_launch.sh" "$ra/mux_launch.sh"
     # M10: firmware for the mainline USB Wi-Fi drivers (pinned linux-firmware).
     "$repo/port/scripts/fetch-wifi-firmware.sh" stage "$m3a/overlay.tmp"
     # M7: System details -> Build (config system/build, at most 15 chars):

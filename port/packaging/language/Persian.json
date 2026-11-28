@@ -108,6 +108,8 @@
     "Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.": "این برنامه MustardOS را روی کارت دانلود می‌کند (به Wi-Fi نیاز دارد). سپس آن را از برنامه‌ها باز کنید.",
     "Keep Wi-Fi on until it finishes": "تا پایان Wi-Fi را روشن نگه دارید",
     "Could not be installed": "نصب نشد",
-    "Installed: open it from Applications": "نصب شد: از برنامه‌ها باز کنید"
+    "Installed: open it from Applications": "نصب شد: از برنامه‌ها باز کنید",
+    "Install RetroArch": "نصب RetroArch",
+    "Download RetroArch's data (menus, controller and shader files, about 110 MB) to the card (needs Wi-Fi). Then open it from Applications.": "داده‌های RetroArch (منوها، فایل‌های کنترل و شیدر، حدود ۱۱۰ مگابایت) را روی کارت دانلود می‌کند (به Wi-Fi نیاز دارد). سپس آن را از برنامه‌ها باز کنید."
   }
 }

@@ -40,6 +40,8 @@ System
 - Wasabi media player (muxmedia, GPL-3.0) with static FFmpeg 9.0.1 (GPLv3 build), libopenmpt 0.8.9 (BSD-3-Clause),
   libgme 0.6.5 (LGPL-2.1), libsidplayfp 3.1.1 (GPL-2.0+), vgmstream r2117 (ISC), OpenSSL 3.5.7 (Apache-2.0);
   sources in the bundle
+- RetroArch v1.21.0, GPL-3.0: https://github.com/libretro/RetroArch baee906ef35b99283f9a1a060a2ce5ac86159b63 + the port's
+  patches (MustardOS's Ozone scale and menu overlay flag); its data folder is downloaded from MustardOS
 - dfrotz 2.55 (Frotz), GPL-2.0-or-later: https://gitlab.com/DavidGriffith/frotz acf205585a9472d27c07c0fe62da4b8bc89d1ec7
 - ttyd 1.7.7 (web terminal), MIT: https://github.com/tsl0922/ttyd (the official ttyd.aarch64 release binary;
   its static libraries: libwebsockets and libuv MIT, json-c MIT, mbedTLS Apache-2.0, zlib)

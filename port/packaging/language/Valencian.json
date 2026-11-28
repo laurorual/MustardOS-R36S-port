@@ -108,6 +108,8 @@
     "Download this MustardOS application to the card (needs Wi-Fi). Then open it from Applications.": "Baixa esta aplicació de MustardOS a la targeta (cal Wi-Fi). Després obri-la des d'Aplicacions.",
     "Keep Wi-Fi on until it finishes": "Mantín el Wi-Fi activat fins que acabe",
     "Could not be installed": "No s'ha pogut instal·lar",
-    "Installed: open it from Applications": "Instal·lat: obri-ho des d'Aplicacions"
+    "Installed: open it from Applications": "Instal·lat: obri-ho des d'Aplicacions",
+    "Install RetroArch": "Instal·la RetroArch",
+    "Download RetroArch's data (menus, controller and shader files, about 110 MB) to the card (needs Wi-Fi). Then open it from Applications.": "Baixa les dades de RetroArch (menús, controls i shaders, uns 110 MB) a la targeta (cal Wi-Fi). Després obri'l des d'Aplicacions."
   }
 }

@@ -105,3 +105,5 @@ Download this MustardOS application to the card (needs Wi-Fi). Then open it from
 Keep Wi-Fi on until it finishes	Pustite Wi-Fi vklopljen do konca
 Could not be installed	Namestitev ni uspela
 Installed: open it from Applications	Nameščeno: odprite v Aplikacijah
+Install RetroArch	Namesti RetroArch
+Download RetroArch's data (menus, controller and shader files, about 110 MB) to the card (needs Wi-Fi). Then open it from Applications.	Prenese podatke RetroArch (meniji, kontrolniki in senčilniki, približno 110 MB) na kartico (potrebuje Wi-Fi). Nato ga odprite v Aplikacijah.
