@@ -113,6 +113,63 @@ Assessment:
    limits them to the lightest games anyway.
 
 
+## Kernel 5.10: performance gains? (2026-11-28)
+
+Candidate: github.com/djparentx/dArkOSen-BSP-kernel (`DavOS-5.10`,
+Rockchip BSP 5.10 + RK3326 handheld work by djparentx since 2026-10-31;
+dArkOSen's coming 5.10 release; dArkOSen 11112026 was its last 4.4
+update). arkos4clone 20261124 ships a 5.10.252 next to 4.4.189.
+Nobody has published 4.4-vs-5.10 measurements (dArkOSen has a
+BENCHMARKING menu: glmark2 + CPU/RAM, same formula as R36 Tuner Next);
+the only 5.10 test report found is one R36MAX.
+
+Where a gain can come from:
+- **GPU driver stack (the likely one).** kbase g29p1 needs a matching
+  newer Mali userspace (a g-series DDK, ~2021+) instead of the r13p0
+  (2018) blob: newer GLES driver and shader compiler, and **Vulkan that
+  works** (arkos4clone: Vulkan for PPSSPP, PPSSPP 2021, Flycast, Flycast
+  2022, Dolphin, Azahar only on 5.10). Whether Vulkan is faster than
+  GLES on a G31 MP2 is per emulator (dArkOS made Vulkan PPSSPP its PSP
+  default in 04/2026; Arch R runs PPSSPP 1.20.4 on PanVK with frame skip
+  2). This is also what GameCube/Wii and 3DS need.
+- **CPU:** none expected from the kernel itself: same Cortex-A35, the
+  port already runs its OPPs, the performance governor and the
+  overclock rows. Scheduler and cpufreq changes between 4.4 and 5.10
+  matter little on four identical cores. zram with lz4/zstd (arkos4clone
+  adds algorithms) helps only under memory pressure (Dolphin, 3DS, PS2).
+- **Memory/IO:** newer MMC and ext4 code; uclamp (frontend vs game);
+  DDR devfreq coupling to the VOP (`vop-bw-dmc-freq`, missing on 4.4)
+  could raise DDR under load; RGA2 for scaling. Small or unknown.
+- **Not performance:** better USB suspend, newer Wi-Fi drivers
+  (rtl8733), the BSP's newer DRM.
+
+Costs for the port: a second kernel to qualify (panel and the 22 model
+DTBs, rk817 audio/charger/battery gauge, joypad, sleep, the port's
+kernel patches incl. the battery fix 0011, rtl8821cu and the M10 USB
+Wi-Fi drivers, rumble), a different Mali userspace (licence: the
+Rockchip libmali terms, LICENSING), 5.10 modules beside the 4.4 ones.
+The boot chain already holds two kernels (main/previous records,
+`muos-boot-slot` trials): a 5.10 trial needs no reflash.
+
+Plan (measurement before any decision):
+1. Build the DavOS-5.10 kernel + the R36S Panel 0 DTB in the container
+   (its `build.yml` as the recipe), modules to `/lib/modules/5.10.*` on a
+   trial root; Mali userspace matching g29p1.
+2. Trial-kernel boot on test128 (fallback to 4.4 automatic); check
+   panel, input, audio, Wi-Fi, battery; then measure under both kernels
+   at the same clocks: glmark2, NES/PSX/N64 (Rice)/PSP/DC/Saturn fps,
+   menu idle power, sleep current.
+3. If GLES gains are real or Vulkan opens PS2/GC/3DS: a kernel
+   milestone (dual kernel like arkos4clone, or a full switch); if not,
+   stay on 4.4 and take PS2 through malisx2.
+
+Other dArkOSen notes (10152026–11112026) for the emulator items above:
+DuckStation standalone rebuilt ("drastically improved performance, 60
+fps in some titles"), FlycastSA 2.7 ("30 fps in most titles", ALSA),
+Mupen64Plus standalone optimized, DSperate added (Select hotkeys), pirry
+YabaSanshiro since 10152026; ports Halo CE (25-32 fps), Bully AE, Super
+Mario Galaxy, Minecraft PE (dArkOSen-specific ports, not emulators).
+
 ## Order to analyse (suggestion)
 
 1. Saturn pirry (v1.1.3, decided).
@@ -126,4 +183,5 @@ Assessment:
    Vulkan stack, two source builds, launcher, heat).
 9. Vulkan test of malisx2 / libmali on 4.4 (decides 10 and the Vulkan
    backends of PPSSPP and Flycast).
-10. GameCube/Wii and 3DS: with a 5.10 kernel (a kernel-base decision).
+10. Kernel 5.10 measurement trial (above); then GameCube/Wii and 3DS
+    if it is adopted.

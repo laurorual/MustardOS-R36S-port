@@ -186,6 +186,17 @@ panels or clones.
 **Decision:** keep 4.4 for v1.0. Don't chase 5.10: it keeps both licence
 problems and adds risk, and its source isn't public. Re-check when
 dArkOSen publishes the RK3326 5.10 source and DTBs; the trial kernel +
-trial root path can test it without a reflash. If the Mali licence can't
+trial root path can test it without a reflash.
+
+**Update 2026-11-28:** the source is public now
+(github.com/djparentx/dArkOSen-BSP-kernel, branch `DavOS-5.10`, a fork of
+rockchip-linux/kernel; RK3326 work since 2026-10-31: MMC, DSI lane rate
+as 4.4, rk817 audio and battery, kbase g29p1, RGA2, overclock,
+rtl8733), dArkOSen ended 4.4 updates with 11112026, and arkos4clone
+ships 4.4.189 and 5.10.252 side by side (Vulkan, Dolphin and Azahar on
+5.10 only). No published 4.4-vs-5.10 numbers. Gains to expect and the
+measurement plan: [emulator-survey.md](emulator-survey.md) "Kernel
+5.10". Next step: a measurement trial on the bench (trial kernel), not a
+switch. If the Mali licence can't
 be resolved, v1.0 still ships it as community practice (decision 35);
 the mainline/Panfrost track replaces it only if that stops being viable.
