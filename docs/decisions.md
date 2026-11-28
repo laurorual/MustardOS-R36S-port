@@ -167,5 +167,19 @@ overrides an earlier one where they conflict (noted inline).
     are collected in docs/emulator-survey.md to decide later what to
     implement.
 
+54. (2026-11-28) New priorities for the whole plan (roadmap.md): P1
+    upstream parity with the current stable MustardOS (2606.0
+    Andromeda; docs/upstream-gap.md), easiest items first; P2 the
+    GPU/kernel base (5.10 vs mainline + Panfrost, the larger gain in
+    performance or compatibility first); P3 standalone emulators
+    upstream doesn't have (pirry's YabaSanshiro moves there). A new
+    stable MustardOS release interrupts the plan: port it first, then
+    resume. As many features as possible before each T3 round. Lifts
+    decision 7 (the web services are P1 items now).
+55. (pending) Large optional content (cores beyond the defaults, game
+    data, soundfonts, big applications) goes to p3 through a pack store
+    (Core Management + Archive Manager), since p2 (1 GiB, ~260 MB free)
+    can't grow through updates. Recommended; needed by M16.
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

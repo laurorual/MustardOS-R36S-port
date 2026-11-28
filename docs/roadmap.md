@@ -1,154 +1,173 @@
-# Roadmap: native AArch64 muOS for the R35S (Panel 0)
+# Roadmap: native AArch64 MustardOS for the R35S/R36S
 
-The release plan from the current state to a public v1.0, and the tracks
-after it. Rewritten 2026-11-18. The current state is in
+The release plan from the current state on. Rewritten 2026-11-28 for
+decision 54 (three priorities); the plan up to v1.1.2 (v1.0 release
+plan, gap inventory of 2026-11-18, v1.x tracks) is in
+[archive/roadmap-v1.md](archive/roadmap-v1.md). The current state is in
 [STATUS.md](STATUS.md), finished milestones in
-[milestones.md](milestones.md); the Phase 0–4 history (C1–C122) is in
-[archive/phase4/roadmap.md](archive/phase4/roadmap.md).
+[milestones.md](milestones.md).
 
 ## Where we are
 
-Phases 0–4 (inventory, first native component, display/input, the menu on
-the Debian bench, the standalone firmware base) are done. Phase 5 (own
-card) has delivered M1–M10 (v1.0.0 and v1.1.0 published 2026-11-26): a flashable image that
-boots straight to the muOS menu in English or Português (BR), with
-display, controls, audio, Wi-Fi + SSH/SFTP (jailed), battery gauge,
-sleep/resume, poweroff, time zone/NTP, about 20 libretro cores plus the
-standalone Mupen64Plus (the N64 default) with saves and states, search,
-activity, themes, and a public build variant without the developer's
-identity. Everything
-listed under "What works" in STATUS is T3-confirmed.
+M1–M13 done; v1.1.2 (2026-11-28) is a flashable image that boots
+straight to the MustardOS menu on Panel 0 and 21 other R36S models, with
+display, controls, audio, Wi-Fi + SSH/SFTP, battery, sleep, First Boot
+with an exFAT/FAT32/EXT4 games card, 35 systems through Pickles, the
+standalone N64, PSP, NDS, DC, Saturn and ScummVM, PortMaster and PICO-8,
+and online updates (Task Toolkit). Everything under "What works" in
+STATUS is T3-confirmed.
 
-## Gap inventory (2026-11-18)
+Upstream reference: **MustardOS 2606.0 Andromeda** (the current stable
+release; the pin in `upstream-revisions.txt`). What it has and the port
+lacks: [upstream-gap.md](upstream-gap.md).
 
-Against upstream muOS at the pinned commit (`upstream-revisions.txt`).
-Every screen is compiled into `muxfrontend`; the gaps are what the
-screens call.
+## Priorities (decision 54, 2026-11-28)
 
-| Area | Upstream | Port | Milestone |
-|---|---|---|---|
-| Archives | `mux/extract.sh`, `mux/backup.sh` (muxarchive, muxbackup, core installs) | missing; `unzip` present, no `zip` | done (M5) |
-| Packages | `package/{theme,catalogue,config,logo}.sh` (muxpicker) | missing (logo not wanted) | done (M5) |
-| Themes | MustardOS, C64, Dracula, GB Dark, Orange, mubiOS | MustardOS only | done (M5), plus theme download |
-| Profiles | `system/profile.sh`, `share/profile` | missing | done (M5) |
-| Storage | Secondary (`/mnt/sdcard`), USB; `mux/{migrate,sync,purge}.sh` | slot 2 never mounted; scripts missing | slot 2 done (M5; a real card does not initialise yet, M7 T3; swap test in M8); migration not ported (hidden) |
-| Hotkeys | `share/hotkey/*` (screenshot, brightness, overlay…) | the port's own 2 files | screenshot done (M5) |
-| Share data | `share/{lookup,info/name,media,task}` | missing | done (M5) |
-| Screens without a backend | Bluetooth, HDMI, USB gadget, News | shown | hidden by flags or 0008/0009 (M5) |
-| Cores | 125 systems, 236 core entries (`core.json`) | 6 cores | M6: 20 cores, 28 folders; M8: the heavy systems, ScummVM (core + standalone) |
-| Build from source | — | muxfrontend, libui, cores, kernel modules pinned as binaries | M6: release frontend + muxretro and all `build-cores.sh` cores from source; modules proven identical (`modules-check`) |
-| Languages | 35 language files | upstream language pack + pt-BR overlay, CJK with their fonts (M8) | done (M7, CJK M8) |
-| Performance/power | — | 1512 MHz opt-in, underruns measured, PipeWire self-heal; wake dip in libretro games | done (M7); wake hold in M8 |
-| Public release | — | licences, GPL bundle, repository, public image T3, docs | M9 |
-| Applications | PortMaster, RetroArch, PPSSPP, ScummVM, standalone emulators | Mupen64Plus (M7); PPSSPP, DraStic, YabaSanshiro, Flycast, ScummVM core + standalone (M8) | the rest after v1.0 |
-| Bluetooth | `bt_*.sh`, bluez | none (no bluez; dongle only) | after v1.0 |
-| Web services | ttyd, Syncthing, mDNS, landing page | hidden (decision 7) | after v1.0 |
+1. **P1 — upstream parity.** Every feature of the current stable
+   MustardOS that the port lacks, easiest and shortest first, the large
+   items last (M14–M18).
+2. **P2 — the GPU/kernel base.** Once at parity: measure the dArkOSen
+   5.10 kernel and the mainline kernel with Panfrost (ROCKNIX) on the
+   bench; whichever brings the larger gain in performance or
+   compatibility goes first (M19–M20).
+3. **P3 — standalone emulators upstream doesn't have**, for more
+   compatible or faster systems (M21+, [emulator-survey.md](emulator-survey.md);
+   pirry's YabaSanshiro first, decision 53).
 
-Not wanted: `system/prepare.sh` and `logo.sh` (one card, p1 boot),
-`init/async/S08sunrise.sh` (no LEDs to drive).
+**Interrupt rule:** when MustardOS publishes a new stable release (next:
+2612 Supernova), porting it becomes the next milestone (frontend and
+internal re-pinned, the port's patches rebased, its new features as P1
+items); then the plan resumes where it stopped. Upstream's main branch
+between releases is not a target.
 
-## Release plan to v1.0
+**T3 cadence:** the user wants as many features as possible per T3
+round, so a T3 checklist may cover two P1 milestones (M14 + M15) when the
+first one has no blocking item; the T3 items still follow AGENTS.md
+(≤ 12, grouped by screen).
 
-Each milestone is large (several sessions, 6–15 items) and ends with one
-consolidated T3 checklist; the next one starts while the user tests.
+**p2 budget:** the root partition is 1 GiB with ~260 MB free (v1.1.2),
+and updates can't resize it. System pieces and the small assets go to
+p2; large optional content (most new cores, game data, soundfonts, big
+applications) goes to p3 through an installable pack store (M16,
+decision 55 pending). Every P1 milestone reports the p2 free space.
 
-Done (details in [milestones.md](milestones.md) and
-[archive/milestones-m1-m7.md](archive/milestones-m1-m7.md)): M5
-daily-driver completeness (every menu screen works or is hidden), M6
-systems, cores and the build from source, M7 language, performance and
-power, M8 card layout (clean U-Boot, `root=` by slot, 1 GiB p2), the
-heavy systems (DC, PSP, NDS, Saturn), ScummVM, the CJK fonts and the boot
-logo.
+## P1 — upstream parity
 
-### M9 — Public v1.0 (licences and publication first)
+Sizes: S = up to a session, M = a milestone item, L = most of a
+milestone. Item details and upstream paths: [upstream-gap.md](upstream-gap.md).
 
-From 2026-11-25 (decision 37) every session first advances licences and
-publication, then polish. Decisions 33–38 in [decisions.md](decisions.md).
+### M14 — Quick wins and the broken visible entries (v1.1.3)
 
-Licences and publication (priority):
+Small items that fit p2, ordered by effort:
 
-1. [LICENSING.md](LICENSING.md) as the single source: one row per
-   distributed component (version/sha, licence, state "open",
-   "permitted", "community practice" or "removed") and the request log;
-   `pending-licenses.json` and `THIRD-PARTY.txt` agree with it. Gambatte
-   and FCEUmm built by `build-cores.sh` at pinned commits; the Bluetooth
-   firmware out of the public image; how dArkOS/ArkOS ship libmali and
-   DraStic recorded as the community-practice reference.
-2. MustardOS compliance (decision 34): the name "MustardOS for
-   R36S/R35S (unofficial port)" per muos.dev/press in the README, release
-   notes, image, boot logo and Information → Device Details; the "not supported by the
-   MustardOS team, support on the port's GitHub" notice in the README,
-   the release notes and in the system itself (EN and pt-BR); credits and
-   the CC BY-NC 4.0 licence of the assets used.
-3. The GPL source bundle (`make-source-bundle.sh`) covering everything
-   the public image contains, attached to every release.
-4. The repository (decision 33): history scan for secrets, blobs, ROMs
-   and third-party binaries; README (EN with pt-BR), LICENSE, NOTICE; the
-   push blockers and the final command for the user (the agent never
-   publishes).
-5. Plan B (decision 36): `prepare-image.sh` ready and T1-tested against a
-   public image without libmali and DraStic.
-6. rc1: the complete public image (decision 35), `check-public-image.sh`,
-   T3 on a blank card with the user present → v1.0.
+1. Hotkeys from upstream: safe restart (L2+R2+START), safe shutdown
+   (L2+R2+SELECT), force quit (R2+SELECT+B), stage-overlay toggle
+   (L2+R2+Y); adapted to the port's content launcher (state saved like a
+   normal quit where the emulator supports it). S
+2. Task Toolkit: Restore PortMaster (the upstream fix for "Unable to find
+   a source"), Restore PPSSPP / DraStic / YabaSanshiro / Flycast /
+   Mupen64Plus configuration from the port's defaults. S
+3. Pickles and menu assets upstream ships on the root: background music
+   (six tracks), shaders, colour filters, overlays. S
+4. Supporters and Credits (`mucredits`, credits music). S
+5. MSX, SVI and ColecoVision data for blueMSX (Machines, Databases). S
+6. Mustard Terminal (`muxterm`, built from the pinned frontend) and the
+   Frotz launcher for text adventures. M
+7. Local DNS names (`mudns`, `<name>.local`). S
+8. The compiled-but-untested Pickles features (RetroAchievements,
+   cheats, shaders, overlays, colour filters, run-ahead, timeline saves,
+   macros/turbo, manuals, Network Play), screensavers, passcode and
+   kiosk: T2 sweep, fixes, T3 items. M
+9. Direct Link: hidden until M15 ports it (it can't work without
+   `mulink`).
 
-Polish (after each licence block): install guide (EN and pt-BR),
-changelog, known issues, battery % after sleeping on the charger, the
-open T3 rounds, and whatever else matters most for v1.0. Done in M9 so
-far: the M8g T3 fixes, the ScummVM standalone default, CJK menu overlays,
-the undervolt opt-in with manual CPU/GPU values, THIRD-PARTY.txt, the
-update path (`muos-update`, Task Toolkit "Install Firmware Update",
-GitHub auto-update in public images).
+### M15 — Network, web and USB (v1.1.4)
 
-Before v1.0.0 (found 2026-11-25, done 2026-11-26 with `muos-boot-sync`): the update path carried only p2, so
-a kernel/DTB fix (like patch 0011) never reaches an updated card. Plan:
-the p2 image carries the boot files (`Image`, DTBs, `dtb-variants.txt`)
-and, after the update's first good boot, installs changed ones with the
-existing trial path (`muos-boot-slot install-trial`, reboot, promote
-after the menu is up; a bad kernel falls back to main). T2 on the bench
-with an update from rc2 to the next build.
+1. Web Dashboard (`muweb` + `script/web/*`: file manager, Remote View,
+   saves, catalogue editors, Now Playing); decision 7 lifted by
+   decision 54. M
+2. ttyd web terminal and Syncthing (p2 budget permitting). M
+3. USB external storage (mount/eject tasks, `/mnt/usb`), USB-C audio
+   auto-switch, wired Ethernet (USB adapters). M
+4. Direct Link (`mulink`, the USB gadget on the OTG port, Pickles
+   two-player); kernel FunctionFS/configfs check first. M
+5. Storage migration, sync and purge between the card in slot 1 and
+   slot 2 (`bind/migrate/sync/purge.sh`) and card preparation, safe with
+   the port's controller-based card numbering. M
 
-Scope of v1.0: R35S/R36S **Panel 0** only (DT model R36S-V12 2023-08-18
-Panel 0), the DTB choice documented like dArkOSen's. No claims for other
-panels or clones.
+### M16 — Cores, content and Core Management (v1.1.5)
 
-## After v1.0 (tracks)
+1. The pack store for large content on p3 (decision 55): Core
+   Management (upstream's screen, the port's packs from its GitHub
+   releases) plus offline install through Archive Manager. L
+2. The 26 systems upstream shows by default without a port core (game
+   engines first: Doom, Wolfenstein 3D, Cave Story, Quake I/II, RPG Maker,
+   J2ME; then Amiga, C64, Atari ST/800/5200, Amstrad, PC-88/98,
+   SuperGrafx, PC-FX, Neo Geo CD, Virtual Boy, Supervision, Game & Watch,
+   TIC-80, Arduboy, Vircon32, Zelda Classic, ChaiLove) with their data. L
+3. Alternative cores for the systems the port runs (mGBA, Genesis Plus
+   GX, Snes9x, Nestopia/Mesen, SwanStation/Beetle PSX, ParaLLEl N64,
+   MAME 2010/2015, FB Alpha 2012, DeSmuME 2015, Flycast Xtreme, ...). M
+4. The 44 "Extra Cores" systems and the MIDI soundfonts. M
 
-- **Mainline/Panfrost (only if community practice stops being
-  viable,** e.g. Arm or Hardkernel object to the bundled libmali):
-  ROCKNIX's 6.x kernel as the reference; removes the Mali blob and the
-  vendor TF-A; full re-qualification (see "Kernel base").
-- **Other R36S variants and Wi-Fi dongles (decisions 43–44): M10**
-  (done, v1.1.0). Wave 1: 22 dArkOSen models on the port's board at 640x480,
-  switched by Linux (`muos-model`, a one-shot trial like the undervolt
-  rows) instead of a U-Boot rule, so the update path delivers it; every
-  USB Wi-Fi driver the kernel has. Later waves: the rg351v clones and R50S
-  (other input device names: a frontend input profile), the Y3506 boards
-  (rg351p), the 720/1024 panels (a frontend resolution port).
-- **PortMaster: M11** and **Pico-8: M12**: done, v1.1.1 (2026-11-27;
-  milestones.md).
-- **First Boot and the games card format (decision 50): M13** (done, v1.1.2). The
-  upstream first-boot sequence (Date and Time, Language, Profiles, Input
-  Tester, Shutdown, Install; muxinstall and the prepare/storage scripts
-  of the pin) with Install formatting p3 as exFAT (default), FAT32 or
-  EXT4, so Windows can copy ROMs.
-- **Heavy-system emulators, v1.1.3 (decision 53): M14.** pirry's
-  YabaSanshiro built from source as the Saturn default (bench: +59 %
-  presented frames in Sonic R), then the analysed items of
-  [emulator-survey.md](emulator-survey.md) (DSperate A/B, Flycast 2021
-  A/B, Naomi/Atomiswave, Amiberry, Hatari, VICE, OpenBOR, ...).
-- **MustardOS next release (decision 45): M15.** port the frontend/internal
-  pin to the next official release after 2606.0 Andromeda (main on
-  2026-11-25: Pickles/Wasabi content, Chutney reader, muaudio daemon,
-  performance levels instead of governors, JSON theme layouts and main
-  menu styles, lower idle/sleep power); rebase the port's patches, the
-  theme format update comes with it.
-- **Overclock beyond stock** (CPU above 1512 MHz, GPU above 520 MHz) as an
-  explicit, labelled option.
-- **Bluetooth** through a combo dongle (bluez, `bt_*.sh`).
-- **Applications:** PortMaster (M11), the other standalone emulators (Mupen64Plus
-  is in since M7; PPSSPP, DraStic, Flycast, YabaSanshiro and ScummVM since M8).
-- **Web services:** ttyd, Syncthing, mDNS, the landing page.
-- **Automated builds and update packages.**
+### M17 — Media and applications (v1.1.6)
+
+1. Wasabi media player (`frontend/video`) and the Media Player system. L
+2. Book Reader (mReader). M
+3. Upstream applications: vTree Gold, 2048 Plus (licences first). M
+4. Upstream external launchers: OpenBOR, XRoar, Pyxel, Crisp Game Lib,
+   DraStic legacy (with gptokeyb). M
+
+### M18 — RetroArch and Bluetooth (v1.2.0)
+
+1. RetroArch as an application and as the second runtime (`lr-*`
+   launchers, configs, overrides, the Restore tasks, Import RetroArch
+   saves to Pickles). L
+2. Bluetooth through a USB dongle (bluez, `bt_*.sh`, controllers, A2DP
+   audio; the firmware question of decision 38). L
+
+## P2 — GPU and kernel base
+
+### M19 — Measurement (trial kernels only)
+
+Both candidates boot as trial kernels (`muos-boot-slot`, fallback to the
+current kernel), never as main until M20:
+
+1. dArkOSen 5.10 (DavOS-5.10, kbase g29p1, newer Mali userspace, Vulkan)
+   built from source with the port's patches (battery 0001–0011, MMC).
+2. ROCKNIX mainline 6.x + Panfrost/Mesa (open GPU stack, no Mali blob)
+   with the port's userspace.
+3. One benchmark set on both and on 4.4: the heavy systems (PSP God of
+   War, DC, Saturn Sonic R, N64, NDS), the menu, the 8/16-bit fps,
+   power draw, sleep/resume, Wi-Fi, audio, battery; plus what only the
+   newer stacks run (Vulkan, Dolphin, Azahar). Measurement plan:
+   [emulator-survey.md](emulator-survey.md) "Kernel 5.10".
+4. Decision for the user with the numbers (decision 56).
+
+### M20 — Switch to the winner
+
+Full requalification of the chosen kernel (panel, input, audio, charger
+and battery, sleep, Wi-Fi drivers, the 22 models), delivered through the
+update path's kernel trial.
+
+## P3 — standalone emulators beyond upstream
+
+### M21 and later
+
+pirry's YabaSanshiro as the Saturn default (decision 53; the former
+M14 plan: build in the container with the port's input map, quit and
+state patches; `muos-yabasanshiro` picks it; Sonic R T2), then the
+survey items the user picks (DSperate, Flycast 2021, Naomi/Atomiswave,
+Amiberry, Hatari, VICE, OpenBOR, ...). Heavy-system rule (AGENTS.md):
+performance first.
+
+## Other tracks (unscheduled)
+
+- Overclock beyond stock (CPU above 1512 MHz, GPU above 520 MHz) as a
+  labelled option.
+- Later model waves: the rg351v clones and R50S (other input names),
+  the Y3506 boards, the 720/1024 panels (a frontend resolution port).
+- Automated builds and update packages.
 
 ## Approach
 
@@ -160,8 +179,8 @@ panels or clones.
 - **Reference repos:** use dArkOSen to learn how the hardware already works,
   and ROCKNIX to compare DTS, drivers and panels.
 - **Input:** use the portable evdev backend, not userspace GPIO/ADC.
-- **Kernel base:** the dArkOSen/rk351 4.4 BSP. ROCKNIX is the fallback if
-  provenance, licences or stability can't be closed.
+- **Kernel base:** the dArkOSen/rk351 4.4 BSP until P2 (M19–M20)
+  measures 5.10 and mainline + Panfrost against it.
   - Never copy the BSP DTB into mainline.
   - A ROCKNIX panel overlay is a migration option, not a universal DTB.
 - **Image format:** ext4 root plus FAT boot, built with Buildroot
@@ -197,6 +216,9 @@ ships 4.4.189 and 5.10.252 side by side (Vulkan, Dolphin and Azahar on
 5.10 only). No published 4.4-vs-5.10 numbers. Gains to expect and the
 measurement plan: [emulator-survey.md](emulator-survey.md) "Kernel
 5.10". Next step: a measurement trial on the bench (trial kernel), not a
-switch. If the Mali licence can't
-be resolved, v1.0 still ships it as community practice (decision 35);
-the mainline/Panfrost track replaces it only if that stops being viable.
+switch.
+
+**Update 2026-11-28 (decision 54):** P2 (M19) measures 5.10 *and*
+mainline + Panfrost after P1; the one with the larger performance or
+compatibility gain wins, the licence question of the Mali blob counting
+for Panfrost.

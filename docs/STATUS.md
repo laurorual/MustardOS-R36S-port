@@ -14,7 +14,9 @@ Phase 5 (own-card firmware). M1–M13 done: **v1.1.2 ready to publish
 2026-11-28** (M13 First Boot + games card format, port libraries; T3
 round 2 ok; the user runs `build/release/publish-v1.1.2.sh`); v1.1.1
 (2026-11-27) is GitHub's latest until then. m13e is the recovery image.
-**Next: M14**, heavy-system emulators for v1.1.3 (decision 53).
+**Now: M14** (P1 upstream parity, quick wins, v1.1.3); the plan was
+re-prioritised by decision 54 (roadmap.md: P1 parity with MustardOS
+2606.0, P2 GPU/kernel base, P3 extra standalone emulators).
 
 ## Device and bench
 
@@ -149,28 +151,40 @@ power-cut recovery. Full list per milestone in milestones.md.
 
 ## Decisions for the user
 
-None (decision 53: pirry's YabaSanshiro in v1.1.3; the rest of
-[emulator-survey.md](emulator-survey.md) to analyse together).
+- **Decision 55 (needed by M16):** large optional content (most new
+  cores, game data, soundfonts, big applications) on p3 through a pack
+  store (Core Management online + Archive Manager offline), because p2
+  (~260 MB free) can't grow through updates. Recommended: yes.
+  Alternative: a compressed (squashfs) root, a bigger change to the
+  update and trial-root paths.
+- Which [emulator-survey.md](emulator-survey.md) items go into P3
+  (decision 53, after P2).
 
 ## T3 queue
 
 Empty (v1.1.2 T3 round 2 ok, 2026-11-28). After the publish: none.
 
-## Current milestone: M14 — heavy-system emulators, v1.1.3 (decision 53)
+## Current milestone: M14 — P1 quick wins and broken visible entries (v1.1.3)
 
-Goal: pirry's YabaSanshiro as the Saturn default, built from source
-(github.com/pirrypirrypirry/yabasanshiro-pirry, GPL-2.0; ROCKNIX's
-`yabasanshiro-pirry-sa` recipe as a reference), then the survey items
-the user picks (docs/emulator-survey.md).
-Items (plan):
-1. `build-yabasanshiro-pirry.sh` in the container (GLES3, our GCC 13
-   sysroot), the port's patches carried over: muOS-Keys input map,
-   SIGTERM quit (Fn+Start), the fps log for T2, state on exit if the
-   other standalones do it; its per-game menu and settings kept.
-2. `muos-yabasanshiro` picks it (`ext-yabasanshiro-pirry` default, the
-   current one selectable); a migration moves Saturn folders that still
-   carry the old default.
-3. T2: Sonic R and two more games (fps log, presented frames, heat),
-   quit, sleep/resume, BIOS and HLE.
-4. Survey A/Bs the user approves (DSperate, Flycast 2021, ...).
-Expected T3: Saturn games feel, the menu (Select), quit, states.
+Goal: the small upstream-parity items of [roadmap.md](roadmap.md) M14
+([upstream-gap.md](upstream-gap.md) for details), easiest first; then
+straight on into M15 (network, web, USB) so one T3 round covers both
+(decision 54: as many features as possible per T3).
+Items (status):
+1. Upstream hotkeys: safe restart / shutdown / force quit, overlay
+   toggle — planned.
+2. Restore PortMaster and the standalone configuration Restore tasks —
+   planned.
+3. Background music, shaders, colour filters, overlays on p2 — planned.
+4. Supporters and Credits (`mucredits`) — planned.
+5. blueMSX Machines/Databases (MSX, SVI, Coleco) — planned.
+6. Mustard Terminal (`muxterm`) + Frotz — planned.
+7. `mudns` local names — planned.
+8. T2 sweep of Pickles features, screensavers, passcode, kiosk — planned.
+9. Direct Link hidden until M15 — planned.
+Tests: T0 build/shellcheck, T1 ELF deps, T2 per item on the bench
+(hotkeys by injected input, tasks in native task mode, assets loaded by
+muxretro, credits/terminal screens by screenshot), trial-root T2 of the
+m14 image. Expected T3: hotkeys in a game, the Restore tasks, music,
+shaders/filters/overlays in Pickles, Credits, Terminal, MSX, RetroAchievements
+login.

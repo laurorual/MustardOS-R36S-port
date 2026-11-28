@@ -4,7 +4,10 @@ Candidates to analyse later (decision 53): other standalone builds for
 the systems the port has, other emulators for them, and standalones for
 systems it does not have yet. Nothing here is decided; each entry needs a
 bench measurement before it replaces anything (AGENTS.md "Heavy
-systems": performance first, dArkOSen the first reference).
+systems": performance first, dArkOSen the first reference). Since
+decision 54 the standalones here are P3 (roadmap.md M21+, after P1
+parity and the P2 kernel measurement); the "Kernel 5.10" section feeds
+P2 (M19).
 
 Sources: arkos4clone's tree and release notes (2026-11-28), the local references (`refs/darkosen` launchers in
 `usr/local/bin`; ROCKNIX `packages/virtual/emulators/package.mk` on
