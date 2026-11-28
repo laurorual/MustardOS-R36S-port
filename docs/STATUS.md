@@ -164,27 +164,67 @@ power-cut recovery. Full list per milestone in milestones.md.
 
 Empty (v1.1.2 T3 round 2 ok, 2026-11-28). After the publish: none.
 
-## Current milestone: M14 — P1 quick wins and broken visible entries (v1.1.3)
+## Current milestone: M14 + M15 — P1 quick wins, web and USB (v1.1.3)
 
-Goal: the small upstream-parity items of [roadmap.md](roadmap.md) M14
-([upstream-gap.md](upstream-gap.md) for details), easiest first; then
-straight on into M15 (network, web, USB) so one T3 round covers both
-(decision 54: as many features as possible per T3).
-Items (status):
-1. Upstream hotkeys: safe restart / shutdown / force quit, overlay
-   toggle — planned.
-2. Restore PortMaster and the standalone configuration Restore tasks —
-   planned.
-3. Background music, shaders, colour filters, overlays on p2 — planned.
-4. Supporters and Credits (`mucredits`) — planned.
-5. blueMSX Machines/Databases (MSX, SVI, Coleco) — planned.
-6. Mustard Terminal (`muxterm`) + Frotz — planned.
-7. `mudns` local names — planned.
-8. T2 sweep of Pickles features, screensavers, passcode, kiosk — planned.
-9. Direct Link hidden until M15 — planned.
-Tests: T0 build/shellcheck, T1 ELF deps, T2 per item on the bench
-(hotkeys by injected input, tasks in native task mode, assets loaded by
-muxretro, credits/terminal screens by screenshot), trial-root T2 of the
-m14 image. Expected T3: hotkeys in a game, the Restore tasks, music,
-shaders/filters/overlays in Pickles, Credits, Terminal, MSX, RetroAchievements
-login.
+Goal: roadmap M14 and M15 ([upstream-gap.md](upstream-gap.md)), easiest
+first, one T3 round for both (decision 54). Bench: test128 runs the
+m13e root plus these changes by `install-rootfs.sh` (root rw/ro, web
+Dashboard and Local DNS left enabled for the T3).
+
+M14 (commit 8e59c7a):
+1. Hotkeys (`muos-osf`, `share/hotkey/osf.json`): L2+R2+START safe
+   restart, L2+R2+SELECT safe shutdown, R2+SELECT+B force quit, L2+R2+Y
+   overlay toggle — **done, T2 `t2-osf.sh` 7/7** (autosave written
+   before the reboot; the power-off combo is T3 only). `muos-hotkey`
+   now restarts a dead muhotkey (it stayed dead before).
+2. Restore Tasks: PortMaster (keeps runtimes and ports, rolls back on a
+   failed install), PPSSPP/DraStic/YabaSanshiro/Flycast/Mupen64Plus
+   configuration — **done, T2** (files removed and reseeded; N64 PASS;
+   PortMaster reinstalled, `t2-portmaster.sh` PASS); 31 languages.
+3. Background music, credits media, Pickles shaders (26), colour
+   filters (10), overlay images — **done, T2 `t2-pickles-shaders.sh`:
+   every shader and filter holds 60 fps on NES** (p95 ≤ 17.6 ms).
+4. Supporters and Credits (`mucredits`) — **done, T2** (opens, music,
+   B back to Information).
+5. blueMSX Machines/Databases with C-BIOS (no proprietary ROMs), S91
+   seeds MUOS/bios — **done, T2** (MSX smoke ROM 60 fps).
+6. Mustard Terminal (`muxterm`) and the Frotz/Terminal external cores
+   (`dfrotz` 2.55 from source) — **done, T2** (start/return; typing is
+   T3).
+7. `mudns` — moved into M15 item 1 (done there).
+8. Pickles RetroAchievements, cheats, Network Play, run-ahead, macros;
+   screensavers, passcode, kiosk — compiled in, T3 only.
+9. Direct Link — **hidden** (frontend 0001; needs FunctionFS and a
+   second console).
+
+M15 (commit 08d82c7):
+1. Web Dashboard (muweb) + Local DNS (mudns) + ttyd + Syncthing through
+   upstream's unmodified `web/service.sh` — **done, T2** (dashboard
+   200, status/detail/activity/history/pickles/catalogue, file
+   browse/upload/download/remove, `muos.local` resolves, ttyd 200,
+   Syncthing v2.0.2 downloaded to p3 and 200, autostart after a
+   reboot). Remote View: not ported (fb0 does not show the KMS plane;
+   needs a DRM capture tool).
+2. USB storage at /mnt/usb (boot, udev, Mount/Eject tasks) — **done to
+   T1** (no hub on the bench: question sent to the user).
+3. Ethernet, USB audio auto-switch — open (hardware question).
+4. Storage migration/sync/purge between SD1 and SD2, card preparation —
+   next.
+5. Direct Link — hidden (see M14 item 9).
+
+T3 checklist (draft, grows with the milestone):
+1. In a game: L2+R2+START restarts, L2+R2+SELECT powers off (state
+   saved, resumes), R2+SELECT+B closes the game at once.
+2. Information → Apoiadores e créditos: the credits roll with music; B
+   returns.
+3. Aplicativos → Mustard Terminal: type `ls` with the on-screen
+   keyboard; quit.
+4. Configurações → Personalização → Música de fundo → Global: music in
+   the menu.
+5. In a NES game, Pickles menu → Exibição: pick a shader (crt-dreams)
+   and a colour filter (warm tone): the picture changes.
+6. Ferramentas de sistema → Tarefas de restauração → Restaurar
+   PortMaster (Wi-Fi on): PortMaster opens with its ports.
+7. A PC on the same Wi-Fi: http://muos.local shows the Dashboard; files
+   tab lists ROMS (Conectividade → Serviços web: Dashboard and Local DNS
+   on).
