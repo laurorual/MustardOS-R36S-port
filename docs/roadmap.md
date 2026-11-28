@@ -112,17 +112,24 @@ Small items that fit p2, ordered by effort:
 
 ### M17 — Media and applications (v1.1.6)
 
-1. Wasabi media player (`frontend/video`) and the Media Player system. L
+1. Wasabi media player (`frontend/video`) and the Media Player system —
+   done (a83140b, `build-wasabi.sh`). L
 2. Book Reader (mReader). M
-3. Upstream applications: vTree Gold, 2048 Plus (licences first). M
+3. Upstream applications: vTree Gold, 2048 Plus — done (`muos-extra`:
+   Task Toolkit → Extras downloads them from MustardOS/internal at the
+   pin, decision 56's model). M
 4. Upstream external launchers: OpenBOR, XRoar, Pyxel, Crisp Game Lib,
-   DraStic legacy (with gptokeyb). M
+   DraStic legacy (with gptokeyb). Each needs its own port launcher:
+   upstream's ext-openbor.sh removes /userdata (p3 here). M
 
 ### M18 — RetroArch and Bluetooth (v1.2.0)
 
 1. RetroArch as an application and as the second runtime (`lr-*`
    launchers, configs, overrides, the Restore tasks, Import RetroArch
-   saves to Pickles). L
+   saves to Pickles). Built from source (v1.21.0 + upstream's
+   tool/retroarch-patches for RK3326; upstream's retroarch-rk needs
+   FFmpeg 7 and libass the port lacks); its data folder through
+   muos-extra. L
 2. Bluetooth through a USB dongle (bluez, `bt_*.sh`, controllers, A2DP
    audio; the firmware question of decision 38). L
 
