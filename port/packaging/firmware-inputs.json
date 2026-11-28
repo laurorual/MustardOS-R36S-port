@@ -5279,7 +5279,7 @@
    "path": "/opt/muos/frontend/lib/libmuxmod.so",
    "type": "file",
    "mode": "755",
-   "sha256": "577f6cbf7681b1462221df9952886435dfaada376c51a597ead4717a7eb83286",
+   "sha256": "e16e10902b1c21a75188750a128af20ba87d10d83bb8ad5a9248a595d54f42d1",
    "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/lib/libmuxmod.so"
   },
   {
@@ -17623,6 +17623,13 @@
    "mode": "755",
    "sha256": "c2762364e37c12474c74963c43d8e60e48cd985e1d307e3fed36489ac07f12ee",
    "origin": "build/m15/kmsgrab/tree/usr/bin/muos-kmsgrab"
+  },
+  {
+   "path": "/opt/muos/frontend/muverify",
+   "type": "file",
+   "mode": "755",
+   "sha256": "7d91b1cea26ad7a99bf965957f4727fb508bb7e36705668c5574ca73962ff211",
+   "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/muverify"
   }
  ],
  "remove": [

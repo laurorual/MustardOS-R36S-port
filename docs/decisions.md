@@ -176,10 +176,17 @@ overrides an earlier one where they conflict (noted inline).
     stable MustardOS release interrupts the plan: port it first, then
     resume. As many features as possible before each T3 round. Lifts
     decision 7 (the web services are P1 items now).
-55. (pending) Large optional content (cores beyond the defaults, game
-    data, soundfonts, big applications) goes to p3 through a pack store
-    (Core Management + Archive Manager), since p2 (1 GiB, ~260 MB free)
-    can't grow through updates. Recommended; needed by M16.
+55. (2026-11-28) Large optional content (cores beyond the defaults, game
+    data, soundfonts, big applications) goes to p3 (a pack store: the
+    upstream Core Management screen online, Archive Manager offline),
+    since p2 (1 GiB, ~116 MB free after M16 batch 2) can't grow through
+    updates.
+56. (2026-11-28) Core Management downloads upstream's own signed aarch64
+    cores (MustardOS/extra releases, 197 cores; glibc 2.33 at most, the
+    port has 2.41) into p3, unmodified: the user downloads them from
+    MustardOS as PortMaster from its project; the port does not
+    redistribute them. A courtesy note to the MustardOS team is
+    recommended (decision 34).
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

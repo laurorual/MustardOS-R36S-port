@@ -63,6 +63,16 @@ case "${1:-}" in
         [ -e "$port/config/$f" ] && continue
         mkdir -p "$port/config/${f%/*}"; cp -p "/opt/muos/config/$f" "$port/config/$f"; echo "runtime: added config $f"
     done
+    # M16: upstream's download addresses (Core Management, the Pickles
+    # shader/filter/overlay catalogues, language packs): a p3 config made
+    # before they shipped holds empty files
+    for f in /opt/muos/config/extra/*/data; do
+        [ -s "$f" ] || continue
+        t=$port/config/${f#/opt/muos/config/}
+        [ -s "$t" ] || { mkdir -p "${t%/*}"; cp -p "$f" "$t" && echo "runtime: set config ${f#/opt/muos/config/}"; }
+    done
+    # M16: the image's cores plus the ones downloaded to p3 in one folder
+    /usr/libexec/muos-cores setup || echo "runtime: core folder not merged"
     # M5: the muOS version the image is built from (upstream internal
     # config/system/version at the pinned commit) is not a user setting:
     # always the image's. The frontend accepts themes by it (else every

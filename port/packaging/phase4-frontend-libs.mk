@@ -8,6 +8,8 @@
 # M14: also mucredits (a $(MODULES) entry), the terminal (muxterm, upstream
 # terminal/Makefile) and upstream's $(MODULE_DAEMONS) mudns, muweb and
 # mulink (their _SRC/_CFLAGS from the upstream Makefile, libc only).
+# M16: upstream's tool muverify (Core Management's signature and SHA256
+# checks; libcrypto from the SDK instead of upstream's static copy).
 TEST_IMAGE ?= 1
 PKGS = sdl2 SDL2_image SDL2_mixer SDL2_ttf harfbuzz freetype2 libpng libcurl libavformat libavcodec libswscale libswresample libavutil libarchive openssl
 CPPFLAGS = -I. -Ivendor -Imodule -Imodule/ui -Ivendor/plutosvg/source -Ivendor/plutosvg/plutovg/include -I../deps/include $(shell $(PKG_CONFIG) --cflags $(PKGS)) -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES
@@ -32,10 +34,13 @@ RPATH = -Wl,--enable-new-dtags,-rpath,'$$ORIGIN'
 .DEFAULT_GOAL := all
 .PHONY: all exes
 all: $(addprefix $(BIN)/lib/,libui.so libmuxcom.so libmuxmod.so libplutosvg.so)
-exes: $(addprefix $(BIN)/,$(EXES) $(DAEMONS) muxterm)
+exes: $(addprefix $(BIN)/,$(EXES) $(DAEMONS) muxterm muverify)
 $(addprefix $(BIN)/,$(DAEMONS)): $(BIN)/%: module/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $($*_CFLAGS) $(LDFLAGS) module/$*.c $($*_SRC) -pie -Wl,--gc-sections -Wl,-z,relro,-z,now -s -o $@
+$(BIN)/muverify: module/muverify.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) module/muverify.c -lcrypto -pie -Wl,--gc-sections -Wl,-z,relro,-z,now -s -o $@
 $(BIN)/muxterm: $(call obj,$(TERMSRC)) $(BIN)/lib/libmuxmod.so
 	$(CC) $(CFLAGS) $(LDFLAGS) $(call obj,$(TERMSRC)) -L$(BIN)/lib -lui -lmuxcom -lmuxmod -lplutosvg $(LIBS) -lutil -pie -Wl,--gc-sections -Wl,-z,relro,-z,now -Wl,--enable-new-dtags,-rpath,'$$ORIGIN/lib' -s -o $@
 $(addprefix $(BIN)/,$(EXES)): $(BIN)/%: $(OBJ)/module/%.o $(BIN)/lib/libmuxmod.so

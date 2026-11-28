@@ -49,7 +49,7 @@ first one has no blocking item; the T3 items still follow AGENTS.md
 and updates can't resize it. System pieces and the small assets go to
 p2; large optional content (most new cores, game data, soundfonts, big
 applications) goes to p3 through an installable pack store (M16,
-decision 55 pending). Every P1 milestone reports the p2 free space.
+decisions 55-56). Every P1 milestone reports the p2 free space.
 
 ## P1 — upstream parity
 
@@ -98,8 +98,8 @@ Small items that fit p2, ordered by effort:
 ### M16 — Cores, content and Core Management (v1.1.5)
 
 1. The pack store for large content on p3 (decision 55): Core
-   Management (upstream's screen, the port's packs from its GitHub
-   releases) plus offline install through Archive Manager. L
+   Management with upstream's own signed cores (decision 56) installed
+   on p3, plus offline install through Archive Manager. M
 2. The 26 systems upstream shows by default without a port core (game
    engines first: Doom, Wolfenstein 3D, Cave Story, Quake I/II, RPG Maker,
    J2ME; then Amiga, C64, Atari ST/800/5200, Amstrad, PC-88/98,
@@ -142,7 +142,7 @@ current kernel), never as main until M20:
    power draw, sleep/resume, Wi-Fi, audio, battery; plus what only the
    newer stacks run (Vulkan, Dolphin, Azahar). Measurement plan:
    [emulator-survey.md](emulator-survey.md) "Kernel 5.10".
-4. Decision for the user with the numbers (decision 56).
+4. Decision for the user with the numbers.
 
 ### M20 — Switch to the winner
 

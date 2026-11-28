@@ -1,0 +1,42 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# M16 (decisions 55, 56): libretro cores from two places in one folder.
+# The image's cores are on the read-only root (/opt/muos/share/core); the
+# ones Core Management downloads (upstream's signed MustardOS/extra
+# packages, "Core - NAME.muxzip") or Archive Manager installs go to p3,
+# MUOS/port/core (the port's script/archive/core.sh). /opt/muos/share/core
+# becomes a tmpfs folder of links to both, the p3 copy winning (the user
+# chose it: an update of a bundled core), so muxretro, the coredb, Core
+# Management and muxassign see every core where upstream keeps them.
+#   muos-cores setup     boot (S91): keep the image's folder at
+#                        /run/muos/core-image, bind the link folder over it
+#   muos-cores refresh   rebuild the links (after an install or removal)
+#   muos-cores status
+set -u
+img=/run/muos/core-image view=/run/muos/core-view dest=/opt/muos/share/core
+p3=/userdata/MUOS/port/core
+say() { echo "muos-cores: $*"; }
+mounted() { grep -q " $1 " /proc/mounts; }
+refresh() {
+    [ -d "$img" ] && [ -d "$view" ] || return 1
+    mkdir -p "$p3" 2>/dev/null
+    find "$view" -mindepth 1 -maxdepth 1 -type l -exec rm -f {} + 2>/dev/null
+    for f in "$img"/*; do [ -e "$f" ] && ln -sfn "$f" "$view/${f##*/}"; done
+    n=0
+    for f in "$p3"/*; do
+        [ -f "$f" ] || continue
+        ln -sfn "$f" "$view/${f##*/}"; n=$((n + 1))
+    done
+    say "$(find "$view" -mindepth 1 -maxdepth 1 | wc -l) cores, $n from p3"
+}
+case "${1:-}" in
+setup)
+    mounted "$dest" && { refresh; exit 0; }
+    mkdir -p "$img" "$view" || exit 1
+    mount --bind "$dest" "$img" || exit 1
+    refresh
+    mount --bind "$view" "$dest" || { umount "$img"; exit 1; } ;;
+refresh) refresh ;;
+status) mounted "$dest" && echo "merged: $(find "$dest" -mindepth 1 -maxdepth 1 | wc -l) cores, $(find "$p3" -mindepth 1 -maxdepth 1 -type f 2>/dev/null | wc -l) from p3" || { echo plain; exit 1; } ;;
+*) echo "usage: $0 setup|refresh|status" >&2; exit 2 ;;
+esac
