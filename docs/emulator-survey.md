@@ -6,7 +6,7 @@ systems it does not have yet. Nothing here is decided; each entry needs a
 bench measurement before it replaces anything (AGENTS.md "Heavy
 systems": performance first, dArkOSen the first reference).
 
-Sources: the local references (`refs/darkosen` launchers in
+Sources: arkos4clone's tree and release notes (2026-11-28), the local references (`refs/darkosen` launchers in
 `usr/local/bin`; ROCKNIX `packages/virtual/emulators/package.mk` on
 `next`, the RK3326 lines), the emulators' own pages, and the R36S
 compatibility lists. r/R36S itself could not be read (Reddit refuses the
@@ -46,10 +46,72 @@ agent's tools); threads the user finds can be added here.
 | Nintendo DSi | DSperate | dArkOSen, ROCKNIX (`ndsiware`) | comes with the DSperate trial |
 | PC (x86 games) | box64 (+ Wine) | ROCKNIX (aarch64) | PortMaster already uses box64 for its ports; a general Wine setup is too heavy for 1 GB |
 
-Not feasible on the RK3326 (1 GB, Cortex-A35, Mali-G31): PS2
-(AetherSX2/NetherSX2/ARMSX2), GameCube/Wii (Dolphin), 3DS
-(Azahar/Citra), PS Vita (Vita3K), Switch. ROCKNIX enables none of them
-on RK3326.
+ROCKNIX enables no PS2, GameCube/Wii, 3DS, Vita or Switch emulator on
+RK3326; arkos4clone does (below). Vita3K and Switch stay out of reach
+(1 GB RAM).
+
+## PS2, GameCube/Wii, 3DS: arkos4clone 20261126
+
+[arkos4clone](https://github.com/lcdyk0517/arkos4clone) (MIT; ArkOS and
+dArkOS for RK3326 clones; release 20261126, 2026-11-26) added a PS2
+emulator, standalone Dolphin and a 3DS core. Its launchers
+(`rootfs/dArkOS/usr/local/bin/{armsx2,dolphin,azahar}.sh`):
+
+| System | Emulator | Graphics | Kernel in arkos4clone | Notes |
+|---|---|---|---|---|
+| PS2 | **ARMSX2** `armsx2-sdl` (github.com/ARMSX2/ARMSX2, PCSX2 for ARM64, GPL-3.0), ~50 MB binary + resources | Vulkan (Renderer = 14) through **malisx2** (`VK_ICD_FILENAMES=/opt/malisx2/malisx2.json`), KMSDRM, ALSA | **4.4.189 and 5.10** | BIOS `SCPH*.BIN` in bios; Select+X menu, Select+Start quit; per-card data dir; a single-track .cue is opened as its .bin |
+| GameCube / Wii | **Dolphin** `dolphin-emu-nogui -p drm` (GPL-2.0+), its own libstdc++ and glibc 2.42 runtime | Vulkan | **5.10 only** (the launcher refuses on 4.4: "Vulkan is not available on the 4.4 kernel") | ROMs in `gc` / `wii`; Select+Start quit |
+| 3DS | **Azahar** libretro core (Citra fork, GPL-3.0) | Vulkan through malisx2 | **5.10 only** | `boot9.bin` in bios; encrypted games need lcdyk0517/3dsdec |
+
+**malisx2** (github.com/bmdhacks/malisx2, MIT; v0.6.1 of 2026-11-23): a
+Vulkan 1.3 driver for Mali v7 (G31, G51, G52, G76) and later that talks
+to Arm's kbase kernel driver directly, built on Mesa's Vulkan runtime and
+Bifrost compiler (Mesa's own licences), `VK_KHR_display` swapchains (no
+compositor). Written for ARMSX2: on Linux it implements what ARMSX2
+uses, other entry points fail. 0.5.1 fixed the G31; it runs on the old
+Rockchip BSP kbase of the 4.4 kernels (the "UK 11.7" interface, the one
+the port's kernel has). Another R36S port of ARMSX2 on stock ArkOS
+(github.com/b3479761/Porting-ARMSX2-SDL-TO-R36S-ARKOS-FULL-SPEED,
+GPL-3.0) uses the same pair; it warns that sleep during a game freezes
+the driver. Neither publishes fps; the user reports good speed in
+lighter games.
+
+Facts on the port's side:
+- glibc 2.41 (as dArkOS4Clone, where `armsx2-sdl` starts natively); the
+  prebuilt binaries are Debian trixie builds (GCC 14 libstdc++, as
+  pirry's dArkOS build): build from source in the container, as for
+  YabaSanshiro.
+- The bundled Hardkernel libmali (r13p0, "gbm_with_vulkan_and_cl")
+  already exports Vulkan (`vkCreateInstance`, 221 `vk*` symbols); the
+  root has no Vulkan loader yet (Buildroot `vulkan-loader`,
+  `vulkan-headers` are available). Whether that blob's Vulkan works on
+  the 4.4 kbase is untested; arkos4clone enables Vulkan for PPSSPP and
+  Flycast only on 5.10, which suggests it does not (or not well).
+- RAM: 1 GB with zram; PS2 (32 MB EE + 4 MB VRAM + JIT caches) fits;
+  Dolphin and 3DS are tight.
+
+Assessment:
+1. **PS2 (ARMSX2 + malisx2): feasible on the current kernel.** Work:
+   vulkan-loader in the rootfs, malisx2 built from source (meson, rustc
+   >= 1.85, bindgen; a cross build like its ROCKNIX recipe), ARMSX2 SDL
+   built from source, a `muos-armsx2` launcher (Fn+Start quit by
+   SIGTERM or its hotkey, the level bar if it presents through SDL,
+   states on exit), ROMS/PS2 + BIOS check. Expect light games only;
+   measure fps and heat (performance governor, maybe the overclock
+   option). Sleep must stop the emulator first (the driver freezes).
+   Licences: GPL-3.0 + MIT + Mesa (MIT): source in the bundle.
+2. **Vulkan for PPSSPP/Flycast/others:** test malisx2 and the libmali
+   Vulkan on the 4.4 kbase with vulkaninfo/vkcube first; malisx2 does
+   not aim beyond ARMSX2 on Linux.
+3. **GameCube/Wii (Dolphin) and 3DS (Azahar): need the 5.10 kernel** in
+   arkos4clone. For the port that is a kernel-base change (roadmap
+   "Kernel base": a 5.10 BSP kernel or mainline, full re-qualification
+   of display, audio, Wi-Fi, sleep, battery) unless they work with
+   malisx2 on 4.4, which nobody reports. arkos4clone's dual-kernel boot
+   (`switch-kernel`, 4.4.189 and 5.10.252 side by side) is a model: the
+   port's boot records already hold two kernels. Later milestone; 1 GB
+   limits them to the lightest games anyway.
+
 
 ## Order to analyse (suggestion)
 
@@ -60,3 +122,8 @@ on RK3326.
 5. Amiberry, Hatari, VICE, OpenBOR (new systems, light, open source).
 6. GLideN64 per game; DuckStation per game; newer PPSSPP A/B.
 7. BigPEmu, hypseus-singe, Doom, Apple II (niche).
+8. PS2: ARMSX2 + malisx2 on the current kernel (a milestone of its own:
+   Vulkan stack, two source builds, launcher, heat).
+9. Vulkan test of malisx2 / libmali on 4.4 (decides 10 and the Vulkan
+   backends of PPSSPP and Flycast).
+10. GameCube/Wii and 3DS: with a 5.10 kernel (a kernel-base decision).
