@@ -70,7 +70,8 @@ Libretro cores
 - M16 cores (sources and commits in the bundle, port/scripts/build-cores.sh): prboom, ecwolf, tyrquake,
   vitaquake2, atari800, a5200, cap32, beetle-supergrafx, beetle-pcfx, beetle-vb, vice (x64), hatari, PUAE 2021
   (GPL-2.0); nxengine (GPL-3.0); quasi88 (BSD-3-Clause); potator (Unlicense); gw (Zlib); neocd (LGPL-3.0);
-  NP2kai (MIT). Data in MUOS/bios: prboom.wad and ecwolf.pk3 (GPL-2.0); Cave Story (freeware, Studio Pixel)
+  NP2kai (MIT); batch 2: TIC-80, Ardens, ChaiLove (MIT), Vircon32 (BSD-3-Clause), mGBA (MPL-2.0), SwanStation,
+  Gearboy (GPL-3.0), Genesis Plus GX and Snes9x (non-commercial). Data in MUOS/bios: prboom.wad and ecwolf.pk3 (GPL-2.0); Cave Story (freeware, Studio Pixel)
 - gearcoleco, GPL-3.0: https://github.com/drhelius/Gearcoleco 8e86678387d0818e87a5b437d74390bf2ad82596
 - gearsystem, GPL-3.0: https://github.com/drhelius/Gearsystem 4b3b1b266e536848ab23b8733f783ae17f0126a6
 - pokemini, GPL-3.0: https://github.com/libretro/PokeMini 132111b76343559860532a1ccc094f93f1ed5650

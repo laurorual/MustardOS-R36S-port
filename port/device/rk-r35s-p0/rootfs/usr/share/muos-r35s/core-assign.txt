@@ -102,3 +102,11 @@ NEOGEOCD|neocd_libretro.so|SNK Neo Geo CD|mu-neocd|performance
 VIRTUALBOY|mednafen_vb_libretro.so|Nintendo Virtual Boy|mu-beetle vb|performance
 SUPERVISION|potator_libretro.so|Watara Supervision|mu-potator|schedutil
 GAMEANDWATCH|gw_libretro.so|Handheld Electronic - Game and Watch|mu-handheld electronic|schedutil
+# M16 batch 2: fantasy consoles (alternative cores of other systems, mGBA,
+# Genesis Plus GX, Snes9x, SwanStation, Gearboy, need no folder: Content
+# Options -> Core picks them; Nestopia (58 fps on SMB3) and Mesen (crashes)
+# are built by build-cores.sh but not shipped)
+TIC80|tic80_libretro.so|TIC-80|mu-tic-80|schedutil
+ARDUBOY|ardens_libretro.so|Arduboy|mu-ardens|schedutil
+VIRCON32|vircon32_libretro.so|Vircon32|mu-vircon32|performance
+CHAILOVE|chailove_libretro.so|ChaiLove|mu-chailove|schedutil

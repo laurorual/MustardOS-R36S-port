@@ -14,4 +14,6 @@ setsid sh -c '
     act=mount; [ "$1" = remove ] && act=eject
     echo "$(cut -d" " -f1 /proc/uptime) $1" >> "/run/muos/$2.log"
     /opt/muos/script/device/storage.sh "$2" $act >> "/run/muos/$2.log" 2>&1
+    # M15: what the mount shows (T2 over the single USB port reads the log later)
+    [ "$act" != mount ] || { grep " /mnt/$2 " /proc/mounts; ls "/mnt/$2" | head -n 8; } >> "/run/muos/$2.log" 2>&1
 ' sh "$1" "$t" < /dev/null > /dev/null 2>&1 &

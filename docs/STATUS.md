@@ -206,11 +206,27 @@ M15 (commit 08d82c7):
    reboot). Remote View: not ported (fb0 does not show the KMS plane;
    needs a DRM capture tool).
 2. USB storage at /mnt/usb (boot, udev, Mount/Eject tasks) — **done to
-   T1** (no hub on the bench: question sent to the user).
-3. Ethernet, USB audio auto-switch — open (hardware question).
-4. Storage migration/sync/purge between SD1 and SD2, card preparation —
-   next.
-5. Direct Link — hidden (see M14 item 9).
+   T1**; USB audio auto-switch (`muos-usbaudio`, udev) and USB Ethernet
+   (`muos-network/ether`, udev, DHCP next to Wi-Fi) — **done to T1**
+   (e1480fa). T2 when the user connects the OTG hub (pendrive, Ethernet
+   adapter, USB-A headphones; the user has them, no second console).
+3. Storage screen (SD1/SD2 per location, upstream's rule), migrate/sync/
+   purge (upstream scripts; rsync in the next image), card preparation
+   (port `prepare.sh`, the system card refused) — **done, T2** with a loop
+   "slot-2 card" (96b9389); migrate/sync need the image (rsync) and a
+   second card for T3.
+4. Direct Link — hidden (see M14 item 9; no second console).
+
+M16 (started; decision 55 still open, batch 1-2 fit p2):
+1. Batch 1 (74bc0e8): 19 cores for the default-visible systems (Doom,
+   Wolf3D, Cave Story with its data, Quake I/II, Amiga, C64, Atari
+   ST/800/5200, Amstrad, PC-88, PC-98, SuperGrafx, PC-FX, Neo Geo CD,
+   Virtual Boy, Supervision, Game & Watch) — **T2 smoke**: Cave Story
+   60 fps, C64/Amiga 50 Hz, SuperGrafx 60. p2 free 146 MB.
+2. Batch 2 (building): TIC-80, Arduboy, Vircon32, ChaiLove; alternatives
+   mGBA, Genesis Plus GX, Snes9x, Nestopia, Mesen, SwanStation, Gearboy.
+3. Later: EasyRPG, Zelda Classic, J2ME (needs a JRE: pack store), MAME
+   2010/FBA 2012 (large: pack store), the Extra systems.
 
 T3 checklist (draft, grows with the milestone):
 1. In a game: L2+R2+START restarts, L2+R2+SELECT powers off (state

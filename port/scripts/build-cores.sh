@@ -75,17 +75,17 @@ hatari https://github.com/libretro/hatari 12166de654c35a8af31abd80de1365910ba80e
 neocd https://github.com/libretro/neocd_libretro b1e04c738cb48a1dae0574b8877f6a116d270ca1 9111c20a2a8a2829564c65693cfa54d5f65358495d3ded6c3a9871e845391462 neocd_libretro.so LGPL-3.0
 np2kai https://github.com/AZO234/NP2kai 5939e0c6d5985c4c08fc70f289a83290e5d3e6f7 e4644079a51c61faf7e1777c8a00e7a643f85a3142a12e9873613ff9b7395a0f sdl/np2kai_libretro.so MIT
 puae2021 https://github.com/libretro/libretro-uae 5dbac2bf90b2dddf9d3f8d5b2ccad0651f798c1d 48dcceda769f4c626da68ad65a59d314bb832e69fb376385ed7a3f76a523475d puae2021_libretro.so GPL-2.0
-tic80 https://github.com/nesbox/TIC-80 3fa64c3afb4a666e95f61dc77b8b55fd722ba118 - b/lib/tic80_libretro.so MIT
-ardens https://github.com/tiberiusbrown/ardens 0af7b20e99fc98352c3f2eab8d76a50cbf6613d2 - b/ardens_libretro.so MIT
-vircon32 https://github.com/vircon32/vircon32-libretro 8b4ff35efb0f3a4c2599fa85ec0e588713f83182 - vircon32_libretro.so BSD-3-Clause
-chailove https://github.com/libretro/libretro-chailove d5cd5c8d27bb83e339fc3c68e7a70d44e6d85cdd - chailove_libretro.so MIT
-mgba https://github.com/libretro/mgba 7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6 - mgba_libretro.so MPL-2.0
-genesis_plus_gx https://github.com/libretro/Genesis-Plus-GX 51348f65738b0c75f4b8b4488fbc67645e3769af - genesis_plus_gx_libretro.so non-commercial(gpgx)
-snes9x https://github.com/libretro/snes9x 204ea1c0b851f960cbf223075eb1c25641cb483c - libretro/snes9x_libretro.so non-commercial(snes9x)
-nestopia https://github.com/libretro/nestopia 349bc90ce4963b73120104590b3d6d893c9df8ce - libretro/nestopia_libretro.so GPL-2.0
-mesen https://github.com/libretro/Mesen db07fcfce64cb09e95b4c61bff39d94c457eeddb - Libretro/mesen_libretro.so GPL-3.0
-swanstation https://github.com/libretro/swanstation 631f0fb31b809e0f889d7c551fe695788e39c1d3 - b/swanstation_libretro.so GPL-3.0
-gearboy https://github.com/drhelius/Gearboy d931cc2af9e66bc96c14c06789d129d8cec61367 - platforms/libretro/gearboy_libretro.so GPL-3.0
+tic80 https://github.com/nesbox/TIC-80 3fa64c3afb4a666e95f61dc77b8b55fd722ba118 bec68f95a9bec02e122d754eb4adf6ac3ba29727ca01b05622a0f651e24882f0 b/bin/tic80_libretro.so MIT
+ardens https://github.com/tiberiusbrown/ardens 0af7b20e99fc98352c3f2eab8d76a50cbf6613d2 687d164e233dfac6aad3f3a86ea1575f84e8e8bf647679db7b81d17331c751c5 b/ardens_libretro.so MIT
+vircon32 https://github.com/vircon32/vircon32-libretro 8b4ff35efb0f3a4c2599fa85ec0e588713f83182 4b58017a972a1a08783c3b34fd43ac0bd52f383aef64b76a044eeaca881c7ccb b/vircon32_libretro.so BSD-3-Clause
+chailove https://github.com/libretro/libretro-chailove d5cd5c8d27bb83e339fc3c68e7a70d44e6d85cdd 21e63cf41aa67c730790efee99dfdceb2d5beb2f6e813e2db56ae08446f20680 chailove_libretro.so MIT
+mgba https://github.com/libretro/mgba 7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6 5ac864bc69e96fe125ea5dd3114d5ea7792aba939fba5f05aa96e50964bfecd1 b/mgba_libretro.so MPL-2.0
+genesis_plus_gx https://github.com/libretro/Genesis-Plus-GX 51348f65738b0c75f4b8b4488fbc67645e3769af c02cb297cc0030e4089f9ce9f04fbd806cce916de3c036261ecb8829e95a4c06 genesis_plus_gx_libretro.so non-commercial(gpgx)
+snes9x https://github.com/libretro/snes9x 204ea1c0b851f960cbf223075eb1c25641cb483c df7177756d3c68f5f5b296fcbc6379d72072a9154e0eea83cc8308363e622297 libretro/snes9x_libretro.so non-commercial(snes9x)
+nestopia https://github.com/libretro/nestopia 349bc90ce4963b73120104590b3d6d893c9df8ce eba2270cdbbeee9e1563fa4f21537612843f1ecd58e8e067ffca752132cfe64a libretro/nestopia_libretro.so GPL-2.0
+mesen https://github.com/libretro/Mesen db07fcfce64cb09e95b4c61bff39d94c457eeddb 7c432f8b2409af5d51156095358f8c16b637c14486c8d9bfefe15046beb1b45a Libretro/mesen_libretro.so GPL-3.0
+swanstation https://github.com/libretro/swanstation 631f0fb31b809e0f889d7c551fe695788e39c1d3 0d13998b9f1ef78e00c963ad4240d235c9f982450d11e543c4f123184ac0eac0 b/swanstation_libretro.so GPL-3.0
+gearboy https://github.com/drhelius/Gearboy d931cc2af9e66bc96c14c06789d129d8cec61367 8636971a9de27e936e332dacc108dccfefbbe9296a21fdcfdcb7df60e22aecf6 platforms/libretro/gearboy_libretro.so GPL-3.0
 EOF
 }
 # make invocation per core (inside the container, in the source dir)
@@ -146,8 +146,10 @@ make_cmd() {
         # M16 batch 2: fantasy consoles and the alternative cores
         tic80) echo 'mkdir -p b && (cd b && $sdk/bin/cmake .. -DCMAKE_TOOLCHAIN_FILE=$sdk/share/buildroot/toolchainfile.cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_LIBRETRO=ON -DBUILD_PLAYER=OFF -DBUILD_SDL=OFF -DBUILD_SOKOL=OFF -DBUILD_DEMO_CARTS=OFF -DBUILD_TOOLS=OFF -DBUILD_WITH_MRUBY=OFF -DBUILD_STATIC=ON && make -j8 tic80_libretro)' ;;
         ardens) echo 'mkdir -p b && (cd b && $sdk/bin/cmake .. -DCMAKE_TOOLCHAIN_FILE=$sdk/share/buildroot/toolchainfile.cmake -DCMAKE_BUILD_TYPE=Release -DARDENS_LIBRETRO=ON -DARDENS_PLAYER=OFF -DARDENS_DEBUGGER=OFF -DARDENS_WEB_JS=OFF && make -j8 ardens_libretro)' ;;
-        vircon32) echo 'make -j8 platform=unix-armv8 GLES=1' ;;
-        chailove|mgba|mesen) echo 'make -j8 platform=unix' ;;
+        vircon32) echo 'mkdir -p b && (cd b && $sdk/bin/cmake .. -DCMAKE_TOOLCHAIN_FILE=$sdk/share/buildroot/toolchainfile.cmake -DCMAKE_BUILD_TYPE=Release -DENABLE_OPENGLES3=1 -DOPENGL_LIBRARIES=GLESv2 && make -j8)' ;;
+        mgba) echo 'mkdir -p b && (cd b && $sdk/bin/cmake .. -DCMAKE_TOOLCHAIN_FILE=$sdk/share/buildroot/toolchainfile.cmake -DCMAKE_BUILD_TYPE=Release -DLIBMGBA_ONLY=ON -DBUILD_LIBRETRO=ON && make -j8)' ;; # libretro CI flags
+        mesen) echo 'make -j8 -C Libretro platform=unix' ;;
+        chailove) echo 'make -j8 platform=unix' ;;
         genesis_plus_gx) echo 'make -j8 -f Makefile.libretro platform=unix' ;;
         snes9x) echo 'make -j8 -C libretro platform=unix' ;;
         nestopia) echo 'make -j8 -C libretro platform=unix' ;;

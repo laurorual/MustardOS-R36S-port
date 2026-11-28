@@ -1,10 +1,11 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-only
 # muOS R35S port: script/mux/screenshot.sh, after MustardOS internal
-# (550cc58f). The panel is a KMS plane that /dev/fb0 (mufbset -g) does not
-# show, so the request always goes to the frontend (frontend patch 0007
-# serves it on every output, not only in HDMI mode). muxretro has no
-# capture of its own: in a game the request is dropped and logged.
+# (550cc58f). The panel is a KMS plane that /dev/fb0 does not show. M15:
+# muos-kmsgrab reads the plane's framebuffer itself, so games, standalone
+# emulators, ports and applications are captured too (X+L2+R2); the menu
+# and a failed grab go to the frontend (frontend patch 0007 serves the
+# request on every output), as before M15.
 #   screenshot.sh [FILE]   default MUOS/screenshot/muOS_<date>_<n>.png
 
 . /opt/muos/script/var/display.sh
@@ -16,12 +17,6 @@ mkdir "$SS_LOCK" 2>/dev/null || {
 }
 trap 'rmdir "$SS_LOCK" 2>/dev/null' EXIT
 trap 'exit 1' HUP INT TERM
-
-for p in /proc/[0-9]*; do
-	[ "$(readlink "$p/exe" 2>/dev/null)" = /opt/muos/frontend/muxretro ] || continue
-	LOG_WARN "$0" 0 "SCREENSHOT" "In-game screenshots are not supported on this port"
-	exit 1
-done
 
 BASE_DIR="$MUOS_STORE_DIR/screenshot"
 mkdir -p "$BASE_DIR"
@@ -36,6 +31,23 @@ if [ -z "$SS_FILE" ]; then
 fi
 
 LOG_INFO "$0" 0 "SCREENSHOT" "Capturing screenshot"
+# the menu keeps its own capture (it flashes the screen as confirmation);
+# anything else on screen is grabbed from KMS, a short backlight dip confirms
+case "$(GET_VAR "system" "foreground_process" 2>/dev/null)" in
+	"" | mux*) KMS=0 ;;
+	*) KMS=1 ;;
+esac
+if [ "$KMS" = 1 ] && /usr/bin/muos-kmsgrab "$SS_FILE" 2>/dev/null && [ -s "$SS_FILE" ]; then
+	BL=/sys/class/backlight/backlight/brightness
+	if LEVEL=$(cat "$BL" 2>/dev/null) && [ "$LEVEL" -gt 0 ] 2>/dev/null; then
+		echo $((LEVEL / 4)) >"$BL"
+		sleep 0.12
+		echo "$LEVEL" >"$BL"
+	fi
+	LOG_SUCCESS "$0" 0 "SCREENSHOT" "$(printf "Screenshot saved: '%s'" "$SS_FILE")"
+	printf '%s\n' "$SS_FILE"
+	exit 0
+fi
 SS_REQUEST="$MUOS_RUN_DIR/screenshot_request"
 rm -f "$SS_REQUEST" "$SS_REQUEST.$$"
 printf '%s\n' "$SS_FILE" >"$SS_REQUEST.$$" && mv -f "$SS_REQUEST.$$" "$SS_REQUEST"

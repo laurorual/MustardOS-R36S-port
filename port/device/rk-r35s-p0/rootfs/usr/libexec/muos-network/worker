@@ -16,7 +16,8 @@
 #   worker disconnect    drop the association, keep the radio
 #   worker scan          SSIDs (strongest first) to /tmp/net_scan, "[!]" if none
 #   worker service [KEY] start/stop SSH (web/sshd) and SFTP (web/sftp) per the
-#                        muOS web-services toggles; no KEY = all, off = stop
+#                        muOS web-services toggles; no KEY = all, off = stop;
+#                        dev = the developer key's SSH (M15)
 #   worker radio on|off  the menu's Wi-Fi toggle (M4c, settings/network/radio,
 #                        missing = on): off stops everything, unloads the
 #                        driver and keeps the radio down at boot, wake and
@@ -604,6 +605,9 @@ case "${1:-}" in
     case "${2:-all}" in
         all) service sshd; service sftp ;;
         sshd|sftp) service "$2" ;;
+        # M15: the developer key's SSH (:2222, developer images only) for
+        # the Ethernet adapter when Wi-Fi is down (muos-network/ether)
+        dev) service dev ;;
         off) stop_pid sshd; stop_pid sftp ;;
         *) exit 0 ;;
     esac ;;

@@ -38,7 +38,10 @@ add)
     n=0; while [ "$n" -lt 40 ] && [ ! -s "$state/ether-address" ]; do sleep 0.5; n=$((n + 1)); done
     [ -s "$state/ether-address" ] || { say "$i: no DHCP lease yet (udhcpc keeps trying)"; exit 0; }
     say "$i: $(cat "$state/ether-address")"
-    [ -s "$state/address" ] || /usr/libexec/muos-network/worker service all
+    if [ ! -s "$state/address" ]; then
+        /usr/libexec/muos-network/worker service all
+        /usr/libexec/muos-network/worker service dev
+    fi
     /opt/muos/script/web/service.sh extra ;;
 remove)
     [ "$(cat "$state/ether-interface" 2>/dev/null)" = "$i" ] || exit 0

@@ -29,7 +29,6 @@ MustardOS team.
   SoC and slows the CPU.
 - Standalone N64 (Mupen64Plus): no on-screen volume/brightness bar (the
   keys still work); screenshots are saved without a visual confirmation.
-- In-game screenshots work in the menu and the standalone N64 only.
 - Many new systems were checked only with test content; please report
   games that misbehave.
 

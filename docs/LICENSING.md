@@ -22,7 +22,7 @@ it with a commercial product. The port itself is free and must stay so.
 
 | Component | Version / pin | Licence | State |
 |---|---|---|---|
-| Port code (scripts, device files, patches, own tools; v1.1.1: the glyphs `muxtask/update.svg`, `muxtask/cloud.svg`, `muxapp/splore.svg` added to the MustardOS theme, drawn by the port) | this repository | MIT (`LICENSE`); patches to GPL code follow that code's licence | open |
+| Port code (scripts, device files, patches, own tools incl. muos-kmsgrab (M15); v1.1.1: the glyphs `muxtask/update.svg`, `muxtask/cloud.svg`, `muxapp/splore.svg` added to the MustardOS theme, drawn by the port) | this repository | MIT (`LICENSE`); patches to GPL code follow that code's licence | open |
 | MustardOS frontend (muxfrontend, muxretro, libui, libmuxcom, libmuxmod, muhotkey, mubattery; M14: mucredits, muxterm, mudns, muweb, mulink) | MustardOS/frontend `5e8635b3`, built from source + `port/patches/frontend`, `port/patches/muxretro` | GPL-3.0 (vendored deps: their own, e.g. rcheevos MIT) | open |
 | MustardOS internal scripts, configs, share data | MustardOS/internal `550cc58f` (640x480 subset) | GPL-3.0 | open |
 | MustardOS language pack | `release-main-3db301a-20261112-073445` | GPL-3.0 | open |
@@ -66,6 +66,8 @@ the bundle), patches in `port/patches/cores`.
 | pce_fast, ngp, wswan | libretro/beetle-* `2de1ce1c`, `a50d5ac2`, `4b012958` | GPL-2.0 | open |
 | prboom, ecwolf, nxengine, tyrquake, vitaquake2, atari800, a5200, cap32, supergrafx, pcfx, vb, vice_x64, hatari, puae2021 (M16) | pinned in `build-cores.sh` | GPL-2.0 (nxengine GPL-3.0) | open |
 | quasi88 (BSD-3-Clause), potator (Unlicense), gw (Zlib), neocd (LGPL-3.0), np2kai (MIT) (M16) | pinned in `build-cores.sh` (np2kai with `port/patches/cores/np2kai`) | as listed | open |
+| tic80 (MIT), ardens (MIT), vircon32 (BSD-3-Clause), chailove (MIT), mgba (MPL-2.0), swanstation (GPL-3.0), gearboy (GPL-3.0) (M16 batch 2) | pinned in `build-cores.sh` | as listed | open |
+| Genesis Plus GX, Snes9x (M16 batch 2) | pinned in `build-cores.sh` | non-commercial (their own licences) | open (NC, see conditions) |
 | PrBoom `prboom.wad`, ECWolf `ecwolf.pk3`, Cave Story data (M16) | internal `550cc58f` init/MUOS/bios (hash-checked in `build-image.sh`) | GPL-2.0 (the two engine files); Cave Story: freeware by Studio Pixel, redistributed as by libretro and MustardOS | open (engine files); community practice (Cave Story) |
 | bluemsx | libretro/blueMSX-libretro `e3086eb5` | GPL-2.0 | open |
 | gearcoleco, gearsystem | drhelius `8e866783`, `4b3b1b26` | GPL-3.0 | open |

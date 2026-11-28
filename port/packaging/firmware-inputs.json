@@ -17546,6 +17546,83 @@
    "mode": "755",
    "sha256": "af4e96ffece92e235014a0dabc60c1d0e12a49c9d6baeb030324236ae352d68a",
    "origin": "build/m3c/cores/out/puae2021_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/tic80_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "6595d6ae4a9e85046cfd8e9c1a568f4b031e4d9e0906d13858df0135d591b48a",
+   "origin": "build/m3c/cores/out/tic80_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/ardens_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "3e3327233ca782fd33ce0eecad8900cee74b83d3114e6327e0ac453f9c679151",
+   "origin": "build/m3c/cores/out/ardens_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/vircon32_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "a70fc56ca69a4f0ef389c208a1dad7dae6bd4ae13bcc77c0a542cb945b7d3ff9",
+   "origin": "build/m3c/cores/out/vircon32_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/chailove_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "8367b3b9a1350fe6d90724c35cc1d1e91e16df43699b0706b36d48525ed32169",
+   "origin": "build/m3c/cores/out/chailove_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/mgba_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "8203d214933da574d22884c7888621f1bc587515eb205ba9cebfc9c185f4ee28",
+   "origin": "build/m3c/cores/out/mgba_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/genesis_plus_gx_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "99dfa7598777455f9d91d353d64978553542c08a9ef57ef6a730664d4f8a2269",
+   "origin": "build/m3c/cores/out/genesis_plus_gx_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/snes9x_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "e936c9c4f0d6f0c778e5d3ed41ed7f59ebd33bed15eb1f6fbad6f1155ef30130",
+   "origin": "build/m3c/cores/out/snes9x_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/swanstation_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "f220ed2f0746a51794f503829c74618fd31dc7d24bd14748ac046501da4067f0",
+   "origin": "build/m3c/cores/out/swanstation_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/gearboy_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "7a9d24dadc17988cd0e5bc9d029a311af77e991e26494ff36993c23f61c47013",
+   "origin": "build/m3c/cores/out/gearboy_libretro.so"
+  },
+  {
+   "path": "/usr/bin/muos-kmsgrab",
+   "type": "file",
+   "mode": "755",
+   "sha256": "c2762364e37c12474c74963c43d8e60e48cd985e1d307e3fed36489ac07f12ee",
+   "origin": "build/m15/kmsgrab/tree/usr/bin/muos-kmsgrab"
+  },
+  {
+   "path": "/opt/muos/frontend/mufbset",
+   "type": "file",
+   "mode": "755",
+   "sha256": "c2762364e37c12474c74963c43d8e60e48cd985e1d307e3fed36489ac07f12ee",
+   "origin": "build/m15/kmsgrab/tree/usr/bin/muos-kmsgrab"
   }
  ],
  "remove": [
