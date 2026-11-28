@@ -1,6 +1,6 @@
 {
  "policy": "docs/LICENSING.md is the single source (states: open, permitted, community practice, removed); this file mirrors its non-open rows",
- "updated": "2026-11-25",
+ "updated": "2026-11-28",
  "items": [
   {
    "id": "hardkernel-mali-r13p0-rk3326",
@@ -103,6 +103,30 @@
    "id": "bt-firmware-rtl8821c",
    "component": "rtl_bt/rtl8821c_fw.bin, rtl8821c_config.bin",
    "status": "removed from the image (decision 38, 2026-11-25)",
+   "reference": "docs/LICENSING.md"
+  },
+  {
+   "id": "m16-cores",
+   "component": "M16 libretro cores: prboom, ecwolf, nxengine, tyrquake, vitaquake2, atari800, a5200, cap32, quasi88, supergrafx, pcfx, vb, potator, gw, vice_x64, hatari, neocd, np2kai, puae2021, tic80, ardens, vircon32, chailove, mgba, genesis_plus_gx, snes9x, swanstation, gearboy",
+   "status": "open: GPL/LGPL/MIT/BSD/Zlib/MPL/Unlicense as listed (sources in the bundle); non-commercial: Genesis Plus GX and Snes9x (no sale, no commercial bundling)",
+   "reference": "docs/LICENSING.md"
+  },
+  {
+   "id": "m14-m17-data",
+   "component": "blueMSX Machines/Databases + C-BIOS 0.23; prboom.wad, ecwolf.pk3; Cave Story data; MustardOS music, credits media, shaders, filters, overlays",
+   "status": "C-BIOS BSD-2-Clause, engine files GPL-2.0 (open); blueMSX databases and Cave Story: community practice; MustardOS media CC BY-NC 4.0 (permitted, decision 34)",
+   "reference": "docs/LICENSING.md"
+  },
+  {
+   "id": "m15-m18-programs",
+   "component": "Wasabi (muxmedia, static FFmpeg 9.0.1 GPLv3 + libopenmpt, libgme, libsidplayfp, vgmstream, OpenSSL), RetroArch v1.21.0, dfrotz 2.55, ttyd 1.7.7",
+   "status": "open: GPL-3.0/GPL-2.0+ with sources in the bundle; ttyd MIT (official release binary)",
+   "reference": "docs/LICENSING.md"
+  },
+  {
+   "id": "downloads-not-distributed",
+   "component": "Syncthing v2.0.2, Core Management cores (MustardOS/extra), Extras (vTree Gold, 2048 Plus, RetroArch data from MustardOS/internal)",
+   "status": "not distributed by the port: the user downloads them from their projects (decisions 55-56)",
    "reference": "docs/LICENSING.md"
   }
  ]
