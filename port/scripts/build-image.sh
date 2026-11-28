@@ -64,6 +64,24 @@ stage_overlay() { # the port rootfs with its init-script symlinks resolved
     # media, tasks, languages), tree-id checked; the pinned inputs that
     # firmware-post-build installs afterwards win where paths coincide.
     "$repo/port/scripts/fetch-upstream-share.sh" stage "$m3a/overlay.tmp"
+    # M14: upstream's font links for mucredits and muxterm (muterm.ttf to the
+    # Latin JetBrains Mono: the CJK one is 21 MB, not fetched)
+    ln -sfn NotoSans/NotoSans-SemiBold.ttf "$m3a/overlay.tmp/opt/muos/share/font/mucredits.ttf"
+    ln -sfn JetBrainsMono/JetBrainsMono-Medium.ttf "$m3a/overlay.tmp/opt/muos/share/font/muterm.ttf"
+    # M14: blueMSX system data from upstream's init/MUOS/bios (S91 seeds it
+    # into MUOS/bios): the machine configs, C-BIOS (BSD-2, its own ROMs) and
+    # the databases; upstream's proprietary machine ROMs are left out (the
+    # user's own ROMs complete those machines). File list hash-checked.
+    local bm=$repo/refs/muos/internal/init/MUOS/bios bl
+    bl=$(cd "$bm" && find Machines Databases -type f \( ! -iname '*.rom' -o -path '*C-BIOS*' \) -print0 | sort -z | xargs -0 sha256sum)
+    [ "$(printf '%s\n' "$bl" | sha256sum | cut -d' ' -f1)" = 4829a6c3be9229f8ba1c21337ada02342fd6dad013686b3870f9cdf8a0c4f166 ] ||
+        { echo "stage_overlay: blueMSX data list changed" >&2; return 1; }
+    printf '%s\n' "$bl" | while read -r _ f; do
+        install -D -m 0644 "$bm/$f" "$m3a/overlay.tmp/usr/share/muos-r35s/bluemsx/$f"
+    done
+    # M14: the port's own tasks win over upstream's (its Restore Tasks
+    # replace upstream ones of the same name, which the exclude list drops)
+    cp -a -L --reflink=auto "$repo/port/device/rk-r35s-p0/rootfs/opt/muos/share/task/." "$m3a/overlay.tmp/opt/muos/share/task/"
     # M10: firmware for the mainline USB Wi-Fi drivers (pinned linux-firmware).
     "$repo/port/scripts/fetch-wifi-firmware.sh" stage "$m3a/overlay.tmp"
     # M7: System details -> Build (config system/build, at most 15 chars):

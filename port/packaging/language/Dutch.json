@@ -84,6 +84,16 @@
     "Less than a minute, then it restarts": "Minder dan een minuut, daarna herstart",
     "The games storage could not be prepared": "De gameopslag kon niet worden voorbereid",
     "MustardOS is installed: restarting": "MustardOS is geïnstalleerd: herstarten",
-    "The device restarts and prepares the card (about a minute)": "Het apparaat herstart en bereidt de kaart voor (ongeveer een minuut)"
+    "The device restarts and prepares the card (about a minute)": "Het apparaat herstart en bereidt de kaart voor (ongeveer een minuut)",
+    "Restore PortMaster": "PortMaster herstellen",
+    "Restore PPSSPP Configuration": "PPSSPP-configuratie herstellen",
+    "Restore DraStic Configuration": "DraStic-configuratie herstellen",
+    "Restore YabaSanshiro Configuration": "YabaSanshiro-configuratie herstellen",
+    "Restore Flycast Configuration": "Flycast-configuratie herstellen",
+    "Restore Mupen64Plus Configuration": "Mupen64Plus-configuratie herstellen",
+    "PortMaster restored": "PortMaster hersteld",
+    "Configuration restored": "Configuratie hersteld",
+    "Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.": "Installeert PortMaster opnieuw (wifi nodig, of muos.portmaster.zip in MUOS/update). Je ports en hun saves blijven behouden.",
+    "Restore the emulator's default settings and controls. Saves and save states stay.": "Herstelt de standaardinstellingen en -besturing van de emulator. Saves en savestates blijven behouden."
   }
 }

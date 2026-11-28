@@ -299,6 +299,22 @@ while :; do
     action=$(head -n1 "$act" 2>/dev/null); [ -n "$action" ] || action=launcher
     case "$action" in
         app) launch_app; continue ;;
+        # M14: upstream frontend.sh credits/terminal (Information ->
+        # Supporters and Credits; Applications -> Mustard Terminal).
+        # mucredits writes "info" itself when it ends; the guard stops a
+        # loop if it fails before that.
+        credits)
+            foreground mucredits
+            run_child /opt/muos/frontend/mucredits >> /opt/muos/log/frontend.log 2>&1
+            say "mucredits exit rc=$?"
+            [ "$(head -n1 "$act" 2>/dev/null)" != credits ] || echo info > "$act"
+            continue ;;
+        terminal)
+            foreground muxterm
+            run_child /opt/muos/frontend/muxterm >> /opt/muos/log/frontend.log 2>&1
+            say "muxterm exit rc=$?"
+            echo appmenu > "$act"
+            continue ;;
         install)
             # the progress screen prepares the storage (muos-install-task.sh), then restarts
             say "first boot: install as $(cat /opt/muos/device/config/storage/rom/type 2>/dev/null)"

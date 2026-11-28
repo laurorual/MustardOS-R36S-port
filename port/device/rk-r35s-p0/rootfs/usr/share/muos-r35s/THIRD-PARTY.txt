@@ -57,6 +57,9 @@ Libretro cores
 - ngp, GPL-2.0: https://github.com/libretro/beetle-ngp-libretro a50d5ac288a81f2104ddf43195a4efdd15c72227
 - wswan, GPL-2.0: https://github.com/libretro/beetle-wswan-libretro 4b01295838ea89e3f1355bbe4cb5cf98aa6108cd
 - bluemsx, GPL-2.0: https://github.com/libretro/blueMSX-libretro e3086eb5d36d77fa11704cf53dc176686e70127d
+  M14: its system data in MUOS/bios (Machines, Databases) as shipped by
+  MustardOS, with C-BIOS 0.23 (BSD-2-Clause, http://cbios.sourceforge.net/,
+  licence in each C-BIOS folder); no proprietary machine ROMs.
 - gearcoleco, GPL-3.0: https://github.com/drhelius/Gearcoleco 8e86678387d0818e87a5b437d74390bf2ad82596
 - gearsystem, GPL-3.0: https://github.com/drhelius/Gearsystem 4b3b1b266e536848ab23b8733f783ae17f0126a6
 - pokemini, GPL-3.0: https://github.com/libretro/PokeMini 132111b76343559860532a1ccc094f93f1ed5650

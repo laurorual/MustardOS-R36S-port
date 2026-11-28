@@ -16,3 +16,12 @@ ae91e505a6a599a9c02548c7ab1653b2e9fbf7d6 share/profile
 7ed40f000cbbf1732c98b7aff14be42dd4c98788 share/task
 f00c5bdbe3ae12fba833bb27d13a45662a94d3ea share/font/internal
 2fea00715333efc6fb0850eb2de74201958113a3 share/emulator/retroarch/info
+# M14: Pickles' colour shaders, colour filters and overlay images
+eb038b59671eb6a9f6f529c03cdb17d450bdf76a share/shader
+9098ea890af7f5024a91032827ea133bf94cbe8e share/filter
+2f0b1b8b4466623944b56bccf8a8291473d12b2a share/overlay
+# M14: the fonts of mucredits (NotoSans) and muxterm (JetBrainsMono; the 21 MB
+# CJK JetBrainsLxgwNerdMono is left out, build-image links muterm.ttf to
+# JetBrainsMono-Medium.ttf)
+4f82de7e32721d3255dc53505dff137649998b1a share/font/NotoSans
+bd44c76f6a69c801efc6f131a26da47e59536249 share/font/JetBrainsMono

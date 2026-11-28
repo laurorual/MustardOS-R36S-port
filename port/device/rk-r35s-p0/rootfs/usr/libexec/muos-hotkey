@@ -22,7 +22,10 @@ start_mu
 dimmed=
 while :; do
     kill -0 "$mu" 2>/dev/null || { say "muhotkey died, restarting"; start_mu; }
-    IFS= read -r key <&3 || continue
+    # M14: a timeout, so a dead muhotkey is restarted within 5 s (the FIFO
+    # has this shell as a writer too: a plain read blocked forever)
+    # shellcheck disable=SC3045 # busybox ash has read -t
+    IFS= read -r -t 5 key <&3 || continue
     [ -n "$key" ] || continue
     [ ! -e "$run/recent_wake" ] || { case $key in SLEEP_*) say "$key ignored (recent wake)" ;; esac; continue; }
     case "$key" in

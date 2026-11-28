@@ -5,6 +5,9 @@
 # libmuxcom is rebuilt with the same value), and the executables that link
 # the libraries (muxfrontend, muhotkey, mubattery; upstream's $(MODULES)
 # rule) are built too. Each value has its own object and output tree.
+# M14: also mucredits (a $(MODULES) entry), the terminal (muxterm, upstream
+# terminal/Makefile) and upstream's $(MODULE_DAEMONS) mudns, muweb and
+# mulink (their _SRC/_CFLAGS from the upstream Makefile, libc only).
 TEST_IMAGE ?= 1
 PKGS = sdl2 SDL2_image SDL2_mixer SDL2_ttf harfbuzz freetype2 libpng libcurl libavformat libavcodec libswscale libswresample libavutil libarchive openssl
 CPPFLAGS = -I. -Ivendor -Imodule -Imodule/ui -Ivendor/plutosvg/source -Ivendor/plutosvg/plutovg/include -I../deps/include $(shell $(PKG_CONFIG) --cflags $(PKGS)) -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES
@@ -17,14 +20,24 @@ MODSRC = $(addprefix module/,$(addsuffix .c,$(MODULES))) $(wildcard module/ui/*.
 VARIANT = $(if $(filter 0,$(TEST_IMAGE)),-release)
 OBJ = ../frontend-objects$(VARIANT)
 BIN = ../frontend-bin$(VARIANT)
-EXES = muxfrontend muhotkey mubattery
+EXES = muxfrontend muhotkey mubattery mucredits
+DAEMONS = mudns muweb mulink
+mulink_SRC = common/platform/usb_link.c
+muweb_SRC = common/base/totp.c common/content/lookup.c common/content/core/state_preview.c common/storage/mount.c vendor/miniz/miniz.c
+muweb_CFLAGS = -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES
+TERMSRC = $(wildcard terminal/*.c)
 obj = $(addprefix $(OBJ)/,$(1:.c=.o))
 LIBS = $(shell $(PKG_CONFIG) --libs $(PKGS)) -lm -lpthread -ldl -latomic
 RPATH = -Wl,--enable-new-dtags,-rpath,'$$ORIGIN'
 .DEFAULT_GOAL := all
 .PHONY: all exes
 all: $(addprefix $(BIN)/lib/,libui.so libmuxcom.so libmuxmod.so libplutosvg.so)
-exes: $(addprefix $(BIN)/,$(EXES))
+exes: $(addprefix $(BIN)/,$(EXES) $(DAEMONS) muxterm)
+$(addprefix $(BIN)/,$(DAEMONS)): $(BIN)/%: module/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CPPFLAGS) $(CFLAGS) $($*_CFLAGS) $(LDFLAGS) module/$*.c $($*_SRC) -pie -Wl,--gc-sections -Wl,-z,relro,-z,now -s -o $@
+$(BIN)/muxterm: $(call obj,$(TERMSRC)) $(BIN)/lib/libmuxmod.so
+	$(CC) $(CFLAGS) $(LDFLAGS) $(call obj,$(TERMSRC)) -L$(BIN)/lib -lui -lmuxcom -lmuxmod -lplutosvg $(LIBS) -lutil -pie -Wl,--gc-sections -Wl,-z,relro,-z,now -Wl,--enable-new-dtags,-rpath,'$$ORIGIN/lib' -s -o $@
 $(addprefix $(BIN)/,$(EXES)): $(BIN)/%: $(OBJ)/module/%.o $(BIN)/lib/libmuxmod.so
 	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJ)/module/$*.o $(wildcard $(OBJ)/module/ui/ui_$*.o) -L$(BIN)/lib -lui -lmuxcom -lmuxmod -lplutosvg $(LIBS) -pie -Wl,--gc-sections -Wl,-z,relro,-z,now -Wl,--enable-new-dtags,-rpath,'$$ORIGIN/lib' -s -o $@
 $(BIN)/lib/libplutosvg.so: $(call obj,$(PLUTO))

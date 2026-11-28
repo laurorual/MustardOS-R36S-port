@@ -81,3 +81,13 @@ Installing MustardOS	正在安裝 MustardOS
 Preparing the games storage: do not power off	正在準備遊戲儲存空間：請勿關機
 The device restarts and prepares the card (about a minute)	裝置將重新啟動並準備記憶卡（約一分鐘）
 The games storage could not be prepared	無法準備遊戲儲存空間
+Restore PortMaster	還原 PortMaster
+Restore PPSSPP Configuration	還原 PPSSPP 設定
+Restore DraStic Configuration	還原 DraStic 設定
+Restore YabaSanshiro Configuration	還原 YabaSanshiro 設定
+Restore Flycast Configuration	還原 Flycast 設定
+Restore Mupen64Plus Configuration	還原 Mupen64Plus 設定
+PortMaster restored	PortMaster 已還原
+Configuration restored	設定已還原
+Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.	重新安裝 PortMaster（需要 Wi-Fi，或 MUOS/update 中的 muos.portmaster.zip）。你的移植遊戲及其存檔會保留。
+Restore the emulator's default settings and controls. Saves and save states stay.	還原模擬器的預設設定和按鍵。存檔和即時存檔會保留。

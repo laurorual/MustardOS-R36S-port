@@ -84,6 +84,16 @@
     "Less than a minute, then it restarts": "Bir dakikadan kısa, sonra yeniden başlar",
     "The games storage could not be prepared": "Oyun depolaması hazırlanamadı",
     "MustardOS is installed: restarting": "MustardOS yüklendi: yeniden başlatılıyor",
-    "The device restarts and prepares the card (about a minute)": "Cihaz yeniden başlar ve kartı hazırlar (yaklaşık bir dakika)"
+    "The device restarts and prepares the card (about a minute)": "Cihaz yeniden başlar ve kartı hazırlar (yaklaşık bir dakika)",
+    "Restore PortMaster": "PortMaster'ı geri yükle",
+    "Restore PPSSPP Configuration": "PPSSPP yapılandırmasını geri yükle",
+    "Restore DraStic Configuration": "DraStic yapılandırmasını geri yükle",
+    "Restore YabaSanshiro Configuration": "YabaSanshiro yapılandırmasını geri yükle",
+    "Restore Flycast Configuration": "Flycast yapılandırmasını geri yükle",
+    "Restore Mupen64Plus Configuration": "Mupen64Plus yapılandırmasını geri yükle",
+    "PortMaster restored": "PortMaster geri yüklendi",
+    "Configuration restored": "Yapılandırma geri yüklendi",
+    "Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.": "PortMaster'ı yeniden kurar (Wi-Fi veya MUOS/update içinde muos.portmaster.zip gerekir). Portlarınız ve kayıtları korunur.",
+    "Restore the emulator's default settings and controls. Saves and save states stay.": "Emülatörün varsayılan ayarlarını ve kontrollerini geri yükler. Kayıtlar ve durumlar korunur."
   }
 }

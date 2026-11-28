@@ -1,0 +1,62 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# M14: upstream's emergency hotkeys (MustardOS internal share/hotkey/osf.json
+# and overlay.json, script/mux/quit.sh, proc_die.sh, overlay.sh) for the
+# port's launcher. opt/muos/share/hotkey/osf.json runs:
+#   reboot    L2+R2+START   save and close the running content, then reboot
+#   poweroff  L2+R2+SELECT  the same, then power off
+#   kill      R2+SELECT+B   force quit the running content (SIGKILL, no save)
+#   overlay   L2+R2+Y       toggle /run/muos/overlay.disable (the volume and
+#                           brightness bar of standalones and ports)
+# reboot/poweroff detach first: muhotkey (our parent) is in the UI's process
+# group, which S99muos-ui stop ends. Content closes as on a normal quit:
+# muxretro saves state and SRAM on SIGTERM (prepare_power_save), the
+# standalones and port sessions through muos-standalone-quit. Then the UI
+# stops and init powers off or reboots (saves, p3 unmount; rcK).
+run=/run/muos
+log=/opt/muos/log/osf.log
+say() { printf '%s %s\n' "$(cut -d' ' -f1 /proc/uptime)" "$*" >> "$log" 2>/dev/null; }
+gone() { ! kill -0 "$1" 2>/dev/null; }
+wait_gone() { n=0; while [ "$n" -lt "$2" ] && ! gone "$1"; do sleep 0.1; n=$((n+1)); done; gone "$1"; }
+standalones='PPSSPPSDL drastic mupen64plus yabasanshiro scummvm flycast pico8_64'
+
+case "${1:-}" in
+reboot|poweroff)
+    if [ -z "${MUOS_OSF_DETACHED:-}" ]; then
+        MUOS_OSF_DETACHED=1 setsid "$0" "$1" < /dev/null > /dev/null 2>&1 &
+        exit 0
+    fi
+    [ ! -e "$run/osf.busy" ] || exit 0
+    : > "$run/osf.busy"
+    say "$1: closing content"
+    # no relaunch of the content at the next start (upstream CLEAR_LAST_PLAY)
+    rm -f "$run/content" 2>/dev/null
+    if pid=$(pidof -s muxretro); then
+        kill -CONT "$pid" 2>/dev/null; kill -TERM "$pid"
+        wait_gone "$pid" 100 || { say "muxretro still running, SIGKILL"; kill -KILL "$pid"; }
+    else
+        /usr/libexec/muos-standalone-quit >> "$log" 2>&1
+    fi
+    sync
+    say "$1: stopping the UI"
+    /etc/init.d/S99muos-ui stop
+    sync
+    say "$1"
+    if [ "$1" = reboot ]; then reboot; else poweroff; fi ;;
+kill)
+    s=$(cat "$run/session" 2>/dev/null || :)
+    if [ -n "$s" ] && kill -0 -"$s" 2>/dev/null; then
+        say "kill: session $s"; kill -KILL -"$s"; exit 0
+    fi
+    for e in muxretro $standalones; do
+        pid=$(pidof "$e") || continue
+        say "kill: $e $pid"
+        # shellcheck disable=SC2086 # pidof may list several
+        kill -KILL $pid
+    done ;;
+overlay)
+    if [ -e "$run/overlay.disable" ]; then rm -f "$run/overlay.disable"; say "overlay on"
+    else : > "$run/overlay.disable"; say "overlay off"; fi ;;
+*) echo "usage: $0 reboot|poweroff|kill|overlay" >&2; exit 1 ;;
+esac
+exit 0

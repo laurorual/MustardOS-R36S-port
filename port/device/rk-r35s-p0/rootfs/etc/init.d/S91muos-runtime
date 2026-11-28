@@ -281,6 +281,14 @@ case "${1:-}" in
         mkdir -p "$b"
         for l in extra theme; do /usr/libexec/muos-link-or-bind "$s" "$b/$l" || :; done
     fi
+    # M14: blueMSX's Machines and Databases (upstream init/MUOS/bios, C-BIOS
+    # machines working without the user's ROMs). Missing files only: the
+    # user's own machine ROMs and edits stay.
+    s=/usr/share/muos-r35s/bluemsx b=/mnt/mmc/MUOS/bios
+    if [ -d "$s" ] && { [ ! -e "$b/Machines/MSX2+ - C-BIOS/cbios_main_msx2+.rom" ] || [ ! -e "$b/Databases/msxromdb.xml" ]; }; then
+        # (busybox cp -n copies nothing from "DIR/."; whole folders merge)
+        mkdir -p "$b" && cp -R -n "$s/Machines" "$s/Databases" "$b/" && echo "runtime: blueMSX data seeded"
+    fi
     # game-governor (M3d): M3c seeded schedutil, which idles at the 1008 MHz
     # floor through per-frame bursts (PSX 59.1 fps, missed vsyncs); games
     # now default to performance (muos-governor also pins GPU and DDR).

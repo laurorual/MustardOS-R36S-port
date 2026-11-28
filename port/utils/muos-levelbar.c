@@ -129,7 +129,10 @@ static void poll_levels(void) {
         const int changed = l->known && v != l->value;
         l->value = v;
         l->known = 1;
-        if (changed && access("/run/muos/recent_wake", F_OK) != 0) {
+        // M14: upstream's stage-overlay toggle (L2+R2+Y, muos-osf overlay)
+        // creates /run/muos/overlay.disable: no bar while it exists
+        if (changed && access("/run/muos/recent_wake", F_OK) != 0
+            && access("/run/muos/overlay.disable", F_OK) != 0) {
             shown_kind = k;
             shown_pct = percent(k, v);
             shown_at = t;

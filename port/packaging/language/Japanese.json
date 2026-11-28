@@ -1955,7 +1955,17 @@
     "Less than a minute, then it restarts": "1分以内に再起動します",
     "The games storage could not be prepared": "ゲームストレージを準備できませんでした",
     "MustardOS is installed: restarting": "MustardOSをインストールしました: 再起動中",
-    "The device restarts and prepares the card (about a minute)": "本体が再起動してカードを準備します(約1分)"
+    "The device restarts and prepares the card (about a minute)": "本体が再起動してカードを準備します(約1分)",
+    "Restore PortMaster": "PortMaster を復元",
+    "Restore PPSSPP Configuration": "PPSSPP の設定を復元",
+    "Restore DraStic Configuration": "DraStic の設定を復元",
+    "Restore YabaSanshiro Configuration": "YabaSanshiro の設定を復元",
+    "Restore Flycast Configuration": "Flycast の設定を復元",
+    "Restore Mupen64Plus Configuration": "Mupen64Plus の設定を復元",
+    "PortMaster restored": "PortMaster を復元しました",
+    "Configuration restored": "設定を復元しました",
+    "Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.": "PortMaster を再インストールします（Wi-Fi または MUOS/update の muos.portmaster.zip が必要）。ポートとそのセーブは残ります。",
+    "Restore the emulator's default settings and controls. Saves and save states stay.": "エミュレーターの既定の設定と操作を復元します。セーブとステートは残ります。"
   },
   "muxterm": {
     "Black": "黒",

@@ -1,0 +1,23 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# M14: the port's side of upstream's "Restore <emulator> Configuration"
+# tasks (MustardOS share/task/Restore Tasks): removes the settings and
+# control files a standalone emulator keeps on p3, so its launcher
+# (muos-<emulator>) copies the port's defaults again at the next start.
+# Saves, save states, BIOS and per-game data stay.
+#   muos-restore-config ppsspp|drastic|yabasanshiro|flycast|mupen64plus
+p=/userdata/MUOS/port
+case "${1:-}" in
+ppsspp)
+    for s in "$p/ppsspp/PSP/SYSTEM" "$p/ppsspp-2021/ppsspp/PSP/SYSTEM"; do
+        rm -f "$s/ppsspp.ini" "$s/controls.ini"
+    done ;;
+drastic) rm -f "$p/drastic/config/drastic.cfg" "$p/drastic/resources/settings.json" ;;
+# keymapv2.json is generated from input.cfg on the first start
+yabasanshiro) rm -f "$p/yabasanshiro/input.cfg" "$p/yabasanshiro/keymapv2.json" ;;
+flycast) rm -rf "$p/flycast/config/flycast/emu.cfg" "$p/flycast/config/flycast/mappings" ;;
+# the launcher forces its own options into a new file on the next start
+mupen64plus) rm -f "$p/mupen64plus/mupen64plus.cfg" ;;
+*) echo "usage: $0 ppsspp|drastic|yabasanshiro|flycast|mupen64plus" >&2; exit 1 ;;
+esac
+sync

@@ -1,0 +1,27 @@
+{
+  "devices": ["rk-r35s-p0"],
+  "OSF_R": {
+    "handle_hold": false,
+    "inputs": ["START", "R2", "L2"],
+    "is_normal_mode": true,
+    "run_command": "/usr/libexec/muos-osf reboot"
+  },
+  "OSF_S": {
+    "handle_hold": false,
+    "inputs": ["SELECT", "R2", "L2"],
+    "is_normal_mode": true,
+    "run_command": "/usr/libexec/muos-osf poweroff"
+  },
+  "OSF_P": {
+    "handle_hold": false,
+    "inputs": ["R2", "SELECT", "B"],
+    "is_normal_mode": true,
+    "run_command": "/usr/libexec/muos-osf kill"
+  },
+  "OVERLAY": {
+    "handle_hold": false,
+    "inputs": ["Y", "R2", "L2"],
+    "is_normal_mode": true,
+    "run_command": "/usr/libexec/muos-osf overlay"
+  }
+}

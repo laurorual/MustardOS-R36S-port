@@ -84,6 +84,16 @@
     "Less than a minute, then it restarts": "По-малко от минута, след това рестартира",
     "The games storage could not be prepared": "Хранилището за игри не можа да бъде подготвено",
     "MustardOS is installed: restarting": "MustardOS е инсталирана: рестартиране",
-    "The device restarts and prepares the card (about a minute)": "Устройството се рестартира и подготвя картата (около минута)"
+    "The device restarts and prepares the card (about a minute)": "Устройството се рестартира и подготвя картата (около минута)",
+    "Restore PortMaster": "Възстановяване на PortMaster",
+    "Restore PPSSPP Configuration": "Възстановяване на настройките на PPSSPP",
+    "Restore DraStic Configuration": "Възстановяване на настройките на DraStic",
+    "Restore YabaSanshiro Configuration": "Възстановяване на настройките на YabaSanshiro",
+    "Restore Flycast Configuration": "Възстановяване на настройките на Flycast",
+    "Restore Mupen64Plus Configuration": "Възстановяване на настройките на Mupen64Plus",
+    "PortMaster restored": "PortMaster е възстановен",
+    "Configuration restored": "Настройките са възстановени",
+    "Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.": "Преинсталира PortMaster (нужен е Wi-Fi или muos.portmaster.zip в MUOS/update). Вашите портове и техните записи остават.",
+    "Restore the emulator's default settings and controls. Saves and save states stay.": "Възстановява настройките и контролите по подразбиране на емулатора. Записите и състоянията остават."
   }
 }

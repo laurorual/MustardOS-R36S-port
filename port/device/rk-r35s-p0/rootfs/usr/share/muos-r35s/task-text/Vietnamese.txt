@@ -81,3 +81,13 @@ Installing MustardOS	Đang cài đặt MustardOS
 Preparing the games storage: do not power off	Đang chuẩn bị bộ nhớ trò chơi: đừng tắt máy
 The device restarts and prepares the card (about a minute)	Thiết bị khởi động lại và chuẩn bị thẻ (khoảng một phút)
 The games storage could not be prepared	Không thể chuẩn bị bộ nhớ trò chơi
+Restore PortMaster	Khôi phục PortMaster
+Restore PPSSPP Configuration	Khôi phục cấu hình PPSSPP
+Restore DraStic Configuration	Khôi phục cấu hình DraStic
+Restore YabaSanshiro Configuration	Khôi phục cấu hình YabaSanshiro
+Restore Flycast Configuration	Khôi phục cấu hình Flycast
+Restore Mupen64Plus Configuration	Khôi phục cấu hình Mupen64Plus
+PortMaster restored	Đã khôi phục PortMaster
+Configuration restored	Đã khôi phục cấu hình
+Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.	Cài lại PortMaster (cần Wi-Fi hoặc muos.portmaster.zip trong MUOS/update). Các port và bản lưu của chúng được giữ nguyên.
+Restore the emulator's default settings and controls. Saves and save states stay.	Khôi phục cài đặt và điều khiển mặc định của trình giả lập. Bản lưu và trạng thái được giữ nguyên.

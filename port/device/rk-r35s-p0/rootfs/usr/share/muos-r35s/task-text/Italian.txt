@@ -81,3 +81,13 @@ Installing MustardOS	Installazione di MustardOS
 Preparing the games storage: do not power off	Preparazione della memoria dei giochi: non spegnere
 The device restarts and prepares the card (about a minute)	Il dispositivo si riavvia e prepara la scheda (circa un minuto)
 The games storage could not be prepared	Impossibile preparare la memoria dei giochi
+Restore PortMaster	Ripristina PortMaster
+Restore PPSSPP Configuration	Ripristina configurazione PPSSPP
+Restore DraStic Configuration	Ripristina configurazione DraStic
+Restore YabaSanshiro Configuration	Ripristina configurazione YabaSanshiro
+Restore Flycast Configuration	Ripristina configurazione Flycast
+Restore Mupen64Plus Configuration	Ripristina configurazione Mupen64Plus
+PortMaster restored	PortMaster ripristinato
+Configuration restored	Configurazione ripristinata
+Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.	Reinstalla PortMaster (serve il Wi-Fi o muos.portmaster.zip in MUOS/update). I tuoi port e i loro salvataggi restano.
+Restore the emulator's default settings and controls. Saves and save states stay.	Ripristina le impostazioni e i controlli predefiniti dell'emulatore. Salvataggi e stati restano.

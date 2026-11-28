@@ -81,3 +81,13 @@ Installing MustardOS	MustardOS á shuiteáil
 Preparing the games storage: do not power off	Stóráil na gcluichí á hullmhú: ná múch
 The device restarts and prepares the card (about a minute)	Atosaíonn an gléas agus ullmhaíonn sé an cárta (thart ar nóiméad)
 The games storage could not be prepared	Níorbh fhéidir stóráil na gcluichí a ullmhú
+Restore PortMaster	Athchóirigh PortMaster
+Restore PPSSPP Configuration	Athchóirigh cumraíocht PPSSPP
+Restore DraStic Configuration	Athchóirigh cumraíocht DraStic
+Restore YabaSanshiro Configuration	Athchóirigh cumraíocht YabaSanshiro
+Restore Flycast Configuration	Athchóirigh cumraíocht Flycast
+Restore Mupen64Plus Configuration	Athchóirigh cumraíocht Mupen64Plus
+PortMaster restored	PortMaster athchóirithe
+Configuration restored	Cumraíocht athchóirithe
+Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.	Athshuiteáil PortMaster (teastaíonn Wi-Fi, nó muos.portmaster.zip in MUOS/update). Fanann do phortanna agus a sábhálacha.
+Restore the emulator's default settings and controls. Saves and save states stay.	Athchóirigh socruithe agus rialuithe réamhshocraithe an aithriseora. Fanann sábhálacha agus staideanna.

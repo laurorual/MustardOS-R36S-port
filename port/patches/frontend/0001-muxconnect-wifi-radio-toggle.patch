@@ -119,7 +119,19 @@ SPDX-License-Identifier: GPL-3.0
          HIDE_OPTION_ITEM(connect, network);
          HIDE_OPTION_ITEM(connect, net_adv);
          HIDE_OPTION_ITEM(connect, proxy);
-@@ -89,12 +172,22 @@
+@@ -79,6 +162,11 @@
+ 
+     if (!visible_webcode_opt()) HIDE_OPTION_ITEM(connect, webcode);
+ 
++    /* R35S port (M14): Direct Link needs upstream's mulink USB gadget
++       (FunctionFS, not in the port's kernel) and a second console; hidden
++       until it is ported and tested (roadmap M15). */
++    HIDE_OPTION_ITEM(connect, link);
++
+     if (!device.board.has_bluetooth) {
+         HIDE_OPTION_ITEM(connect, bluetooth);
+     }
+@@ -89,15 +177,30 @@
  static void handle_option_prev(void) {
      if (msgbox_active) return;
  
@@ -142,7 +154,15 @@ SPDX-License-Identifier: GPL-3.0
      move_option(lv_group_get_focused(ui_group_value), +1);
  }
  
-@@ -116,6 +209,7 @@
++/* R35S port (M14): the hidden Direct Link row must be invisible here too */
++static int link_available(void) {
++    return 0;
++}
++
+ static void handle_a(void) {
+     if (msgbox_active || hold_call) return;
+ 
+@@ -116,10 +219,11 @@
      } menu_entry;
  
      static const menu_entry entries[ui_count_dynamic] = {
@@ -150,7 +170,12 @@ SPDX-License-Identifier: GPL-3.0
          {"net_profile", &kiosk.config.network, menu_general, visible_network_opt},
          {"netadv", &kiosk.config.net_settings, menu_general, visible_network_opt},
          {"net_proxy", &kiosk.config.proxy, menu_general, visible_network_opt},
-@@ -129,6 +223,22 @@
+-        {"link", &kiosk.config.network, menu_general, visible_network_opt},
++        {"link", &kiosk.config.network, menu_general, link_available},
+         {"webserv", &kiosk.config.web_services, menu_general, visible_network_opt},
+         {"webcode", &kiosk.config.web_services, menu_general, visible_webcode_opt},
+         {"btall", &kiosk.config.bluetooth, menu_general, visible_bluetooth_opt}
+@@ -129,6 +233,22 @@
  
      if (strcmp(entry->mux_name, "btall") == 0 && !bluetooth_ready()) return;
  
@@ -173,7 +198,7 @@ SPDX-License-Identifier: GPL-3.0
      switch (entry->action) {
          case menu_general:
              if (is_ksk(*entry->kiosk_flag)) {
-@@ -184,6 +294,7 @@
+@@ -184,6 +304,7 @@
                                    {ui_lbl_nav_b, lang.generic.back, 0},
                                    {NULL, NULL, 0}});
  
@@ -181,7 +206,7 @@ SPDX-License-Identifier: GPL-3.0
  #define CONNECT(NAME, UDATA) lv_obj_set_user_data(ui_lbl_##NAME##_connect, UDATA);
      CONNECT_ELEMENTS
  #undef CONNECT
-@@ -209,7 +320,10 @@
+@@ -209,7 +330,10 @@
  
      init_dropdown_settings();
  

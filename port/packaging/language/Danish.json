@@ -84,6 +84,16 @@
     "Less than a minute, then it restarts": "Under et minut, derefter genstart",
     "The games storage could not be prepared": "Spillagringen kunne ikke forberedes",
     "MustardOS is installed: restarting": "MustardOS er installeret: genstarter",
-    "The device restarts and prepares the card (about a minute)": "Enheden genstarter og forbereder kortet (cirka et minut)"
+    "The device restarts and prepares the card (about a minute)": "Enheden genstarter og forbereder kortet (cirka et minut)",
+    "Restore PortMaster": "Gendan PortMaster",
+    "Restore PPSSPP Configuration": "Gendan PPSSPP-konfiguration",
+    "Restore DraStic Configuration": "Gendan DraStic-konfiguration",
+    "Restore YabaSanshiro Configuration": "Gendan YabaSanshiro-konfiguration",
+    "Restore Flycast Configuration": "Gendan Flycast-konfiguration",
+    "Restore Mupen64Plus Configuration": "Gendan Mupen64Plus-konfiguration",
+    "PortMaster restored": "PortMaster gendannet",
+    "Configuration restored": "Konfiguration gendannet",
+    "Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.": "Geninstallerer PortMaster (kræver Wi-Fi eller muos.portmaster.zip i MUOS/update). Dine ports og deres gemte spil bevares.",
+    "Restore the emulator's default settings and controls. Saves and save states stay.": "Gendanner emulatorens standardindstillinger og -styring. Gemte spil og tilstande bevares."
   }
 }

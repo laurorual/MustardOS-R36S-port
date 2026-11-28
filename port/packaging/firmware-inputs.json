@@ -5278,8 +5278,8 @@
   {
    "path": "/opt/muos/frontend/lib/libmuxmod.so",
    "type": "file",
-   "mode": "644",
-   "sha256": "9d1ba05efb74b259a7e1295e78f6d1c99117fc9a220e75aa14ebdfac51718d1a",
+   "mode": "755",
+   "sha256": "f3e81e91e583fd180a0f68af01235f47ae060f9151a5d3b8eea63818c15fe389",
    "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/lib/libmuxmod.so"
   },
   {
@@ -17362,8 +17362,43 @@
    "path": "/usr/lib/muos-levelbar.so",
    "type": "file",
    "mode": "755",
-   "sha256": "e5953a72d83a2009ecfbcbb4d68704cba52d51c1dfed1cd64e9a90ea1f3742d8",
+   "sha256": "32f2875a2f7da88757aa150aac5ef349e21919e5d844ba3902a4cecd6154cc24",
    "origin": "build/m12/levelbar/tree/usr/lib/muos-levelbar.so"
+  },
+  {
+   "path": "/opt/muos/frontend/mucredits",
+   "type": "file",
+   "mode": "755",
+   "sha256": "76e05fc565c4b193f2b88f1c433eee665723fbf88ce4187ee9f63418cfd999ff",
+   "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/mucredits"
+  },
+  {
+   "path": "/opt/muos/frontend/muxterm",
+   "type": "file",
+   "mode": "755",
+   "sha256": "fa63d4b7eb55a0a91e6320eab6fee678dd0b46861c4920731209821293253466",
+   "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/muxterm"
+  },
+  {
+   "path": "/opt/muos/frontend/mudns",
+   "type": "file",
+   "mode": "755",
+   "sha256": "b744ec85c16ac5f76b0129a15b6c8858172791f00a322be43c92a3be9cf99dca",
+   "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/mudns"
+  },
+  {
+   "path": "/opt/muos/frontend/muweb",
+   "type": "file",
+   "mode": "755",
+   "sha256": "402ae68b70a0594f9c3c9b48f659913bf38f3d99b75ffcc5f0cb3b8a60396f01",
+   "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/muweb"
+  },
+  {
+   "path": "/opt/muos/frontend/mulink",
+   "type": "file",
+   "mode": "755",
+   "sha256": "8f57c1aea6280775f8572c53c926c2fc9dc7cc302c8b8f922811d892baadcd45",
+   "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/mulink"
   }
  ],
  "remove": [

@@ -71,12 +71,20 @@ def pokemini():  # Free BIOS boots the cartridge at $2100 ("MN" header)
     return rom, "min"
 
 
+def msx():  # M14: 16K cartridge at $4000 ("AB", INIT $4010): backdrop green, JR $
+    rom = bytearray(0x4000)
+    rom[0:4] = b"AB\x10\x40"
+    # DI; LD A,12; OUT ($99),A; LD A,$87; OUT ($99),A (VDP R#7); JR $
+    rom[0x10:0x1b] = b"\xf3\x3e\x0c\xd3\x99\x3e\x87\xd3\x99\x18\xfe"
+    return rom, "rom"
+
+
 def dos():  # .COM: JMP $
     return bytearray(b"\xeb\xfe"), "com"
 
 
 ROMS = {"ATARI2600": a2600, "ATARI7800": a7800, "PCE": pce, "NGPC": ngp, "WS": wswan,
-        "SG1000": sg1000, "POKEMINI": pokemini, "DOS": dos}
+        "SG1000": sg1000, "POKEMINI": pokemini, "DOS": dos, "MSX": msx}
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
