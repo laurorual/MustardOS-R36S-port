@@ -39,6 +39,10 @@ case "${1:-}" in
     for t in system/irq.sh system/checkmsd.sh device/joycal.sh; do
         [ -x "/opt/muos/script/$t" ] && "/opt/muos/script/$t" > /dev/null 2>&1 &
     done
+    # M20 (decision 66): Direct Link's watcher (upstream S09directlink.sh:
+    # mulink, FunctionFS gadget + host side on the OTG port)
+    mkdir -p /run/muos/umtprd
+    /opt/muos/script/init/async/S09directlink.sh start > /dev/null 2>&1 &
     audio=dummy; [ ! -e /run/muos/core/audio ] || audio=pipewire
     # M6: no text console on the panel while the UI runs. Whenever the
     # frontend or muxretro drops the display, the kernel shows fb0, and

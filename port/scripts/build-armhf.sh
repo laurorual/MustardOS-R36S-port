@@ -10,7 +10,8 @@
 #                           release as the aarch64 one) + EGL/GLES/gbm links
 #   /lib/ld-linux-armhf.so.3 -> /usr/lib32/ld-linux-armhf.so.3 (PortMaster's
 #                           device_info.txt tests it: DEVICE_HAS_ARMHF)
-#   /etc/ld.so.conf.d/armhf.conf  /usr/lib32
+#   /usr/lib32/ld.so.conf   /usr/lib32 (the input of the cache only: Buildroot
+#                           refuses an /etc/ld.so.conf in its target)
 #   /etc/ld.so.cache        written by the armhf ldconfig under qemu-armhf:
 #                           armhf entries only, the aarch64 loader skips
 #                           them and keeps its default paths
@@ -67,7 +68,7 @@ status)
 stage)
     [ "$(cat "$area/logs/build.exit" 2>/dev/null)" = 0 ] || { echo 'run build first' >&2; exit 1; }
     t=$out/target
-    rm -rf "$tree.tmp"; mkdir -p "$tree.tmp/usr/lib32" "$tree.tmp/lib" "$tree.tmp/etc/ld.so.conf.d"
+    rm -rf "$tree.tmp"; mkdir -p "$tree.tmp/usr/lib32" "$tree.tmp/lib" "$tree.tmp/etc"
     # every shared library of the armhf target (lib and usr/lib), links kept;
     # the PipeWire/SPA plugin folders the client library loads, gconv for iconv
     (cd "$t" && find lib usr/lib -maxdepth 1 \( -name '*.so' -o -name '*.so.*' \) \( -type f -o -type l \) -print0) |
@@ -89,12 +90,11 @@ stage)
         ln -sfn libmali.so.1 "$tree.tmp/usr/lib32/$l"
     done
     ln -sfn /usr/lib32/ld-linux-armhf.so.3 "$tree.tmp/lib/ld-linux-armhf.so.3"
-    echo /usr/lib32 > "$tree.tmp/etc/ld.so.conf.d/armhf.conf"
-    printf 'include /etc/ld.so.conf.d/*.conf\n' > "$tree.tmp/etc/ld.so.conf"
+    echo /usr/lib32 > "$tree.tmp/usr/lib32/ld.so.conf"
     # the cache: the armhf ldconfig (from the armhf target) under qemu-armhf
     cp "$t/sbin/ldconfig" "$area/ldconfig.armhf"
     podman run --rm --network=none --read-only --cap-drop=all --userns=keep-id -v "$area:/a:rw,z" "$(iid)" \
-        sh -euc 'qemu-armhf -L /a/output/target /a/ldconfig.armhf -r /a/tree.tmp -C /etc/ld.so.cache -f /etc/ld.so.conf -X'
+        sh -euc 'qemu-armhf -L /a/output/target /a/ldconfig.armhf -r /a/tree.tmp -C /etc/ld.so.cache -f /usr/lib32/ld.so.conf -X'
     n=$(find "$tree.tmp/usr/lib32" -maxdepth 1 -type f -name '*.so*' | wc -l)
     rm -rf "$tree"; mv "$tree.tmp" "$tree"
     echo "armhf tree: $n libraries, $(du -sh "$tree" | cut -f1); libmali arm32 $got" ;;

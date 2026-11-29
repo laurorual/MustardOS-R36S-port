@@ -30,6 +30,13 @@ fi
 # SYNC_CPU_CORES, swap.sh), at boot and after every save
 /usr/libexec/muos-danger apply > /dev/null 2>&1 || say 'danger settings failed'
 /opt/muos/script/system/swap.sh > /dev/null 2>&1 &
+# M20: Advanced -> USB Function (upstream tweak.sh): none, ADB or MTP
+# through upstream's usb_gadget.sh (FunctionFS on the OTG port)
+case "$(get $cfg/settings/advanced/usb_function 0)" in
+    1) pidof adbd > /dev/null 2>&1 || /opt/muos/script/system/usb_gadget.sh start > /dev/null 2>&1 & ;;
+    2) pidof umtprd > /dev/null 2>&1 || /opt/muos/script/system/usb_gadget.sh start > /dev/null 2>&1 & ;;
+    *) { /opt/muos/script/system/usb_gadget.sh disable; /opt/muos/script/system/usb_gadget.sh stop; } > /dev/null 2>&1 & ;;
+esac
 [ "${1:-}" != boot ] || exit 0
 b=$(get $cfg/settings/general/brightness)
 case "$b" in ''|*[!0-9]*) ;; *) /opt/muos/script/device/bright.sh "$b" > /dev/null 2>&1 || say "brightness $b failed" ;; esac

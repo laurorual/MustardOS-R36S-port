@@ -5271,7 +5271,7 @@
   {
    "path": "/opt/muos/frontend/lib/libmuxcom.so",
    "type": "file",
-   "mode": "644",
+   "mode": "755",
    "sha256": "7bac67fd1316350788f116d42abed0dbf2e826dfad0d32d17fb93115a6e524d0",
    "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/lib/libmuxcom.so"
   },
@@ -5280,19 +5280,19 @@
    "type": "file",
    "mode": "755",
    "sha256": "0ff2f03fcdf9998fed4e480f8ebeec24a536b09995b6e4f589d1cb349a1cac53",
-   "origin": "build/m4c/frontend-libs/tree/opt/muos/frontend/lib/libmuxmod.so"
+   "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/lib/libmuxmod.so"
   },
   {
    "path": "/opt/muos/frontend/lib/libplutosvg.so",
    "type": "file",
-   "mode": "644",
+   "mode": "755",
    "sha256": "99377c313fdb5401e4535be4750afb8db9c6c6acc052818a2eee0c956cbe8683",
    "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/lib/libplutosvg.so"
   },
   {
    "path": "/opt/muos/frontend/lib/libui.so",
    "type": "file",
-   "mode": "644",
+   "mode": "755",
    "sha256": "2b70fdd9d3d805cdf68d8ed6bbda586138961a534761d17665951f346723d14e",
    "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/lib/libui.so"
   },
@@ -17658,6 +17658,27 @@
    "mode": "644",
    "sha256": "754ad8657fbf40ad864df1ff108a81c9207ce97c7a2b859466946fbde4445bbb",
    "origin": "build/m20/kmods/lib/modules/4.4.189-muos-r35s-p4/kernel/drivers/usb/gadget/function/usb_f_fs.ko"
+  },
+  {
+   "path": "/opt/muos/frontend/mulookup",
+   "type": "file",
+   "mode": "755",
+   "sha256": "bfa290bfadd554e1e70fa5c5a454a382cc6aaa21c185e28a8ab22d547b57aec5",
+   "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/mulookup"
+  },
+  {
+   "path": "/opt/muos/frontend/muxmessage",
+   "type": "file",
+   "mode": "755",
+   "sha256": "1b5f0b97c79aa2ae0dfdaeacd5bb1a6da460033a0bbac19a0842cefee1d8d6de",
+   "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/muxmessage"
+  },
+  {
+   "path": "/opt/muos/frontend/muremap",
+   "type": "file",
+   "mode": "755",
+   "sha256": "74d15e65c182ee7052f2ddbe70c747ce1cd87e6f15c8ee29e88ac61bad0fc239",
+   "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/muremap"
   }
  ],
  "remove": [

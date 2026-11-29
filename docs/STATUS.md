@@ -202,8 +202,25 @@ Goal: close every difference of upstream-gap.md "Final comparison"
    into round 5.
 10. Image, trial-root T2, the public image as v1.1.3; T3 round 5.
 
-Bench note: round 4 item 5 needs an uninterrupted charge with the
-console on; reboots for T2 are fine until the user starts it.
+Progress (2026-11-29): 1, 2 (pin dates: frontend 0015 + muos-cores;
+T2 no image core on "update"), 3 (13 cores: t2-core-update.sh, CPU at
+60 Hz new vs old within noise; RetroArch v1.22.2 patches redone; language
+pack), 6 (muos-danger + upstream Danger defaults, swap.sh, idle.sh,
+irq.sh, checkmsd, joycal, mulookup/muxmessage/muremap, Toggle Ethernet,
+Bluetooth Report; live T2 ok: Danger values, swap file, idle_inhibit=2 on
+the charger, 23 IRQs spread), 7 (HDMI, RGB, colour temperature, lid,
+rumble strength), 8 (usb_f_fs.ko via `build-boot.sh extra-modules`,
+Direct Link row shown, S09directlink, ADB/MTP: adbd, umtprd) done to T0
+or live T2. 4 Bluetooth: stack built and installed live; btusb + btrtl
+see the RTL8821C, but the linux-firmware 2022+ rtl8821c_fw.bin download
+times out (0xfc20) on the 4.4 btrtl; testing the 20200122 version (the
+one dArkOSen's BT Manager ships). Realtek's rtk_btusb in the BSP is
+built for BlueDroid (no hci device): not usable. 5 armhf: Buildroot
+running (build-armhf.sh). Decision 67 (2026-11-29): p2 may grow if that
+helps the build.
+
+Bench note: round 4 item 5 runs (charge started at 14 % with the console
+on, ~13:10): no reboot until 100 %.
 
 **M19 (P2, started 2026-11-29, paused for M20):** dArkOSen 5.10 (DavOS-5.10) built
 (`build-kernel-510.sh`), boots as a trial kernel on the bench with the

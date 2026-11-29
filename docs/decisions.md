@@ -211,6 +211,8 @@ overrides an earlier one where they conflict (noted inline).
     menu, shown unavailable like the Wi-Fi rows without the dongle.
     Direct Link is implemented and shown even before a second console is
     available for its test.
+67. (2026-11-29) p2 may grow if a larger p2 helps the build (a partition
+    change: done with the user present, recovery image matching).
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

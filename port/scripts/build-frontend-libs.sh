@@ -135,7 +135,7 @@ release)
     compile 0 exes
     mkdir -p "$rel/lib"
     for f in lib/libui.so lib/libmuxcom.so lib/libmuxmod.so lib/libplutosvg.so muxfrontend muhotkey mubattery \
-            mucredits muxterm mudns muweb mulink muverify; do
+            mucredits muxterm mudns muweb mulink muverify mulookup muxmessage muremap; do
         cp "$src/frontend-bin-release/$f" "$rel/$f.tmp" && mv "$rel/$f.tmp" "$rel/$f"
         echo "$f: $(sha256sum "$rel/$f" | cut -c1-16) ($(stat -c %s "$rel/$f") bytes)"
     done

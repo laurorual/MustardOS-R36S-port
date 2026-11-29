@@ -15,10 +15,14 @@ list=$repo/port/packaging/wifi-firmware.txt
 tag=$(awk '$1 == "tag" {print $2}' "$list")
 src=$repo/build/upstream/linux-firmware-$tag
 url=https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain
+# PATH@TAG: that file from another linux-firmware tag (M20: the RTL8821C
+# Bluetooth firmware the 4.4 btrtl can load); stored and installed as PATH
 entries() { awk '$1 ~ /^[0-9a-f]{64}$/' "$list"; }
+ptag() { case $1 in *@*) echo "${1#*@}" ;; *) echo "$tag" ;; esac; }
 verify() {
     local want path link bad=0
     while read -r want path link; do
+        path=${path%@*}
         [ "$(sha256sum "$src/$path" 2>/dev/null | cut -d' ' -f1)" = "$want" ] ||
             { echo "wifi firmware: $path missing or does not match" >&2; bad=1; }
     done < <(entries)
@@ -27,9 +31,10 @@ verify() {
 case "${1:-fetch}" in
 fetch)
     while read -r want path link; do
+        t=$(ptag "$path") path=${path%@*}
         [ "$(sha256sum "$src/$path" 2>/dev/null | cut -d' ' -f1)" != "$want" ] || continue
         mkdir -p "$(dirname "$src/$path")"
-        curl -fsS -o "$src/$path.tmp" "$url/$path?h=$tag"
+        curl -fsS -o "$src/$path.tmp" "$url/$path?h=$t"
         mv "$src/$path.tmp" "$src/$path"
     done < <(entries)
     verify && echo "wifi firmware $tag: $(entries | wc -l) files ok" ;;
@@ -38,6 +43,7 @@ stage)
     dir=${2:?stage DIR}
     verify
     while read -r want path link; do
+        path=${path%@*}
         case "$path" in
             LICENSES/*) install -D -m 0644 "$src/$path" "$dir/usr/share/licenses/linux-firmware/${path#LICENSES/}" ;;
             *) install -D -m 0644 "$src/$path" "$dir/lib/firmware/$path"

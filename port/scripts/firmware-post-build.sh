@@ -25,6 +25,10 @@ cp /port/device/rk-r35s-p0/rootfs/opt/muos/device/config/board/network "$1/opt/m
 # M20 (decision 59): Bluetooth through the RTL8821CU dongle (S75bluetooth.sh
 # reports it unavailable while no adapter is plugged in)
 cp /port/device/rk-r35s-p0/rootfs/opt/muos/device/config/board/bluetooth "$1/opt/muos/device/config/board/bluetooth"
+# M20: the OTG controller for Direct Link and ADB/MTP (usb_gadget.sh, mulink);
+# /etc/umtprd is upstream's writable config folder (the root is read-only)
+cp /port/device/rk-r35s-p0/rootfs/opt/muos/device/config/board/udc "$1/opt/muos/device/config/board/udc"
+rm -rf "$1/etc/umtprd"; ln -sfn /run/muos/umtprd "$1/etc/umtprd"
 # M5: upstream profile.sh keeps its state in /opt/muos/share/profile/state
 # (rw on upstream, the read-only p2 here): on p3 (muos-seed-share creates it)
 ln -sfn /userdata/MUOS/port/profile-state "$1/opt/muos/share/profile/state"
