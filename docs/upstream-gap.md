@@ -8,6 +8,19 @@ port's frontend patches, muos.dev (release 2606.0 and 2612 pages,
 hotkeys, roadmap, Applications tour). The 2026-11-18 "Gap inventory" in
 [roadmap.md](roadmap.md) is the older, coarser version of this table.
 
+**Progress (2026-11-29, M14–M18 checkpoint 2):** done to T2 — the
+hotkeys, Restore tasks, music/credits/shaders/filters, mucredits,
+muxterm + Frotz, blueMSX data; the web services (Dashboard, Local DNS,
+ttyd, Syncthing), Remote View, USB storage/audio/Ethernet, the Storage
+screen; the default-visible systems' cores, Core Management (upstream's
+signed cores on p3), Doom/Wolfenstein/EasyRPG content rules; Wasabi;
+Extras (vTree Gold, 2048 Plus, Java, RetroArch data, mReader, XRoar,
+Crisp Game Lib, OpenBOR, Pyxel, MIDI soundfonts); RetroArch (app, lr-*
+runtime, tasks); the PPSSPP and ScummVM applications. Open: Bluetooth
+(needs a USB Bluetooth dongle in the single USB-C port), Direct Link
+(needs a second console), Toggle Ethernet task (Ethernet is configured
+on plug). Details per item in milestones.md (M14–M17).
+
 Legend for **Fit**: ok = works on the R35S hardware; low = possible but
 little use; n/a = hardware absent. **Size**: S (a session), M (a
 milestone item), L (a milestone or more).

@@ -156,6 +156,11 @@ power-cut recovery. Full list per milestone in milestones.md.
 
 - Which [emulator-survey.md](emulator-survey.md) items go into P3
   (decision 53, after P2).
+- Bluetooth (the last P1 item besides Direct Link): it needs a USB
+  Bluetooth dongle, which takes the only USB-C port (no Wi-Fi meanwhile,
+  unless a Wi-Fi + Bluetooth combo adapter). Recommendation: leave it for
+  later unless the user has or buys a dongle (RTL8761B-based ones work
+  with mainline btusb); then go to P2 after the v1.1.3 checkpoint.
 
 ## T3 queue
 
@@ -191,13 +196,13 @@ audio/Ethernet (single-port T2 pending with the user), Storage screen;
 (vTree Gold, 2048 Plus, Java, RetroArch data, mReader, XRoar, Crisp,
 OpenBOR); RetroArch v1.21.0 (app + lr-* runtime + tasks).
 
-Remaining P1 items, easiest first:
-1. Pyxel (`ext-pyxel`: pip into p3 on first start; installs on the
-   bench, launcher not wired).
-2. EasyRPG and Zelda Classic (Core Management has upstream's builds?).
-3. The 44 "Extra Cores" systems and MIDI soundfonts (M16 item 4).
-4. Bluetooth through a USB dongle (M18 item 2; the single USB-C port
-   holds the Wi-Fi dongle: needs a combo dongle or Wi-Fi off).
-5. Direct Link stays hidden (needs a second console).
-Then the v1.1.3 public candidate (roadmap: parity checkpoints ship as
-patch releases).
+Since m16c (installed on the bench by install-rootfs, T2 each; in the
+next image): Pyxel (Extras → Install Pyxel, `muos-pyxel`), Doom/
+Wolfenstein provisioning and EasyRPG content (upstream's rules),
+MIDI soundfonts (Extras, muos-extra merge mode), Applications → PPSSPP
+and ScummVM. EasyRPG and Zelda Classic cores come from Core
+Management (upstream's builds), as the other "extra" systems.
+
+Remaining P1: Bluetooth (decision above), Direct Link (hidden, needs a
+second console). Next: T3 round 2 → fixes → a new image → the v1.1.3
+public candidate (the user's call to publish), then P2.
