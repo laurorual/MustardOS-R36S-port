@@ -115,3 +115,8 @@ Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-s
 Install Java	Java इंस्टॉल करें
 Download the Java runtime J2ME games need (about 36 MB) to the card (needs Wi-Fi).	J2ME गेम के लिए आवश्यक Java (लगभग 36 MB) कार्ड पर डाउनलोड करता है (Wi-Fi चाहिए)।
 Installed	इंस्टॉल हो गया
+Install mReader	mReader इंस्टॉल करें
+Install XRoar	XRoar इंस्टॉल करें
+Install Crisp Game Lib	Crisp Game Lib इंस्टॉल करें
+Install OpenBOR	OpenBOR इंस्टॉल करें
+Download this MustardOS emulator to the card (needs Wi-Fi). Its games then open from Explore Content.	इस MustardOS एमुलेटर को कार्ड पर डाउनलोड करता है (Wi-Fi चाहिए)। फिर इसके गेम सामग्री खोजें से खुलते हैं।

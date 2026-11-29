@@ -10,3 +10,10 @@ RetroArch|share/emulator/retroarch|9aaccbac6d8c3e7853b1da2a7147dda8216f485c|port
 # M16: the Java runtime (Azul Zulu) the FreeJ2ME core (J2ME, from Core
 # Management) starts; upstream ships it as share/emulator/zulu
 Java|share/emulator/zulu|579945f2f4eef6a952cdb76933ad10856598db46|port/emulator/zulu
+# M17: upstream's external launchers (script/launch/ext-*.sh, the port's
+# muos-frontend runs them; OpenBOR through muos-openbor): their prebuilt
+# emulators from share/emulator, in the merged /opt/muos/share/emulator
+mReader|share/emulator/mreader|5085cf93e17bfbe3c1faa73724b6e79268cfa58a|port/emulator/mreader
+XRoar|share/emulator/xroar|aec16e9f605c673f327a8cd7c9f13d9792a067c4|port/emulator/xroar
+Crisp Game Lib|share/emulator/crisp|77c811ccb16ea0521381c6e4564659798bf4b66d|port/emulator/crisp
+OpenBOR|share/emulator/openbor|82603ba4c232bf21a5ebaf9776130cbb3b9b0d40|port/emulator/openbor

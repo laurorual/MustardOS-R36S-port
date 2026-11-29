@@ -30,3 +30,4 @@ bd44c76f6a69c801efc6f131a26da47e59536249 share/font/JetBrainsMono
 # M18: upstream's RetroArch application (build-image renames its launcher to
 # mux_launch.upstream.sh; the port's mux_launch.sh installs the data first)
 6060c587b5b425200d0625f54cd924b1735167d0 share/application/RetroArch
+14a3e0dcd6abfa28154941c26107563a3815af77 share/emulator/gptokeyb

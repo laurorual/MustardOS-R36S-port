@@ -118,6 +118,11 @@
     "Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.": "Възстановява глобалните настройки и бързите клавиши по подразбиране на RetroArch (retroarch.cfg). Настройките по система не се променят.",
     "Install Java": "Инсталиране на Java",
     "Download the Java runtime J2ME games need (about 36 MB) to the card (needs Wi-Fi).": "Изтегля Java, нужна за игрите J2ME (около 36 MB), на картата (нужен е Wi-Fi).",
-    "Installed": "Инсталирано"
+    "Installed": "Инсталирано",
+    "Install mReader": "Инсталиране на mReader",
+    "Install XRoar": "Инсталиране на XRoar",
+    "Install Crisp Game Lib": "Инсталиране на Crisp Game Lib",
+    "Install OpenBOR": "Инсталиране на OpenBOR",
+    "Download this MustardOS emulator to the card (needs Wi-Fi). Its games then open from Explore Content.": "Изтегля този емулатор на MustardOS на картата (нужен е Wi-Fi). След това игрите му се отварят от Разглеждане на съдържание."
   }
 }

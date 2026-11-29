@@ -173,6 +173,11 @@ launch_content() {
         port\ *) ;;
         *ext-mupen64plus*) ext=mupen64plus ;;
         *ext-ppsspp*) ext=ppsspp ;; # M8
+        # M17: upstream's external launchers, their emulators from Extras
+        *ext-mreader*) ext=upstream up=mreader x=mReader ;;
+        *ext-crisp*) ext=upstream up=crisp x="Crisp Game Lib" ;;
+        *\ ext-xroar* | *\ ext-coco* | *\ ext-dragon*) ext=upstream up=xroar x=XRoar ;;
+        *ext-openbor*) ext=openbor x=OpenBOR ;;
         *ext-drastic*) ext=drastic ;; # M8, decision 23
         *ext-yabasanshiro*) ext=yabasanshiro ;; # M8 item 17
         *ext-scummvm*) ext=scummvm ;; # M8 item 5
@@ -210,6 +215,18 @@ launch_content() {
             else
                 foreground retroarch
                 run_child env LD_PRELOAD="$levelbar" /opt/muos/script/launch/lr-general.sh "$name" "$core" "$content" >> /opt/muos/log/frontend.log 2>&1
+            fi
+        elif [ "$ext" = upstream ] || [ "$ext" = openbor ]; then
+            if [ "$(/usr/libexec/muos-extra status "$x" 2>/dev/null)" != installed ]; then
+                say "$x missing: install task"
+                printf '%s\n%s\n' "/opt/muos/share/task/Extras/Install $x.sh" "$x" > "$run/task_autorun"
+                echo task > "$act"
+            elif [ "$ext" = openbor ]; then
+                run_child env LD_PRELOAD="$levelbar" /usr/libexec/muos-openbor "$core" "$content" >> /opt/muos/log/frontend.log 2>&1
+            else
+                # mReader is SDL 1.2: no SDL 2 level bar in it
+                pre=$levelbar; [ "$up" != mreader ] || pre=
+                run_child env LD_PRELOAD="$pre" "/opt/muos/script/launch/ext-$up.sh" "$name" "$core" "$content" >> /opt/muos/log/frontend.log 2>&1
             fi
         elif [ "$ext" = video ]; then
             # History -> a Wasabi entry resumes it (upstream's flag file)

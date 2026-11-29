@@ -15,7 +15,7 @@
 #   PATH  the folder in MustardOS/internal, TREE its git tree id at the pin,
 #   DEST  where it goes, relative to /userdata/MUOS, SKIP space-separated
 #   glob patterns of files left out (relative to PATH)
-import fnmatch, hashlib, json, os, shutil, sys, urllib.parse, urllib.request
+import fnmatch, hashlib, http.client, json, os, shutil, sys, threading, urllib.parse, urllib.request
 
 REPO = 'MustardOS/internal'
 COMMIT = '550cc58f9cd3449a17f53ca55efcdc6c473b5a89'
@@ -39,6 +39,30 @@ def catalogue():
 def get(url, timeout=60):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
         return r.read()
+
+
+# M18: one kept-alive HTTPS connection per download thread (a TLS handshake
+# per file made RetroArch's 8500 files take hours on the Cortex-A35)
+_local = threading.local()
+
+
+def get_raw(path, timeout=120):
+    for attempt in range(3):
+        c = getattr(_local, 'conn', None)
+        if c is None:
+            c = _local.conn = http.client.HTTPSConnection('raw.githubusercontent.com', timeout=timeout)
+        try:
+            c.request('GET', path, headers=UA)
+            r = c.getresponse()
+            body = r.read()
+            if r.status == 200:
+                return body
+            err = OSError(f'HTTP {r.status} for {path}')
+        except (OSError, http.client.HTTPException) as e:
+            err = e
+        c.close()
+        _local.conn = None
+    raise OSError(str(err))
 
 
 def marker(dest):
@@ -67,25 +91,26 @@ def install(name):
     total = len(files)
     target = os.path.join(ROOT, dest)
     work = target + '.part'
-    shutil.rmtree(work, ignore_errors=True)
+    # M18: an interrupted install resumes: files already in the .part folder
+    # that match the tree are kept
     os.makedirs(work, exist_ok=True)
     def fetch(e):
-        url = 'https://raw.githubusercontent.com/{}/{}/{}'.format(
-            REPO, COMMIT, urllib.parse.quote(f"{path}/{e['path']}"))
-        for attempt in range(3):
-            try:
-                blob = get(url, timeout=120)  # a symbolic link's blob is its target path
-                break
-            except OSError:
-                if attempt == 2:
-                    raise
+        out = os.path.join(work, e['path'])
+        if e['mode'] != '120000' and os.path.isfile(out) and os.path.getsize(out) == e.get('size', -1):
+            with open(out, 'rb') as f:
+                have = f.read()
+            if hashlib.sha1(b'blob %d\0' % len(have) + have).hexdigest() == e['sha']:
+                return
+        blob = get_raw('/{}/{}/{}'.format(REPO, COMMIT, urllib.parse.quote(f"{path}/{e['path']}")))
+        # (a symbolic link's blob is its target path)
         if len(blob) != e.get('size', len(blob)) or \
                 hashlib.sha1(b'blob %d\0' % len(blob) + blob).hexdigest() != e['sha']:
             raise ValueError(f"{e['path']}: does not match the pinned tree")
-        out = os.path.join(work, e['path'])
         os.makedirs(os.path.dirname(out), exist_ok=True)
         if e['mode'] == '120000':
             try:
+                if os.path.lexists(out):
+                    os.unlink(out)
                 os.symlink(blob.decode(), out)
             except OSError:  # exFAT/FAT32: a copy of the target later
                 with open(out + '.muos-link', 'wb') as f:
@@ -107,7 +132,7 @@ def install(name):
             except Exception as err:  # noqa: BLE001 - any failure aborts the install
                 for f in futures:
                     f.cancel()
-                shutil.rmtree(work, ignore_errors=True)
+                # the .part folder stays: the next install resumes from it
                 sys.exit(f'muos-extra: {err}')
             done += 1
             print(f'progress {done} {total}', flush=True)

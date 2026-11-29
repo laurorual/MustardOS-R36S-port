@@ -118,6 +118,11 @@
     "Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.": "Obnoví výchozí globální nastavení a zkratky RetroArch (retroarch.cfg). Nastavení pro systémy se nemění.",
     "Install Java": "Nainstalovat Javu",
     "Download the Java runtime J2ME games need (about 36 MB) to the card (needs Wi-Fi).": "Stáhne Javu potřebnou pro hry J2ME (asi 36 MB) na kartu (potřebuje Wi-Fi).",
-    "Installed": "Nainstalováno"
+    "Installed": "Nainstalováno",
+    "Install mReader": "Nainstalovat mReader",
+    "Install XRoar": "Nainstalovat XRoar",
+    "Install Crisp Game Lib": "Nainstalovat Crisp Game Lib",
+    "Install OpenBOR": "Nainstalovat OpenBOR",
+    "Download this MustardOS emulator to the card (needs Wi-Fi). Its games then open from Explore Content.": "Stáhne tento emulátor MustardOS na kartu (potřebuje Wi-Fi). Pak se jeho hry otevírají z Procházet obsah."
   }
 }

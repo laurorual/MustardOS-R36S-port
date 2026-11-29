@@ -91,3 +91,8 @@ c0afc0d807ba9be926c9786d2a717699c058adb69ef6eb9f3ba6f0b96bbaf9b2  device/rk-g350
 7c9e43e18073b1b27b69204c3a568cb7d782349721d4d52e3920458b8004ddc0  script/launch/lr-general.sh
 266bfbd7cb33dd933fddf00ce06415579e18b42513b13cfb3ce22b3695a1d80b  script/var/launch.sh
 49e24b7f8dbe5291140591d04e8f2a11961dea546290d25c1ba327ea7d1af0c8  script/control/retroarch.sh
+# M17: upstream's external launchers for the Extras emulators (muos-frontend
+# runs them; OpenBOR has the port's muos-openbor instead)
+38ba62e3b87b135e51617f13f9c6598978b9a13b2eaff05df6a6413d4e766465  script/launch/ext-mreader.sh
+d3dc3d39eb5cce3ca3d33612b5abed0e59a5e1001bb001059740cea4797cc3ef  script/launch/ext-crisp.sh
+b4ddd641b43a5dd00c2cd6853f1d3ffd3945d136a00136ea3041ea72a47fa046  script/launch/ext-xroar.sh

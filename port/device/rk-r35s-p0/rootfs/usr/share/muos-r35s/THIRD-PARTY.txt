@@ -47,8 +47,11 @@ System
   its static libraries: libwebsockets and libuv MIT, json-c MIT, mbedTLS Apache-2.0, zlib)
 - Syncthing is NOT included: Connectivity -> Web Services -> Syncthing downloads the official v2.0.2 release
   (MPL-2.0, https://github.com/syncthing/syncthing) to the card on its first start
-- vTree Gold, 2048 Plus, RetroArch's data are NOT included: Task Toolkit -> Extras downloads them from
-  MustardOS (https://github.com/MustardOS/internal, the pinned commit) to the card
+- libvpx 1.13.1 (libvpx.so.8, decoders only), BSD-3-Clause: https://github.com/webmproject/libvpx
+  10b9492dcf05b652e2e4b370e205bd605d421972 (for MustardOS's OpenBOR builds)
+- vTree Gold, 2048 Plus, RetroArch's data, the Java runtime, mReader, XRoar, Crisp Game Lib and OpenBOR
+  are NOT included: Task Toolkit -> Extras downloads them from MustardOS
+  (https://github.com/MustardOS/internal, the pinned commit) to the card
 - Model device trees (experimental, 23 R36S models): from dArkOSen (MIT, https://github.com/djparentx/dArkOSen-R36S
   28f5427f7ae9) with the port's changes; derived from the GPL-2.0 kernel device trees, their source is in the bundle
 - Wi-Fi firmware for the mainline USB drivers (mt7601u, rt2800usb, rt73usb, rtl8192cu, r8712u, r8723au):

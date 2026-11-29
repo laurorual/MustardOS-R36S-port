@@ -18,7 +18,7 @@ log=/opt/muos/log/osf.log
 say() { printf '%s %s\n' "$(cut -d' ' -f1 /proc/uptime)" "$*" >> "$log" 2>/dev/null; }
 gone() { ! kill -0 "$1" 2>/dev/null; }
 wait_gone() { n=0; while [ "$n" -lt "$2" ] && ! gone "$1"; do sleep 0.1; n=$((n+1)); done; gone "$1"; }
-standalones='PPSSPPSDL drastic mupen64plus yabasanshiro scummvm flycast pico8_64 muxmedia muxterm'
+standalones='PPSSPPSDL drastic mupen64plus yabasanshiro scummvm flycast pico8_64 muxmedia muxterm reader cglpsdl2 xroar OpenBOR4432 OpenBOR6412 OpenBOR7142 OpenBOR7530'
 
 case "${1:-}" in
 reboot|poweroff)

@@ -142,6 +142,9 @@ chmod 755 "$1/usr/lib/libmali-bifrost-g31-rxp0-gbm.so"
 for l in libEGL.so.1 libGLESv2.so.2 libGLESv1_CM.so.1 libgbm.so.1 libmali.so; do
     ln -sfn libmali-bifrost-g31-rxp0-gbm.so "$1/usr/lib/$l"
 done
+# M17: upstream's mReader links libxml2.so.2 (libxml2 2.13 and older); the
+# seven parser calls it makes are the same in Buildroot's 2.15 (.so.16)
+[ ! -e "$1/usr/lib/libxml2.so.16" ] || ln -sfn libxml2.so.16 "$1/usr/lib/libxml2.so.2"
 # M9 rc1 T3: first-boot defaults of a fresh card (p3 seeds its config from
 # these once). Some pinned config files carried the bench's own values:
 # English (upstream), the saved volume at 50 % and startup volume

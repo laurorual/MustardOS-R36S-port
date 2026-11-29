@@ -17644,6 +17644,13 @@
    "mode": "755",
    "sha256": "be2ef971ca5c2efec34aeeee9262cd03fbf18af3a66025d1efc6d7f755b0c3cb",
    "origin": "build/m18/retroarch/usr/bin/retroarch"
+  },
+  {
+   "path": "/usr/lib/libvpx.so.8",
+   "type": "file",
+   "mode": "755",
+   "sha256": "1752973d50d79fa0dde5c14d3d328453a8ff5b91b5270de62449f86b0819dbce",
+   "origin": "build/m17/libvpx/usr/lib/libvpx.so.8"
   }
  ],
  "remove": [

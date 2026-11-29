@@ -1,0 +1,36 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# M17: OpenBOR (upstream's builds, Extras -> Install OpenBOR, on p3 at
+# MUOS/port/emulator/openbor) as upstream's script/launch/ext-openbor.sh,
+# except for /userdata. Those builds keep their saves and configs under
+# hard-coded Batocera paths (/userdata/saves/openbor, ...); upstream
+# replaces /userdata with a link to the emulator's userdata folder
+# (`rm -rf /userdata` first). Here /userdata is the games card (p3), so the
+# emulator gets that folder at /userdata in a mount namespace of its own;
+# the card stays at /mnt/mmc, where the game file and the emulator are.
+#   muos-openbor CORE FILE   (CORE ext-openbor4432|6412|7142|7530)
+set -u
+core=${1:-ext-openbor7530} file=${2:-}
+emu=/mnt/mmc/MUOS/port/emulator/openbor
+[ -d "$emu/userdata" ] || { echo "muos-openbor: OpenBOR is not installed" >&2; exit 1; }
+. /opt/muos/script/var/display.sh
+HOME=$(GET_VAR "device" "board/home")
+export HOME
+SETUP_SDL_ENVIRONMENT
+case "$core" in
+    ext-openbor4432) bin=OpenBOR4432 ;;
+    ext-openbor6412) bin=OpenBOR6412 ;;
+    ext-openbor7142) bin=OpenBOR7142; unset SDL_GAMECONTROLLERCONFIG SDL_GAMECONTROLLERCONFIG_FILE ;;
+    *) bin=OpenBOR7530 ;;
+esac
+SET_VAR "system" "foreground_process" "$bin"
+for d in saves/openbor screenshots/openbor system/configs/openbor system/logs/openbor; do
+    mkdir -p "$emu/userdata/$d"
+done
+chmod +x "$emu/$bin"
+cd "$emu" || exit 1
+export HOME="$emu" SDL_ASSERT=always_ignore
+exec python3 -I -c 'import os, sys
+os.unshare(os.CLONE_NEWNS)
+os.execvp("sh", ["sh", "-c", "mount --make-rprivate / && mount --bind \"$0/userdata\" /userdata && exec \"$0/$1\" \"$2\"", *sys.argv[1:]])' \
+    "$emu" "$bin" "$file"
