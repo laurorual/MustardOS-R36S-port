@@ -112,3 +112,6 @@ Import RetroArch Saves to Pickles	Увези RetroArch снимања у Pickles
 Restore RetroArch Configuration	Врати конфигурацију RetroArch-а
 Copy compatible RetroArch save games and optional save states into Pickles. Existing Pickles saves are never replaced and the RetroArch originals are left untouched.	Копира компатибилна RetroArch снимања и по жељи стања у Pickles. Pickles снимања се никад не замењују, а RetroArch оригинали остају.
 Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.	Враћа подразумевана глобална подешавања и пречице RetroArch-а (retroarch.cfg). Подешавања по систему се не мењају.
+Install Java	Инсталирај Javu
+Download the Java runtime J2ME games need (about 36 MB) to the card (needs Wi-Fi).	Преузима Javu потребну за J2ME игре (око 36 MB) на картицу (потребан је Wi-Fi).
+Installed	Инсталирано

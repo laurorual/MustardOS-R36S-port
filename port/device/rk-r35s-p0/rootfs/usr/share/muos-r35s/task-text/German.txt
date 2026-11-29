@@ -112,3 +112,6 @@ Import RetroArch Saves to Pickles	RetroArch-Spielstände in Pickles importieren
 Restore RetroArch Configuration	RetroArch-Konfiguration wiederherstellen
 Copy compatible RetroArch save games and optional save states into Pickles. Existing Pickles saves are never replaced and the RetroArch originals are left untouched.	Kopiert kompatible RetroArch-Spielstände und optional Savestates in Pickles. Vorhandene Pickles-Stände werden nie ersetzt, die RetroArch-Originale bleiben unverändert.
 Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.	Stellt die globalen Standardeinstellungen und Hotkeys von RetroArch wieder her (retroarch.cfg). Einstellungen pro System bleiben unverändert.
+Install Java	Java installieren
+Download the Java runtime J2ME games need (about 36 MB) to the card (needs Wi-Fi).	Lädt das Java, das J2ME-Spiele brauchen (etwa 36 MB), auf die Karte (benötigt WLAN).
+Installed	Installiert

@@ -113,3 +113,6 @@ CHAILOVE|chailove_libretro.so|ChaiLove|mu-chailove|schedutil
 # M17: Wasabi, upstream's media player (video, music, playlists, radio and
 # TV streams), for the Media Player system
 MEDIA|ext-video|Media Player|ext-wasabi|schedutil
+# M16: J2ME through Core Management's FreeJ2ME (the folder appears once the
+# core is downloaded; Java from Extras -> Install Java, freej2me-lr.jar seeded)
+J2ME|freej2me_libretro.so|Java J2ME|mu-freej2me|performance

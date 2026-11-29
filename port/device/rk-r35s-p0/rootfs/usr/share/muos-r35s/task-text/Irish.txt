@@ -112,3 +112,6 @@ Import RetroArch Saves to Pickles	Iompórtáil sábhálacha RetroArch go Pickles
 Restore RetroArch Configuration	Athchóirigh cumraíocht RetroArch
 Copy compatible RetroArch save games and optional save states into Pickles. Existing Pickles saves are never replaced and the RetroArch originals are left untouched.	Cóipeálann sé sábhálacha comhoiriúnacha RetroArch agus, más mian leat, staideanna go Pickles. Ní athraítear sábhálacha Pickles riamh agus fanann bunleaganacha RetroArch.
 Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.	Athchóiríonn sé socruithe domhanda agus aicearraí réamhshocraithe RetroArch (retroarch.cfg). Ní athraítear socruithe in aghaidh an chórais.
+Install Java	Suiteáil Java
+Download the Java runtime J2ME games need (about 36 MB) to the card (needs Wi-Fi).	Íoslódálann sé an Java atá de dhíth ar chluichí J2ME (thart ar 36 MB) chuig an gcárta (teastaíonn Wi-Fi).
+Installed	Suiteáilte

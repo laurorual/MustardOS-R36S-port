@@ -115,6 +115,9 @@
     "Import RetroArch Saves to Pickles": "Importar partidas de RetroArch a Pickles",
     "Restore RetroArch Configuration": "Restaurar configuración de RetroArch",
     "Copy compatible RetroArch save games and optional save states into Pickles. Existing Pickles saves are never replaced and the RetroArch originals are left untouched.": "Copia a Pickles las partidas compatibles de RetroArch y, opcionalmente, los estados guardados. Nunca se reemplazan las de Pickles y los originales de RetroArch quedan intactos.",
-    "Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.": "Restaura los ajustes globales y atajos predeterminados de RetroArch (retroarch.cfg). Los ajustes por sistema no se modifican."
+    "Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.": "Restaura los ajustes globales y atajos predeterminados de RetroArch (retroarch.cfg). Los ajustes por sistema no se modifican.",
+    "Install Java": "Instalar Java",
+    "Download the Java runtime J2ME games need (about 36 MB) to the card (needs Wi-Fi).": "Descarga el Java que necesitan los juegos J2ME (unos 36 MB) a la tarjeta (necesita Wi-Fi).",
+    "Installed": "Instalado"
   }
 }

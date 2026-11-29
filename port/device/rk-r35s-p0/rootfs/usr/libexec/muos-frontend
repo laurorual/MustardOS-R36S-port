@@ -266,6 +266,17 @@ launch_content() {
     # M16: Cave Story, as upstream's mu-nxengine.sh: whatever entry of the
     # folder was picked, the core runs the freeware data in MUOS/bios
     # (S91 seeds it and the folder's "Cave Story.exe" entry)
+    # M16: FreeJ2ME (J2ME, a Core Management core) runs Java, as upstream's
+    # mu-general.sh: the Zulu runtime from Extras -> Install Java
+    case $core in *j2me*)
+        if [ "$(/usr/libexec/muos-extra status Java 2>/dev/null)" != installed ]; then
+            say "Java runtime missing: install task"
+            printf '%s\n%s\n' "/opt/muos/share/task/Extras/Install Java.sh" "Java" > "$run/task_autorun"
+            echo task > "$act"; return 0
+        fi
+        export JAVA_HOME=/opt/muos/share/emulator/zulu PATH="/opt/muos/share/emulator/zulu/bin:$PATH" FREEJ2ME_NO_AUTOPAUSE=1
+        find /userdata/MUOS/pickles/sram/freej2me/freej2me/config -type f -name game.conf -exec rm -f {} + 2>/dev/null ;;
+    esac
     if [ "$core" = nxengine_libretro.so ]; then
         content=/mnt/mmc/MUOS/bios/nxengine/Doukutsu.exe
         [ -f "$content" ] || { say "no Cave Story data in MUOS/bios/nxengine"; return 1; }

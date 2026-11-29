@@ -710,6 +710,9 @@
     "Import RetroArch Saves to Pickles": "将 RetroArch 存档导入 Pickles",
     "Restore RetroArch Configuration": "恢复 RetroArch 配置",
     "Copy compatible RetroArch save games and optional save states into Pickles. Existing Pickles saves are never replaced and the RetroArch originals are left untouched.": "将兼容的 RetroArch 存档以及可选的即时存档复制到 Pickles。不会替换 Pickles 现有存档，RetroArch 原文件保持不变。",
-    "Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.": "恢复 RetroArch 的默认全局设置和快捷键（retroarch.cfg）。各系统的设置不变。"
+    "Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.": "恢复 RetroArch 的默认全局设置和快捷键（retroarch.cfg）。各系统的设置不变。",
+    "Install Java": "安装 Java",
+    "Download the Java runtime J2ME games need (about 36 MB) to the card (needs Wi-Fi).": "将 J2ME 游戏所需的 Java（约 36 MB）下载到存储卡（需要 Wi-Fi）。",
+    "Installed": "已安装"
   }
 }

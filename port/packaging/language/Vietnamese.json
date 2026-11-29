@@ -115,6 +115,9 @@
     "Import RetroArch Saves to Pickles": "Nhập bản lưu RetroArch vào Pickles",
     "Restore RetroArch Configuration": "Khôi phục cấu hình RetroArch",
     "Copy compatible RetroArch save games and optional save states into Pickles. Existing Pickles saves are never replaced and the RetroArch originals are left untouched.": "Sao chép các bản lưu RetroArch tương thích và tùy chọn trạng thái vào Pickles. Bản lưu Pickles không bao giờ bị thay và bản gốc RetroArch được giữ nguyên.",
-    "Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.": "Khôi phục cài đặt chung và phím tắt mặc định của RetroArch (retroarch.cfg). Cài đặt theo hệ máy không thay đổi."
+    "Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.": "Khôi phục cài đặt chung và phím tắt mặc định của RetroArch (retroarch.cfg). Cài đặt theo hệ máy không thay đổi.",
+    "Install Java": "Cài đặt Java",
+    "Download the Java runtime J2ME games need (about 36 MB) to the card (needs Wi-Fi).": "Tải Java mà trò chơi J2ME cần (khoảng 36 MB) về thẻ (cần Wi-Fi).",
+    "Installed": "Đã cài đặt"
   }
 }

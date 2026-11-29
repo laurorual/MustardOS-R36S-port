@@ -305,8 +305,8 @@ case "${1:-}" in
     # (muos-frontend runs bios/nxengine/Doukutsu.exe for it, as upstream's
     # mu-nxengine.sh).
     s=/usr/share/muos-r35s/bios-data
-    if [ -d "$s" ] && { [ ! -e "$b/prboom.wad" ] || [ ! -e "$b/ecwolf.pk3" ] || [ ! -e "$b/nxengine/Doukutsu.exe" ]; }; then
-        mkdir -p "$b" && cp -R -n "$s/prboom.wad" "$s/ecwolf.pk3" "$s/nxengine" "$b/" && echo "runtime: engine data seeded"
+    if [ -d "$s" ] && { [ ! -e "$b/prboom.wad" ] || [ ! -e "$b/ecwolf.pk3" ] || [ ! -e "$b/freej2me-lr.jar" ] || [ ! -e "$b/nxengine/Doukutsu.exe" ]; }; then
+        mkdir -p "$b" && cp -R -n "$s/prboom.wad" "$s/ecwolf.pk3" "$s/freej2me-lr.jar" "$s/nxengine" "$b/" && echo "runtime: engine data seeded"
     fi
     if [ -d /mnt/mmc/ROMS/CAVESTORY ] && [ -z "$(ls -A /mnt/mmc/ROMS/CAVESTORY 2>/dev/null)" ]; then
         : > "/mnt/mmc/ROMS/CAVESTORY/Cave Story.exe"

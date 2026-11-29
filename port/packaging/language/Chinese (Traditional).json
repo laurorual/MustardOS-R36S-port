@@ -2064,7 +2064,10 @@
     "Import RetroArch Saves to Pickles": "將 RetroArch 存檔匯入 Pickles",
     "Restore RetroArch Configuration": "還原 RetroArch 設定",
     "Copy compatible RetroArch save games and optional save states into Pickles. Existing Pickles saves are never replaced and the RetroArch originals are left untouched.": "將相容的 RetroArch 存檔以及可選的即時存檔複製到 Pickles。不會取代 Pickles 現有存檔，RetroArch 原檔保持不變。",
-    "Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.": "還原 RetroArch 的預設全域設定和快速鍵（retroarch.cfg）。各系統的設定不變。"
+    "Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.": "還原 RetroArch 的預設全域設定和快速鍵（retroarch.cfg）。各系統的設定不變。",
+    "Install Java": "安裝 Java",
+    "Download the Java runtime J2ME games need (about 36 MB) to the card (needs Wi-Fi).": "將 J2ME 遊戲所需的 Java（約 36 MB）下載到記憶卡（需要 Wi-Fi）。",
+    "Installed": "已安裝"
   },
   "muxterm": {
     "Mustard Terminal": "Mustard 終端"
