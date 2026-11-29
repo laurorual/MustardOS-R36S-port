@@ -659,7 +659,9 @@ The open problems behind each "partial" are in STATUS.
   first download command (0xfc20) times out (-110); afterwards even
   READ_LOCAL_VERSION times out until the dongle is power-cycled (replug).
   dArkOSen's BT Manager ships the 2020 file (37356 B, `d42b2164`,
-  linux-firmware 20190717..20200122).
+  linux-firmware 20190717..20200122): with it the download completes
+  ("total sz 21678"), hci0 gets its address, bluetoothd powers it and a
+  15 s scan lists the devices around (T2 2026-11-29, live on m17b).
 - The BSP's rtk_btusb (Realtek 4.1.5) is built with CONFIG_BLUEDROID=1:
   it claims the interfaces but registers no hci device (Android stack
   only): blacklisted.

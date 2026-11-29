@@ -213,8 +213,9 @@ rumble strength), 8 (usb_f_fs.ko via `build-boot.sh extra-modules`,
 Direct Link row shown, S09directlink, ADB/MTP: adbd, umtprd) done to T0
 or live T2. 4 Bluetooth: stack built and installed live; btusb + btrtl
 see the RTL8821C, but the linux-firmware 2022+ rtl8821c_fw.bin download
-times out (0xfc20) on the 4.4 btrtl; testing the 20200122 version (the
-one dArkOSen's BT Manager ships). Realtek's rtk_btusb in the BSP is
+times out (0xfc20) on the 4.4 btrtl; the 20200122 version (dArkOSen's
+BT Manager's) works: hci0 up, bluetoothd powered, scan finds devices
+(live T2); pairing/A2DP on the m20a trial root and in T3. Realtek's rtk_btusb in the BSP is
 built for BlueDroid (no hci device): not usable. 5 armhf: Buildroot
 running (build-armhf.sh). Decision 67 (2026-11-29): p2 may grow if that
 helps the build.
