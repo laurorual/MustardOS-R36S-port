@@ -1,0 +1,84 @@
+From: muOS R35S port
+Subject: [PATCH] 0009-tweakgen-hardware-rows-unavailable
+
+SPDX-License-Identifier: GPL-3.0
+---
+--- a/frontend/module/muxtweakgen.c
++++ b/frontend/module/muxtweakgen.c
+@@ -399,6 +399,40 @@
+     return hk_lines;
+ }
+ 
++/* R35S port (M20, decision 66): settings for hardware the device lacks
++   stay in the list, dimmed, reading "Unavailable"; choosing one plays the
++   error sound and says so (like the Wi-Fi rows without the dongle). */
++static int has_colour_node(void) {
++    char *node = read_line_char_from(CONF_DEVICE_PATH "screen/colour", 1);
++    const int ok = node && node[0] && file_exist(node);
++    free(node);
++    return ok;
++}
++
++static int hw_absent(const char *mux_name) {
++    if (!mux_name) return 0;
++    if (strcmp(mux_name, "hdmi") == 0) return !device.board.has_hdmi;
++    if (strcmp(mux_name, "rgb") == 0) return !device.board.has_rgb;
++    if (strcmp(mux_name, "distemp") == 0) return !has_colour_node();
++    return 0;
++}
++
++static void hw_row_lock(lv_obj_t *lbl, lv_obj_t *dro, lv_obj_t *ico) {
++    char *unavailable[] = {lang.muxnetprofile.status.internet_unavailable};
++    add_drop_down_options(dro, unavailable, 1);
++    lv_dropdown_set_selected(dro, 0);
++    lv_obj_set_style_text_opa(lbl, LV_OPA_50, MU_OBJ_MAIN_DEFAULT);
++    lv_obj_set_style_text_opa(dro, LV_OPA_50, MU_OBJ_MAIN_DEFAULT);
++    lv_obj_set_style_img_opa(ico, LV_OPA_50, MU_OBJ_MAIN_DEFAULT);
++}
++
++static void hw_row_lock_all(void) {
++    if (hw_absent("hdmi")) hw_row_lock(ui_lbl_hdmi_tweakgen, ui_dro_hdmi_tweakgen, ui_ico_hdmi_tweakgen);
++    if (hw_absent("rgb")) hw_row_lock(ui_lbl_rgb_tweakgen, ui_dro_rgb_tweakgen, ui_ico_rgb_tweakgen);
++    if (hw_absent("distemp"))
++        hw_row_lock(ui_lbl_display_temp_tweakgen, ui_dro_display_temp_tweakgen, ui_ico_display_temp_tweakgen);
++}
++
+ static void init_navigation_group(void) {
+     static lv_obj_t *ui_objects[ui_count_dynamic];
+     static lv_obj_t *ui_objects_value[ui_count_dynamic];
+@@ -454,8 +488,8 @@
+     reset_ui_groups();
+     add_ui_groups(ui_objects, ui_objects_value, ui_objects_glyph, ui_objects_panel, 0);
+ 
+-    if (!device.board.has_hdmi) HIDE_OPTION_ITEM(tweakgen, hdmi);
+-    if (!device.board.has_rgb) HIDE_OPTION_ITEM(tweakgen, rgb);
++    /* R35S port (M20, decision 66): HDMI and RGB lighting stay visible but
++       unavailable on hardware without them (hw_row_lock below) */
+     if (device.board.has_stick > 0) HIDE_OPTION_ITEM(tweakgen, hk_dpad);
+     if (!audio_sink_count) HIDE_OPTION_ITEM(tweakgen, audio_sink);
+ 
+@@ -464,6 +498,11 @@
+         HIDE_OPTION_ITEM(tweakgen, hk_shot);
+     }
+ 
++    /* R35S port: colour temperature needs a device colour node
++       (device screen/colour, init S08sunrise.sh); the RK3326 VOP has none:
++       shown unavailable (M20, decision 66) */
++    hw_row_lock_all();
++
+     if (hdmi_mode) {
+         HIDE_OPTION_ITEM(tweakgen, display_temp);
+         HIDE_OPTION_ITEM(tweakgen, brightness);
+@@ -697,6 +736,12 @@
+     const menu_entry *entry = &tweakgen_menu_entries[row];
+     if (entry->visible && !entry->visible()) return;
+ 
++    if (hw_absent(entry->mux_name)) {
++        play_sound(snd_error);
++        toast_message(lang.muxnetprofile.status.internet_unavailable, tst_wait_m);
++        return;
++    }
++
+     switch (entry->action) {
+         case menu_clock:
+         case menu_hdmi:

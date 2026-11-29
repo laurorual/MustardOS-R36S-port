@@ -127,6 +127,10 @@
     "Install Pyxel": "Pyxel इंस्टॉल करें",
     "Download Pyxel (about 45 MB, from the Python Package Index) to the card (needs Wi-Fi). Its .pyxapp games then open from Explore Content.": "Pyxel (लगभग 45 MB, Python पैकेज इंडेक्स से) कार्ड पर डाउनलोड करता है (Wi-Fi चाहिए)। फिर .pyxapp गेम सामग्री खोजें से खुलते हैं।",
     "Install MIDI Soundfonts": "MIDI Soundfonts इंस्टॉल करें",
-    "Download MustardOS's MIDI soundfonts (about 128 MB) to MUOS/soundfont on the card (needs Wi-Fi), for MIDI music in games and the menu. Your own soundfonts there stay.": "MustardOS के MIDI साउंडफ़ॉन्ट (लगभग 128 MB) कार्ड पर MUOS/soundfont में डाउनलोड करता है (Wi-Fi चाहिए), गेम और मेनू में MIDI संगीत के लिए। वहाँ आपके अपने साउंडफ़ॉन्ट बने रहते हैं।"
+    "Download MustardOS's MIDI soundfonts (about 128 MB) to MUOS/soundfont on the card (needs Wi-Fi), for MIDI music in games and the menu. Your own soundfonts there stay.": "MustardOS के MIDI साउंडफ़ॉन्ट (लगभग 128 MB) कार्ड पर MUOS/soundfont में डाउनलोड करता है (Wi-Fi चाहिए), गेम और मेनू में MIDI संगीत के लिए। वहाँ आपके अपने साउंडफ़ॉन्ट बने रहते हैं।",
+    "Network Tasks": "नेटवर्क कार्य",
+    "Toggle Ethernet": "ईथरनेट बदलें",
+    "Bluetooth Report": "ब्लूटूथ रिपोर्ट",
+    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "muOS जो नेटवर्क इंटरफ़ेस दिखाता और जाँचता है, उसे वाई-फ़ाई और USB ईथरनेट एडैप्टर के बीच बदलता है।"
   }
 }

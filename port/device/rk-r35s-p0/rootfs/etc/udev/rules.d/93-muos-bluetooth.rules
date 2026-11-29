@@ -1,0 +1,4 @@
+# M20 (decision 59): the dongle's Bluetooth adapter comes and goes with the
+# dongle (the network worker's reset, a replug, suspend): power it and
+# refresh the state when hci0 appears, mark it unavailable when it leaves.
+SUBSYSTEM=="bluetooth", KERNEL=="hci[0-9]*", ENV{DEVTYPE}=="host", ACTION=="add|remove", RUN+="/bin/sh -c '/opt/muos/script/init/S75bluetooth.sh hotplug >/dev/null 2>&1 &'"

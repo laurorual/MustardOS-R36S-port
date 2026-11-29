@@ -1,0 +1,6 @@
+# M20 (decision 66): FunctionFS for Direct Link (upstream's mulink is a
+# FunctionFS gadget function, /dev/usb-ffs/mulink). A module only: the
+# Image and the pinned modules stay as they are (build-boot.sh
+# extra-modules checks both).
+# module: drivers/usb/gadget/function/usb_f_fs.ko
+CONFIG_USB_CONFIGFS_F_FS=y

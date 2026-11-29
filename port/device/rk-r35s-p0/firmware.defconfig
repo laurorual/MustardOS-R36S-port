@@ -126,3 +126,22 @@ BR2_PACKAGE_MUOS_BOOTREC=y
 BR2_PACKAGE_MUOS_RUMBLE=y
 # M4g: SFTP jail (static sftp-server, muos account, musftpjail modes)
 BR2_PACKAGE_MUOS_SFTP_STATIC=y
+# M20 (decisions 59, 62): Bluetooth on the RTL8821CU combo (bluetoothd,
+# bluetoothctl, hciconfig for upstream's bt_*.sh; SBC for PipeWire's A2DP),
+# rfkill/zramctl for S75bluetooth and swap.sh, evdev-joystick for joycal.sh
+BR2_PACKAGE_BLUEZ5_UTILS=y
+BR2_PACKAGE_BLUEZ5_UTILS_CLIENT=y
+BR2_PACKAGE_BLUEZ5_UTILS_DEPRECATED=y
+BR2_PACKAGE_BLUEZ5_UTILS_PLUGINS_AUDIO=y
+BR2_PACKAGE_BLUEZ5_UTILS_PLUGINS_HID=y
+BR2_PACKAGE_BLUEZ5_UTILS_PLUGINS_HOG=y
+BR2_PACKAGE_SBC=y
+BR2_PACKAGE_UTIL_LINUX_RFKILL=y
+BR2_PACKAGE_UTIL_LINUX_ZRAMCTL=y
+BR2_PACKAGE_LINUXCONSOLETOOLS=y
+BR2_PACKAGE_LINUXCONSOLETOOLS_JOYSTICK=y
+# M20 (decision 62): Advanced -> USB Function (ADB, MTP) through upstream's
+# usb_gadget.sh (FunctionFS: usb_f_fs.ko, build-boot.sh extra-modules)
+BR2_PACKAGE_ANDROID_TOOLS=y
+BR2_PACKAGE_ANDROID_TOOLS_ADBD=y
+BR2_PACKAGE_UMTPRD=y

@@ -5279,8 +5279,8 @@
    "path": "/opt/muos/frontend/lib/libmuxmod.so",
    "type": "file",
    "mode": "755",
-   "sha256": "3e7854fb5be9a395a17e5493d5e1753e89ff14c9190892aa693933327c83f6ae",
-   "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/lib/libmuxmod.so"
+   "sha256": "0ff2f03fcdf9998fed4e480f8ebeec24a536b09995b6e4f589d1cb349a1cac53",
+   "origin": "build/m4c/frontend-libs/tree/opt/muos/frontend/lib/libmuxmod.so"
   },
   {
    "path": "/opt/muos/frontend/lib/libplutosvg.so",
@@ -5392,14 +5392,14 @@
    "path": "/opt/muos/share/core/fceumm_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "7d8adf5f83854e27fe1e3d961d07ac415d7135210e37ce4cc5d4fcb32c43d70d",
+   "sha256": "5f5b4d58848d87fa02eb8f79393f74aaa8d64762106b2d1b3fb05ef4fb591061",
    "origin": "build/m3c/cores/out/fceumm_libretro.so"
   },
   {
    "path": "/opt/muos/share/core/gambatte_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "7fe4f3a80142c375daf585e4f788074925a509fc74d9f659c6b00fdbddbf1472",
+   "sha256": "9ae4e18d6a2e9a25b374a682c5dd63d25663bfec738625e40e94cf9ca0ea5e28",
    "origin": "build/m3c/cores/out/gambatte_libretro.so"
   },
   {
@@ -5413,7 +5413,7 @@
    "path": "/opt/muos/share/core/pcsx_rearmed_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "e21fa7be052dcb8303b75802e256f440c46d0bdedd94394b8b6938611575812a",
+   "sha256": "5f0d3781d6f407d1c87df6990951ee209e8a4c3516406434689d6a10c741e2fd",
    "origin": "build/m3c/cores/out/pcsx_rearmed_libretro.so"
   },
   {
@@ -13752,7 +13752,7 @@
    "path": "/opt/muos/share/core/mednafen_pce_fast_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "5273fe59e76fc481ab90b607252562ac4f663a87927a4e3c5df9168a406b345a",
+   "sha256": "0c2abd703193720ced22a06c4d45bbf123b0444844c3abcf0c6621d9bb78aaf5",
    "origin": "build/m3c/cores/out/mednafen_pce_fast_libretro.so"
   },
   {
@@ -13773,21 +13773,21 @@
    "path": "/opt/muos/share/core/bluemsx_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "50079a57cc9d5cab4fb036cb255af9fa400dfca4f871d1c446c752d612f64ee9",
+   "sha256": "d44762767f3993a0bc744ac57933b71ad12428cfedd6ccb563d888a18cb94430",
    "origin": "build/m3c/cores/out/bluemsx_libretro.so"
   },
   {
    "path": "/opt/muos/share/core/gearcoleco_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "9e085b74f8e551bf48c973967a9e854600f2cb6a9f2671d1808bbc9ba50d801a",
+   "sha256": "a2d8ab05bc121e0677e61be9fcee9ba3a1c25174035e2a324acc93d577ef53c8",
    "origin": "build/m3c/cores/out/gearcoleco_libretro.so"
   },
   {
    "path": "/opt/muos/share/core/gearsystem_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "84a5eb0572a88e844f1879a3a7d6128d82df951d540cfa3c6ea1f247b3812bad",
+   "sha256": "576f85cdacb17cceafa1b34c527237035913f98538db840213149d83eb33f6e6",
    "origin": "build/m3c/cores/out/gearsystem_libretro.so"
   },
   {
@@ -13801,14 +13801,14 @@
    "path": "/opt/muos/share/core/fbneo_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "d1fd80d6a6cf665a97e27db19d940eb882b80010c2c00bbe895af867627cd574",
+   "sha256": "86f9b230f47ff377ea6dcffc373ecc51cafad4f257d8b37b7435d7d8c22308ad",
    "origin": "build/m3c/cores/out/fbneo_libretro.so"
   },
   {
    "path": "/opt/muos/share/core/mame2003_plus_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "24c1f9e69aadc528d4c9e04815cafaf23834d76b75af8a1985f96f97bad0f1bb",
+   "sha256": "a46a2bc91fa9736386f772069c31dcf948ae287188688b029dac51de972422d2",
    "origin": "build/m3c/cores/out/mame2003_plus_libretro.so"
   },
   {
@@ -13822,7 +13822,7 @@
    "path": "/opt/muos/share/core/mupen64plus_next_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "2ae00e08b26a7750dc21ff9faf85f5339ee636cdd59f07d0ca67a64eecdd87f8",
+   "sha256": "f79f6d30778ce98cc1db427709c7d61ea1b45a1d686c3e863cd2305391aaded1",
    "origin": "build/m3c/cores/out/mupen64plus_next_libretro.so"
   },
   {
@@ -17523,7 +17523,7 @@
    "path": "/opt/muos/share/core/hatari_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "6dd19c06eafe42d33fce313dc9d23c515d14844d1ff48dc2091be736151c03d3",
+   "sha256": "e625df67ff2e8c4cfb48cf476a08757c16eba2ca58e9e79a8d243eb7d1fcd1de",
    "origin": "build/m3c/cores/out/hatari_libretro.so"
   },
   {
@@ -17551,7 +17551,7 @@
    "path": "/opt/muos/share/core/tic80_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "6595d6ae4a9e85046cfd8e9c1a568f4b031e4d9e0906d13858df0135d591b48a",
+   "sha256": "8eef793277189cb19506f56beb1c10896f39756aa2872a42f3922fbfd8a6dd12",
    "origin": "build/m3c/cores/out/tic80_libretro.so"
   },
   {
@@ -17642,7 +17642,7 @@
    "path": "/usr/bin/retroarch",
    "type": "file",
    "mode": "755",
-   "sha256": "be2ef971ca5c2efec34aeeee9262cd03fbf18af3a66025d1efc6d7f755b0c3cb",
+   "sha256": "20880b166ed5d3dedc44dbeede0ec3aabe9cdbdd99542ade15957bd0d03638b4",
    "origin": "build/m18/retroarch/usr/bin/retroarch"
   },
   {
@@ -17651,6 +17651,13 @@
    "mode": "755",
    "sha256": "1752973d50d79fa0dde5c14d3d328453a8ff5b91b5270de62449f86b0819dbce",
    "origin": "build/m17/libvpx/usr/lib/libvpx.so.8"
+  },
+  {
+   "path": "/lib/modules/4.4.189-muos-r35s-p4/kernel/drivers/usb/gadget/function/usb_f_fs.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "754ad8657fbf40ad864df1ff108a81c9207ce97c7a2b859466946fbde4445bbb",
+   "origin": "build/m20/kmods/lib/modules/4.4.189-muos-r35s-p4/kernel/drivers/usb/gadget/function/usb_f_fs.ko"
   }
  ],
  "remove": [
@@ -17661,10 +17668,7 @@
   "/etc/udev/hwdb.d",
   "/etc/usb_modeswitch.conf",
   "/etc/wpa_supplicant.conf",
-  "/lib/firmware/rtl_bt",
   "/lib/udev/usb_modeswitch",
-  "/opt/muos/share/language/Hebrew.json",
-  "/opt/muos/share/language/Maltese.json",
   "/usr/lib/pipewire-0.3/libpipewire-module-raop-sink.so",
   "/usr/lib/spa-0.2/ffmpeg",
   "/usr/sbin/usb_modeswitch_dispatcher",

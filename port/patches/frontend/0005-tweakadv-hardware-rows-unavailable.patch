@@ -1,0 +1,105 @@
+From: muOS R35S port
+Subject: [PATCH] 0005-tweakadv-hardware-rows-unavailable
+
+SPDX-License-Identifier: GPL-3.0
+---
+--- a/frontend/module/muxtweakadv.c
++++ b/frontend/module/muxtweakadv.c
+@@ -64,6 +64,55 @@
+ #undef TWEAKADV
+ }
+ 
++/* R35S port: every R36S-family device tree declares the rumble PWM, but
++   not every board has a motor (the R35S has none). The port probes it
++   (muos-rumble-setup) and leaves board/rumble empty without one: then the
++   Rumble row reads "Unavailable", dimmed, and can't change (it keeps the
++   saved value). */
++static int rumble_unavailable;
++/* M20 (decision 66): the same for the rows of other hardware the device
++   lacks (the lid switch; rumble strength without a motor) instead of
++   hiding them */
++static int lid_unavailable;
++
++static void hw_row_lock(lv_obj_t *lbl, lv_obj_t *dro, lv_obj_t *ico) {
++    char *unavailable[] = {lang.muxnetprofile.status.internet_unavailable};
++    add_drop_down_options(dro, unavailable, 1);
++    lv_dropdown_set_selected(dro, 0);
++
++    lv_obj_set_style_text_opa(lbl, LV_OPA_50, MU_OBJ_MAIN_DEFAULT);
++    lv_obj_set_style_text_opa(dro, LV_OPA_50, MU_OBJ_MAIN_DEFAULT);
++    lv_obj_set_style_img_opa(ico, LV_OPA_50, MU_OBJ_MAIN_DEFAULT);
++}
++
++static void rumble_lock_row(void) {
++    rumble_unavailable = !device.board.rumble[0];
++    lid_unavailable = !device.board.has_lid;
++
++    if (lid_unavailable) {
++        hw_row_lock(ui_lbl_lid_switch_tweakadv, ui_dro_lid_switch_tweakadv, ui_ico_lid_switch_tweakadv);
++        lid_switch_original = 0;
++    }
++
++    if (!rumble_unavailable) return;
++
++    hw_row_lock(ui_lbl_rumble_tweakadv, ui_dro_rumble_tweakadv, ui_ico_rumble_tweakadv);
++    rumble_original = 0;
++    hw_row_lock(ui_lbl_rumble_strength_tweakadv, ui_dro_rumble_strength_tweakadv, ui_ico_rumble_strength_tweakadv);
++    rumble_strength_original = 0;
++}
++
++static int row_focused(lv_obj_t *lbl, lv_obj_t *dro) {
++    return lv_group_get_focused(ui_group) == lbl || lv_group_get_focused(ui_group_value) == dro;
++}
++
++static int rumble_locked(void) {
++    if (rumble_unavailable && (row_focused(ui_lbl_rumble_tweakadv, ui_dro_rumble_tweakadv) ||
++                               row_focused(ui_lbl_rumble_strength_tweakadv, ui_dro_rumble_strength_tweakadv)))
++        return 1;
++    return lid_unavailable && row_focused(ui_lbl_lid_switch_tweakadv, ui_dro_lid_switch_tweakadv);
++}
++
+ static void restore_tweak_options(void) {
+ #define TWEAKADV(NAME, UDATA) lv_dropdown_set_selected(ui_dro_##NAME##_tweakadv, config.settings.advanced.NAME);
+     TWEAKADV_ELEMENTS
+@@ -304,9 +353,7 @@
+     reset_ui_groups();
+ 
+     if (!device.board.has_network) HIDE_OPTION_ITEM(tweakadv, retro_wait);
+-    if (!device.board.has_lid) HIDE_OPTION_ITEM(tweakadv, lid_switch);
+     if (!device.board.has_stick) HIDE_OPTION_ITEM(tweakadv, stick_nav);
+-    if (!device.board.rumble[0]) HIDE_OPTION_ITEM(tweakadv, rumble_strength);
+     if (!device.board.has_bluetooth) {
+         HIDE_OPTION_ITEM(tweakadv, bt_scan_timeout);
+         HIDE_OPTION_ITEM(tweakadv, raw_bluetooth);
+@@ -373,6 +420,11 @@
+         return;
+     }
+ 
++    if (rumble_locked()) {
++        play_sound(snd_error);
++        return;
++    }
++
+     if (list_frame_focused()) {
+         if (list_frame_move(-1)) {
+             play_sound(snd_option);
+@@ -395,6 +447,11 @@
+         return;
+     }
+ 
++    if (rumble_locked()) {
++        play_sound(snd_error);
++        return;
++    }
++
+     if (list_frame_focused()) {
+         if (list_frame_move(+1)) {
+             play_sound(snd_option);
+@@ -536,6 +593,7 @@
+ 
+     restore_tweak_options();
+     init_dropdown_settings();
++    rumble_lock_row();
+ 
+     dialogue_init_unsaved(
+         &save_dlg, &theme, ui_screen, lang.generic.unsaved, NULL, lang.generic.save, lang.generic.discard,

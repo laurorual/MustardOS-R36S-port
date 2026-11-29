@@ -12,8 +12,8 @@
 #   - the default CPU governor (muos-governor, as SET_DEFAULT_GOVERNOR),
 #     only while no content runs; it also applies the Danger CPU/GPU
 #     speed caps (M7; in a game they apply at the next content start)
-# Hotkeys come from the port's own JSON (S99 loop); the Danger core count
-# is not applied by the port.
+# Hotkeys come from the port's own JSON (S99 loop). M20: the Danger
+# kernel/storage/core settings (muos-danger) and swap.sh, boot and save.
 #   tweak.sh          after a save (frontend)
 #   tweak.sh boot     audio/max only (S97 start)
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
@@ -25,6 +25,11 @@ max=100
 if [ -d "$dev/audio" ] && [ "$(get $dev/audio/max)" != "$max" ]; then
     printf '%s\n' "$max" > "$dev/audio/max" && say "audio/max $max"
 fi
+# M20 (decision 62): the Danger screen's kernel/storage settings and the
+# Swapfile/Zramfile sizes (upstream: KERNEL_TUNING, CARD_MODE_SWITCH,
+# SYNC_CPU_CORES, swap.sh), at boot and after every save
+/usr/libexec/muos-danger apply > /dev/null 2>&1 || say 'danger settings failed'
+/opt/muos/script/system/swap.sh > /dev/null 2>&1 &
 [ "${1:-}" != boot ] || exit 0
 b=$(get $cfg/settings/general/brightness)
 case "$b" in ''|*[!0-9]*) ;; *) /opt/muos/script/device/bright.sh "$b" > /dev/null 2>&1 || say "brightness $b failed" ;; esac

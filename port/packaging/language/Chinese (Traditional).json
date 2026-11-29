@@ -2076,7 +2076,11 @@
     "Install Pyxel": "安裝 Pyxel",
     "Download Pyxel (about 45 MB, from the Python Package Index) to the card (needs Wi-Fi). Its .pyxapp games then open from Explore Content.": "將 Pyxel（約 45 MB，來自 Python 套件索引）下載到記憶卡（需要 Wi-Fi）。然後從瀏覽內容中開啟 .pyxapp 遊戲。",
     "Install MIDI Soundfonts": "安裝 MIDI Soundfonts",
-    "Download MustardOS's MIDI soundfonts (about 128 MB) to MUOS/soundfont on the card (needs Wi-Fi), for MIDI music in games and the menu. Your own soundfonts there stay.": "將 MustardOS 的 MIDI 音色庫（約 128 MB）下載到記憶卡的 MUOS/soundfont（需要 Wi-Fi），用於遊戲和選單中的 MIDI 音樂。您自己的音色庫會保留。"
+    "Download MustardOS's MIDI soundfonts (about 128 MB) to MUOS/soundfont on the card (needs Wi-Fi), for MIDI music in games and the menu. Your own soundfonts there stay.": "將 MustardOS 的 MIDI 音色庫（約 128 MB）下載到記憶卡的 MUOS/soundfont（需要 Wi-Fi），用於遊戲和選單中的 MIDI 音樂。您自己的音色庫會保留。",
+    "Network Tasks": "網路任務",
+    "Toggle Ethernet": "切換乙太網路",
+    "Bluetooth Report": "藍牙報告",
+    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "在 Wi-Fi 與 USB 乙太網路轉接器之間切換 muOS 顯示與檢查的網路介面。"
   },
   "muxterm": {
     "Mustard Terminal": "Mustard 終端"

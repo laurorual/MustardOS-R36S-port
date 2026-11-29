@@ -1,0 +1,88 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# M20 (decision 62): the Danger screen's kernel and storage settings, as
+# upstream MustardOS applies them (script/var/retro.sh KERNEL_TUNING from
+# device/storage.sh, CARD_MODE_SWITCH in mux/tweak.sh, governor.sh
+# SYNC_CPU_CORES, init/async/S01init.sh printk). The port's storage.sh and
+# init never ran them, so the rows only saved their values. The CPU/GPU
+# speed caps stay in muos-governor.
+#   muos-danger apply [DEV...]   every setting; block tuning for DEV (kernel
+#                                names) or for the mounted cards and USB disk
+#   muos-danger status
+# Called at boot (tweak.sh boot from S97) and after a save (tweak.sh), and
+# for a card or disk when storage.sh mounts it.
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+cfg=/opt/muos/config/danger
+get() { v=$(head -n1 "$cfg/$1" 2>/dev/null); echo "$v"; }
+say() { echo "muos-danger: $*"; }
+put() { # KEY FILE: the saved value into a writable kernel file
+    v=$(get "$1")
+    [ -n "$v" ] && [ -w "$2" ] || return 0
+    printf '%s\n' "$v" > "$2" 2>/dev/null || say "$1 -> $2 refused ($v)"
+}
+devices() { # the block devices behind the mounted SD1, SD2 and USB storage
+    for m in /userdata /mnt/sdcard /mnt/usb; do
+        d=$(awk -v m="$m" '$2 == m {print $1; exit}' /proc/mounts)
+        case $d in /dev/mmcblk*p[0-9]*) d=${d%p[0-9]*} ;; /dev/sd*) d=${d%%[0-9]*} ;; *) continue ;; esac
+        echo "${d#/dev/}"
+    done | sort -u
+}
+block() { # DEV: queue tuning, read-ahead and the card mode (I/O scheduler)
+    q=/sys/block/$1/queue
+    [ -d "$q" ] || return 0
+    put nomerges "$q/nomerges"
+    put nr_requests "$q/nr_requests"
+    put iostats "$q/iostats"
+    ra=$(get read_ahead)
+    [ -n "$ra" ] && blockdev --setra "$ra" "/dev/$1" 2>/dev/null
+    # cardmode: "noop" or "deadline" (upstream: also write back/through,
+    # write_cache, which the 4.4 kernel has no file for)
+    case $(get cardmode) in
+        noop) s=noop wc="write back" ;;
+        *) s=deadline wc="write through" ;;
+    esac
+    grep -qw "$s" "$q/scheduler" 2>/dev/null && echo "$s" > "$q/scheduler"
+    [ -w "$q/write_cache" ] && echo "$wc" > "$q/write_cache" 2>/dev/null
+    :
+}
+cores() { # online_cores: 0 = all
+    want=$(get online_cores)
+    case $want in ''|*[!0-9]*) want=0 ;; esac
+    n=$(ls -d /sys/devices/system/cpu/cpu[0-9]* | wc -l)
+    [ "$want" -eq 0 ] || [ "$want" -gt "$n" ] && want=$n
+    for c in /sys/devices/system/cpu/cpu[0-9]*; do
+        i=${c##*/cpu}
+        [ "$i" = 0 ] && continue
+        [ -w "$c/online" ] || continue
+        if [ "$i" -lt "$want" ]; then o=1; else o=0; fi
+        [ "$(cat "$c/online")" = "$o" ] || echo "$o" > "$c/online"
+    done
+}
+case "${1:-}" in
+apply)
+    shift
+    put vmswap /proc/sys/vm/swappiness
+    put dirty_ratio /proc/sys/vm/dirty_ratio
+    put dirty_back_ratio /proc/sys/vm/dirty_background_ratio
+    put cache_pressure /proc/sys/vm/vfs_cache_pressure
+    put idle_flush /proc/sys/vm/laptop_mode
+    put page_cluster /proc/sys/vm/page-cluster
+    put child_first /proc/sys/kernel/sched_child_runs_first
+    put time_slice /proc/sys/kernel/sched_rr_timeslice_ms
+    put tune_scale /proc/sys/kernel/sched_tunable_scaling
+    case $(get kernellog) in 1) p=1 ;; 2) p=3 ;; 3) p=4 ;; 4) p=7 ;; *) p=0 ;; esac
+    printf '%d\t7\t1\t%d\n' "$p" "$p" > /proc/sys/kernel/printk
+    # shellcheck disable=SC2046 # kernel names, one word each
+    [ $# -gt 0 ] || set -- $(devices)
+    for d in "$@"; do block "$d"; done
+    cores
+    say "applied (cores online: $(cat /sys/devices/system/cpu/online))" ;;
+status)
+    for f in swappiness dirty_ratio dirty_background_ratio vfs_cache_pressure laptop_mode page-cluster; do
+        printf '%s=%s ' "$f" "$(cat /proc/sys/vm/$f)"
+    done
+    echo
+    for d in $(devices); do echo "$d: $(cat /sys/block/$d/queue/scheduler) ra=$(blockdev --getra /dev/$d)"; done
+    echo "cpus online: $(cat /sys/devices/system/cpu/online)" ;;
+*) echo "usage: $0 apply [DEV...]|status" >&2; exit 2 ;;
+esac

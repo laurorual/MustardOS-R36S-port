@@ -1,0 +1,12 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# M20 (decision 59): Bluetooth (upstream's init/S75bluetooth.sh, the port's
+# version) after D-Bus and the network service, in the background so the
+# boot does not wait for the adapter.
+case "${1:-}" in
+start) /opt/muos/script/init/S75bluetooth.sh start > /dev/null 2>&1 & ;;
+stop) /opt/muos/script/init/S75bluetooth.sh stop > /dev/null 2>&1 ;;
+restart) /opt/muos/script/init/S75bluetooth.sh restart > /dev/null 2>&1 & ;;
+status) cat /run/muos/bluetooth_state 2>/dev/null || echo unknown ;;
+*) echo "Usage: $0 start|stop|restart|status" >&2; exit 2 ;;
+esac

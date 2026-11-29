@@ -1,15 +1,15 @@
 From: muOS R35S port
-Subject: [PATCH] MustardOS menu overlay flag (tool/retroarch-patches 002) for v1.21.0
+Subject: [PATCH] MustardOS menu overlay flag (tool/retroarch-patches 002) for v1.22.2
 
 SPDX-License-Identifier: GPL-3.0
 ---
 diff --git a/menu/menu_driver.c b/menu/menu_driver.c
-index 86596d3..f7326cb 100644
+index a4b23c1..db21775 100644
 --- a/menu/menu_driver.c
 +++ b/menu/menu_driver.c
-@@ -6276,6 +6276,13 @@ void menu_driver_toggle(
- #endif
-    bool video_adaptive_vsync          = false;
+@@ -6474,6 +6474,13 @@ void menu_driver_toggle(
+    bool video_vsync                   = false;
+    bool video_frame_delay_auto        = false;
  
 +   /* MustardOS (tool/retroarch-patches 002): no volume/brightness overlay
 +    * over the menu (the R35S port's muos-levelbar honours this file) */

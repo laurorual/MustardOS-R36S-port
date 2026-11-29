@@ -1,7 +1,6 @@
 # M5: paths (relative to /opt/muos) removed from the upstream share/ trees
 # of muos-internal-share.txt: tasks for hardware, services or applications
 # the port doesn't have. One path per line, spaces allowed.
-share/task/Diagnostics/Bluetooth Report.sh
 share/task/Diagnostics/Battery Gauge Repair.sh
 share/task/Network Tasks
 share/task/Refresh Bootlogo.sh

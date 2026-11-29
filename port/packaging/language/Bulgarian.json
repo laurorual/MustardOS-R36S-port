@@ -127,6 +127,10 @@
     "Install Pyxel": "Инсталиране на Pyxel",
     "Download Pyxel (about 45 MB, from the Python Package Index) to the card (needs Wi-Fi). Its .pyxapp games then open from Explore Content.": "Изтегля Pyxel (около 45 MB, от индекса с пакети на Python) на картата (нужен е Wi-Fi). След това игрите .pyxapp се отварят от Разглеждане на съдържание.",
     "Install MIDI Soundfonts": "Инсталиране на MIDI Soundfonts",
-    "Download MustardOS's MIDI soundfonts (about 128 MB) to MUOS/soundfont on the card (needs Wi-Fi), for MIDI music in games and the menu. Your own soundfonts there stay.": "Изтегля MIDI саундфонтовете на MustardOS (около 128 MB) в MUOS/soundfont на картата (нужен е Wi-Fi) за MIDI музика в игрите и менюто. Вашите собствени саундфонтове там остават."
+    "Download MustardOS's MIDI soundfonts (about 128 MB) to MUOS/soundfont on the card (needs Wi-Fi), for MIDI music in games and the menu. Your own soundfonts there stay.": "Изтегля MIDI саундфонтовете на MustardOS (около 128 MB) в MUOS/soundfont на картата (нужен е Wi-Fi) за MIDI музика в игрите и менюто. Вашите собствени саундфонтове там остават.",
+    "Network Tasks": "Мрежови задачи",
+    "Toggle Ethernet": "Превключи Ethernet",
+    "Bluetooth Report": "Отчет за Bluetooth",
+    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Превключва мрежовия интерфейс, който muOS показва и проверява, между Wi-Fi и USB Ethernet адаптер."
   }
 }

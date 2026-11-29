@@ -119,19 +119,7 @@ SPDX-License-Identifier: GPL-3.0
          HIDE_OPTION_ITEM(connect, network);
          HIDE_OPTION_ITEM(connect, net_adv);
          HIDE_OPTION_ITEM(connect, proxy);
-@@ -79,6 +162,11 @@
- 
-     if (!visible_webcode_opt()) HIDE_OPTION_ITEM(connect, webcode);
- 
-+    /* R35S port (M14): Direct Link needs upstream's mulink USB gadget
-+       (FunctionFS, not in the port's kernel) and a second console; hidden
-+       until it is ported and tested (roadmap M15). */
-+    HIDE_OPTION_ITEM(connect, link);
-+
-     if (!device.board.has_bluetooth) {
-         HIDE_OPTION_ITEM(connect, bluetooth);
-     }
-@@ -89,15 +177,30 @@
+@@ -89,15 +172,31 @@
  static void handle_option_prev(void) {
      if (msgbox_active) return;
  
@@ -154,15 +142,16 @@ SPDX-License-Identifier: GPL-3.0
      move_option(lv_group_get_focused(ui_group_value), +1);
  }
  
-+/* R35S port (M14): the hidden Direct Link row must be invisible here too */
++/* R35S port (M20, decision 66): Direct Link shown (mulink on FunctionFS,
++   usb_f_fs.ko); as upstream, with the network rows */
 +static int link_available(void) {
-+    return 0;
++    return visible_network_opt();
 +}
 +
  static void handle_a(void) {
      if (msgbox_active || hold_call) return;
  
-@@ -116,10 +219,11 @@
+@@ -116,10 +215,11 @@
      } menu_entry;
  
      static const menu_entry entries[ui_count_dynamic] = {
@@ -175,7 +164,7 @@ SPDX-License-Identifier: GPL-3.0
          {"webserv", &kiosk.config.web_services, menu_general, visible_network_opt},
          {"webcode", &kiosk.config.web_services, menu_general, visible_webcode_opt},
          {"btall", &kiosk.config.bluetooth, menu_general, visible_bluetooth_opt}
-@@ -129,6 +233,22 @@
+@@ -129,6 +229,22 @@
  
      if (strcmp(entry->mux_name, "btall") == 0 && !bluetooth_ready()) return;
  
@@ -198,7 +187,7 @@ SPDX-License-Identifier: GPL-3.0
      switch (entry->action) {
          case menu_general:
              if (is_ksk(*entry->kiosk_flag)) {
-@@ -184,6 +304,7 @@
+@@ -184,6 +300,7 @@
                                    {ui_lbl_nav_b, lang.generic.back, 0},
                                    {NULL, NULL, 0}});
  
@@ -206,7 +195,7 @@ SPDX-License-Identifier: GPL-3.0
  #define CONNECT(NAME, UDATA) lv_obj_set_user_data(ui_lbl_##NAME##_connect, UDATA);
      CONNECT_ELEMENTS
  #undef CONNECT
-@@ -209,7 +330,10 @@
+@@ -209,7 +326,10 @@
  
      init_dropdown_settings();
  
@@ -218,31 +207,3 @@ SPDX-License-Identifier: GPL-3.0
  
      mux_input_options input_opts = {
          .swap_axis = theme.misc.navigation_type == 1,
---- a/frontend/module/ui/ui_muxconnect.c
-+++ b/frontend/module/ui/ui_muxconnect.c
-@@ -10,7 +10,14 @@
- CONNECT_ELEMENTS
- #undef CONNECT
- 
-+/* R35S port: Wi-Fi radio on/off row, first in the list. */
-+lv_obj_t *ui_pnl_radio_connect;
-+lv_obj_t *ui_lbl_radio_connect;
-+lv_obj_t *ui_ico_radio_connect;
-+lv_obj_t *ui_dro_radio_connect;
-+
- void init_muxconnect(lv_obj_t *ui_pnl_content) {
-+    CREATE_OPTION_ITEM(connect, radio);
- #define CONNECT(NAME, UDATA) CREATE_OPTION_ITEM(connect, NAME);
-     CONNECT_ELEMENTS
- #undef CONNECT
---- a/frontend/module/ui/ui_muxconnect.h
-+++ b/frontend/module/ui/ui_muxconnect.h
-@@ -13,3 +13,8 @@
- 
- CONNECT_ELEMENTS
- #undef CONNECT
-+
-+extern lv_obj_t *ui_pnl_radio_connect;
-+extern lv_obj_t *ui_lbl_radio_connect;
-+extern lv_obj_t *ui_ico_radio_connect;
-+extern lv_obj_t *ui_dro_radio_connect;

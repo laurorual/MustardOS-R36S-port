@@ -13,7 +13,7 @@
 #   build-retroarch.sh build   offline -> build/m18/retroarch/usr/bin/retroarch
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/../.." && pwd)
-tag=v1.21.0 rev=baee906ef35b99283f9a1a060a2ce5ac86159b63
+tag=v1.22.2 rev=69a4f0ea1e8aaf442ae4858f2e7f2b31a1776576
 gfx=$repo/build/phase4/graphics-config
 src=$repo/build/m18/retroarch-src out=$repo/build/m18/retroarch/usr/bin
 log=$repo/build/logs/retroarch-build.log

@@ -1,0 +1,8 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# M20: the one busctl call upstream's bt_device.sh makes (no systemd here):
+#   busctl set-property SERVICE PATH INTERFACE PROPERTY s VALUE
+# through dbus-send (org.freedesktop.DBus.Properties.Set on the system bus).
+[ "${1:-}" = set-property ] && [ $# -eq 7 ] && [ "$6" = s ] || { echo "busctl shim: only 'set-property ... s VALUE'" >&2; exit 1; }
+exec dbus-send --system --print-reply --dest="$2" "$3" org.freedesktop.DBus.Properties.Set \
+    "string:$4" "string:$5" "variant:string:$7"

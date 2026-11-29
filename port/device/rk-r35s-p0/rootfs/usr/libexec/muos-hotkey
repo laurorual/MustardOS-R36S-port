@@ -19,6 +19,10 @@ mu=0
 start_mu() { /opt/muos/frontend/muhotkey >&3 & mu=$!; say "muhotkey $mu"; }
 trap '[ "$mu" -gt 0 ] && kill "$mu" 2>/dev/null; exit 0' INT TERM HUP
 start_mu
+# M20 (decision 62): upstream's idle inhibit watcher (hotkey.sh starts it):
+# config system/idle_inhibit, which muhotkey reads (charging, credits,
+# terminal: no idle sleep/dim)
+/opt/muos/script/mux/idle.sh start > /dev/null 2>&1 || :
 dimmed=
 while :; do
     kill -0 "$mu" 2>/dev/null || { say "muhotkey died, restarting"; start_mu; }

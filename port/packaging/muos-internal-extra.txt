@@ -101,3 +101,16 @@ b4ddd641b43a5dd00c2cd6853f1d3ffd3945d136a00136ea3041ea72a47fa046  script/launch/
 # muos-frontend calls them before muxretro)
 d1b9cad1debbdcabe1a4ba9432f96c7bf44e1efe149e17c7ffcab80904d5ece5  script/launch/doom-provision.sh
 c6d5f1ed517a07cd7c8d3b63d002c2a0d5b6b17694e9c820140a0e71b404a688  script/launch/wolf-provision.sh
+# M20 (decision 62): the rest of upstream's functions the final comparison
+# found missing: idle inhibit (muos-hotkey starts it), IRQ spreading, the SD
+# card check, stick calibration (S99muos-ui), Bluetooth (S75bluetooth.sh,
+# the port's) and the USB gadget (Direct Link, ADB/MTP)
+fec3c4b5167f5a1b817be8ec66c7c129bd1683050ff3cc690142b46f75cf32ce  script/mux/idle.sh
+af9ea90cff0fd6854e118ccc7151d71eb125ac8efd552268bccd5e50e2bcc96c  script/system/irq.sh
+20e4bde2f6dfc75b5531f89e15a3adf3545149cae8271f167ac5565687a5988b  script/system/checkmsd.sh
+ab668967cc25d5509e1daefb85b1d8841c945219fa5237f2f15d3dfc2216be0c  script/device/joycal.sh
+dc1958fb69b94ef06a435a6378e6c105cc25f04ea919a66e60ecf159f6d2d85e  script/mux/bt_device.sh
+3c8c78b59aaa67f66f35090a3bd32614c093731e8ad813bf1d087c2a2911a1f0  script/mux/bt_diag.sh
+f2cbbe6cfa5ca75650b076d6ab65f7bf28bfdac1ee44c862a553178f051d6bda  script/mux/bt_monitor.sh
+cbaea09a274b9d4506e1acc3269deac6ed7288af4ecbd60f440a5902ed10fe85  script/mux/bt_scan.sh
+3a6a6d360f61e81ad20b00e1e05caa90b5a623b9f4d30cfbad15e820119814bc  script/system/usb_gadget.sh

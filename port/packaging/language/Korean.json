@@ -127,6 +127,10 @@
     "Install Pyxel": "Pyxel 설치",
     "Download Pyxel (about 45 MB, from the Python Package Index) to the card (needs Wi-Fi). Its .pyxapp games then open from Explore Content.": "Pyxel(약 45MB, Python 패키지 색인에서)을 카드에 다운로드합니다(Wi-Fi 필요). 그런 다음 콘텐츠 탐색에서 .pyxapp 게임을 엽니다.",
     "Install MIDI Soundfonts": "MIDI Soundfonts 설치",
-    "Download MustardOS's MIDI soundfonts (about 128 MB) to MUOS/soundfont on the card (needs Wi-Fi), for MIDI music in games and the menu. Your own soundfonts there stay.": "MustardOS MIDI 사운드폰트(약 128MB)를 카드의 MUOS/soundfont에 다운로드합니다(Wi-Fi 필요). 게임과 메뉴의 MIDI 음악용이며, 그곳의 사용자 사운드폰트는 유지됩니다."
+    "Download MustardOS's MIDI soundfonts (about 128 MB) to MUOS/soundfont on the card (needs Wi-Fi), for MIDI music in games and the menu. Your own soundfonts there stay.": "MustardOS MIDI 사운드폰트(약 128MB)를 카드의 MUOS/soundfont에 다운로드합니다(Wi-Fi 필요). 게임과 메뉴의 MIDI 음악용이며, 그곳의 사용자 사운드폰트는 유지됩니다.",
+    "Network Tasks": "네트워크 작업",
+    "Toggle Ethernet": "이더넷 전환",
+    "Bluetooth Report": "블루투스 보고서",
+    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "muOS가 표시하고 확인하는 네트워크 인터페이스를 Wi-Fi와 USB 이더넷 어댑터 사이에서 전환합니다."
   }
 }

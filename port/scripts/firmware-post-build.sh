@@ -22,6 +22,9 @@ set -eu
 python3 /port/scripts/firmware-inputs.py install \
     /port/packaging/firmware-inputs.json /m3a/inputs "$1"
 cp /port/device/rk-r35s-p0/rootfs/opt/muos/device/config/board/network "$1/opt/muos/device/config/board/network"
+# M20 (decision 59): Bluetooth through the RTL8821CU dongle (S75bluetooth.sh
+# reports it unavailable while no adapter is plugged in)
+cp /port/device/rk-r35s-p0/rootfs/opt/muos/device/config/board/bluetooth "$1/opt/muos/device/config/board/bluetooth"
 # M5: upstream profile.sh keeps its state in /opt/muos/share/profile/state
 # (rw on upstream, the read-only p2 here): on p3 (muos-seed-share creates it)
 ln -sfn /userdata/MUOS/port/profile-state "$1/opt/muos/share/profile/state"
@@ -140,6 +143,10 @@ echo "post-build: board/network, info sounds high-passed, coredb governors, leve
 # M16 T3: the image cores' sha256 for Core Management's local manifest
 # (muos-cores writes it; a downloaded upstream build shows as installed)
 (cd "$1/opt/muos/share/core" && sha256sum ./*_libretro.so | sed 's# \./# #') > "$1/usr/share/muos-r35s/core-sha256.txt"
+# M20: modules added to the pinned set (build-boot.sh extra-modules:
+# usb_f_fs.ko for Direct Link and ADB/MTP) need the module index rebuilt
+/m3a/output/host/sbin/depmod -b "$1" 4.4.189-muos-r35s-p4
+grep -q 'usb_f_fs.ko' "$1/lib/modules/4.4.189-muos-r35s-p4/modules.dep" || { echo 'post-build: usb_f_fs missing in modules.dep' >&2; exit 1; }
 # M20 (decision 63): each bundled core's pin date (core-pin-dates.py)
 grep -v "^#" /port/packaging/core-pin-dates.txt > "$1/usr/share/muos-r35s/core-pin-dates.txt"
 # M9 (decision 35, LICENSING.md): the Mali userspace ships unmodified, the

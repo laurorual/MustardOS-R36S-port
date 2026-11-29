@@ -33,6 +33,12 @@ case "${1:-}" in
     else
         echo 'ui: assign.sh failed'; rm -f "$sigf"
     fi
+    # M20 (decision 62): upstream's boot maintenance (S99muos.sh
+    # RUN_BOOT_MAINTENANCE, S05device.sh): IRQs off the first core, the SD
+    # card check (/tmp/msd_check, the Storage Report), stick calibration
+    for t in system/irq.sh system/checkmsd.sh device/joycal.sh; do
+        [ -x "/opt/muos/script/$t" ] && "/opt/muos/script/$t" > /dev/null 2>&1 &
+    done
     audio=dummy; [ ! -e /run/muos/core/audio ] || audio=pipewire
     # M6: no text console on the panel while the UI runs. Whenever the
     # frontend or muxretro drops the display, the kernel shows fb0, and

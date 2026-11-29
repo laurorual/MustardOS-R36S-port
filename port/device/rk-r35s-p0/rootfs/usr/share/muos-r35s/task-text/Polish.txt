@@ -124,3 +124,7 @@ Install Pyxel	Zainstaluj Pyxel
 Download Pyxel (about 45 MB, from the Python Package Index) to the card (needs Wi-Fi). Its .pyxapp games then open from Explore Content.	Pobiera Pyxel (około 45 MB, z indeksu pakietów Pythona) na kartę (wymaga Wi-Fi). Potem gry .pyxapp otwierają się z Przeglądaj zawartość.
 Install MIDI Soundfonts	Zainstaluj MIDI Soundfonts
 Download MustardOS's MIDI soundfonts (about 128 MB) to MUOS/soundfont on the card (needs Wi-Fi), for MIDI music in games and the menu. Your own soundfonts there stay.	Pobiera soundfonty MIDI MustardOS (około 128 MB) do MUOS/soundfont na karcie (wymaga Wi-Fi), dla muzyki MIDI w grach i w menu. Twoje własne soundfonty tam pozostają.
+Network Tasks	Zadania sieciowe
+Toggle Ethernet	Przełącz Ethernet
+Bluetooth Report	Raport Bluetooth
+Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.	Przełącza interfejs sieciowy, który muOS pokazuje i sprawdza, między Wi-Fi a adapterem Ethernet USB.
