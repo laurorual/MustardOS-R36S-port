@@ -14,25 +14,24 @@ Phase 5 (own-card firmware). M1–M13 done: **v1.1.2 ready to publish
 2026-11-28** (the user runs `build/release/publish-v1.1.2.sh`); v1.1.1
 is GitHub's latest until then. m13e is the recovery image. **Now: P1
 upstream parity (decision 54), M14–M18 as one checkpoint**: M14–M17
-done to T2 (T3 round 1 done 2026-11-28, its fixes in m16c), M18
+done to T2 (T3 rounds 1–2 done 2026-11-28/29, their fixes in m16c/m17a), M18
 (RetroArch done to T2; Bluetooth open). Plan: roadmap.md (P1 parity
 with MustardOS 2606.0, P2 GPU/kernel base, P3 extra standalone
 emulators).
 
 ## Device and bench
 
-- **Bench (2026-11-29, M14–M17 checkpoint 2):** **test128 in slot 1**,
-  p2 = `test128-m16c` (trial-root T2: `t2-m16.sh` 12/13 + C64 50.18 Hz
-  on the rerun, `t2-ext-launchers.sh`, RetroArch lr-fceumm, MP3; written
-  by write-p2; p2-previous = m16b plus install-rootfs changes, in
-  `MUOS/trial`). p3 as before plus Extras (vTree Gold, 2048 Plus,
+- **Bench (2026-11-29, M14–M18 checkpoint 3):** **test128 in slot 1**,
+  p2 = `test128-m17a` (trial-root T2: `t2-m16.sh` 13/13, `t2-t3r2.sh`
+  18/18, `t2-ext-launchers.sh`; written by write-p2; p2-previous = m16c
+  in `MUOS/trial`). p3 as before plus Extras (vTree Gold, 2048 Plus,
   RetroArch data, mReader, XRoar, Crisp, OpenBOR), Pyxel 3.0.5 in
-  `MUOS/port/pyxel` (pip test), armgba/gpSP/mGBA/Stella from Core
-  Management, background music, T2 content in ROMS/{MEDIA,BOOKS,OPENBOR,
-  COCO}, Dashboard and Local DNS on. original32 (out) holds the public
-  v1.1.2 candidate 2. Wi-Fi dongle 0bda:c820 in the only USB-C port (a
-  hub or an LED keyboard browns it out; USB tests swap one device at a
-  time).
+  `MUOS/port/pyxel`, armgba/gpSP/mGBA/Stella from Core Management,
+  background music, T2 content in ROMS/{MEDIA,BOOKS,OPENBOR,COCO,PYXEL},
+  `ROMS/DOOM/Freedoom.doom/` (upstream's folder form), Dashboard and Local
+  DNS on. original32 (out) holds the public v1.1.2 candidate 2. Wi-Fi
+  dongle 0bda:c820 in the only USB-C port (a hub or an LED keyboard
+  browns it out; USB tests swap one device at a time).
 - **Device:** R35S Panel 0 (DT model R36S-V12 2023-08-18 Panel 0), the
   bench card in slot 1 (mmcblk0 by DT alias), slot 2 empty. `user_init` = 0, time
   zone −03. Access, identity and card layout: procedures.md.
@@ -64,11 +63,11 @@ card, bootloader included (procedures.md).
 | (v1.1.0 public, m10a) | on GitHub (release); local files and m10a retired 2026-11-27 | T3 ok 2026-11-26 |
 | (v1.0.0 public, m9k) | on GitHub (release); local files and m9k retired 2026-11-26 (m10a recovery) | T3 ok 2026-11-26 |
 | (v1.0.0-rc2 public) | on GitHub (pre-release); local files deleted 2026-11-26 | T3 ok 2026-11-25 |
-| `dist/firmware/test128-m16c.img.zst` (raw `3dbf5b88…`, p2 `4ab61243…`, `build/m3a/test128-m16c.p2.img`) | M14–M17 checkpoint 2 (T3 round 1 fixes, external launchers) | on the test128 p2 since 2026-11-29; trial-root T2 ok; T3 round 2 pending (m16b retired) |
+| `dist/firmware/test128-m17a.img.zst` (raw `96f280f7…`, p2 `1302067d…`, `build/m3a/test128-m17a.p2.img`) | M14–M18 checkpoint 3 (T3 round 2 fixes) | on the test128 p2 since 2026-11-29; trial-root T2 ok; T3 round 3 pending (m16c retired) |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 
 5/5 versions in `storage-retention.json` (M2, p4test, m13e,
-v1.1.2-public, m16c; m16a, m16b, m12f, m13b–m13d and earlier retired). `build/release`:
+v1.1.2-public, m17a; m16a–m16c, m12f, m13b–m13d and earlier retired). `build/release`:
 the v1.1.2 source zips, notes and publish script (v1.1.1's as the
 template).
 
@@ -150,7 +149,7 @@ power-cut recovery. Full list per milestone in milestones.md.
   with the spare card (closed); no controllable LEDs; DDR devfreq not
   synced to the VOP.
 - **Trial root:** p3 can't be unmounted at shutdown while it runs.
-- **p2 space:** 1 GiB, 87 MB free (m16c).
+- **p2 space:** 1 GiB, 154 MB free (m17a).
 
 ## Decisions for the user
 
@@ -166,7 +165,7 @@ power-cut recovery. Full list per milestone in milestones.md.
 
 Round 1 (m16b) done: results and fixes in milestones.md (M14–M17).
 Round 2 (m16c, 12 items, answered 2026-11-29) done. Fixes (2026-11-29,
-on the bench by install-rootfs, T2 each; in the next image):
+all in image m17a; `t2-t3r2.sh` 18/18 on its trial root):
 1. mReader froze: upstream's GPTOKEYB links libinterpose into the
    read-only /usr/lib, so gptokeyb2 never started (no buttons). Post-build
    link; T2: gptokeyb2 runs, Esc (Select) closes the reader.
@@ -203,7 +202,7 @@ Round 2 OK: 1 credits with music, 2 global music, 3 screenshot saved, 9
 PPSSPP/ScummVM apps, 12 Extras tasks; 8 OpenBOR postponed. `muos.local`
 fails in Firefox-based browsers (known issue).
 
-**Round 3 (next image, pt-BR paths):**
+**Round 3 (m17a, on the bench; pt-BR paths):**
 1. Explorar conteúdo → BOOKS → t2-book.txt: o direcional rola o texto;
    Select fecha e volta à lista; abra de novo e saia com Fn+Start.
 2. Explorar conteúdo → PYXEL → megaball.pyxapp: Fn+Start fecha e volta à
@@ -240,13 +239,12 @@ audio/Ethernet (single-port T2 pending with the user), Storage screen;
 (vTree Gold, 2048 Plus, Java, RetroArch data, mReader, XRoar, Crisp,
 OpenBOR); RetroArch v1.21.0 (app + lr-* runtime + tasks).
 
-Since m16c (installed on the bench by install-rootfs, T2 each; in the
-next image): Pyxel (Extras → Install Pyxel, `muos-pyxel`), Doom/
+Since m16c (in m17a): Pyxel (Extras → Install Pyxel, `muos-pyxel`), Doom/
 Wolfenstein provisioning and EasyRPG content (upstream's rules),
 MIDI soundfonts (Extras, muos-extra merge mode), Applications → PPSSPP
 and ScummVM. EasyRPG and Zelda Classic cores come from Core
 Management (upstream's builds), as the other "extra" systems.
 
 Remaining P1: Bluetooth (decision above), Direct Link (hidden, needs a
-second console). Next: the round 2 fix list (T3 queue) → a new image → the v1.1.3
+second console). Next: T3 round 3 on m17a → its findings → the v1.1.3
 public candidate (the user's call to publish), then P2.

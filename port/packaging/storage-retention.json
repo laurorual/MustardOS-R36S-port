@@ -41,12 +41,12 @@
         "build/m3a/test128-m13e.p2.img"
       ]
     },
-    "test128-m16c": {
-      "reason": "M14-M17 checkpoint 2 (T3 round 1 fixes, external launchers, libvpx, SDL2_mixer MP3); on the test128 p2; trial-root T2 ok",
+    "test128-m17a": {
+      "reason": "M14-M18 checkpoint 3: the T3 round 2 fixes (gptokeyb2 libinterpose, Fn+Start for upstream launchers, RetroArch A/B and first start, executable Restore/Storage tasks, bundled cores installed, shader GPU floor, screenshot shutter); raw 96f280f7, p2 1302067d; trial-root T2 t2-m16 13/13, t2-t3r2 18/18; on the test128 p2 since 2026-11-29",
       "files": [
-        "dist/firmware/test128-m16c.img.zst",
-        "dist/firmware/test128-m16c.img.zst.sha256",
-        "build/m3a/test128-m16c.p2.img"
+        "dist/firmware/test128-m17a.img.zst",
+        "dist/firmware/test128-m17a.img.zst.sha256",
+        "build/m3a/test128-m17a.p2.img"
       ]
     }
   },

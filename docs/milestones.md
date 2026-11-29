@@ -71,6 +71,28 @@ Core Management with upstream's signed cores. One T3 round for all
   `sort -z` order (`build-image.sh` runs LC_ALL=C); upstream's
   ext-openbor.sh removes /userdata (p3 here): upstream launchers are
   never run as they are.
+- T3 round 2 (m16c, 2026-11-29, the user) → image `test128-m17a`
+  (raw `96f280f7…`, p2 `1302067d…`; trial-root `t2-m16.sh` 13/13,
+  `t2-t3r2.sh` 18/18; written by write-p2). Fixed: upstream's GPTOKEYB
+  links PortMaster's libinterpose into the read-only `/usr/lib`, so
+  gptokeyb2 never loaded (mReader without buttons, Pyxel's Select+Start
+  dead): post-build link. Upstream launchers (mReader, Crisp, XRoar,
+  OpenBOR, Pyxel) run as a session (`run_group`): Fn+Start and
+  R2+Select+B end them, stray gptokeyb stopped after. RetroArch: A/B
+  swapped (upstream's device map has A = button 0; our muinput A is
+  BTN_EAST, udev button 1; post-build swap) and the first start of each
+  boot ran on an empty `/root/.config/retroarch` (S91 creates
+  `~/.config`). Restore/Storage task scripts were 0644 (muxtask execvp:
+  "The task did not complete"); check-rootfs-contract checks it. Core
+  Management "update" on 50 bundled cores was a downgrade (our pins at or
+  ahead of upstream's builds, GitHub compare): `core-upstream-sha256.txt`.
+  Doom content is a `NAME.doom` folder (muxplore lists it as one game; a
+  plain subfolder has no core). Pickles colour shader under schedutil:
+  Mali at 400 MHz, NES 17.8 ms frames and the audio queue below its low
+  water (crackle): muxretro patch 0006 + `muos-shader-floor` (top OPP
+  while a shader is live): 16.70 ms, queue 38 ms. Screenshot: a shutter
+  (black, ~0.3 s fade). Each boot keeps `network.log` in its
+  `system.prev*` (a Wi-Fi miss after an R2+L2+Start reboot had no log).
 
 ## M13 — First Boot and the games card format (done 2026-11-28, v1.1.2; m13e is recovery)
 
