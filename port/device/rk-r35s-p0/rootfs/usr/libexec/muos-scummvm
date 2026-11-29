@@ -15,6 +15,14 @@ emu=/opt/muos/share/emulator/scummvm
 w=/userdata/MUOS/port/scummvm
 file=${1:?file}
 say() { echo "muos-scummvm: $*"; }
+# M17: Applications -> ScummVM (upstream's app): "--ui" opens ScummVM's
+# launcher (add games, settings) with the same files
+if [ "$file" = --ui ]; then
+    mkdir -p "$w/saves" && cd "$w" || exit 1
+    bar=/usr/lib/muos-levelbar.so; [ -f "$bar" ] || bar=
+    exec env HOME="$w" LD_PRELOAD="$bar" "$emu/scummvm" --config="$w/scummvm.ini" --logfile="$w/scummvm.log" --savepath="$w/saves" \
+        --extrapath="$emu" --themepath="$emu" --fullscreen --joystick=0
+fi
 dir=${file%/*} name=${file##*/}; name=${name%.*}
 game=
 case $dir in */"$name") game=$dir ;; esac # NAME/NAME.scummvm

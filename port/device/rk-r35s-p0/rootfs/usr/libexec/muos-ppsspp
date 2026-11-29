@@ -28,6 +28,9 @@ emu=/opt/muos/share/emulator/$name
 [ -s /run/muos/ppsspp-emu ] && emu=$(cat /run/muos/ppsspp-emu)
 sys=$cfg/ppsspp/PSP/SYSTEM
 rom=${1:?rom}
+# M17: Applications -> PPSSPP (upstream's app): "--ui" opens PPSSPP's own
+# menu without a game
+[ "$rom" != --ui ] || rom=
 say() { echo "muos-ppsspp: $*"; }
 mkdir -p "$sys"
 for f in ppsspp.ini controls.ini; do
@@ -63,4 +66,4 @@ export LD_PRELOAD
 [ -e /run/muos/ppsspp-core ] && ulimit -c unlimited
 # T2 hook (t2-psp-fps.sh): boot straight into a save state (fixed scene)
 state=; [ -s /run/muos/ppsspp-state ] && state=--state=$(cat /run/muos/ppsspp-state)
-XDG_CONFIG_HOME=$cfg HOME=$cfg exec ./PPSSPPSDL --fullscreen ${state:+"$state"} "$rom"
+XDG_CONFIG_HOME=$cfg HOME=$cfg exec ./PPSSPPSDL --fullscreen ${state:+"$state"} ${rom:+"$rom"}
