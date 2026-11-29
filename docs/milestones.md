@@ -49,8 +49,29 @@ Decisions 57–67 (STATUS "Current milestone" has the item list).
 - armhf userland (decision 61): build-armhf.sh, /usr/lib32 58 MB;
   hardware-findings "armhf userland".
 - Image `test128-m20a` (raw `53b0389b…`, p2 `c5173616…`, p2 ~100 MB
-  free): check-rootfs-contract ok; trial-root T2 (`t2-m20.sh`) after the
-  round 4 charge. v1.2.0 candidate retired (to be rebuilt as v1.1.3).
+  free): check-rootfs-contract ok. v1.2.0 candidate retired (to be
+  rebuilt as v1.1.3).
+- Round 4 item 5: the gauge learned 2434 mAh over the full charge with
+  the console on (14 % → 100 %, ~13:10–17:04).
+- m20a trial-root T2: t2-m20 14/17. Fixed: (1) Bluetooth unavailable
+  after a warm reboot: the dongle keeps VBUS and its loaded firmware,
+  btrtl saw "lmp_subver a99e" as an unknown IC → kernel patch 0013
+  (mainline's 0xfc66 drop-firmware), btrtl.ko rebuilt by extra-modules
+  (now also patched pinned modules; rebuilt built-in objects must be
+  byte-identical); (2) zram: util-linux 2.40 `zramctl --reset`
+  hot-removes zram0 → swap.sh uses sysfs (hot_add if missing); (3) ADB:
+  libcomposite/usb_f_fs not loaded and configfs not mounted (upstream's
+  S06mount does it; its gadget is built in) → S77muos-gadget; tested
+  detached: adbd up, UDC "not attached", Wi-Fi on the same OTG port
+  unaffected. t2-m16 Stella at 46 Hz: every muxretro thread on CPU3,
+  inherited from dropbear (the Wi-Fi side's CPU, M3d) because the armhf
+  check restarts the UI over SSH → S99muos-ui resets its affinity (59
+  Hz after). PSP God of War 15.4 swaps/s (M19 baseline 15.3): irq.sh and
+  the Danger defaults cost nothing. t2-t3r2 17/18 (NES 25 underrun
+  samples, queue 37 ms), t2-t3r3 5/5.
+- Image `test128-m20b` (raw `2597e183…`, p2 `8d0d7b77…`): trial-root
+  t2-m20 18/18 (Bluetooth up after the warm reboot: drop-firmware path in
+  dmesg); m20a retired.
 
 ## M14–M17 (+ M18 started) — P1 upstream parity, first checkpoint (2026-11-28, m16b on the bench; T3 pending)
 

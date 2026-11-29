@@ -66,6 +66,13 @@ clear_requests() {
 # frozen PipeWire shows this). Likely the M3d "no sound" report.
 audio_check() {
     [ "$SDL_AUDIODRIVER" = pipewire ] || return 0
+    # M20: once (m20b T2, not reproduced) WirePlumber was gone after boot:
+    # no sink, and muxretro waited on its audio open for good
+    if pidof pipewire > /dev/null && ! pidof wireplumber > /dev/null; then
+        say "audio: WirePlumber not running: restarting PipeWire"
+        /opt/muos/script/init/S80pipewire.sh restart >/dev/null 2>&1 || say "audio: PipeWire restart failed"
+        return 0
+    fi
     s=/proc/asound/card0/pcm0p/sub0/status
     [ -r "$s" ] || return 0
     pcm() { awk '/^state/ {st=$2} /appl_ptr/ {a=$3} /hw_ptr/ {h=$3} END {print st, a, h}' "$s"; }
@@ -400,6 +407,16 @@ default_governor
 ( (sleep 45; /usr/libexec/muos-boot-sync arm > /dev/null 2>&1) & )
 # v1.1.1: no automatic update check any more (Task Toolkit -> Check for
 # Online Update asks first)
+# M20 (decision 62): Startup = Last Game / Resume Game, as upstream
+# frontend.sh -> resume.sh (RetroArch Network Wait inside); not over the
+# first boot, an update's progress screen or content already queued
+case "$(cat /opt/muos/config/settings/general/startup 2>/dev/null)" in
+    last|resume)
+        if [ "$(head -n1 "$act" 2>/dev/null)" = launcher ] && [ ! -s "$rom" ] &&
+            /opt/muos/script/mux/resume.sh >> /opt/muos/log/frontend.log 2>&1; then
+            say "startup: last content"
+        fi ;;
+esac
 fast=0
 while :; do
     if [ -s "$rom" ]; then

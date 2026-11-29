@@ -6,6 +6,7 @@
 #   SLEEP_SHORT / SLEEP_LONG  -> muos-suspend (both, as upstream)
 #   IDLE_DISPLAY / IDLE_ACTIVE -> dim / restore the backlight
 #   IDLE_SLEEP                -> muos-suspend when settings/power/idle_sleep > 0
+#   RETROWAIT_IGNORE / _MENU  -> run/net_start (START / SELECT while resume.sh waits)
 # Events are ignored while /run/muos/recent_wake exists (set by muos-suspend
 # until a few seconds after resume), so the waking press cannot re-sleep.
 run=/run/muos
@@ -39,5 +40,8 @@ while :; do
             [ "$(cfg settings/power/idle_display 0)" -gt 0 ] && [ -z "$dimmed" ] && {
                 dimmed=$(cat "$bl"); echo $((dimmed / 4 + 1)) > "$bl"; say "$key"; } ;;
         IDLE_ACTIVE) [ -z "$dimmed" ] || { echo "$dimmed" > "$bl"; dimmed=; say "$key"; } ;;
+        # M20: RetroArch Network Wait's choice (script/mux/resume.sh)
+        RETROWAIT_IGNORE) [ "$(cfg settings/advanced/retrowait 0)" = 1 ] && printf ignore > "$run/net_start" ;;
+        RETROWAIT_MENU) [ "$(cfg settings/advanced/retrowait 0)" = 1 ] && printf menu > "$run/net_start" ;;
     esac
 done

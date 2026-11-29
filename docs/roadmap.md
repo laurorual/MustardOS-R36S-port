@@ -29,7 +29,7 @@ lacks: [upstream-gap.md](upstream-gap.md).
 2. **P2 — the GPU/kernel base.** Once at parity: measure the dArkOSen
    5.10 kernel and the mainline kernel with Panfrost (ROCKNIX) on the
    bench; whichever brings the larger gain in performance or
-   compatibility goes first (M19–M20).
+   compatibility goes first (M19, M21).
 3. **P3 — standalone emulators upstream doesn't have**, for more
    compatible or faster systems (M21+, [emulator-survey.md](emulator-survey.md);
    pirry's YabaSanshiro first, decision 53).
@@ -126,7 +126,7 @@ Small items that fit p2, ordered by effort:
    p3; DraStic legacy is not in 2606.0's core.json). Also the PPSSPP and
    ScummVM applications.
 
-### M18 — RetroArch and Bluetooth (v1.2.0)
+### M18 — RetroArch and Bluetooth (v1.1.3)
 
 1. RetroArch as an application and as the second runtime (`lr-*`
    launchers, configs, overrides, the Restore tasks, Import RetroArch
@@ -135,14 +135,22 @@ Small items that fit p2, ordered by effort:
    FFmpeg 7 and libass the port lacks); its data folder through
    muos-extra. L — done to T2.
 2. Bluetooth through a USB dongle (bluez, `bt_*.sh`, controllers, A2DP
-   audio; the firmware question of decision 38). L
+   audio; the firmware question of decision 38). L — moved to M20.
+
+### M20 — Upstream parity completed (v1.1.3, decisions 57–67)
+
+Every difference of [upstream-gap.md](upstream-gap.md) "Final
+comparison": Bluetooth on the RTL8821CU, armhf userland, the Danger
+settings, swap/zram, idle/irq, Direct Link + USB function, hardware-less
+rows unavailable, core/RetroArch updates without performance cost, Core
+Management pin dates. Interrupts M19 (decision 54-style: P1 first).
 
 ## P2 — GPU and kernel base
 
 ### M19 — Measurement (trial kernels only)
 
 Both candidates boot as trial kernels (`muos-boot-slot`, fallback to the
-current kernel), never as main until M20:
+current kernel), never as main until M21:
 
 1. dArkOSen 5.10 (DavOS-5.10, kbase g29p1, newer Mali userspace, Vulkan)
    built from source with the port's patches (battery 0001–0011, MMC).
@@ -162,7 +170,7 @@ port's fixes, muhotkey's power key, the RTC convention, modules and
 libmali on p2 (space), the heavier GPU cases (N64 GLideN64, DC in play,
 Saturn), power draw; then ROCKNIX mainline + Panfrost.
 
-### M20 — Switch to the winner
+### M21 — Switch to the winner
 
 Full requalification of the chosen kernel (panel, input, audio, charger
 and battery, sleep, Wi-Fi drivers, the 22 models), delivered through the
@@ -197,7 +205,7 @@ performance first.
 - **Reference repos:** use dArkOSen to learn how the hardware already works,
   and ROCKNIX to compare DTS, drivers and panels.
 - **Input:** use the portable evdev backend, not userspace GPIO/ADC.
-- **Kernel base:** the dArkOSen/rk351 4.4 BSP until P2 (M19–M20)
+- **Kernel base:** the dArkOSen/rk351 4.4 BSP until P2 (M19, M21)
   measures 5.10 and mainline + Panfrost against it.
   - Never copy the BSP DTB into mainline.
   - A ROCKNIX panel overlay is a migration option, not a universal DTB.

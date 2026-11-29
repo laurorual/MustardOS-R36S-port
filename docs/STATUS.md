@@ -166,11 +166,44 @@ power-cut recovery. Full list per milestone in milestones.md.
 ## T3 queue
 
 Rounds 1–4 done (m16b, m16c, m17a, m17b): results and fixes in
-milestones.md (M14–M17 entry). Round 4 (2026-11-29): 1 (pendrive: also
-mounts by itself on plug), 2, 3 (Doom sticks), 6, 7 ok; 4 partial: Power
-→ Battery Capacity is drawn last but the cursor reaches it as the third
-row (frontend 0014 navigation order) → M20; 5 (learned capacity after a
-full charge with the console on) still open: the user reports N later.
+milestones.md (M14–M17 and M20 entries). Round 4 item 5: the gauge
+learned 2434 mAh on the full charge with the console on (2026-11-29
+17:04); the user confirms the row shows it (round 5, 1).
+
+**Round 5 (test128-m20b, to send after write-p2; ≤ 12 items):**
+1. Configuração → Energia → Capacidade da bateria: the cursor reaches
+   it as the last row (where it is drawn); it shows about 2434 mAh.
+2. Dongle in: Configuração → Conectividade → Bluetooth → Buscar
+   dispositivos Bluetooth: a headset/speaker and a controller show up;
+   pair both; a game's sound goes to the headset; the controller moves
+   the menu. Reboot: Bluetooth is there without replugging, the pairings
+   are kept.
+3. Dongle out: Conectividade → Bluetooth unavailable (like Wi-Fi).
+4. Configuração → Geral: Saída HDMI, Luzes RGB, Temperatura de cor show
+   "Indisponível" dimmed, A plays the error sound; Configuração → X
+   (Avançado): Vibração do dispositivo, Intensidade da vibração,
+   Ligar/Desligar ao Abrir/Fechar a tampa likewise; Conectividade →
+   Conexão direta is listed.
+5. Configuração → X (Avançado) → ZRam do sistema 256 and Memória swap do
+   sistema 256, save; play a game a minute; set both back to 0.
+6. Configuração → hold Y → Configurações perigosas: values shown; change
+   Tendência da swap and back, save; a PSP game runs as before.
+7. Dongle out, Configuração → X → Função USB → MTP, USB cable from the
+   OTG port to the PC: the PC shows the console's storage; then ADB
+   (`adb devices` lists it, if the PC has adb); back to Desativado.
+8. Aplicativos → PortMaster: 32-bit ports are listed now; install one
+   that was missing before, it starts with sound.
+9. Updated cores, a minute each, speed and sound normal: NES, GB, Game
+   Gear, PC Engine, MSX, PS1, Arcade (FBNeo), N64; Configuração →
+   Núcleos: no built-in core offers an update.
+10. Aplicativos → RetroArch (v1.22.2): opens, menu readable, quits.
+11. Configuração → Geral → Idioma: Hebraico and Maltês listed; pick one,
+    then back to Português (BR).
+12. Aplicativos → Ferramentas de sistema → Tarefas de rede → Alternar
+    Ethernet (no Ethernet: a message, nothing breaks); Diagnósticos →
+    Relatório Bluetooth writes a report. Optional if there is time:
+    Energia → Tipo de proteção de tela, Geral → Configurações de código
+    de acesso, RetroAchievements login in a game's menu.
 
 ## Current milestone: M20 — v1.1.3, upstream parity completed (P1)
 
@@ -202,26 +235,19 @@ Goal: close every difference of upstream-gap.md "Final comparison"
    into round 5.
 10. Image, trial-root T2, the public image as v1.1.3; T3 round 5.
 
-Progress (2026-11-29): 1, 2 (pin dates: frontend 0015 + muos-cores;
-T2 no image core on "update"), 3 (13 cores: t2-core-update.sh, CPU at
-60 Hz new vs old within noise; RetroArch v1.22.2 patches redone; language
-pack), 6 (muos-danger + upstream Danger defaults, swap.sh, idle.sh,
-irq.sh, checkmsd, joycal, mulookup/muxmessage/muremap, Toggle Ethernet,
-Bluetooth Report; live T2 ok: Danger values, swap file, idle_inhibit=2 on
-the charger, 23 IRQs spread), 7 (HDMI, RGB, colour temperature, lid,
-rumble strength), 8 (usb_f_fs.ko via `build-boot.sh extra-modules`,
-Direct Link row shown, S09directlink, ADB/MTP: adbd, umtprd) done to T0
-or live T2. 4 Bluetooth: stack built and installed live; btusb + btrtl
-see the RTL8821C, but the linux-firmware 2022+ rtl8821c_fw.bin download
-times out (0xfc20) on the 4.4 btrtl; the 20200122 version (dArkOSen's
-BT Manager's) works: hci0 up, bluetoothd powered, scan finds devices
-(live T2); pairing/A2DP on the m20a trial root and in T3. Realtek's rtk_btusb in the BSP is
-built for BlueDroid (no hci device): not usable. 5 armhf: Buildroot
-running (build-armhf.sh). Decision 67 (2026-11-29): p2 may grow if that
-helps the build.
-
-Bench note: round 4 item 5 runs (charge started at 14 % with the console
-on, ~13:10): no reboot until 100 %.
+Progress (2026-11-29): items 1–8 done to T2 on the trial root of
+test128-m20b (t2-m20 18/18; details in milestones.md M20). Fixes from
+the m20a trial: btrtl drops the dongle's old firmware after a warm
+reboot (kernel 0013, btrtl.ko through `build-boot.sh extra-modules`);
+zram through sysfs (util-linux 2.40 `zramctl --reset` hot-removes
+zram0); S77muos-gadget (configfs + libcomposite + usb_f_fs: ADB up,
+Wi-Fi unaffected); the UI on all CPUs whoever starts it (a restart from
+SSH had pinned every game to CPU3). PSP God of War 15.4 swaps/s (M19
+baseline 15.3). Item 9: what needs no account or second console is
+covered by the suites; Netplay/RetroAchievements/screensavers/passcode
+go to round 5 (optional row) or wait for a second console (Direct Link,
+Netplay). Item 10: write-p2 of m20b, then round 5, then the public
+v1.1.3 image. Decision 67 (p2 may grow): not needed (~100 MB free).
 
 **M19 (P2, started 2026-11-29, paused for M20):** dArkOSen 5.10 (DavOS-5.10) built
 (`build-kernel-510.sh`), boots as a trial kernel on the bench with the

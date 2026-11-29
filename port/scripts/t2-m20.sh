@@ -64,4 +64,14 @@ for z, e in l.items():
 print(bad); raise SystemExit(1 if bad else 0)"'
 }
 desc='Core Management: no bundled core on "update"'; check manifest
+resume() { # Startup = Last Game: resume.sh queues the last content (UI stopped meanwhile)
+    r '/etc/init.d/S99muos-ui stop > /dev/null 2>&1; rm -f /run/muos/content
+       /opt/muos/script/mux/resume.sh > /dev/null 2>&1; rc=$?; [ -s /run/muos/content ]; q=$?
+       rm -f /run/muos/content /run/muos/governor /run/muos/controller /run/muos/retroarch /run/muos/filter /run/muos/shader
+       /etc/init.d/S99muos-ui start > /dev/null 2>&1; [ $rc = 0 ] && [ $q = 0 ]'
+}
+desc='Startup = Last Game: resume.sh queues the last content'; check resume
+desc='one Bluetooth monitor'; check r '[ "$(ps | grep -c "[b]t_monitor.sh run")" -le 3 ] && [ -s /run/muos/bt_monitor.pid ]'
+desc='RetroArch Network Wait hotkeys (retrowait.json)'; check r '[ -f /opt/muos/share/hotkey/retrowait.json ]'
+
 echo "t2-m20: $ok ok, $bad failed"

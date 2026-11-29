@@ -36,13 +36,13 @@
         "dist/firmware/test128-m17b.manifest"
       ]
     },
-    "test128-m20a": {
-      "reason": "M20 (v1.1.3 parity): Bluetooth stack, armhf userland, Danger settings applied, swap/zram, idle/irq, Direct Link + ADB/MTP, hardware rows unavailable, 13 cores + RetroArch 1.22.2, Core Management pin dates; raw 53b0389b, p2 c5173616 (2020 RTL8821C BT firmware); trial-root T2 pending (after the round 4 charge)",
+    "test128-m20b": {
+      "reason": "M20 (v1.1.3 parity) after the m20a trial T2: btrtl drops the old firmware after a warm reboot (kernel 0013), zram via sysfs, S77muos-gadget (configfs, libcomposite, usb_f_fs: ADB works), UI on all CPUs; raw 2597e183, p2 8d0d7b77; trial-root T2 t2-m20 18/18",
       "files": [
-        "dist/firmware/test128-m20a.img.zst",
-        "dist/firmware/test128-m20a.img.zst.sha256",
-        "dist/firmware/test128-m20a.manifest",
-        "build/m3a/test128-m20a.p2.img"
+        "dist/firmware/test128-m20b.img.zst",
+        "dist/firmware/test128-m20b.img.zst.sha256",
+        "dist/firmware/test128-m20b.manifest",
+        "build/m3a/test128-m20b.p2.img"
       ]
     }
   },

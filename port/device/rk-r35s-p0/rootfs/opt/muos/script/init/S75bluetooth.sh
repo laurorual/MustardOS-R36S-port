@@ -44,7 +44,18 @@ STORE_MOUNT() {
 	fi
 }
 
-READY() { # an adapter is there: power it, refresh the device list, monitor
+# boot's start and udev's hotplug both see hci0 appear: one READY at a
+# time (two raced past bt_monitor.sh's pid check: two monitors)
+READY() {
+	mkdir "$MUOS_RUN_DIR/bt_ready.lock" 2>/dev/null || { LOG_INFO "$0" 0 "BLUETOOTH" "Adapter setup already running"; return 0; }
+	READY_ONCE
+	rc=$?
+	rmdir "$MUOS_RUN_DIR/bt_ready.lock" 2>/dev/null
+	return "$rc"
+}
+MONITOR_UP() { [ -s "$MUOS_RUN_DIR/bt_monitor.pid" ]; }
+
+READY_ONCE() { # an adapter is there: power it, refresh the device list, monitor
 	if ! WAIT_FOR BLUETOOTHD_READY 50; then
 		LOG_WARN "$0" 0 "BLUETOOTH" "bluetoothd did not respond within timeout"
 		SET_STATE unavailable
@@ -57,6 +68,7 @@ READY() { # an adapter is there: power it, refresh the device list, monitor
 	fi
 	/opt/muos/script/mux/bt_device.sh list
 	/opt/muos/script/mux/bt_monitor.sh start
+	WAIT_FOR MONITOR_UP 20 || :
 	SET_STATE ready
 	LOG_SUCCESS "$0" 0 "BLUETOOTH" "Bluetooth is ready"
 }
@@ -88,6 +100,7 @@ DO_STOP() {
 	/opt/muos/script/mux/bt_monitor.sh stop
 	if [ -r "$BT_PID" ]; then kill "$(cat "$BT_PID")" 2>/dev/null; rm -f "$BT_PID"; fi
 	pkill -x bluetoothd 2>/dev/null
+	rmdir "$MUOS_RUN_DIR/bt_ready.lock" 2>/dev/null
 	SET_STATE unavailable
 	LOG_SUCCESS "$0" 0 "BLUETOOTH" "Bluetooth stack stopped"
 }

@@ -67,6 +67,20 @@ device config) against internal/frontend at the pin and upstream's
   Enable Wi-Fi (8188eu), Restore RetroArch Overrides (its
   `ra.config.zip` is not in upstream's share either).
 
+**M20 result (test128-m20b, 2026-11-29):** all of the above is closed
+to T2 except what needs a second console (Direct Link session,
+Netplay) or an account (RetroAchievements): Bluetooth, swap/zram,
+Direct Link row + mulink + ADB/MTP, Hebrew/Maltese, the two tasks,
+idle/irq/joycal/checkmsd, mulookup/muxmessage/muremap, the armhf
+userland (`/usr/lib32`, the arm32 libmali), Core Management pin dates,
+the 13 cores, RetroArch v1.22.2 and the 2026-11-27 language pack. The
+n/a rows stay visible as "Unavailable" (decision 66). Found on the way:
+Startup = Last Game / Resume Game did nothing (upstream's frontend.sh →
+resume.sh; the port's loop never called one): now script/mux/resume.sh
+(port version) with RetroArch Network Wait (retrowait.json START/SELECT
+through muos-hotkey). fixdisk.sh not taken (the port's S89 checks the
+card). T3: STATUS round 5.
+
 Legend for **Fit**: ok = works on the R35S hardware; low = possible but
 little use; n/a = hardware absent. **Size**: S (a session), M (a
 milestone item), L (a milestone or more).

@@ -64,6 +64,7 @@ fc70318cb694fc6093f29dd1a67a55911e516b14f110a8b0c978571350c41936  script/archive
 5f5685ee3e44bd463dd818f5d12f82ec18a89a24e088ec4dac78d4f5dfc04a50  script/archive/track.sh
 53aead3f439dec9dede2c9d6b8814cf95d2483cf42fc4a846884595df8fad855  script/archive/wasabi.sh
 68b33186ee10bf835adeb09deae95987e23c84f714515cab3d5c864fd22958d9  share/hotkey/screenshot.json
+e873a4cd1af73a47132e6d75d9e0ae9542827f4e3047cd3f1b4976771229815d  share/hotkey/retrowait.json
 # M15: the web services (Web Dashboard muweb, Local DNS mudns, ttyd,
 # Syncthing). Upstream's service.sh goes in as web/upstream-service.sh: the
 # port's web/service.sh adapter keeps SSH/SFTP in the network worker and
