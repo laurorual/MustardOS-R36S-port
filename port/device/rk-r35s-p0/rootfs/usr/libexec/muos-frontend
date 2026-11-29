@@ -451,6 +451,11 @@ while :; do
         reboot|shutdown|poweroff)
             say "$action requested"
             [ -z "$hotkey" ] || kill -TERM "$hotkey" 2>/dev/null
+            # M20: Advanced -> Random Theme (upstream halt.sh)
+            if [ "$(cat /opt/muos/config/settings/advanced/random_theme 2>/dev/null)" = 1 ]; then
+                say "random theme"
+                MUOS_TASK_UI=halt timeout 10 /opt/muos/script/package/theme.sh install "?R" >> /opt/muos/log/frontend.log 2>&1 || :
+            fi
             rm -f "$act"; sync
             if [ "$action" = reboot ]; then reboot; else poweroff; fi
             exit 0 ;;

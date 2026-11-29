@@ -37,6 +37,12 @@ case "$(get $cfg/settings/advanced/usb_function 0)" in
     2) pidof umtprd > /dev/null 2>&1 || /opt/muos/script/system/usb_gadget.sh start > /dev/null 2>&1 & ;;
     *) { /opt/muos/script/system/usb_gadget.sh disable; /opt/muos/script/system/usb_gadget.sh stop; } > /dev/null 2>&1 & ;;
 esac
+# M20: Advanced -> Thermal Zones (upstream S05device.sh): 0 = the kernel's
+# thermal zones disabled (no throttling: the user's choice), 1 = enabled
+t=disabled; [ "$(get $cfg/settings/advanced/thermal 1)" = 0 ] || t=enabled
+for z in /sys/class/thermal/thermal_zone*/mode; do
+    [ -w "$z" ] && [ "$(cat "$z")" != "$t" ] && echo "$t" > "$z" && say "thermal ${z%/mode} $t"
+done
 [ "${1:-}" != boot ] || exit 0
 b=$(get $cfg/settings/general/brightness)
 case "$b" in ''|*[!0-9]*) ;; *) /opt/muos/script/device/bright.sh "$b" > /dev/null 2>&1 || say "brightness $b failed" ;; esac

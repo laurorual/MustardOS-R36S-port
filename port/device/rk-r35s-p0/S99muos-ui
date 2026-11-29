@@ -21,6 +21,28 @@ case "${1:-}" in
     # from an SSH session inherited dropbear's CPU3 (the Wi-Fi side, M3d)
     # and every game ran on that one core (Stella at 46 Hz)
     /usr/libexec/muos-cpu-pin f $$
+    # M20 (decision 62), once per boot: Advanced -> Startup Brightness
+    # (upstream S81mode.sh: 1 low 35, 2 medium 90, 3 high = the panel's
+    # maximum, 0 the previous level) and Advanced -> RetroArch Cache
+    # (upstream S99muos.sh vmtouch of preload.txt: here RetroArch, muxretro
+    # and the libraries the loader resolves for them, read at nice 19)
+    if [ ! -e /run/muos/ui-boot-done ]; then
+        : > /run/muos/ui-boot-done
+        a=/opt/muos/config/settings/advanced
+        case "$(cat $a/brightness 2>/dev/null)" in
+            1) b=35 ;; 2) b=90 ;; 3) b=$(cat /opt/muos/device/config/screen/bright 2>/dev/null || echo 160) ;; *) b= ;;
+        esac
+        if [ -n "$b" ]; then
+            echo "$b" > /opt/muos/config/settings/general/brightness
+            echo "$b" > /sys/class/backlight/backlight/brightness 2>/dev/null
+        fi
+        if [ "$(cat $a/retrocache 2>/dev/null)" = 1 ]; then
+            ( for x in /usr/bin/retroarch /opt/muos/frontend/muxretro; do
+                  [ -x "$x" ] || continue; echo "$x"
+                  LD_TRACE_LOADED_OBJECTS=1 "$x" 2>/dev/null | awk '$2 == "=>" && $3 ~ /^\// {print $3}'
+              done | sort -u | while IFS= read -r f; do nice -n 19 cat "$f" > /dev/null 2>&1; done ) > /dev/null 2>&1 &
+        fi
+    fi
     /etc/init.d/S96muos-input-ready status || echo 'ui: warning: input not ready'
     # M7: upstream assign.sh rebuilds assign.json from the core manifests
     # on every boot (~3 s before the first paint). Skip it while the

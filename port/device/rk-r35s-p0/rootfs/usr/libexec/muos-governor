@@ -54,7 +54,13 @@ caps
 
 if [ -w "$gpu/min_freq" ]; then
     list=$(tr ' ' '\n' < "$gpu/available_frequencies" | grep . | sort -n)
-    if [ "$gov" = performance ]; then f=$(echo "$list" | tail -n1); else f=$(echo "$list" | head -n1); fi
+    # M20: Advanced -> Maximum GPU (upstream module.sh maxgpu): the floor at
+    # the cap whatever the governor
+    if [ "$gov" = performance ] || [ "$(head -n1 /opt/muos/config/settings/advanced/maxgpu 2>/dev/null)" = 1 ]; then
+        f=$(echo "$list" | tail -n1)
+    else
+        f=$(echo "$list" | head -n1)
+    fi
     m=$(cat "$gpu/max_freq" 2>/dev/null); [ -z "$m" ] || [ -z "$f" ] || [ "$f" -le "$m" ] || f=$m
     [ -z "$f" ] || printf '%s\n' "$f" > "$gpu/min_freq" 2>/dev/null
 fi

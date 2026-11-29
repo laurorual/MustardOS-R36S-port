@@ -78,8 +78,17 @@ n/a rows stay visible as "Unavailable" (decision 66). Found on the way:
 Startup = Last Game / Resume Game did nothing (upstream's frontend.sh →
 resume.sh; the port's loop never called one): now script/mux/resume.sh
 (port version) with RetroArch Network Wait (retrowait.json START/SELECT
-through muos-hotkey). fixdisk.sh not taken (the port's S89 checks the
-card). T3: STATUS round 5.
+through muos-hotkey). A sweep of every `settings/*` key upstream's
+scripts read found five more Advanced rows that did nothing, now done:
+Startup Brightness and RetroArch Cache (S99muos-ui, once per boot; the
+cache reads RetroArch, muxretro and their libraries), Thermal Zones
+(tweak.sh), Maximum GPU (muos-governor: floor at the cap), Random Theme
+(muos-frontend on reboot/shutdown). Not taken: fixdisk.sh (the port's
+S89 checks the card); Connect on Wake off (settings/network/wake: the
+port's sleep unbinds the dongle and the USB watchdog binds it back, so
+it always reconnects; changing that needs the sleep/Wi-Fi path reworked
+and a T2 without SSH). The rest are hardware rows shown unavailable.
+T3: STATUS round 5.
 
 Legend for **Fit**: ok = works on the R35S hardware; low = possible but
 little use; n/a = hardware absent. **Size**: S (a session), M (a
