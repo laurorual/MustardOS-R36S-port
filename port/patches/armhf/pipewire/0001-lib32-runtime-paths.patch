@@ -1,0 +1,23 @@
+From: muOS R35S port
+Subject: [PATCH] armhf client: load SPA plugins and modules from /usr/lib32
+
+M20 (decision 61): the 32-bit PipeWire client libraries live in
+/usr/lib32 next to the 64-bit system (build-armhf.sh); compiled-in
+runtime paths point there, the install paths stay Buildroot's.
+
+SPDX-License-Identifier: MIT
+---
+--- a/meson.build
++++ b/meson.build
+@@ -217,9 +217,9 @@
+ cdata.set_quoted('PACKAGE_TARNAME', 'pipewire')
+ cdata.set_quoted('PACKAGE_URL', 'https://pipewire.org')
+ cdata.set_quoted('PACKAGE_VERSION', pipewire_version)
+-cdata.set_quoted('MODULEDIR', modules_install_dir)
++cdata.set_quoted('MODULEDIR', '/usr/lib32' / pipewire_name)
+ cdata.set_quoted('PIPEWIRE_CONFIG_DIR', pipewire_configdir)
+-cdata.set_quoted('PLUGINDIR', spa_plugindir)
++cdata.set_quoted('PLUGINDIR', '/usr/lib32' / spa_name)
+ cdata.set_quoted('SPADATADIR', spa_datadir)
+ cdata.set_quoted('PA_ALSA_DATA_DIR', alsadatadir)
+ cdata.set('RTPRIO_SERVER', get_option('rtprio-server'))

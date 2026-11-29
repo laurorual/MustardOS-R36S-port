@@ -1,0 +1,4 @@
+{
+ "note": "M20 (decision 61): build-armhf.sh pins; mali_arm32_sha256 = the libmali.so_rk3326_gbm_arm32_r13p0_with_vulkan_and_cl member of the Hardkernel r13p0 zip (the aarch64 one is 2a067ea3...)",
+ "mali_arm32_sha256": "c02265ed3168d0be1313bc61f9e6832bf148a5e49bf4090d01e1626bfb17632c"
+}

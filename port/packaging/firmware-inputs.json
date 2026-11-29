@@ -17679,6 +17679,1445 @@
    "mode": "755",
    "sha256": "74d15e65c182ee7052f2ddbe70c747ce1cd87e6f15c8ee29e88ac61bad0fc239",
    "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/muremap"
+  },
+  {
+   "path": "/usr/lib32",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/usr/lib32/ld-linux-armhf.so.3",
+   "type": "file",
+   "mode": "755",
+   "sha256": "c29d6bdc49299bdeb3efb803db5cbb0b6b70d1d50711c6848ada4682a33dc8d6",
+   "origin": "build/m20/armhf/tree/usr/lib32/ld-linux-armhf.so.3"
+  },
+  {
+   "path": "/usr/lib32/ld.so.conf",
+   "type": "file",
+   "mode": "644",
+   "sha256": "c27424154a6096ae32c0824b785e05de6acef33d9224fd6147d1936be9b4962b",
+   "origin": "build/m20/armhf/tree/usr/lib32/ld.so.conf"
+  },
+  {
+   "path": "/usr/lib32/libEGL.so",
+   "type": "link",
+   "target": "libmali.so.1"
+  },
+  {
+   "path": "/usr/lib32/libEGL.so.1",
+   "type": "link",
+   "target": "libmali.so.1"
+  },
+  {
+   "path": "/usr/lib32/libFLAC++.so",
+   "type": "link",
+   "target": "libFLAC++.so.10.0.1"
+  },
+  {
+   "path": "/usr/lib32/libFLAC++.so.10",
+   "type": "link",
+   "target": "libFLAC++.so.10.0.1"
+  },
+  {
+   "path": "/usr/lib32/libFLAC++.so.10.0.1",
+   "type": "file",
+   "mode": "755",
+   "sha256": "535a239a19b438e56c865d1cac0789e7febde724bbab862ea4f5e9a27af5adb7",
+   "origin": "build/m20/armhf/tree/usr/lib32/libFLAC++.so.10.0.1"
+  },
+  {
+   "path": "/usr/lib32/libFLAC.so",
+   "type": "link",
+   "target": "libFLAC.so.12.1.0"
+  },
+  {
+   "path": "/usr/lib32/libFLAC.so.12",
+   "type": "link",
+   "target": "libFLAC.so.12.1.0"
+  },
+  {
+   "path": "/usr/lib32/libFLAC.so.12.1.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "ec8b51f64fd9e3f79f74ebcf9a4ebfad6eeca384dc17af92a56000480e9bbf8a",
+   "origin": "build/m20/armhf/tree/usr/lib32/libFLAC.so.12.1.0"
+  },
+  {
+   "path": "/usr/lib32/libGLESv1_CM.so",
+   "type": "link",
+   "target": "libmali.so.1"
+  },
+  {
+   "path": "/usr/lib32/libGLESv1_CM.so.1",
+   "type": "link",
+   "target": "libmali.so.1"
+  },
+  {
+   "path": "/usr/lib32/libGLESv2.so",
+   "type": "link",
+   "target": "libmali.so.1"
+  },
+  {
+   "path": "/usr/lib32/libGLESv2.so.2",
+   "type": "link",
+   "target": "libmali.so.1"
+  },
+  {
+   "path": "/usr/lib32/libOpenCL.so",
+   "type": "link",
+   "target": "libmali.so.1"
+  },
+  {
+   "path": "/usr/lib32/libOpenCL.so.1",
+   "type": "link",
+   "target": "libmali.so.1"
+  },
+  {
+   "path": "/usr/lib32/libSDL2-2.0.so.0",
+   "type": "link",
+   "target": "libSDL2-2.0.so.0.3000.12"
+  },
+  {
+   "path": "/usr/lib32/libSDL2-2.0.so.0.3000.12",
+   "type": "file",
+   "mode": "755",
+   "sha256": "b75f0324d944c88df52c4caba022326cb3ba1299ae8bd3f0191e2fc1143f5adb",
+   "origin": "build/m20/armhf/tree/usr/lib32/libSDL2-2.0.so.0.3000.12"
+  },
+  {
+   "path": "/usr/lib32/libSDL2.so",
+   "type": "link",
+   "target": "libSDL2-2.0.so.0.3000.12"
+  },
+  {
+   "path": "/usr/lib32/libSDL2_gfx-1.0.so.0",
+   "type": "link",
+   "target": "libSDL2_gfx-1.0.so.0.0.2"
+  },
+  {
+   "path": "/usr/lib32/libSDL2_gfx-1.0.so.0.0.2",
+   "type": "file",
+   "mode": "755",
+   "sha256": "07abd72c017b1cbcb32111174de943072c802a3b7efe99d1beecfd5ebc2a3204",
+   "origin": "build/m20/armhf/tree/usr/lib32/libSDL2_gfx-1.0.so.0.0.2"
+  },
+  {
+   "path": "/usr/lib32/libSDL2_gfx.so",
+   "type": "link",
+   "target": "libSDL2_gfx-1.0.so.0.0.2"
+  },
+  {
+   "path": "/usr/lib32/libSDL2_image-2.0.so.0",
+   "type": "link",
+   "target": "libSDL2_image-2.0.so.0.800.12"
+  },
+  {
+   "path": "/usr/lib32/libSDL2_image-2.0.so.0.800.12",
+   "type": "file",
+   "mode": "755",
+   "sha256": "9e723fc779ece4d55aa728794208ef69ca1024c9394533dddc0f011050f7f535",
+   "origin": "build/m20/armhf/tree/usr/lib32/libSDL2_image-2.0.so.0.800.12"
+  },
+  {
+   "path": "/usr/lib32/libSDL2_image.so",
+   "type": "link",
+   "target": "libSDL2_image-2.0.so.0.800.12"
+  },
+  {
+   "path": "/usr/lib32/libSDL2_mixer-2.0.so.0",
+   "type": "link",
+   "target": "libSDL2_mixer-2.0.so.0.600.3"
+  },
+  {
+   "path": "/usr/lib32/libSDL2_mixer-2.0.so.0.600.3",
+   "type": "file",
+   "mode": "755",
+   "sha256": "140831c1e6ed9e84fa2a88faacaddd939ad9094cb80fae2a7beb404820a475f7",
+   "origin": "build/m20/armhf/tree/usr/lib32/libSDL2_mixer-2.0.so.0.600.3"
+  },
+  {
+   "path": "/usr/lib32/libSDL2_mixer.so",
+   "type": "link",
+   "target": "libSDL2_mixer-2.0.so.0.600.3"
+  },
+  {
+   "path": "/usr/lib32/libSDL2_net-2.0.so.0",
+   "type": "link",
+   "target": "libSDL2_net-2.0.so.0.200.0"
+  },
+  {
+   "path": "/usr/lib32/libSDL2_net-2.0.so.0.200.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "137d6abda0e60212e7e0cf092fef93d232b93dab663121850d989e6bb6618600",
+   "origin": "build/m20/armhf/tree/usr/lib32/libSDL2_net-2.0.so.0.200.0"
+  },
+  {
+   "path": "/usr/lib32/libSDL2_net.so",
+   "type": "link",
+   "target": "libSDL2_net-2.0.so.0.200.0"
+  },
+  {
+   "path": "/usr/lib32/libSDL2_ttf-2.0.so.0",
+   "type": "link",
+   "target": "libSDL2_ttf-2.0.so.0.2400.0"
+  },
+  {
+   "path": "/usr/lib32/libSDL2_ttf-2.0.so.0.2400.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "97a3182ebbbb3a30b6b07e932bbe398d55e581009c0d231dfac018c852394475",
+   "origin": "build/m20/armhf/tree/usr/lib32/libSDL2_ttf-2.0.so.0.2400.0"
+  },
+  {
+   "path": "/usr/lib32/libSDL2_ttf.so",
+   "type": "link",
+   "target": "libSDL2_ttf-2.0.so.0.2400.0"
+  },
+  {
+   "path": "/usr/lib32/libanl.so.1",
+   "type": "file",
+   "mode": "755",
+   "sha256": "cb5d8391a4bdad570e94f938c831a6747a1d1424305effb9c8e62c3f771b4e1c",
+   "origin": "build/m20/armhf/tree/usr/lib32/libanl.so.1"
+  },
+  {
+   "path": "/usr/lib32/libasound.so",
+   "type": "link",
+   "target": "libasound.so.2.0.0"
+  },
+  {
+   "path": "/usr/lib32/libasound.so.2",
+   "type": "link",
+   "target": "libasound.so.2.0.0"
+  },
+  {
+   "path": "/usr/lib32/libasound.so.2.0.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "981c4c8d7024044d4f7027691435052795386d961432e791d9a198e8ffec446c",
+   "origin": "build/m20/armhf/tree/usr/lib32/libasound.so.2.0.0"
+  },
+  {
+   "path": "/usr/lib32/libatomic.so",
+   "type": "link",
+   "target": "libatomic.so.1.2.0"
+  },
+  {
+   "path": "/usr/lib32/libatomic.so.1",
+   "type": "link",
+   "target": "libatomic.so.1.2.0"
+  },
+  {
+   "path": "/usr/lib32/libatomic.so.1.2.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "c15feda301077509fcff666d33238149511c8c5338e3e42bf354bbf731cc9419",
+   "origin": "build/m20/armhf/tree/usr/lib32/libatomic.so.1.2.0"
+  },
+  {
+   "path": "/usr/lib32/libatopology.so",
+   "type": "link",
+   "target": "libatopology.so.2.0.0"
+  },
+  {
+   "path": "/usr/lib32/libatopology.so.2",
+   "type": "link",
+   "target": "libatopology.so.2.0.0"
+  },
+  {
+   "path": "/usr/lib32/libatopology.so.2.0.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "5ff417fcfc297463160350dedf551b14c28e54588f265ad81a95138c379cbc57",
+   "origin": "build/m20/armhf/tree/usr/lib32/libatopology.so.2.0.0"
+  },
+  {
+   "path": "/usr/lib32/libblkid.so",
+   "type": "link",
+   "target": "../../lib/libblkid.so.1.1.0"
+  },
+  {
+   "path": "/usr/lib32/libblkid.so.1",
+   "type": "link",
+   "target": "libblkid.so.1.1.0"
+  },
+  {
+   "path": "/usr/lib32/libblkid.so.1.1.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "8aed2dfd0e6ba769049a002e74b7983a3490a79470966fb1c52edcc71930438c",
+   "origin": "build/m20/armhf/tree/usr/lib32/libblkid.so.1.1.0"
+  },
+  {
+   "path": "/usr/lib32/libbz2.so",
+   "type": "link",
+   "target": "libbz2.so.1.0.8"
+  },
+  {
+   "path": "/usr/lib32/libbz2.so.1.0",
+   "type": "link",
+   "target": "libbz2.so.1.0.8"
+  },
+  {
+   "path": "/usr/lib32/libbz2.so.1.0.8",
+   "type": "file",
+   "mode": "755",
+   "sha256": "a205acc5f9ddebe4619edb7c664e96857e8402f86c07f9a91b24df66d999c9cf",
+   "origin": "build/m20/armhf/tree/usr/lib32/libbz2.so.1.0.8"
+  },
+  {
+   "path": "/usr/lib32/libc.so.6",
+   "type": "file",
+   "mode": "755",
+   "sha256": "1f6e4eb58a52b19312abfe867ecd7479b61fea5bf68d44fda0645927fe7b8ec2",
+   "origin": "build/m20/armhf/tree/usr/lib32/libc.so.6"
+  },
+  {
+   "path": "/usr/lib32/libcrypto.so",
+   "type": "link",
+   "target": "libcrypto.so.3"
+  },
+  {
+   "path": "/usr/lib32/libcrypto.so.3",
+   "type": "file",
+   "mode": "755",
+   "sha256": "fd69c945fd0836d591ea48ddae9343f17a5ece5fe0ce47a401ac1766ab7a3b24",
+   "origin": "build/m20/armhf/tree/usr/lib32/libcrypto.so.3"
+  },
+  {
+   "path": "/usr/lib32/libcurl.so",
+   "type": "link",
+   "target": "libcurl.so.4.8.0"
+  },
+  {
+   "path": "/usr/lib32/libcurl.so.4",
+   "type": "link",
+   "target": "libcurl.so.4.8.0"
+  },
+  {
+   "path": "/usr/lib32/libcurl.so.4.8.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "1d9ef24e23a1aba48731aff4fd42295ba0f745c833f5b8aa0c34168930f97f79",
+   "origin": "build/m20/armhf/tree/usr/lib32/libcurl.so.4.8.0"
+  },
+  {
+   "path": "/usr/lib32/libdl.so.2",
+   "type": "file",
+   "mode": "755",
+   "sha256": "4520d11a9e182d40d9a13122e6a4caee083d429cbaffdd192831fe5389919d5a",
+   "origin": "build/m20/armhf/tree/usr/lib32/libdl.so.2"
+  },
+  {
+   "path": "/usr/lib32/libdrm.so",
+   "type": "link",
+   "target": "libdrm.so.2"
+  },
+  {
+   "path": "/usr/lib32/libdrm.so.2",
+   "type": "link",
+   "target": "libdrm.so.2.124.0"
+  },
+  {
+   "path": "/usr/lib32/libdrm.so.2.124.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "4e636a3173a14e8781961c317636b7de1e767c59504fe531491231c7faddee10",
+   "origin": "build/m20/armhf/tree/usr/lib32/libdrm.so.2.124.0"
+  },
+  {
+   "path": "/usr/lib32/libevdev.so",
+   "type": "link",
+   "target": "libevdev.so.2"
+  },
+  {
+   "path": "/usr/lib32/libevdev.so.2",
+   "type": "link",
+   "target": "libevdev.so.2.3.0"
+  },
+  {
+   "path": "/usr/lib32/libevdev.so.2.3.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "7b3b8bd2bc951ce1eb8ab74758b9b82db6cf4e024e58b73d7a3f25b0cc597358",
+   "origin": "build/m20/armhf/tree/usr/lib32/libevdev.so.2.3.0"
+  },
+  {
+   "path": "/usr/lib32/libffi.so",
+   "type": "link",
+   "target": "libffi.so.8.1.4"
+  },
+  {
+   "path": "/usr/lib32/libffi.so.8",
+   "type": "link",
+   "target": "libffi.so.8.1.4"
+  },
+  {
+   "path": "/usr/lib32/libffi.so.8.1.4",
+   "type": "file",
+   "mode": "755",
+   "sha256": "6170732d0fcd9370e847e5ac6edf40621422adec0a86bacf9d6330a1cfc62023",
+   "origin": "build/m20/armhf/tree/usr/lib32/libffi.so.8.1.4"
+  },
+  {
+   "path": "/usr/lib32/libfreetype.so",
+   "type": "link",
+   "target": "libfreetype.so.6.20.2"
+  },
+  {
+   "path": "/usr/lib32/libfreetype.so.6",
+   "type": "link",
+   "target": "libfreetype.so.6.20.2"
+  },
+  {
+   "path": "/usr/lib32/libfreetype.so.6.20.2",
+   "type": "file",
+   "mode": "755",
+   "sha256": "29ac695e116ea7bbd849544f61e7e4267b98ae7cd7c0ffb7058c795b2ee1ca76",
+   "origin": "build/m20/armhf/tree/usr/lib32/libfreetype.so.6.20.2"
+  },
+  {
+   "path": "/usr/lib32/libgbm.so",
+   "type": "link",
+   "target": "libmali.so.1"
+  },
+  {
+   "path": "/usr/lib32/libgbm.so.1",
+   "type": "link",
+   "target": "libmali.so.1"
+  },
+  {
+   "path": "/usr/lib32/libgcc_s.so",
+   "type": "file",
+   "mode": "644",
+   "sha256": "69a56a9993b7729b29b274e65016031c81f2397f176ed5ad44d59bd50425e0bd",
+   "origin": "build/m20/armhf/tree/usr/lib32/libgcc_s.so"
+  },
+  {
+   "path": "/usr/lib32/libgcc_s.so.1",
+   "type": "file",
+   "mode": "644",
+   "sha256": "bcd592bcad5a7a205b0b2f459ca2f76a3e29adcb689db88f026ca275824ebf49",
+   "origin": "build/m20/armhf/tree/usr/lib32/libgcc_s.so.1"
+  },
+  {
+   "path": "/usr/lib32/libgio-2.0.so",
+   "type": "link",
+   "target": "libgio-2.0.so.0"
+  },
+  {
+   "path": "/usr/lib32/libgio-2.0.so.0",
+   "type": "link",
+   "target": "libgio-2.0.so.0.8200.5"
+  },
+  {
+   "path": "/usr/lib32/libgio-2.0.so.0.8200.5",
+   "type": "file",
+   "mode": "755",
+   "sha256": "e5791971fa7bd5c9dec800d07ac0d3493e73f5490866e0cc2e3dcf8cdc7006e4",
+   "origin": "build/m20/armhf/tree/usr/lib32/libgio-2.0.so.0.8200.5"
+  },
+  {
+   "path": "/usr/lib32/libgirepository-2.0.so",
+   "type": "link",
+   "target": "libgirepository-2.0.so.0"
+  },
+  {
+   "path": "/usr/lib32/libgirepository-2.0.so.0",
+   "type": "link",
+   "target": "libgirepository-2.0.so.0.8200.5"
+  },
+  {
+   "path": "/usr/lib32/libgirepository-2.0.so.0.8200.5",
+   "type": "file",
+   "mode": "755",
+   "sha256": "82e0f53885ab5a42cb9f17794ff47b4cba0e45e47dba7360da1ba4267fbb713e",
+   "origin": "build/m20/armhf/tree/usr/lib32/libgirepository-2.0.so.0.8200.5"
+  },
+  {
+   "path": "/usr/lib32/libglib-2.0.so",
+   "type": "link",
+   "target": "libglib-2.0.so.0"
+  },
+  {
+   "path": "/usr/lib32/libglib-2.0.so.0",
+   "type": "link",
+   "target": "libglib-2.0.so.0.8200.5"
+  },
+  {
+   "path": "/usr/lib32/libglib-2.0.so.0.8200.5",
+   "type": "file",
+   "mode": "755",
+   "sha256": "3206835ea4dd4f2574e13a74be523a7ee59a062a74ea32b41cdf506351f4d012",
+   "origin": "build/m20/armhf/tree/usr/lib32/libglib-2.0.so.0.8200.5"
+  },
+  {
+   "path": "/usr/lib32/libgmodule-2.0.so",
+   "type": "link",
+   "target": "libgmodule-2.0.so.0"
+  },
+  {
+   "path": "/usr/lib32/libgmodule-2.0.so.0",
+   "type": "link",
+   "target": "libgmodule-2.0.so.0.8200.5"
+  },
+  {
+   "path": "/usr/lib32/libgmodule-2.0.so.0.8200.5",
+   "type": "file",
+   "mode": "755",
+   "sha256": "49e045e7ebbe5a6bafad1c5697520459d75b0c2d969b205cb64da62189333657",
+   "origin": "build/m20/armhf/tree/usr/lib32/libgmodule-2.0.so.0.8200.5"
+  },
+  {
+   "path": "/usr/lib32/libgobject-2.0.so",
+   "type": "link",
+   "target": "libgobject-2.0.so.0"
+  },
+  {
+   "path": "/usr/lib32/libgobject-2.0.so.0",
+   "type": "link",
+   "target": "libgobject-2.0.so.0.8200.5"
+  },
+  {
+   "path": "/usr/lib32/libgobject-2.0.so.0.8200.5",
+   "type": "file",
+   "mode": "755",
+   "sha256": "2283e401d7f56a1a05e3d6bfbb4c1c5f28db322dec0172dfdd37e177a459c3f0",
+   "origin": "build/m20/armhf/tree/usr/lib32/libgobject-2.0.so.0.8200.5"
+  },
+  {
+   "path": "/usr/lib32/libgthread-2.0.so",
+   "type": "link",
+   "target": "libgthread-2.0.so.0"
+  },
+  {
+   "path": "/usr/lib32/libgthread-2.0.so.0",
+   "type": "link",
+   "target": "libgthread-2.0.so.0.8200.5"
+  },
+  {
+   "path": "/usr/lib32/libgthread-2.0.so.0.8200.5",
+   "type": "file",
+   "mode": "755",
+   "sha256": "779a8d5bf99a36eaaf6e4be79225e74565130edba27c0e9e16f6f3170357fedc",
+   "origin": "build/m20/armhf/tree/usr/lib32/libgthread-2.0.so.0.8200.5"
+  },
+  {
+   "path": "/usr/lib32/libjpeg.so",
+   "type": "link",
+   "target": "libjpeg.so.8"
+  },
+  {
+   "path": "/usr/lib32/libjpeg.so.8",
+   "type": "link",
+   "target": "libjpeg.so.8.2.2"
+  },
+  {
+   "path": "/usr/lib32/libjpeg.so.8.2.2",
+   "type": "file",
+   "mode": "755",
+   "sha256": "8abea0c013c84c410dcb2fff843c1b1578510b615756411a021a6d162796339e",
+   "origin": "build/m20/armhf/tree/usr/lib32/libjpeg.so.8.2.2"
+  },
+  {
+   "path": "/usr/lib32/libkmod.so",
+   "type": "link",
+   "target": "libkmod.so.2.5.0"
+  },
+  {
+   "path": "/usr/lib32/libkmod.so.2",
+   "type": "link",
+   "target": "libkmod.so.2.5.0"
+  },
+  {
+   "path": "/usr/lib32/libkmod.so.2.5.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "641ee7a46e6548be779f4a0440fe2141cb9d7c3af699bd71302149cbf093790b",
+   "origin": "build/m20/armhf/tree/usr/lib32/libkmod.so.2.5.0"
+  },
+  {
+   "path": "/usr/lib32/liblzma.so",
+   "type": "link",
+   "target": "liblzma.so.5.6.4"
+  },
+  {
+   "path": "/usr/lib32/liblzma.so.5",
+   "type": "link",
+   "target": "liblzma.so.5.6.4"
+  },
+  {
+   "path": "/usr/lib32/liblzma.so.5.6.4",
+   "type": "file",
+   "mode": "755",
+   "sha256": "4c892666e6b556ab228c11f07f1e4a816c161ab388b443d12843f3e03bbcbfed",
+   "origin": "build/m20/armhf/tree/usr/lib32/liblzma.so.5.6.4"
+  },
+  {
+   "path": "/usr/lib32/libm.so.6",
+   "type": "file",
+   "mode": "755",
+   "sha256": "d7d2e19b21bf82104c1b9ce9c768fe91aad1b9990383692b21d2a9fece09662e",
+   "origin": "build/m20/armhf/tree/usr/lib32/libm.so.6"
+  },
+  {
+   "path": "/usr/lib32/libmali.so",
+   "type": "link",
+   "target": "libmali.so.1"
+  },
+  {
+   "path": "/usr/lib32/libmali.so.1",
+   "type": "file",
+   "mode": "755",
+   "sha256": "c02265ed3168d0be1313bc61f9e6832bf148a5e49bf4090d01e1626bfb17632c",
+   "origin": "build/m20/armhf/tree/usr/lib32/libmali.so.1"
+  },
+  {
+   "path": "/usr/lib32/libmodplug.so",
+   "type": "link",
+   "target": "libmodplug.so.1"
+  },
+  {
+   "path": "/usr/lib32/libmodplug.so.1",
+   "type": "link",
+   "target": "libmodplug.so.1.0.0"
+  },
+  {
+   "path": "/usr/lib32/libmodplug.so.1.0.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "b914a6e02a111ed746b3e0f9a72964c744d28921e2de44c77709111fb27b6b44",
+   "origin": "build/m20/armhf/tree/usr/lib32/libmodplug.so.1.0.0"
+  },
+  {
+   "path": "/usr/lib32/libmpg123.so",
+   "type": "link",
+   "target": "libmpg123.so.0.48.2"
+  },
+  {
+   "path": "/usr/lib32/libmpg123.so.0",
+   "type": "link",
+   "target": "libmpg123.so.0.48.2"
+  },
+  {
+   "path": "/usr/lib32/libmpg123.so.0.48.2",
+   "type": "file",
+   "mode": "755",
+   "sha256": "b7caba9dcc3f8145b33973116c4bb4e9002809555847b1000c072685d0cd57d8",
+   "origin": "build/m20/armhf/tree/usr/lib32/libmpg123.so.0.48.2"
+  },
+  {
+   "path": "/usr/lib32/libnss_dns.so.2",
+   "type": "file",
+   "mode": "755",
+   "sha256": "9bb8866ed090142b75b3f3a6ef5a5bef10b061fd355e503b98188bab1c964f03",
+   "origin": "build/m20/armhf/tree/usr/lib32/libnss_dns.so.2"
+  },
+  {
+   "path": "/usr/lib32/libnss_files.so.2",
+   "type": "file",
+   "mode": "755",
+   "sha256": "4f3cedf8d1b915ca8dfffa59be2ef9f490297c676ae8e68cd2a1c9714fdb4161",
+   "origin": "build/m20/armhf/tree/usr/lib32/libnss_files.so.2"
+  },
+  {
+   "path": "/usr/lib32/libogg.so",
+   "type": "link",
+   "target": "libogg.so.0.8.5"
+  },
+  {
+   "path": "/usr/lib32/libogg.so.0",
+   "type": "link",
+   "target": "libogg.so.0.8.5"
+  },
+  {
+   "path": "/usr/lib32/libogg.so.0.8.5",
+   "type": "file",
+   "mode": "755",
+   "sha256": "41542def48318914b53668370179dde67d8d09119e17d504b33bb03d3764f7b8",
+   "origin": "build/m20/armhf/tree/usr/lib32/libogg.so.0.8.5"
+  },
+  {
+   "path": "/usr/lib32/libopenal.so",
+   "type": "link",
+   "target": "libopenal.so.1"
+  },
+  {
+   "path": "/usr/lib32/libopenal.so.1",
+   "type": "link",
+   "target": "libopenal.so.1.22.0"
+  },
+  {
+   "path": "/usr/lib32/libopenal.so.1.22.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "d6a2693ebef7c54cc87758f294241f7df99933e3f0c1aa38c6680837852c8d92",
+   "origin": "build/m20/armhf/tree/usr/lib32/libopenal.so.1.22.0"
+  },
+  {
+   "path": "/usr/lib32/libopus.so",
+   "type": "link",
+   "target": "libopus.so.0.9.0"
+  },
+  {
+   "path": "/usr/lib32/libopus.so.0",
+   "type": "link",
+   "target": "libopus.so.0.9.0"
+  },
+  {
+   "path": "/usr/lib32/libopus.so.0.9.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "8cfde80f373ca83cfea4bd4f90d333f424c43312050adb3b4c8de146f48bdcd6",
+   "origin": "build/m20/armhf/tree/usr/lib32/libopus.so.0.9.0"
+  },
+  {
+   "path": "/usr/lib32/libout123.so",
+   "type": "link",
+   "target": "libout123.so.0.5.1"
+  },
+  {
+   "path": "/usr/lib32/libout123.so.0",
+   "type": "link",
+   "target": "libout123.so.0.5.1"
+  },
+  {
+   "path": "/usr/lib32/libout123.so.0.5.1",
+   "type": "file",
+   "mode": "755",
+   "sha256": "87eb09f914fe2a92c0c22f2ef908b144590fa5c371d5fca20b01f15d21c0a374",
+   "origin": "build/m20/armhf/tree/usr/lib32/libout123.so.0.5.1"
+  },
+  {
+   "path": "/usr/lib32/libpcre2-8.so",
+   "type": "link",
+   "target": "libpcre2-8.so.0.16.1"
+  },
+  {
+   "path": "/usr/lib32/libpcre2-8.so.0",
+   "type": "link",
+   "target": "libpcre2-8.so.0.16.1"
+  },
+  {
+   "path": "/usr/lib32/libpcre2-8.so.0.16.1",
+   "type": "file",
+   "mode": "755",
+   "sha256": "88d1d6c9df803ccccc34c9c3b75d75d8b2816420e9992719aa3df83e2ac7688d",
+   "origin": "build/m20/armhf/tree/usr/lib32/libpcre2-8.so.0.16.1"
+  },
+  {
+   "path": "/usr/lib32/libpcre2-posix.so",
+   "type": "link",
+   "target": "libpcre2-posix.so.3.0.9"
+  },
+  {
+   "path": "/usr/lib32/libpcre2-posix.so.3",
+   "type": "link",
+   "target": "libpcre2-posix.so.3.0.9"
+  },
+  {
+   "path": "/usr/lib32/libpcre2-posix.so.3.0.9",
+   "type": "file",
+   "mode": "755",
+   "sha256": "5a8d31ff7a14e8a93a932b3ce511844472277749d10ba4522030dd248640a493",
+   "origin": "build/m20/armhf/tree/usr/lib32/libpcre2-posix.so.3.0.9"
+  },
+  {
+   "path": "/usr/lib32/libpipewire-0.3.so",
+   "type": "link",
+   "target": "libpipewire-0.3.so.0"
+  },
+  {
+   "path": "/usr/lib32/libpipewire-0.3.so.0",
+   "type": "link",
+   "target": "libpipewire-0.3.so.0.1208.0"
+  },
+  {
+   "path": "/usr/lib32/libpipewire-0.3.so.0.1208.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "163ceec7d1ecf7e5db842e938a37b336876af8426cedc71059d453db2c932f68",
+   "origin": "build/m20/armhf/tree/usr/lib32/libpipewire-0.3.so.0.1208.0"
+  },
+  {
+   "path": "/usr/lib32/libpng.so",
+   "type": "link",
+   "target": "libpng16.so"
+  },
+  {
+   "path": "/usr/lib32/libpng16.so",
+   "type": "link",
+   "target": "libpng16.so.16.59.0"
+  },
+  {
+   "path": "/usr/lib32/libpng16.so.16",
+   "type": "link",
+   "target": "libpng16.so.16.59.0"
+  },
+  {
+   "path": "/usr/lib32/libpng16.so.16.59.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "e2e7bc912654a7a10cb20d939a11b8c5c5770881802c7a3382141f26dbc3c0ad",
+   "origin": "build/m20/armhf/tree/usr/lib32/libpng16.so.16.59.0"
+  },
+  {
+   "path": "/usr/lib32/libpthread.so.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "915221718cf4fbd0ff73988660134acb799255eb930ed231b5c2969453eab110",
+   "origin": "build/m20/armhf/tree/usr/lib32/libpthread.so.0"
+  },
+  {
+   "path": "/usr/lib32/libresolv.so.2",
+   "type": "file",
+   "mode": "755",
+   "sha256": "f60a19d47957907a1d6b0f0336805682f49b2465fa09d3e6053b43f67574161d",
+   "origin": "build/m20/armhf/tree/usr/lib32/libresolv.so.2"
+  },
+  {
+   "path": "/usr/lib32/librt.so.1",
+   "type": "file",
+   "mode": "755",
+   "sha256": "546f74736a3fd6ca7ab8e7aae72057aa6eb47c16361a67f98da2cfe7d92f3291",
+   "origin": "build/m20/armhf/tree/usr/lib32/librt.so.1"
+  },
+  {
+   "path": "/usr/lib32/libssl.so",
+   "type": "link",
+   "target": "libssl.so.3"
+  },
+  {
+   "path": "/usr/lib32/libssl.so.3",
+   "type": "file",
+   "mode": "755",
+   "sha256": "003e3336fa692d931f3b76f788014e4dfa7cac6ed95e19bed5250890656fd699",
+   "origin": "build/m20/armhf/tree/usr/lib32/libssl.so.3"
+  },
+  {
+   "path": "/usr/lib32/libstdc++.so",
+   "type": "link",
+   "target": "libstdc++.so.6.0.32"
+  },
+  {
+   "path": "/usr/lib32/libstdc++.so.6",
+   "type": "link",
+   "target": "libstdc++.so.6.0.32"
+  },
+  {
+   "path": "/usr/lib32/libstdc++.so.6.0.32",
+   "type": "file",
+   "mode": "755",
+   "sha256": "1fb029233b4edf5587865d80d512aefc388837c8a33ee46f94b9cc21a9bba3ee",
+   "origin": "build/m20/armhf/tree/usr/lib32/libstdc++.so.6.0.32"
+  },
+  {
+   "path": "/usr/lib32/libsyn123.so",
+   "type": "link",
+   "target": "libsyn123.so.0.2.3"
+  },
+  {
+   "path": "/usr/lib32/libsyn123.so.0",
+   "type": "link",
+   "target": "libsyn123.so.0.2.3"
+  },
+  {
+   "path": "/usr/lib32/libsyn123.so.0.2.3",
+   "type": "file",
+   "mode": "755",
+   "sha256": "08d5ef422c901eb72f075109cf126e45cfa4539e7e2c9b8c5a748e73737297a7",
+   "origin": "build/m20/armhf/tree/usr/lib32/libsyn123.so.0.2.3"
+  },
+  {
+   "path": "/usr/lib32/libtheora.so",
+   "type": "link",
+   "target": "libtheora.so.0.3.10"
+  },
+  {
+   "path": "/usr/lib32/libtheora.so.0",
+   "type": "link",
+   "target": "libtheora.so.0.3.10"
+  },
+  {
+   "path": "/usr/lib32/libtheora.so.0.3.10",
+   "type": "file",
+   "mode": "755",
+   "sha256": "b3873d8ac395b7cf6f810804a11856fcac4dcf938615efd8e3e13fcb80ac1a71",
+   "origin": "build/m20/armhf/tree/usr/lib32/libtheora.so.0.3.10"
+  },
+  {
+   "path": "/usr/lib32/libtheoradec.so",
+   "type": "link",
+   "target": "libtheoradec.so.1.1.4"
+  },
+  {
+   "path": "/usr/lib32/libtheoradec.so.1",
+   "type": "link",
+   "target": "libtheoradec.so.1.1.4"
+  },
+  {
+   "path": "/usr/lib32/libtheoradec.so.1.1.4",
+   "type": "file",
+   "mode": "755",
+   "sha256": "80a4f4166d08d106fb4ebf1d53e5d41584c13b9ffd44d6564dbbc38a859488ab",
+   "origin": "build/m20/armhf/tree/usr/lib32/libtheoradec.so.1.1.4"
+  },
+  {
+   "path": "/usr/lib32/libtheoraenc.so",
+   "type": "link",
+   "target": "libtheoraenc.so.1.1.2"
+  },
+  {
+   "path": "/usr/lib32/libtheoraenc.so.1",
+   "type": "link",
+   "target": "libtheoraenc.so.1.1.2"
+  },
+  {
+   "path": "/usr/lib32/libtheoraenc.so.1.1.2",
+   "type": "file",
+   "mode": "755",
+   "sha256": "7bc7371bc78055cfba078c10b7cbd37be9c3d1fd1d00a291d56344921068ac8d",
+   "origin": "build/m20/armhf/tree/usr/lib32/libtheoraenc.so.1.1.2"
+  },
+  {
+   "path": "/usr/lib32/libturbojpeg.so",
+   "type": "link",
+   "target": "libturbojpeg.so.0"
+  },
+  {
+   "path": "/usr/lib32/libturbojpeg.so.0",
+   "type": "link",
+   "target": "libturbojpeg.so.0.2.0"
+  },
+  {
+   "path": "/usr/lib32/libturbojpeg.so.0.2.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "ba596e014633ca10d041d4c2aed95de7131f41f552da33f80c81d047bf5b5ede",
+   "origin": "build/m20/armhf/tree/usr/lib32/libturbojpeg.so.0.2.0"
+  },
+  {
+   "path": "/usr/lib32/libudev.so",
+   "type": "link",
+   "target": "../../lib/libudev.so.1.6.3"
+  },
+  {
+   "path": "/usr/lib32/libudev.so.1",
+   "type": "link",
+   "target": "libudev.so.1.6.3"
+  },
+  {
+   "path": "/usr/lib32/libudev.so.1.6.3",
+   "type": "file",
+   "mode": "755",
+   "sha256": "4dcb2118d126d95458605838f9ca00c04982051bd08d5db5f806d10a60a93fd1",
+   "origin": "build/m20/armhf/tree/usr/lib32/libudev.so.1.6.3"
+  },
+  {
+   "path": "/usr/lib32/libutil.so.1",
+   "type": "file",
+   "mode": "755",
+   "sha256": "73bc42bc0186861da3bb2fa5493fa095947b1e1f09efc70a52fc48339de6b0f6",
+   "origin": "build/m20/armhf/tree/usr/lib32/libutil.so.1"
+  },
+  {
+   "path": "/usr/lib32/libvorbis.so",
+   "type": "link",
+   "target": "libvorbis.so.0.4.9"
+  },
+  {
+   "path": "/usr/lib32/libvorbis.so.0",
+   "type": "link",
+   "target": "libvorbis.so.0.4.9"
+  },
+  {
+   "path": "/usr/lib32/libvorbis.so.0.4.9",
+   "type": "file",
+   "mode": "755",
+   "sha256": "1fcc0ea137b62d5e4df91eb850b7c7799780a203b799f04a4f61eaf61baa6075",
+   "origin": "build/m20/armhf/tree/usr/lib32/libvorbis.so.0.4.9"
+  },
+  {
+   "path": "/usr/lib32/libvorbisenc.so",
+   "type": "link",
+   "target": "libvorbisenc.so.2.0.12"
+  },
+  {
+   "path": "/usr/lib32/libvorbisenc.so.2",
+   "type": "link",
+   "target": "libvorbisenc.so.2.0.12"
+  },
+  {
+   "path": "/usr/lib32/libvorbisenc.so.2.0.12",
+   "type": "file",
+   "mode": "755",
+   "sha256": "63e9a5e4456ca45833bce147f81a1323bd5e72911510490864446d637d9829cf",
+   "origin": "build/m20/armhf/tree/usr/lib32/libvorbisenc.so.2.0.12"
+  },
+  {
+   "path": "/usr/lib32/libvorbisfile.so",
+   "type": "link",
+   "target": "libvorbisfile.so.3.3.8"
+  },
+  {
+   "path": "/usr/lib32/libvorbisfile.so.3",
+   "type": "link",
+   "target": "libvorbisfile.so.3.3.8"
+  },
+  {
+   "path": "/usr/lib32/libvorbisfile.so.3.3.8",
+   "type": "file",
+   "mode": "755",
+   "sha256": "563425e02097cdbc13cdb8da019bc1e18919354f9c6a506370da43c0f30bb0ff",
+   "origin": "build/m20/armhf/tree/usr/lib32/libvorbisfile.so.3.3.8"
+  },
+  {
+   "path": "/usr/lib32/libxml2.so",
+   "type": "link",
+   "target": "libxml2.so.16.1.4"
+  },
+  {
+   "path": "/usr/lib32/libxml2.so.16",
+   "type": "link",
+   "target": "libxml2.so.16.1.4"
+  },
+  {
+   "path": "/usr/lib32/libxml2.so.16.1.4",
+   "type": "file",
+   "mode": "755",
+   "sha256": "05c8553a98913ce62e19901edb8f721b33f9eb25e837d17cf503a89129dbcd8f",
+   "origin": "build/m20/armhf/tree/usr/lib32/libxml2.so.16.1.4"
+  },
+  {
+   "path": "/usr/lib32/libz.so",
+   "type": "link",
+   "target": "libz.so.1.3.2"
+  },
+  {
+   "path": "/usr/lib32/libz.so.1",
+   "type": "link",
+   "target": "libz.so.1.3.2"
+  },
+  {
+   "path": "/usr/lib32/libz.so.1.3.2",
+   "type": "file",
+   "mode": "755",
+   "sha256": "e8d730c011465447345125501c99c28d851444b6eeb44660cb09cc8d5b1256f4",
+   "origin": "build/m20/armhf/tree/usr/lib32/libz.so.1.3.2"
+  },
+  {
+   "path": "/usr/lib32/libzip.so",
+   "type": "link",
+   "target": "libzip.so.5"
+  },
+  {
+   "path": "/usr/lib32/libzip.so.5",
+   "type": "link",
+   "target": "libzip.so.5.5"
+  },
+  {
+   "path": "/usr/lib32/libzip.so.5.5",
+   "type": "file",
+   "mode": "755",
+   "sha256": "f4c7308344080e39a533341f674260af62afe22ecfeabd810dd57a7b0c7560cb",
+   "origin": "build/m20/armhf/tree/usr/lib32/libzip.so.5.5"
+  },
+  {
+   "path": "/usr/lib32/libzstd.so",
+   "type": "link",
+   "target": "libzstd.so.1.5.7"
+  },
+  {
+   "path": "/usr/lib32/libzstd.so.1",
+   "type": "link",
+   "target": "libzstd.so.1.5.7"
+  },
+  {
+   "path": "/usr/lib32/libzstd.so.1.5.7",
+   "type": "file",
+   "mode": "755",
+   "sha256": "2cf248cb296fd9cb4880eb5d5efa2655db80a0fab5abcc1a30fb4c9312bcca82",
+   "origin": "build/m20/armhf/tree/usr/lib32/libzstd.so.1.5.7"
+  },
+  {
+   "path": "/usr/lib32/alsa-lib",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/usr/lib32/alsa-lib/libasound_module_ctl_pipewire.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "1dc09d6cbb1f58493ff94c7e77579cf25e5d367d61b44accbd53d6e4e6cf6d16",
+   "origin": "build/m20/armhf/tree/usr/lib32/alsa-lib/libasound_module_ctl_pipewire.so"
+  },
+  {
+   "path": "/usr/lib32/alsa-lib/libasound_module_pcm_pipewire.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "99003b2732c5d4f2625a22837b816df28a2c6010d6ab3ec3f1bcd65428f7f58b",
+   "origin": "build/m20/armhf/tree/usr/lib32/alsa-lib/libasound_module_pcm_pipewire.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-access.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "a1fe9f663054977b1945c92d09d98403f860fc9b3652336665fd1ba83ac9bfbf",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-access.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-adapter.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "708b7ad9b68d0b9c5170194067e71612c672c694eeb8b5a4fe6d1d00916201b4",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-adapter.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-client-device.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "cd5689b99c4ebb055ebf6fbf7e6a3230d80c4916b6271d37ae42f184d7e2c03a",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-client-device.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-client-node.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "799a41de5924208d63d4ad683a8c6f822c9282299f7bf37b61fca8225073a5e6",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-client-node.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-combine-stream.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "e66a99adbf1326e25d9b059d94af51b036e3570180952971fdadae5d79a1b1d7",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-combine-stream.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-echo-cancel.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "91981cb50001f2e2ad503dd9f59f61b082c6615a468b41860f1e615a415b50b4",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-echo-cancel.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-fallback-sink.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "d65ba6f4a3f46763c7ee41edf7095f4745d520b08f8e5a707b42efd15e15c39a",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-fallback-sink.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-filter-chain.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "75b4fe821729bd0373e8a286448660f1c262f1147adcaf248f288f63e7249343",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-filter-chain.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-link-factory.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "f81459ac49ce877e83db5805c10f26da4cd6331c02152156de932300af3247a5",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-link-factory.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-loopback.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "f3bd91d33a788a946c243b3c31ebb86f16015fbadedc2881f802418617faba9a",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-loopback.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-metadata.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "9921bbe606f51502c0cf25f413dff9ccf787b7ea38d55993247c2f5a23ecbacf",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-metadata.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-netjack2-driver.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "1bae52a4646f99fc97259dfae01e64f5383c04faecea0808f3b9af22ca3059a3",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-netjack2-driver.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-netjack2-manager.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "897762291057600f65d6c3a8753d167cf424568538f55dabdfc60b51f626ad1d",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-netjack2-manager.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-parametric-equalizer.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "ff5b2d2e568ef41b4499dd7a9477da6c33442ded835aeffa3bf163c1b37d234d",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-parametric-equalizer.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-pipe-tunnel.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "b1485d74a520effc12171d1c7cd05687aa187484878875375118fd0f64327b7b",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-pipe-tunnel.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-profiler.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "f0617e0c769bb3e328e8402681d8da6b09f97ba51eeb0e853bf3e3c0483eb769",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-profiler.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-protocol-native.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "a54f2b55182d72c03c862650541be7dea3d4f641c6912ec730c8b263e3588dec",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-protocol-native.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-protocol-pulse.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "9aaa16edeac11e0f2a2c5939924873ef683031babddaa0c0f10d75de5f35679d",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-protocol-pulse.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-protocol-simple.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "c7dcd82760cfd91c97b7effb0957bd02b90a07ee815d707bc31e58f358f5a4f4",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-protocol-simple.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-raop-sink.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "dcf37cbdb832aa432c2462cf5b692888ab560dcd4f922a988013806ff3e132d1",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-raop-sink.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-rt.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "03c6629789c1c8c86e2b86799ff9647a1f7226a3c00d8ec43f302962e9d5ef2e",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-rt.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-rtp-sap.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "85b11cea7c15b35025295bff05f03b635e6cbacb94fe6577c8236f678afaeb3c",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-rtp-sap.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-rtp-sink.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "78a66eaac6429274fa3af98761a68d2dd68525cb8d190d78cafcbef17bd43a09",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-rtp-sink.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-rtp-source.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "f953039991423a1ed6d1a78b7a47e82395476babd70e3d8176810ff1edce1c70",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-rtp-source.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-session-manager.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "aebf40955738600b29ba16707a6486412d87584ee27cc1aaed220e523608c6aa",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-session-manager.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-spa-device-factory.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "61144e15a8563408612fc63ac5078395097ef38a307207bf87b6a5954604c651",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-spa-device-factory.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-spa-device.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "918a3d53c96944ddd9cdd371b90c1a96313b23deebb7203849b5e9e93e4ff4a9",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-spa-device.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-spa-node-factory.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "b81f6501c51e6374dd0627fd371109313e590d6a9b5cd5f6468e2d8ae76e0147",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-spa-node-factory.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-spa-node.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "569deb6bebf71f8a9c2b8d4bfd357cc8686735cb14b1323b22783dffd7bb68e3",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-spa-node.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-vban-recv.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "610707237f4dca296a71b44a825585c1decbe626744a58280996405f55f44bff",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-vban-recv.so"
+  },
+  {
+   "path": "/usr/lib32/pipewire-0.3/libpipewire-module-vban-send.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "7b37a171347a6cf46ad8f1eb022d8997648cb38f6eba48f7a38d90e31d06430e",
+   "origin": "build/m20/armhf/tree/usr/lib32/pipewire-0.3/libpipewire-module-vban-send.so"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/aec",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/aec/libspa-aec-null.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "0477c2cacf27fa895754b942d33fc68f2ac045970e68c47b76e6676ea1ba5ff7",
+   "origin": "build/m20/armhf/tree/usr/lib32/spa-0.2/aec/libspa-aec-null.so"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/alsa",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/alsa/libspa-alsa.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "a51de510fd065fafa281024537f80a4e0c27cece1a12ea29814c05c23676fe69",
+   "origin": "build/m20/armhf/tree/usr/lib32/spa-0.2/alsa/libspa-alsa.so"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/audioconvert",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/audioconvert/libspa-audioconvert.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "8541296ff12cddadc6a227dc2878e2a8a41ce68db4b9ffcf70f9698fce750d8d",
+   "origin": "build/m20/armhf/tree/usr/lib32/spa-0.2/audioconvert/libspa-audioconvert.so"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/audiomixer",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/audiomixer/libspa-audiomixer.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "147e7f812507272dc7ed1d376ea4a130423ab8fb142e9138100282bddffcc3fc",
+   "origin": "build/m20/armhf/tree/usr/lib32/spa-0.2/audiomixer/libspa-audiomixer.so"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/audiotestsrc",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/audiotestsrc/libspa-audiotestsrc.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "ac5e82ee2758a7bee8e607d5cd6bf0fc39e88cce78887b5f9e040203a44e0e49",
+   "origin": "build/m20/armhf/tree/usr/lib32/spa-0.2/audiotestsrc/libspa-audiotestsrc.so"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/control",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/control/libspa-control.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "c9255b21b042cc19bac39c0cc42b3665527933c0586fa04d220ad694dff86b6d",
+   "origin": "build/m20/armhf/tree/usr/lib32/spa-0.2/control/libspa-control.so"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/support",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/support/libspa-support.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "6e0e154081af286df86e4b6f3c5234b5e92b4117dfa39e1e20ceb44c99041e42",
+   "origin": "build/m20/armhf/tree/usr/lib32/spa-0.2/support/libspa-support.so"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/videoconvert",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/videoconvert/libspa-videoconvert.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "3b74ffee9bb1531a614e42bc224a3ac280dd8cebbe763a0c060292194696c4dc",
+   "origin": "build/m20/armhf/tree/usr/lib32/spa-0.2/videoconvert/libspa-videoconvert.so"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/videotestsrc",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/videotestsrc/libspa-videotestsrc.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "48e733a01d3c4c7373be4d120b3a91f772e9df679fc1c5ab9b7a83f08298f146",
+   "origin": "build/m20/armhf/tree/usr/lib32/spa-0.2/videotestsrc/libspa-videotestsrc.so"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/volume",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/usr/lib32/spa-0.2/volume/libspa-volume.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "bb0fb3c00b02a83561630678087f285a8e370c1bca8bf7b2d50e58ce00ab86f1",
+   "origin": "build/m20/armhf/tree/usr/lib32/spa-0.2/volume/libspa-volume.so"
+  },
+  {
+   "path": "/etc/ld.so.cache",
+   "type": "file",
+   "mode": "644",
+   "sha256": "70fab551f6b120fd14c7a81c26fd153bce87d187c3394e8c89a90644119e16b8",
+   "origin": "build/m20/armhf/tree/etc/ld.so.cache"
+  },
+  {
+   "path": "/lib/ld-linux-armhf.so.3",
+   "type": "link",
+   "target": "/usr/lib32/ld-linux-armhf.so.3"
   }
  ],
  "remove": [

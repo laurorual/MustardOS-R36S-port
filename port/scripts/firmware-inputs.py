@@ -264,6 +264,8 @@ def save(manifest, m):
 
 def entry(dest, src):
     st = os.lstat(src)
+    if os.path.islink(src):  # M20: links stay links (the armhf libmali names)
+        return {'path': dest, 'type': 'link', 'target': os.readlink(src)}
     e = {'path': dest, 'type': 'dir' if os.path.isdir(src) else 'file', 'mode': '%o' % (st.st_mode & 0o7777)}
     if e['type'] == 'file':
         e['sha256'] = sha(src)

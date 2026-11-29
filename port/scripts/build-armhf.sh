@@ -54,10 +54,14 @@ source|build)
     ! running || { echo 'a job is running; use status' >&2; exit 1; }
     cmp -s "$defconfig" "$area/armhf.defconfig" || { echo 'defconfig changed: run prepare' >&2; exit 1; }
     podman container exists "$name" && podman rm "$name" >/dev/null
-    net=none goal=all
+    net=none goal="${GOAL:+$GOAL }all" # GOAL: e.g. pipewire-dirclean (a patch changed)
     [ "$1" = source ] && { net=pasta; goal=source; }
+    # As in build-image.sh: SDL2 configured before PipeWire was in staging
+    # has no pipewire audio driver; rebuilt from scratch once it is there.
+    sdl_fix="strings /a/output/target/usr/lib/libSDL2-2.0.so.0 | grep -q libpipewire || { echo '>>> armhf: SDL2 lacks pipewire: sdl2-dirclean + rebuild'; make $make_args sdl2-dirclean && make $make_args BR2_JLEVEL=${JOBS:-$(nproc)} all; }"
+    [ "$1" = build ] || sdl_fix=true
     podman run --detach --name "$name" --network="$net" "${opts[@]}" "$(iid)" sh -c \
-        "make $make_args BR2_JLEVEL=${JOBS:-$(nproc)} $goal > /a/logs/$1.log 2>&1; echo \$? > /a/logs/$1.exit" >/dev/null
+        "{ make $make_args BR2_JLEVEL=${JOBS:-$(nproc)} $goal && $sdl_fix; } > /a/logs/$1.log 2>&1; echo \$? > /a/logs/$1.exit" >/dev/null
     echo "started $1 (log build/m20/armhf/logs/$1.log)" ;;
 status)
     for s in source build; do
@@ -71,7 +75,7 @@ stage)
     rm -rf "$tree.tmp"; mkdir -p "$tree.tmp/usr/lib32" "$tree.tmp/lib" "$tree.tmp/etc"
     # every shared library of the armhf target (lib and usr/lib), links kept;
     # the PipeWire/SPA plugin folders the client library loads, gconv for iconv
-    (cd "$t" && find lib usr/lib -maxdepth 1 \( -name '*.so' -o -name '*.so.*' \) \( -type f -o -type l \) -print0) |
+    (cd "$t" && find lib usr/lib -maxdepth 1 \( -name '*.so' -o -name '*.so.*' \) ! -name '*.py' \( -type f -o -type l \) -print0) |
         while IFS= read -r -d '' f; do cp -a "$t/$f" "$tree.tmp/usr/lib32/"; done
     for d in spa-0.2 pipewire-0.3 gconv alsa-lib; do
         [ -d "$t/usr/lib/$d" ] && cp -a "$t/usr/lib/$d" "$tree.tmp/usr/lib32/"
@@ -92,7 +96,7 @@ stage)
     ln -sfn /usr/lib32/ld-linux-armhf.so.3 "$tree.tmp/lib/ld-linux-armhf.so.3"
     echo /usr/lib32 > "$tree.tmp/usr/lib32/ld.so.conf"
     # the cache: the armhf ldconfig (from the armhf target) under qemu-armhf
-    cp "$t/sbin/ldconfig" "$area/ldconfig.armhf"
+    cp "$out/host/arm-buildroot-linux-gnueabihf/sysroot/sbin/ldconfig" "$area/ldconfig.armhf" # Buildroot keeps it out of the target
     podman run --rm --network=none --read-only --cap-drop=all --userns=keep-id -v "$area:/a:rw,z" "$(iid)" \
         sh -euc 'qemu-armhf -L /a/output/target /a/ldconfig.armhf -r /a/tree.tmp -C /etc/ld.so.cache -f /usr/lib32/ld.so.conf -X'
     n=$(find "$tree.tmp/usr/lib32" -maxdepth 1 -type f -name '*.so*' | wc -l)
