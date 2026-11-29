@@ -108,19 +108,23 @@ Small items that fit p2, ordered by effort:
 3. Alternative cores for the systems the port runs (mGBA, Genesis Plus
    GX, Snes9x, Nestopia/Mesen, SwanStation/Beetle PSX, ParaLLEl N64,
    MAME 2010/2015, FB Alpha 2012, DeSmuME 2015, Flycast Xtreme, ...). M
-4. The 44 "Extra Cores" systems and the MIDI soundfonts. M
+4. The 44 "Extra Cores" systems and the MIDI soundfonts. M — done
+   (Core Management downloads their cores; soundfonts from Extras).
 
 ### M17 — Media and applications (v1.1.6)
 
 1. Wasabi media player (`frontend/video`) and the Media Player system —
    done (a83140b, `build-wasabi.sh`). L
-2. Book Reader (mReader). M
+2. Book Reader (mReader). M — done (Extras, upstream's ext-mreader.sh).
 3. Upstream applications: vTree Gold, 2048 Plus — done (`muos-extra`:
    Task Toolkit → Extras downloads them from MustardOS/internal at the
    pin, decision 56's model). M
 4. Upstream external launchers: OpenBOR, XRoar, Pyxel, Crisp Game Lib,
    DraStic legacy (with gptokeyb). Each needs its own port launcher:
-   upstream's ext-openbor.sh removes /userdata (p3 here). M
+   upstream's ext-openbor.sh removes /userdata (p3 here). M — done
+   (`muos-openbor` in a mount namespace, libvpx.so.8; Pyxel via pip on
+   p3; DraStic legacy is not in 2606.0's core.json). Also the PPSSPP and
+   ScummVM applications.
 
 ### M18 — RetroArch and Bluetooth (v1.2.0)
 
@@ -129,7 +133,7 @@ Small items that fit p2, ordered by effort:
    saves to Pickles). Built from source (v1.21.0 + upstream's
    tool/retroarch-patches for RK3326; upstream's retroarch-rk needs
    FFmpeg 7 and libass the port lacks); its data folder through
-   muos-extra. L
+   muos-extra. L — done to T2.
 2. Bluetooth through a USB dongle (bluez, `bt_*.sh`, controllers, A2DP
    audio; the firmware question of decision 38). L
 
