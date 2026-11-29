@@ -197,6 +197,20 @@ overrides an earlier one where they conflict (noted inline).
     device, the USB-C port stays as it is).
 60. (2026-11-29) The upstream quit shortcuts of mReader (Select) and Pyxel
     (R2+Select+B) stay next to Fn+Start.
+61. (2026-11-29) v1.1.3 adds the armhf (32-bit) userland PortMaster's
+    armhf-only ports need.
+62. (2026-11-29) Every upstream function the final comparison
+    (upstream-gap.md) lists as missing gets implemented in v1.1.3.
+63. (2026-11-29) Bundled cores newer than upstream's build must never
+    show "update" in Core Management.
+64. (2026-11-29) Emulators pinned for performance keep their version; the
+    others are updated when the update does not cost performance.
+65. (2026-11-29) The never-tested functions get tested as far as
+    possible (T2, the rest in a T3 round).
+66. (2026-11-29) Settings for hardware the R35S/R36S lacks stay in the
+    menu, shown unavailable like the Wi-Fi rows without the dongle.
+    Direct Link is implemented and shown even before a second console is
+    available for its test.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

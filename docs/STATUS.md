@@ -154,73 +154,58 @@ power-cut recovery. Full list per milestone in milestones.md.
 
 ## Decisions for the user
 
-- Answered 2026-11-29 (decisions 57–60): the release is **v1.1.3**; only
-  upstream's emulators + the port's own, updated where newer; Bluetooth
-  on the RTL8821CU dongle (it is a combo); the mReader/Pyxel shortcuts
-  stay.
+- Answered 2026-11-29 (decisions 57–66): v1.1.3; upstream's emulators +
+  the port's own, updated unless it costs performance; Bluetooth on the
+  RTL8821CU combo; the shortcuts stay; armhf userland for PortMaster;
+  every missing upstream function; hardware-less rows visible but
+  unavailable (like Wi-Fi without the dongle); Direct Link implemented and
+  shown (T3 when a second console arrives).
 - Which [emulator-survey.md](emulator-survey.md) items go into P3
   (decision 53, after P2).
-- 32-bit (armhf) PortMaster ports: upstream's factory reset links an
-  armhf loader from `/lib32`; the port has no 32-bit userland (204
-  armhf-only ports, among them GameMaker/gmloader ones). Adding one is an
-  M-size item and ~60–100 MB of p2/p3: the user's call
-  (upstream-gap.md "Final comparison").
 
 ## T3 queue
 
-Rounds 1–3 done (m16b, m16c, m17a): results and fixes in milestones.md
-(M14–M17 entry). Round 3 (2026-11-29): items 1–8 and 10 ok; 9 (USB
-mount) failed → fixed in m17b (`/mnt/usb` missing on the read-only root);
-7 Doom: "horizontal sensitivity low, sticks do nothing" → see round 4.
+Rounds 1–4 done (m16b, m16c, m17a, m17b): results and fixes in
+milestones.md (M14–M17 entry). Round 4 (2026-11-29): 1 (pendrive: also
+mounts by itself on plug), 2, 3 (Doom sticks), 6, 7 ok; 4 partial: Power
+→ Battery Capacity is drawn last but the cursor reaches it as the third
+row (frontend 0014 navigation order) → M20; 5 (learned capacity after a
+full charge with the console on) still open: the user reports N later.
 
-**Round 4 (m17b, on the bench; pt-BR paths):**
-1. Pendrive (dongle fora, pendrive na porta, 15 s): Ferramentas de
-   sistema → Tarefas → Tarefas de armazenamento → Montar armazenamento
-   USB externo: conclui; Explorar conteúdo mostra o USB. Tire o pendrive
-   e recoloque o dongle sem reiniciar.
-2. Informações → Testador de entrada: mexa os dois analógicos; os dois
-   aparecem se movendo? (diz se os analógicos chegam ao sistema).
-3. Explorar conteúdo → DOOM → Freedoom, num jogo: analógico esquerdo anda
-   e anda de lado, analógico direito vira; o direcional também vira.
-   Diga qual não funciona e se a virada pelo direcional ainda parece lenta
-   (segurar Y corre e vira mais rápido).
-4. Configurações → Energia → Capacidade da bateria: mostra "Automática
-   (2500 mAh)"; escolha 3000 mAh, salve: a % da bateria não muda; volte
-   para Automática.
-5. Bateria (ao longo do dia): na próxima vez que a bateria estiver abaixo
-   de 25 %, carregue com o console ligado (tela apagada serve) até 100 %
-   sem tirar o cabo; depois Configurações → Energia → Capacidade da
-   bateria mostra "Automática (N mAh)" com N perto de 2500. Avise o N.
-6. Bateria em geral (kernel novo): a % não pula depois de reiniciar ou
-   desligar/ligar; o aviso de bateria fraca aparece como antes.
-7. Wi-Fi: se o dongle não conectar depois de um R2+L2+Start, avise (o
-   log dessa inicialização fica guardado).
+## Current milestone: M20 — v1.1.3, upstream parity completed (P1)
 
-## Current milestone: M14–M18 checkpoint (P1) → M19 (P2 measurement)
+Goal: close every difference of upstream-gap.md "Final comparison"
+(decisions 57–66) and publish as v1.1.3. Items:
+1. Battery Capacity row order (round 4 item 4).
+2. Core Management: the 7 cores newer than upstream's build never show
+   "update" (core-upstream-sha256.txt; a rule for any bundled core whose
+   remote build is older).
+3. Updates without performance cost: RetroArch v1.22.2, the 13 cores with
+   new commits (fps smoke each; a slower one keeps its pin), language
+   pack 2026-11-27 + Hebrew/Maltese.
+4. Bluetooth on the RTL8821CU (btusb/btrtl, rtl_bt firmware, bluez,
+   upstream's bt_*.sh/S75bluetooth, `board/bluetooth=1`, A2DP through
+   PipeWire, controllers, Bluetooth Report task).
+5. armhf userland for 32-bit PortMaster ports (`/lib32` + loader,
+   gmloader-class smoke).
+6. Missing upstream scripts/binaries: swap.sh (Swapfile/Zramfile), idle.sh
+   (idle inhibit), irq.sh, fixdisk.sh, joycal.sh, RetroArch Network Wait,
+   mulookup, muxmessage, muremap, Toggle Ethernet task.
+7. Hardware-less settings visible but unavailable (HDMI, RGB/LEDs,
+   rumble, colour temperature, lid, D-pad swap…) like Wi-Fi without the
+   dongle.
+8. Direct Link: kernel FunctionFS + TUN, mulink, usb_gadget.sh, the row
+   shown (T3 with a second console).
+9. T2 of the never-tested functions (Netplay, RetroAchievements, cheats,
+   run-ahead, macros/turbo, screensavers, launch splashes, passcode,
+   kiosk, theme downloader, Community News, proxy/static IP); the rest
+   into round 5.
+10. Image, trial-root T2, the public image as v1.1.3; T3 round 5.
 
-**M14–M18:** done to T2 except Bluetooth (decision) and Direct Link
-(hidden, needs a second console); details per item in milestones.md
-(M14–M17 entry). m17b (2026-11-29) adds round 3's fixes and the battery
-capacity per unit (kernel 0012 `charge_full` writable,
-`muos-battery-capacity` learns from a full charge, Configuration → Power
-→ Battery Capacity). v1.2.0 public candidate built from the same rootfs.
-Left: T3 round 4, then the v1.1.3 items below, a T3 round 5, the
-rebuilt public image as v1.1.3 (source zips, notes, publish script).
+Bench note: round 4 item 5 needs an uninterrupted charge with the
+console on; reboots for T2 are fine until the user starts it.
 
-**v1.1.3 items (2026-11-29, decisions 57–59 and the final comparison in
-upstream-gap.md):** (1) rename the public candidate to v1.1.3; (2)
-Bluetooth on the RTL8821CU: btusb/btrtl modules, rtl_bt 8821c firmware,
-bluez, upstream's `bt_*.sh` + S75bluetooth, `board/bluetooth=1`, A2DP
-through PipeWire, Bluetooth Report task; (3) Core Management: the 7
-cores with an older upstream build into core-upstream-sha256.txt; (4)
-updates: RetroArch v1.22.2 (patches redone), the 13 cores with new
-commits (fps smoke each), language pack 2026-11-27 + Hebrew/Maltese;
-(5) Swapfile/Zramfile rows (upstream `swap.sh`, zram module) or hide
-them; (6) `idle.sh` (verify the idle-inhibit case first); (7) Toggle
-Ethernet task, `irq.sh`, RetroArch Network Wait, `mulookup`,
-`muxmessage` where cheap.
-
-**M19 (started 2026-11-29):** dArkOSen 5.10 (DavOS-5.10) built
+**M19 (P2, started 2026-11-29, paused for M20):** dArkOSen 5.10 (DavOS-5.10) built
 (`build-kernel-510.sh`), boots as a trial kernel on the bench with the
 port's DTB and p2; modules and a g24p0 libmali come from p3 through the
 developer hook `MUOS/init/00-trial-kmods.sh` (`trial-kmods.sh`); the menu
