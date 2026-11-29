@@ -11,42 +11,44 @@ finished milestones: [milestones.md](milestones.md) (M1–M7 in
 ## Current phase
 
 Phase 5 (own-card firmware). M1–M13 done: **v1.1.2 ready to publish
-2026-11-28** (M13 First Boot + games card format, port libraries; T3
-round 2 ok; the user runs `build/release/publish-v1.1.2.sh`); v1.1.1
-(2026-11-27) is GitHub's latest until then. m13e is the recovery image.
-**Now: M14** (P1 upstream parity, quick wins, v1.1.3); the plan was
-re-prioritised by decision 54 (roadmap.md: P1 parity with MustardOS
-2606.0, P2 GPU/kernel base, P3 extra standalone emulators).
+2026-11-28** (the user runs `build/release/publish-v1.1.2.sh`); v1.1.1
+is GitHub's latest until then. m13e is the recovery image. **Now: P1
+upstream parity (decision 54), M14–M18 as one checkpoint**: M14–M17
+done to T2 (T3 round 1 done 2026-11-28, its fixes in m16c), M18
+(RetroArch done to T2; Bluetooth open). Plan: roadmap.md (P1 parity
+with MustardOS 2606.0, P2 GPU/kernel base, P3 extra standalone
+emulators).
 
 ## Device and bench
 
-- **Bench (2026-11-28, M14-M17 checkpoint):** **test128 in slot 1**, p2
-  = `test128-m16b` (trial-root T2 `t2-m16.sh` 13/13, written by write-p2;
-  p2-previous = m13e plus the M14-M17 install-rootfs changes, in
-  `MUOS/trial`); p3 as before plus vTree Gold and 2048 Plus (muos-extra),
-  Stella from Core Management, test media in ROMS/MEDIA, Dashboard and
-  Local DNS on. original32 (out) holds the public v1.1.2 candidate 2.
-  Wi-Fi dongle 0bda:c820; the OTG hub does not work on the console (it
-  draws too much): USB devices are tested one at a time
-  (`t2-usb-single-port.sh` waits for the swaps).
+- **Bench (2026-11-29, M14–M17 checkpoint 2):** **test128 in slot 1**,
+  p2 = `test128-m16c` (trial-root T2: `t2-m16.sh` 12/13 + C64 50.18 Hz
+  on the rerun, `t2-ext-launchers.sh`, RetroArch lr-fceumm, MP3; written
+  by write-p2; p2-previous = m16b plus install-rootfs changes, in
+  `MUOS/trial`). p3 as before plus Extras (vTree Gold, 2048 Plus,
+  RetroArch data, mReader, XRoar, Crisp, OpenBOR), Pyxel 3.0.5 in
+  `MUOS/port/pyxel` (pip test), armgba/gpSP/mGBA/Stella from Core
+  Management, background music, T2 content in ROMS/{MEDIA,BOOKS,OPENBOR,
+  COCO}, Dashboard and Local DNS on. original32 (out) holds the public
+  v1.1.2 candidate 2. Wi-Fi dongle 0bda:c820 in the only USB-C port (a
+  hub or an LED keyboard browns it out; USB tests swap one device at a
+  time).
 - **Device:** R35S Panel 0 (DT model R36S-V12 2023-08-18 Panel 0), the
   bench card in slot 1 (mmcblk0 by DT alias), slot 2 empty. `user_init` = 0, time
   zone −03. Access, identity and card layout: procedures.md.
 - p1 `bootlogo.bmp` = the press-kit logo (`d6e6d189…`).
-- Charge log of 2026-11-25 stopped (`build/logs/discharge/discharge.csv`).
 - **Boot records** (both cards): main = `Image-494d1c3d5ebd` + a Panel 0
   DTB; p1 has all 16 undervolt DTBs, the 21 distinct model DTBs and
   `dtb-variants.txt` (22 `m-` keys).
 - **test128 p3:** ROMs (also in `port/roms/`; systems listed in milestones M8),
   Wi-Fi profile `Home.ini`, the six themes, BIOS (PSX, DC, Saturn, Sega
-  CD, PCE CD). T2 data in `MUOS/t2` (God of War states `state-v120` /
-  `state-v112`, DC fight states `dc-fight` / `dc-fight-2022`; `ppsspp-2021`,
-  `drastic`, `m1-backup`, `emu` are removable), CTR state in
-  `MUOS/port/t2/ctr-race`, ScummVM test game (Monkey Island).
-- **original32:** the user's flash-test card (decision 52); flashed
-  with the host reader like test128.
+  CD, PCE CD). T2 data in `MUOS/t2` (God of War states, DC fight
+  states; `ppsspp-2021`, `drastic`, `m1-backup`, `emu` are removable),
+  CTR state in `MUOS/port/t2/ctr-race`, ScummVM test game.
 - `refs/darkosen` at `28f5427`; its `.git` is 361 MB (a fresh blobless
   clone would free ~340 MB: the user's call, refs/ is read-only).
+  `build/upstream/internal/.git` is 349 MB (blobs fetched by a past
+  `ls-tree -l`; a fresh sparse clone would shrink it).
 
 ## Recovery image
 
@@ -62,11 +64,11 @@ card, bootloader included (procedures.md).
 | (v1.1.0 public, m10a) | on GitHub (release); local files and m10a retired 2026-11-27 | T3 ok 2026-11-26 |
 | (v1.0.0 public, m9k) | on GitHub (release); local files and m9k retired 2026-11-26 (m10a recovery) | T3 ok 2026-11-26 |
 | (v1.0.0-rc2 public) | on GitHub (pre-release); local files deleted 2026-11-26 | T3 ok 2026-11-25 |
-| `dist/firmware/test128-m16b.img.zst` (raw `66027258…`, p2 `a00f50ff…`, `build/m3a/test128-m16b.p2.img`) | M14-M17 checkpoint (f36b006 tree) | on the test128 p2; trial-root T2 13/13; T3 pending |
+| `dist/firmware/test128-m16c.img.zst` (raw `3dbf5b88…`, p2 `4ab61243…`, `build/m3a/test128-m16c.p2.img`) | M14–M17 checkpoint 2 (T3 round 1 fixes, external launchers) | on the test128 p2 since 2026-11-29; trial-root T2 ok; T3 round 2 pending (m16b retired) |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 
 5/5 versions in `storage-retention.json` (M2, p4test, m13e,
-v1.1.2-public, m16b; m16a, m12f, m13b–m13d and earlier retired). `build/release`:
+v1.1.2-public, m16c; m16a, m16b, m12f, m13b–m13d and earlier retired). `build/release`:
 the v1.1.2 source zips, notes and publish script (v1.1.1's as the
 template).
 
@@ -148,7 +150,7 @@ power-cut recovery. Full list per milestone in milestones.md.
   with the spare card (closed); no controllable LEDs; DDR devfreq not
   synced to the VOP.
 - **Trial root:** p3 can't be unmounted at shutdown while it runs.
-- **p2 space:** 1 GiB, ~318 MB free.
+- **p2 space:** 1 GiB, 87 MB free (m16c).
 
 ## Decisions for the user
 
@@ -157,120 +159,45 @@ power-cut recovery. Full list per milestone in milestones.md.
 
 ## T3 queue
 
-M14-M17 checkpoint on test128 (m16b), one round:
-1. Explorar conteúdo → NES → Super Mario Bros. 3: L2+R2+START reinicia
-   e o jogo volta do save; R2+SELECT+B fecha na hora; X+L2+R2 tira foto
-   (a tela pisca; Informações → Capturas de tela mostra a foto do jogo).
-2. No mesmo jogo, Fn → menu do Pickles → Exibição: Shader `crt-dreams` e
-   Filtro de cor `warm tone`: a imagem muda, sem lentidão.
-3. Informações → Apoiadores e créditos: rola com música; B volta.
-4. Aplicativos → Mustard Terminal: digitar `ls` no teclado virtual, sair.
-5. Configurações → Personalização → Música de fundo → Global: toca.
-6. Ferramentas de sistema → Tarefas de restauração → Restaurar
-   PortMaster (Wi-Fi ligado); depois Aplicativos → PortMaster abre.
-7. Aplicativos → vTree Gold e 2048 Plus abrem (Ferramentas de sistema →
-   Extras instala-os em outro cartão); Fn+Start sai.
-8. Explorar conteúdo → MEDIA → test-video.mp4 e test-audio.mp3 (Wasabi):
-   imagem e som; MENU+START sai.
-9. Explorar conteúdo → CAVESTORY → Cave Story; C64/AMIGA/novas pastas
-   com jogos seus se tiver (WAD de Doom em DOOM etc.).
-10. Configurações → Núcleos (Gerenciar núcleos): a lista carrega;
-    baixar um núcleo e escolhê-lo num jogo (Opções de conteúdo → Núcleo).
-11. PC na mesma rede: http://muos.local abre o Dashboard; Arquivos lista
-    ROMS (Conectividade → Serviços web: Web Dashboard e DNS local ligados).
-12. USB, um por vez (o monitor no PC espera): dongle fora + adaptador
-    Ethernet com cabo (1 min); pendrive 15 s; fone USB-C com um jogo
-    (som no fone); dongle de volta.
+Round 1 (m16b, 2026-11-28) done: results and fixes in milestones.md
+(M14–M17). Round 2 on m16c (pt-BR paths):
+1. Informações → Apoiadores e créditos: rola **com música**.
+2. Configurações → Personalização → Música de fundo → Global: toca no
+   menu.
+3. Explorar conteúdo → NES → um jogo: X+L2+R2 escurece a tela de leve
+   por um instante (a foto); Informações → Capturas de tela mostra-a.
+4. Configurações → Núcleos (Gerenciar núcleos): armgba, gpSP, mGBA e
+   Stella aparecem como instalados; baixar outro e ele vira instalado.
+5. Pendrive sozinho na porta (dongle fora): monta em /mnt/usb (Explorar
+   conteúdo mostra o USB; ou Tarefas → Armazenamento → Montar); dongle de
+   volta sem reiniciar (o agente lê `/run/muos/usb.log`).
+6. Explorar conteúdo → BOOKS → t2-book.txt abre no mReader (direcional
+   rola, B volta); Ferramentas → Extras tem Instalar mReader/XRoar/Crisp
+   Game Lib/OpenBOR.
+7. Aplicativos → RetroArch abre (menu Ozone), e um jogo NES com o núcleo
+   lr-fceumm (Opções de conteúdo → Núcleo → RetroArch) roda; sair.
+8. Se tiver um jogo OpenBOR (.pak) em ROMS/OPENBOR: abre e salva.
+Open questions to the user: the shader + filter slowdown (T2 60.0 fps);
+which client failed `muos.local` (a Linux PC resolves it).
 
-## Current milestone: M14 + M15 — P1 quick wins, web and USB (v1.1.3)
+## Current milestone: M14–M18 — P1 upstream parity, checkpoint 2
 
-Goal: roadmap M14 and M15 ([upstream-gap.md](upstream-gap.md)), easiest
-first, one T3 round for both (decision 54). Bench: test128 runs the
-m13e root plus these changes by `install-rootfs.sh` (root rw/ro, web
-Dashboard and Local DNS left enabled for the T3).
+Done to T2 (details per item in milestones.md, M14–M17): hotkeys,
+Restore tasks, music/credits/shaders/filters, mucredits, muxterm +
+Frotz, blueMSX/C-BIOS; web services (Dashboard, Local DNS, ttyd,
+Syncthing), KMS grab (Remote View, in-game screenshots), USB storage/
+audio/Ethernet (single-port T2 pending with the user), Storage screen;
+30 cores + Core Management (installed state fixed); Wasabi; Extras
+(vTree Gold, 2048 Plus, Java, RetroArch data, mReader, XRoar, Crisp,
+OpenBOR); RetroArch v1.21.0 (app + lr-* runtime + tasks).
 
-M14 (commit 8e59c7a):
-1. Hotkeys (`muos-osf`, `share/hotkey/osf.json`): L2+R2+START safe
-   restart, L2+R2+SELECT safe shutdown, R2+SELECT+B force quit, L2+R2+Y
-   overlay toggle — **done, T2 `t2-osf.sh` 7/7** (autosave written
-   before the reboot; the power-off combo is T3 only). `muos-hotkey`
-   now restarts a dead muhotkey (it stayed dead before).
-2. Restore Tasks: PortMaster (keeps runtimes and ports, rolls back on a
-   failed install), PPSSPP/DraStic/YabaSanshiro/Flycast/Mupen64Plus
-   configuration — **done, T2** (files removed and reseeded; N64 PASS;
-   PortMaster reinstalled, `t2-portmaster.sh` PASS); 31 languages.
-3. Background music, credits media, Pickles shaders (26), colour
-   filters (10), overlay images — **done, T2 `t2-pickles-shaders.sh`:
-   every shader and filter holds 60 fps on NES** (p95 ≤ 17.6 ms).
-4. Supporters and Credits (`mucredits`) — **done, T2** (opens, music,
-   B back to Information).
-5. blueMSX Machines/Databases with C-BIOS (no proprietary ROMs), S91
-   seeds MUOS/bios — **done, T2** (MSX smoke ROM 60 fps).
-6. Mustard Terminal (`muxterm`) and the Frotz/Terminal external cores
-   (`dfrotz` 2.55 from source) — **done, T2** (start/return; typing is
-   T3).
-7. `mudns` — moved into M15 item 1 (done there).
-8. Pickles RetroAchievements, cheats, Network Play, run-ahead, macros;
-   screensavers, passcode, kiosk — compiled in, T3 only.
-9. Direct Link — **hidden** (frontend 0001; needs FunctionFS and a
-   second console).
-
-M15 (commit 08d82c7):
-1. Web Dashboard (muweb) + Local DNS (mudns) + ttyd + Syncthing through
-   upstream's unmodified `web/service.sh` — **done, T2** (dashboard
-   200, status/detail/activity/history/pickles/catalogue, file
-   browse/upload/download/remove, `muos.local` resolves, ttyd 200,
-   Syncthing v2.0.2 downloaded to p3 and 200, autostart after a
-   reboot). Remote View works (68546b5: `muos-kmsgrab`, also installed
-   as `mufbset -g`, grabs the KMS plane); the same grab gives in-game
-   screenshots (X+L2+R2 in any game/app; known issue removed).
-2. USB storage at /mnt/usb (boot, udev, Mount/Eject tasks) — **done to
-   T1**; USB audio auto-switch (`muos-usbaudio`, udev) and USB Ethernet
-   (`muos-network/ether`, udev, DHCP next to Wi-Fi) — **done to T1**
-   (e1480fa). T2 when the user connects the OTG hub (pendrive, Ethernet
-   adapter, USB-A headphones; the user has them, no second console).
-3. Storage screen (SD1/SD2 per location, upstream's rule), migrate/sync/
-   purge (upstream scripts; rsync in the next image), card preparation
-   (port `prepare.sh`, the system card refused) — **done, T2** with a loop
-   "slot-2 card" (96b9389); migrate/sync need the image (rsync) and a
-   second card for T3.
-4. Direct Link — hidden (see M14 item 9; no second console).
-
-M16 (decisions 55-56: large content on p3; Core Management downloads
-upstream's signed cores):
-1. Batch 1 (74bc0e8): 19 cores for the default-visible systems (Doom,
-   Wolf3D, Cave Story with its data, Quake I/II, Amiga, C64, Atari
-   ST/800/5200, Amstrad, PC-88, PC-98, SuperGrafx, PC-FX, Neo Geo CD,
-   Virtual Boy, Supervision, Game & Watch) — **T2 smoke**: Cave Story
-   60 fps, C64/Amiga 50 Hz, SuperGrafx 60. p2 free 146 MB.
-2. Batch 2 (68546b5): TIC-80, Arduboy, Vircon32, ChaiLove; alternatives
-   mGBA, Genesis Plus GX, Snes9x, SwanStation, Gearboy — **T2 60 fps**
-   (Minish Cap, UMK3, CTR, a GB game); Nestopia (58 fps) and Mesen
-   (segfault) not shipped. p2 free ~116 MB.
-3. Core Management (4c1f160): upstream's 197 signed cores download to
-   p3 (`muos-cores` merges them into /opt/muos/share/core; port
-   `archive/core.sh`; `muverify`) — **T2**: manifest signature, package
-   SHA256, unpack, Pac-Man 60 fps with the downloaded Stella. The screen
-   itself is T3.
-4. Still open: EasyRPG, Zelda Classic, J2ME (JRE) — or via Core
-   Management where upstream has them.
-
-M17 (started): Wasabi (`build-wasabi.sh`: upstream's static FFmpeg 9 and
-chiptune libraries, muxmedia) — building.
-
-T3 checklist (draft, grows with the milestone):
-1. In a game: L2+R2+START restarts, L2+R2+SELECT powers off (state
-   saved, resumes), R2+SELECT+B closes the game at once.
-2. Information → Apoiadores e créditos: the credits roll with music; B
-   returns.
-3. Aplicativos → Mustard Terminal: type `ls` with the on-screen
-   keyboard; quit.
-4. Configurações → Personalização → Música de fundo → Global: music in
-   the menu.
-5. In a NES game, Pickles menu → Exibição: pick a shader (crt-dreams)
-   and a colour filter (warm tone): the picture changes.
-6. Ferramentas de sistema → Tarefas de restauração → Restaurar
-   PortMaster (Wi-Fi on): PortMaster opens with its ports.
-7. A PC on the same Wi-Fi: http://muos.local shows the Dashboard; files
-   tab lists ROMS (Conectividade → Serviços web: Dashboard and Local DNS
-   on).
+Remaining P1 items, easiest first:
+1. Pyxel (`ext-pyxel`: pip into p3 on first start; installs on the
+   bench, launcher not wired).
+2. EasyRPG and Zelda Classic (Core Management has upstream's builds?).
+3. The 44 "Extra Cores" systems and MIDI soundfonts (M16 item 4).
+4. Bluetooth through a USB dongle (M18 item 2; the single USB-C port
+   holds the Wi-Fi dongle: needs a combo dongle or Wi-Fi off).
+5. Direct Link stays hidden (needs a second console).
+Then the v1.1.3 public candidate (roadmap: parity checkpoints ship as
+patch releases).

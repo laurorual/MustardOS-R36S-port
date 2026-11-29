@@ -42,6 +42,30 @@ Core Management with upstream's signed cores. One T3 round for all
 - Image `test128-m16b` (raw `66027258…`, p2 `a00f50ff…`): trial-root
   T2 `t2-m16.sh` 13/13, written to the test128 p2 (p2-previous kept).
   p2 free 98 MB.
+- T3 round 1 (2026-11-28, the user): hotkeys, Pickles shader + filter,
+  Mustard Terminal, Restore tasks, vTree/2048, Wasabi, Cave Story and USB-C
+  headphones ok. Fixed (d3edf43, 6d3dd25): Core Management showed
+  downloaded cores as not installed (`muos-cores` writes the local
+  manifest with the remote sha256 recorded per package, image cores from
+  `core-sha256.txt`; the port's `script/device/control.sh`); credits
+  silent (Buildroot's SDL2_mixer had no MP3: dr_mp3 enabled); background
+  music folder empty (S91 seeds it); screenshot flash (KMS grab and a
+  backlight dip); the pendrive's udev rule matched on ID_BUS (now the
+  USB device path). Shader + filter combo measured 60.0 fps (SMB3, the
+  user saw a drop: asked). `muos.local` resolves from a Linux PC (the
+  user's client asked). The OTG port browns out with a hub or an LED
+  keyboard (known issue; power-off restores it).
+- M17 (9006bc9): upstream's external launchers from Extras — mReader,
+  XRoar, Crisp Game Lib (games come as `.cgl` names + a `games` folder
+  the user supplies), OpenBOR (`muos-openbor`: its Batocera /userdata
+  paths in a private mount namespace; libvpx 1.13.1 `.so.8` built,
+  `build-libvpx.sh`); mReader's `libxml2.so.2` link. T2
+  `t2-ext-launchers.sh`: mReader renders a book, XRoar runs, OpenBOR
+  writes only its own folder. `muos-extra` keeps HTTPS connections
+  alive per thread and resumes a `.part` folder: RetroArch's data (8526
+  files) in ~4 min instead of hours. RetroArch `lr-fceumm` runs SMB3
+  (T2). DraStic legacy is not in 2606.0's core.json (not added); Pyxel
+  (pip at first start) open.
 - Found on the way: `cp -R -n DIR/.` copies nothing in busybox; S91 runs
   before /mnt/mmc is p3 for some writes (use /userdata); locale changes
   `sort -z` order (`build-image.sh` runs LC_ALL=C); upstream's

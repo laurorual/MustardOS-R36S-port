@@ -114,6 +114,6 @@ print(e.get("sha256", "") if e.get("archive_sha256") == sys.argv[3] else "")' \
     [ -n "$sha" ] || exit 0
     k="$n $(stat -c '%s %Y' "$f")"
     { grep -v "^$n " "$p3/.remote" 2>/dev/null; echo "$k $sha"; } > "$p3/.remote.tmp" && mv "$p3/.remote.tmp" "$p3/.remote" ;;
-status) mounted "$dest" && echo "merged: $(find "$dest" -mindepth 1 -maxdepth 1 | wc -l) cores, $(find "$p3" -mindepth 1 -maxdepth 1 -type f 2>/dev/null | wc -l) from p3" || { echo plain; exit 1; } ;;
+status) mounted "$dest" && echo "merged: $(find "$dest" -mindepth 1 -maxdepth 1 | wc -l) cores, $(find "$p3" -mindepth 1 -maxdepth 1 -type f -name "*_libretro.so" 2>/dev/null | wc -l) from p3" || { echo plain; exit 1; } ;;
 *) echo "usage: $0 setup|refresh|status|record ARCHIVE" >&2; exit 2 ;;
 esac

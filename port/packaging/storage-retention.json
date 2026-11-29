@@ -41,12 +41,12 @@
         "build/m3a/test128-m13e.p2.img"
       ]
     },
-    "test128-m16b": {
-      "reason": "M14-M17 checkpoint (P1 parity: hotkeys, Restore tasks, credits/terminal, web services, USB, Storage, 30 cores, Core Management, KMS grab, Wasabi, upstream apps); trial-root T2",
+    "test128-m16c": {
+      "reason": "M14-M17 checkpoint 2 (T3 round 1 fixes, external launchers, libvpx, SDL2_mixer MP3); on the test128 p2; trial-root T2 ok",
       "files": [
-        "dist/firmware/test128-m16b.img.zst",
-        "dist/firmware/test128-m16b.img.zst.sha256",
-        "build/m3a/test128-m16b.p2.img"
+        "dist/firmware/test128-m16c.img.zst",
+        "dist/firmware/test128-m16c.img.zst.sha256",
+        "build/m3a/test128-m16c.p2.img"
       ]
     }
   },
