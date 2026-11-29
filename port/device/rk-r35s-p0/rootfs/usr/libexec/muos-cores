@@ -15,6 +15,16 @@
 # M18: /opt/muos/share/emulator the same way, with the standalone folders
 # muos-extra installs on p3 (MUOS/port/emulator: RetroArch's data folder),
 # where upstream's scripts look for them.
+# M16 T3: Core Management shows a core installed when the local manifest
+# (/opt/muos/share/info/manifest/manifest.json) has the remote's sha256 for
+# it; upstream ships that file with its image. Here refresh writes it
+# (/run/muos/core-manifest.json, bound over the image's empty one): the
+# image's cores with their sha256 from the build (core-sha256.txt; they
+# differ from upstream's builds: "update" offers upstream's), the p3 cores
+# with the remote entry recorded when their package was installed
+# ("record", from archive/core.sh: the remote manifest's sha256 is not the
+# library's), else hashed once (cached by size and time in .sha256).
+#   muos-cores record ARCHIVE   after unpacking "Core - NAME.muxzip"
 set -u
 img=/run/muos/core-image view=/run/muos/core-view dest=/opt/muos/share/core
 p3=/userdata/MUOS/port/core
@@ -29,15 +39,53 @@ link_view() { # IMG VIEW P3 KIND
     n=0
     for f in "$3"/*; do
         if [ "$4" = f ]; then [ -f "$f" ] || continue; else [ -d "$f" ] || continue; fi
+        case $f in *.part) continue ;; esac # an interrupted muos-extra download
         ln -sfn "$f" "$2/${f##*/}"; n=$((n + 1))
     done
     echo "$n"
+}
+manifest() {
+    out=/run/muos/core-manifest.json cache=$p3/.sha256 img_sha=/usr/share/muos-r35s/core-sha256.txt
+    touch "$cache" 2>/dev/null
+    {
+        printf '{'; sep=
+        for f in "$view"/*_libretro.so; do
+            [ -e "$f" ] || continue
+            n=${f##*/} t=$(readlink "$f") sha=
+            case $t in
+                "$p3"/*)
+                    k="$n $(stat -c '%s %Y' "$t")"
+                    sha=$(awk -v k="$k" '$1" "$2" "$3 == k {print $4; exit}' "$p3/.remote" 2>/dev/null)
+                    [ -n "$sha" ] || sha=$(awk -v k="$k" '$1" "$2" "$3 == k {print $4; exit}' "$cache")
+                    if [ -z "$sha" ]; then
+                        sha=$(sha256sum "$t" | cut -d' ' -f1)
+                        grep -v "^$n " "$cache" > "$cache.tmp" 2>/dev/null; echo "$k $sha" >> "$cache.tmp"; mv "$cache.tmp" "$cache"
+                    fi ;;
+                *) sha=$(awk -v n="$n" '$2 == n {print $1; exit}' "$img_sha" 2>/dev/null) ;;
+            esac
+            [ -n "$sha" ] || continue
+            printf '%s"%s.zip":{"core":"%s","sha256":"%s"}' "$sep" "$n" "${n%_libretro.so}" "$sha"; sep=,
+        done
+        printf '}\n'
+    } > "$out.tmp" || return 1
+    # in place: the bind mount below holds the file's inode; a bind left on
+    # an older inode (a replaced file) is renewed
+    cat "$out.tmp" > "$out"; rm -f "$out.tmp"
+    t=/opt/muos/share/info/manifest/manifest.json
+    [ -e "$t" ] || return 0
+    if mounted "$t"; then
+        [ "$(stat -Lc %i "$t")" = "$(stat -c %i "$out")" ] && return 0
+        umount -l "$t" 2>/dev/null
+    fi
+    mount --bind "$out" "$t" 2>/dev/null
+    :
 }
 refresh() {
     [ -d "$img" ] && [ -d "$view" ] || return 1
     mkdir -p "$p3" "$ep3" 2>/dev/null
     n=$(link_view "$img" "$view" "$p3" f)
     say "$(find "$view" -mindepth 1 -maxdepth 1 | wc -l) cores, $n from p3"
+    manifest
     if [ -d "$eimg" ] && [ -d "$eview" ]; then
         n=$(link_view "$eimg" "$eview" "$ep3" d)
         say "$(find "$eview" -mindepth 1 -maxdepth 1 | wc -l) emulator folders, $n from p3"
@@ -54,6 +102,18 @@ setup)
     mount --bind "$view" "$dest" || { umount "$img" "$eimg"; exit 1; }
     mount --bind "$eview" "$edest" || { umount "$eimg"; exit 1; } ;;
 refresh) refresh ;;
+record)
+    a=${2:-}; n=${a##*/}; n=${n#Core - }; n=${n%.muxzip}
+    f=$p3/$n
+    [ -f "$a" ] && [ -f "$f" ] || exit 1
+    sha=$(python3 -I -c 'import json, sys
+m = json.load(open(sys.argv[1]))
+e = m.get(sys.argv[2] + ".zip", {})
+print(e.get("sha256", "") if e.get("archive_sha256") == sys.argv[3] else "")' \
+        /mnt/mmc/MUOS/info/core-manifest.json "$n" "$(sha256sum "$a" | cut -d' ' -f1)" 2>/dev/null)
+    [ -n "$sha" ] || exit 0
+    k="$n $(stat -c '%s %Y' "$f")"
+    { grep -v "^$n " "$p3/.remote" 2>/dev/null; echo "$k $sha"; } > "$p3/.remote.tmp" && mv "$p3/.remote.tmp" "$p3/.remote" ;;
 status) mounted "$dest" && echo "merged: $(find "$dest" -mindepth 1 -maxdepth 1 | wc -l) cores, $(find "$p3" -mindepth 1 -maxdepth 1 -type f 2>/dev/null | wc -l) from p3" || { echo plain; exit 1; } ;;
-*) echo "usage: $0 setup|refresh|status" >&2; exit 2 ;;
+*) echo "usage: $0 setup|refresh|status|record ARCHIVE" >&2; exit 2 ;;
 esac

@@ -311,6 +311,14 @@ case "${1:-}" in
     if [ -d /mnt/mmc/ROMS/CAVESTORY ] && [ -z "$(ls -A /mnt/mmc/ROMS/CAVESTORY 2>/dev/null)" ]; then
         : > "/mnt/mmc/ROMS/CAVESTORY/Cave Story.exe"
     fi
+    # M16 T3: Background Music -> Global plays MUOS/music (upstream copies
+    # its tracks there at install): once per card, so deleted tracks stay
+    # deleted (Restore Background Music brings them back)
+    if ! grep -qx m16-music "$mig" && [ -d /opt/muos/share/media/music ]; then
+        mkdir -p /userdata/MUOS/music && cp -n /opt/muos/share/media/music/*.ogg /userdata/MUOS/music/ 2>/dev/null &&
+            echo "runtime: background music seeded"
+        echo m16-music >> "$mig"; sync
+    fi
     # game-governor (M3d): M3c seeded schedutil, which idles at the 1008 MHz
     # floor through per-frame bursts (PSX 59.1 fps, missed vsyncs); games
     # now default to performance (muos-governor also pins GPU and DDR).

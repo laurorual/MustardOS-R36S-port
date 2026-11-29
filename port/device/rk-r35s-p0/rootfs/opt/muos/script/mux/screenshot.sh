@@ -33,15 +33,17 @@ fi
 LOG_INFO "$0" 0 "SCREENSHOT" "Capturing screenshot"
 # the menu keeps its own capture (it flashes the screen as confirmation);
 # anything else on screen is grabbed from KMS, a short backlight dip confirms
+# (M16 T3: muxretro is a game, not the menu: it took the frontend path and
+# never dipped the backlight)
 case "$(GET_VAR "system" "foreground_process" 2>/dev/null)" in
-	"" | mux*) KMS=0 ;;
+	"" | muxfrontend | muxlaunch | muxplore) KMS=0 ;;
 	*) KMS=1 ;;
 esac
 if [ "$KMS" = 1 ] && /usr/bin/muos-kmsgrab "$SS_FILE" 2>/dev/null && [ -s "$SS_FILE" ]; then
 	BL=/sys/class/backlight/backlight/brightness
 	if LEVEL=$(cat "$BL" 2>/dev/null) && [ "$LEVEL" -gt 0 ] 2>/dev/null; then
-		echo $((LEVEL / 4)) >"$BL"
-		sleep 0.12
+		echo $((LEVEL / 8)) >"$BL"
+		sleep 0.2
 		echo "$LEVEL" >"$BL"
 	fi
 	LOG_SUCCESS "$0" 0 "SCREENSHOT" "$(printf "Screenshot saved: '%s'" "$SS_FILE")"

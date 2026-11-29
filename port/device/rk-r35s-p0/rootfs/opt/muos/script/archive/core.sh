@@ -19,6 +19,8 @@ ARC_EXTRACT() {
 ARC_EXTRACT_POST() {
 	printf "Updating Cores...\n"
 	chmod -R +x "$ARC_DIR/core" >/dev/null 2>&1
+	# Core Management's installed state (the local manifest)
+	/usr/libexec/muos-cores record "$ARCHIVE" >/dev/null 2>&1
 	/usr/libexec/muos-cores refresh >/dev/null 2>&1
 	printf "Updating Catalogue...\n"
 	/opt/muos/script/system/catalogue.sh >/dev/null 2>&1

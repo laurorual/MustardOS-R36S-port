@@ -123,6 +123,9 @@ printf '0.0 0 0.0\n0\nUTC\n' > "$1/var/lib/hwclock/adjtime"
 # script/mux/extract.sh writes update/installed/<archive>.done).
 mkdir -p "$1/opt/muos/update"
 echo "post-build: board/network, info sounds high-passed, coredb governors, level-script boost wrappers, wireplumber rules, hotkey hold, muxretro provenance, localtime link + RTC in UTC, update mount point, N64 state warm-up"
+# M16 T3: the image cores' sha256 for Core Management's local manifest
+# (muos-cores writes it; a downloaded upstream build shows as installed)
+(cd "$1/opt/muos/share/core" && sha256sum ./*_libretro.so | sed 's# \./# #') > "$1/usr/share/muos-r35s/core-sha256.txt"
 # M9 (decision 35, LICENSING.md): the Mali userspace ships unmodified, the
 # exact Hardkernel r13p0 binary (sha256 2a067ea3...) instead of the copy the
 # rockchip-mali recipe gave a SONAME with patchelf; programs find it by the
