@@ -120,3 +120,5 @@ Install XRoar	XRoar 설치
 Install Crisp Game Lib	Crisp Game Lib 설치
 Install OpenBOR	OpenBOR 설치
 Download this MustardOS emulator to the card (needs Wi-Fi). Its games then open from Explore Content.	이 MustardOS 에뮬레이터를 카드에 다운로드합니다(Wi-Fi 필요). 그런 다음 콘텐츠 탐색에서 게임을 엽니다.
+Install Pyxel	Pyxel 설치
+Download Pyxel (about 45 MB, from the Python Package Index) to the card (needs Wi-Fi). Its .pyxapp games then open from Explore Content.	Pyxel(약 45MB, Python 패키지 색인에서)을 카드에 다운로드합니다(Wi-Fi 필요). 그런 다음 콘텐츠 탐색에서 .pyxapp 게임을 엽니다.

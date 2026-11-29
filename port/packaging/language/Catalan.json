@@ -123,6 +123,8 @@
     "Install XRoar": "Instal·la XRoar",
     "Install Crisp Game Lib": "Instal·la Crisp Game Lib",
     "Install OpenBOR": "Instal·la OpenBOR",
-    "Download this MustardOS emulator to the card (needs Wi-Fi). Its games then open from Explore Content.": "Baixa aquest emulador de MustardOS a la targeta (cal Wi-Fi). Després els seus jocs s'obren des d'Explora el contingut."
+    "Download this MustardOS emulator to the card (needs Wi-Fi). Its games then open from Explore Content.": "Baixa aquest emulador de MustardOS a la targeta (cal Wi-Fi). Després els seus jocs s'obren des d'Explora el contingut.",
+    "Install Pyxel": "Instal·la Pyxel",
+    "Download Pyxel (about 45 MB, from the Python Package Index) to the card (needs Wi-Fi). Its .pyxapp games then open from Explore Content.": "Baixa Pyxel (uns 45 MB, de l'índex de paquets de Python) a la targeta (cal Wi-Fi). Després els jocs .pyxapp s'obren des d'Explora el contingut."
   }
 }

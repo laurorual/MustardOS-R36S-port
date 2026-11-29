@@ -1,0 +1,43 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# M17: Pyxel (upstream's ext-pyxel: `pip install pyxel --user` on the first
+# start, then `python3 -m pyxel play FILE`). Here the package lives on p3
+# (MUOS/port/pyxel, PYTHONUSERBASE; the root is read-only) and comes from
+# Task Toolkit -> Extras -> Install Pyxel ("install" below), which
+# muos-frontend opens when it is missing. Pyxel's wheel carries its own
+# libSDL2 (no KMS/GBM provider for the Mali): the root's SDL2 is preloaded.
+# PortMaster's gptokeyb2 (when installed) gives SELECT+START to quit, as
+# upstream.
+#   muos-pyxel status|install
+#   muos-pyxel FILE.pyxapp
+set -u
+base=/userdata/MUOS/port/pyxel
+export PYTHONUSERBASE="$base" HOME="$base"
+case "${1:-}" in
+status)
+    # (not -I: that ignores PYTHONUSERBASE)
+    python3 -c 'import pyxel' 2>/dev/null && echo installed || echo missing
+    exit 0 ;;
+install)
+    mkdir -p "$base" || exit 1
+    cd "$base" || exit 1
+    python3 -m pip --version > /dev/null 2>&1 || python3 -m ensurepip --user > ensurepip.log 2>&1 || exit 1
+    python3 -m pip install --user --no-warn-script-location --root-user-action=ignore -U pyxel > pip.log 2>&1 || {
+        tail -n 1 pip.log >&2; exit 1; }
+    sync
+    exit 0 ;;
+"") echo "usage: $0 status|install|FILE" >&2; exit 2 ;;
+esac
+. /opt/muos/script/var/display.sh
+SETUP_SDL_ENVIRONMENT
+SET_VAR "system" "foreground_process" "python3"
+pm=/mnt/mmc/MUOS/PortMaster gk=
+if [ -x "$pm/gptokeyb2" ]; then
+    "$pm/gptokeyb2" python3 > /dev/null 2>&1 &
+    gk=$!
+fi
+cd "$base" || exit 1
+LD_PRELOAD="/usr/lib/libSDL2-2.0.so.0${LD_PRELOAD:+:$LD_PRELOAD}" python3 -m pyxel play "$1"
+rc=$?
+[ -z "$gk" ] || kill "$gk" 2>/dev/null
+exit "$rc"

@@ -123,6 +123,8 @@
     "Install XRoar": "Nainstalovat XRoar",
     "Install Crisp Game Lib": "Nainstalovat Crisp Game Lib",
     "Install OpenBOR": "Nainstalovat OpenBOR",
-    "Download this MustardOS emulator to the card (needs Wi-Fi). Its games then open from Explore Content.": "Stáhne tento emulátor MustardOS na kartu (potřebuje Wi-Fi). Pak se jeho hry otevírají z Procházet obsah."
+    "Download this MustardOS emulator to the card (needs Wi-Fi). Its games then open from Explore Content.": "Stáhne tento emulátor MustardOS na kartu (potřebuje Wi-Fi). Pak se jeho hry otevírají z Procházet obsah.",
+    "Install Pyxel": "Nainstalovat Pyxel",
+    "Download Pyxel (about 45 MB, from the Python Package Index) to the card (needs Wi-Fi). Its .pyxapp games then open from Explore Content.": "Stáhne Pyxel (asi 45 MB, z indexu balíčků Pythonu) na kartu (potřebuje Wi-Fi). Pak se hry .pyxapp otevírají z Procházet obsah."
   }
 }

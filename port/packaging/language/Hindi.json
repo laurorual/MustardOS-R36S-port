@@ -123,6 +123,8 @@
     "Install XRoar": "XRoar इंस्टॉल करें",
     "Install Crisp Game Lib": "Crisp Game Lib इंस्टॉल करें",
     "Install OpenBOR": "OpenBOR इंस्टॉल करें",
-    "Download this MustardOS emulator to the card (needs Wi-Fi). Its games then open from Explore Content.": "इस MustardOS एमुलेटर को कार्ड पर डाउनलोड करता है (Wi-Fi चाहिए)। फिर इसके गेम सामग्री खोजें से खुलते हैं।"
+    "Download this MustardOS emulator to the card (needs Wi-Fi). Its games then open from Explore Content.": "इस MustardOS एमुलेटर को कार्ड पर डाउनलोड करता है (Wi-Fi चाहिए)। फिर इसके गेम सामग्री खोजें से खुलते हैं।",
+    "Install Pyxel": "Pyxel इंस्टॉल करें",
+    "Download Pyxel (about 45 MB, from the Python Package Index) to the card (needs Wi-Fi). Its .pyxapp games then open from Explore Content.": "Pyxel (लगभग 45 MB, Python पैकेज इंडेक्स से) कार्ड पर डाउनलोड करता है (Wi-Fi चाहिए)। फिर .pyxapp गेम सामग्री खोजें से खुलते हैं।"
   }
 }
