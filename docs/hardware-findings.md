@@ -797,6 +797,24 @@ The open problems behind each "partial" are in STATUS.
   After the flat-battery poweroff it read about -3260 mAh and counted
   normally from there. Raw registers: `/sys/kernel/debug/regmap/0-0020/
   registers` (mount debugfs); BusyBox i2cset needs hex register numbers.
+- **Battery capacity per unit (2026-11-29, T3 round 3):** R36S units ship
+  with different batteries, but the BSP gauge only knows the DT's
+  `design_capacity` (port DTBs: 2500, `design_qmax` 2550): the stored FCC
+  (PMIC 0xA0–0xA2) was clamped to qmax at every boot and nothing in the
+  driver learns it; the coulomb counter is capped at FCC while charging
+  (smooth charge) and snapped to FCC at CHARGE_FINISH, so a wrong FCC
+  never corrects itself (a bigger battery shows 100 % early and reaches
+  0 % with charge left; a smaller one jumps at the end of charge).
+  dArkOSen: no measurement; a DTB patcher stamps one table on every DTB
+  (3140/3454 mAh) and "BatteryPlus" switches the shown % between a
+  voltage curve and the PMIC. ROCKNIX: a fixed `simple-battery` node per
+  device family (3380 mAh for the R3xS DTSI), no setting. The port
+  (kernel 0012, `muos-battery-capacity`): `charge_full` reports and sets
+  the FCC (1000–6000 mAh, counter scaled so the % doesn't jump); a charge
+  from ≤ 25 % (open-circuit estimate) to the end of charge, integrated
+  from `current_now` every 20 s, gives the capacity (charged mAh / (1 −
+  start SOC)); Configuration → Power → Battery Capacity: Auto (learned,
+  else the DTB's) or 2000–5000 mAh.
 - **Battery effective resistance (2026-11-14):** ~197 mΩ from 1-min load
   steps, ~217 mΩ at charge start (DT `bat_res` says 100).
 - **RTC wake from power-off:** an alarm in `/sys/class/rtc/rtc0/wakealarm`

@@ -93,8 +93,24 @@ Core Management with upstream's signed cores. One T3 round for all
   while a shader is live): 16.70 ms, queue 38 ms. Screenshot: a shutter
   (black, ~0.3 s fade). Each boot keeps `network.log` in its
   `system.prev*` (a Wi-Fi miss after an R2+L2+Start reboot had no log).
+- T3 round 3 (m17a, 2026-11-29, the user): mReader and Pyxel quit with
+  Fn+Start (the user finds Select / R2+Select+B redundant: both are
+  upstream's, kept), RetroArch, NES shader audio, screenshot, Core
+  Management (7 left on "update"), Doom folder, Restore PortMaster ok;
+  no Wi-Fi miss. Promoted m17a to recovery (m13e retired; v1.1.2's local
+  files deleted, it is on GitHub). Fixed → image `test128-m17b`: the USB
+  mount had no `/mnt/usb` on the read-only root (the udev log
+  `/run/muos/usb.log`: "mount point does not exist"; post-build mkdir +
+  a check-rootfs-contract check). Doom: "sticks do nothing, slow turn":
+  prboom's default PS1 layout reads only the D-pad; core patch
+  `cores/prboom/0001` adds the sticks to it, but T2 (`t2-t3r3.sh`,
+  events injected into muOS-Keys, view grabs compared) shows Pickles
+  already feeds the stock core's sticks as D-pad input (same turn with
+  both cores): the real sticks stay a T3 item. Battery capacity per unit
+  (the user's request): kernel 0012, `muos-battery-capacity`, Power →
+  Battery Capacity (hardware-findings "Battery capacity per unit").
 
-## M13 — First Boot and the games card format (done 2026-11-28, v1.1.2; m13e is recovery)
+## M13 — First Boot and the games card format (done 2026-11-28, v1.1.2)
 
 Decisions 50–53. A fresh public card starts in the pin's muxinstall
 (Date and Time, Language, Profiles, Input Tester, Shutdown, Install);

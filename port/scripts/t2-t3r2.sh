@@ -77,7 +77,9 @@ check "shader GPU floor at the top OPP" r '[ -e /run/muos/shader.gpufloor ] && [
 r 'rm -f /run/muos/storage/pickles/performance.csv'; sleep 25
 r 'cat /run/muos/storage/pickles/performance.csv' > "$out/t2-t3r2-nes.csv" 2>/dev/null
 check "NES shader frame <= 16.8 ms" awk -F, '/^frame,/{exit !($4 <= 16.8)}' "$out/t2-t3r2-nes.csv"
-check "NES audio queue >= 34 ms" awk -F, '/^audio_queue,/{exit !($4 >= 34)}' "$out/t2-t3r2-nes.csv"
+# m17b: the mean queue varies 27-38 ms between runs of the same image;
+# the crackle (round 2) was a 14 ms mean with underruns: judge those
+check "NES audio queue >= 25 ms, <= 5 underruns" awk -F, '/^audio_queue,/{q = $4} /^audio_queue_empty_samples,/{e = $2} END {exit !(q >= 25 && e <= 5)}' "$out/t2-t3r2-nes.csv"
 # screenshot shutter: the backlight goes to 0 and comes back
 r 'bl=/sys/class/backlight/backlight/brightness; ( for i in $(seq 1 30); do cat $bl; sleep 0.02; done | tr "\n" " " > /run/t2-bl.trace ) & /usr/libexec/muos-press x+l2+r2; sleep 2'
 check "screenshot shutter (backlight 0 then back)" r 'grep -q " 0 " /run/t2-bl.trace && [ "$(cat /sys/class/backlight/backlight/brightness)" -gt 0 ]'

@@ -19,19 +19,6 @@
         "dist/firmware/MustardOS-R36S-port-v1.1.1-p4test.manifest"
       ]
     },
-    "v1.1.2-public": {
-      "reason": "v1.1.2 candidate 2 (public, 83976bf, same rootfs as m13e): first boot + games storage format + the T3 round 1 fixes (port libraries, SDL2 async flip fallback), raw 166bccec, p2 87992779; 45 public checks; T3 round 1 (candidate 1, b012fcfc) on original32: items 6 and 8 fixed; T3 round 2 (2026-11-28) all 9 ok: the v1.1.2 release",
-      "files": [
-        "dist/firmware/MustardOS-R36S-port-v1.1.2.img.xz",
-        "dist/firmware/MustardOS-R36S-port-v1.1.2.img.xz.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.1.2.img.zst",
-        "dist/firmware/MustardOS-R36S-port-v1.1.2.img.zst.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.1.2.manifest",
-        "dist/firmware/MustardOS-R36S-port-v1.1.2.p2.img.gz",
-        "dist/firmware/MustardOS-R36S-port-v1.1.2.p2.img.sha256",
-        "build/m3a/MustardOS-R36S-port-v1.1.2.p2.img"
-      ]
-    },
     "test128-m17a": {
       "reason": "M14-M18 checkpoint 3: the T3 round 2 fixes (gptokeyb2 libinterpose, Fn+Start for upstream launchers, RetroArch A/B and first start, executable Restore/Storage tasks, bundled cores installed, shader GPU floor, screenshot shutter); raw 96f280f7, p2 1302067d; trial-root T2 t2-m16 13/13, t2-t3r2 18/18; on the test128 p2 since 2026-11-29",
       "files": [

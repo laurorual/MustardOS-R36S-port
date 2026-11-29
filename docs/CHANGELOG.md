@@ -3,6 +3,41 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
+## v1.2.0 (candidate, 2026-11-29)
+
+Most of what MustardOS 2606.0 has and the port lacked (upstream parity):
+
+- **Hotkeys:** safe restart (L2+R2+Start), safe shutdown (L2+R2+Select),
+  force quit (R2+Select+B), overlay toggle (L2+R2+Y); in-game
+  screenshots (X+L2+R2) with a shutter effect.
+- **Task Toolkit:** Restore PortMaster, Restore PPSSPP / DraStic /
+  YabaSanshiro / Flycast / Mupen64Plus / RetroArch configuration; Mount
+  and Eject USB External Storage; Extras (vTree Gold, 2048 Plus, Java,
+  mReader, XRoar, Crisp Game Lib, OpenBOR, Pyxel, MIDI soundfonts,
+  RetroArch data).
+- **Pickles:** background music, shaders, colour filters, overlays;
+  Supporters and Credits.
+- **Applications:** Mustard Terminal, RetroArch v1.21.0 (also as a
+  runtime for cores), PPSSPP and ScummVM, the Wasabi media player, the
+  book reader.
+- **Network:** Web Dashboard (file manager, Remote View, saves,
+  catalogue), Local DNS (`<name>.local`), web terminal, Syncthing, USB
+  Ethernet adapters.
+- **USB:** USB storage at `/mnt/usb` (exFAT, FAT32, ext4), USB-C audio
+  switch. Storage screen: migrate, sync and purge between the cards.
+- **Cores:** 30 more cores in the image (Doom, Wolfenstein 3D, Cave Story,
+  Quake, RPG Maker, J2ME, Amiga, C64, Atari, Amstrad, PC-88/98,
+  SuperGrafx, PC-FX, Neo Geo CD, Virtual Boy, TIC-80, Arduboy, mGBA,
+  Genesis Plus GX, Snes9x, SwanStation, ...); Core Management downloads
+  MustardOS's own builds of the others. Doom: the sticks move and turn.
+- **Battery capacity:** units ship with different batteries.
+  Configuration → Power → Battery Capacity: Auto learns this unit's
+  capacity from a full charge started below 25 % (until then 2500 mAh),
+  or choose 2000–5000 mAh; the battery % and the low-battery warning
+  follow it.
+- Colour shaders keep the graphics chip at full speed while a game runs
+  (no audio crackle in NES with crt-dreams + a filter).
+
 ## v1.1.2 (2026-11-28)
 
 - **First boot:** a newly flashed card starts in MustardOS's own
