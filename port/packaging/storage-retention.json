@@ -36,13 +36,13 @@
         "dist/firmware/test128-m17b.manifest"
       ]
     },
-    "test128-m20b": {
-      "reason": "M20 (v1.1.3 parity) after the m20a trial T2: btrtl drops the old firmware after a warm reboot (kernel 0013), zram via sysfs, S77muos-gadget (configfs, libcomposite, usb_f_fs: ADB works), UI on all CPUs; raw 2597e183, p2 8d0d7b77; trial-root T2 t2-m20 18/18",
+    "test128-m20c": {
+      "reason": "M20 (v1.1.3 parity): m20b + Startup Last Content/Resume with RetroArch Network Wait (resume.sh), Startup Brightness, RetroArch Cache, Thermal Zones, Maximum GPU, Random Theme, one Bluetooth READY at a time, PipeWire restart when WirePlumber is gone; raw e652e245, p2 a6dc3dfe",
       "files": [
-        "dist/firmware/test128-m20b.img.zst",
-        "dist/firmware/test128-m20b.img.zst.sha256",
-        "dist/firmware/test128-m20b.manifest",
-        "build/m3a/test128-m20b.p2.img"
+        "dist/firmware/test128-m20c.img.zst",
+        "dist/firmware/test128-m20c.img.zst.sha256",
+        "dist/firmware/test128-m20c.manifest",
+        "build/m3a/test128-m20c.p2.img"
       ]
     }
   },

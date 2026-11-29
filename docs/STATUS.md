@@ -177,8 +177,14 @@ learned 2434 mAh on the full charge with the console on (2026-11-29
    dispositivos Bluetooth: a headset/speaker and a controller show up;
    pair both; a game's sound goes to the headset; the controller moves
    the menu. Reboot: Bluetooth is there without replugging, the pairings
-   are kept.
-3. Dongle out: Conectividade → Bluetooth unavailable (like Wi-Fi).
+   are kept. Dongle out: Bluetooth unavailable (like Wi-Fi).
+3. Configuração → Geral → Inicialização do dispositivo → Último
+   conteúdo; play something, reboot: that game opens by itself. Then
+   Configuração → X (Avançado) → Network Wait on, reboot: "Waiting for
+   network…" shows, START goes on (SELECT: main menu). Also there: Brilho
+   ao ligar (Alto: full brightness at boot), Controle de zona térmica,
+   Modo de desempenho da GPU, Startup Cache; then all back (Menu
+   principal, off).
 4. Configuração → Geral: Saída HDMI, Luzes RGB, Temperatura de cor show
    "Indisponível" dimmed, A plays the error sound; Configuração → X
    (Avançado): Vibração do dispositivo, Intensidade da vibração,
@@ -235,8 +241,8 @@ Goal: close every difference of upstream-gap.md "Final comparison"
    into round 5.
 10. Image, trial-root T2, the public image as v1.1.3; T3 round 5.
 
-Progress (2026-11-29): items 1–8 done to T2 on the trial root of
-test128-m20b (t2-m20 18/18; details in milestones.md M20). Fixes from
+Progress (2026-11-29): items 1–8 done to T2 on the trial roots of
+test128-m20b and m20c (details in milestones.md M20). Fixes from
 the m20a trial: btrtl drops the dongle's old firmware after a warm
 reboot (kernel 0013, btrtl.ko through `build-boot.sh extra-modules`);
 zram through sysfs (util-linux 2.40 `zramctl --reset` hot-removes

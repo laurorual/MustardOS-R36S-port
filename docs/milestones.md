@@ -71,7 +71,20 @@ Decisions 57–67 (STATUS "Current milestone" has the item list).
   samples, queue 37 ms), t2-t3r3 5/5.
 - Image `test128-m20b` (raw `2597e183…`, p2 `8d0d7b77…`): trial-root
   t2-m20 18/18 (Bluetooth up after the warm reboot: drop-firmware path in
-  dmesg); m20a retired.
+  dmesg); m20a retired. First m20b suite run: WirePlumber was gone ~70 s
+  after boot (no sink: muxretro hung in its audio open, every later test
+  failed); a second boot with a 1 s watcher, the same suites: t2-m20
+  18/18, t2-m16 13/13, t2-t3r2 18/18, t2-t3r3 5/5, WirePlumber alive
+  (not reproduced) → the frontend restarts PipeWire before a game when
+  WirePlumber is missing. Two bt_monitor.sh (boot start and udev hotplug
+  raced) → one READY at a time.
+- Gaps found after m20b: Startup = Last Content / Resume did nothing
+  (no resume.sh) → script/mux/resume.sh (port version) + RetroArch
+  Network Wait (retrowait.json, muos-hotkey); live T2: network check,
+  the content's governor copied, the UI restart opens the last game. A
+  sweep of the `settings/*` keys upstream's scripts read: Startup
+  Brightness, RetroArch Cache, Thermal Zones, Maximum GPU (live: floor
+  520 MHz), Random Theme done; Connect on Wake off not (upstream-gap).
 
 ## M14–M17 (+ M18 started) — P1 upstream parity, first checkpoint (2026-11-28, m16b on the bench; T3 pending)
 
