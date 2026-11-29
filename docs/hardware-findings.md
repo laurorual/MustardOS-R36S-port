@@ -649,6 +649,24 @@ The open problems behind each "partial" are in STATUS.
 - **Bounded runs:** `muos-run-bounded` rejects limits over 120 s with rc 125.
   (phase4-network-ssh.md)
 
+### Bluetooth on the RTL8821CU dongle (M20, 2026-11-29)
+
+- 0bda:c820 has two BT interfaces (class e0/01/01, 1-1:1.0 and 1.1) next
+  to the Wi-Fi one (rtl8821cu). Mainline btusb + btrtl (4.4 BSP backport)
+  match it: "lmp_subver=8821 hci_rev=000c", firmware
+  rtl_bt/rtl8821c_fw.bin + rtl8821c_config.bin.
+- With linux-firmware's rtl8821c_fw.bin of 2022+ (54636 B, `dfe7ef77`) the
+  first download command (0xfc20) times out (-110); afterwards even
+  READ_LOCAL_VERSION times out until the dongle is power-cycled (replug).
+  dArkOSen's BT Manager ships the 2020 file (37356 B, `d42b2164`,
+  linux-firmware 20190717..20200122).
+- The BSP's rtk_btusb (Realtek 4.1.5) is built with CONFIG_BLUEDROID=1:
+  it claims the interfaces but registers no hci device (Android stack
+  only): blacklisted.
+- `echo 0/1 > /sys/bus/usb/devices/1-1/authorized` re-enumerates the
+  dongle but once left Wi-Fi down for good (SSH lost; a replug restored
+  it): never reset the dongle that way remotely.
+
 ## Power and battery
 
 - **RTC and cut-off (M4d, 2026-11-16):** the RK817 RTC (`rk808-rtc`,
@@ -1283,6 +1301,17 @@ The open problems behind each "partial" are in STATUS.
 - **T2 (2026-11-26, m11a/m11b):** install from the network in 6 s
   (39.8 MB); SDL Sopwith and TurboTableTennis (Godot 3.5.2 frt, GLES 3.0 on
   Mali-G31, runtime squashfs) ran and quit back to the menu in 1–4 s.
+
+### armhf userland (M20, 2026-11-29)
+
+- The kernel has CONFIG_COMPAT: 32-bit ARM processes run. A second
+  Buildroot (build-armhf.sh, glibc 2.41) gives /usr/lib32 (68 libraries,
+  58 MB with the 30 MB arm32 libmali of the same Hardkernel r13p0 zip),
+  /lib/ld-linux-armhf.so.3 (PortMaster's DEVICE_HAS_ARMHF test) and an
+  armhf-only /etc/ld.so.cache (the aarch64 loader ignores its entries).
+- T2: an armhf SDL2 program gets KMSDRM, "Mali-G31 / OpenGL ES 3.2
+  v1.r13p0" and PipeWire audio once the armhf PipeWire client looks for
+  its SPA plugins in /usr/lib32 (patch in port/patches/armhf).
 
 ## PICO-8 (M12)
 
