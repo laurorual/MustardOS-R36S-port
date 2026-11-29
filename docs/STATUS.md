@@ -184,7 +184,9 @@ next session (start here, in this order):**
 7. Core Management: almost every core shows "Update" (Karashi installed
    and shows Installed). Check whether ours are older than upstream's
    or the version compare is wrong.
-8. DOOM → Freedoom → Freedoom.doom: no core assigned and none offered; assign/ship the PrBoom core
+8. DOOM → Freedoom → Freedoom.doom: no core assigned and none offered; the folder also lists freedoom1 (the IWAD):
+   move it to the hidden `.WAD` subfolder (upstream doom-provision.sh)
+   or filter .wad there; assign/ship the PrBoom core
    (upstream's assignment).
 9. NES with shader + filter: smooth video but crackling audio during
    normal gameplay (T2 measured on a pause screen). Re-measure in play
