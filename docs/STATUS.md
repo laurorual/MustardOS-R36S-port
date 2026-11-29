@@ -165,39 +165,39 @@ power-cut recovery. Full list per milestone in milestones.md.
 ## T3 queue
 
 Round 1 (m16b) done: results and fixes in milestones.md (M14–M17).
-Round 2 (m16c, 12 items, answered 2026-11-29) done. **Fix list for the
-next session (start here, in this order):**
-1. Freeze: BOOKS → t2-book.txt opened in mReader but the console froze
-   (only R2+L2+Start rebooted). Find why mReader takes no input / exits.
-2. Wi-Fi: after a hard reboot (R2+L2+Start, used because the Pyxel game
-   could not be closed) the dongle did not reconnect until replugged:
-   check the boot-time USB Wi-Fi bring-up after a hard reboot.
-3. Pyxel: PYXEL → megaball.pyxapp plays fine, but R2+Select+B does not
-   close it; make Fn+Start close it too, as on the other systems.
-4. Applications → RetroArch: first launch looked like missing assets
-   and no input (killed with Fn+Start); second launch fine but A/B are
-   swapped (check X/Y too). Fix the first-run assets and the pad map.
-5. USB storage: Tasks → Storage → Mount external USB still shows "The
-   task did not complete" (read `/run/muos/usb.log` and the task log).
-6. Restore PortMaster (on Wi-Fi) shows "The task did not complete":
-   read its log in `/opt/muos/log`.
-7. Core Management: almost every core shows "Update" (Karashi installed
-   and shows Installed). Check whether ours are older than upstream's
-   or the version compare is wrong.
-8. DOOM → Freedoom → Freedoom.doom: no core assigned and none offered; the folder also lists freedoom1 (the IWAD):
-   move it to the hidden `.WAD` subfolder (upstream doom-provision.sh)
-   or filter .wad there; assign/ship the PrBoom core
-   (upstream's assignment).
-9. NES with shader + filter: smooth video but crackling audio during
-   normal gameplay (T2 measured on a pause screen). Re-measure in play
-   with audio underruns; lower the cost or drop the pair's default.
-10. Screenshot effect (X+L2+R2): change to a quick "photo" — screen
-    goes black, then a fast fade back to the game.
-Round 2 items OK: 1 credits with music, 2 global music, 3 screenshot
-saved, 9 PPSSPP/ScummVM apps (Fn+Start exits), 12 Extras tasks listed;
-8 OpenBOR (.pak) postponed (no game yet). `muos.local` fails in the user's Zen
-browser (Firefox-based; known issue). After the fixes: new image →
-T3 round 3 (only the items above) → v1.1.3 candidate.
+Round 2 (m16c, 12 items, answered 2026-11-29) done. Fixes (2026-11-29,
+on the bench by install-rootfs, T2 each; in the next image):
+1. mReader froze: upstream's GPTOKEYB links libinterpose into the
+   read-only /usr/lib, so gptokeyb2 never started (no buttons). Post-build
+   link; T2: gptokeyb2 runs, Esc (Select) closes the reader.
+2. Wi-Fi after the R2+L2+Start reboot: the known warm-reboot case (1 in
+   7); the boot's log was lost to later reboots. Now each boot keeps
+   `network.log` in its `system.prev*` folder. **T3: report the next miss.**
+3. Pyxel and the other upstream launchers (mReader, Crisp, XRoar,
+   OpenBOR) run as a session: Fn+Start and R2+Select+B close them; stray
+   gptokeyb2 stopped after (T2: Pyxel and mReader quit to the menu).
+4. RetroArch: A/B swapped (upstream's device map has A = button 0; our
+   pad's A is BTN_EAST = 1: post-build swap) and the first start of each
+   boot ran on an empty config (no `/root/.config` for upstream's link: S91
+   creates it). T2: fresh start shows icons, A opens, B goes back.
+5–6. Mount USB and Restore PortMaster: Restore/Storage task scripts were
+   0644 and muxtask execvp()s them. 0755 + a check-rootfs-contract check.
+   T2: both run (no pendrive: "No USB storage is connected").
+7. Core Management "Update" on 50 bundled cores: our pinned commits are
+   at or ahead of upstream's builds (GitHub compare), so "update" was a
+   downgrade. `core-upstream-sha256.txt`: installed while upstream offers
+   that build. Left on "Update": hatari, melonds, np2kai, scummvm,
+   snes9x2005_plus, tic80, yabasanshiro (not comparable).
+8. Doom: upstream's form is a folder `NAME.doom` holding the WADs
+   (muxplore lists it as one game); the bench had `Freedoom/` (my M17
+   test layout). Renamed: DOOM lists "Freedoom", A starts it.
+9. NES crt-dreams + warm_tone in play: 17.6 ms mean frame (57 fps), 8 %
+   of frames 18.5–25 ms, audio queue ~14 ms vs 34 ms low water (the
+   crackle). In progress.
+10. Screenshot: black at once, ~0.3 s fade back.
+Round 2 OK: 1 credits with music, 2 global music, 3 screenshot saved, 9
+PPSSPP/ScummVM apps, 12 Extras tasks; 8 OpenBOR postponed. `muos.local`
+fails in Firefox-based browsers (known issue).
 
 ## Current milestone: M14–M18 — P1 upstream parity, checkpoint 2
 

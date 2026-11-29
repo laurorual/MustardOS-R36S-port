@@ -98,6 +98,9 @@ case "${1:-}" in
         { echo "== worker"; cat /run/muos/network/worker.log; echo "== hotplug"; cat /run/muos-hotplug.log
           echo "== dmesg"; dmesg | grep -E 'usb 1-1|RTW|8821|wlan0|dwc2'
         } > "$data/MUOS/log/network-last.log" 2>/dev/null || :
+        # T3 round 2: also with the boot's other logs (system.prev* keep
+        # three boots; network-last.log is gone after the next reboot)
+        [ ! -d "$data/MUOS/log/system" ] || cp "$data/MUOS/log/network-last.log" "$data/MUOS/log/system/network.log" 2>/dev/null || :
         sync
         umount "$data" || { echo 'data: busy, remounting ro'; mount -o remount,ro "$data"; }
     fi

@@ -41,9 +41,15 @@ case "$(GET_VAR "system" "foreground_process" 2>/dev/null)" in
 esac
 if [ "$KMS" = 1 ] && /usr/bin/muos-kmsgrab "$SS_FILE" 2>/dev/null && [ -s "$SS_FILE" ]; then
 	BL=/sys/class/backlight/backlight/brightness
+	# T3 round 2: a camera shutter: black at once, then a quick fade back
+	# (~0.3 s in all; eased, the last steps the largest)
 	if LEVEL=$(cat "$BL" 2>/dev/null) && [ "$LEVEL" -gt 0 ] 2>/dev/null; then
-		echo $((LEVEL / 8)) >"$BL"
-		sleep 0.2
+		echo 0 >"$BL"
+		sleep 0.08
+		for STEP in 1 2 3 4 5 6; do
+			echo $((LEVEL * STEP * STEP / 36)) >"$BL"
+			sleep 0.035
+		done
 		echo "$LEVEL" >"$BL"
 	fi
 	LOG_SUCCESS "$0" 0 "SCREENSHOT" "$(printf "Screenshot saved: '%s'" "$SS_FILE")"
