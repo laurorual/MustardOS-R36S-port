@@ -33,6 +33,10 @@ ln -sfn /userdata/MUOS/port/news "$1/opt/muos/share/news"
 mkdir -p "$1/roms/ports"
 ln -sfn /mnt/mmc/MUOS/PortMaster "$1/roms/ports/PortMaster"
 ln -sfn /run/muos/gamecontrollerdb.txt "$1/usr/lib/gamecontrollerdb.txt"
+# T3 round 2: upstream's GPTOKEYB (runtime.sh) links PortMaster's
+# libinterpose into /usr/lib at launch, which fails on the read-only root:
+# gptokeyb2 then can't load and mReader & co. get no buttons
+ln -sfn /mnt/mmc/MUOS/PortMaster/libinterpose.aarch64.so "$1/usr/lib/libinterpose.aarch64.so"
 # M5: mount point of the slot-2 card (script/device/storage.sh; the root
 # is read-only, so it must exist in the image)
 mkdir -p "$1/mnt/sdcard"

@@ -115,6 +115,20 @@ run_session() { # LOG CMD...
     run_child env -u LD_LIBRARY_PATH HOME=/root XDG_CONFIG_HOME=/root/.config LD_PRELOAD="$levelbar" \
         /usr/libexec/muos-session "$@" >> "$l" 2>&1
     rc=$?
+    end_session
+    return "$rc"
+}
+# T3 round 2: upstream's external launchers (mReader, Crisp, XRoar, OpenBOR,
+# Pyxel) as a session too, with their own environment, so Fn+Start ends
+# them (their gptokeyb2 with them) as it ends a port
+run_group() { # PRELOAD CMD...
+    p=$1; shift
+    run_child env LD_PRELOAD="$p" /usr/libexec/muos-session "$@" >> /opt/muos/log/frontend.log 2>&1
+    rc=$?
+    end_session
+    return "$rc"
+}
+end_session() {
     # what the session left behind (a game that outlived its script, a
     # gptokeyb) would keep the display and the pad: SIGTERM, then SIGKILL
     s=$(cat "$run/session" 2>/dev/null || :)
@@ -124,6 +138,12 @@ run_session() { # LOG CMD...
         kill -0 -"$s" 2>/dev/null && { sleep 2; kill -KILL -"$s" 2>/dev/null; }
     fi
     rm -f "$run/session"
+    # upstream's GPTOKEYB (runtime.sh) starts gptokeyb2 outside the group
+    # (process.sh); upstream stops it after the content (STOP_STRAY_GPTOKEYB)
+    /opt/muos/script/var/process.sh stop-group gptokeyb > /dev/null 2>&1 || :
+    for g in gptokeyb gptokeyb2; do
+        pkill -x "$g" 2>/dev/null && { sleep 0.2; pkill -9 -x "$g" 2>/dev/null; say "session: stray $g stopped"; }
+    done
     # a port ended by Fn+Start leaves its runtime squashfs (PortMaster
     # libs/) mounted: its script unmounts it only at its own end
     grep '^/dev/loop[0-9]* [^ ]* squashfs ' /proc/mounts | while read -r d m _; do
@@ -132,7 +152,6 @@ run_session() { # LOG CMD...
                 umount "$m" 2>/dev/null && say "session: runtime $m unmounted" ;;
         esac
     done
-    return "$rc"
 }
 # M11: Applications, as upstream frontend.sh "app": muxapp writes the app
 # folder to /run/muos/application (plus governor/controller requests) and
@@ -224,13 +243,13 @@ launch_content() {
                 printf '%s\n%s\n' "/opt/muos/share/task/Extras/Install $x.sh" "$x" > "$run/task_autorun"
                 echo task > "$act"
             elif [ "$ext" = openbor ]; then
-                run_child env LD_PRELOAD="$levelbar" /usr/libexec/muos-openbor "$core" "$content" >> /opt/muos/log/frontend.log 2>&1
+                run_group "$levelbar" /usr/libexec/muos-openbor "$core" "$content"
             elif [ "$ext" = pyxel ]; then
-                run_child env LD_PRELOAD="$levelbar" /usr/libexec/muos-pyxel "$content" >> /opt/muos/log/frontend.log 2>&1
+                run_group "$levelbar" /usr/libexec/muos-pyxel "$content"
             else
                 # mReader is SDL 1.2: no SDL 2 level bar in it
                 pre=$levelbar; [ "$up" != mreader ] || pre=
-                run_child env LD_PRELOAD="$pre" "/opt/muos/script/launch/ext-$up.sh" "$name" "$core" "$content" >> /opt/muos/log/frontend.log 2>&1
+                run_group "$pre" "/opt/muos/script/launch/ext-$up.sh" "$name" "$core" "$content"
             fi
         elif [ "$ext" = video ]; then
             # History -> a Wasabi entry resumes it (upstream's flag file)

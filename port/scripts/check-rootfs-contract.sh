@@ -34,4 +34,16 @@ check "libpipewire-0.3.so.0 present" sh -c "debugfs -R 'stat /usr/lib/libpipewir
 # first boot needs util-linux resizepart (BLKPG) to resize p3 in the kernel.
 check "resizepart present (p3 auto-grow)" sh -c "debugfs -R 'stat /usr/sbin/resizepart' '$img' 2>/dev/null | grep -q Inode:"
 check "muos-grow-p3 calls resizepart" has /usr/libexec/muos-grow-p3 'command -v resizepart'
+# T3 round 2: muxtask execvp()s each task script ("The task did not
+# complete" for a script without the executable bit)
+# shellcheck disable=SC2329 # called through check()
+tasks_exec() {
+    local t=/opt/muos/share/task d bad
+    bad=$( { echo "$t"; debugfs -R "ls -p $t" "$img" 2>/dev/null | awk -F/ '$3 ~ /^040/ && $6 != "." && $6 != ".." { print "'"$t"'/" $6 }'; } |
+        while read -r d; do
+            debugfs -R "ls -p \"$d\"" "$img" 2>/dev/null | awk -F/ -v d="$d" '$3 ~ /^100/ && $6 ~ /\.sh$/ && $3 !~ /7..$/ { print d "/" $6 }'
+        done)
+    [ -z "$bad" ] || { printf '%s\n' "$bad" >&2; return 1; }
+}
+check "task scripts executable" tasks_exec
 exit $fail
