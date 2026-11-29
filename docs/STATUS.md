@@ -169,11 +169,11 @@ Round 2 (m16c, 12 items, answered 2026-11-29) done. **Fix list for the
 next session (start here, in this order):**
 1. Freeze: BOOKS → t2-book.txt opened in mReader but the console froze
    (only R2+L2+Start rebooted). Find why mReader takes no input / exits.
-2. Pyxel game froze the console (R2+L2+Start). After that reboot the
-   Wi-Fi dongle did not reconnect until replugged: check the boot-time
-   USB Wi-Fi bring-up after a hard reboot.
-3. Close-game hotkey: R2+Select+B did not close the (Pyxel/external)
-   game; make Fn+Start close it too, as on the other systems.
+2. Wi-Fi: after a hard reboot (R2+L2+Start, used because the Pyxel game
+   could not be closed) the dongle did not reconnect until replugged:
+   check the boot-time USB Wi-Fi bring-up after a hard reboot.
+3. Pyxel: PYXEL → megaball.pyxapp plays fine, but R2+Select+B does not
+   close it; make Fn+Start close it too, as on the other systems.
 4. Applications → RetroArch: first launch looked like missing assets
    and no input (killed with Fn+Start); second launch fine but A/B are
    swapped (check X/Y too). Fix the first-run assets and the pad map.
@@ -184,15 +184,16 @@ next session (start here, in this order):**
 7. Core Management: almost every core shows "Update" (Karashi installed
    and shows Installed). Check whether ours are older than upstream's
    or the version compare is wrong.
-8. Doom: no core assigned and none offered; assign/ship the PrBoom core
+8. DOOM → Freedoom → Freedoom.doom: no core assigned and none offered; assign/ship the PrBoom core
    (upstream's assignment).
 9. NES with shader + filter: smooth video but crackling audio during
    normal gameplay (T2 measured on a pause screen). Re-measure in play
    with audio underruns; lower the cost or drop the pair's default.
 10. Screenshot effect (X+L2+R2): change to a quick "photo" — screen
     goes black, then a fast fade back to the game.
-Items 1, 2, 9, 12 (credits, music, screenshot works, …) OK; OpenBOR
-(.pak) postponed (no game yet). `muos.local` fails in the user's Zen
+Round 2 items OK: 1 credits with music, 2 global music, 3 screenshot
+saved, 9 PPSSPP/ScummVM apps (Fn+Start exits), 12 Extras tasks listed;
+8 OpenBOR (.pak) postponed (no game yet). `muos.local` fails in the user's Zen
 browser (Firefox-based; known issue). After the fixes: new image →
 T3 round 3 (only the items above) → v1.1.3 candidate.
 
