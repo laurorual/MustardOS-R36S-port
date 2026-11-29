@@ -1,0 +1,50 @@
+From: muOS R35S port
+Subject: [PATCH] 0006-shader-gpu-floor
+
+SPDX-License-Identifier: GPL-3.0
+---
+--- a/frontend/retro/video/colour.c
++++ b/frontend/retro/video/colour.c
+@@ -6,6 +6,7 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <sys/stat.h>
++#include <unistd.h>
+ #include <GLES2/gl2.h>
+ #include <common/config/config.h>
+ #include <common/display/language.h>
+@@ -1357,6 +1358,18 @@
+     shader_params_store_session();
+ }
+ 
++// muOS R35S port (T3 round 2): a colour shader at 640x480 needs the Mali's
++// top OPP under schedutil (400 MHz: 17.8 ms frames on NES, the audio queue
++// ran dry); the port's helper raises the GPU floor while one is live.
++static void shader_gpu_floor_sync(const int on) {
++    static int last = -1;
++    if (on == last) return;
++    last = on;
++    if (access("/usr/libexec/muos-shader-floor", X_OK) != 0) return;
++    if (system(on ? "/usr/libexec/muos-shader-floor on &" : "/usr/libexec/muos-shader-floor off &") != 0)
++        LOG_WARN(mux_module, "Colour: shader GPU floor helper failed");
++}
++
+ static void ensure_shader_program(void) {
+     const int index = preset_effects_enabled() ? session_settings.colour_shader : 0;
+     if (index == shader_loaded_index) return;
+@@ -1740,6 +1753,7 @@
+     shader_contract_preparation_copy = 0;
+     const int area_scale = area_scale_needed(tex, src_rect, dest_rect, request_area_scale);
+     if (!colour_pass_needed() && !area_scale) {
++        shader_gpu_floor_sync(0);
+         SDL_RenderCopy(renderer, tex, src_rect, dest_rect);
+         shader_contract_render_operations = 1;
+         shader_contract_pixels =
+@@ -1763,6 +1777,7 @@
+ 
+     ensure_shader_program();
+     const int use_shader = shader_prog != 0;
++    shader_gpu_floor_sync(use_shader);
+ 
+     SDL_Texture *prev_target = SDL_GetRenderTarget(renderer);
+     SDL_Texture *gl_src = tex;

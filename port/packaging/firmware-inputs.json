@@ -5328,7 +5328,7 @@
    "path": "/opt/muos/frontend/muxretro",
    "type": "file",
    "mode": "755",
-   "sha256": "f3f4c5edb3904ffe5880364ae64bb3ae529fa32807a2a956d2f9288502f64570",
+   "sha256": "9aee2808ad0a0a11824f5153fd019ef8e60616acedefa6e6feced79dc8e88a9a",
    "origin": "build/m3d/muxretro/release/opt/muos/frontend/muxretro"
   },
   {

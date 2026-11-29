@@ -191,9 +191,13 @@ on the bench by install-rootfs, T2 each; in the next image):
 8. Doom: upstream's form is a folder `NAME.doom` holding the WADs
    (muxplore lists it as one game); the bench had `Freedoom/` (my M17
    test layout). Renamed: DOOM lists "Freedoom", A starts it.
-9. NES crt-dreams + warm_tone in play: 17.6 ms mean frame (57 fps), 8 %
-   of frames 18.5–25 ms, audio queue ~14 ms vs 34 ms low water (the
-   crackle). In progress.
+9. NES crt-dreams + warm_tone in play: the shader (the filter costs
+   nothing) under schedutil left the Mali at 400 MHz: 17.8 ms frames (57
+   fps), audio queue ~14 ms vs 34 ms low water (the crackle). muxretro
+   patch 0006 + `muos-shader-floor`: GPU floor at the top OPP while a
+   colour shader is live (muos-boost keeps it, the frontend drops it after
+   the content). T2: 16.70 ms, audio queue 38 ms, floor back to 400 MHz
+   in the menu. Release muxretro re-pinned.
 10. Screenshot: black at once, ~0.3 s fade back.
 Round 2 OK: 1 credits with music, 2 global music, 3 screenshot saved, 9
 PPSSPP/ScummVM apps, 12 Extras tasks; 8 OpenBOR postponed. `muos.local`

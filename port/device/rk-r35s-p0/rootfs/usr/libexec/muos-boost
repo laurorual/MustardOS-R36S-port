@@ -40,7 +40,8 @@ if mkdir "$run/boost.lock" 2>/dev/null; then
         # performance profile when that came in meanwhile.
         cat "$run/boost.min" > "$cpu/scaling_min_freq"
         if ! active; then
-            [ ! -s "$run/boost.gpumin" ] || cat "$run/boost.gpumin" > "$gpu/min_freq" 2>/dev/null
+            # a live colour shader keeps the GPU at its top OPP (muos-shader-floor)
+            [ -e "$run/shader.gpufloor" ] || [ ! -s "$run/boost.gpumin" ] || cat "$run/boost.gpumin" > "$gpu/min_freq" 2>/dev/null
             idle 0
         fi
         rm -rf "$run/boost.lock"
