@@ -4,6 +4,50 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
+## M14–M17 (+ M18 started) — P1 upstream parity, first checkpoint (2026-11-28, m16b on the bench; T3 pending)
+
+Decisions 54–56: P1 parity with MustardOS 2606.0; large content on p3;
+Core Management with upstream's signed cores. One T3 round for all
+(STATUS "T3 queue").
+
+- M14 (8e59c7a): upstream hotkeys (`muos-osf`: safe restart/shutdown,
+  force quit, overlay toggle; T2 `t2-osf.sh` 7/7); a dead muhotkey is
+  restarted; Restore Tasks (PortMaster, standalone configs); music,
+  credits media, Pickles shaders/filters/overlays (`t2-pickles-shaders.sh`:
+  26 shaders and 10 filters at 60 fps on NES); `mucredits`, `muxterm` +
+  Frotz/Terminal cores (`build-dfrotz.sh`); blueMSX data with C-BIOS
+  (MSX smoke 60 fps); Direct Link hidden (FunctionFS, a second console).
+- M15 (08d82c7, e1480fa, 96b9389, 68546b5): web services through
+  upstream's unmodified service.sh (Dashboard, Local DNS, ttyd official
+  binary, Syncthing downloaded to p3); `muos-kmsgrab` (KMS plane grab)
+  gives Remote View (`mufbset -g`) and in-game screenshots; USB storage
+  (`/mnt/usb`), USB audio switch (udev), USB Ethernet (`ether`), the
+  Storage screen with upstream's SD1/SD2 rule (`S90 rebind`, loop-card
+  T2), migrate/sync/purge (rsync in the image), `prepare.sh` (system
+  card refused). The OTG hub draws too much on the console: single-port
+  T2 (`t2-usb-single-port.sh`).
+- M16 (74bc0e8, 68546b5, 4c1f160): 30 cores (default-visible systems +
+  fantasy consoles + alternatives; Nestopia 58 fps and Mesen crash: not
+  shipped); engine data seeded (PrBoom, ECWolf, Cave Story); Core
+  Management downloads upstream's cores into p3 (`muos-cores` merges the
+  folders; port `archive/core.sh`; `muverify`); config/extra URLs.
+- M17 (a83140b, 43536e2, f36b006): Wasabi (`build-wasabi.sh`, upstream's
+  static FFmpeg 9 and chiptune libraries); `muos-extra` (upstream folders
+  from MustardOS/internal at the pin, verified per git blob, 8 parallel
+  downloads): vTree Gold, 2048 Plus (+ libtheora, `libmali.so` link).
+- M18 started (e87250c, 055c046, 658bece): RetroArch v1.21.0 from source
+  (`build-retroarch.sh`, MustardOS patches 001/002 redone), its data via
+  muos-extra, Applications → RetroArch, the lr-* runtime, the RetroArch
+  tasks. Not yet on the bench image.
+- Image `test128-m16b` (raw `66027258…`, p2 `a00f50ff…`): trial-root
+  T2 `t2-m16.sh` 13/13, written to the test128 p2 (p2-previous kept).
+  p2 free 98 MB.
+- Found on the way: `cp -R -n DIR/.` copies nothing in busybox; S91 runs
+  before /mnt/mmc is p3 for some writes (use /userdata); locale changes
+  `sort -z` order (`build-image.sh` runs LC_ALL=C); upstream's
+  ext-openbor.sh removes /userdata (p3 here): upstream launchers are
+  never run as they are.
+
 ## M13 — First Boot and the games card format (done 2026-11-28, v1.1.2; m13e is recovery)
 
 Decisions 50–53. A fresh public card starts in the pin's muxinstall
