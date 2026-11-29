@@ -298,6 +298,29 @@ launch_content() {
         export JAVA_HOME=/opt/muos/share/emulator/zulu PATH="/opt/muos/share/emulator/zulu/bin:$PATH" FREEJ2ME_NO_AUTOPAUSE=1
         find /userdata/MUOS/pickles/sram/freej2me/freej2me/config -type f -name game.conf -exec rm -f {} + 2>/dev/null ;;
     esac
+    # M17: upstream's content rules for Doom, Wolfenstein 3D and RPG Maker
+    # (mu-prboom.sh, mu-ecwolf.sh: doom/wolf-provision.sh stage the
+    # folder's game files and give the file to run; mu-easyrpg.sh: a .zip
+    # runs as it is, else NAME.cfg names the game file in NAME/ or .NAME/.
+    # Upstream also removes FILE.zip.save first: not here, it may hold saves)
+    case $core in
+        prboom_libretro.so | ecwolf_libretro.so)
+            p=doom; [ "$core" = prboom_libretro.so ] || p=wolf
+            lg=/mnt/mmc/MUOS/log/${core%_libretro.so}.log
+            mkdir -p "${lg%/*}"
+            if ! c=$("/opt/muos/script/launch/$p-provision.sh" "${content%/*}" "$name" "$lg" 2>&1); then
+                say "$p-provision: $c"; return 1
+            fi
+            content=$c ;;
+        easyrpg_libretro.so)
+            case $content in
+                *.zip) ;;
+                *)
+                    sub=$name; [ ! -d "${content%/*}/.$name" ] || sub=.$name
+                    content="${content%/*}/$sub/$(sed 's/[[:space:]]*$//' "$content.cfg" 2>/dev/null)"
+                    say "easyrpg content $content" ;;
+            esac ;;
+    esac
     if [ "$core" = nxengine_libretro.so ]; then
         content=/mnt/mmc/MUOS/bios/nxengine/Doukutsu.exe
         [ -f "$content" ] || { say "no Cave Story data in MUOS/bios/nxengine"; return 1; }

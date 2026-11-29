@@ -96,3 +96,8 @@ c0afc0d807ba9be926c9786d2a717699c058adb69ef6eb9f3ba6f0b96bbaf9b2  device/rk-g350
 38ba62e3b87b135e51617f13f9c6598978b9a13b2eaff05df6a6413d4e766465  script/launch/ext-mreader.sh
 d3dc3d39eb5cce3ca3d33612b5abed0e59a5e1001bb001059740cea4797cc3ef  script/launch/ext-crisp.sh
 b4ddd641b43a5dd00c2cd6853f1d3ffd3945d136a00136ea3041ea72a47fa046  script/launch/ext-xroar.sh
+# M17: upstream's Doom and Wolfenstein content provisioning (mu-prboom.sh,
+# mu-ecwolf.sh: a NAME.doom / NAME.wolf runner or the folder's WADs/data;
+# muos-frontend calls them before muxretro)
+d1b9cad1debbdcabe1a4ba9432f96c7bf44e1efe149e17c7ffcab80904d5ece5  script/launch/doom-provision.sh
+c6d5f1ed517a07cd7c8d3b63d002c2a0d5b6b17694e9c820140a0e71b404a688  script/launch/wolf-provision.sh
