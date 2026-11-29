@@ -67,6 +67,15 @@ sed -i 's/elif \[ "$FORCE" -eq 1 \] && \[ "$BOARD_NAME" != rk-g350-v \]; then/el
 grep -qF '[ "$BOARD_NAME" != rk-r35s-p0 ]; then' "$d/bright-muos.sh"
 # The WirePlumber rules S80pipewire installs at start: the port's copy
 # (state.restore-props off for the sink, M3d step 3) over the pinned one.
+# T3 round 2 (RetroArch A/B swapped): the pinned RetroArch device map is
+# upstream's (A = button 0); muinput's R35S profile puts A on BTN_EAST,
+# which RetroArch's udev driver numbers 1 (BTN_SOUTH = B is 0). X/Y match.
+# CONFIGURE_RETROARCH builds the muOS-Keys autoconfig from this file.
+rad=$1/opt/muos/device/control/retroarch.device.cfg
+grep -qx 'input_player1_a_btn = "0"' "$rad"
+grep -qx 'input_player1_b_btn = "1"' "$rad"
+sed -i -e 's/^input_player1_a_btn = "0"$/input_player1_a_btn = "1"/' \
+    -e 's/^input_player1_b_btn = "1"$/input_player1_b_btn = "0"/' "$rad"
 cp /port/device/rk-r35s-p0/core-wireplumber.conf "$1/opt/muos/device/control/wireplumber.conf"
 chmod 0644 "$1/opt/muos/device/control/wireplumber.conf"
 # Hold-to-repeat (M3e): upstream's volume.json/bright.json set handle_hold
