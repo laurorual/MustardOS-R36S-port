@@ -164,30 +164,37 @@ power-cut recovery. Full list per milestone in milestones.md.
 
 ## T3 queue
 
-Round 1 (m16b, 2026-11-28) done: results and fixes in milestones.md
-(M14–M17). Round 2 on m16c (pt-BR paths):
-1. Informações → Apoiadores e créditos: rola **com música**.
-2. Configurações → Personalização → Música de fundo → Global: toca no
-   menu.
-3. Explorar conteúdo → NES → um jogo: X+L2+R2 escurece a tela de leve
-   por um instante (a foto); Informações → Capturas de tela mostra-a.
-4. Configurações → Núcleos (Gerenciar núcleos): armgba, gpSP, mGBA e
-   Stella aparecem como instalados; baixar outro e ele vira instalado.
-5. Pendrive sozinho na porta (dongle fora): monta em /mnt/usb (Explorar
-   conteúdo mostra o USB; ou Tarefas → Armazenamento → Montar); dongle de
-   volta sem reiniciar (o agente lê `/run/muos/usb.log`).
-6. Explorar conteúdo → BOOKS → t2-book.txt abre no mReader (direcional
-   rola, B volta); Ferramentas → Extras tem Instalar mReader/XRoar/Crisp
-   Game Lib/OpenBOR.
-7. Aplicativos → RetroArch abre (menu Ozone), e um jogo NES com o núcleo
-   lr-fceumm (Opções de conteúdo → Núcleo → RetroArch) roda; sair.
-8. Se tiver um jogo OpenBOR (.pak) em ROMS/OPENBOR: abre e salva.
-User answers (2026-11-29): the shader + filter slowdown was felt (no
-counter; T2 60.0 fps average, 1 hitch per 20 s: look at frame pacing
-and input latency with the pair, and at the moment of switching in the
-menu); `muos.local` failed on the user's client but the IP works
-(known issue added); Restore PortMaster showed an error in round 1:
-read its log after the T3 (`/opt/muos/log`, the task's output).
+Round 1 (m16b) done: results and fixes in milestones.md (M14–M17).
+Round 2 (m16c, 12 items, answered 2026-11-29) done. **Fix list for the
+next session (start here, in this order):**
+1. Freeze: BOOKS → t2-book.txt opened in mReader but the console froze
+   (only R2+L2+Start rebooted). Find why mReader takes no input / exits.
+2. Pyxel game froze the console (R2+L2+Start). After that reboot the
+   Wi-Fi dongle did not reconnect until replugged: check the boot-time
+   USB Wi-Fi bring-up after a hard reboot.
+3. Close-game hotkey: R2+Select+B did not close the (Pyxel/external)
+   game; make Fn+Start close it too, as on the other systems.
+4. Applications → RetroArch: first launch looked like missing assets
+   and no input (killed with Fn+Start); second launch fine but A/B are
+   swapped (check X/Y too). Fix the first-run assets and the pad map.
+5. USB storage: Tasks → Storage → Mount external USB still shows "The
+   task did not complete" (read `/run/muos/usb.log` and the task log).
+6. Restore PortMaster (on Wi-Fi) shows "The task did not complete":
+   read its log in `/opt/muos/log`.
+7. Core Management: almost every core shows "Update" (Karashi installed
+   and shows Installed). Check whether ours are older than upstream's
+   or the version compare is wrong.
+8. Doom: no core assigned and none offered; assign/ship the PrBoom core
+   (upstream's assignment).
+9. NES with shader + filter: smooth video but crackling audio during
+   normal gameplay (T2 measured on a pause screen). Re-measure in play
+   with audio underruns; lower the cost or drop the pair's default.
+10. Screenshot effect (X+L2+R2): change to a quick "photo" — screen
+    goes black, then a fast fade back to the game.
+Items 1, 2, 9, 12 (credits, music, screenshot works, …) OK; OpenBOR
+(.pak) postponed (no game yet). `muos.local` fails in the user's Zen
+browser (Firefox-based; known issue). After the fixes: new image →
+T3 round 3 (only the items above) → v1.1.3 candidate.
 
 ## Current milestone: M14–M18 — P1 upstream parity, checkpoint 2
 
@@ -208,5 +215,5 @@ and ScummVM. EasyRPG and Zelda Classic cores come from Core
 Management (upstream's builds), as the other "extra" systems.
 
 Remaining P1: Bluetooth (decision above), Direct Link (hidden, needs a
-second console). Next: T3 round 2 → fixes → a new image → the v1.1.3
+second console). Next: the round 2 fix list (T3 queue) → a new image → the v1.1.3
 public candidate (the user's call to publish), then P2.
