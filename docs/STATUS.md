@@ -182,8 +182,12 @@ Round 1 (m16b, 2026-11-28) done: results and fixes in milestones.md
 7. Aplicativos → RetroArch abre (menu Ozone), e um jogo NES com o núcleo
    lr-fceumm (Opções de conteúdo → Núcleo → RetroArch) roda; sair.
 8. Se tiver um jogo OpenBOR (.pak) em ROMS/OPENBOR: abre e salva.
-Open questions to the user: the shader + filter slowdown (T2 60.0 fps);
-which client failed `muos.local` (a Linux PC resolves it).
+User answers (2026-11-29): the shader + filter slowdown was felt (no
+counter; T2 60.0 fps average, 1 hitch per 20 s: look at frame pacing
+and input latency with the pair, and at the moment of switching in the
+menu); `muos.local` failed on the user's client but the IP works
+(known issue added); Restore PortMaster showed an error in round 1:
+read its log after the T3 (`/opt/muos/log`, the task's output).
 
 ## Current milestone: M14–M18 — P1 upstream parity, checkpoint 2
 

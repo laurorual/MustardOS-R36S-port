@@ -84,6 +84,10 @@ MustardOS team.
   ends.
 - Menus not yet tested on this port: Direct Link, Proxy Settings, static
   IP addresses.
+- **Web Dashboard:** `http://muos.local` needs a computer or phone that
+  resolves `.local` names (mDNS: Linux, macOS, recent Windows; most
+  Android browsers do not). Otherwise open `http://` plus the console's
+  address (Connectivity → Wi-Fi shows it).
 - Updating through Wi-Fi or the Task Toolkit replaces the system
   partition and the kernel; a new boot loader (rare) needs a full reflash.
 - **On v1.1.0 only:** its automatic updater runs in the background with
