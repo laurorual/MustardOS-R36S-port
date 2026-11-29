@@ -22,16 +22,17 @@ P3 extra standalone emulators).
 
 ## Device and bench
 
-- **Bench (2026-11-29, M14–M18 checkpoint 4):** **test128 in slot 1**,
-  p2 = `test128-m17b` (trial-root T2: `t2-m16.sh` 13/13, `t2-t3r2.sh`
-  18/18, `t2-t3r3.sh` 5/5; written by write-p2; p2-previous = m17a in
-  `MUOS/trial`), kernel `Image-ee0f169774b0` (patch 0012) promoted to
+- **Bench (2026-11-29, M20):** **test128 in slot 1**, p2 =
+  `test128-m20c` (trial-root T2: `t2-m20.sh` 21/21, `t2-m16.sh` 13/13,
+  `t2-t3r2.sh` 18/18, `t2-t3r3.sh` 5/5; written by write-p2 2026-11-29;
+  p2-previous = m17b in `MUOS/trial`), kernel `Image-ee0f169774b0` (patch 0012) promoted to
   main by `muos-boot-sync`. p3 as before plus Extras (vTree Gold, 2048
   Plus, RetroArch data, mReader, XRoar, Crisp, OpenBOR), Pyxel 3.0.5 in
   `MUOS/port/pyxel`, armgba/gpSP/mGBA/Stella from Core Management,
   background music, T2 content in ROMS/{MEDIA,BOOKS,OPENBOR,COCO,PYXEL},
   `ROMS/DOOM/Freedoom.doom/`, Dashboard and Local DNS on. Battery
-  capacity: Auto (2500 mAh, nothing learned yet). original32 (out) holds
+  capacity: Auto, learned 2434 mAh (full charge 2026-11-29). Bluetooth
+  pairings store `MUOS/port/bluetooth` (ext4 p3). original32 (out) holds
   the public v1.1.2 candidate 2. Wi-Fi dongle 0bda:c820 in the only
   USB-C port (a hub or an LED keyboard browns it out; USB tests swap one
   device at a time).
@@ -61,15 +62,15 @@ card, bootloader included (procedures.md).
 | Image | Content | State |
 |---|---|---|
 | **`dist/firmware/test128-m17a.img.zst`** (raw `96f280f7…`, p2 `1302067d…`, `build/m3a/test128-m17a.p2.img`) | M14–M18 checkpoint 3 (T3 round 2 fixes) | **recovery since 2026-11-29** (T3 round 3 ok except the USB mount; m13e retired); p2-previous on test128 |
-| `dist/firmware/test128-m17b.img.zst` (raw `dddd6737…`, p2 `f4c7be81…`, `build/m3a/test128-m17b.p2.img`) | round 3 fixes + battery capacity per unit (kernel 0012) | on the test128 p2 since 2026-11-29; trial-root T2 ok; T3 round 4 pending |
-| `dist/firmware/MustardOS-R36S-port-v1.2.0.*` (raw `b72c1c26…`, p2 `8a62b735…`) | v1.2.0 public candidate (the m17b rootfs, kernel 0012), 48 checks, `t1-fresh-p3` PASS | T3 and publication pending (no source zips yet: `make-source-bundle.sh` when the user decides) |
+| `dist/firmware/test128-m17b.img.zst` (raw `dddd6737…`, p2 `f4c7be81…`, `build/m3a/test128-m17b.p2.img`) | round 3 fixes + battery capacity per unit (kernel 0012) | T3 round 4 ok but item 4 (fixed in M20); p2-previous on test128 |
+| `dist/firmware/test128-m20c.img.zst` (raw `e652e245…`, p2 `a6dc3dfe…`, `build/m3a/test128-m20c.p2.img`) | M20, v1.1.3 parity | on the test128 p2 since 2026-11-29; trial-root T2 ok; T3 round 5 pending (then recovery and the public v1.1.3) |
 | (v1.1.2 public, m13e) | on GitHub (release, latest; raw `166bccec…`, p2 `87992779…`); local files and m13e retired 2026-11-29 | T3 ok 2026-11-28 |
 | (v1.1.1 public, m12f) | on GitHub (release); local files and m12f retired | T3 ok 2026-11-27 |
 | (v1.1.0, v1.0.0, v1.0.0-rc2 public) | on GitHub; local files retired | T3 ok 2026-11-25/26 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 
 5/5 versions in `storage-retention.json` (M2, p4test, m17a, m17b,
-v1.2.0-public; m13e, v1.1.2-public, m16a–m16c and earlier retired).
+m20c; v1.2.0-public, m20a, m20b, m13e and earlier retired).
 `build/release`: notes and publish scripts of v1.1.1/v1.1.2 (templates).
 
 ## What works (T3-confirmed)
@@ -170,7 +171,7 @@ milestones.md (M14–M17 and M20 entries). Round 4 item 5: the gauge
 learned 2434 mAh on the full charge with the console on (2026-11-29
 17:04); the user confirms the row shows it (round 5, 1).
 
-**Round 5 (test128-m20b, to send after write-p2; ≤ 12 items):**
+**Round 5 (test128-m20c, sent 2026-11-29; ≤ 12 items):**
 1. Configuração → Energia → Capacidade da bateria: the cursor reaches
    it as the last row (where it is drawn); it shows about 2434 mAh.
 2. Dongle in: Configuração → Conectividade → Bluetooth → Buscar
@@ -252,8 +253,10 @@ SSH had pinned every game to CPU3). PSP God of War 15.4 swaps/s (M19
 baseline 15.3). Item 9: what needs no account or second console is
 covered by the suites; Netplay/RetroAchievements/screensavers/passcode
 go to round 5 (optional row) or wait for a second console (Direct Link,
-Netplay). Item 10: write-p2 of m20b, then round 5, then the public
-v1.1.3 image. Decision 67 (p2 may grow): not needed (~100 MB free).
+Netplay). Item 10: m20c written to p2 (write-p2, then t2-m20 20/21:
+all but the trial-root check); round 5 sent; after it: recovery
+promotion, the public v1.1.3 image, source zips and release notes when
+the user decides. Decision 67 (p2 may grow): not needed (~100 MB free).
 
 **M19 (P2, started 2026-11-29, paused for M20):** dArkOSen 5.10 (DavOS-5.10) built
 (`build-kernel-510.sh`), boots as a trial kernel on the bench with the
