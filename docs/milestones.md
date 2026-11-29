@@ -4,6 +4,54 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
+## M20 — v1.1.3: upstream parity completed (2026-11-29, in progress)
+
+Decisions 57–67 (STATUS "Current milestone" has the item list).
+
+- Round 4 (m17b, 2026-11-29): pendrive (also auto-mounts on plug), input
+  tester sticks, Doom sticks, battery % across reboots, Wi-Fi ok; Battery
+  Capacity drawn last but navigated third (frontend 0014: the INIT order)
+  → fixed; the learned capacity (item 5) runs on the charger.
+- Core Management: bundled cores carry their pin's commit date
+  (`core-pin-dates.py` → muos-cores "pinned"; frontend 0015 shows
+  "update" only for a remote build made after it); 7 more superseded
+  upstream builds (hatari, np2kai, melonds, tic80, snes9x2005_plus,
+  yabasanshiro, scummvm). T2: no image core on "update".
+- Updates (decision 64): 13 cores to their HEAD (bluemsx, chailove, fbneo,
+  fceumm, gambatte, gearcoleco, gearsystem, hatari, mame2003_plus,
+  mupen64plus_next, pce_fast, pcsx_rearmed, tic80); `t2-core-update.sh`
+  (muxretro CPU at 60 Hz, new vs old): NES 60/67 %, GB 43/40, GG 50/61,
+  PCE 54/52, MSX 37/37, PSX (CTR) 56–60/61–62 (a first 70/34 was the
+  old run on another scene). RetroArch v1.22.2 (patches 001/002 redone).
+  Language pack 2026-11-27 + Hebrew/Maltese from internal (untranslated
+  skeletons upstream too). Kept: flycast2022, the PPSSPP core/2021,
+  yabasanshiro, puae2021, Flycast 2.7 (performance pins).
+- The final comparison found more than STATUS listed: the Danger screen's
+  kernel/storage/core settings were never applied (muos-danger, upstream's
+  defaults seeded: deadline, read-ahead 4096, swappiness 8, dirty 16/4…;
+  live T2 ok), the USB Function row did nothing (ADB/MTP: adbd, umtprd,
+  upstream usb_gadget.sh), Community News' index is 404 upstream (2612
+  removes the screen).
+- New: swap.sh (zram lzo; swap file on p3, a loop device on exFAT/FAT32),
+  idle.sh (idle_inhibit 2 on the charger, T2), irq.sh (23 IRQs spread,
+  T2), checkmsd, joycal (+ evdev-joystick), mulookup/muxmessage/muremap,
+  Toggle Ethernet (the port's: switches the shown interface) and
+  Bluetooth Report tasks; hardware-less rows dimmed "Unavailable"
+  (frontend 0005/0009: HDMI, RGB, colour temperature, lid, rumble
+  strength); Direct Link shown (0001) with usb_f_fs.ko
+  (`build-boot.sh extra-modules`: only kernel/configs.o differs in the
+  Image, which stays) and S09directlink.
+- Bluetooth: bluez 5.79 (+ tools, audio/HID/HOG plugins), SBC, PipeWire
+  bluez5, S75bluetooth.sh (bluetoothd from boot, udev hotplug for the
+  dongle's resets, pairings on p3: a folder on ext4, an ext4 image
+  otherwise), rtl_bt firmware; hardware-findings "Bluetooth on the
+  RTL8821CU dongle" (2022+ firmware times out, the 2020 one shipped).
+- armhf userland (decision 61): build-armhf.sh, /usr/lib32 58 MB;
+  hardware-findings "armhf userland".
+- Image `test128-m20a` (raw `53b0389b…`, p2 `c5173616…`, p2 ~100 MB
+  free): check-rootfs-contract ok; trial-root T2 (`t2-m20.sh`) after the
+  round 4 charge. v1.2.0 candidate retired (to be rebuilt as v1.1.3).
+
 ## M14–M17 (+ M18 started) — P1 upstream parity, first checkpoint (2026-11-28, m16b on the bench; T3 pending)
 
 Decisions 54–56: P1 parity with MustardOS 2606.0; large content on p3;
