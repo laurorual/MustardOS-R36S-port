@@ -665,6 +665,16 @@ The open problems behind each "partial" are in STATUS.
 - The BSP's rtk_btusb (Realtek 4.1.5) is built with CONFIG_BLUEDROID=1:
   it claims the interfaces but registers no hci device (Android stack
   only): blacklisted.
+- Warm reboot: the OTG port keeps VBUS, so the dongle keeps the firmware
+  loaded before and reports "lmp_subver=a99e hci_rev=826c"; the 4.4 btrtl
+  refused it ("unknown IC info", Bluetooth unavailable until a replug).
+  Kernel patch 0013 (mainline 7af3f558a) sends the vendor command 0xfc66
+  (drop firmware): 200 ms later the ROM version (8821/000c) is back and
+  the firmware loads as on a cold boot.
+- USB gadget on the same port: with libcomposite + usb_f_fs loaded and
+  configfs mounted (S77muos-gadget) an ADB gadget binds the UDC
+  (ff300000.usb, state "not attached") while the dongle stays in host
+  mode; Wi-Fi keeps working (dwc2 logs "ep_disable: called in host mode?").
 - `echo 0/1 > /sys/bus/usb/devices/1-1/authorized` re-enumerates the
   dongle but once left Wi-Fi down for good (SSH lost; a replug restored
   it): never reset the dongle that way remotely.

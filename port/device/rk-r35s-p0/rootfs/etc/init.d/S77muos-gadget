@@ -1,0 +1,16 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# M20 (decision 62/66): the USB gadget base the USB function (ADB, MTP) and
+# Direct Link need. Upstream's boards have the gadget code built in and
+# S06mount.sh mounts configfs; here the configfs gadget (libcomposite) and
+# FunctionFS (usb_f_fs) are modules. Before S97 (tweak.sh boot starts the
+# USB function) and S99 (Direct Link). The OTG port stays in host mode
+# while the Wi-Fi dongle is in: a bound gadget waits ("not attached").
+case "${1:-}" in
+start)
+    modprobe libcomposite 2>/dev/null
+    modprobe usb_f_fs 2>/dev/null
+    grep -q ' /sys/kernel/config ' /proc/mounts || mount -t configfs none /sys/kernel/config ;;
+stop) : ;;
+*) echo "Usage: $0 start|stop" >&2; exit 2 ;;
+esac

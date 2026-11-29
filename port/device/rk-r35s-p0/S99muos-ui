@@ -17,6 +17,10 @@ case "${1:-}" in
     [ "$enabled" = 1 ] || { echo 'ui: disabled in /etc/default/muos-ui'; exit 0; }
     [ ! -e /boot/muos-noui ] || { echo 'ui: safe mode (/boot/muos-noui)'; exit 0; }
     running && exit 0
+    # M20: all CPUs for the UI and the games, whoever starts it: a start
+    # from an SSH session inherited dropbear's CPU3 (the Wi-Fi side, M3d)
+    # and every game ran on that one core (Stella at 46 Hz)
+    /usr/libexec/muos-cpu-pin f $$
     /etc/init.d/S96muos-input-ready status || echo 'ui: warning: input not ready'
     # M7: upstream assign.sh rebuilds assign.json from the core manifests
     # on every boot (~3 s before the first paint). Skip it while the

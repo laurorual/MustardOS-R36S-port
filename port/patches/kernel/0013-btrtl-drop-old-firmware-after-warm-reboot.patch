@@ -1,0 +1,78 @@
+From: muOS R35S port
+Subject: btrtl: ask the controller to drop its old firmware (warm reboot)
+
+The RTL8821CU dongle stays powered across a reboot (the OTG port keeps
+VBUS), so the controller still runs the firmware btrtl loaded before and
+reports its patched version (lmp_subver a99e, hci_rev 826c). No table
+entry matches it: btrtl_initialize failed with "unknown IC info", hci0
+stayed unconfigured and Bluetooth was unavailable until the dongle was
+replugged. Backport of mainline's fix (7af3f558a, "Bluetooth: btrtl:
+Ask 8821C to drop old firmware"): send the vendor command 0xfc66, wait,
+read the local version again and match the ROM version, then load the
+firmware as on a cold boot.
+
+--- a/drivers/bluetooth/btrtl.c	2026-11-29 17:08:06.208433310 -0300
+--- a/drivers/bluetooth/btrtl.c	2026-11-29 17:08:06.208433310 -0300
++++ b/drivers/bluetooth/btrtl.c	2026-11-29 17:08:33.192947861 -0300
+@@ -17,6 +17,7 @@
+ 
+ #include <linux/module.h>
+ #include <linux/firmware.h>
++#include <linux/delay.h>
+ #include <asm/unaligned.h>
+ #include <linux/usb.h>
+ 
+@@ -543,6 +544,53 @@
+ 	btrtl_dev->ic_info = btrtl_match_ic(lmp_subver, hci_rev, hci_ver,
+ 					    hdev->bus);
+ 
++	/* After a warm reboot the controller (e.g. 8821C) keeps the firmware
++	 * loaded earlier and reports its patched version, which no entry
++	 * matches: ask it to drop the old firmware (vendor command 0xfc66,
++	 * as mainline's "btrtl: Ask 8821C to drop old firmware") and read the
++	 * version again; a cold-boot ROM version then matches.
++	 */
++	if (!btrtl_dev->ic_info) {
++		u16 opcode = hci_opcode_pack(0x3f, 0x66);
++		u8 *cmd;
++
++		rtl_dev_info(hdev, "rtl: unknown IC info, asking the controller to drop its old firmware\n");
++		skb = bt_skb_alloc(HCI_COMMAND_HDR_SIZE, GFP_KERNEL);
++		if (!skb) {
++			ret = -ENOMEM;
++			goto err_free;
++		}
++		cmd = skb_put(skb, HCI_COMMAND_HDR_SIZE);
++		cmd[0] = opcode & 0xff;
++		cmd[1] = opcode >> 8;
++		cmd[2] = 0;
++		bt_cb(skb)->pkt_type = HCI_COMMAND_PKT;
++		ret = hdev->send(hdev, skb);
++		if (ret < 0) {
++			rtl_dev_err(hdev, "rtl: sending the drop firmware command failed (%d)\n", ret);
++			kfree_skb(skb);
++			goto err_free;
++		}
++		msleep(200);
++
++		skb = btrtl_read_local_version(hdev);
++		if (IS_ERR(skb)) {
++			ret = PTR_ERR(skb);
++			goto err_free;
++		}
++		resp = (struct hci_rp_read_local_version *)skb->data;
++		rtl_dev_info(hdev, "rtl: examining hci_ver=%02x hci_rev=%04x lmp_ver=%02x lmp_subver=%04x\n",
++			     resp->hci_ver, resp->hci_rev,
++			     resp->lmp_ver, resp->lmp_subver);
++		hci_ver = resp->hci_ver;
++		hci_rev = le16_to_cpu(resp->hci_rev);
++		lmp_subver = le16_to_cpu(resp->lmp_subver);
++		kfree_skb(skb);
++
++		btrtl_dev->ic_info = btrtl_match_ic(lmp_subver, hci_rev,
++						    hci_ver, hdev->bus);
++	}
++
+ 	if (!btrtl_dev->ic_info) {
+ 		rtl_dev_err(hdev, "rtl: unknown IC info, lmp subver %04x, hci rev %04x, hci ver %04x",
+ 			    lmp_subver, hci_rev, hci_ver);

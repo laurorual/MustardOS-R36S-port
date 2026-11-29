@@ -21,7 +21,8 @@ in the next release.
 System
 - MustardOS frontend, GPL-3.0: https://github.com/MustardOS/frontend 5e8635b3b485eec9ad2ace141c415fd2df47d8f1
 - MustardOS internal scripts and share data, GPL-3.0: https://github.com/MustardOS/internal 550cc58f9cd3449a17f53ca55efcdc6c473b5a89
-- MustardOS language pack, GPL-3.0: https://github.com/MustardOS/language (release-main-3db301a-20261112-073445)
+- MustardOS language pack, GPL-3.0: https://github.com/MustardOS/language (release-main-21aa844-20261127-111120;
+  Hebrew and Maltese from MustardOS internal)
 - MustardOS themes (MustardOS, C64, Dracula, GB Dark, Orange, mubiOS), sounds, glyphs and the press-kit boot screen
   (the boot logo, with the port's text added below the badge), CC BY-NC 4.0
   (https://muos.dev/press), included with the MustardOS team's permission. Credits: MustardOS theme by
@@ -33,14 +34,21 @@ System
 - Rockchip rkbin boot payloads (DDR init, miniloader, BL31, BL32), rkbin LICENSE: https://github.com/rockchip-linux/rkbin
 - Buildroot 2025.02 root filesystem packages: licences and sources per package (Buildroot legal-info in the source bundle)
 - Mali-G31 r13p0 userspace driver (c) Arm Limited, as published by Hardkernel for the ODROID-GO Advance
-  (rk3326_r13p0_gbm_with_vulkan_and_cl.zip), unmodified; proprietary, no terms were supplied with it
+  (rk3326_r13p0_gbm_with_vulkan_and_cl.zip), unmodified (the aarch64 and the arm32 member); proprietary, no terms
+  were supplied with it
+- armhf (32-bit) libraries in /usr/lib32 for PortMaster ports: a second Buildroot 2025.02 build (glibc, SDL2, PipeWire
+  client, codecs...); licences and sources per package in the source bundle (legal-info)
+- Bluetooth: BlueZ 5.79 (GPL-2.0+, LGPL-2.1+), SBC (LGPL-2.1+); USB function: android-tools adbd (Apache-2.0, BSD),
+  umtprd (GPL-3.0): Buildroot packages, sources in the bundle
+- Bluetooth firmware rtl_bt/rtl8821c_fw.bin (linux-firmware 20200122) and rtl8821c_config.bin (20261019), unmodified,
+  (c) Realtek, redistributable (LICENCE.rtlwifi_firmware.txt)
 - Fonts: Noto Sans SC/TC/JP/KR and Noto Sans, JetBrains Mono (SIL OFL-1.1), M+ (M+ FONT LICENSE), shipped by MustardOS
 - MustardOS background music and credits media (share/media/music, share/media/credits), Pickles shaders,
   colour filters and overlay images: from MustardOS internal, CC BY-NC 4.0 like the themes
 - Wasabi media player (muxmedia, GPL-3.0) with static FFmpeg 9.0.1 (GPLv3 build), libopenmpt 0.8.9 (BSD-3-Clause),
   libgme 0.6.5 (LGPL-2.1), libsidplayfp 3.1.1 (GPL-2.0+), vgmstream r2117 (ISC), OpenSSL 3.5.7 (Apache-2.0);
   sources in the bundle
-- RetroArch v1.21.0, GPL-3.0: https://github.com/libretro/RetroArch baee906ef35b99283f9a1a060a2ce5ac86159b63 + the port's
+- RetroArch v1.22.2, GPL-3.0: https://github.com/libretro/RetroArch 69a4f0ea1e8aaf442ae4858f2e7f2b31a1776576 + the port's
   patches (MustardOS's Ozone scale and menu overlay flag); its data folder is downloaded from MustardOS
 - dfrotz 2.55 (Frotz), GPL-2.0-or-later: https://gitlab.com/DavidGriffith/frotz acf205585a9472d27c07c0fe62da4b8bc89d1ec7
 - ttyd 1.7.7 (web terminal), MIT: https://github.com/tsl0922/ttyd (the official ttyd.aarch64 release binary;

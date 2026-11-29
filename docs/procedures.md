@@ -85,6 +85,16 @@ incrementally; rootfs in `build/m3a/output`, boot chain in `build/m3b`):
    byte (done once in M3b). `kernel` fails if `Module.symvers` changes
    (the modules are pinned inputs). Host tests: `port/scripts/t0-boot.sh`
    (U-Boot logic against mocks, record codec).
+   Modules outside the pinned set (M20): `build-boot.sh extra-modules`
+   builds the `# module:` lines of `m20-kernel-modules.fragment` (new
+   ones like `usb_f_fs.ko`, or pinned ones a kernel patch changes, like
+   `btrtl.ko`) into `build/m20/kmods`; the Image may differ only by its
+   embedded config, so the pinned Image stays. Pin each module with
+   `firmware-inputs.py pin-file`.
+   armhf userland (M20): `port/scripts/build-armhf.sh prepare | source |
+   build | stage` (a second Buildroot, `build/m20/armhf`, ~8 GB); `stage`
+   writes `build/m20/armhf/tree` (`/usr/lib32`, the arm32 libmali,
+   `/etc/ld.so.cache`), pinned with `firmware-inputs.py pin-tree`.
    The idbloader (DDR + miniloader) and the trust image (BL31 + BL32) come
    from the M2 base image; all four payloads are rkbin files.
    `port/scripts/rkbin-trust.sh [IMAGE]` rebuilds the trust image from

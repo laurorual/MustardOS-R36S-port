@@ -46,6 +46,7 @@ adb() {
        echo 1 > $c; /opt/muos/script/mux/tweak.sh > /dev/null 2>&1; sleep 4; pidof adbd > /dev/null; a=$?
        echo "$was" > $c; /opt/muos/script/mux/tweak.sh > /dev/null 2>&1; sleep 2; [ $a = 0 ]'
 }
+desc='gadget base (configfs, libcomposite, usb_f_fs)'; check r 'grep -q " /sys/kernel/config " /proc/mounts && grep -q "^usb_f_fs " /proc/modules'
 desc='USB function ADB starts adbd (FunctionFS)'; check adb
 desc='frontend helpers present'; check r 'for b in mulookup muxmessage muremap; do [ -x /opt/muos/frontend/$b ] || exit 1; done'
 desc='35 languages (Hebrew, Maltese)'; check r '[ "$(ls /opt/muos/share/language/*.json | wc -l)" -ge 35 ] && [ -f "/opt/muos/share/language/Hebrew.json" ]'

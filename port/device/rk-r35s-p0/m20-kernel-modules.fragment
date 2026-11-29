@@ -3,4 +3,7 @@
 # Image and the pinned modules stay as they are (build-boot.sh
 # extra-modules checks both).
 # module: drivers/usb/gadget/function/usb_f_fs.ko
+# M20: btrtl.ko with kernel patch 0013 (drop the old firmware after a warm
+# reboot); replaces the pinned one.
+# module: drivers/bluetooth/btrtl.ko
 CONFIG_USB_CONFIGFS_F_FS=y

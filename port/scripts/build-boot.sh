@@ -13,7 +13,8 @@
 #   build-boot.sh extra-modules  M20: modules the pinned kernel config lacks
 #                              (m20-kernel-modules.fragment, e.g. FunctionFS
 #                              for Direct Link) built in a reflinked copy of
-#                              the m3b kernel output -> build/m20/kmods/; only
+#                              the m3b kernel output -> build/m20/kmods/ (also
+#                              pinned modules a kernel patch changes); only
 #                              the embedded config (kernel/configs.o) may differ
 #                              in the Image (the pinned one stays) and
 #                              Module.symvers may only gain symbols
@@ -168,7 +169,12 @@ extra-modules)
     # The Image embeds its .config (IKCONFIG, /proc/config.gz): it may only
     # differ by that; no other built-in object may be rebuilt
     if ! cmp -s "$x/arch/arm64/boot/Image" "$out/Image"; then
-        built=$(grep -E '^  CC  ' "$m3b/logs/kernel-extra.log" | awk '{print $2}' | grep -v '\.mod\.o$' | sort -u | tr '\n' ' ')
+        # objects of the listed modules (a patched module source) may rebuild
+        # too, and built-in ones the source copy touched if they come out the same
+        mods=$(sed -n 's/^# module: \(.*\)\.ko$/\1.o/p' "$dev/m20-kernel-modules.fragment" | tr '\n' '|')
+        built=$(grep -E '^  CC  ' "$m3b/logs/kernel-extra.log" | awk '{print $2}' | grep -v '\.mod\.o$' |
+            grep -vxE "${mods%|}" | sort -u |
+            while read -r o; do cmp -s "$x/$o" "$m3b/kernel-output/$o" || echo "$o"; done | tr '\n' ' ')
         [ "$built" = "kernel/configs.o " ] || { echo "extra-modules: built-in code rebuilt: $built" >&2; exit 1; }
         echo "extra-modules: Image differs only by the embedded config (not used: the pinned Image stays)"
     fi

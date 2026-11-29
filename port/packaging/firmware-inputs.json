@@ -195,8 +195,8 @@
    "path": "/lib/modules/4.4.189-muos-r35s-p4/kernel/drivers/bluetooth/btrtl.ko",
    "type": "file",
    "mode": "644",
-   "sha256": "627faa931c91f4563b06e1243a36233f207cb6885325ec99dcaa6b9303c606f0",
-   "origin": "build/phase4/probe-modules/lib/modules/4.4.189-muos-r35s-p4/kernel/drivers/bluetooth/btrtl.ko"
+   "sha256": "19b5043f232584fa41a2e02e3a3cb41965d0830dc25ff27c15303d0d39a283c8",
+   "origin": "build/m20/kmods/lib/modules/4.4.189-muos-r35s-p4/kernel/drivers/bluetooth/btrtl.ko"
   },
   {
    "path": "/lib/modules/4.4.189-muos-r35s-p4/kernel/drivers/bluetooth/btusb.ko",
