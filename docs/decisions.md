@@ -187,6 +187,16 @@ overrides an earlier one where they conflict (noted inline).
     MustardOS as PortMaster from its project; the port does not
     redistribute them. A courtesy note to the MustardOS team is
     recommended (decision 34).
+57. (2026-11-29) The M14–M18 release is **v1.1.3**, not v1.2.0 (the
+    candidate is rebuilt under that name).
+58. (2026-11-29) v1.1.3 ships only the emulators upstream 2606.0 has plus
+    the ones the port already added; no new ones. Any of them with a newer
+    version gets updated (performance pins of the heavy systems stay).
+59. (2026-11-29) The user's Wi-Fi dongle (0bda:c820, RTL8821CU) is also
+    Bluetooth: Bluetooth becomes a P1 item on that dongle (no second
+    device, the USB-C port stays as it is).
+60. (2026-11-29) The upstream quit shortcuts of mReader (Select) and Pyxel
+    (R2+Select+B) stay next to Fn+Start.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

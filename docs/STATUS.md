@@ -15,7 +15,7 @@ Phase 5 (own-card firmware). M1–M13 done; **v1.1.2 published
 upstream parity (decision 54), M14–M18 as one checkpoint**: M14–M18 done
 to T2 except Bluetooth and Direct Link (decisions below); T3 rounds 1–3
 done (2026-11-28/29), round 3's fixes and the battery capacity per unit
-in m17b (on the bench); **v1.2.0 public candidate built** (T3 and
+in m17b (on the bench); **public candidate built (as v1.2.0; to be renamed v1.1.3, decision 57)** (T3 and
 publication: the user's call). P2 (M19, kernel measurement) started.
 Plan: roadmap.md (P1 parity with MustardOS 2606.0, P2 GPU/kernel base,
 P3 extra standalone emulators).
@@ -154,20 +154,17 @@ power-cut recovery. Full list per milestone in milestones.md.
 
 ## Decisions for the user
 
-- **v1.2.0:** publish the candidate (`dist/firmware/MustardOS-R36S-port-v1.2.0.*`)
-  after a T3 on original32? Named v1.2.0, not v1.1.3: M14–M18 is a big
-  change (the version rule); renaming is a 15-min rebuild. Then the
-  source zips, notes and publish script.
+- Answered 2026-11-29 (decisions 57–60): the release is **v1.1.3**; only
+  upstream's emulators + the port's own, updated where newer; Bluetooth
+  on the RTL8821CU dongle (it is a combo); the mReader/Pyxel shortcuts
+  stay.
 - Which [emulator-survey.md](emulator-survey.md) items go into P3
   (decision 53, after P2).
-- Bluetooth (the last P1 item besides Direct Link): it needs a USB
-  Bluetooth dongle, which takes the only USB-C port (no Wi-Fi meanwhile,
-  unless a Wi-Fi + Bluetooth combo adapter). Recommendation: leave it for
-  later unless the user has or buys a dongle (RTL8761B-based ones work
-  with mainline btusb); P2 goes on meanwhile.
-- Shortcuts (round 3): the user finds Select (mReader) and R2+Select+B
-  (Pyxel) redundant next to Fn+Start; both are upstream's own, so they
-  stay unless the user wants them gone.
+- 32-bit (armhf) PortMaster ports: upstream's factory reset links an
+  armhf loader from `/lib32`; the port has no 32-bit userland (204
+  armhf-only ports, among them GameMaker/gmloader ones). Adding one is an
+  M-size item and ~60–100 MB of p2/p3: the user's call
+  (upstream-gap.md "Final comparison").
 
 ## T3 queue
 
@@ -207,8 +204,21 @@ mount) failed → fixed in m17b (`/mnt/usb` missing on the read-only root);
 capacity per unit (kernel 0012 `charge_full` writable,
 `muos-battery-capacity` learns from a full charge, Configuration → Power
 → Battery Capacity). v1.2.0 public candidate built from the same rootfs.
-Left: T3 round 4, the user's publish decision (then source zips, notes,
-publish script).
+Left: T3 round 4, then the v1.1.3 items below, a T3 round 5, the
+rebuilt public image as v1.1.3 (source zips, notes, publish script).
+
+**v1.1.3 items (2026-11-29, decisions 57–59 and the final comparison in
+upstream-gap.md):** (1) rename the public candidate to v1.1.3; (2)
+Bluetooth on the RTL8821CU: btusb/btrtl modules, rtl_bt 8821c firmware,
+bluez, upstream's `bt_*.sh` + S75bluetooth, `board/bluetooth=1`, A2DP
+through PipeWire, Bluetooth Report task; (3) Core Management: the 7
+cores with an older upstream build into core-upstream-sha256.txt; (4)
+updates: RetroArch v1.22.2 (patches redone), the 13 cores with new
+commits (fps smoke each), language pack 2026-11-27 + Hebrew/Maltese;
+(5) Swapfile/Zramfile rows (upstream `swap.sh`, zram module) or hide
+them; (6) `idle.sh` (verify the idle-inhibit case first); (7) Toggle
+Ethernet task, `irq.sh`, RetroArch Network Wait, `mulookup`,
+`muxmessage` where cheap.
 
 **M19 (started 2026-11-29):** dArkOSen 5.10 (DavOS-5.10) built
 (`build-kernel-510.sh`), boots as a trial kernel on the bench with the

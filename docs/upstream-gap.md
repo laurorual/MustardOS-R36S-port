@@ -1,4 +1,4 @@
-# Upstream feature gap (2026-11-28)
+# Upstream feature gap (2026-11-28, final comparison 2026-11-29)
 
 What upstream MustardOS has that the port's build (v1.1.2) does not.
 Sources: the pinned upstream (frontend `5e8635b`, internal `550cc58` of
@@ -20,6 +20,52 @@ runtime, tasks); the PPSSPP and ScummVM applications. Open: Bluetooth
 (needs a USB Bluetooth dongle in the single USB-C port), Direct Link
 (needs a second console), Toggle Ethernet task (Ethernet is configured
 on plug). Details per item in milestones.md (M14–M17).
+
+## Final comparison (2026-11-29, m17b vs 2606.0)
+
+2606.0 is still upstream's latest stable (2612 Supernova in progress).
+Method: the m17b p2 (`/opt/muos` scripts, frontend binaries, share,
+device config) against internal/frontend at the pin and upstream's
+`core-manifest.json` / tags on GitHub. Still different:
+
+- **Missing, visible:** Bluetooth (bluez, `bt_*.sh`, S75bluetooth,
+  rtl_bt firmware, `board/bluetooth=0`; kernel has btusb + btrtl 8821C:
+  decision 59); Swapfile/Zramfile rows in Advanced Settings (no
+  `swap.sh`: the rows do nothing); Direct Link (hidden); Hebrew and
+  Maltese menus (in internal's share/language, not in the language pack
+  the port uses); tasks Toggle Ethernet, Bluetooth Report.
+- **Missing, behaviour:** `idle.sh` (idle inhibit: with Idle Display/Sleep
+  on, a standalone that grabs input can dim/sleep mid-game; both off by
+  default; verify); `irq.sh` (IRQ spreading off core 0); `fixdisk.sh`
+  (fsck on "Please run fsck"; the port's S89 has its own checks);
+  `joycal.sh` (stick calibration from `share/conf/joycal.json`);
+  RetroArch Network Wait (`retrowait`); `mulookup` (search by the user's
+  custom names, global.txt), `muxmessage` (progress screens of
+  `log.sh`/`service.sh`), `muremap` (controller-mapping daemon).
+- **32-bit userland:** none in the port (204 armhf-only PortMaster
+  ports); upstream's factory reset links `/lib32/ld-linux-armhf.so.3`;
+  mugl (the 32-bit GL forwarder) is TrimUI-only.
+- **Core Management:** 7 bundled cores (hatari, np2kai, melonds, tic80,
+  snes9x2005_plus, yabasanshiro, scummvm) show "update" although
+  upstream's build is older (core-upstream-sha256.txt lacks them).
+- **Newer than ours:** RetroArch v1.22.2 (ours v1.21.0, as upstream);
+  13 small cores have new commits (bluemsx, chailove, fbneo, fceumm,
+  gambatte, gearcoleco, gearsystem, hatari, mame2003_plus,
+  mupen64plus_next, pce_fast, pcsx_rearmed, tic80); language pack
+  2026-11-27 (ours 2026-11-12). Pinned on purpose: flycast2022, the
+  PPSSPP core/2021 standalone, yabasanshiro, puae2021, Flycast v2.7.
+  Current: PPSSPP 1.20.4, Flycast 2.7, ScummVM 2026.4.0, Pyxel 3.0.5,
+  PortMaster 2026.11.17, mupen64plus 2.6.0.
+- **Never tested on the port** (unchanged from section 2): Netplay,
+  RetroAchievements, cheats, run-ahead, macros/turbo, screensavers,
+  launch splashes, passcode, kiosk, theme downloader, Community News,
+  Proxy/static IP.
+- **n/a or replaced:** HDMI/mudisp, RGB/murgb, rumble, LEDs, colour
+  temperature/S08sunrise, eMMC, lid, D-pad swap, the other devices'
+  scripts, bootlogo, muxcharge/mususpend/musplash/muscreen/muswitch and
+  the init scripts (port equivalents, section 3), Battery Gauge Repair,
+  Enable Wi-Fi (8188eu), Restore RetroArch Overrides (its
+  `ra.config.zip` is not in upstream's share either).
 
 Legend for **Fit**: ok = works on the R35S hardware; low = possible but
 little use; n/a = hardware absent. **Size**: S (a session), M (a
