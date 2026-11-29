@@ -203,6 +203,32 @@ Round 2 OK: 1 credits with music, 2 global music, 3 screenshot saved, 9
 PPSSPP/ScummVM apps, 12 Extras tasks; 8 OpenBOR postponed. `muos.local`
 fails in Firefox-based browsers (known issue).
 
+**Round 3 (next image, pt-BR paths):**
+1. Explorar conteúdo → BOOKS → t2-book.txt: o direcional rola o texto;
+   Select fecha e volta à lista; abra de novo e saia com Fn+Start.
+2. Explorar conteúdo → PYXEL → megaball.pyxapp: Fn+Start fecha e volta à
+   lista (repita com R2+Select+B: também fecha).
+3. Aplicativos → RetroArch logo após ligar o console: ícones no menu, A
+   entra, B volta; sair com Fn+Start.
+4. Explorar conteúdo → NES → Super Mario Bros. 3 com o shader + filtro de
+   antes, jogando de verdade ~1 min: som limpo, sem estalos.
+5. Explorar conteúdo → NES → um jogo, X+L2+R2: a tela apaga de uma vez e
+   volta rápido (efeito "foto"); a captura aparece em Informações →
+   Capturas de tela.
+6. Configurações → Núcleos (Gerenciar núcleos): os núcleos da imagem
+   aparecem como instalados (só hatari, melonDS, np2kai, ScummVM,
+   snes9x2005 plus, TIC-80 e YabaSanshiro ainda como "atualizar").
+7. Explorar conteúdo → DOOM: aparece só "Freedoom" (sem freedoom1); A
+   abre o jogo.
+8. Ferramentas de sistema → Tarefas → Tarefas de restauração → Restaurar
+   PortMaster (com Wi-Fi): termina com "PortMaster restaurado".
+9. Pendrive (dongle fora, pendrive na porta, 15 s): Ferramentas de
+   sistema → Tarefas → Tarefas de armazenamento → Montar armazenamento
+   USB externo: conclui; Explorar conteúdo mostra o USB. Tire o
+   pendrive e recoloque o dongle sem reiniciar.
+10. Wi-Fi: se o dongle não conectar depois de um R2+L2+Start, avise (o
+    log dessa inicialização agora fica guardado).
+
 ## Current milestone: M14–M18 — P1 upstream parity, checkpoint 2
 
 Done to T2 (details per item in milestones.md, M14–M17): hotkeys,
