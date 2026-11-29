@@ -1,0 +1,23 @@
+From: muOS R35S port
+Subject: [PATCH] 0015-core-management-pinned-date
+
+SPDX-License-Identifier: GPL-3.0
+---
+--- a/frontend/module/muxcore.c
++++ b/frontend/module/muxcore.c
+@@ -81,6 +81,15 @@
+     if (!local_sha[0]) return core_state_absent;
+     if (!remote_sha[0] || strcmp(local_sha, remote_sha) == 0) return core_state_current;
+ 
++    /* R35S port (M20, decision 63): a bundled core carries its pin's commit
++       date ("pinned", muos-cores); a remote build without a date or made on
++       or before it is not newer than the image's own build. */
++    char pinned[MAX_BUFFER_SIZE];
++    char built[MAX_BUFFER_SIZE];
++    manifest_field(local_manifest, zip, "pinned", pinned, sizeof(pinned));
++    manifest_field(remote_manifest, zip, "built", built, sizeof(built));
++    if (pinned[0] && (!built[0] || strncmp(built, pinned, 10) <= 0)) return core_state_current;
++
+     return core_state_update;
+ }
+ 

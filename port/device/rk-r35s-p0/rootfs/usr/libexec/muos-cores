@@ -49,12 +49,13 @@ link_view() { # IMG VIEW P3 KIND
 manifest() {
     out=/run/muos/core-manifest.json cache=$p3/.sha256 img_sha=/usr/share/muos-r35s/core-sha256.txt
     up_sha=/usr/share/muos-r35s/core-upstream-sha256.txt
+    pin_date=/usr/share/muos-r35s/core-pin-dates.txt
     touch "$cache" 2>/dev/null
     {
         printf '{'; sep=
         for f in "$view"/*_libretro.so; do
             [ -e "$f" ] || continue
-            n=${f##*/} t=$(readlink "$f") sha=
+            n=${f##*/} t=$(readlink "$f") sha="" pin=""
             case $t in
                 "$p3"/*)
                     k="$n $(stat -c '%s %Y' "$t")"
@@ -66,10 +67,15 @@ manifest() {
                     fi ;;
                 *) # T3 round 2: upstream's build of it, when ours supersedes it
                     sha=$(awk -v n="$n" '$2 == n {print $1; exit}' "$up_sha" 2>/dev/null)
-                    [ -n "$sha" ] || sha=$(awk -v n="$n" '$2 == n {print $1; exit}' "$img_sha" 2>/dev/null) ;;
+                    [ -n "$sha" ] || sha=$(awk -v n="$n" '$2 == n {print $1; exit}' "$img_sha" 2>/dev/null)
+                    # M20 (decision 63): the pin's commit date; muxcore (frontend
+                    # 0015) offers "update" only for a remote build made after it
+                    pin=$(awk -v n="$n" '$1 == n {print $2; exit}' "$pin_date" 2>/dev/null) ;;
             esac
             [ -n "$sha" ] || continue
-            printf '%s"%s.zip":{"core":"%s","sha256":"%s"}' "$sep" "$n" "${n%_libretro.so}" "$sha"; sep=,
+            printf '%s"%s.zip":{"core":"%s","sha256":"%s"' "$sep" "$n" "${n%_libretro.so}" "$sha"
+            [ -n "$pin" ] && printf ',"pinned":"%s"' "$pin"
+            printf '}'; sep=,
         done
         printf '}\n'
     } > "$out.tmp" || return 1

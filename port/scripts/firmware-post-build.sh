@@ -140,6 +140,8 @@ echo "post-build: board/network, info sounds high-passed, coredb governors, leve
 # M16 T3: the image cores' sha256 for Core Management's local manifest
 # (muos-cores writes it; a downloaded upstream build shows as installed)
 (cd "$1/opt/muos/share/core" && sha256sum ./*_libretro.so | sed 's# \./# #') > "$1/usr/share/muos-r35s/core-sha256.txt"
+# M20 (decision 63): each bundled core's pin date (core-pin-dates.py)
+grep -v "^#" /port/packaging/core-pin-dates.txt > "$1/usr/share/muos-r35s/core-pin-dates.txt"
 # M9 (decision 35, LICENSING.md): the Mali userspace ships unmodified, the
 # exact Hardkernel r13p0 binary (sha256 2a067ea3...) instead of the copy the
 # rockchip-mali recipe gave a SONAME with patchelf; programs find it by the

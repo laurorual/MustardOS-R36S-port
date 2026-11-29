@@ -12,6 +12,7 @@
 # M7: the languages come from the pinned upstream language pack
 # (port/packaging/muos-language.txt) instead of internal's share/language,
 # which upstream no longer updates; the port's additions are merged in.
+# M20: plus the "internal NAME" languages of muos-language.txt.
 #   fetch-upstream-share.sh          clone or update the checkout, fetch the
 #                            language pack
 #   fetch-upstream-share.sh verify   tree ids against port/packaging/muos-internal-share.txt
@@ -75,6 +76,14 @@ if missing:
     sys.exit("overlay without a language file: %s" % missing)
 print("languages: %d files" % shipped)
 ' "$zip" "$dst" "$repo/port/packaging/language"
+    # M20 (decision 62): "internal NAME" languages from internal's
+    # share/language at the pinned commit (the pack lacks them)
+    local name
+    for name in $(lang_value internal); do
+        git -C "$repo/build/upstream/internal" show "$rev:share/language/$name.json" > "$dst/$name.json"
+        python3 -I -c 'import json, sys; json.load(open(sys.argv[1]))' "$dst/$name.json"
+        echo "language from internal: $name"
+    done
 }
 case "${1:-fetch}" in
 fetch)

@@ -4,10 +4,15 @@
 # stage replaces share/language with it, merged with the port's
 # additions in port/packaging/language/<Language>.json (same layout:
 # section -> English text -> translation; the port's entries win).
-release release-main-3db301a-20261112-073445
-url https://github.com/MustardOS/language/releases/download/release-main-3db301a-20261112-073445/lang.muxzip
-sha256 30c561e5bd6b6b55b9f573c5f00ef4846cb68d063a0147d40e77196d334d0134
+release release-main-21aa844-20261127-111120
+url https://github.com/MustardOS/language/releases/download/release-main-21aa844-20261127-111120/lang.muxzip
+sha256 8dc61c36b0e2cc9fe038b6dbc77cdc14b410b39947d1e31671334f0991609777
 # M8 (decision 17): every language ships, the CJK ones with their fonts
 # (share/font/internal/<Language>/, Noto Sans SC/TC/JP/KR + M+ for
 # Japanese, ~33 MB on the 1 GiB p2). An "exclude NAME" line here would
 # leave a language out.
+# M20 (decision 62): languages internal's share/language has at the pin and
+# the pack lacks (upstream 2606.0 lists them; untranslated skeletons there
+# too), copied from the sparse internal checkout.
+internal Hebrew
+internal Maltese

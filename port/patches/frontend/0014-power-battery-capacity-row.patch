@@ -81,10 +81,11 @@ SPDX-License-Identifier: GPL-3.0
      if (lv_dropdown_get_selected(ui_dro_battery_power) != battery_original) {
          is_modified++;
          if (!write_text_to_file_atomic(CONF_CONFIG_PATH "settings/power/low_battery", INT, idx_battery)) save_failed++;
-@@ -436,6 +481,23 @@
- 
-     INIT_OPTION_ITEM(-1, power, shutdown, lang.muxpower.sleep.title, "shutdown", sleep_timer, SHUTDOWN_COUNT);
-     INIT_OPTION_ITEM(-1, power, battery, lang.muxpower.low_battery, "battery", NULL, 0);
+@@ -447,6 +492,24 @@
+     INIT_OPTION_ITEM(
+         -1, power, saver_speed, lang.muxpower.saver.speed.title, "saver_speed", (char **) saver_speed, SAVER_SPEED_COUNT
+     );
++    /* R35S port (T3 round 4): last, as POWER_ELEMENTS draws it */
 +    {
 +        int auto_mah = 0;
 +        char *auto_text = read_line_char_from(BAT_CAPACITY_AUTO, 1);
@@ -102,9 +103,9 @@ SPDX-License-Identifier: GPL-3.0
 +        -1, power, bat_capacity, translate_specific(BAT_CAPACITY_LABEL), "battery", bat_capacity_options,
 +        BAT_CAPACITY_COUNT
 +    );
-     INIT_OPTION_ITEM(-1, power, idle_sleep, lang.muxpower.idle.sleep, "idle_sleep", idle_timer, IDLE_COUNT);
-     INIT_OPTION_ITEM(-1, power, idle_display, lang.muxpower.idle.display, "idle_display", idle_timer, IDLE_COUNT);
-     INIT_OPTION_ITEM(-1, power, idle_mute, lang.muxpower.idle.mute, "idle_mute", disabled_enabled, 2);
+ 
+     char *battery_pct = generate_number_string(0, 100, 1, NULL, "%", NULL, 1);
+     apply_theme_list_drop_down(&theme, ui_lbl_battery_power, ui_dro_battery_power, battery_pct);
 --- a/frontend/module/ui/ui_muxshare.h
 +++ b/frontend/module/ui/ui_muxshare.h
 @@ -244,7 +244,17 @@
