@@ -93,7 +93,7 @@ EOF
 bash -c 'source <(sed -n "/^table()/,/^}/p" "$1"); table' _ "$repo/port/scripts/build-cores.sh" |
 while read -r n url commit _; do [ -z "${unshipped[$n]:-}" ] || continue; echo "- $n, ${lic[$n]:-see source}: $url $commit"; done
 cat <<EOF
-  (np2kai with port/patches/cores/np2kai). Data in MUOS/bios: prboom.wad and ecwolf.pk3 (GPL-2.0), the
+  (np2kai and prboom with port/patches/cores/NAME). Data in MUOS/bios: prboom.wad and ecwolf.pk3 (GPL-2.0), the
   Cave Story data (freeware, Studio Pixel), blueMSX's Machines and Databases with C-BIOS 0.23 (BSD-2-Clause,
   http://cbios.sourceforge.net/, licence in each C-BIOS folder; no proprietary machine ROMs).
 - Configuration -> Cores (Core Management) downloads are MustardOS's own (MustardOS/extra releases), not

@@ -1,0 +1,118 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# T3 round 3: the capacity of this unit's battery. R36S units ship with
+# different batteries (2000-4000 mAh) while the port's DTBs say 2500 mAh;
+# the BSP gauge never corrects a wrong capacity (its coulomb counter is
+# capped at it while charging and snapped to it at the end of a charge),
+# so the % ran wrong on other units. Kernel patch 0012 makes
+# charge_full writable (1000-6000 mAh, kept in the PMIC, counter scaled).
+#
+#   muos-battery-capacity apply    set the kernel's capacity from config
+#                                  settings/power/battery_capacity (Configuration
+#                                  -> Power -> Battery Capacity): 0 = Auto (the
+#                                  learned capacity, else the DTB's), else mAh
+#   muos-battery-capacity watch    learn it (S97muos-battery runs this): a
+#                                  charge that starts at <= 25 % by the
+#                                  open-circuit voltage and runs to the end of
+#                                  charge without a gap; the battery current is
+#                                  integrated every 20 s; capacity = charged mAh
+#                                  / (1 - start SOC). Later charges average in.
+#   muos-battery-capacity status   setting, learned, in use, design (mAh)
+#
+# Learned value: p3 MUOS/battery/learned (kept across p2 updates; a new
+# battery: delete it or pick a value). Log: /opt/muos/log/battery-port.log.
+bat=${MUOS_BATTERY_SYSFS:-/sys/class/power_supply/battery}
+ac=${MUOS_AC_SYSFS:-/sys/class/power_supply/ac/online}
+cfg=${MUOS_CONFIG_DIR:-/opt/muos/config}/settings/power/battery_capacity
+store=${MUOS_BATTERY_STORE:-/mnt/mmc/MUOS/battery}
+learned=$store/learned
+auto=${MUOS_RUN_DIR:-/run/muos}/battery-capacity.auto
+interval=${MUOS_CAPACITY_INTERVAL:-20} res=${MUOS_BATTERY_RES_MOHM:-200}
+# The port DTBs' OCV table (mV at 0, 5, ... 100 %)
+ocv_table='3400 3442 3494 3537 3574 3604 3633 3666 3697 3726 3760 3790 3812 3842 3886 3928 3955 3990 4036 4105 4177'
+
+say() { printf '%s capacity: %s\n' "$(cut -d' ' -f1 /proc/uptime)" "$*"; }
+num() { v=$(cat "$1" 2>/dev/null); case "$v" in '' | *[!0-9-]*) echo "${2:-0}" ;; *) echo "$v" ;; esac; }
+design() { d=$(( $(num "$bat/charge_full_design") / 1000 )); [ "$d" -gt 0 ] || d=2500; echo "$d"; }
+setting() { s=$(num "$cfg" 0); [ "$s" -ge 1000 ] && [ "$s" -le 6000 ] || s=0; echo "$s"; }
+learned_mah() { l=$(num "$learned" 0); [ "$l" -ge 1000 ] && [ "$l" -le 6000 ] || l=0; echo "$l"; }
+
+# SOC (%) of an open-circuit voltage (mV) on the table
+ocv_soc() {
+    echo "$ocv_table" | awk -v v="$1" '{
+        if (v <= $1) { print 0; exit } if (v >= $NF) { print 100; exit }
+        for (i = 2; i <= NF; i++) if (v < $i) { printf "%d\n", (i - 2) * 5 + 5 * (v - $(i - 1)) / ($i - $(i - 1)); exit } }'
+}
+
+apply() {
+    a=$(learned_mah); [ "$a" -gt 0 ] || a=$(design)
+    mkdir -p "${auto%/*}" && echo "$a" > "$auto"
+    t=$(setting); [ "$t" -gt 0 ] || t=$a
+    now=$(( $(num "$bat/charge_full") / 1000 ))
+    [ "$now" != "$t" ] || return 0
+    if echo $((t * 1000)) > "$bat/charge_full" 2>/dev/null; then
+        say "set $now -> $t mAh (setting $(setting), learned $(learned_mah))"
+    else
+        say "kernel without a writable charge_full: stays $now mAh"
+        return 1
+    fi
+}
+
+watch() {
+    armed=0 session=0 ocv=0 q=0 last=0 soc0=0 low=0
+    while :; do
+        t=$(cut -d. -f1 /proc/uptime)
+        on=$(num "$ac" 0) i=$(( $(num "$bat/current_now") / 1000 )) v=$(( $(num "$bat/voltage_now") / 1000 ))
+        if [ "$on" != 1 ]; then
+            [ "$session" = 0 ] || say "charge interrupted (unplugged) after $((q / 3600)) mAh"
+            session=0 armed=1 low=0
+            [ "$i" -ge 0 ] || ocv=$(( v - i * res / 1000 ))
+        elif [ "$session" = 0 ]; then
+            if [ "$armed" = 1 ] && [ "$ocv" -gt 0 ]; then
+                soc0=$(ocv_soc "$ocv")
+                if [ "$soc0" -le 25 ]; then
+                    session=1 q=0 last=$t low=0
+                    say "learning: charge from ${soc0}% (open-circuit ${ocv} mV)"
+                fi
+            fi
+            armed=0
+        else
+            dt=$(( t - last )) last=$t
+            if [ "$dt" -gt $((interval * 3)) ]; then
+                say "charge not learned: ${dt} s gap (sleep or stop)"
+                session=0
+            else
+                [ "$i" -le 0 ] || q=$(( q + i * dt ))
+                st=$(cat "$bat/status" 2>/dev/null)
+                if [ "$v" -ge 4150 ] && [ "$i" -le 300 ] && { [ "$st" = Full ] || [ "$i" -le 150 ]; }; then
+                    low=$((low + 1))
+                else
+                    low=0
+                fi
+                if [ "$low" -ge 3 ]; then
+                    session=0 mah=$(( q / 3600 ))
+                    cap=$(( mah * 100 / (100 - soc0) ))
+                    if [ "$cap" -ge 1500 ] && [ "$cap" -le 6000 ]; then
+                        old=$(learned_mah)
+                        # a later charge averages in, unless far off (another battery)
+                        [ "$old" = 0 ] || [ $(( cap * 10 )) -lt $(( old * 7 )) ] || [ $(( cap * 10 )) -gt $(( old * 13 )) ] || cap=$(( (old + cap) / 2 ))
+                        mkdir -p "$store" && echo "$cap" > "$learned.tmp" && mv -f "$learned.tmp" "$learned" && sync
+                        say "learned $cap mAh ($mah mAh charged from ${soc0}%, before $old)"
+                        apply
+                    else
+                        say "charge not learned: $mah mAh from ${soc0}% gives $cap mAh"
+                    fi
+                fi
+            fi
+        fi
+        sleep "$interval"
+    done
+}
+
+case "${1:-}" in
+    apply) apply ;;
+    watch) apply; watch ;;
+    status) printf 'setting %s learned %s in-use %s design %s\n' "$(setting)" "$(learned_mah)" \
+        "$(( $(num "$bat/charge_full") / 1000 ))" "$(design)" ;;
+    *) sed -n '10,24p' "$0" >&2; exit 2 ;;
+esac

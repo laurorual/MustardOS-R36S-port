@@ -121,7 +121,7 @@ Libretro cores
 - snes9x, Snes9x licence (non-commercial): https://github.com/libretro/snes9x 204ea1c0b851f960cbf223075eb1c25641cb483c
 - swanstation, GPL-3.0: https://github.com/libretro/swanstation 631f0fb31b809e0f889d7c551fe695788e39c1d3
 - gearboy, GPL-3.0: https://github.com/drhelius/Gearboy d931cc2af9e66bc96c14c06789d129d8cec61367
-  (np2kai with port/patches/cores/np2kai). Data in MUOS/bios: prboom.wad and ecwolf.pk3 (GPL-2.0), the
+  (np2kai and prboom with port/patches/cores/NAME). Data in MUOS/bios: prboom.wad and ecwolf.pk3 (GPL-2.0), the
   Cave Story data (freeware, Studio Pixel), blueMSX's Machines and Databases with C-BIOS 0.23 (BSD-2-Clause,
   http://cbios.sourceforge.net/, licence in each C-BIOS folder; no proprietary machine ROMs).
 - Configuration -> Cores (Core Management) downloads are MustardOS's own (MustardOS/extra releases), not

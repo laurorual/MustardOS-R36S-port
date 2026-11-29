@@ -1,0 +1,151 @@
+From: muOS R35S port
+Subject: [PATCH] 0014-power-battery-capacity-row
+
+SPDX-License-Identifier: GPL-3.0
+---
+--- a/frontend/module/muxpower.c
++++ b/frontend/module/muxpower.c
+@@ -4,6 +4,33 @@
+ 
+ static mux_dialogue save_dlg;
+ 
++/* R35S port (T3 round 3): R36S units ship with different batteries. Auto
++   uses the capacity muos-battery-capacity learned from a full charge (or
++   the image's default until then); a fixed value is the user's. The label
++   and help are not in upstream's lang struct: translated from the
++   muxpower section of the language file at run time. */
++#define BAT_CAPACITY_TOOL "/usr/libexec/muos-battery-capacity"
++#define BAT_CAPACITY_AUTO "/run/muos/battery-capacity.auto"
++#define BAT_CAPACITY_LABEL "Battery Capacity"
++#define BAT_CAPACITY_HELP                                                                                              \
++    "The capacity of this unit's battery, so the battery percentage and the low battery warning are right. R36S "    \
++    "units ship with different batteries.\n\nAuto learns it from a full charge started below 25%; until then it "  \
++    "uses the default. Choose a value only if you know your battery's capacity."
++#define BAT_CAPACITY_COUNT 14
++static const int bat_capacity_values[BAT_CAPACITY_COUNT] = {0,    2000, 2250, 2500, 2750, 3000, 3250,
++                                                            3500, 3750, 4000, 4250, 4500, 4750, 5000};
++static char bat_capacity_auto[64];
++static char *bat_capacity_options[BAT_CAPACITY_COUNT] = {
++    bat_capacity_auto, "2000 mAh", "2250 mAh", "2500 mAh", "2750 mAh", "3000 mAh", "3250 mAh",
++    "3500 mAh",        "3750 mAh", "4000 mAh", "4250 mAh", "4500 mAh", "4750 mAh", "5000 mAh"};
++
++static int bat_capacity_index(const int value) {
++    for (int i = 0; i < BAT_CAPACITY_COUNT; i++) {
++        if (bat_capacity_values[i] == value) return i;
++    }
++    return 0;
++}
++
+ static mux_dialogue wr_dlg;
+ 
+ #define POWER(NAME, UDATA) 1,
+@@ -80,8 +107,9 @@
+ static void show_help(void) {
+     const struct help_msg help_messages[] = {
+ #define POWER(NAME, UDATA) {UDATA, lang.muxpower.help.NAME},
+-        POWER_ELEMENTS
++        POWER_ELEMENTS_BASE
+ #undef POWER
++        {"bat_capacity", translate_specific(BAT_CAPACITY_HELP)},
+     };
+ 
+     gen_help(current_item_index, help_messages, A_SIZE(help_messages), ui_group, items);
+@@ -236,6 +264,10 @@
+     map_drop_down_to_index(ui_dro_shutdown_power, config.settings.power.shutdown, shutdown_values, SHUTDOWN_COUNT, 0);
+ 
+     lv_dropdown_set_selected(ui_dro_battery_power, int_to_pct(config.settings.power.low_battery, 0, 100));
++    lv_dropdown_set_selected(
++        ui_dro_bat_capacity_power,
++        bat_capacity_index(cfg_file_read_int(CONF_CONFIG_PATH "settings/power/battery_capacity", 0))
++    );
+     lv_dropdown_set_selected(ui_dro_idle_mute_power, config.settings.power.idle.mute);
+     lv_dropdown_set_selected(ui_dro_gov_idle_power, find_governor(config.settings.power.gov.idle));
+     lv_dropdown_set_selected(ui_dro_gov_default_power, find_governor(config.settings.power.gov.dflt));
+@@ -302,6 +334,19 @@
+     }
+ 
+     const int idx_battery = pct_to_int(lv_dropdown_get_selected(ui_dro_battery_power), 0, 100);
++    if (lv_dropdown_get_selected(ui_dro_bat_capacity_power) != bat_capacity_original) {
++        const int idx_capacity = (int) lv_dropdown_get_selected(ui_dro_bat_capacity_power);
++        if (!write_text_to_file_atomic(
++                CONF_CONFIG_PATH "settings/power/battery_capacity", INT,
++                bat_capacity_values[idx_capacity < BAT_CAPACITY_COUNT ? idx_capacity : 0]
++            )) {
++            save_failed++;
++        } else {
++            const char *args[] = {BAT_CAPACITY_TOOL, "apply", NULL};
++            run_exec(args, A_SIZE(args), 0, 0, NULL, NULL);
++        }
++    }
++
+     if (lv_dropdown_get_selected(ui_dro_battery_power) != battery_original) {
+         is_modified++;
+         if (!write_text_to_file_atomic(CONF_CONFIG_PATH "settings/power/low_battery", INT, idx_battery)) save_failed++;
+@@ -436,6 +481,23 @@
+ 
+     INIT_OPTION_ITEM(-1, power, shutdown, lang.muxpower.sleep.title, "shutdown", sleep_timer, SHUTDOWN_COUNT);
+     INIT_OPTION_ITEM(-1, power, battery, lang.muxpower.low_battery, "battery", NULL, 0);
++    {
++        int auto_mah = 0;
++        char *auto_text = read_line_char_from(BAT_CAPACITY_AUTO, 1);
++        if (auto_text) {
++            auto_mah = safe_atoi(auto_text, 0);
++            free(auto_text);
++        }
++        if (auto_mah > 0) {
++            snprintf(bat_capacity_auto, sizeof(bat_capacity_auto), "%s (%d mAh)", translate_specific("Auto"), auto_mah);
++        } else {
++            snprintf(bat_capacity_auto, sizeof(bat_capacity_auto), "%s", translate_specific("Auto"));
++        }
++    }
++    INIT_OPTION_ITEM(
++        -1, power, bat_capacity, translate_specific(BAT_CAPACITY_LABEL), "battery", bat_capacity_options,
++        BAT_CAPACITY_COUNT
++    );
+     INIT_OPTION_ITEM(-1, power, idle_sleep, lang.muxpower.idle.sleep, "idle_sleep", idle_timer, IDLE_COUNT);
+     INIT_OPTION_ITEM(-1, power, idle_display, lang.muxpower.idle.display, "idle_display", idle_timer, IDLE_COUNT);
+     INIT_OPTION_ITEM(-1, power, idle_mute, lang.muxpower.idle.mute, "idle_mute", disabled_enabled, 2);
+--- a/frontend/module/ui/ui_muxshare.h
++++ b/frontend/module/ui/ui_muxshare.h
+@@ -244,7 +244,17 @@
+     CUSTOM(sound_volume, "soundvolume")                                                                                \
+     CUSTOM(chime, "chime")
+ 
++/* R35S port (M9, decision 28): Undervolt below Processor Maximum. The
++   upstream rows are DANGER_ELEMENTS_BASE (muxdanger's help array names
++   their lang fields; the port row's help is looked up at run time). */
+ #define DANGER_ELEMENTS                                                                                                \
++    DANGER_ELEMENTS_BASE                                                                                               \
++    DANGER(undervolt, "undervolt")                                                                                     \
++    DANGER(uv_cpu, "uvcpu")                                                                                            \
++    DANGER(uv_gpu, "uvgpu")                                                                                            \
++    DANGER(gpu_overclock, "gpuoverclock")
++
++#define DANGER_ELEMENTS_BASE                                                                                           \
+     DANGER(kernel_log, "kernellog")                                                                                    \
+     DANGER(vm_swap, "vmswap")                                                                                          \
+     DANGER(dirty_ratio, "dirty-ratio")                                                                                 \
+@@ -262,8 +272,7 @@
+     DANGER(card_mode, "cardmode")                                                                                      \
+     DANGER(state, "state")                                                                                             \
+     DANGER(online_cores, "onlinecores")                                                                                \
+-    DANGER(overclock, "overclock")                                                                                     \
+-    DANGER(gpu_overclock, "gpuoverclock")
++    DANGER(overclock, "overclock")
+ 
+ #define DEVICE_ELEMENTS                                                                                                \
+     DEVICE(has_bluetooth, "bluetooth")                                                                                 \
+@@ -460,7 +469,13 @@
+     PASSCFG(setting_msg, "setting_info")                                                                               \
+     PASSCFG(safety_code, "safety")
+ 
++/* R35S port (T3 round 3): Battery Capacity, after the low battery row (its
++   help is looked up at run time: upstream's lang struct has no field) */
+ #define POWER_ELEMENTS                                                                                                 \
++    POWER_ELEMENTS_BASE                                                                                                \
++    POWER(bat_capacity, "bat_capacity")
++
++#define POWER_ELEMENTS_BASE                                                                                            \
+     POWER(shutdown, "shutdown")                                                                                        \
+     POWER(battery, "battery")                                                                                          \
+     POWER(idle_sleep, "idle_sleep")                                                                                    \

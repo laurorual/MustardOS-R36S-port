@@ -5279,7 +5279,7 @@
    "path": "/opt/muos/frontend/lib/libmuxmod.so",
    "type": "file",
    "mode": "755",
-   "sha256": "e16e10902b1c21a75188750a128af20ba87d10d83bb8ad5a9248a595d54f42d1",
+   "sha256": "3e7854fb5be9a395a17e5493d5e1753e89ff14c9190892aa693933327c83f6ae",
    "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/lib/libmuxmod.so"
   },
   {
@@ -17418,7 +17418,7 @@
    "path": "/opt/muos/share/core/prboom_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "b4001f8fb221cdb4dafc246c8e420e1f30ccb91d6b2edd910659e0a875099461",
+   "sha256": "291ec497df98067c9d420186cf76ad8a33c2fe151fa007e0130988d00804dec7",
    "origin": "build/m3c/cores/out/prboom_libretro.so"
   },
   {

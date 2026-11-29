@@ -32,6 +32,9 @@ case "${1:-}" in
     [ -n "$(cat /opt/muos/device/config/battery/capacity 2>/dev/null)" ] || { echo 'battery: not configured'; exit 0; }
     start-stop-daemon -S -b -m -p "$state/mubattery.pid" -x /opt/muos/frontend/mubattery
     start-stop-daemon -S -b -m -p "$state/low.pid" -x /bin/sh -- -c 'exec /usr/libexec/muos-lowbattery >> /opt/muos/log/battery-port.log 2>&1'
+    # T3 round 3: this unit's battery capacity (setting or learned), then
+    # the learner (a full charge from <= 25 %)
+    start-stop-daemon -S -b -m -p "$state/capacity.pid" -x /bin/sh -- -c 'exec /usr/libexec/muos-battery-capacity watch >> /opt/muos/log/battery-port.log 2>&1'
     # The kernel's boot-time gauge decision (port kernel patch 0002).
     dmesg | sed -n 's/.*\(muos-gauge: .*\)/\1/p' | while read -r l; do
         echo "boot $(cat /proc/sys/kernel/random/boot_id | cut -c1-8) $l"; done >> /opt/muos/log/battery-port.log
@@ -43,6 +46,7 @@ case "${1:-}" in
     start-stop-daemon -K -q -p "$state/logcap.pid" 2>/dev/null || :
     start-stop-daemon -K -q -p "$state/usbwd.pid" 2>/dev/null || :
     start-stop-daemon -K -q -p "$state/low.pid" 2>/dev/null || :
+    start-stop-daemon -K -q -p "$state/capacity.pid" 2>/dev/null || :
     start-stop-daemon -K -q -p "$state/mubattery.pid" 2>/dev/null || :
     rm -f "$state"/*.pid ;;
  status) [ -s "$state/mubattery.pid" ] && kill -0 "$(cat "$state/mubattery.pid")" 2>/dev/null ;;
