@@ -122,3 +122,5 @@ Install OpenBOR	Installa OpenBOR
 Download this MustardOS emulator to the card (needs Wi-Fi). Its games then open from Explore Content.	Scarica questo emulatore MustardOS sulla scheda (serve il Wi-Fi). Poi i suoi giochi si aprono da Esplora contenuti.
 Install Pyxel	Installa Pyxel
 Download Pyxel (about 45 MB, from the Python Package Index) to the card (needs Wi-Fi). Its .pyxapp games then open from Explore Content.	Scarica Pyxel (circa 45 MB, dall'indice dei pacchetti Python) sulla scheda (serve il Wi-Fi). Poi i giochi .pyxapp si aprono da Esplora contenuti.
+Install MIDI Soundfonts	Installa MIDI Soundfonts
+Download MustardOS's MIDI soundfonts (about 128 MB) to MUOS/soundfont on the card (needs Wi-Fi), for MIDI music in games and the menu. Your own soundfonts there stay.	Scarica i soundfont MIDI di MustardOS (circa 128 MB) in MUOS/soundfont sulla scheda (serve il Wi-Fi), per la musica MIDI nei giochi e nel menu. I tuoi soundfont lì restano.

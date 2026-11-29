@@ -17,3 +17,7 @@ mReader|share/emulator/mreader|5085cf93e17bfbe3c1faa73724b6e79268cfa58a|port/emu
 XRoar|share/emulator/xroar|aec16e9f605c673f327a8cd7c9f13d9792a067c4|port/emulator/xroar
 Crisp Game Lib|share/emulator/crisp|77c811ccb16ea0521381c6e4564659798bf4b66d|port/emulator/crisp
 OpenBOR|share/emulator/openbor|82603ba4c232bf21a5ebaf9776130cbb3b9b0d40|port/emulator/openbor
+# M16: upstream's General MIDI soundfonts (share/soundfont, 128 MB) into
+# MUOS/soundfont, where the frontend and Pickles look for them next to the
+# user's own
+MIDI Soundfonts|share/soundfont|a266fad9d32775f007370c4ef303ff69dd8cc554|+soundfont

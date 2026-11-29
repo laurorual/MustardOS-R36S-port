@@ -49,7 +49,7 @@ System
   (MPL-2.0, https://github.com/syncthing/syncthing) to the card on its first start
 - libvpx 1.13.1 (libvpx.so.8, decoders only), BSD-3-Clause: https://github.com/webmproject/libvpx
   10b9492dcf05b652e2e4b370e205bd605d421972 (for MustardOS's OpenBOR builds)
-- vTree Gold, 2048 Plus, RetroArch's data, the Java runtime, mReader, XRoar, Crisp Game Lib and OpenBOR
+- vTree Gold, 2048 Plus, RetroArch's data, the Java runtime, mReader, XRoar, Crisp Game Lib, OpenBOR and the MIDI soundfonts
   are NOT included: Task Toolkit -> Extras downloads them from MustardOS
   (https://github.com/MustardOS/internal, the pinned commit) to the card; Pyxel (MIT) is NOT included:
   Extras -> Install Pyxel downloads it from PyPI (https://pypi.org/project/pyxel/) to the card

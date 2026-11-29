@@ -125,6 +125,8 @@
     "Install OpenBOR": "Suiteáil OpenBOR",
     "Download this MustardOS emulator to the card (needs Wi-Fi). Its games then open from Explore Content.": "Íoslódálann sé an aithriseoir MustardOS seo chuig an gcárta (teastaíonn Wi-Fi). Ansin osclaítear a chluichí ó Taiscéal Ábhar.",
     "Install Pyxel": "Suiteáil Pyxel",
-    "Download Pyxel (about 45 MB, from the Python Package Index) to the card (needs Wi-Fi). Its .pyxapp games then open from Explore Content.": "Íoslódálann sé Pyxel (thart ar 45 MB, ó innéacs pacáistí Python) chuig an gcárta (teastaíonn Wi-Fi). Ansin osclaítear cluichí .pyxapp ó Taiscéal Ábhar."
+    "Download Pyxel (about 45 MB, from the Python Package Index) to the card (needs Wi-Fi). Its .pyxapp games then open from Explore Content.": "Íoslódálann sé Pyxel (thart ar 45 MB, ó innéacs pacáistí Python) chuig an gcárta (teastaíonn Wi-Fi). Ansin osclaítear cluichí .pyxapp ó Taiscéal Ábhar.",
+    "Install MIDI Soundfonts": "Suiteáil MIDI Soundfonts",
+    "Download MustardOS's MIDI soundfonts (about 128 MB) to MUOS/soundfont on the card (needs Wi-Fi), for MIDI music in games and the menu. Your own soundfonts there stay.": "Íoslódálann sé clófhoinsí fuaime MIDI MustardOS (thart ar 128 MB) chuig MUOS/soundfont ar an gcárta (teastaíonn Wi-Fi), le haghaidh ceol MIDI i gcluichí agus sa roghchlár. Fanann do chuid féin ann."
   }
 }

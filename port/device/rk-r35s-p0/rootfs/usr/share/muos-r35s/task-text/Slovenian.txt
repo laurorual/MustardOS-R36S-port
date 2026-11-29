@@ -122,3 +122,5 @@ Install OpenBOR	Namesti OpenBOR
 Download this MustardOS emulator to the card (needs Wi-Fi). Its games then open from Explore Content.	Prenese ta emulator MustardOS na kartico (potrebuje Wi-Fi). Nato se njegove igre odpirajo v Raziskuj vsebino.
 Install Pyxel	Namesti Pyxel
 Download Pyxel (about 45 MB, from the Python Package Index) to the card (needs Wi-Fi). Its .pyxapp games then open from Explore Content.	Prenese Pyxel (približno 45 MB, iz indeksa paketov Python) na kartico (potrebuje Wi-Fi). Nato se igre .pyxapp odpirajo v Raziskuj vsebino.
+Install MIDI Soundfonts	Namesti MIDI Soundfonts
+Download MustardOS's MIDI soundfonts (about 128 MB) to MUOS/soundfont on the card (needs Wi-Fi), for MIDI music in games and the menu. Your own soundfonts there stay.	Prenese MIDI soundfonte MustardOS (približno 128 MB) v MUOS/soundfont na kartici (potrebuje Wi-Fi) za glasbo MIDI v igrah in meniju. Vaši lastni soundfonti tam ostanejo.

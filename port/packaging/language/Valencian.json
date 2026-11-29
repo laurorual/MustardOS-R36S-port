@@ -125,6 +125,8 @@
     "Install OpenBOR": "Instal·la OpenBOR",
     "Download this MustardOS emulator to the card (needs Wi-Fi). Its games then open from Explore Content.": "Baixa este emulador de MustardOS a la targeta (cal Wi-Fi). Després els seus jocs s'obrin des d'Explora el contingut.",
     "Install Pyxel": "Instal·la Pyxel",
-    "Download Pyxel (about 45 MB, from the Python Package Index) to the card (needs Wi-Fi). Its .pyxapp games then open from Explore Content.": "Baixa Pyxel (uns 45 MB, de l'índex de paquets de Python) a la targeta (cal Wi-Fi). Després els jocs .pyxapp s'obrin des d'Explora el contingut."
+    "Download Pyxel (about 45 MB, from the Python Package Index) to the card (needs Wi-Fi). Its .pyxapp games then open from Explore Content.": "Baixa Pyxel (uns 45 MB, de l'índex de paquets de Python) a la targeta (cal Wi-Fi). Després els jocs .pyxapp s'obrin des d'Explora el contingut.",
+    "Install MIDI Soundfonts": "Instal·la MIDI Soundfonts",
+    "Download MustardOS's MIDI soundfonts (about 128 MB) to MUOS/soundfont on the card (needs Wi-Fi), for MIDI music in games and the menu. Your own soundfonts there stay.": "Baixa els soundfonts MIDI de MustardOS (uns 128 MB) a MUOS/soundfont en la targeta (cal Wi-Fi), per a música MIDI en jocs i en el menú. Els teus soundfonts d'allí es conserven."
   }
 }

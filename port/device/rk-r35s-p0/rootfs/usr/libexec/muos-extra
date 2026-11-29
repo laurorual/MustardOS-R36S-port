@@ -12,6 +12,9 @@
 #   muos-extra remove NAME
 #   muos-extra status NAME
 # Catalogue: /usr/share/muos-r35s/extras.txt  NAME|PATH|TREE|DEST[|SKIP]
+# DEST "+DIR": merged into DIR, which may hold the user's own files (the
+# soundfonts): only the extra's files are added and removed, the list in
+# DIR/.muos-extra-NAME
 #   PATH  the folder in MustardOS/internal, TREE its git tree id at the pin,
 #   DEST  where it goes, relative to /userdata/MUOS, SKIP space-separated
 #   glob patterns of files left out (relative to PATH)
@@ -65,21 +68,45 @@ def get_raw(path, timeout=120):
     raise OSError(str(err))
 
 
-def marker(dest):
+def slug(name):
+    return ''.join(c if c.isalnum() else '_' for c in name)
+
+
+def marker(dest, name):
+    if dest.startswith('+'):
+        return os.path.join(ROOT, dest[1:], '.muos-extra-' + slug(name))
     return os.path.join(ROOT, dest, '.muos-extra')
 
 
-def installed(tree, dest):
+def installed(tree, dest, name):
     try:
-        with open(marker(dest)) as f:
-            return f.read().strip() == tree
+        with open(marker(dest, name)) as f:
+            return f.readline().strip() == tree
     except OSError:
         return False
 
 
+def remove(dest, name):
+    if not dest.startswith('+'):
+        shutil.rmtree(os.path.join(ROOT, dest), ignore_errors=True)
+        return
+    m = marker(dest, name)
+    try:
+        with open(m) as f:
+            paths = f.read().split('\n')[1:]
+    except OSError:
+        return
+    for rel in filter(None, paths):
+        try:
+            os.unlink(os.path.join(ROOT, dest[1:], rel))
+        except OSError:
+            pass
+    os.unlink(m)
+
+
 def install(name):
     path, tree, dest, skip = catalogue()[name]
-    if installed(tree, dest):
+    if installed(tree, dest, name):
         print('progress 1 1', flush=True)
         return 0
     listing = json.loads(get(f'https://api.github.com/repos/{REPO}/git/trees/{tree}?recursive=1'))
@@ -89,8 +116,9 @@ def install(name):
              and not any(fnmatch.fnmatch(e['path'], g) for g in skip)]
     links = [e for e in files if e['mode'] == '120000']
     total = len(files)
-    target = os.path.join(ROOT, dest)
-    work = target + '.part'
+    merge = dest.startswith('+')
+    target = os.path.join(ROOT, dest.lstrip('+'))
+    work = os.path.join(ROOT, '.' + slug(name) + '.part') if merge else target + '.part'
     # M18: an interrupted install resumes: files already in the .part folder
     # that match the tree are kept
     os.makedirs(work, exist_ok=True)
@@ -146,6 +174,17 @@ def install(name):
             if os.path.isfile(src):
                 shutil.copy2(src, os.path.join(work, e['path']))
             os.unlink(stub)
+    if merge:
+        os.makedirs(target, exist_ok=True)
+        for e in files:
+            dst = os.path.join(target, e['path'])
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            os.replace(os.path.join(work, e['path']), dst)
+        with open(marker(dest, name), 'w') as f:
+            f.write(tree + '\n' + '\n'.join(e['path'] for e in files) + '\n')
+        shutil.rmtree(work, ignore_errors=True)
+        os.sync()
+        return 0
     with open(os.path.join(work, '.muos-extra'), 'w') as f:
         f.write(tree + '\n')
     shutil.rmtree(target, ignore_errors=True)
@@ -158,7 +197,7 @@ def main():
     a = sys.argv[1:]
     if a == ['list']:
         for name, (_, tree, dest, _) in catalogue().items():
-            print(name, 'installed' if installed(tree, dest) else 'missing')
+            print(name, 'installed' if installed(tree, dest, name) else 'missing')
         return 0
     if len(a) == 2 and a[0] in ('install', 'remove', 'status'):
         cat = catalogue()
@@ -168,10 +207,10 @@ def main():
         if a[0] == 'install':
             return install(a[1])
         if a[0] == 'remove':
-            shutil.rmtree(os.path.join(ROOT, dest), ignore_errors=True)
+            remove(dest, a[1])
             os.sync()
             return 0
-        print('installed' if installed(tree, dest) else 'missing')
+        print('installed' if installed(tree, dest, a[1]) else 'missing')
         return 0
     sys.exit('usage: muos-extra list | install|remove|status NAME')
 
