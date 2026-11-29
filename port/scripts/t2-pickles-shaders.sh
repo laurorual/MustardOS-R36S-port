@@ -10,6 +10,8 @@
 # hitches and any shader error from muxretro's log. The user's core
 # settings file is restored at the end.
 #   t2-pickles-shaders.sh [SECS] [shader|filter] [NAME...]
+# M16 T3: EXTRA="colour_filter_name = warm_tone" adds a line to every run's
+# settings (a shader and a filter together).
 # Volume 10 for the run (night rule). Logs in build/logs/m14/pickles/.
 set -uo pipefail
 dev=port/scripts/device.sh
@@ -38,7 +40,7 @@ names=("$@")
 rom=$(game_rom)
 printf '%-22s %6s %6s %6s %5s %5s %5s  %s\n' "$kind" hz mean p95 18-25 25-50 50+ errors
 for n in "${names[@]}"; do
-    r "printf '[settings]\n$key = %s\n' '$n' > $ini"
+    r "printf '[settings]\n$key = %s\n%s\n' '$n' '${EXTRA:-}' > $ini"
     log0=$(r 'ls -t /opt/muos/log/*muxretro*.log 2>/dev/null | head -n1; true')
     lines0=$( [ -n "$log0" ] && r "wc -l < '$log0'" || echo 0)
     game_start "$rom" > /dev/null || { echo "$n: start failed"; continue; }

@@ -19,6 +19,11 @@ MustardOS team.
 - At power-on the first Wi-Fi scan sometimes hangs; the system resets the
   adapter after 20 s, so Wi-Fi can take up to ~40 s to connect.
 - No HDMI output, no rumble (the R35S has no motor), no controllable LEDs.
+- The single USB-C (OTG) port gives little power: a USB hub or a keyboard
+  with lights may not work, and can leave the port dead until a power-off
+  (a restart is not enough). One device at a time: Wi-Fi adapter, USB
+  drive, USB-C headphones or a USB Ethernet adapter. USB headphones with
+  a USB-A plug on an adapter did not work on the bench (USB-C ones did).
 
 ## Systems
 
