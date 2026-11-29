@@ -20,11 +20,33 @@
       ]
     },
     "test128-m17a": {
-      "reason": "M14-M18 checkpoint 3: the T3 round 2 fixes (gptokeyb2 libinterpose, Fn+Start for upstream launchers, RetroArch A/B and first start, executable Restore/Storage tasks, bundled cores installed, shader GPU floor, screenshot shutter); raw 96f280f7, p2 1302067d; trial-root T2 t2-m16 13/13, t2-t3r2 18/18; on the test128 p2 since 2026-11-29",
+      "reason": "M14-M18 checkpoint 3: the T3 round 2 fixes (gptokeyb2 libinterpose, Fn+Start for upstream launchers, RetroArch A/B and first start, executable Restore/Storage tasks, bundled cores installed, shader GPU floor, screenshot shutter); raw 96f280f7, p2 1302067d; trial-root T2 t2-m16 13/13, t2-t3r2 18/18; recovery since 2026-11-29 (T3 round 3 ok but the USB mount; m13e retired)",
       "files": [
         "dist/firmware/test128-m17a.img.zst",
         "dist/firmware/test128-m17a.img.zst.sha256",
         "build/m3a/test128-m17a.p2.img"
+      ]
+    },
+    "test128-m17b": {
+      "reason": "T3 round 3 fixes (/mnt/usb mount point, prboom sticks) + battery capacity per unit (kernel 0012, muos-battery-capacity, Power -> Battery Capacity); raw dddd6737, p2 f4c7be81; trial-root T2 t2-m16 13/13, t2-t3r2 18/18, t2-t3r3 5/5; written by write-p2 2026-11-29, kernel 0012 promoted",
+      "files": [
+        "dist/firmware/test128-m17b.img.zst",
+        "dist/firmware/test128-m17b.img.zst.sha256",
+        "build/m3a/test128-m17b.p2.img",
+        "dist/firmware/test128-m17b.manifest"
+      ]
+    },
+    "v1.2.0-public": {
+      "reason": "v1.2.0 public candidate (M14-M18 upstream parity + T3 round 3 fixes + battery capacity per unit; the m17b rootfs, kernel 0012): raw b72c1c26, p2 8a62b735; 48 public checks, t1-fresh-p3; T3 pending (the user's call to publish)",
+      "files": [
+        "dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz",
+        "dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz.sha256",
+        "dist/firmware/MustardOS-R36S-port-v1.2.0.img.zst",
+        "dist/firmware/MustardOS-R36S-port-v1.2.0.img.zst.sha256",
+        "dist/firmware/MustardOS-R36S-port-v1.2.0.manifest",
+        "dist/firmware/MustardOS-R36S-port-v1.2.0.p2.img.gz",
+        "dist/firmware/MustardOS-R36S-port-v1.2.0.p2.img.sha256",
+        "build/m3a/MustardOS-R36S-port-v1.2.0.p2.img"
       ]
     }
   },

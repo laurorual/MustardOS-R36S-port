@@ -110,6 +110,18 @@ Core Management with upstream's signed cores. One T3 round for all
   (the user's request): kernel 0012, `muos-battery-capacity`, Power →
   Battery Capacity (hardware-findings "Battery capacity per unit").
 
+## M19 — P2 measurement (started 2026-11-29)
+
+- dArkOSen 5.10 (djparentx DavOS-5.10 `5f929b8`, 5.10.252, its CI
+  config) cross-built in the rootfs container (`build-kernel-510.sh`,
+  Buildroot GCC 13: Image 16.9 MB, 144 modules + 8821cu). Trial boots
+  (`muos-boot-slot install-trial`, the port's Panel 0 DTB) with modules
+  and libmali g24p0 bind-mounted from p3 (`trial-kmods.sh`, user init):
+  inventory `t2-kernel-inventory.sh` (k44, k510, k510-g24), PSP/NES/DC
+  side by side (emulator-survey "Kernel 5.10"). Findings in
+  hardware-findings "5.10 BSP on the R35S". The trial guard and the
+  kmods hook stay in `MUOS/init` (user_init 1; both do nothing on main).
+
 ## M13 — First Boot and the games card format (done 2026-11-28, v1.1.2)
 
 Decisions 50–53. A fresh public card starts in the pin's muxinstall

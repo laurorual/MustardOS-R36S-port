@@ -20,7 +20,8 @@ node_for() { # NODE INPUT_NAME
 }
 node=/dev/muos-pad pwr=/dev/muos-pwrkey vol=/dev/muos-volkey
 node_for "$node" 'GO-Super Gamepad'
-node_for "$pwr" rk8xx_pwrkey
+# M19: the 5.10 BSP names the power key "rk805 pwrkey"
+node_for "$pwr" "$(grep -lx "rk8xx_pwrkey\|rk805 pwrkey" /sys/class/input/event*/device/name 2>/dev/null | head -n1 | xargs cat 2>/dev/null)"
 node_for "$vol" odroidgo3-keys
 code() {
     case "$1" in

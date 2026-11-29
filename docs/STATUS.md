@@ -10,34 +10,37 @@ finished milestones: [milestones.md](milestones.md) (M1–M7 in
 
 ## Current phase
 
-Phase 5 (own-card firmware). M1–M13 done: **v1.1.2 ready to publish
-2026-11-28** (the user runs `build/release/publish-v1.1.2.sh`); v1.1.1
-is GitHub's latest until then. m13e is the recovery image. **Now: P1
-upstream parity (decision 54), M14–M18 as one checkpoint**: M14–M17
-done to T2 (T3 rounds 1–2 done 2026-11-28/29, their fixes in m16c/m17a), M18
-(RetroArch done to T2; Bluetooth open). Plan: roadmap.md (P1 parity
-with MustardOS 2606.0, P2 GPU/kernel base, P3 extra standalone
-emulators).
+Phase 5 (own-card firmware). M1–M13 done; **v1.1.2 published
+2026-11-28** (GitHub's latest). m17a is the recovery image. **Now: P1
+upstream parity (decision 54), M14–M18 as one checkpoint**: M14–M18 done
+to T2 except Bluetooth and Direct Link (decisions below); T3 rounds 1–3
+done (2026-11-28/29), round 3's fixes and the battery capacity per unit
+in m17b (on the bench); **v1.2.0 public candidate built** (T3 and
+publication: the user's call). P2 (M19, kernel measurement) started.
+Plan: roadmap.md (P1 parity with MustardOS 2606.0, P2 GPU/kernel base,
+P3 extra standalone emulators).
 
 ## Device and bench
 
-- **Bench (2026-11-29, M14–M18 checkpoint 3):** **test128 in slot 1**,
-  p2 = `test128-m17a` (trial-root T2: `t2-m16.sh` 13/13, `t2-t3r2.sh`
-  18/18, `t2-ext-launchers.sh`; written by write-p2; p2-previous = m16c
-  in `MUOS/trial`). p3 as before plus Extras (vTree Gold, 2048 Plus,
-  RetroArch data, mReader, XRoar, Crisp, OpenBOR), Pyxel 3.0.5 in
+- **Bench (2026-11-29, M14–M18 checkpoint 4):** **test128 in slot 1**,
+  p2 = `test128-m17b` (trial-root T2: `t2-m16.sh` 13/13, `t2-t3r2.sh`
+  18/18, `t2-t3r3.sh` 5/5; written by write-p2; p2-previous = m17a in
+  `MUOS/trial`), kernel `Image-ee0f169774b0` (patch 0012) promoted to
+  main by `muos-boot-sync`. p3 as before plus Extras (vTree Gold, 2048
+  Plus, RetroArch data, mReader, XRoar, Crisp, OpenBOR), Pyxel 3.0.5 in
   `MUOS/port/pyxel`, armgba/gpSP/mGBA/Stella from Core Management,
   background music, T2 content in ROMS/{MEDIA,BOOKS,OPENBOR,COCO,PYXEL},
-  `ROMS/DOOM/Freedoom.doom/` (upstream's folder form), Dashboard and Local
-  DNS on. original32 (out) holds the public v1.1.2 candidate 2. Wi-Fi
-  dongle 0bda:c820 in the only USB-C port (a hub or an LED keyboard
-  browns it out; USB tests swap one device at a time).
+  `ROMS/DOOM/Freedoom.doom/`, Dashboard and Local DNS on. Battery
+  capacity: Auto (2500 mAh, nothing learned yet). original32 (out) holds
+  the public v1.1.2 candidate 2. Wi-Fi dongle 0bda:c820 in the only
+  USB-C port (a hub or an LED keyboard browns it out; USB tests swap one
+  device at a time).
 - **Device:** R35S Panel 0 (DT model R36S-V12 2023-08-18 Panel 0), the
-  bench card in slot 1 (mmcblk0 by DT alias), slot 2 empty. `user_init` = 0, time
+  bench card in slot 1 (mmcblk0 by DT alias), slot 2 empty. `user_init` = 1 (the trial guards in `MUOS/init`), time
   zone −03. Access, identity and card layout: procedures.md.
 - p1 `bootlogo.bmp` = the press-kit logo (`d6e6d189…`).
-- **Boot records** (both cards): main = `Image-494d1c3d5ebd` + a Panel 0
-  DTB; p1 has all 16 undervolt DTBs, the 21 distinct model DTBs and
+- **Boot records:** test128 main = `Image-ee0f169774b0` (0012), previous
+  = `Image-494d1c3d5ebd`, + a Panel 0 DTB (original32: `494d1c3d5ebd`); p1 has all 16 undervolt DTBs, the 21 distinct model DTBs and
   `dtb-variants.txt` (22 `m-` keys).
 - **test128 p3:** ROMs (also in `port/roms/`; systems listed in milestones M8),
   Wi-Fi profile `Home.ini`, the six themes, BIOS (PSX, DC, Saturn, Sega
@@ -57,19 +60,17 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| **`dist/firmware/test128-m13e.img.zst`** (raw `011bcc4f…`, p2 `e80f5be2…`, `build/m3a/test128-m13e.p2.img`) | M13 + the v1.1.2 T3 round 1 fixes | **recovery since 2026-11-28** (m12f retired); on the test128 p2 |
-| `dist/firmware/MustardOS-R36S-port-v1.1.2.*` (raw `166bccec…`, p2 `87992779…`) + `build/release/MustardOS-R36S-port-v1.1.2-source-{1,2}.zip` | v1.1.2 public (83976bf, the m13e rootfs), 45 checks | T3 round 2 ok 2026-11-28; **to publish** (delete the local files after) |
-| (v1.1.1 public, m12f) | on GitHub (release, latest; raw `d5187bd2…`, p2 `4068786a…`); local files and m12f retired | T3 ok 2026-11-27 |
-| (v1.1.0 public, m10a) | on GitHub (release); local files and m10a retired 2026-11-27 | T3 ok 2026-11-26 |
-| (v1.0.0 public, m9k) | on GitHub (release); local files and m9k retired 2026-11-26 (m10a recovery) | T3 ok 2026-11-26 |
-| (v1.0.0-rc2 public) | on GitHub (pre-release); local files deleted 2026-11-26 | T3 ok 2026-11-25 |
-| `dist/firmware/test128-m17a.img.zst` (raw `96f280f7…`, p2 `1302067d…`, `build/m3a/test128-m17a.p2.img`) | M14–M18 checkpoint 3 (T3 round 2 fixes) | on the test128 p2 since 2026-11-29; trial-root T2 ok; T3 round 3 pending (m16c retired) |
+| **`dist/firmware/test128-m17a.img.zst`** (raw `96f280f7…`, p2 `1302067d…`, `build/m3a/test128-m17a.p2.img`) | M14–M18 checkpoint 3 (T3 round 2 fixes) | **recovery since 2026-11-29** (T3 round 3 ok except the USB mount; m13e retired); p2-previous on test128 |
+| `dist/firmware/test128-m17b.img.zst` (raw `dddd6737…`, p2 `f4c7be81…`, `build/m3a/test128-m17b.p2.img`) | round 3 fixes + battery capacity per unit (kernel 0012) | on the test128 p2 since 2026-11-29; trial-root T2 ok; T3 round 4 pending |
+| `dist/firmware/MustardOS-R36S-port-v1.2.0.*` (raw `b72c1c26…`, p2 `8a62b735…`) | v1.2.0 public candidate (the m17b rootfs, kernel 0012), 48 checks, `t1-fresh-p3` PASS | T3 and publication pending (no source zips yet: `make-source-bundle.sh` when the user decides) |
+| (v1.1.2 public, m13e) | on GitHub (release, latest; raw `166bccec…`, p2 `87992779…`); local files and m13e retired 2026-11-29 | T3 ok 2026-11-28 |
+| (v1.1.1 public, m12f) | on GitHub (release); local files and m12f retired | T3 ok 2026-11-27 |
+| (v1.1.0, v1.0.0, v1.0.0-rc2 public) | on GitHub; local files retired | T3 ok 2026-11-25/26 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 
-5/5 versions in `storage-retention.json` (M2, p4test, m13e,
-v1.1.2-public, m17a; m16a–m16c, m12f, m13b–m13d and earlier retired). `build/release`:
-the v1.1.2 source zips, notes and publish script (v1.1.1's as the
-template).
+5/5 versions in `storage-retention.json` (M2, p4test, m17a, m17b,
+v1.2.0-public; m13e, v1.1.2-public, m16a–m16c and earlier retired).
+`build/release`: notes and publish scripts of v1.1.1/v1.1.2 (templates).
 
 ## What works (T3-confirmed)
 
@@ -153,98 +154,69 @@ power-cut recovery. Full list per milestone in milestones.md.
 
 ## Decisions for the user
 
+- **v1.2.0:** publish the candidate (`dist/firmware/MustardOS-R36S-port-v1.2.0.*`)
+  after a T3 on original32? Named v1.2.0, not v1.1.3: M14–M18 is a big
+  change (the version rule); renaming is a 15-min rebuild. Then the
+  source zips, notes and publish script.
 - Which [emulator-survey.md](emulator-survey.md) items go into P3
   (decision 53, after P2).
 - Bluetooth (the last P1 item besides Direct Link): it needs a USB
   Bluetooth dongle, which takes the only USB-C port (no Wi-Fi meanwhile,
   unless a Wi-Fi + Bluetooth combo adapter). Recommendation: leave it for
   later unless the user has or buys a dongle (RTL8761B-based ones work
-  with mainline btusb); then go to P2 after the v1.1.3 checkpoint.
+  with mainline btusb); P2 goes on meanwhile.
+- Shortcuts (round 3): the user finds Select (mReader) and R2+Select+B
+  (Pyxel) redundant next to Fn+Start; both are upstream's own, so they
+  stay unless the user wants them gone.
 
 ## T3 queue
 
-Round 1 (m16b) done: results and fixes in milestones.md (M14–M17).
-Round 2 (m16c, 12 items, answered 2026-11-29) done. Fixes (2026-11-29,
-all in image m17a; `t2-t3r2.sh` 18/18 on its trial root):
-1. mReader froze: upstream's GPTOKEYB links libinterpose into the
-   read-only /usr/lib, so gptokeyb2 never started (no buttons). Post-build
-   link; T2: gptokeyb2 runs, Esc (Select) closes the reader.
-2. Wi-Fi after the R2+L2+Start reboot: the known warm-reboot case (1 in
-   7); the boot's log was lost to later reboots. Now each boot keeps
-   `network.log` in its `system.prev*` folder. **T3: report the next miss.**
-3. Pyxel and the other upstream launchers (mReader, Crisp, XRoar,
-   OpenBOR) run as a session: Fn+Start and R2+Select+B close them; stray
-   gptokeyb2 stopped after (T2: Pyxel and mReader quit to the menu).
-4. RetroArch: A/B swapped (upstream's device map has A = button 0; our
-   pad's A is BTN_EAST = 1: post-build swap) and the first start of each
-   boot ran on an empty config (no `/root/.config` for upstream's link: S91
-   creates it). T2: fresh start shows icons, A opens, B goes back.
-5–6. Mount USB and Restore PortMaster: Restore/Storage task scripts were
-   0644 and muxtask execvp()s them. 0755 + a check-rootfs-contract check.
-   T2: both run (no pendrive: "No USB storage is connected").
-7. Core Management "Update" on 50 bundled cores: our pinned commits are
-   at or ahead of upstream's builds (GitHub compare), so "update" was a
-   downgrade. `core-upstream-sha256.txt`: installed while upstream offers
-   that build. Left on "Update": hatari, melonds, np2kai, scummvm,
-   snes9x2005_plus, tic80, yabasanshiro (not comparable).
-8. Doom: upstream's form is a folder `NAME.doom` holding the WADs
-   (muxplore lists it as one game); the bench had `Freedoom/` (my M17
-   test layout). Renamed: DOOM lists "Freedoom", A starts it.
-9. NES crt-dreams + warm_tone in play: the shader (the filter costs
-   nothing) under schedutil left the Mali at 400 MHz: 17.8 ms frames (57
-   fps), audio queue ~14 ms vs 34 ms low water (the crackle). muxretro
-   patch 0006 + `muos-shader-floor`: GPU floor at the top OPP while a
-   colour shader is live (muos-boost keeps it, the frontend drops it after
-   the content). T2: 16.70 ms, audio queue 38 ms, floor back to 400 MHz
-   in the menu. Release muxretro re-pinned.
-10. Screenshot: black at once, ~0.3 s fade back.
-Round 2 OK: 1 credits with music, 2 global music, 3 screenshot saved, 9
-PPSSPP/ScummVM apps, 12 Extras tasks; 8 OpenBOR postponed. `muos.local`
-fails in Firefox-based browsers (known issue).
+Rounds 1–3 done (m16b, m16c, m17a): results and fixes in milestones.md
+(M14–M17 entry). Round 3 (2026-11-29): items 1–8 and 10 ok; 9 (USB
+mount) failed → fixed in m17b (`/mnt/usb` missing on the read-only root);
+7 Doom: "horizontal sensitivity low, sticks do nothing" → see round 4.
 
-**Round 3 (m17a, on the bench; pt-BR paths):**
-1. Explorar conteúdo → BOOKS → t2-book.txt: o direcional rola o texto;
-   Select fecha e volta à lista; abra de novo e saia com Fn+Start.
-2. Explorar conteúdo → PYXEL → megaball.pyxapp: Fn+Start fecha e volta à
-   lista (repita com R2+Select+B: também fecha).
-3. Aplicativos → RetroArch logo após ligar o console: ícones no menu, A
-   entra, B volta; sair com Fn+Start.
-4. Explorar conteúdo → NES → Super Mario Bros. 3 com o shader + filtro de
-   antes, jogando de verdade ~1 min: som limpo, sem estalos.
-5. Explorar conteúdo → NES → um jogo, X+L2+R2: a tela apaga de uma vez e
-   volta rápido (efeito "foto"); a captura aparece em Informações →
-   Capturas de tela.
-6. Configurações → Núcleos (Gerenciar núcleos): os núcleos da imagem
-   aparecem como instalados (só hatari, melonDS, np2kai, ScummVM,
-   snes9x2005 plus, TIC-80 e YabaSanshiro ainda como "atualizar").
-7. Explorar conteúdo → DOOM: aparece só "Freedoom" (sem freedoom1); A
-   abre o jogo.
-8. Ferramentas de sistema → Tarefas → Tarefas de restauração → Restaurar
-   PortMaster (com Wi-Fi): termina com "PortMaster restaurado".
-9. Pendrive (dongle fora, pendrive na porta, 15 s): Ferramentas de
+**Round 4 (m17b, on the bench; pt-BR paths):**
+1. Pendrive (dongle fora, pendrive na porta, 15 s): Ferramentas de
    sistema → Tarefas → Tarefas de armazenamento → Montar armazenamento
-   USB externo: conclui; Explorar conteúdo mostra o USB. Tire o
-   pendrive e recoloque o dongle sem reiniciar.
-10. Wi-Fi: se o dongle não conectar depois de um R2+L2+Start, avise (o
-    log dessa inicialização agora fica guardado).
+   USB externo: conclui; Explorar conteúdo mostra o USB. Tire o pendrive
+   e recoloque o dongle sem reiniciar.
+2. Informações → Testador de entrada: mexa os dois analógicos; os dois
+   aparecem se movendo? (diz se os analógicos chegam ao sistema).
+3. Explorar conteúdo → DOOM → Freedoom, num jogo: analógico esquerdo anda
+   e anda de lado, analógico direito vira; o direcional também vira.
+   Diga qual não funciona e se a virada pelo direcional ainda parece lenta
+   (segurar Y corre e vira mais rápido).
+4. Configurações → Energia → Capacidade da bateria: mostra "Automática
+   (2500 mAh)"; escolha 3000 mAh, salve: a % da bateria não muda; volte
+   para Automática.
+5. Bateria (ao longo do dia): na próxima vez que a bateria estiver abaixo
+   de 25 %, carregue com o console ligado (tela apagada serve) até 100 %
+   sem tirar o cabo; depois Configurações → Energia → Capacidade da
+   bateria mostra "Automática (N mAh)" com N perto de 2500. Avise o N.
+6. Bateria em geral (kernel novo): a % não pula depois de reiniciar ou
+   desligar/ligar; o aviso de bateria fraca aparece como antes.
+7. Wi-Fi: se o dongle não conectar depois de um R2+L2+Start, avise (o
+   log dessa inicialização fica guardado).
 
-## Current milestone: M14–M18 — P1 upstream parity, checkpoint 2
+## Current milestone: M14–M18 checkpoint (P1) → M19 (P2 measurement)
 
-Done to T2 (details per item in milestones.md, M14–M17): hotkeys,
-Restore tasks, music/credits/shaders/filters, mucredits, muxterm +
-Frotz, blueMSX/C-BIOS; web services (Dashboard, Local DNS, ttyd,
-Syncthing), KMS grab (Remote View, in-game screenshots), USB storage/
-audio/Ethernet (single-port T2 pending with the user), Storage screen;
-30 cores + Core Management (installed state fixed); Wasabi; Extras
-(vTree Gold, 2048 Plus, Java, RetroArch data, mReader, XRoar, Crisp,
-OpenBOR); RetroArch v1.21.0 (app + lr-* runtime + tasks).
+**M14–M18:** done to T2 except Bluetooth (decision) and Direct Link
+(hidden, needs a second console); details per item in milestones.md
+(M14–M17 entry). m17b (2026-11-29) adds round 3's fixes and the battery
+capacity per unit (kernel 0012 `charge_full` writable,
+`muos-battery-capacity` learns from a full charge, Configuration → Power
+→ Battery Capacity). v1.2.0 public candidate built from the same rootfs.
+Left: T3 round 4, the user's publish decision (then source zips, notes,
+publish script).
 
-Since m16c (in m17a): Pyxel (Extras → Install Pyxel, `muos-pyxel`), Doom/
-Wolfenstein provisioning and EasyRPG content (upstream's rules),
-MIDI soundfonts (Extras, muos-extra merge mode), Applications → PPSSPP
-and ScummVM. EasyRPG and Zelda Classic cores come from Core
-Management (upstream's builds), as the other "extra" systems.
-
-Remaining P1: Bluetooth (decision above), Direct Link (hidden, needs a
-second console). Next: T3 round 3 on m17a → its findings → the v1.1.3
-public candidate (the user's call to publish), then P2.
+**M19 (started 2026-11-29):** dArkOSen 5.10 (DavOS-5.10) built
+(`build-kernel-510.sh`), boots as a trial kernel on the bench with the
+port's DTB and p2; modules and a g24p0 libmali come from p3 through the
+developer hook `MUOS/init/00-trial-kmods.sh` (`trial-kmods.sh`); the menu
+runs. First numbers (emulator-survey "Kernel 5.10"): no gain on PSP,
+NES core ~10 % faster, DC equal. Next: the rk817 gauge with the port's
+fixes on 5.10, muhotkey's power key, N64/Saturn/DC in play and power
+draw on both; then ROCKNIX mainline + Panfrost; then the decision with
+the numbers. Test data: `build/logs/m19`, `build/m19/out` (Image,
+modules), `build/m19/libmali`.

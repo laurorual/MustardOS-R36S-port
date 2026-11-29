@@ -146,6 +146,22 @@ Where a gain can come from:
 - **Not performance:** better USB suspend, newer Wi-Fi drivers
   (rtl8733), the BSP's newer DRM.
 
+**Measured (M19 step 1, 2026-11-29, bench R35S, `build-kernel-510.sh`,
+`t2-kernel-inventory.sh`):** DavOS-5.10 at `5f929b8` (5.10.252, its CI
+config) boots as a trial kernel with the port's own Panel 0 DTB and the
+port's p2: display (DSI 640x480), audio card, gamepad, CPU OPPs to 1512,
+GPU/DDR devfreq, Wi-Fi (8821cu from p3) up; SSH 24 s after power-on.
+kbase is g29p1: the image's r13p0 libmali fails ("Stride 48 ... not
+supported"); Rockchip's `libmali-bifrost-g31-g24p0-gbm.so` (JeffyCN
+mirrors, bind-mounted for the trial) runs the menu (first paint 14.8 s
+vs 15.6 s). Same session, 4.4 vs 5.10: PSP God of War (PPSSPP 1.12.3,
+FrameSkip 1) 15.3 vs 15.3 presented fps (CPU-bound at 1296 MHz); NES +
+shader core 6.77 vs 6.10 ms/frame, page flip 7.0 vs 8.1 ms, frame p95
+18.0 vs 17.2 ms; DC (Flycast 2022, paused fight state) 60 Hz on both.
+No Vulkan in the G31 g24p0 builds. So far no performance case for 5.10
+on what the port runs; its value would be newer drivers and what needs
+a newer GPU stack.
+
 Costs for the port: a second kernel to qualify (panel and the 22 model
 DTBs, rk817 audio/charger/battery gauge, joypad, sleep, the port's
 kernel patches incl. the battery fix 0011, rtl8821cu and the M10 USB

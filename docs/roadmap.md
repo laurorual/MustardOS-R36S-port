@@ -155,6 +155,13 @@ current kernel), never as main until M20:
    [emulator-survey.md](emulator-survey.md) "Kernel 5.10".
 4. Decision for the user with the numbers.
 
+Progress (2026-11-29): step 1 done for dArkOSen 5.10 (boots with the
+port's DTB and p2; menu with libmali g24p0; first numbers in
+emulator-survey "Kernel 5.10"). Open: the rk817 gauge/charger with the
+port's fixes, muhotkey's power key, the RTC convention, modules and
+libmali on p2 (space), the heavier GPU cases (N64 GLideN64, DC in play,
+Saturn), power draw; then ROCKNIX mainline + Panfrost.
+
 ### M20 — Switch to the winner
 
 Full requalification of the chosen kernel (panel, input, audio, charger

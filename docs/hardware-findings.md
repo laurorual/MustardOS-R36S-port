@@ -815,6 +815,15 @@ The open problems behind each "partial" are in STATUS.
   from `current_now` every 20 s, gives the capacity (charged mAh / (1 −
   start SOC)); Configuration → Power → Battery Capacity: Auto (learned,
   else the DTB's) or 2000–5000 mAh.
+- **5.10 BSP on the R35S (M19, 2026-11-29, DavOS-5.10 trial):** boots
+  with the 4.4 DTB; the power key's input name is `rk805 pwrkey` (4.4:
+  `rk8xx_pwrkey`; `muos-press` takes both, muhotkey's board config to
+  check); its rk817 gauge (driver 1.10, none of the port's fixes) shows
+  ~15 points less than 4.4 on the same battery and writes its own
+  dsoc to the PMIC; the RTC date moves ±10 days when switching between
+  4.4 and 5.10 (the RK808 "November 31" quirk handled differently; NTP
+  corrects it once Wi-Fi is up); kbase g29p1 needs a g-series libmali
+  (g24p0 for the G31).
 - **Battery effective resistance (2026-11-14):** ~197 mΩ from 1-min load
   steps, ~217 mΩ at charge start (DT `bat_res` says 100).
 - **RTC wake from power-off:** an alarm in `/sys/class/rtc/rtc0/wakealarm`
