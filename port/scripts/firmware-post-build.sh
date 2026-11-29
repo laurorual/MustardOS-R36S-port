@@ -38,8 +38,9 @@ ln -sfn /run/muos/gamecontrollerdb.txt "$1/usr/lib/gamecontrollerdb.txt"
 # gptokeyb2 then can't load and mReader & co. get no buttons
 ln -sfn /mnt/mmc/MUOS/PortMaster/libinterpose.aarch64.so "$1/usr/lib/libinterpose.aarch64.so"
 # M5: mount point of the slot-2 card (script/device/storage.sh; the root
-# is read-only, so it must exist in the image)
-mkdir -p "$1/mnt/sdcard"
+# is read-only, so it must exist in the image); T3 round 3: the same for
+# M15's USB storage (the mount found no /mnt/usb)
+mkdir -p "$1/mnt/sdcard" "$1/mnt/usb"
 snd=$1/opt/muos/share/theme/MustardOS/sound
 for n in info_open info_close; do
     python3 /port/scripts/wav-highpass.py "$snd/$n.wav" "$snd/$n.wav.tmp" && mv "$snd/$n.wav.tmp" "$snd/$n.wav"

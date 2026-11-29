@@ -46,4 +46,8 @@ tasks_exec() {
     [ -z "$bad" ] || { printf '%s\n' "$bad" >&2; return 1; }
 }
 check "task scripts executable" tasks_exec
+# T3 round 3: storage.sh mounts on the read-only root (no mkdir there)
+for d in /mnt/sdcard /mnt/usb; do
+    check "mount point $d" sh -c "debugfs -R 'stat $d' '$img' 2>/dev/null | grep -q 'Type: directory'"
+done
 exit $fail

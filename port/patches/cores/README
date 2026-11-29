@@ -12,3 +12,8 @@ fake08/ (v1.1.1 T3): 0001-a-is-o.patch, own: RetroPad A (the physical A,
 right) is PICO-8's O and B is X, as Picante8 and the official PICO-8 with
 the board mapping, so A confirms and B cancels in every PICO-8 core
 (upstream maps them by position, B = O).
+
+prboom/ (T3 round 3): 0001-classic-layout-analog-sticks.patch, own: the
+default "Doom Gamepad Classic (PS1)" layout also reads the sticks (left:
+move/strafe, right: turn, Y runs), as the "Modern" layout does; the
+classic one read the D-pad only, so the R36S sticks did nothing.

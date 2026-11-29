@@ -1,0 +1,26 @@
+diff --git a/libretro/libretro.c b/libretro/libretro.c
+index c9f479c..d66c96e 100644
+--- a/libretro/libretro.c
++++ b/libretro/libretro.c
+@@ -273,6 +273,9 @@ static gamepad_layout_t gp_classic = { // Based on PS1 Doom Port!
+ 		{ 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_R3,     "180 Turn" }, // added in case anyone want it in classic layout
+ 		{ 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_SELECT, "Show/Hide Map" },
+ 		{ 0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_START,  "Show/Hide Menu" },
++		{ 0, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_LEFT, RETRO_DEVICE_ID_ANALOG_X, "Strafe" },
++		{ 0, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_LEFT, RETRO_DEVICE_ID_ANALOG_Y, "Move" },
++		{ 0, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_X, "Turn" },
+ 		{ 0 },
+ 	},
+ 	{	// gamekey,             menukey
+@@ -3684,6 +3687,11 @@ process_input(void)
+                                    heretic ? &gp_heretic_classic : &gp_classic;
+             process_gamepad_buttons(ret, gp->num_buttons, gp->action_lut);
+          }
++			/* muOS R35S port: the handheld's sticks also work on the default
++			 * layout (left: move/strafe, right: turn/look, Y runs as on the
++			 * D-pad); the PS1 layout read the D-pad only */
++			process_gamepad_left_analog();
++			process_gamepad_right_analog(ret & (1 << RETRO_DEVICE_ID_JOYPAD_Y), 0);
+ 			break;
+ 		case RETROPAD_MODERN:
+          if (libretro_supports_bitmasks)
