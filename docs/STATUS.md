@@ -196,6 +196,16 @@ power-cut recovery. Full list per milestone in milestones.md.
 Rounds 1–8 done (m16b, m16c, m17a, m17b, m20c, m20d, m20f, m20g): results and fixes
 in milestones.md (M14–M17 and M20 entries).
 
+**M22 clone bring-up (`dist/firmware/test128-m22a.img.zst`, decision 70):**
+original32 flashed with m22a on the host (the user runs flash-card.sh,
+sudo); its p1 mounted by udisks and the selector run (Variant 1 Panel 3
+A: same pins as the stock DTB, plus speaker amp and charge LEDs); card
+and the Wi-Fi dongle into the clone. Expected: U-Boot logo (the clone's
+U-Boot DTB), ~30 s black (Panel 0 kernel DTB; no buttons), one restart,
+the menu; then T2 over SSH on the clone. Pending: the bench T2 of m22a's
+R35S path (muinput profile choice, muos-press) and the LED test (GPIO 77)
+when the R35S is on.
+
 **Round 9 (the public v1.1.3 on original32; bench test128-m20h):**
 1. Bateria: console desligado no carregador durante a noite; ligar sem o
    carregador: 100 % (pendente).

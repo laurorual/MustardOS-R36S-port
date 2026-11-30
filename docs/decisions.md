@@ -222,6 +222,9 @@ overrides an earlier one where they conflict (noted inline).
 69. (2026-11-30) The rg351v clone models (the user's second R36S is
     one) are the next milestone after v1.1.3, before P2 resumes, with that
     clone as the T3 unit.
+70. (2026-11-30) The clone's test card is original32 with a developer
+    image (SSH: T2 on the clone with the Wi-Fi dongle moved to it); the
+    clone's stock card stays untouched (read-only copy only).
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.
