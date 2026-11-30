@@ -3,7 +3,7 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
-## v1.1.3 (candidate, 2026-11-30)
+## v1.1.3 (2026-11-30)
 
 What MustardOS 2606.0 has and the port lacked (upstream parity):
 
@@ -32,6 +32,13 @@ What MustardOS 2606.0 has and the port lacked (upstream parity):
   Management no longer offers older builds of the cores the image
   already has newer; language pack of 2026-11-27.
 - Battery Capacity row: the cursor reaches it where it is drawn.
+- Battery: after charging overnight while off, the console starts at
+  100 % instead of ~96 %.
+- PortMaster ports: A/B no longer swapped; the volume/brightness bar
+  also shows in 32-bit ports (GameMaker games).
+- Volume keys respond faster on the speaker; Bluetooth headset volume
+  no longer sticks halfway.
+- Danger Settings: Graphics Maximum right below Processor Maximum.
 
 Earlier parity work in the same release:
 

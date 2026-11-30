@@ -59,6 +59,7 @@ case "${1:-}" in
     findmnt -rn -M /userdata >/dev/null || { echo 'runtime: /userdata missing' >&2; exit 1; }
     : > "$state/mounts"
     seed
+    first_boot=$(cat "$port/config/boot/factory_reset" 2>/dev/null) # p3: the rootfs copy stays 1
     (cd /opt/muos/config && find . -type f) | while read -r f; do
         [ -e "$port/config/$f" ] && continue
         mkdir -p "$port/config/${f%/*}"; cp -p "/opt/muos/config/$f" "$port/config/$f"; echo "runtime: added config $f"
@@ -232,23 +233,25 @@ case "${1:-}" in
         echo system > "$c/core.con"; echo "${gov:-performance}" > "$c/core.gov"; echo false > "$c/core.rac"
         echo "runtime: assigned $dir -> $core ($gov)"
     done
-    # M12: the user's own official PICO-8 (muos-pico8): its Raspberry Pi
-    # zip (pico-8_*_raspi.zip) in MUOS/bios/pico8 gives pico8_64 +
-    # pico8.dat; the Splore app is in Applications while they are there.
-    p8=/mnt/mmc/MUOS/bios/pico8
-    mkdir -p "$p8"
-    for z in "$p8"/*.zip; do
-        [ -f "$z" ] || continue
-        { [ -f "$p8/pico8_64" ] && [ -f "$p8/pico8.dat" ]; } && break
-        unzip -ojq "$z" pico-8/pico8_64 pico-8/pico8.dat -d "$p8" && echo "runtime: PICO-8 unpacked from ${z##*/}"
-    done
-    app=/mnt/mmc/MUOS/application/Splore src=/usr/share/muos-r35s/pico8/Splore
-    if [ -f "$p8/pico8_64" ] && [ -f "$p8/pico8.dat" ]; then
-        if ! cmp -s "$src/mux_launch.sh" "$app/mux_launch.sh" 2>/dev/null; then
-            mkdir -p "$app" && cp -R "$src/." "$app/" && echo "runtime: Splore app"
+    if [ "$first_boot" != 1 ]; then
+        # M12: the user's own official PICO-8 (muos-pico8): its Raspberry Pi
+        # zip (pico-8_*_raspi.zip) in MUOS/bios/pico8 gives pico8_64 +
+        # pico8.dat; the Splore app is in Applications while they are there.
+        p8=/mnt/mmc/MUOS/bios/pico8
+        mkdir -p "$p8"
+        for z in "$p8"/*.zip; do
+            [ -f "$z" ] || continue
+            { [ -f "$p8/pico8_64" ] && [ -f "$p8/pico8.dat" ]; } && break
+            unzip -ojq "$z" pico-8/pico8_64 pico-8/pico8.dat -d "$p8" && echo "runtime: PICO-8 unpacked from ${z##*/}"
+        done
+        app=/mnt/mmc/MUOS/application/Splore src=/usr/share/muos-r35s/pico8/Splore
+        if [ -f "$p8/pico8_64" ] && [ -f "$p8/pico8.dat" ]; then
+            if ! cmp -s "$src/mux_launch.sh" "$app/mux_launch.sh" 2>/dev/null; then
+                mkdir -p "$app" && cp -R "$src/." "$app/" && echo "runtime: Splore app"
+            fi
+        elif [ -f "$app/.muos-r35s-port" ]; then
+            rm -rf "$app"; echo "runtime: Splore app removed (no PICO-8)"
         fi
-    elif [ -f "$app/.muos-r35s-port" ]; then
-        rm -rf "$app"; echo "runtime: Splore app removed (no PICO-8)"
     fi
     # M8 item 5 / M8f T3 4: a ScummVM game is its folder NAME with
     # NAME/NAME.scummvm inside (muOS upstream's self-contained layout: the
@@ -292,29 +295,37 @@ case "${1:-}" in
         mkdir -p "$b"
         for l in extra theme; do /usr/libexec/muos-link-or-bind "$s" "$b/$l" || :; done
     fi
-    # M14: blueMSX's Machines and Databases (upstream init/MUOS/bios, C-BIOS
-    # machines working without the user's ROMs). Missing files only: the
-    # user's own machine ROMs and edits stay.
-    s=/usr/share/muos-r35s/bluemsx b=/mnt/mmc/MUOS/bios
-    if [ -d "$s" ] && { [ ! -e "$b/Machines/MSX2+ - C-BIOS/cbios_main_msx2+.rom" ] || [ ! -e "$b/Databases/msxromdb.xml" ]; }; then
-        # (busybox cp -n copies nothing from "DIR/."; whole folders merge)
-        mkdir -p "$b" && cp -R -n "$s/Machines" "$s/Databases" "$b/" && echo "runtime: blueMSX data seeded"
-    fi
-    # M16: game-engine data (PrBoom, ECWolf, Cave Story) into MUOS/bios,
-    # missing files only; Cave Story's folder gets its start entry
-    # (muos-frontend runs bios/nxengine/Doukutsu.exe for it, as upstream's
-    # mu-nxengine.sh).
-    s=/usr/share/muos-r35s/bios-data
-    if [ -d "$s" ] && { [ ! -e "$b/prboom.wad" ] || [ ! -e "$b/ecwolf.pk3" ] || [ ! -e "$b/freej2me-lr.jar" ] || [ ! -e "$b/nxengine/Doukutsu.exe" ]; }; then
-        mkdir -p "$b" && cp -R -n "$s/prboom.wad" "$s/ecwolf.pk3" "$s/freej2me-lr.jar" "$s/nxengine" "$b/" && echo "runtime: engine data seeded"
-    fi
-    if [ -d /mnt/mmc/ROMS/CAVESTORY ] && [ -z "$(ls -A /mnt/mmc/ROMS/CAVESTORY 2>/dev/null)" ]; then
-        : > "/mnt/mmc/ROMS/CAVESTORY/Cave Story.exe"
+    # v1.1.3 (T3 round 8): no content seeds while the first boot runs
+    # (boot/factory_reset 1): muos-install-storage formats p3 only on a card
+    # with no files in ROMS, MUOS/bios, MUOS/application... and these made
+    # every Install of exFAT/FAT32 fail back into the first boot. The start
+    # after the Install seeds them on the new filesystem.
+    if [ "$first_boot" != 1 ]; then
+        # M14: blueMSX's Machines and Databases (upstream init/MUOS/bios, C-BIOS
+        # machines working without the user's ROMs). Missing files only: the
+        # user's own machine ROMs and edits stay.
+        s=/usr/share/muos-r35s/bluemsx b=/mnt/mmc/MUOS/bios
+        if [ -d "$s" ] && { [ ! -e "$b/Machines/MSX2+ - C-BIOS/cbios_main_msx2+.rom" ] || [ ! -e "$b/Databases/msxromdb.xml" ]; }; then
+            # (busybox cp -n copies nothing from "DIR/."; whole folders merge)
+            mkdir -p "$b" && cp -R -n "$s/Machines" "$s/Databases" "$b/" && echo "runtime: blueMSX data seeded"
+        fi
+        # M16: game-engine data (PrBoom, ECWolf, Cave Story) into MUOS/bios,
+        # missing files only; Cave Story's folder gets its start entry
+        # (muos-frontend runs bios/nxengine/Doukutsu.exe for it, as upstream's
+        # mu-nxengine.sh).
+        s=/usr/share/muos-r35s/bios-data
+        if [ -d "$s" ] && { [ ! -e "$b/prboom.wad" ] || [ ! -e "$b/ecwolf.pk3" ] || [ ! -e "$b/freej2me-lr.jar" ] || [ ! -e "$b/nxengine/Doukutsu.exe" ]; }; then
+            mkdir -p "$b" && cp -R -n "$s/prboom.wad" "$s/ecwolf.pk3" "$s/freej2me-lr.jar" "$s/nxengine" "$b/" && echo "runtime: engine data seeded"
+        fi
+        if [ -d /mnt/mmc/ROMS/CAVESTORY ] && [ -z "$(ls -A /mnt/mmc/ROMS/CAVESTORY 2>/dev/null)" ]; then
+            : > "/mnt/mmc/ROMS/CAVESTORY/Cave Story.exe"
+        fi
     fi
     # M16 T3: Background Music -> Global plays MUOS/music (upstream copies
     # its tracks there at install): once per card, so deleted tracks stay
-    # deleted (Restore Background Music brings them back)
-    if ! grep -qx m16-music "$mig" && [ -d /opt/muos/share/media/music ]; then
+    # deleted (Restore Background Music brings them back). Not in the first
+    # boot: its Install keeps only MUOS/port (this marker) of the old p3.
+    if [ "$first_boot" != 1 ] && ! grep -qx m16-music "$mig" && [ -d /opt/muos/share/media/music ]; then
         mkdir -p /userdata/MUOS/music && cp -n /opt/muos/share/media/music/*.ogg /userdata/MUOS/music/ 2>/dev/null &&
             echo "runtime: background music seeded"
         echo m16-music >> "$mig"; sync

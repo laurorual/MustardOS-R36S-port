@@ -14,8 +14,12 @@ MustardOS team.
   unavailable, the boot logo before the menu may look wrong, and the
   battery figures come from dArkOSen's device tree for that model.
 - Bluetooth (since v1.1.3) comes from the RTL8821CU adapter, so it is
-  there only while that adapter is plugged in. Tested with a headset;
-  controllers are paired the same way but were not confirmed yet.
+  there only while that adapter is plugged in. Tested with a headset and
+  an 8BitDo controller. In a game a Bluetooth controller is Player 2:
+  choose it for Player 1 in the pause menu (Settings → Input → Port 1 →
+  Controller). Turning Wi-Fi back on reconnects it after a few seconds
+  (the adapter restarts). The headset's own volume is the top of the
+  console's volume range.
 - After a warm reboot the RTL8821CU occasionally fails to start (about 1
   in 7): unplug and plug it again.
 - At power-on the first Wi-Fi scan sometimes hangs; the system resets the
@@ -86,8 +90,9 @@ MustardOS team.
   distorts, as in MustardOS.
 - After waking from sleep inside a game, Wi-Fi returns when the game
   ends.
-- Menus not yet tested on this port: Direct Link, Proxy Settings, static
-  IP addresses.
+- Menus not yet tested on this port: Direct Link (cable only: two
+  USB-Ethernet adapters; never connect two R36S USB-C ports directly),
+  Proxy Settings, static IP addresses.
 - **Web Dashboard:** `http://muos.local` needs a computer or phone that
   resolves `.local` names (mDNS: Linux, macOS, recent Windows; most
   Android browsers do not). Otherwise open `http://` plus the console's

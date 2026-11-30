@@ -8,6 +8,15 @@ Results and checklists of finished Phase 5 milestones, moved out of
 
 Decisions 57–67 (STATUS "Current milestone" has the item list).
 
+- T3 round 8 (m20g, 2026-11-30): 2, 3, 4, 5 ok; 1 pending. 6 (public
+  image on original32, flashed with Etcher): Install exFAT came back to
+  the first boot twice, settings kept. p3 `MUOS/log/install-storage.log`
+  (read on the host): "the card already has files in ROMS: not
+  formatted". S91 had seeded `ROMS/CAVESTORY/Cave Story.exe` and 623
+  files in MUOS/bios (blueMSX M14, engine data M16) at the first start;
+  the first-boot T2 (`t2-first-boot.sh`) last ran in M13. Fix (m20h): S91
+  seeds no content (bios data, Cave Story, Splore, background music)
+  while p3's boot/factory_reset is 1; the start after the Install does.
 - T3 round 7 (m20f, 2026-11-30): 3, 4 ok; 1 pending; 5 no fps change at
   1512 MHz (Hoopervania GPU/game-bound); 6 after the fixes. Fixes in m20g
   (raw `fdc2605f…`, p2 `7e0301ed…`):

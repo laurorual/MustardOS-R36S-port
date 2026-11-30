@@ -11,24 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m20c": {
-      "reason": "M20 (v1.1.3 parity): m20b + Startup Last Content/Resume with RetroArch Network Wait (resume.sh), Startup Brightness, RetroArch Cache, Thermal Zones, Maximum GPU, Random Theme, one Bluetooth READY at a time, PipeWire restart when WirePlumber is gone; raw e652e245, p2 a6dc3dfe",
-      "files": [
-        "dist/firmware/test128-m20c.img.zst",
-        "dist/firmware/test128-m20c.img.zst.sha256",
-        "dist/firmware/test128-m20c.manifest",
-        "build/m3a/test128-m20c.p2.img"
-      ]
-    },
-    "test128-m20f": {
-      "reason": "M20 T3 round 6 fixes (battery 0014, BT volume/pairing, ports A/B and 32-bit volume bar, tun for Direct Link)",
-      "files": [
-        "dist/firmware/test128-m20f.img.zst",
-        "dist/firmware/test128-m20f.img.zst.sha256",
-        "build/m3a/test128-m20f.p2.img",
-        "dist/firmware/test128-m20f.manifest"
-      ]
-    },
     "test128-m20g": {
       "reason": "M20 T3 round 7 fixes (BT volume steps, muos-volumed PID, Danger row order)",
       "files": [
@@ -38,8 +20,17 @@
         "dist/firmware/test128-m20g.manifest"
       ]
     },
+    "test128-m20h": {
+      "reason": "M20 T3 round 8 fix: no content seeds during the first boot (Install exFAT/FAT32 looped)",
+      "files": [
+        "dist/firmware/test128-m20h.img.zst",
+        "dist/firmware/test128-m20h.img.zst.sha256",
+        "build/m3a/test128-m20h.p2.img",
+        "dist/firmware/test128-m20h.manifest"
+      ]
+    },
     "v1.1.3-public": {
-      "reason": "Public v1.1.3 candidate from the m20g rootfs (check-public-image ok, Bluetooth firmware kept: decision 68); raw 336d8f2f, p2 13c5b755; publish after the user's T3, then delete",
+      "reason": "Public v1.1.3 candidate from the m20h rootfs (check-public-image ok, Bluetooth firmware kept: decision 68); raw 7cc4f0c4, p2 c607f5e4; publish after the user's T3, then delete",
       "files": [
         "dist/firmware/MustardOS-R36S-port-v1.1.3.img.xz",
         "dist/firmware/MustardOS-R36S-port-v1.1.3.img.xz.sha256",
