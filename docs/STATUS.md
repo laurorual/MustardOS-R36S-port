@@ -212,6 +212,38 @@ in milestones.md (M14–M17 and M20 entries).
    (slot 1, test128 fora ou no slot 2): primeiro boot, Instalar exFAT,
    menu em pt-BR, Wi-Fi, Bluetooth com o fone.
 
+## RESUME HERE (paused 2026-11-30 ~14:30 for a host reboot)
+
+Exact step when paused: debugging `t2-m16.sh` on the **m20f trial root**
+(bench booted with `/etc/muos-root-trial`, p3 `MUOS/trial/rootfs.img` =
+m20f, sha `c8e23e69…`; main p2 still m20d). Its game checks fail (NES,
+Cave Story, MSX, Stella: `hz` ≤ 49 or empty from
+`/run/muos/storage/pickles/performance.csv`, C64 passed once), though a
+hand-run NES launch showed 60 fps; m20d passed 13/13. Was running the
+suite's `game` function with `set -x` (scratchpad script, lost on
+reboot: re-create from `t2-m16.sh` lines 22–38 + `t2-game.lib.sh`).
+A test game may still be open on the device: `device.sh run
+'/usr/libexec/muos-press fn+start'` first.
+
+m20f trial-root T2 otherwise: t2-t3r6 6/6 (after the kernel check was
+fixed to look at the p2's shipped Image), t2-m20 22/22, t2-t3r2 18/18,
+t2-t3r3 5/5 (logs `build/logs/m20/*-m20f.log`).
+
+Remaining, in order:
+1. Find the t2-m16 game failure (m20f regression vs a test artefact:
+   compare with m20d's `performance.csv`; suspects: the levelbar preload
+   by name in `muos-frontend`, `muos-volume-step`). Fix → m20g if needed
+   (retire m20f, rebuild public).
+2. Re-arm the trial root on the main root, then
+   `muos-root-trial write-p2 /userdata/MUOS/trial/rootfs.img c8e23e69e5ee7d406bee97e66454294cf3483f1759b7547b37830e786b075e1d`
+   (pre-authorized); after it, muos-boot-sync installs kernel
+   8ce580b6 (patch 0014). Never overwrite `MUOS/trial/rootfs.img` while
+   on the trial root.
+3. Commit, final STATUS (bench = m20f), send round 7 (T3 queue below) by
+   Telegram (chat 64458451) with the end-of-milestone report.
+4. After round 7: recovery promotion, source zips + publish script's
+   commit redone, the user publishes.
+
 ## Current milestone: M20 — v1.1.3, upstream parity completed (P1)
 
 Goal: close every difference of upstream-gap.md "Final comparison"

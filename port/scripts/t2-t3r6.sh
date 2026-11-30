@@ -9,7 +9,8 @@
 #  3. muos-volume-step takes the fast path on the built-in output only;
 #  4. the scan screen's pairing runs the port's bt_device.sh (an absent MAC
 #     fails cleanly with bluetoothctl's answer in the log);
-#  5. kernel patch 0014 is in the main record's Image (its log string).
+#  5. kernel patch 0014 is in the Image this p2 ships (muos-boot-sync
+#     installs it on p1 after write-p2).
 # Summary on stdout; details in build/logs/t2-t3r6.log.
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/.." && cd .. && pwd)
@@ -28,6 +29,6 @@ check levelbar-armhf 'f=$(find /mnt/mmc/ports -maxdepth 2 -name gmloader 2>/dev/
 check pad-mapping-lib32 '[ "$(readlink /usr/lib32/gamecontrollerdb.txt)" = "$(readlink /usr/lib/gamecontrollerdb.txt)" ] && readlink /usr/lib32/gamecontrollerdb.txt'
 check volume-step-builtin 'v=$(cat /opt/muos/config/settings/general/volume); /usr/libexec/muos-volume-step U; a=$(cat /opt/muos/config/settings/general/volume); /usr/libexec/muos-volume-step D; b=$(cat /opt/muos/config/settings/general/volume); echo "$v $a $b"; [ "$b" = "$v" ]'
 check bt-scan-pairing 'grep -q "bt_device.sh\" connect" /opt/muos/script/mux/bt_scan.sh && /opt/muos/script/mux/bt_scan.sh connect AA:BB:CC:DD:EE:01 >/dev/null 2>&1; rc=$?; grep "Pairing .AA:BB:CC:DD:EE:01.: Device AA:BB:CC:DD:EE:01 not available" /opt/muos/log/*bt_device.log | tail -n1; [ "$rc" != 0 ] && grep -q "Default agent request successful" /run/muos/bt_pair.out'
-check kernel-0014 'grep -a -q "past fcc %d, voltage %d: full" "/boot/$(/usr/libexec/muos-boot-slot status | sed -n "/^== main/,/^==/s/^image=//p" | head -n1)"'
+check kernel-0014 'for k in /usr/share/muos-r35s/boot/Image-*; do echo "$k"; grep -a -q "past fcc %d, voltage %d: full" "$k" || exit 1; done'
 echo "t2-t3r6: $pass passed, $fail failed (log ${log#"$repo"/})"
 [ "$fail" = 0 ]
