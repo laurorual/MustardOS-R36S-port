@@ -739,6 +739,16 @@ The open problems behind each "partial" are in STATUS.
   `finish_base` outside CHARGE_FINISH. Patched: rsoc ≥ 99 %, charger
   online, |I| ≤ 100 mA → finish mode, +1 % per ~92 s: 98 → 100 % "Full"
   in 2 min after boot.
+- **The user's second R36S, a clone (2026-11-30, its stock card's DTB,
+  `build/rf3536k3ka.dtb` = `rk3326-evb-lp3-v12-linux.dtb`, md5
+  `86aa365c…`):** a generic Rockchip "evb lpddr3 v12" BSP DTB (st7703
+  panel, rk817, a seekwave sv6160 node, no joypad/gpio-keys node: its
+  firmware reads the pad elsewhere), design capacity 3124 mAh. Its panel
+  init sequence equals dArkOSen's clone models G80CA-MB V1.2 (0422/0423)
+  Panel 9, G80C-MB V1.1 Panel 9 and R36S-V12 Variant 1 Panel 3 A (all
+  rg351v U-Boot DTB, 3124 mAh, joypad only); the stock timing runs the
+  panel at ~80 Hz (hfp 46, hbp 44), dArkOSen's at 59.97 Hz (168/161).
+  The web tool r36s.dpdns.org calls it "Clone Type 1 Panel 5".
 - **Counter past the FCC after charging while off (2026-11-30, kernel
   patch 0014):** a night on the charger, console off: stored 2256 mAh,
   counter 4066 at boot (FCC 2434), OCV 4161 mV. The halt path took the

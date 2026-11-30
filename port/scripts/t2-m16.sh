@@ -30,8 +30,10 @@ game() { # DIR FILE [CORE]
     else
         game_start "$f" "$d" > /dev/null 2>&1 || return 1
     fi
-    sleep 18
-    hz=$(r 'grep "^observed_present_hz," /run/muos/storage/pickles/performance.csv | cut -d, -f2')
+    # muxretro writes the first capture 15 s after arming it (~19 s after
+    # the launch on m20f): wait for it instead of a fixed 18 s
+    hz=$(r 'for _ in $(seq 1 40); do [ -f /run/muos/storage/pickles/performance.csv ] && break; sleep 1; done
+            sleep 1; grep "^observed_present_hz," /run/muos/storage/pickles/performance.csv | cut -d, -f2')
     echo "     $d/$f ${c:+($c) }hz=$hz"
     game_stop > /dev/null 2>&1
     awk -v h="$hz" 'BEGIN { exit !(h > 49) }'

@@ -39,7 +39,11 @@ Decisions 57–67 (STATUS "Current milestone" has the item list).
     there are no USB-Ethernet adapters: Direct Link itself stays untested;
     round 7 tests Game Link over Wi-Fi.
   - T2 `t2-t3r6.sh` (both preload classes, the lib32 pad link, the
-    built-in volume step, scan-screen pairing, 0014 in the main Image).
+    built-in volume step, scan-screen pairing, 0014 in the shipped Image);
+    m20f trial root: t2-t3r6 6/6, t2-m20 22/22, t2-m16 13/13 (its game
+    checks read the capture at a fixed 18 s; muxretro writes it ~19 s
+    after the launch: now waited for), t2-t3r2 18/18, t2-t3r3 5/5; then
+    write-p2, kernel 8ce580b6 promoted by muos-boot-sync.
 - T3 round 5 (m20c, 2026-11-30): 1, 3, 4, 5, 6, 9, 10 ok (5: Explore
   Content slow once right after zram+swap on); 2 partial (headset sound
   ok, reconnects; volume keys did not reach it; an 8BitDo Ultimate 2

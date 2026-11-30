@@ -13,8 +13,8 @@ finished milestones: [milestones.md](milestones.md) (M1–M7 in
 Phase 5 (own-card firmware). M1–M13 done; **v1.1.2 published
 2026-11-28** (GitHub's latest). m20c is the recovery image. **Now: M20,
 v1.1.3 (P1 upstream parity, M14–M20)**: T3 rounds 1–6 done; round 6's
-fixes in **test128-m20f** (kernel 0014 promoted on the bench, p2 on the
-trial root) and the **public v1.1.3 candidate** rebuilt from it (published
+fixes in **test128-m20f** (bench p2 + kernel 0014, all T2 suites ok) and
+the **public v1.1.3 candidate** rebuilt from it (published
 by the user after round 7 with `build/release/publish-v1.1.3.sh`; its
 source zips and the script's commit are redone then). P2 (M19, kernel measurement) paused.
 Plan: roadmap.md (P1 parity with MustardOS 2606.0, P2 GPU/kernel base,
@@ -23,10 +23,11 @@ P3 extra standalone emulators).
 ## Device and bench
 
 - **Bench (2026-11-30, M20):** **test128 in slot 1**, p2 =
-  `test128-m20d` (trial-root T2: `t2-m20.sh` 21/21, `t2-m16.sh` 13/13,
-  `t2-t3r2.sh` 18/18, `t2-t3r3.sh` 5/5; written by write-p2 2026-11-30;
-  p2-previous = m20c in `MUOS/trial`; Hoopervania installed in Ports), kernel `Image-ee0f169774b0` (patch 0012) promoted to
-  main by `muos-boot-sync`. p3 as before plus Extras (vTree Gold, 2048
+  `test128-m20f` (trial-root T2: `t2-t3r6.sh` 6/6, `t2-m20.sh` 22/22,
+  `t2-m16.sh` 13/13, `t2-t3r2.sh` 18/18, `t2-t3r3.sh` 5/5; written by
+  write-p2 2026-11-30; p2-previous = m20d in `MUOS/trial`; Hoopervania
+  and MEGA MAN Sunrise in Ports), kernel `Image-8ce580b6fbd5` (patch
+  0014) promoted to main by `muos-boot-sync`. p3 as before plus Extras (vTree Gold, 2048
   Plus, RetroArch data, mReader, XRoar, Crisp, OpenBOR), Pyxel 3.0.5 in
   `MUOS/port/pyxel`, armgba/gpSP/mGBA/Stella from Core Management,
   background music, T2 content in ROMS/{MEDIA,BOOKS,OPENBOR,COCO,PYXEL},
@@ -40,8 +41,8 @@ P3 extra standalone emulators).
   bench card in slot 1 (mmcblk0 by DT alias), slot 2 empty. `user_init` = 1 (the trial guards in `MUOS/init`), time
   zone −03. Access, identity and card layout: procedures.md.
 - p1 `bootlogo.bmp` = the press-kit logo (`d6e6d189…`).
-- **Boot records:** test128 main = `Image-ee0f169774b0` (0012), previous
-  = `Image-494d1c3d5ebd`, + a Panel 0 DTB (original32: `494d1c3d5ebd`); p1 has all 16 undervolt DTBs, the 21 distinct model DTBs and
+- **Boot records:** test128 main = `Image-8ce580b6fbd5` (0014), previous
+  = `Image-ee0f169774b0`, + a Panel 0 DTB (original32: `494d1c3d5ebd`); p1 has all 16 undervolt DTBs, the 21 distinct model DTBs and
   `dtb-variants.txt` (22 `m-` keys).
 - **test128 p3:** ROMs (also in `port/roms/`; systems listed in milestones M8),
   Wi-Fi profile `Home.ini`, the six themes, BIOS (PSX, DC, Saturn, Sega
@@ -62,8 +63,8 @@ card, bootloader included (procedures.md).
 | Image | Content | State |
 |---|---|---|
 | **`dist/firmware/test128-m20c.img.zst`** (raw `e652e245…`, p2 `a6dc3dfe…`, `build/m3a/test128-m20c.p2.img`) | M20, v1.1.3 parity | **recovery since 2026-11-30** (T3 round 5: only small problems, fixed in m20d; m17a and p4test retired); p2-previous on test128 |
-| `dist/firmware/test128-m20d.img.zst` (raw `198f258d…`, p2 `0a16fa29…`, `build/m3a/test128-m20d.p2.img`) | round 5 fixes | T3 round 6: battery, BT volume/pairing, port pad mapping and 32-bit volume bar (fixed in m20e) |
-| `dist/firmware/test128-m20f.img.zst` (raw `61e3afa4…`, p2 `c8e23e69…`, `build/m3a/test128-m20f.p2.img`) | round 6 fixes (kernel 0014, tun) | trial-root T2; T3 round 7 |
+| `dist/firmware/test128-m20d.img.zst` (raw `198f258d…`, p2 `0a16fa29…`, `build/m3a/test128-m20d.p2.img`) | round 5 fixes | T3 round 6: battery, BT volume/pairing, port pad mapping and 32-bit volume bar (fixed in m20f); p2-previous on test128 |
+| `dist/firmware/test128-m20f.img.zst` (raw `61e3afa4…`, p2 `c8e23e69…`, `build/m3a/test128-m20f.p2.img`) | round 6 fixes (kernel 0014, tun) | on the test128 p2 since 2026-11-30; T2 suites ok; T3 round 7 pending |
 | `dist/firmware/MustardOS-R36S-port-v1.1.3.img.xz` (+ `.p2.img.gz`, raw `9c59afe8…`, p2 `090f4b69…`) | public v1.1.3 candidate (m20f rootfs, Bluetooth firmware) | check-public-image ok; publish after round 7, then delete |
 | (v1.1.2 public, m13e) | on GitHub (release, latest; raw `166bccec…`, p2 `87992779…`); local files and m13e retired 2026-11-29 | T3 ok 2026-11-28 |
 | (v1.1.1 public, m12f) | on GitHub (release); local files and m12f retired | T3 ok 2026-11-27 |
@@ -181,6 +182,13 @@ power-cut recovery. Full list per milestone in milestones.md.
   same link over Wi-Fi instead (Pickles' manual Game Link, Netplay).
   The clone needs the port's image: its DTB → `dtb-survey.sh` against
   dArkOSen's models before it boots our firmware.
+- **rg351v clone wave (new, 2026-11-30):** the user's second R36S is a
+  clone matching dArkOSen's clone models (hardware-findings "The user's
+  second R36S"). Supporting it needs the rg351v U-Boot, the clone DTBs in
+  the selector (+ port deltas) and input mapping without `odroidgo3-keys`
+  (roadmap "later model waves"). Recommendation: a milestone right after
+  v1.1.3 (before P2 resumes), with the clone as its T3 unit; until then
+  it must not boot the port's image.
 - Which [emulator-survey.md](emulator-survey.md) items go into P3
   (decision 53, after P2).
 
@@ -189,7 +197,8 @@ power-cut recovery. Full list per milestone in milestones.md.
 Rounds 1–6 done (m16b, m16c, m17a, m17b, m20c, m20d): results and fixes
 in milestones.md (M14–M17 and M20 entries).
 
-**Round 7 (test128-m20f; then the public v1.1.3 on original32):**
+**Round 7 (test128-m20f; then the public v1.1.3 on original32; Game Link
+between two consoles waits for the clone wave):**
 1. Bateria: console desligado no carregador durante a noite; ligar sem o
    carregador: 100 %.
 2. Fone BT conectado (Configuração → Conectividade → Bluetooth): o
@@ -203,46 +212,9 @@ in milestones.md (M14–M17 and M20 entries).
    aparece; o mesmo em MEGA MAN Sunrise e Doukutsu-rs.
 5. Opcional: Configuração → Configurações perigosas → Máximo do
    processador → 1512 MHz; Hoopervania: FPS (voltar a 1296 depois).
-6. Dois consoles na mesma rede Wi-Fi (o segundo com a imagem do port):
-   um jogo de GB com 2 jogadores (Gambatte) nos dois; FN (menu de pausa)
-   → Game Link → Modo Link: Anfitrião num, Cliente no outro com o
-   Endereço do host (IP do primeiro): o link conecta. Opcional: Netplay
-   pelo mesmo menu.
-7. Imagem pública `MustardOS-R36S-port-v1.1.3.img.xz` no original32
+6. Imagem pública `MustardOS-R36S-port-v1.1.3.img.xz` no original32
    (slot 1, test128 fora ou no slot 2): primeiro boot, Instalar exFAT,
    menu em pt-BR, Wi-Fi, Bluetooth com o fone.
-
-## RESUME HERE (paused 2026-11-30 ~14:30 for a host reboot)
-
-Exact step when paused: debugging `t2-m16.sh` on the **m20f trial root**
-(bench booted with `/etc/muos-root-trial`, p3 `MUOS/trial/rootfs.img` =
-m20f, sha `c8e23e69…`; main p2 still m20d). Its game checks fail (NES,
-Cave Story, MSX, Stella: `hz` ≤ 49 or empty from
-`/run/muos/storage/pickles/performance.csv`, C64 passed once), though a
-hand-run NES launch showed 60 fps; m20d passed 13/13. Was running the
-suite's `game` function with `set -x` (scratchpad script, lost on
-reboot: re-create from `t2-m16.sh` lines 22–38 + `t2-game.lib.sh`).
-A test game may still be open on the device: `device.sh run
-'/usr/libexec/muos-press fn+start'` first.
-
-m20f trial-root T2 otherwise: t2-t3r6 6/6 (after the kernel check was
-fixed to look at the p2's shipped Image), t2-m20 22/22, t2-t3r2 18/18,
-t2-t3r3 5/5 (logs `build/logs/m20/*-m20f.log`).
-
-Remaining, in order:
-1. Find the t2-m16 game failure (m20f regression vs a test artefact:
-   compare with m20d's `performance.csv`; suspects: the levelbar preload
-   by name in `muos-frontend`, `muos-volume-step`). Fix → m20g if needed
-   (retire m20f, rebuild public).
-2. Re-arm the trial root on the main root, then
-   `muos-root-trial write-p2 /userdata/MUOS/trial/rootfs.img c8e23e69e5ee7d406bee97e66454294cf3483f1759b7547b37830e786b075e1d`
-   (pre-authorized); after it, muos-boot-sync installs kernel
-   8ce580b6 (patch 0014). Never overwrite `MUOS/trial/rootfs.img` while
-   on the trial root.
-3. Commit, final STATUS (bench = m20f), send round 7 (T3 queue below) by
-   Telegram (chat 64458451) with the end-of-milestone report.
-4. After round 7: recovery promotion, source zips + publish script's
-   commit redone, the user publishes.
 
 ## Current milestone: M20 — v1.1.3, upstream parity completed (P1)
 
@@ -275,9 +247,9 @@ Goal: close every difference of upstream-gap.md "Final comparison"
 10. Image, trial-root T2, the public image as v1.1.3; T3 round 5.
 
 Progress (2026-11-30): T3 rounds 5 and 6 done; round 6's fixes in
-test128-m20f (kernel 0014 on the bench; p2 trial-root T2) and the public
+test128-m20f (bench p2 + kernel 0014, T2 suites ok) and the public
 candidate rebuilt from it (milestones.md M20). Left: T3 round 7; then
-write-p2 of m20f, recovery promotion, the source zips and the publish
+recovery promotion, the source zips and the publish
 script's commit redone, and the user runs
 `build/release/publish-v1.1.3.sh` (the agent's git push is refused by
 the environment; the user publishes only after testing) and the public
