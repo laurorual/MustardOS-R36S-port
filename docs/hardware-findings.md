@@ -749,6 +749,16 @@ The open problems behind each "partial" are in STATUS.
   rg351v U-Boot DTB, 3124 mAh, joypad only); the stock timing runs the
   panel at ~80 Hz (hfp 46, hbp 44), dArkOSen's at 59.97 Hz (168/161).
   The web tool r36s.dpdns.org calls it "Clone Type 1 Panel 5".
+- **rg351v U-Boot DTB (M22, 2026-11-30, dArkOSen clone folders
+  `rg351v-uboot.dtb` vs the port's `rk3326-muos-r35s-panel0-uboot.dtb`,
+  `dts-delta.py`):** the SD controller (dwmmc ff370000, cd-gpio) is the
+  same; it differs in the panel (an RG351V init sequence, not the clone's
+  st7703; reset-gpios on another bank, an `enable-gpios`, a vcc18_lcd
+  regulator), the backlight PWM, the debug UART (serial-id 5 vs 2),
+  charge-animation values and the battery node. The port's U-Boot loads
+  this control DTB from p1 (`init_kernel_dtb`, hwrev fixed to rg351mp):
+  on a clone it matters for the boot logo and charge screen, not for
+  reading the card.
 - **Counter past the FCC after charging while off (2026-11-30, kernel
   patch 0014):** a night on the charger, console off: stored 2256 mAh,
   counter 4066 at boot (FCC 2434), OCV 4161 mV. The halt path took the
