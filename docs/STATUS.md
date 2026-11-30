@@ -237,14 +237,13 @@ Goal: close every difference of upstream-gap.md "Final comparison"
    into round 5.
 10. Image, trial-root T2, the public image as v1.1.3; T3 round 5.
 
-Progress (2026-11-30): T3 rounds 5 and 6 done; round 6's fixes in
-test128-m20f (bench p2 + kernel 0014, T2 suites ok) and the public
-candidate rebuilt from it (milestones.md M20). Left: T3 round 7; then
-recovery promotion, the source zips and the publish
-script's commit redone, and the user runs
-`build/release/publish-v1.1.3.sh` (the agent's git push is refused by
-the environment; the user publishes only after testing) and the public
-files are deleted (retention `v1.1.3-public`). Next: M19 (P2) resumes.
+Progress (2026-11-30): T3 rounds 5–9 done (battery-while-off check
+still pending: a hotfix if it fails). m20h on the bench p2 and recovery;
+the public v1.1.3 (m20h rootfs) T3 ok on original32; source zips
+redone (repository at `65345d7`), `build/release/publish-v1.1.3.sh`
+tags `65345d7`. Left: the user runs the publish script; then the public
+files are deleted (retention `v1.1.3-public`, the source zips) and M20
+closes. Next: M22 (below), then M19 (P2).
 
 Progress (2026-11-29): items 1–8 done to T2 on the trial roots of
 test128-m20b and m20c (details in milestones.md M20). Fixes from
@@ -261,6 +260,23 @@ Netplay). Item 10: m20c written to p2 (write-p2, then t2-m20 20/21:
 all but the trial-root check); round 5 sent; after it: recovery
 promotion, the public v1.1.3 image, source zips and release notes when
 the user decides. Decision 67 (p2 may grow): not needed (~100 MB free).
+
+**Next: M22 — rg351v clones (decision 69; v1.2.0 if the clone works).**
+Plan (research started 2026-11-30, host only):
+1. U-Boot: the port's U-Boot already loads its control DTB from p1
+   (`rk3326-muos-r35s-panel0-uboot.dtb`, board.c `init_kernel_dtb`, hwrev
+   fixed to rg351mp); dArkOSen's clone folders ship `rg351v-uboot.dtb`.
+   Compare it with the port's U-Boot DTB (display, SD/mmc, keys, PMIC):
+   a per-model U-Boot DTB on p1 may be enough (no U-Boot rebuild).
+2. Kernel DTB: dArkOSen's 4 matching clone DTBs + the port's deltas
+   (`make-dtb-model.sh`, `dts-delta.py`), in models.txt / the selectors.
+3. Input: no `odroidgo3-keys` node (volume/power from the joypad):
+   muhotkey/muinput board config, `muos-press`, the hotkey JSONs.
+4. Battery table 3124 mAh; the seekwave sv6160 node (built-in Wi-Fi?) on
+   the stock DTB only.
+5. T2 on the bench where possible (the clone DTB must never boot the
+   bench: memory "no foreign-panel DTB trials"); T3 on the clone with a
+   test card the user flashes (the clone is not on SSH until it boots).
 
 **M19 (P2, started 2026-11-29, paused for M20):** dArkOSen 5.10 (DavOS-5.10) built
 (`build-kernel-510.sh`), boots as a trial kernel on the bench with the
