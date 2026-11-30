@@ -145,6 +145,16 @@ settings, swap/zram, idle/irq, Direct Link + USB function, hardware-less
 rows unavailable, core/RetroArch updates without performance cost, Core
 Management pin dates. Interrupts M19 (decision 54-style: P1 first).
 
+### M22 — rg351v clone models (decision 69, after v1.1.3, before P2)
+
+dArkOSen's 13 clone models on the rg351v board (the user's second R36S
+matches G80CA/G80C Panel 9 and Variant 1 Panel 3 A: hardware-findings
+"The user's second R36S"): the rg351v U-Boot (board DTB), the clone DTBs
+in the model selector with the port's deltas, input without
+`odroidgo3-keys` (volume/power from the joypad: muhotkey/muinput board
+config), the battery table, T3 on the clone. Then Game Link/Netplay
+between two consoles.
+
 ## P2 — GPU and kernel base
 
 ### M19 — Measurement (trial kernels only)
@@ -191,7 +201,7 @@ performance first.
 
 - Overclock beyond stock (CPU above 1512 MHz, GPU above 520 MHz) as a
   labelled option.
-- Later model waves: the rg351v clones and R50S (other input names),
+- Later model waves: R50S (other input names; the rg351v clones: M22),
   the Y3506 boards, the 720/1024 panels (a frontend resolution port).
 - Automated builds and update packages.
 

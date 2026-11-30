@@ -219,6 +219,9 @@ overrides an earlier one where they conflict (noted inline).
 68. (2026-11-30) The public image keeps the unmodified Realtek Bluetooth
     firmware (rtl_bt; LICENSING "permitted"), replacing decision 38's
     "no" for it: Bluetooth would not work for users otherwise.
+69. (2026-11-30) The rg351v clone models (the user's second R36S is
+    one) are the next milestone after v1.1.3, before P2 resumes, with that
+    clone as the T3 unit.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

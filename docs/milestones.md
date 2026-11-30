@@ -8,6 +8,27 @@ Results and checklists of finished Phase 5 milestones, moved out of
 
 Decisions 57–67 (STATUS "Current milestone" has the item list).
 
+- T3 round 7 (m20f, 2026-11-30): 3, 4 ok; 1 pending; 5 no fps change at
+  1512 MHz (Hoopervania GPU/game-bound); 6 after the fixes. Fixes in m20g
+  (raw `fdc2605f…`, p2 `7e0301ed…`):
+  - 2 BT volume stuck at ~50 % up / ~40 % down (pressing repeatedly),
+    freed after a while: each press re-read the level the headset reports
+    back (rounded, late). muos-volume-step now steps other outputs from the
+    level it last set while the keys are in use (10 s, /run/muos/volume.ext),
+    else from the live level.
+  - found on the way: muos-volumed recorded pipewire-pulse's PID (`pidof
+    pipewire` lists both) and never counted as healthy: every press, also
+    on the speaker, fell back to two wpctl calls.
+  - 3 the 8BitDo paired and drove the menu; in games it is Player 2:
+    Pickles keeps Port 1 on the built-in pad and sets the others to Auto
+    (upstream). Pause menu → Settings → Input → Port 1 → Controller picks
+    it. Wi-Fi back on reconnects it: the radio-on USB reset of the combo
+    dongle (kept: it guards the Wi-Fi firmware), the pad reconnects.
+  - 5 Danger: Graphics Maximum right after Processor Maximum (frontend
+    0012). The frontend patch set no longer rebuilt from the base (0001
+    had lost its ui_muxconnect hunks, 0014 repeated 0012's; a reused src
+    tree hid it): fixed, and with the old order it reproduces the shipped
+    libmuxmod byte for byte.
 - T3 round 6 (m20d, 2026-11-30): 3, 4, 6, 7, 8 ok; 9 (public image)
   after the fixes. Fixes in m20f (raw `61e3afa4…`, p2 `c8e23e69…`):
   - 1 BT headset volume: muos-volume-step wrote node Props on the

@@ -12,22 +12,23 @@ finished milestones: [milestones.md](milestones.md) (M1–M7 in
 
 Phase 5 (own-card firmware). M1–M13 done; **v1.1.2 published
 2026-11-28** (GitHub's latest). m20c is the recovery image. **Now: M20,
-v1.1.3 (P1 upstream parity, M14–M20)**: T3 rounds 1–6 done; round 6's
-fixes in **test128-m20f** (bench p2 + kernel 0014, all T2 suites ok) and
-the **public v1.1.3 candidate** rebuilt from it (published
-by the user after round 7 with `build/release/publish-v1.1.3.sh`; its
-source zips and the script's commit are redone then). P2 (M19, kernel measurement) paused.
+v1.1.3 (P1 upstream parity, M14–M20)**: T3 rounds 1–7 done; round 7's
+fixes in **test128-m20g** (bench p2 + kernel 0014) and the **public
+v1.1.3 candidate** rebuilt from it (published by the user after round 8
+with `build/release/publish-v1.1.3.sh`; its source zips and the script's
+commit are redone then). Next milestone after v1.1.3: the rg351v clone
+wave (agreed 2026-11-30), then P2. P2 (M19, kernel measurement) paused.
 Plan: roadmap.md (P1 parity with MustardOS 2606.0, P2 GPU/kernel base,
 P3 extra standalone emulators).
 
 ## Device and bench
 
 - **Bench (2026-11-30, M20):** **test128 in slot 1**, p2 =
-  `test128-m20f` (trial-root T2: `t2-t3r6.sh` 6/6, `t2-m20.sh` 22/22,
+  `test128-m20g` (trial-root T2: `t2-t3r6.sh` 6/6, `t2-m20.sh` 22/22,
   `t2-m16.sh` 13/13, `t2-t3r2.sh` 18/18, `t2-t3r3.sh` 5/5; written by
-  write-p2 2026-11-30; p2-previous = m20d in `MUOS/trial`; Hoopervania
+  write-p2 2026-11-30; p2-previous = m20f in `MUOS/trial`; Hoopervania
   and MEGA MAN Sunrise in Ports), kernel `Image-8ce580b6fbd5` (patch
-  0014) promoted to main by `muos-boot-sync`. p3 as before plus Extras (vTree Gold, 2048
+  0014) main. p3 as before plus Extras (vTree Gold, 2048
   Plus, RetroArch data, mReader, XRoar, Crisp, OpenBOR), Pyxel 3.0.5 in
   `MUOS/port/pyxel`, armgba/gpSP/mGBA/Stella from Core Management,
   background music, T2 content in ROMS/{MEDIA,BOOKS,OPENBOR,COCO,PYXEL},
@@ -62,17 +63,17 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| **`dist/firmware/test128-m20c.img.zst`** (raw `e652e245…`, p2 `a6dc3dfe…`, `build/m3a/test128-m20c.p2.img`) | M20, v1.1.3 parity | **recovery since 2026-11-30** (T3 round 5: only small problems, fixed in m20d; m17a and p4test retired); p2-previous on test128 |
-| `dist/firmware/test128-m20d.img.zst` (raw `198f258d…`, p2 `0a16fa29…`, `build/m3a/test128-m20d.p2.img`) | round 5 fixes | T3 round 6: battery, BT volume/pairing, port pad mapping and 32-bit volume bar (fixed in m20f); p2-previous on test128 |
-| `dist/firmware/test128-m20f.img.zst` (raw `61e3afa4…`, p2 `c8e23e69…`, `build/m3a/test128-m20f.p2.img`) | round 6 fixes (kernel 0014, tun) | on the test128 p2 since 2026-11-30; T2 suites ok; T3 round 7 pending |
-| `dist/firmware/MustardOS-R36S-port-v1.1.3.img.xz` (+ `.p2.img.gz`, raw `9c59afe8…`, p2 `090f4b69…`) | public v1.1.3 candidate (m20f rootfs, Bluetooth firmware) | check-public-image ok; publish after round 7, then delete |
+| **`dist/firmware/test128-m20c.img.zst`** (raw `e652e245…`, p2 `a6dc3dfe…`, `build/m3a/test128-m20c.p2.img`) | M20, v1.1.3 parity | **recovery since 2026-11-30** (T3 round 5: only small problems, fixed in m20d; m17a and p4test retired); |
+| `dist/firmware/test128-m20f.img.zst` (raw `61e3afa4…`, p2 `c8e23e69…`, `build/m3a/test128-m20f.p2.img`) | round 6 fixes (kernel 0014, tun) | T3 round 7: BT volume stuck, Danger row order (fixed in m20g); p2-previous on test128 |
+| `dist/firmware/test128-m20g.img.zst` (raw `fdc2605f…`, p2 `7e0301ed…`, `build/m3a/test128-m20g.p2.img`) | round 7 fixes | on the test128 p2 since 2026-11-30; T2 suites ok; T3 round 8 pending |
+| `dist/firmware/MustardOS-R36S-port-v1.1.3.img.xz` (+ `.p2.img.gz`, raw `336d8f2f…`, p2 `13c5b755…`) | public v1.1.3 candidate (m20g rootfs, Bluetooth firmware) | check-public-image ok; publish after round 8, then delete |
 | (v1.1.2 public, m13e) | on GitHub (release, latest; raw `166bccec…`, p2 `87992779…`); local files and m13e retired 2026-11-29 | T3 ok 2026-11-28 |
 | (v1.1.1 public, m12f) | on GitHub (release); local files and m12f retired | T3 ok 2026-11-27 |
 | (v1.1.0, v1.0.0, v1.0.0-rc2 public) | on GitHub; local files retired | T3 ok 2026-11-25/26 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 
-5/5 versions in `storage-retention.json` (M2, m20c, m20d, m20f,
-v1.1.3-public; m17b and m20e retired 2026-11-30, p4test, m17a, m20a,
+5/5 versions in `storage-retention.json` (M2, m20c, m20f, m20g,
+v1.1.3-public; m17b, m20e and m20d retired 2026-11-30, p4test, m17a, m20a,
 m20b, m13e and earlier before).
 `build/release`: notes and publish scripts of v1.1.1/v1.1.2 (templates),
 `v1.1.3-notes.md`, `publish-v1.1.3.sh` (pushes main, tags a commit,
@@ -162,8 +163,9 @@ power-cut recovery. Full list per milestone in milestones.md.
 - **THIRD-PARTY generator:** `third-party.sh` lags the hand-edited M20
   lines of THIRD-PARTY.txt (armhf, Bluetooth, core pins); regenerating
   now would drop them: bring the script up to date before using it.
-- **Bluetooth controllers:** pairing was hardened (m20d) but no
-  controller has paired yet on the bench (round 6).
+- **Bluetooth controllers:** an 8BitDo pairs from the scan screen (round
+  7, m20f); in games it is Player 2 until chosen for Port 1 (Pickles);
+  turning Wi-Fi back on reconnects it (the combo dongle's USB reset).
 
 ## Decisions for the user
 
@@ -182,36 +184,31 @@ power-cut recovery. Full list per milestone in milestones.md.
   same link over Wi-Fi instead (Pickles' manual Game Link, Netplay).
   The clone needs the port's image: its DTB → `dtb-survey.sh` against
   dArkOSen's models before it boots our firmware.
-- **rg351v clone wave (new, 2026-11-30):** the user's second R36S is a
+- **rg351v clone wave (agreed 2026-11-30: after v1.1.3, before P2):** the user's second R36S is a
   clone matching dArkOSen's clone models (hardware-findings "The user's
   second R36S"). Supporting it needs the rg351v U-Boot, the clone DTBs in
   the selector (+ port deltas) and input mapping without `odroidgo3-keys`
-  (roadmap "later model waves"). Recommendation: a milestone right after
-  v1.1.3 (before P2 resumes), with the clone as its T3 unit; until then
-  it must not boot the port's image.
+  (roadmap "later model waves"), with the clone as its T3 unit; until
+  then it must not boot the port's image.
 - Which [emulator-survey.md](emulator-survey.md) items go into P3
   (decision 53, after P2).
 
 ## T3 queue
 
-Rounds 1–6 done (m16b, m16c, m17a, m17b, m20c, m20d): results and fixes
+Rounds 1–7 done (m16b, m16c, m17a, m17b, m20c, m20d, m20f): results and fixes
 in milestones.md (M14–M17 and M20 entries).
 
-**Round 7 (test128-m20f; then the public v1.1.3 on original32; Game Link
-between two consoles waits for the clone wave):**
+**Round 8 (test128-m20g; then the public v1.1.3 on original32):**
 1. Bateria: console desligado no carregador durante a noite; ligar sem o
-   carregador: 100 %.
-2. Fone BT conectado (Configuração → Conectividade → Bluetooth): o
-   primeiro Vol+ aumenta (não abaixa); Vol+/Vol− no menu e num jogo
-   mudam o fone com a barra; o máximo é o volume do próprio fone.
-3. 8BitDo em modo Bluetooth e pareamento, Configuração → Conectividade →
-   Bluetooth → Buscar dispositivos Bluetooth → escolher o 8BitDo
-   (até ~1 min): pareia e mexe no menu. Se falhar, só avisar (o log traz
-   a resposta do Bluetooth).
-4. Explorar conteúdo → Ports → Hoopervania: A/B certos, barra de volume
-   aparece; o mesmo em MEGA MAN Sunrise e Doukutsu-rs.
-5. Opcional: Configuração → Configurações perigosas → Máximo do
-   processador → 1512 MHz; Hoopervania: FPS (voltar a 1296 depois).
+   carregador: 100 % (pendente da rodada 7).
+2. Fone BT: num jogo (SMB3) e no menu, Vol+ e Vol− apertando várias vezes
+   e segurando, do mínimo ao máximo e de volta: sem travar no meio.
+3. Alto-falante: Vol+/Vol− segurados num jogo respondem rápido e a barra
+   acompanha.
+4. 8BitDo conectado, num jogo: FN (menu de pausa) → Configurações →
+   Entrada → Porta 1 → Controle → o 8BitDo: ele joga como Jogador 1.
+5. Configuração → Configurações perigosas: "Máximo dos gráficos" logo
+   abaixo de "Máximo do processador".
 6. Imagem pública `MustardOS-R36S-port-v1.1.3.img.xz` no original32
    (slot 1, test128 fora ou no slot 2): primeiro boot, Instalar exFAT,
    menu em pt-BR, Wi-Fi, Bluetooth com o fone.
