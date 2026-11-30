@@ -1,0 +1,11 @@
+--- a/input/devices/evdev/portable.c
++++ b/input/devices/evdev/portable.c
+@@ -145,6 +145,8 @@
+ 
+ static const struct portable_profile portable_profiles[] = {
+     {"rk-r35s-p0", "GO-Super Gamepad", "odroidgo3-keys", &rk_r35s_p0_gamepad, layout_r35s, rumble_none, 1, 1, 0},
++    /* M22: rg351v clones: the same pad, volume on rk_keys (SARADC) */
++    {"rk-r35s-clone", "GO-Super Gamepad", "rk29-keypad", &rk_r35s_p0_gamepad, layout_r35s, rumble_none, 1, 1, 0},
+     {"gcs-h36s", "adc_gamepad", NULL, &gcs_h36s_gamepad, layout_standard, rumble_axp, 1, 1, 0},
+     {"mgx-zero28", "magicx-input", NULL, &mgx_zero28_gamepad, layout_zero28, rumble_axp, 1, 1, 0},
+     {"rk-g350-v", "g350_joypad", NULL, &rk_g350_v_gamepad, layout_g350, rumble_rk_pwm, 1, 1, 0},

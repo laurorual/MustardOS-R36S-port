@@ -36,6 +36,7 @@ p2_start=262144 p2_sectors=2097152 p1_start=32768 p1_sectors=204800
 base_p2_sectors=1048576 base_p3_start=1310720 p3_start=2359296 p3_sectors=2097152
 m2_image=780935823cb8c86e4330c8c8157ebb4005fb5580e68e72c4b0c4e480bab42d2f
 m2_dtb=496bbe3591f8619f059ebc384277ecdd17fd41f956aef40de20afb46b92d5b49
+r35s_uboot_dtb=82e2a6156de99493a41dd32186936573283e6dacbc6e1858dbe9b53a49df42fb # base p1's U-Boot control DTB
 private=(/var/lib/muos-network/dropbear_ed25519_host_key /var/lib/muos-network/network.conf
     /etc/muos-network-authorized_key)
 
@@ -173,14 +174,26 @@ echo "undervolt=$udn" >> "$bf/dtb-variants.txt"
 # every p1 DTB; models.txt (id, name) and the PC selectors go to the card
 # root. muos-model switches main to the chosen one.
 "$repo/port/scripts/make-dtb-model.sh" "$work/models" > "$work/models.list"
-[ "$(wc -l < "$work/models.list")" = "$(grep -vc '^#' "$repo/port/packaging/models.txt")" ] ||
+[ "$(wc -l < "$work/models.list")" = "$(grep -v '^#' "$repo/port/packaging/models.txt" | grep -vc '^[^ ]*@uboot ')" ] ||
     { echo 'model DTBs missing' >&2; exit 1; }
-printf 'default\tR36S-V12 2023-08-18 Panel 0 (R35S, the port default)\n' > "$bf/models.txt"
+# M22: the U-Boot control DTBs (U-Boot loads p1
+# rk3326-muos-r35s-panel0-uboot.dtb): the R35S one from the base p1 and each
+# clone model's, as uboot-<sha12>.dtb; models.txt's third column names the
+# model's, which the selectors copy over that file.
+mcopy -n -i "$img@@$((p1_start * 512))" ::rk3326-muos-r35s-panel0-uboot.dtb "$work/r35s-uboot.dtb"
+[ "$(sha "$work/r35s-uboot.dtb")" = "$r35s_uboot_dtb" ] || { echo 'base p1 U-Boot DTB differs' >&2; exit 1; }
+udef=uboot-$(printf '%s' "$r35s_uboot_dtb" | cut -c1-12).dtb; mv "$work/r35s-uboot.dtb" "$bf/$udef"
+printf 'default\tR36S-V12 2023-08-18 Panel 0 (R35S, the port default)\t%s\n' "$udef" > "$bf/models.txt"
 while read -r id msha name; do
     n=panel0-$(printf '%s' "$msha" | cut -c1-12).dtb
     [ -f "$bf/$n" ] || cp "$work/models/$id.dtb" "$bf/$n"
     echo "m-$id=$n" >> "$bf/dtb-variants.txt"
-    printf '%s\t%s\n' "$id" "$name" >> "$bf/models.txt"
+    u=$udef
+    if [ -f "$work/models/$id.uboot.dtb" ]; then
+        u=uboot-$(sha "$work/models/$id.uboot.dtb" | cut -c1-12).dtb
+        [ -f "$bf/$u" ] || cp "$work/models/$id.uboot.dtb" "$bf/$u"
+    fi
+    printf '%s\t%s\t%s\n' "$id" "$name" "$u" >> "$bf/models.txt"
 done < "$work/models.list"
 rm -rf "$work/models" "$work/models.list"
 cp "$repo/port/device/rk-r35s-p0/p1/select-model.sh" "$bf/select-model.sh"

@@ -359,6 +359,13 @@ By hand (development):
   port battery node: never boot a model's battery table on the bench)
   runs it both ways and restores the undervolt. `dtb-survey.sh` classifies
   dArkOSen's models (input names, key codes, board type).
+- Clone models (M22): `ID@uboot SHA256 PATH` lines in `models.txt` pin
+  each clone model's U-Boot control DTB; the image ships every one on p1
+  as `uboot-<sha12>.dtb` (the R35S one too) and p1 `models.txt` names it
+  in a third column. The selectors copy it over
+  `rk3326-muos-r35s-panel0-uboot.dtb` (the file U-Boot loads) before
+  writing `model.txt`; `muos-model check` repairs a mismatch. A clone
+  U-Boot DTB never boots the bench (it drives other pins).
 - Wi-Fi dongles (M10): `t2-wifi-detect.sh` (the worker's detection
   against fake USB IDs; read-only); firmware from
   `fetch-wifi-firmware.sh` (pinned linux-firmware, staged by

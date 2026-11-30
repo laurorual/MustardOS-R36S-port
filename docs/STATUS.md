@@ -262,27 +262,35 @@ promotion, the public v1.1.3 image, source zips and release notes when
 the user decides. Decision 67 (p2 may grow): not needed (~100 MB free).
 
 **Next: M22 — rg351v clones (decision 69; v1.2.0 if the clone works).**
-Plan (research started 2026-11-30, host only):
-1. U-Boot: the port's U-Boot already loads its control DTB from p1
-   (`rk3326-muos-r35s-panel0-uboot.dtb`, board.c `init_kernel_dtb`, hwrev
-   fixed to rg351mp); dArkOSen's clone folders ship `rg351v-uboot.dtb`.
-   Compare it with the port's U-Boot DTB (display, SD/mmc, keys, PMIC):
-   a per-model U-Boot DTB on p1 may be enough (no U-Boot rebuild).
-2. Kernel DTB: dArkOSen's 4 matching clone DTBs + the port's deltas
-   (`make-dtb-model.sh`, `dts-delta.py`), in models.txt / the selectors.
-3. Input: no `odroidgo3-keys` node (volume/power from the joypad):
-   muhotkey/muinput board config, `muos-press`, the hotkey JSONs.
-4. Battery table 3124 mAh; the seekwave sv6160 node (built-in Wi-Fi?) on
-   the stock DTB only.
-5. The clone's stock card was copied read-only on 2026-11-30
-   (`build/clone/stock/`, hardware-findings "The clone's stock card").
-   It uses DDR V2.08, a Rockchip evb_px30 U-Boot and a BSP 5.10 kernel,
-   and its pad is a `micro,gamepad` node. Check that the port's idbloader
-   (DDR v1.10) and the dArkOSen clone DTBs' joypad match these GPIOs
-   before the first T3 card.
-6. T2 on the bench where possible (the clone DTB must never boot the
-   bench: memory "no foreign-panel DTB trials"); T3 on the clone with a
-   test card the user flashes (the clone is not on SSH until it boots).
+Findings (2026-11-30, host only): the clone's stock card (read-only copy,
+`build/clone/stock/`) and dArkOSen's 13 clone models (`build/clone/darkosen/`).
+All 13 use `odroidgo3-joypad` "GO-Super Gamepad" with the port's key codes
+(only GPIOs differ, in the DTB); volume is `rockchip,key` ("rk29-keypad",
+SARADC ch 2) instead of the R35S gpio-keys "odroidgo3-keys". Each model
+ships a U-Boot DTB (6 distinct); the Panel 9 one (the user's clone group)
+has the clone's exact panel init and timing. The port U-Boot loads its
+control DTB from p1 by a fixed name, and the R35S one drives G3_C0 (the
+clone's A button) as panel reset: clones need their own on p1.
+Items:
+1. Models: the 13 clone DTBs + port deltas and their pinned U-Boot DTBs
+   (`make-dtb-model.sh`); p1 `uboot-<sha12>.dtb` (the R35S one too) and a
+   third models.txt column naming each model's U-Boot DTB.
+2. Selectors (.sh/.command/.bat): copy the chosen model's U-Boot DTB
+   over `rk3326-muos-r35s-panel0-uboot.dtb` (temp file, size check,
+   rename); `default` restores the R35S one.
+3. `muos-model` / `muos-boot-sync`: keep the U-Boot DTB with the model
+   (sync new `uboot-*.dtb`, never gc them; `check` repairs a mismatch).
+4. Input: muinput profile `rk-r35s-clone` (aux "rk29-keypad"), S95 picks
+   it by the input names; `muos-press` falls back to rk29-keypad.
+5. LEDs: the R35S LED (GPIO 77, red/blue per the user; dArkOSen uses it)
+   and the clone's (charge red G0_C1/blue G0_A0, RGB G2_A0-2): T2 on the
+   bench, then the upstream LED rows if they fit.
+6. T2: selector logic on the host (a fake p1), muinput profile choice and
+   the R35S unchanged on the bench (clone DTBs never boot the bench).
+7. Image: a clone test card (decision below), v1.2.0 public candidate.
+   Clone first start: U-Boot with its DTB, kernel on the Panel 0 DTB
+   (black, ~30 s, don't press buttons), S89 arms the model, restart.
+8. Docs: hardware-findings, procedures (models), roadmap.
 
 **M19 (P2, started 2026-11-29, paused for M20):** dArkOSen 5.10 (DavOS-5.10) built
 (`build-kernel-510.sh`), boots as a trial kernel on the bench with the

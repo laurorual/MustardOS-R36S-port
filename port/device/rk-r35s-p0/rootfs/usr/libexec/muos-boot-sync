@@ -85,6 +85,12 @@ arm)
     fi
     # M10: the model list and the PC model selectors in the card root (no
     # trial: muos-model arms a chosen model itself)
+    # M22: the U-Boot control DTBs models.txt names (before models.txt;
+    # the active rk3326-muos-r35s-panel0-uboot.dtb is the selectors' job)
+    for f in "$src"/uboot-*.dtb; do
+        { [ -f "$f" ] && ! cmp -s "$f" "$boot/${f##*/}"; } || continue
+        p1_rw; put "$f" "${f##*/}"; p1_ro; log "${f##*/} added"
+    done
     for f in models.txt select-model.bat select-model.sh select-model.command; do
         { [ -f "$src/$f" ] && ! cmp -s "$src/$f" "$boot/$f"; } || continue
         p1_rw; put "$src/$f" "$f"; p1_ro; log "$f updated"

@@ -31,3 +31,33 @@ r36s-v30-2025-18-11-2603 2137b7bcedde183ed2b11d17391e9f90180008591f7392a23b7d736
 r36s-y02-2024-12-18 207a16bd639cff802dc7975f59c4118e5289ff66a87c4d46af6d55e56d2b99ee r36s/R36S-Y02 2024-12-18/rk3326-r36s-linux.dtb
 r36xx-v21-2024-12-18 9d3ec1e1f7032608fe0a6e28a6fa18d1c83b9b116410dbbfb033f8e5847b1b2c r36s/R36XX-V21 2024-12-18/rk3326-r36s-linux.dtb
 rk3326-d3 bde08408e406460d8e2b4fe1f6ef55be4acb71cc86bb596e06103a8dd255b39b r36s/RK3326-D3/rk3326-r36s-linux.dtb
+# M22 (decision 69): dArkOSen's clone models (rg351v board: the stock
+# firmware's micro,gamepad pins, volume on rockchip,key "rk29-keypad");
+# each with its U-Boot control DTB (ID@uboot), which the selectors put on
+# p1 as rk3326-muos-r35s-panel0-uboot.dtb.
+g80ca-mb-v12-20250422-panel-8 5ed62c7eac4cade10d8c54232c7c99f5f1e2a1cf38fe9d6f3d106be1b1f468aa clone/G80CA-MB V1.2-20250422 Panel 8/rk3326-r36s-linux.dtb
+g80ca-mb-v12-20250422-panel-8@uboot d7cfe8a0dec06842e08ec3199fb648ead2c88ee735aa7b725eb298a78693a41b clone/G80CA-MB V1.2-20250422 Panel 8/rg351v-uboot.dtb
+g80ca-mb-v12-20250422-panel-9 2b583bedcd9dc261b5e0f5a4eefc919d1232202ecaec3717864cf8d423717594 clone/G80CA-MB V1.2-20250422 Panel 9/rk3326-r36s-linux.dtb
+g80ca-mb-v12-20250422-panel-9@uboot 381eceb67db364ab55abf37ea8c15b18ec08912aa0852a70de2a922c7efd0c5e clone/G80CA-MB V1.2-20250422 Panel 9/rg351v-uboot.dtb
+g80ca-mb-v12-20250423-panel-8 7dd589ff2a8ad839a2b258648db797a545a98e699d126eb4bf7615e1b94f044a clone/G80CA-MB V1.2-20250423 Panel 8/rk3326-r36s-linux.dtb
+g80ca-mb-v12-20250423-panel-8@uboot d7cfe8a0dec06842e08ec3199fb648ead2c88ee735aa7b725eb298a78693a41b clone/G80CA-MB V1.2-20250423 Panel 8/rg351v-uboot.dtb
+g80ca-mb-v12-20250423-panel-9 b47c9f25fa9d5f538091b063d914724563b9588183bde3cbb098a11c969e32a2 clone/G80CA-MB V1.2-20250423 Panel 9/rk3326-r36s-linux.dtb
+g80ca-mb-v12-20250423-panel-9@uboot 381eceb67db364ab55abf37ea8c15b18ec08912aa0852a70de2a922c7efd0c5e clone/G80CA-MB V1.2-20250423 Panel 9/rg351v-uboot.dtb
+g80ca-mb-v13-20251212-panel-8 8f0e1e23763ee1ffdf8bdb903e9b38b46f38a0d605d4ea37489c7b54024fa78f clone/G80CA-MB V1.3-20251212 Panel 8/rk3326-r36s-linux.dtb
+g80ca-mb-v13-20251212-panel-8@uboot d7cfe8a0dec06842e08ec3199fb648ead2c88ee735aa7b725eb298a78693a41b clone/G80CA-MB V1.3-20251212 Panel 8/rg351v-uboot.dtb
+g80c-mb-v11-20250319-panel-8 95092d22014aa8301a1ba367c949e7e5db26368ef3c57678ae40abc33491f2c8 clone/G80C-MB V1.1-20250319 Panel 8/rk3326-r36s-linux.dtb
+g80c-mb-v11-20250319-panel-8@uboot 97b5e017578ee559dd34a598fddd036d3c6efd9d83ff5fcb1ef5285c0728ac13 clone/G80C-MB V1.1-20250319 Panel 8/rg351v-uboot.dtb
+g80c-mb-v11-20250319-panel-9 0daa40167067bf91efbc522c69a059cbd55b02f0da7b526363880ee5bbaf157f clone/G80C-MB V1.1-20250319 Panel 9/rk3326-r36s-linux.dtb
+g80c-mb-v11-20250319-panel-9@uboot 381eceb67db364ab55abf37ea8c15b18ec08912aa0852a70de2a922c7efd0c5e clone/G80C-MB V1.1-20250319 Panel 9/rg351v-uboot.dtb
+r36s-v12-2023-08-18-variant-1-panel-3-a 07af3bb893acffa8ff4354d837ade4a092b7604ab393b42d59ae7f38c9b3080b clone/R36S-V12 2023-08-18 Variant 1 Panel 3 A/rk3326-r36s-linux.dtb
+r36s-v12-2023-08-18-variant-1-panel-3-a@uboot 381eceb67db364ab55abf37ea8c15b18ec08912aa0852a70de2a922c7efd0c5e clone/R36S-V12 2023-08-18 Variant 1 Panel 3 A/rg351v-uboot.dtb
+r36s-v12-2023-08-18-variant-1-panel-8-a ae5339e2ab73d79af071bf5baba5bf73275249f16591cec043d53fc673217490 clone/R36S-V12 2023-08-18 Variant 1 Panel 8 A/rk3326-r36s-linux.dtb
+r36s-v12-2023-08-18-variant-1-panel-8-a@uboot 3a875dddb457b0a8c0358c41c4986f094c93c1b5dbc739808da176904cf6b52d clone/R36S-V12 2023-08-18 Variant 1 Panel 8 A/rg351v-uboot.dtb
+r36s-v12-2023-08-18-variant-2-panel-1 62d3fd3a6b977589a2d35fb88847e0d323b719c450ff18d7c0a4d7c9c33f3579 clone/R36S-V12 2023-08-18 Variant 2 Panel 1/rk3326-r36s-linux.dtb
+r36s-v12-2023-08-18-variant-2-panel-1@uboot 6a46d129abfe311576b1781ee07ddc5655dd9103eb914815b2b6418379de064f clone/R36S-V12 2023-08-18 Variant 2 Panel 1/rg351v-uboot.dtb
+r36s-v12-2023-08-18-variant-2-panel-1-a 4c0755b5a3782147b9e7460c26a0e0c494773598cacabaea323d6410a6bd6d4b clone/R36S-V12 2023-08-18 Variant 2 Panel 1 A/rk3326-r36s-linux.dtb
+r36s-v12-2023-08-18-variant-2-panel-1-a@uboot 6a46d129abfe311576b1781ee07ddc5655dd9103eb914815b2b6418379de064f clone/R36S-V12 2023-08-18 Variant 2 Panel 1 A/rg351v-uboot.dtb
+r36s-v12-2023-08-18-variant-3-panel-3 182e0d7e311033b4480e580f6d8fc834e7ae0cfaeeb9b40b4fdde6f714b6aaef clone/R36S-V12 2023-08-18 Variant 3 Panel 3/rk3326-r36s-linux.dtb
+r36s-v12-2023-08-18-variant-3-panel-3@uboot bb9397879e96a70c39b9b01574c4f563ee532b269b0ccdd0c87ed4767cf1cd30 clone/R36S-V12 2023-08-18 Variant 3 Panel 3/rg351v-uboot.dtb
+r36s-v12-2023-08-18-variant-3-panel-a 6520f43fa9100a3795c338cc1aae0a60afea0d06d4c2e31a469bd0cd10134199 clone/R36S-V12 2023-08-18 Variant 3 Panel A/rk3326-r36s-linux.dtb
+r36s-v12-2023-08-18-variant-3-panel-a@uboot de0c06ac668584236853f21a2f43166a882222d86febe0253071388b12c5a9a1 clone/R36S-V12 2023-08-18 Variant 3 Panel A/rg351v-uboot.dtb

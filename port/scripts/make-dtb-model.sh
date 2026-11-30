@@ -10,8 +10,13 @@
 # A derived line "ID +BASE NODE:PROP=N NAME..." (BASE listed above it) is
 # BASE's DTB with one more delta, the u32 PROP of NODE set to N, shown as
 # NAME (2026-11-27: Panel 4 with vfront-porch 16, a user's dArkOSen DTB).
+# M22: the clone models (dArkOSen's clone/ folders, rg351v board) also pin
+# their U-Boot control DTB, a line "ID@uboot SHA256 PATH" below the model's
+# own (every clone/ model needs one; copied unchanged). Their names end in
+# " (clone)".
 #   make-dtb-model.sh OUTDIR   writes OUTDIR/ID.dtb, its source OUTDIR/ID.dts
 #                              and OUTDIR/ID.dts.diff (dts-delta.py lines),
+#                              OUTDIR/ID.uboot.dtb for a clone model,
 #                              prints "ID SHA256 NAME" per model
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/../.." && pwd)
@@ -21,6 +26,14 @@ work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 # pinned inputs, copied so the container sees plain names
 while read -r id want path; do
     case "$id" in ''|'#'*) continue ;; esac
+    if [ "${id%@uboot}" != "$id" ]; then
+        m=${id%@uboot}
+        [ -f "$work/$m.in.dtb" ] || { echo "make-dtb-model: $id: model $m not above it" >&2; exit 1; }
+        [ "$(sha256sum < "$src/$path" | cut -d' ' -f1)" = "$want" ] ||
+            { echo "make-dtb-model: $path does not match its pin" >&2; exit 1; }
+        cp "$src/$path" "$work/$m.uboot"
+        continue
+    fi
     if [ "${want#+}" != "$want" ]; then
         base=${want#+} delta=${path%% *}
         [ -f "$work/$base.in.dtb" ] || { echo "make-dtb-model: $id: base $base not above it" >&2; exit 1; }
@@ -32,8 +45,14 @@ while read -r id want path; do
     [ "$(sha256sum < "$src/$path" | cut -d' ' -f1)" = "$want" ] ||
         { echo "make-dtb-model: $path does not match its pin" >&2; exit 1; }
     cp "$src/$path" "$work/$id.in.dtb"
-    n=${path%/*}; printf '%s\t%s\n' "$id" "${n#*/}" >> "$work/names"
+    n=${path%/*}; c=; case $path in clone/*) c=' (clone)'; : > "$work/$id.clone" ;; esac
+    printf '%s\t%s%s\n' "$id" "${n#*/}" "$c" >> "$work/names"
 done < "$list"
+for f in "$work"/*.clone; do
+    [ -e "$f" ] || continue
+    m=$(basename "$f" .clone)
+    [ -f "$work/$m.uboot" ] || { echo "make-dtb-model: clone model $m has no @uboot line" >&2; exit 1; }
+done
 podman run --rm --network=none -v "$work:/d:z" localhost/muos-r35s-phase4-kernel:20261024 sh -euc '
 cd /d
 for in in *.in.dtb; do
@@ -68,7 +87,12 @@ while IFS=$'\t' read -r id name; do
     fi
     bad=$(grep -vE -e "$extra" -e '^prop /aliases mmc0: <none> => "/dwmmc@ff370000"$|^prop /aliases mmc1: <none> => "/dwmmc@ff380000"$|^-node /gpu-opp-table/opp-600000000$|^prop /__symbols__ [a-z0-9_]+: "/gpu-opp-table/opp-600000000" => <none>$' "$d" || :)
     [ -z "$bad" ] || { echo "make-dtb-model: $id: unexpected DTB diff:" >&2; echo "$bad" | head >&2; exit 1; }
-    [ "$(grep -c '^prop /aliases mmc[01]: ' "$d")" = 2 ] || { echo "make-dtb-model: $id: aliases not added" >&2; exit 1; }
+    # added, or already the same (the clone DTBs carry them)
+    [ "$(grep -c '^prop /aliases mmc[01]: ' "$d")" = 2 ] || {
+        awk '/^\taliases \{/,/^\t\};/' "$work/$id.dts" | grep -q 'mmc0 = "/dwmmc@ff370000";' &&
+            awk '/^\taliases \{/,/^\t\};/' "$work/$id.dts" | grep -q 'mmc1 = "/dwmmc@ff380000";'
+    } || { echo "make-dtb-model: $id: aliases not added" >&2; exit 1; }
     cp "$work/$id.dtb" "$out/$id.dtb"; cp "$work/$id.dts" "$out/$id.dts"; cp "$d" "$out/$id.dts.diff"
+    if [ -f "$work/$id.uboot" ]; then cp "$work/$id.uboot" "$out/$id.uboot.dtb"; else rm -f "$out/$id.uboot.dtb"; fi
     printf '%s %s %s\n' "$id" "$(sha256sum < "$out/$id.dtb" | cut -d' ' -f1)" "$name"
 done < "$work/names"

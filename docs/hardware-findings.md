@@ -765,13 +765,21 @@ The open problems behind each "partial" are in STATUS.
 - **rg351v U-Boot DTB (M22, 2026-11-30, dArkOSen clone folders
   `rg351v-uboot.dtb` vs the port's `rk3326-muos-r35s-panel0-uboot.dtb`,
   `dts-delta.py`):** the SD controller (dwmmc ff370000, cd-gpio) is the
-  same; it differs in the panel (an RG351V init sequence, not the clone's
-  st7703; reset-gpios on another bank, an `enable-gpios`, a vcc18_lcd
-  regulator), the backlight PWM, the debug UART (serial-id 5 vs 2),
+  same; it differs in the panel (reset-gpios G3_D3, `enable-gpios` G3_A3
+  = the stock vcc18-lcd; the Panel 9 one carries the clone's exact init
+  sequence and the stock ~80 Hz timing; 6 distinct U-Boot DTBs over the 13
+  models), the backlight PWM, the debug UART (serial-id 5 vs 2),
   charge-animation values and the battery node. The port's U-Boot loads
   this control DTB from p1 (`init_kernel_dtb`, hwrev fixed to rg351mp):
-  on a clone it matters for the boot logo and charge screen, not for
-  reading the card.
+  on a clone it matters for the boot logo, the charge screen and pin
+  safety: the R35S control DTB drives G3_C0 (panel reset), the clone's A
+  button. The port's Panel 0 kernel DTB does too (panel reset G3_C0).
+- **dArkOSen's 13 clone models (M22):** all `odroidgo3-joypad` "GO-Super
+  Gamepad" with the port's key codes (only GPIOs and labels differ;
+  Variant 2 swaps the X/Y labels and amux-en G2_B4), volume `rockchip,key`
+  on SARADC ch 2 (input name "rk29-keypad", `rk_keys.c`, built in); the
+  joypad GPIOs equal the stock firmware's `micro,gamepad` key-gpios but
+  G3_B7 (unused), the amux pins its "rocker" GPIOs.
 - **Counter past the FCC after charging while off (2026-11-30, kernel
   patch 0014):** a night on the charger, console off: stored 2256 mAh,
   counter 4066 at boot (FCC 2434), OCV 4161 mV. The halt path took the

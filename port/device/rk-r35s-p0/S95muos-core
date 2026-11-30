@@ -115,8 +115,15 @@ case "${1:-}" in
             [ "$audio_rc" = 0 ] || echo 'muOS core: audio unavailable, continuing silent' >&2
         fi
         if [ "$input" = 1 ]; then
+            # M22: rg351v clones have no odroidgo3-keys; their volume keys
+            # are rk_keys' "rk29-keypad" (muinput profile rk-r35s-clone)
+            profile=rk-r35s-p0
+            if ! grep -q '^N: Name="odroidgo3-keys"$' /proc/bus/input/devices &&
+                grep -q '^N: Name="rk29-keypad"$' /proc/bus/input/devices; then
+                profile=rk-r35s-clone
+            fi
             start-stop-daemon -S -b -m -p "$state/input.pid" \
-                -x /opt/muos/frontend/muinput -- --device rk-r35s-p0 --foreground --rumble-strength 0
+                -x /opt/muos/frontend/muinput -- --device "$profile" --foreground --rumble-strength 0
         fi
         touch "$state/ready"
         exit "$audio_rc"

@@ -22,7 +22,12 @@ node=/dev/muos-pad pwr=/dev/muos-pwrkey vol=/dev/muos-volkey
 node_for "$node" 'GO-Super Gamepad'
 # M19: the 5.10 BSP names the power key "rk805 pwrkey"
 node_for "$pwr" "$(grep -lx "rk8xx_pwrkey\|rk805 pwrkey" /sys/class/input/event*/device/name 2>/dev/null | head -n1 | xargs cat 2>/dev/null)"
-node_for "$vol" odroidgo3-keys
+# M22: rg351v clones: the volume keys are rk_keys' "rk29-keypad"
+if grep -qx odroidgo3-keys /sys/class/input/event*/device/name 2>/dev/null; then
+    node_for "$vol" odroidgo3-keys
+else
+    node_for "$vol" rk29-keypad
+fi
 code() {
     case "$1" in
         a) echo 305 ;; b) echo 304 ;; x) echo 307 ;; y) echo 308 ;;

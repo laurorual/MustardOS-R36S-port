@@ -50,7 +50,8 @@ for name, (directory, revision, paths) in specs.items():
     with tarfile.open(fileobj=io.BytesIO(archive)) as stream:
         stream.extractall(target, filter='data')
     manifest['upstream'][name] = {'revision': revision, 'archive_sha256': hashlib.sha256(archive).hexdigest()}
-for patch in ['0002-muinput-r35s-panel0-profile.patch', '0004-muinput-linux44-uapi.patch']:
+for patch in ['0002-muinput-r35s-panel0-profile.patch', '0004-muinput-linux44-uapi.patch',
+              '0016-muinput-r35s-clone-profile.patch']:
     subprocess.run(['git', '-C', str(source / 'frontend'), 'apply', str(repo / 'port/patches' / patch)], check=True)
 subprocess.run(['git', '-C', str(source / 'internal'), 'apply', str(repo / 'port/patches/0005-muos-audio-service-logs.patch')], check=True)
 overlay = source / 'overlay'
@@ -83,6 +84,7 @@ inputs = [*sorted((repo / 'port/buildroot').rglob('*')),
             ['core-config.json', 'core-wireplumber.conf', 'core-asound.state', 'S95muos-core']],
           repo / 'port/patches/0002-muinput-r35s-panel0-profile.patch',
           repo / 'port/patches/0004-muinput-linux44-uapi.patch',
+          repo / 'port/patches/0016-muinput-r35s-clone-profile.patch',
           repo / 'port/patches/0005-muos-audio-service-logs.patch']
 manifest['port_input_sha256'] = {str(path.relative_to(repo)): hashlib.sha256(path.read_bytes()).hexdigest()
                                for path in inputs if path.is_file()}
