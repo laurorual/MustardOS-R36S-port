@@ -67,10 +67,15 @@ device config) against internal/frontend at the pin and upstream's
   Enable Wi-Fi (8188eu), Restore RetroArch Overrides (its
   `ra.config.zip` is not in upstream's share either).
 
+**v1.1.3 (T3 round 5, 2026-11-30):** Hebrew and Maltese dropped again:
+upstream lists them but has no translation (English skeletons; the
+language repository has no he/mt file), so choosing one changed nothing.
+ADB/MTP needed the OTG port forced into device mode (`muos-usb-role`).
+
 **M20 result (test128-m20b, 2026-11-29):** all of the above is closed
 to T2 except what needs a second console (Direct Link session,
 Netplay) or an account (RetroAchievements): Bluetooth, swap/zram,
-Direct Link row + mulink + ADB/MTP, Hebrew/Maltese, the two tasks,
+Direct Link row + mulink + ADB/MTP, the two tasks,
 idle/irq/joycal/checkmsd, mulookup/muxmessage/muremap, the armhf
 userland (`/usr/lib32`, the arm32 libmali), Core Management pin dates,
 the 13 cores, RetroArch v1.22.2 and the 2026-11-27 language pack. The

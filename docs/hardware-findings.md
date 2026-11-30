@@ -675,6 +675,18 @@ The open problems behind each "partial" are in STATUS.
   configfs mounted (S77muos-gadget) an ADB gadget binds the UDC
   (ff300000.usb, state "not attached") while the dongle stays in host
   mode; Wi-Fi keeps working (dwc2 logs "ep_disable: called in host mode?").
+- **The port never leaves host mode by itself** (T3 round 5, 2026-11-30:
+  MTP/ADB, nothing on the PC): the ID pin reads low (usb2phy_grf
+  0xff2c0120 bit 6 = 0, GOTGCTL ConIDSts 0) and the DT's otg-port is
+  disabled (no id/bvalid irqs). No hub on the R35S (the dongle is 1-1,
+  unlike dArkOSen's hub boards). The GRF override (0xff2c0100: bit 9
+  iddig_en, bit 10 iddig_output, hiword mask) forces ID high: write
+  `0x06000600` → dwc2 switches to device mode at once (GINTSTS CurMod 0,
+  GOTGCTL 0x000D0000 = B-session valid, the dongle disconnects);
+  `0x02000000` (back to the pin) → host again, the dongle re-enumerates
+  by itself, Wi-Fi and Bluetooth back in ~10 s (T2 2026-11-30, no
+  rebind). `muos-usb-role` does this for USB Function; HPRT0 is
+  meaningless in device mode (muos-usb-watchdog skips while CurMod 0).
 - `echo 0/1 > /sys/bus/usb/devices/1-1/authorized` re-enumerates the
   dongle but once left Wi-Fi down for good (SSH lost; a replug restored
   it): never reset the dongle that way remotely.

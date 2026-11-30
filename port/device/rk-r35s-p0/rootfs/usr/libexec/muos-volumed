@@ -12,9 +12,15 @@ run=/run/muos fifo=/run/muos/volume.fifo info=/run/muos/volume.sink
 export PIPEWIRE_RUNTIME_DIR=/run XDG_RUNTIME_DIR=/run
 
 # Healthy: the FIFO exists, the recorded pipewire is still the running one
-# (a restarted daemon renumbers nodes) and our pw-cli is alive.
+# (a restarted daemon renumbers nodes), our pw-cli is alive and the default
+# sink was not switched since (v1.1.3, T3 round 5: a Bluetooth headset
+# became the default through upstream audio_sink.sh, which saves
+# settings/general/audiosink, and the keys kept setting the speaker).
+cfgsink=/opt/muos/config/settings/general/audiosink
 healthy() {
-    [ -p "$fifo" ] && read -r sink chans pw cli < "$info" 2>/dev/null && [ -n "$cli" ] &&
+    # shellcheck disable=SC3013 # BusyBox ash has -nt
+    [ -p "$fifo" ] && [ ! "$cfgsink" -nt "$info" ] &&
+        read -r sink chans pw cli < "$info" 2>/dev/null && [ -n "$cli" ] &&
         [ "$(cat "/proc/$pw/comm" 2>/dev/null)" = pipewire ] &&
         [ "$(cat "/proc/$cli/comm" 2>/dev/null)" = pw-cli ]
 }

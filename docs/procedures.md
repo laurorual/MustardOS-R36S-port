@@ -133,7 +133,7 @@ incrementally; rootfs in `build/m3a/output`, boot chain in `build/m3b`):
    writes `<name>.img.xz` (+ `.sha256`, what users flash) and the update
    assets `<name>.p2.img.gz` + `<name>.p2.img.sha256`;
    `check-public-image.sh` runs inside (identity, licence states:
-   no Bluetooth firmware, unmodified libmali, DraStic with only the
+   the pinned Bluetooth firmware (since v1.1.3), unmodified libmali, DraStic with only the
    640x480 layout, THIRD-PARTY notice, update repository).
 3. T2 the same p2 as a trial root on the bench (developer access stays),
    then T3 of the public card on a blank card with the user present.

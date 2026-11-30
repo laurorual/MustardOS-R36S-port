@@ -31,11 +31,14 @@ fi
 /usr/libexec/muos-danger apply > /dev/null 2>&1 || say 'danger settings failed'
 /opt/muos/script/system/swap.sh > /dev/null 2>&1 &
 # M20: Advanced -> USB Function (upstream tweak.sh): none, ADB or MTP
-# through upstream's usb_gadget.sh (FunctionFS on the OTG port)
+# through upstream's usb_gadget.sh (FunctionFS on the OTG port). v1.1.3:
+# muos-usb-role puts the port in device mode once it is empty (the R35S
+# port is wired as a host) and back to host when set to Disabled.
+role() { /usr/libexec/muos-usb-role "$@" >> /opt/muos/log/usb-role.log 2>&1; }
 case "$(get $cfg/settings/advanced/usb_function 0)" in
-    1) pidof adbd > /dev/null 2>&1 || /opt/muos/script/system/usb_gadget.sh start > /dev/null 2>&1 & ;;
-    2) pidof umtprd > /dev/null 2>&1 || /opt/muos/script/system/usb_gadget.sh start > /dev/null 2>&1 & ;;
-    *) { /opt/muos/script/system/usb_gadget.sh disable; /opt/muos/script/system/usb_gadget.sh stop; } > /dev/null 2>&1 & ;;
+    1) role watch & pidof adbd > /dev/null 2>&1 || /opt/muos/script/system/usb_gadget.sh start > /dev/null 2>&1 & ;;
+    2) role watch & pidof umtprd > /dev/null 2>&1 || /opt/muos/script/system/usb_gadget.sh start > /dev/null 2>&1 & ;;
+    *) { /opt/muos/script/system/usb_gadget.sh disable; /opt/muos/script/system/usb_gadget.sh stop; role host; } > /dev/null 2>&1 & ;;
 esac
 # M20: Advanced -> Thermal Zones (upstream S05device.sh): 0 = the kernel's
 # thermal zones disabled (no throttling: the user's choice), 1 = enabled

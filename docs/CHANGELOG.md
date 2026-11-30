@@ -3,9 +3,37 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
-## v1.2.0 (candidate, 2026-11-29)
+## v1.1.3 (candidate, 2026-11-30)
 
-Most of what MustardOS 2606.0 has and the port lacked (upstream parity):
+What MustardOS 2606.0 has and the port lacked (upstream parity):
+
+- **Bluetooth** through the RTL8821CU Wi-Fi adapter's Bluetooth:
+  Configuration → Connectivity → Bluetooth finds, pairs and reconnects
+  headsets, speakers and controllers; game sound goes to the headset and
+  the volume keys set its volume; pairings survive a restart. Without
+  the adapter the row shows "Unavailable", as Wi-Fi does.
+- **32-bit PortMaster ports** run (a 32-bit system library set is now
+  included), e.g. Hoopervania, MEGA MAN Sunrise, Verminian Trap, FAITH
+  Demon Siege.
+- **USB Function** (Advanced Settings): MTP shows the card's storage on
+  a PC, ADB gives `adb shell`, through the USB-C port with the Wi-Fi
+  adapter out. Set it back to Disabled to use the Wi-Fi adapter again.
+- Advanced Settings rows that did nothing now work: System ZRam and
+  Swap, Thermal Zones, Maximum GPU Performance, Startup Brightness,
+  RetroArch Cache, RetroArch Network Wait; Danger Settings apply their
+  kernel and storage values; Startup → Last Content / Resume Content
+  opens the last game at power-on.
+- Settings for hardware the R35S lacks (HDMI, RGB lights, colour
+  temperature, rumble, lid) are listed as "Unavailable", as on upstream
+  devices without it. Direct Link is listed (needs a second console).
+- Tasks: Toggle Ethernet, Bluetooth Report. IRQ spreading, idle
+  inhibit, SD card check and stick calibration as on upstream.
+- RetroArch v1.22.2; 13 cores updated where it cost no speed; Core
+  Management no longer offers older builds of the cores the image
+  already has newer; language pack of 2026-11-27.
+- Battery Capacity row: the cursor reaches it where it is drawn.
+
+Earlier parity work in the same release:
 
 - **Hotkeys:** safe restart (L2+R2+Start), safe shutdown (L2+R2+Select),
   force quit (R2+Select+B), overlay toggle (L2+R2+Y); in-game
@@ -17,7 +45,7 @@ Most of what MustardOS 2606.0 has and the port lacked (upstream parity):
   RetroArch data).
 - **Pickles:** background music, shaders, colour filters, overlays;
   Supporters and Credits.
-- **Applications:** Mustard Terminal, RetroArch v1.21.0 (also as a
+- **Applications:** Mustard Terminal, RetroArch (also as a
   runtime for cores), PPSSPP and ScummVM, the Wasabi media player, the
   book reader.
 - **Network:** Web Dashboard (file manager, Remote View, saves,

@@ -11,22 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "p4test-20261127": {
-      "reason": "Test build for one user's R36S Panel 4 (black screen while changing settings): v1.1.1 + the model r36s-v12-2023-08-18-panel-4-vfp16 (vfront-porch 16, ~77 Hz, as the user's working dArkOSen DTB) + steward-fu's DraStic art credits; public, raw 9805db59, p2 e0a8a357; T2: the DTB (port battery node) boots the bench at 640x480p77, NES 60.16 fps. Retire after that user's test.",
-      "files": [
-        "dist/firmware/MustardOS-R36S-port-v1.1.1-p4test.img.xz",
-        "dist/firmware/MustardOS-R36S-port-v1.1.1-p4test.img.xz.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.1.1-p4test.manifest"
-      ]
-    },
-    "test128-m17a": {
-      "reason": "M14-M18 checkpoint 3: the T3 round 2 fixes (gptokeyb2 libinterpose, Fn+Start for upstream launchers, RetroArch A/B and first start, executable Restore/Storage tasks, bundled cores installed, shader GPU floor, screenshot shutter); raw 96f280f7, p2 1302067d; trial-root T2 t2-m16 13/13, t2-t3r2 18/18; recovery since 2026-11-29 (T3 round 3 ok but the USB mount; m13e retired)",
-      "files": [
-        "dist/firmware/test128-m17a.img.zst",
-        "dist/firmware/test128-m17a.img.zst.sha256",
-        "build/m3a/test128-m17a.p2.img"
-      ]
-    },
     "test128-m17b": {
       "reason": "T3 round 3 fixes (/mnt/usb mount point, prboom sticks) + battery capacity per unit (kernel 0012, muos-battery-capacity, Power -> Battery Capacity); raw dddd6737, p2 f4c7be81; trial-root T2 t2-m16 13/13, t2-t3r2 18/18, t2-t3r3 5/5; written by write-p2 2026-11-29, kernel 0012 promoted",
       "files": [
@@ -43,6 +27,28 @@
         "dist/firmware/test128-m20c.img.zst.sha256",
         "dist/firmware/test128-m20c.manifest",
         "build/m3a/test128-m20c.p2.img"
+      ]
+    },
+    "test128-m20d": {
+      "reason": "M20 T3 round 5 fixes (v1.1.3): BT headset volume (muos-volumed sink switch), BT pairing (port bt_device.sh, bluez main/input.conf), USB Function device mode (muos-usb-role) + umtprd path, Hebrew/Maltese dropped, frontend PipeWire restart in its own session; raw 198f258d, p2 0a16fa29; trial-root T2 t2-m20 21/21, t2-m16 13/13, t2-t3r2 18/18, t2-t3r3 5/5; written by write-p2 2026-11-30",
+      "files": [
+        "dist/firmware/test128-m20d.img.zst",
+        "dist/firmware/test128-m20d.img.zst.sha256",
+        "dist/firmware/test128-m20d.manifest",
+        "build/m3a/test128-m20d.p2.img"
+      ]
+    },
+    "v1.1.3-public": {
+      "reason": "Public v1.1.3 candidate from the m20d rootfs (check-public-image ok, Bluetooth firmware included per decision 59); raw f6af8bcb, p2 d8e532dd; publish after the user's T3 (build/release/publish-v1.1.3.sh), then delete",
+      "files": [
+        "dist/firmware/MustardOS-R36S-port-v1.1.3.img.xz",
+        "dist/firmware/MustardOS-R36S-port-v1.1.3.img.xz.sha256",
+        "dist/firmware/MustardOS-R36S-port-v1.1.3.img.zst",
+        "dist/firmware/MustardOS-R36S-port-v1.1.3.img.zst.sha256",
+        "dist/firmware/MustardOS-R36S-port-v1.1.3.manifest",
+        "dist/firmware/MustardOS-R36S-port-v1.1.3.p2.img.gz",
+        "dist/firmware/MustardOS-R36S-port-v1.1.3.p2.img.sha256",
+        "build/m3a/MustardOS-R36S-port-v1.1.3.p2.img"
       ]
     }
   },

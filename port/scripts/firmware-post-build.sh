@@ -29,6 +29,14 @@ cp /port/device/rk-r35s-p0/rootfs/opt/muos/device/config/board/bluetooth "$1/opt
 # /etc/umtprd is upstream's writable config folder (the root is read-only)
 cp /port/device/rk-r35s-p0/rootfs/opt/muos/device/config/board/udc "$1/opt/muos/device/config/board/udc"
 rm -rf "$1/etc/umtprd"; ln -sfn /run/muos/umtprd "$1/etc/umtprd"
+# v1.1.3 (T3 round 5 item 7): upstream's usb_gadget.sh runs /usr/bin/umtprd
+# ("mtp is unavailable on this rootfs" otherwise); Buildroot installs it in sbin
+[ -e "$1/usr/bin/umtprd" ] || ln -sfn ../sbin/umtprd "$1/usr/bin/umtprd"
+# v1.1.3: the overlay only adds files, so a language dropped from the
+# staged set (muos-language.txt) stayed in TARGET from an earlier build
+for f in "$1"/opt/muos/share/language/*.json; do
+    [ -e "/m3a/overlay/opt/muos/share/language/${f##*/}" ] || { rm -f "$f"; echo "post-build: dropped language ${f##*/}"; }
+done
 # M5: upstream profile.sh keeps its state in /opt/muos/share/profile/state
 # (rw on upstream, the read-only p2 here): on p3 (muos-seed-share creates it)
 ln -sfn /userdata/MUOS/port/profile-state "$1/opt/muos/share/profile/state"

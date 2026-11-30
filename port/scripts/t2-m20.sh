@@ -49,7 +49,7 @@ adb() {
 desc='gadget base (configfs, libcomposite, usb_f_fs)'; check r 'grep -q " /sys/kernel/config " /proc/mounts && grep -q "^usb_f_fs " /proc/modules'
 desc='USB function ADB starts adbd (FunctionFS)'; check adb
 desc='frontend helpers present'; check r 'for b in mulookup muxmessage muremap; do [ -x /opt/muos/frontend/$b ] || exit 1; done'
-desc='35 languages (Hebrew, Maltese)'; check r '[ "$(ls /opt/muos/share/language/*.json | wc -l)" -ge 35 ] && [ -f "/opt/muos/share/language/Hebrew.json" ]'
+desc='33 languages (no English-only Hebrew/Maltese, v1.1.3)'; check r '[ "$(ls /opt/muos/share/language/*.json | wc -l)" -ge 33 ] && [ ! -f "/opt/muos/share/language/Hebrew.json" ]'
 desc='tasks: Toggle Ethernet, Bluetooth Report'; check r '[ -x "/opt/muos/share/task/Network Tasks/Toggle Ethernet.sh" ] && [ -x "/opt/muos/share/task/Diagnostics/Bluetooth Report.sh" ]'
 manifest() {
     r 'python3 -I -c "

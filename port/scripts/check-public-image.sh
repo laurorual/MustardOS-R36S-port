@@ -59,7 +59,10 @@ p2_sha() { [ "$(debugfs -R "cat $1" "$work/p2.img" 2>/dev/null | sha256sum | cut
 p2_ls() { debugfs -R "ls -p $1" "$work/p2.img" 2>/dev/null | awk -F/ 'NF > 5 && $6 != "." && $6 != ".." { print $6 }' | sort | tr '\n' ' '; }
 # shellcheck disable=SC2329
 p2_grep() { debugfs -R "cat $1" "$work/p2.img" 2>/dev/null | grep -qF -- "$2"; }
-check "p2 has no Bluetooth firmware" absent /lib/firmware/rtl_bt
+# v1.1.3 (decision 59 supersedes 38): Bluetooth ships, with the unmodified
+# Realtek files LICENSING.md marks permitted (pinned in wifi-firmware.txt)
+check "Bluetooth firmware rtl_bt/rtl8821c_fw.bin is the pinned 2020 file" \
+    p2_sha /lib/firmware/rtl_bt/rtl8821c_fw.bin d42b2164b09650e9f5dac980a925e11790ff94a5e51c173c6932f47e1415d16c
 check "libmali is the unmodified Hardkernel r13p0 binary" \
     p2_sha /usr/lib/libmali-bifrost-g31-rxp0-gbm.so 2a067ea38256c3de139b2a5396d3101f7c7777b1e19d59017b2c02172500d0ea
 check "DraStic r2.5.2.2 is included" \

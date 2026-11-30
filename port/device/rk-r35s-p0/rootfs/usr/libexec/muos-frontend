@@ -64,13 +64,18 @@ clear_requests() {
 # when stuck: RUNNING with appl_ptr frozen while hw_ptr moves, or XRUN at
 # both reads (PipeWire leaves XRUN at once while it services the PCM; a
 # frozen PipeWire shows this). Likely the M3d "no sound" report.
+# v1.1.3: PipeWire/WirePlumber restarted from here run in a session of
+# their own (setsid -w waits for S80): in the UI's process group,
+# S99muos-ui stop took WirePlumber along and left PipeWire without sinks
+# (seen after a UI restart over SSH, m20b and m20d T2).
+pw_restart() { setsid -w /opt/muos/script/init/S80pipewire.sh restart > /dev/null 2>&1 < /dev/null; }
 audio_check() {
     [ "$SDL_AUDIODRIVER" = pipewire ] || return 0
     # M20: once (m20b T2, not reproduced) WirePlumber was gone after boot:
     # no sink, and muxretro waited on its audio open for good
     if pidof pipewire > /dev/null && ! pidof wireplumber > /dev/null; then
         say "audio: WirePlumber not running: restarting PipeWire"
-        /opt/muos/script/init/S80pipewire.sh restart >/dev/null 2>&1 || say "audio: PipeWire restart failed"
+        pw_restart || say "audio: PipeWire restart failed"
         return 0
     fi
     s=/proc/asound/card0/pcm0p/sub0/status
@@ -87,7 +92,7 @@ audio_check() {
         *) return 0 ;;
     esac
     say "audio: PipeWire sink stuck ($s2, appl_ptr $a1, hw_ptr $h1 -> $h2): restarting PipeWire"
-    /opt/muos/script/init/S80pipewire.sh restart >/dev/null 2>&1 || say "audio: PipeWire restart failed"
+    pw_restart || say "audio: PipeWire restart failed"
 }
 
 # v1.1.2: ports built for PulseAudio (libpulse, libpulse-simple: SDL 1.2

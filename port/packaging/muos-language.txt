@@ -12,7 +12,9 @@ sha256 8dc61c36b0e2cc9fe038b6dbc77cdc14b410b39947d1e31671334f0991609777
 # Japanese, ~33 MB on the 1 GiB p2). An "exclude NAME" line here would
 # leave a language out.
 # M20 (decision 62): languages internal's share/language has at the pin and
-# the pack lacks (upstream 2606.0 lists them; untranslated skeletons there
-# too), copied from the sparse internal checkout.
-internal Hebrew
-internal Maltese
+# the pack lacks, copied from the sparse internal checkout: an
+# "internal NAME" line. v1.1.3 (T3 round 5 item 11): none. Hebrew and
+# Maltese were there, but upstream has no translation for them (internal's
+# files are English skeletons: 1 of 1161 strings differs; the language
+# repository has no he/mt file): chosen, the menu stayed in English. They
+# come back with the pack once MustardOS translates them.

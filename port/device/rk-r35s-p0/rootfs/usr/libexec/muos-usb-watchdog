@@ -15,6 +15,7 @@
 # is bound again (M4f T2: a test killed between unbind and bind left the
 # port dead until a reboot), except while muos-suspend defers Wi-Fi until
 # the game ends (network/deferred, M8).
+# v1.1.3: skipped while the port is in device mode (GINTSTS CurMod 0).
 # M7: Wi-Fi liveness. The 8821cu firmware can fall into a C2H/H2C error
 # loop while connected: the address stays, nothing gets through (M5
 # incident). Every 60 s while the network is "ready": C2H errors logged
@@ -90,6 +91,10 @@ while sleep 2; do
             sleep 30; continue
         fi
     fi
+    # v1.1.3: in device mode (USB Function, muos-usb-role) the host port
+    # register means nothing: no plug/unplug check
+    m=$(devmem 0xff300014 32 2>/dev/null) || continue
+    case "$m" in 0x*) [ $((m & 1)) = 1 ] || { bad=0; continue; } ;; *) continue ;; esac
     h=$(devmem 0xff300440 32 2>/dev/null) || continue
     case "$h" in 0x*) ;; *) continue ;; esac
     conn=$(( h & 1 ))

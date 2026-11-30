@@ -100,6 +100,9 @@ overrides an earlier one where they conflict (noted inline).
 37. Priority from 2026-11-25: licences and publication come first in every
     session, v1.0 polish after them.
 38. Bluetooth firmware (rtl8821c) is left out of the public image.
+    (Superseded by 59 for v1.1.3: Bluetooth is a P1 feature, so the public
+    image ships the unmodified, redistributable files; the agent's
+    reading, 2026-11-30, for the user to confirm before publishing.)
 39. Commit e-mail: the history is rewritten to the GitHub no-reply
     address `755915+laurorual@users.noreply.github.com` (2026-11-25,
     fast-export/fast-import, trees unchanged; local repo config uses it);

@@ -4,9 +4,50 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
-## M20 — v1.1.3: upstream parity completed (2026-11-29, in progress)
+## M20 — v1.1.3: upstream parity completed (2026-11-29/30)
 
 Decisions 57–67 (STATUS "Current milestone" has the item list).
+
+- T3 round 5 (m20c, 2026-11-30): 1, 3, 4, 5, 6, 9, 10 ok (5: Explore
+  Content slow once right after zram+swap on); 2 partial (headset sound
+  ok, reconnects; volume keys did not reach it; an 8BitDo Ultimate 2
+  Wireless never paired); 7 MTP/ADB nothing on the PC; 8 the user needs a
+  32-bit port name; 11 Hebrew/Maltese stayed English; 12 Toggle Ethernet
+  message, Bluetooth Report, screensaver, passcode ok, RetroAchievements
+  login not found (Pickles pause menu → Settings → RetroAchievements →
+  Account). Fixes in m20d (all T2):
+  - volume: muos-volumed kept the speaker's node after audio_sink.sh
+    set-bt switched the default → stale once `settings/general/audiosink`
+    is newer than its state file (one fallback press, then the new sink).
+  - pairing: port bt_device.sh (trust before pair: no agent answers the
+    controller's HID channels otherwise; a 10 s rescan when bluetoothd
+    dropped the device, TemporaryTimeout 30 s after the 20 s scan; two
+    tries); main.conf FastConnectable, JustWorksRepairing always,
+    TemporaryTimeout 120; input.conf ClassicBondedOnly false. T2: config
+    parsed, the new path fails cleanly in 21 s for an absent MAC.
+    Controller pairing itself still needs the user's 8BitDo (T3).
+  - USB: the ID pin reads low, dwc2 never left host (hardware-findings);
+    `muos-usb-role` forces ID high through the PHY GRF override while USB
+    Function is on and the port has been empty 10 s, host again when
+    Disabled (T2: device mode entered and left with the dongle in by hand,
+    Wi-Fi/Bluetooth back by themselves; with the dongle in, the watch
+    stays host); muos-usb-watchdog skips device mode. MTP never started
+    either: upstream runs /usr/bin/umtprd, Buildroot installs sbin
+    (post-build link; T2 FunctionFS mtp ep0–ep3, umtprd up).
+  - languages: Hebrew/Maltese dropped (no upstream translation); the
+    post-build removes languages the staged overlay no longer has
+    (Buildroot's overlay never deletes).
+  - found on the way: WirePlumber started by the frontend's pre-game
+    PipeWire restart lived in the UI's process group, so `S99muos-ui stop`
+    (the T2 armhf check's UI restart) killed it and left PipeWire without
+    sinks (the m20b "WirePlumber gone"): the frontend restarts PipeWire
+    with `setsid -w`.
+  - 32-bit port for the user: Hoopervania (harbourmaster install, T2
+    through the frontend 30 s, gmloader 63 % CPU, Fn+Start ok).
+  - public check: Bluetooth firmware now required (decision 59 over 38,
+    for the user to confirm); make-source-bundle's RetroArch pin was still
+    v1.21.0. `third-party.sh` lags the hand-edited M20 THIRD-PARTY.txt
+    (regenerating would drop the M20 lines): open.
 
 - Round 4 (m17b, 2026-11-29): pendrive (also auto-mounts on plug), input
   tester sticks, Doom sticks, battery % across reboots, Wi-Fi ok; Battery
@@ -23,8 +64,8 @@ Decisions 57–67 (STATUS "Current milestone" has the item list).
   (muxretro CPU at 60 Hz, new vs old): NES 60/67 %, GB 43/40, GG 50/61,
   PCE 54/52, MSX 37/37, PSX (CTR) 56–60/61–62 (a first 70/34 was the
   old run on another scene). RetroArch v1.22.2 (patches 001/002 redone).
-  Language pack 2026-11-27 + Hebrew/Maltese from internal (untranslated
-  skeletons upstream too). Kept: flycast2022, the PPSSPP core/2021,
+  Language pack 2026-11-27 (+ Hebrew/Maltese from internal, untranslated
+  skeletons upstream too: dropped in m20d). Kept: flycast2022, the PPSSPP core/2021,
   yabasanshiro, puae2021, Flycast 2.7 (performance pins).
 - The final comparison found more than STATUS listed: the Danger screen's
   kernel/storage/core settings were never applied (muos-danger, upstream's

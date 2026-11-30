@@ -21,7 +21,8 @@ test device:
   the default). R36S units with the same board and panel work the same.
 - Wi-Fi: a USB dongle with the **Realtek RTL8821CU** chip (the R36S has no
   internal Wi-Fi). Since v1.1 also a TP-Link dongle with the **Realtek
-  RTL8822BU** (USB ID 2357:0115, 5 GHz at 867 Mb/s). No Bluetooth.
+  RTL8822BU** (USB ID 2357:0115, 5 GHz at 867 Mb/s). Bluetooth (since
+  v1.1.3) through the RTL8821CU dongle's own Bluetooth.
 - Slot 1 (the card slot the system boots from). An optional second card
   in slot 2 can hold ROMs.
 
@@ -113,7 +114,7 @@ PortMaster from its official release (Wi-Fi, about 25 MB; offline: copy
 `muos.portmaster.zip` from
 [PortMaster's releases](https://github.com/PortsMaster/PortMaster-GUI/releases)
 to `MUOS/update` first). Installed ports appear in the **Ports** system;
-Fn+Start quits a port. Ports for 32-bit (armhf) systems only do not run.
+Fn+Start quits a port. Since v1.1.3 32-bit (armhf) ports run too.
 PortMaster is not part of this firmware: it, its runtimes and its ports
 come from the PortMaster project and their authors.
 
@@ -171,8 +172,8 @@ direto no menu do MustardOS.
 testes do port: **R35S com Panel 0** (modelo "R36S-V12 2023-08-18 Panel
 0", o padrão; R36S com a mesma placa e tela funcionam igual) e adaptador
 USB com chip **Realtek RTL8821CU** (desde a v1.1 também um TP-Link com
-**Realtek RTL8822BU**, USB ID 2357:0115, 5 GHz a 867 Mb/s); sem
-Bluetooth.
+**Realtek RTL8822BU**, USB ID 2357:0115, 5 GHz a 867 Mb/s); Bluetooth
+(desde a v1.1.3) pelo próprio adaptador RTL8821CU.
 
 **Experimental desde a v1.1 (não testado pelo port; retorno bem-vindo):**
 outros modelos do R36S com a mesma tela 640x480 e botões, dos device
@@ -235,7 +236,7 @@ instala o PortMaster a partir do release oficial (Wi-Fi, cerca de
 25 MB; sem Wi-Fi: copie antes o `muos.portmaster.zip` dos
 [releases do PortMaster](https://github.com/PortsMaster/PortMaster-GUI/releases)
 para `MUOS/update`). Os ports instalados aparecem no sistema **Ports**;
-Fn+Start fecha um port. Ports só para sistemas 32 bits (armhf) não
+Fn+Start fecha um port. Desde a v1.1.3 os ports 32 bits (armhf) também
 rodam. O PortMaster não faz parte deste firmware: ele, as runtimes e os
 ports vêm do projeto PortMaster e dos seus autores.
 

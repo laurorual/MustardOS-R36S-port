@@ -1,0 +1,56 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# v1.1.3 (T3 round 5 item 7): the OTG port's role for Advanced -> USB
+# Function (ADB, MTP). The R35S wires the port's ID pin low and the DT
+# leaves the PHY's otg-port disabled (as dArkOSen and ROCKNIX), so dwc2
+# (dr_mode "otg") stays a host for good: a bound gadget waited "not
+# attached" and the PC saw nothing. The PHY's GRF override (usb2phy_grf
+# 0xff2c0100: bit 9 iddig_en, bit 10 iddig_output, write mask in the upper
+# half; phy-rockchip-inno-usb2.c rk3328/px30 port_cfgs) sets ID high and
+# dwc2 switches to device mode (GINTSTS CurMod 0, B-session valid); the
+# override cleared, the port is a host again and the dongle re-enumerates
+# by itself (T2 2026-11-30: Wi-Fi and Bluetooth back in 10 s). The port
+# has no hub: in device mode nothing plugged in it works as a USB device.
+#   muos-usb-role device   ID high (refused while a device is on the port)
+#   muos-usb-role host     the pin again (host)
+#   muos-usb-role state    host|device
+#   muos-usb-role watch    while USB Function is ADB/MTP: device mode as
+#                          soon as the port is empty for 10 s (the dongle
+#                          out, or none at boot); host again when it is
+#                          set back to Disabled (tweak.sh starts it)
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+phy=0xff2c0100 port=/sys/bus/usb/devices/1-1
+fn=/opt/muos/config/settings/advanced/usb_function
+pid=/run/muos/usb-role.pid
+say() { echo "$(cut -d' ' -f1 /proc/uptime) usb-role: $*"; }
+state() {
+    v=$(devmem "$phy" 32 2>/dev/null) || { echo unknown; return; }
+    if [ $((v & 0x600)) = $((0x600)) ]; then echo device; else echo host; fi
+}
+wanted() { case "$(head -n1 "$fn" 2>/dev/null)" in 1|2) return 0 ;; esac; return 1; }
+case "${1:-}" in
+device)
+    [ "$(state)" != device ] || exit 0
+    [ ! -e "$port" ] || { say 'a device is on the port: staying host'; exit 1; }
+    devmem "$phy" 32 0x06000600 && say device ;;
+host)
+    [ "$(state)" != host ] || exit 0
+    devmem "$phy" 32 0x02000000 && say host ;;
+state) state ;;
+watch)
+    mkdir -p /run/muos
+    if [ -s "$pid" ] && kill -0 "$(cat "$pid")" 2>/dev/null; then exit 0; fi
+    echo $$ > "$pid"
+    trap 'rm -f "$pid"; exit 0' TERM INT HUP
+    empty=0
+    while wanted; do
+        if [ "$(state)" = host ]; then
+            if [ -e "$port" ]; then empty=0; else empty=$((empty + 1)); fi
+            [ "$empty" -lt 5 ] || { "$0" device; empty=0; }
+        fi
+        sleep 2
+    done
+    rm -f "$pid"
+    "$0" host ;;
+*) echo "Usage: $0 device|host|state|watch" >&2; exit 2 ;;
+esac

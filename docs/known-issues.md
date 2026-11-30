@@ -12,8 +12,10 @@ MustardOS team.
   chips in the README are experimental (since v1.1): untested by the
   port. On another model the undervolt rows (Danger Settings) are
   unavailable, the boot logo before the menu may look wrong, and the
-  battery figures come from dArkOSen's device tree for that model. No
-  Bluetooth.
+  battery figures come from dArkOSen's device tree for that model.
+- Bluetooth (since v1.1.3) comes from the RTL8821CU adapter, so it is
+  there only while that adapter is plugged in. Tested with a headset;
+  controllers are paired the same way but were not confirmed yet.
 - After a warm reboot the RTL8821CU occasionally fails to start (about 1
   in 7): unplug and plug it again.
 - At power-on the first Wi-Fi scan sometimes hangs; the system resets the
@@ -22,7 +24,9 @@ MustardOS team.
 - The single USB-C (OTG) port gives little power: a USB hub or a keyboard
   with lights may not work, and can leave the port dead until a power-off
   (a restart is not enough). One device at a time: Wi-Fi adapter, USB
-  drive, USB-C headphones or a USB Ethernet adapter. USB headphones with
+  drive, USB-C headphones or a USB Ethernet adapter. With USB Function
+  (MTP or ADB) on, the port works as a device for a PC: the Wi-Fi
+  adapter does not work there until USB Function is Disabled again. USB headphones with
   a USB-A plug on an adapter did not work on the bench (USB-C ones did).
 
 ## Systems
@@ -39,8 +43,8 @@ MustardOS team.
 
 ## PortMaster (since v1.1.1)
 
-- Ports that exist only for 32-bit (armhf) systems do not run: the
-  firmware is 64-bit only. PortMaster lists them; about 200 of 1500.
+- 32-bit (armhf) ports run since v1.1.3; only a few were tried
+  (Hoopervania, a GameMaker port): please report the ones that fail.
 - The volume/brightness bar shows when the port draws its next frame: in
   a still screen that waits for a key (a title screen, PortMaster's menu)
   it appears with the next button press. Ports that bring their own SDL

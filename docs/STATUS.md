@@ -11,21 +11,21 @@ finished milestones: [milestones.md](milestones.md) (M1–M7 in
 ## Current phase
 
 Phase 5 (own-card firmware). M1–M13 done; **v1.1.2 published
-2026-11-28** (GitHub's latest). m17a is the recovery image. **Now: P1
-upstream parity (decision 54), M14–M18 as one checkpoint**: M14–M18 done
-to T2 except Bluetooth and Direct Link (decisions below); T3 rounds 1–3
-done (2026-11-28/29), round 3's fixes and the battery capacity per unit
-in m17b (on the bench); **public candidate built (as v1.2.0; to be renamed v1.1.3, decision 57)** (T3 and
-publication: the user's call). P2 (M19, kernel measurement) started.
+2026-11-28** (GitHub's latest). m20c is the recovery image. **Now: M20,
+v1.1.3 (P1 upstream parity, M14–M20)**: T3 rounds 1–5 done; round 5's
+fixes in **test128-m20d** (bench p2, T2 ok) and the **public v1.1.3
+candidate** (`dist/firmware/MustardOS-R36S-port-v1.1.3.*`, not
+published: the user publishes after round 6 with
+`build/release/publish-v1.1.3.sh`). P2 (M19, kernel measurement) paused.
 Plan: roadmap.md (P1 parity with MustardOS 2606.0, P2 GPU/kernel base,
 P3 extra standalone emulators).
 
 ## Device and bench
 
-- **Bench (2026-11-29, M20):** **test128 in slot 1**, p2 =
-  `test128-m20c` (trial-root T2: `t2-m20.sh` 21/21, `t2-m16.sh` 13/13,
-  `t2-t3r2.sh` 18/18, `t2-t3r3.sh` 5/5; written by write-p2 2026-11-29;
-  p2-previous = m17b in `MUOS/trial`), kernel `Image-ee0f169774b0` (patch 0012) promoted to
+- **Bench (2026-11-30, M20):** **test128 in slot 1**, p2 =
+  `test128-m20d` (trial-root T2: `t2-m20.sh` 21/21, `t2-m16.sh` 13/13,
+  `t2-t3r2.sh` 18/18, `t2-t3r3.sh` 5/5; written by write-p2 2026-11-30;
+  p2-previous = m20c in `MUOS/trial`; Hoopervania installed in Ports), kernel `Image-ee0f169774b0` (patch 0012) promoted to
   main by `muos-boot-sync`. p3 as before plus Extras (vTree Gold, 2048
   Plus, RetroArch data, mReader, XRoar, Crisp, OpenBOR), Pyxel 3.0.5 in
   `MUOS/port/pyxel`, armgba/gpSP/mGBA/Stella from Core Management,
@@ -61,17 +61,20 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| **`dist/firmware/test128-m17a.img.zst`** (raw `96f280f7…`, p2 `1302067d…`, `build/m3a/test128-m17a.p2.img`) | M14–M18 checkpoint 3 (T3 round 2 fixes) | **recovery since 2026-11-29** (T3 round 3 ok except the USB mount; m13e retired); p2-previous on test128 |
 | `dist/firmware/test128-m17b.img.zst` (raw `dddd6737…`, p2 `f4c7be81…`, `build/m3a/test128-m17b.p2.img`) | round 3 fixes + battery capacity per unit (kernel 0012) | T3 round 4 ok but item 4 (fixed in M20); p2-previous on test128 |
-| `dist/firmware/test128-m20c.img.zst` (raw `e652e245…`, p2 `a6dc3dfe…`, `build/m3a/test128-m20c.p2.img`) | M20, v1.1.3 parity | on the test128 p2 since 2026-11-29; trial-root T2 ok; T3 round 5 pending (then recovery and the public v1.1.3) |
+| **`dist/firmware/test128-m20c.img.zst`** (raw `e652e245…`, p2 `a6dc3dfe…`, `build/m3a/test128-m20c.p2.img`) | M20, v1.1.3 parity | **recovery since 2026-11-30** (T3 round 5: only small problems, fixed in m20d; m17a and p4test retired); p2-previous on test128 |
+| `dist/firmware/test128-m20d.img.zst` (raw `198f258d…`, p2 `0a16fa29…`, `build/m3a/test128-m20d.p2.img`) | round 5 fixes | on the test128 p2 since 2026-11-30; trial-root T2 ok; T3 round 6 pending |
+| `dist/firmware/MustardOS-R36S-port-v1.1.3.img.xz` (+ `.p2.img.gz`, raw `f6af8bcb…`, p2 `d8e532dd…`) | public v1.1.3 candidate (m20d rootfs) | check-public-image ok; publish after round 6, then delete |
 | (v1.1.2 public, m13e) | on GitHub (release, latest; raw `166bccec…`, p2 `87992779…`); local files and m13e retired 2026-11-29 | T3 ok 2026-11-28 |
 | (v1.1.1 public, m12f) | on GitHub (release); local files and m12f retired | T3 ok 2026-11-27 |
 | (v1.1.0, v1.0.0, v1.0.0-rc2 public) | on GitHub; local files retired | T3 ok 2026-11-25/26 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 
-5/5 versions in `storage-retention.json` (M2, p4test, m17a, m17b,
-m20c; v1.2.0-public, m20a, m20b, m13e and earlier retired).
-`build/release`: notes and publish scripts of v1.1.1/v1.1.2 (templates).
+5/5 versions in `storage-retention.json` (M2, m17b, m20c, m20d,
+v1.1.3-public; p4test, m17a, m20a, m20b, m13e and earlier retired).
+`build/release`: notes and publish scripts of v1.1.1/v1.1.2 (templates),
+`v1.1.3-notes.md`, `publish-v1.1.3.sh` (commit to fill in) and the
+v1.1.3 source zips.
 
 ## What works (T3-confirmed)
 
@@ -151,7 +154,12 @@ power-cut recovery. Full list per milestone in milestones.md.
   with the spare card (closed); no controllable LEDs; DDR devfreq not
   synced to the VOP.
 - **Trial root:** p3 can't be unmounted at shutdown while it runs.
-- **p2 space:** 1 GiB, 154 MB free (m17a).
+- **p2 space:** 1 GiB, ~100 MB free (m20).
+- **THIRD-PARTY generator:** `third-party.sh` lags the hand-edited M20
+  lines of THIRD-PARTY.txt (armhf, Bluetooth, core pins); regenerating
+  now would drop them: bring the script up to date before using it.
+- **Bluetooth controllers:** pairing was hardened (m20d) but no
+  controller has paired yet on the bench (round 6).
 
 ## Decisions for the user
 
@@ -161,56 +169,42 @@ power-cut recovery. Full list per milestone in milestones.md.
   every missing upstream function; hardware-less rows visible but
   unavailable (like Wi-Fi without the dongle); Direct Link implemented and
   shown (T3 when a second console arrives).
+- **Bluetooth firmware in the public image** (decision 38 said no; 59
+  made Bluetooth a v1.1.3 feature): the v1.1.3 candidate ships the
+  unmodified Realtek files (LICENSING "permitted"). Recommendation: keep
+  them; otherwise Bluetooth does not work for users. Confirm before
+  publishing.
 - Which [emulator-survey.md](emulator-survey.md) items go into P3
   (decision 53, after P2).
 
 ## T3 queue
 
-Rounds 1–4 done (m16b, m16c, m17a, m17b): results and fixes in
-milestones.md (M14–M17 and M20 entries). Round 4 item 5: the gauge
-learned 2434 mAh on the full charge with the console on (2026-11-29
-17:04); the user confirms the row shows it (round 5, 1).
+Rounds 1–5 done (m16b, m16c, m17a, m17b, m20c): results and fixes in
+milestones.md (M14–M17 and M20 entries).
 
-**Round 5 (test128-m20c, sent 2026-11-29; ≤ 12 items):**
-1. Configuração → Energia → Capacidade da bateria: the cursor reaches
-   it as the last row (where it is drawn); it shows about 2434 mAh.
-2. Dongle in: Configuração → Conectividade → Bluetooth → Buscar
-   dispositivos Bluetooth: a headset/speaker and a controller show up;
-   pair both; a game's sound goes to the headset; the controller moves
-   the menu. Reboot: Bluetooth is there without replugging, the pairings
-   are kept. Dongle out: Bluetooth unavailable (like Wi-Fi).
-3. Configuração → Geral → Inicialização do dispositivo → Último
-   conteúdo; play something, reboot: that game opens by itself. Then
-   Configuração → X (Avançado) → Network Wait on, reboot: "Waiting for
-   network…" shows, START goes on (SELECT: main menu). Also there: Brilho
-   ao ligar (Alto: full brightness at boot), Controle de zona térmica,
-   Modo de desempenho da GPU, Startup Cache; then all back (Menu
-   principal, off).
-4. Configuração → Geral: Saída HDMI, Luzes RGB, Temperatura de cor show
-   "Indisponível" dimmed, A plays the error sound; Configuração → X
-   (Avançado): Vibração do dispositivo, Intensidade da vibração,
-   Ligar/Desligar ao Abrir/Fechar a tampa likewise; Conectividade →
-   Conexão direta is listed.
-5. Configuração → X (Avançado) → ZRam do sistema 256 and Memória swap do
-   sistema 256, save; play a game a minute; set both back to 0.
-6. Configuração → hold Y → Configurações perigosas: values shown; change
-   Tendência da swap and back, save; a PSP game runs as before.
-7. Dongle out, Configuração → X → Função USB → MTP, USB cable from the
-   OTG port to the PC: the PC shows the console's storage; then ADB
-   (`adb devices` lists it, if the PC has adb); back to Desativado.
-8. Aplicativos → PortMaster: 32-bit ports are listed now; install one
-   that was missing before, it starts with sound.
-9. Updated cores, a minute each, speed and sound normal: NES, GB, Game
-   Gear, PC Engine, MSX, PS1, Arcade (FBNeo), N64; Configuração →
-   Núcleos: no built-in core offers an update.
-10. Aplicativos → RetroArch (v1.22.2): opens, menu readable, quits.
-11. Configuração → Geral → Idioma: Hebraico and Maltês listed; pick one,
-    then back to Português (BR).
-12. Aplicativos → Ferramentas de sistema → Tarefas de rede → Alternar
-    Ethernet (no Ethernet: a message, nothing breaks); Diagnósticos →
-    Relatório Bluetooth writes a report. Optional if there is time:
-    Energia → Tipo de proteção de tela, Geral → Configurações de código
-    de acesso, RetroAchievements login in a game's menu.
+**Round 6 (test128-m20d, sent 2026-11-30; then the public v1.1.3):**
+1. Fone BT ligado, Configuração → Conectividade → Bluetooth → conectar o
+   fone; no menu e num jogo, Vol+/Vol− mudam o volume do fone (barra e
+   som); fone desconectado: Vol+/Vol− voltam a mudar o alto-falante.
+2. 8BitDo em modo de pareamento Bluetooth, Configuração → Conectividade →
+   Bluetooth → Buscar dispositivos Bluetooth → escolher o 8BitDo (em até
+   2 min): pareia e mexe no menu; reiniciar: reconecta ao ligar o controle.
+3. Dongle fora, Configuração → X (Avançado) → Função USB → MTP, voltar,
+   esperar 10 s, cabo da porta OTG ao PC: o PC mostra o armazenamento do
+   console; copiar um arquivo.
+4. O mesmo com Função USB → ADB: `adb devices` lista o console (se o PC
+   tiver adb). Depois Função USB → Desativado, dongle de volta: Wi-Fi e
+   Bluetooth voltam (se não, reiniciar).
+5. Explorar conteúdo → Ports → Hoopervania (32 bits, já instalado): abre
+   com som, Fn+Start fecha. Opcional: Aplicativos → PortMaster → instalar
+   MEGA MAN Sunrise ou Verminian Trap.
+6. Configuração → Geral → Idioma: Hebraico e Maltês não aparecem mais.
+7. Opcional: num jogo, FN (menu de pausa) → Configurações →
+   RetroAchievements → Conta: usuário e senha → Login.
+8. Ligar o console: som no menu, um jogo de NES com som, Wi-Fi conecta.
+9. Imagem pública: gravar `MustardOS-R36S-port-v1.1.3.img.xz` no
+   original32 (slot 1, test128 fora ou no slot 2): primeiro boot,
+   Instalar exFAT, menu em pt-BR, Wi-Fi, Bluetooth com o fone.
 
 ## Current milestone: M20 — v1.1.3, upstream parity completed (P1)
 
@@ -241,6 +235,13 @@ Goal: close every difference of upstream-gap.md "Final comparison"
    kiosk, theme downloader, Community News, proxy/static IP); the rest
    into round 5.
 10. Image, trial-root T2, the public image as v1.1.3; T3 round 5.
+
+Progress (2026-11-30): T3 round 5 done; its fixes in test128-m20d (bench
+p2, T2 suites all ok) and the public candidate (milestones.md M20). Left:
+T3 round 6, then the user runs `build/release/publish-v1.1.3.sh`
+(`commit` filled in; source zips built), deletes the public files
+(retention `v1.1.3-public`) and m20d becomes recovery if round 6 is ok.
+Next: M19 (P2) resumes.
 
 Progress (2026-11-29): items 1–8 done to T2 on the trial roots of
 test128-m20b and m20c (details in milestones.md M20). Fixes from
