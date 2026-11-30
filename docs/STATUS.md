@@ -73,8 +73,9 @@ card, bootloader included (procedures.md).
 5/5 versions in `storage-retention.json` (M2, m17b, m20c, m20d,
 v1.1.3-public; p4test, m17a, m20a, m20b, m13e and earlier retired).
 `build/release`: notes and publish scripts of v1.1.1/v1.1.2 (templates),
-`v1.1.3-notes.md`, `publish-v1.1.3.sh` (commit to fill in) and the
-v1.1.3 source zips.
+`v1.1.3-notes.md`, `publish-v1.1.3.sh` (tags `e6ba20b`, pushes main,
+creates the release, uploads 8 assets) and the v1.1.3 source zips (1.9 +
+1.1 GB).
 
 ## What works (T3-confirmed)
 
@@ -239,7 +240,8 @@ Goal: close every difference of upstream-gap.md "Final comparison"
 Progress (2026-11-30): T3 round 5 done; its fixes in test128-m20d (bench
 p2, T2 suites all ok) and the public candidate (milestones.md M20). Left:
 T3 round 6, then the user runs `build/release/publish-v1.1.3.sh`
-(`commit` filled in; source zips built), deletes the public files
+(the agent's git push is refused by the environment; the user asked to
+publish only after testing), deletes the public files
 (retention `v1.1.3-public`) and m20d becomes recovery if round 6 is ok.
 Next: M19 (P2) resumes.
 
