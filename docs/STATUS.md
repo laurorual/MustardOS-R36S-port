@@ -10,14 +10,12 @@ finished milestones: [milestones.md](milestones.md) (M1–M7 in
 
 ## Current phase
 
-Phase 5 (own-card firmware). M1–M13 done; **v1.1.2 published
-2026-11-28** (GitHub's latest). m20h is the recovery image. **Now: M20,
-v1.1.3 (P1 upstream parity, M14–M20)**: T3 rounds 1–8 done; round 8's
-fix in **test128-m20h** (bench p2 + kernel 0014) and the **public
-v1.1.3 candidate** rebuilt from it (published by the user after round 9
-with `build/release/publish-v1.1.3.sh`; its source zips and the script's
-commit are redone then). Next milestone after v1.1.3: the rg351v clone
-wave (agreed 2026-11-30), then P2. P2 (M19, kernel measurement) paused.
+Phase 5 (own-card firmware). M1–M20 done; **v1.1.3 published
+2026-11-30** (GitHub's latest; P1 upstream parity, M14–M20). m20h is the
+recovery image. **Now: M22, v1.2.0 (rg351v clone models, decision 69)**:
+host work done to T0/T1 (clone models, U-Boot DTBs, selectors, muinput
+clone profile) in `test128-m22a`; next the bench T2 and the clone
+bring-up on original32 (decision 70). P2 (M19) after M22.
 Plan: roadmap.md (P1 parity with MustardOS 2606.0, P2 GPU/kernel base,
 P3 extra standalone emulators).
 
@@ -64,14 +62,15 @@ card, bootloader included (procedures.md).
 |---|---|---|
 | `dist/firmware/test128-m20g.img.zst` (raw `fdc2605f…`, p2 `7e0301ed…`, `build/m3a/test128-m20g.p2.img`) | round 7 fixes | T3 round 8: bench items ok; public Install exFAT looped (fixed in m20h); p2-previous on test128 |
 | **`dist/firmware/test128-m20h.img.zst`** (raw `b2cd354b…`, p2 `2ec64acf…`, `build/m3a/test128-m20h.p2.img`) | v1.1.3 (round 8 fix: no content seeds in the first boot) | **recovery since 2026-11-30** (T3 rounds 8–9 ok, battery item pending; m20c retired); on the test128 p2; all T2 suites ok |
-| `dist/firmware/MustardOS-R36S-port-v1.1.3.img.xz` (`fc9d2ee2…`; + `.p2.img.gz`, raw `7cc4f0c4…`, p2 `c607f5e4…`) | public v1.1.3 candidate (m20h rootfs, Bluetooth firmware) | check-public-image ok; T3 round 9 on original32; publish after it, then delete |
+| `dist/firmware/test128-m22a.img.zst` (raw `d658b107…`, p2 `f87ec726…`, `build/m3a/test128-m22a.p2.img`) | M22 clone bring-up (13 clone models + U-Boot DTBs, muinput clone profile) | for original32 on the clone (decision 70); bench T2 pending |
+| (v1.1.3 public, m20h) | on GitHub (release, latest; 8 assets checked); local files and source zips deleted 2026-11-30 | T3 ok 2026-11-30 |
 | (v1.1.2 public, m13e) | on GitHub (release, latest; raw `166bccec…`, p2 `87992779…`); local files and m13e retired 2026-11-29 | T3 ok 2026-11-28 |
 | (v1.1.1 public, m12f) | on GitHub (release); local files and m12f retired | T3 ok 2026-11-27 |
 | (v1.1.0, v1.0.0, v1.0.0-rc2 public) | on GitHub; local files retired | T3 ok 2026-11-25/26 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 
-4/5 versions in `storage-retention.json` (M2, m20g, m20h,
-v1.1.3-public; m17b, m20c, m20d, m20e and m20f retired 2026-11-30, p4test, m17a, m20a,
+4/5 versions in `storage-retention.json` (M2, m20g, m20h, m22a;
+v1.1.3-public retired 2026-11-30, m17b, m20c, m20d, m20e and m20f retired 2026-11-30, p4test, m17a, m20a,
 m20b, m13e and earlier before).
 `build/release`: notes and publish scripts of v1.1.1/v1.1.2 (templates),
 `v1.1.3-notes.md`, `publish-v1.1.3.sh` (pushes main, tags a commit,
@@ -217,7 +216,7 @@ when the R35S is on.
    com o fone, uma música de fundo toca no menu, Explorar conteúdo → Cave
    Story aparece e abre.
 
-## Current milestone: M20 — v1.1.3, upstream parity completed (P1)
+## Last milestone: M20 — v1.1.3, upstream parity completed (P1, published 2026-11-30)
 
 Goal: close every difference of upstream-gap.md "Final comparison"
 (decisions 57–66) and publish as v1.1.3. Items:

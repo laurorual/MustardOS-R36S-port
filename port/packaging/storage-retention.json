@@ -29,17 +29,13 @@
         "dist/firmware/test128-m20h.manifest"
       ]
     },
-    "v1.1.3-public": {
-      "reason": "Public v1.1.3 candidate from the m20h rootfs (check-public-image ok, Bluetooth firmware kept: decision 68); raw 7cc4f0c4, p2 c607f5e4; publish after the user's T3, then delete",
+    "test128-m22a": {
+      "reason": "M22 clone bring-up: 13 clone models + U-Boot DTBs on p1, muinput rk-r35s-clone profile (clone test card original32, decision 70)",
       "files": [
-        "dist/firmware/MustardOS-R36S-port-v1.1.3.img.xz",
-        "dist/firmware/MustardOS-R36S-port-v1.1.3.img.xz.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.1.3.img.zst",
-        "dist/firmware/MustardOS-R36S-port-v1.1.3.img.zst.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.1.3.manifest",
-        "dist/firmware/MustardOS-R36S-port-v1.1.3.p2.img.gz",
-        "dist/firmware/MustardOS-R36S-port-v1.1.3.p2.img.sha256",
-        "build/m3a/MustardOS-R36S-port-v1.1.3.p2.img"
+        "dist/firmware/test128-m22a.img.zst",
+        "dist/firmware/test128-m22a.img.zst.sha256",
+        "build/m3a/test128-m22a.p2.img",
+        "dist/firmware/test128-m22a.manifest"
       ]
     }
   },
