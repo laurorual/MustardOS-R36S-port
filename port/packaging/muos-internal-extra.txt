@@ -113,6 +113,6 @@ ab668967cc25d5509e1daefb85b1d8841c945219fa5237f2f15d3dfc2216be0c  script/device/
 # script/mux/bt_device.sh: the port's version since v1.1.3 (pairing)
 3c8c78b59aaa67f66f35090a3bd32614c093731e8ad813bf1d087c2a2911a1f0  script/mux/bt_diag.sh
 f2cbbe6cfa5ca75650b076d6ab65f7bf28bfdac1ee44c862a553178f051d6bda  script/mux/bt_monitor.sh
-cbaea09a274b9d4506e1acc3269deac6ed7288af4ecbd60f440a5902ed10fe85  script/mux/bt_scan.sh
+# script/mux/bt_scan.sh: the port's version since v1.1.3 round 6 (pairing)
 3a6a6d360f61e81ad20b00e1e05caa90b5a623b9f4d30cfbad15e820119814bc  script/system/usb_gadget.sh
 28241c9a8c730a0af3af685a01c1bcdcdac8fc6e272ee1080982edba106619dd  script/init/async/S09directlink.sh

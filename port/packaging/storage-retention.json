@@ -11,15 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m17b": {
-      "reason": "T3 round 3 fixes (/mnt/usb mount point, prboom sticks) + battery capacity per unit (kernel 0012, muos-battery-capacity, Power -> Battery Capacity); raw dddd6737, p2 f4c7be81; trial-root T2 t2-m16 13/13, t2-t3r2 18/18, t2-t3r3 5/5; written by write-p2 2026-11-29, kernel 0012 promoted",
-      "files": [
-        "dist/firmware/test128-m17b.img.zst",
-        "dist/firmware/test128-m17b.img.zst.sha256",
-        "build/m3a/test128-m17b.p2.img",
-        "dist/firmware/test128-m17b.manifest"
-      ]
-    },
     "test128-m20c": {
       "reason": "M20 (v1.1.3 parity): m20b + Startup Last Content/Resume with RetroArch Network Wait (resume.sh), Startup Brightness, RetroArch Cache, Thermal Zones, Maximum GPU, Random Theme, one Bluetooth READY at a time, PipeWire restart when WirePlumber is gone; raw e652e245, p2 a6dc3dfe",
       "files": [
@@ -38,8 +29,17 @@
         "build/m3a/test128-m20d.p2.img"
       ]
     },
+    "test128-m20f": {
+      "reason": "M20 T3 round 6 fixes (battery 0014, BT volume/pairing, ports A/B and 32-bit volume bar, tun for Direct Link)",
+      "files": [
+        "dist/firmware/test128-m20f.img.zst",
+        "dist/firmware/test128-m20f.img.zst.sha256",
+        "build/m3a/test128-m20f.p2.img",
+        "dist/firmware/test128-m20f.manifest"
+      ]
+    },
     "v1.1.3-public": {
-      "reason": "Public v1.1.3 candidate from the m20d rootfs (check-public-image ok, Bluetooth firmware included per decision 59); raw f6af8bcb, p2 d8e532dd; publish after the user's T3 (build/release/publish-v1.1.3.sh), then delete",
+      "reason": "Public v1.1.3 candidate from the m20f rootfs (check-public-image ok, Bluetooth firmware kept: decision 68); raw 9c59afe8, p2 090f4b69; publish after the user's T3 round 7, then delete",
       "files": [
         "dist/firmware/MustardOS-R36S-port-v1.1.3.img.xz",
         "dist/firmware/MustardOS-R36S-port-v1.1.3.img.xz.sha256",

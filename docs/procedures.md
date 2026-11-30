@@ -184,7 +184,10 @@ snapshots.
 
 (no reflash):
 1. Copy the raw p2 to p3 `MUOS/trial/rootfs.img` (`device.sh push` a
-   gzip, `gunzip` on the device) and check its sha256.
+   gzip, `gunzip` on the device) and check its sha256. Never while the
+   device runs the trial root: that file is the mounted `/` (2026-11-30:
+   overwritten in place, the running root failed; a reboot went back to
+   main). `muos-root-trial status` first.
 2. `mount -o remount,rw / && touch /etc/muos-root-trial && mount -o remount,ro /`,
    then `device.sh reboot`. `muos-root-trial status` must say
    `trial-root yes`. Run the T2 suite there.

@@ -6,9 +6,9 @@
 # pairing (a controller opens its HID channels right after the bond, and
 # bluetoothd refuses an untrusted device's channels when no agent is
 # registered: upstream trusts it only afterwards); a device bluetoothd
-# dropped from its list (TemporaryTimeout after the 20 s scan) or one that
-# fails the first try is looked for again with a 10 s scan, and pairing
-# runs twice at most. The rest is upstream's.
+# dropped from its list once the scan stopped is looked for again: pairing
+# runs inside its own discovery session (PAIR_SESSION), twice at most, and
+# the scan screen (bt_scan.sh connect) comes here too. The rest is upstream's.
 
 . /opt/muos/script/var/log.sh
 . /opt/muos/script/var/service.sh
@@ -157,6 +157,44 @@ DO_LIST() {
 	LOG_SUCCESS "$0" 0 "BTDEVICE" "$(printf "Found %s managed device(s); list written to '%s'" "${COUNT:-0}" "$BT_PAIRED")"
 }
 
+# One bluetoothctl session pairs while discovery runs, with a NoInputNoOutput
+# agent registered as the default (v1.1.3, T3 round 6: pairing from the scan
+# screen failed in 0.25 s: once discovery stops, bluetoothd drops temporary
+# LE devices it has not seen as connectable, and a separate `pair` call then
+# finds no device). The device is trusted before the bond (its HID channels
+# open right after it). bluetoothctl's answers go to the log.
+# shellcheck disable=SC2094 # the subshell polls the answers awk appends
+PAIR_SESSION() {
+	PS_MAC=$1
+	PS_OUT="$MUOS_RUN_DIR/bt_pair.out"
+	: >"$PS_OUT"
+	(
+		# --agent registers it once bluetoothd answers (interactive
+		# sessions only: `bluetoothctl --agent X pair` registers none).
+		sleep 1
+		printf 'default-agent\nscan on\n'
+		PS_WAIT=0
+		while [ "$PS_WAIT" -lt 20 ] && ! timeout 3 bluetoothctl info "$PS_MAC" >/dev/null 2>&1; do
+			sleep 1
+			PS_WAIT=$((PS_WAIT + 1))
+		done
+		printf 'trust %s\npair %s\n' "$PS_MAC" "$PS_MAC"
+		PS_WAIT=0
+		while [ "$PS_WAIT" -lt 30 ]; do
+			sleep 1
+			PS_WAIT=$((PS_WAIT + 1))
+			grep -q -e "Pairing successful" -e "Failed to pair" -e "not available" "$PS_OUT" && break
+		done
+		printf 'scan off\n'
+		sleep 0.5
+		printf 'quit\n'
+	) | timeout 60 bluetoothctl --agent NoInputNoOutput 2>&1 |
+		awk '{ gsub(/\033\[[0-9;]*m/, ""); gsub(/[\001\002\r]/, ""); print; fflush() }' >>"$PS_OUT"
+	PS_RESULT=$(grep -e "Pairing successful" -e "Failed to pair" -e "not available" -e "Request" "$PS_OUT" |
+		sed 's/^.*# //' | tail -n 3 | tr '\n' ' ')
+	LOG_INFO "$0" 0 "BTDEVICE" "$(printf "Pairing '%s': %s" "$PS_MAC" "${PS_RESULT:-no answer}")"
+}
+
 DO_CONNECT() {
 	MAC="$1"
 	[ -z "$MAC" ] && {
@@ -175,12 +213,7 @@ DO_CONNECT() {
 	if [ "${IS_PAIRED}" != "yes" ]; then
 		PAIR_ATTEMPT=0
 		while [ "$PAIR_ATTEMPT" -lt 2 ] && [ "$IS_PAIRED" != "yes" ]; do
-			if [ "$PAIR_ATTEMPT" -gt 0 ] || ! timeout 5 bluetoothctl info "$MAC" >/dev/null 2>&1; then
-				LOG_INFO "$0" 0 "BTDEVICE" "$(printf "Looking for '%s' again" "$MAC")"
-				timeout 14 bluetoothctl --timeout 10 scan on >/dev/null 2>&1
-			fi
-			timeout 5 bluetoothctl trust "$MAC" >/dev/null 2>&1
-			timeout 30 bluetoothctl --agent NoInputNoOutput pair "$MAC" >/dev/null 2>&1
+			PAIR_SESSION "$MAC"
 			BT_INFO=$(timeout 5 bluetoothctl info "$MAC" 2>/dev/null)
 			IS_PAIRED=$(printf "%s" "$BT_INFO" | awk -F': ' '/^\tPaired:/ { print $2; exit }')
 			PAIR_ATTEMPT=$((PAIR_ATTEMPT + 1))

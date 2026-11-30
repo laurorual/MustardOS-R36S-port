@@ -10,6 +10,8 @@
 #                           release as the aarch64 one) + EGL/GLES/gbm links
 #   /lib/ld-linux-armhf.so.3 -> /usr/lib32/ld-linux-armhf.so.3 (PortMaster's
 #                           device_info.txt tests it: DEVICE_HAS_ARMHF)
+#   /usr/lib32/libmuos-levelbar.so  the armhf volume/brightness bar
+#                           (build-levelbar.sh)
 #   /usr/lib32/ld.so.conf   /usr/lib32 (the input of the cache only: Buildroot
 #                           refuses an /etc/ld.so.conf in its target)
 #   /etc/ld.so.cache        written by the armhf ldconfig under qemu-armhf:
@@ -95,6 +97,13 @@ stage)
     done
     ln -sfn /usr/lib32/ld-linux-armhf.so.3 "$tree.tmp/lib/ld-linux-armhf.so.3"
     echo /usr/lib32 > "$tree.tmp/usr/lib32/ld.so.conf"
+    # v1.1.3 (T3 round 6): the armhf volume/brightness bar (build-levelbar.sh),
+    # in the cache (ldconfig takes lib*.so* names only) so launchers preload it
+    # by name (LD_PRELOAD=libmuos-levelbar.so, /usr/lib has the link too:
+    # each loader finds its own class)
+    lb=$repo/build/m12/levelbar/tree/usr/lib32/muos-levelbar.so
+    [ -f "$lb" ] || { echo "run build-levelbar.sh first ($lb)" >&2; exit 1; }
+    install -m 0755 "$lb" "$tree.tmp/usr/lib32/libmuos-levelbar.so"
     # the cache: the armhf ldconfig (from the armhf target) under qemu-armhf
     cp "$out/host/arm-buildroot-linux-gnueabihf/sysroot/sbin/ldconfig" "$area/ldconfig.armhf" # Buildroot keeps it out of the target
     podman run --rm --network=none --read-only --cap-drop=all --userns=keep-id -v "$area:/a:rw,z" "$(iid)" \

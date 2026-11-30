@@ -102,7 +102,7 @@ overrides an earlier one where they conflict (noted inline).
 38. Bluetooth firmware (rtl8821c) is left out of the public image.
     (Superseded by 59 for v1.1.3: Bluetooth is a P1 feature, so the public
     image ships the unmodified, redistributable files; the agent's
-    reading, 2026-11-30, for the user to confirm before publishing.)
+    reading, 2026-11-30; confirmed by the user the same day: decision 68.)
 39. Commit e-mail: the history is rewritten to the GitHub no-reply
     address `755915+laurorual@users.noreply.github.com` (2026-11-25,
     fast-export/fast-import, trees unchanged; local repo config uses it);
@@ -216,6 +216,9 @@ overrides an earlier one where they conflict (noted inline).
     available for its test.
 67. (2026-11-29) p2 may grow if a larger p2 helps the build (a partition
     change: done with the user present, recovery image matching).
+68. (2026-11-30) The public image keeps the unmodified Realtek Bluetooth
+    firmware (rtl_bt; LICENSING "permitted"), replacing decision 38's
+    "no" for it: Bluetooth would not work for users otherwise.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

@@ -19111,13 +19111,20 @@
    "path": "/etc/ld.so.cache",
    "type": "file",
    "mode": "644",
-   "sha256": "70fab551f6b120fd14c7a81c26fd153bce87d187c3394e8c89a90644119e16b8",
+   "sha256": "f3150d7d193c59061eccb598394e7c7abcda106763d372aa3cc19514ab369bb0",
    "origin": "build/m20/armhf/tree/etc/ld.so.cache"
   },
   {
    "path": "/lib/ld-linux-armhf.so.3",
    "type": "link",
    "target": "/usr/lib32/ld-linux-armhf.so.3"
+  },
+  {
+   "path": "/usr/lib32/libmuos-levelbar.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "a22dcdc1e775d9c5ab230bd5e3a0c9ca99f789bc19735a2699c8346ec132397c",
+   "origin": "build/m20/armhf/tree/usr/lib32/libmuos-levelbar.so"
   }
  ],
  "remove": [

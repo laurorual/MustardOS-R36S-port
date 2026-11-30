@@ -3,8 +3,10 @@
 # v1.1.1: build port/utils/muos-levelbar.c (the volume/brightness bar that
 # muos-frontend preloads into ports, applications and the official PICO-8)
 # with the SDK's cross compiler, offline, into
-# build/m12/levelbar/tree/usr/lib/muos-levelbar.so. The image takes it as a
-# pinned input:
+# build/m12/levelbar/tree/usr/lib/muos-levelbar.so, and since v1.1.3 (T3
+# round 6) with the armhf Buildroot's compiler (build-armhf.sh build) into
+# .../usr/lib32/muos-levelbar.so for the 32-bit ports. The image takes both as
+# pinned inputs (the same for usr/lib32):
 #   firmware-inputs.py pin-file port/packaging/firmware-inputs.json \
 #       /usr/lib/muos-levelbar.so build/m12/levelbar/tree/usr/lib/muos-levelbar.so
 #   firmware-inputs.py store port/packaging/firmware-inputs.json build/m3a/inputs
@@ -25,5 +27,18 @@ podman run --rm --network=none --read-only --cap-drop=all --security-opt=no-new-
         -D_FORTIFY_SOURCE=2 -fno-ident -shared -fPIC -fvisibility=default \
         /src/muos-levelbar.c -o /out/muos-levelbar.so.tmp -ldl -Wl,-z,relro,-z,now -s
     mv /out/muos-levelbar.so.tmp /out/muos-levelbar.so' > "$log" 2>&1 || { tail -30 "$log" >&2; exit 1; }
-l=$out/muos-levelbar.so
-echo "muos-levelbar.so: $(sha256sum "$l" | cut -c1-16) ($(stat -c %s "$l") bytes)"
+out32=${out%/lib}/lib32 armhf=$repo/build/m20/armhf/output/host
+mkdir -p "$out32"
+podman run --rm --network=none --read-only --cap-drop=all --security-opt=no-new-privileges \
+    --userns=keep-id --tmpfs /tmp:rw,nosuid,nodev \
+    -v "$armhf:/work/armhf-host:ro,z" \
+    -v "$repo/port/utils:/src:ro,z" -v "$out32:/out:rw,z" "$iid" sh -euc '
+    cc=/work/armhf-host/bin/arm-buildroot-linux-gnueabihf-gcc
+    $cc -mcpu=cortex-a35 -mfpu=neon-fp-armv8 -mfloat-abi=hard -marm -std=c11 -O2 -pipe \
+        -Wall -Wextra -Werror -fstack-protector-strong \
+        -D_FORTIFY_SOURCE=2 -fno-ident -shared -fPIC -fvisibility=default \
+        /src/muos-levelbar.c -o /out/muos-levelbar.so.tmp -ldl -Wl,-z,relro,-z,now -s
+    mv /out/muos-levelbar.so.tmp /out/muos-levelbar.so' >> "$log" 2>&1 || { tail -30 "$log" >&2; exit 1; }
+for l in "$out/muos-levelbar.so" "$out32/muos-levelbar.so"; do
+    echo "${l#"$repo"/}: $(sha256sum "$l" | cut -c1-16) ($(stat -c %s "$l") bytes)"
+done

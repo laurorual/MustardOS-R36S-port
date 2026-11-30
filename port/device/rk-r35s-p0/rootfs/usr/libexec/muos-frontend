@@ -115,8 +115,11 @@ track=/opt/muos/script/mux/track.sh
 # frontend's own library path stays out (PortMaster loads the system SDL2).
 # v1.1.1: ports, applications and the official PICO-8 get the volume and
 # brightness bar muxretro draws in games (muos-levelbar.so, preloaded).
-levelbar=/usr/lib/muos-levelbar.so
-[ -f "$levelbar" ] || levelbar=
+# v1.1.3 (T3 round 6): preloaded by name, so a 32-bit port (GameMaker's
+# gmloader) gets the armhf build (/usr/lib32, in the armhf ld.so.cache) and
+# everything else /usr/lib's.
+levelbar=libmuos-levelbar.so
+[ -f /usr/lib/muos-levelbar.so ] || levelbar=
 # ... drawn as muxretro's in-game bar: muxretro writes the active theme's bar
 # to /run/muos/levelbar (~0.1 s, in the background) at every such launch
 # (the standalone emulators' launchers preload the library too).

@@ -8,6 +8,38 @@ Results and checklists of finished Phase 5 milestones, moved out of
 
 Decisions 57–67 (STATUS "Current milestone" has the item list).
 
+- T3 round 6 (m20d, 2026-11-30): 3, 4, 6, 7, 8 ok; 9 (public image)
+  after the fixes. Fixes in m20f (raw `61e3afa4…`, p2 `c8e23e69…`):
+  - 1 BT headset volume: muos-volume-step wrote node Props on the
+    default sink and stepped from the saved level; a BlueZ sink keeps its
+    volume in the device route (the headset reports its own level after
+    connecting), so the first Vol+ lowered it. The fast path now serves
+    the built-in output only; other sinks go through upstream audio.sh
+    (wpctl, the live level). The top is the headset's own volume.
+  - 2 8BitDo: the scan screen pairs through upstream bt_scan.sh, which
+    m20d's bt_device.sh never reached; its `pair` failed in 0.25 s
+    (bluetoothd drops temporary LE devices not seen as connectable when
+    discovery stops; `bluetoothctl --agent X pair` registers no agent).
+    The port's bt_scan.sh runs `bt_device.sh connect`, which pairs in one
+    bluetoothctl session with discovery on and a default NoInputNoOutput
+    agent, logging bluetoothctl's answer (T2: an absent MAC fails in ~49 s).
+  - 5 ports: PortMaster's muos control.txt reads
+    /usr/lib32/gamecontrollerdb.txt once /usr/lib32 exists (the M20 armhf
+    userland): no pad mapping, A/B swapped in every port → link to the live
+    file. The volume bar is preloaded by name (libmuos-levelbar.so) and
+    built for armhf too (/usr/lib32, in the armhf ld.so.cache; an ARM
+    dlsym trampoline): the GameMaker ports (gmloader) are 32-bit.
+    Hoopervania 25 fps with CPU 1296 MHz and GPU at its top OPP
+    (performance): the game's own cost. Select+Start quits a port:
+    PortMaster's gptokeyb default, as upstream.
+  - battery 96 % after a night on the charger while off: kernel 0014
+    (hardware-findings "Counter past the FCC").
+  - Direct Link's USB cable read "unsupported": tun is a module nothing
+    loaded (S77muos-gadget loads it). The second console is an R36S and
+    there are no USB-Ethernet adapters: Direct Link itself stays untested;
+    round 7 tests Game Link over Wi-Fi.
+  - T2 `t2-t3r6.sh` (both preload classes, the lib32 pad link, the
+    built-in volume step, scan-screen pairing, 0014 in the main Image).
 - T3 round 5 (m20c, 2026-11-30): 1, 3, 4, 5, 6, 9, 10 ok (5: Explore
   Content slow once right after zram+swap on); 2 partial (headset sound
   ok, reconnects; volume keys did not reach it; an 8BitDo Ultimate 2

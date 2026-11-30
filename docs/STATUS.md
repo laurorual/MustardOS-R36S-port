@@ -12,11 +12,11 @@ finished milestones: [milestones.md](milestones.md) (M1–M7 in
 
 Phase 5 (own-card firmware). M1–M13 done; **v1.1.2 published
 2026-11-28** (GitHub's latest). m20c is the recovery image. **Now: M20,
-v1.1.3 (P1 upstream parity, M14–M20)**: T3 rounds 1–5 done; round 5's
-fixes in **test128-m20d** (bench p2, T2 ok) and the **public v1.1.3
-candidate** (`dist/firmware/MustardOS-R36S-port-v1.1.3.*`, not
-published: the user publishes after round 6 with
-`build/release/publish-v1.1.3.sh`). P2 (M19, kernel measurement) paused.
+v1.1.3 (P1 upstream parity, M14–M20)**: T3 rounds 1–6 done; round 6's
+fixes in **test128-m20f** (kernel 0014 promoted on the bench, p2 on the
+trial root) and the **public v1.1.3 candidate** rebuilt from it (published
+by the user after round 7 with `build/release/publish-v1.1.3.sh`; its
+source zips and the script's commit are redone then). P2 (M19, kernel measurement) paused.
 Plan: roadmap.md (P1 parity with MustardOS 2606.0, P2 GPU/kernel base,
 P3 extra standalone emulators).
 
@@ -61,21 +61,23 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m17b.img.zst` (raw `dddd6737…`, p2 `f4c7be81…`, `build/m3a/test128-m17b.p2.img`) | round 3 fixes + battery capacity per unit (kernel 0012) | T3 round 4 ok but item 4 (fixed in M20); p2-previous on test128 |
 | **`dist/firmware/test128-m20c.img.zst`** (raw `e652e245…`, p2 `a6dc3dfe…`, `build/m3a/test128-m20c.p2.img`) | M20, v1.1.3 parity | **recovery since 2026-11-30** (T3 round 5: only small problems, fixed in m20d; m17a and p4test retired); p2-previous on test128 |
-| `dist/firmware/test128-m20d.img.zst` (raw `198f258d…`, p2 `0a16fa29…`, `build/m3a/test128-m20d.p2.img`) | round 5 fixes | on the test128 p2 since 2026-11-30; trial-root T2 ok; T3 round 6 pending |
-| `dist/firmware/MustardOS-R36S-port-v1.1.3.img.xz` (+ `.p2.img.gz`, raw `f6af8bcb…`, p2 `d8e532dd…`) | public v1.1.3 candidate (m20d rootfs) | check-public-image ok; publish after round 6, then delete |
+| `dist/firmware/test128-m20d.img.zst` (raw `198f258d…`, p2 `0a16fa29…`, `build/m3a/test128-m20d.p2.img`) | round 5 fixes | T3 round 6: battery, BT volume/pairing, port pad mapping and 32-bit volume bar (fixed in m20e) |
+| `dist/firmware/test128-m20f.img.zst` (raw `61e3afa4…`, p2 `c8e23e69…`, `build/m3a/test128-m20f.p2.img`) | round 6 fixes (kernel 0014, tun) | trial-root T2; T3 round 7 |
+| `dist/firmware/MustardOS-R36S-port-v1.1.3.img.xz` (+ `.p2.img.gz`, raw `9c59afe8…`, p2 `090f4b69…`) | public v1.1.3 candidate (m20f rootfs, Bluetooth firmware) | check-public-image ok; publish after round 7, then delete |
 | (v1.1.2 public, m13e) | on GitHub (release, latest; raw `166bccec…`, p2 `87992779…`); local files and m13e retired 2026-11-29 | T3 ok 2026-11-28 |
 | (v1.1.1 public, m12f) | on GitHub (release); local files and m12f retired | T3 ok 2026-11-27 |
 | (v1.1.0, v1.0.0, v1.0.0-rc2 public) | on GitHub; local files retired | T3 ok 2026-11-25/26 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 
-5/5 versions in `storage-retention.json` (M2, m17b, m20c, m20d,
-v1.1.3-public; p4test, m17a, m20a, m20b, m13e and earlier retired).
+5/5 versions in `storage-retention.json` (M2, m20c, m20d, m20f,
+v1.1.3-public; m17b and m20e retired 2026-11-30, p4test, m17a, m20a,
+m20b, m13e and earlier before).
 `build/release`: notes and publish scripts of v1.1.1/v1.1.2 (templates),
-`v1.1.3-notes.md`, `publish-v1.1.3.sh` (tags `e6ba20b`, pushes main,
-creates the release, uploads 8 assets) and the v1.1.3 source zips (1.9 +
-1.1 GB).
+`v1.1.3-notes.md`, `publish-v1.1.3.sh` (pushes main, tags a commit,
+creates the release, uploads 8 assets; its commit still `e6ba20b`) and
+the m20d-era v1.1.3 source zips (1.9 + 1.1 GB): both redone after
+round 7, before publishing.
 
 ## What works (T3-confirmed)
 
@@ -170,42 +172,45 @@ power-cut recovery. Full list per milestone in milestones.md.
   every missing upstream function; hardware-less rows visible but
   unavailable (like Wi-Fi without the dongle); Direct Link implemented and
   shown (T3 when a second console arrives).
-- **Bluetooth firmware in the public image** (decision 38 said no; 59
-  made Bluetooth a v1.1.3 feature): the v1.1.3 candidate ships the
-  unmodified Realtek files (LICENSING "permitted"). Recommendation: keep
-  them; otherwise Bluetooth does not work for users. Confirm before
-  publishing.
+- Answered 2026-11-30: the public image keeps the Bluetooth firmware
+  (decision 68).
+- **Direct Link (2026-11-30):** the second console is an R36S (maybe a
+  clone, DTB under study) and no USB-Ethernet adapters: Direct Link (cable
+  only, upstream) can't be tested; R36S↔R36S by USB-C is unsafe (both OTG
+  ports feed 5 V, no device-mode role for Direct Link). Round 7 tests the
+  same link over Wi-Fi instead (Pickles' manual Game Link, Netplay).
+  The clone needs the port's image: its DTB → `dtb-survey.sh` against
+  dArkOSen's models before it boots our firmware.
 - Which [emulator-survey.md](emulator-survey.md) items go into P3
   (decision 53, after P2).
 
 ## T3 queue
 
-Rounds 1–5 done (m16b, m16c, m17a, m17b, m20c): results and fixes in
-milestones.md (M14–M17 and M20 entries).
+Rounds 1–6 done (m16b, m16c, m17a, m17b, m20c, m20d): results and fixes
+in milestones.md (M14–M17 and M20 entries).
 
-**Round 6 (test128-m20d, sent 2026-11-30; then the public v1.1.3):**
-1. Fone BT ligado, Configuração → Conectividade → Bluetooth → conectar o
-   fone; no menu e num jogo, Vol+/Vol− mudam o volume do fone (barra e
-   som); fone desconectado: Vol+/Vol− voltam a mudar o alto-falante.
-2. 8BitDo em modo de pareamento Bluetooth, Configuração → Conectividade →
-   Bluetooth → Buscar dispositivos Bluetooth → escolher o 8BitDo (em até
-   2 min): pareia e mexe no menu; reiniciar: reconecta ao ligar o controle.
-3. Dongle fora, Configuração → X (Avançado) → Função USB → MTP, voltar,
-   esperar 10 s, cabo da porta OTG ao PC: o PC mostra o armazenamento do
-   console; copiar um arquivo.
-4. O mesmo com Função USB → ADB: `adb devices` lista o console (se o PC
-   tiver adb). Depois Função USB → Desativado, dongle de volta: Wi-Fi e
-   Bluetooth voltam (se não, reiniciar).
-5. Explorar conteúdo → Ports → Hoopervania (32 bits, já instalado): abre
-   com som, Fn+Start fecha. Opcional: Aplicativos → PortMaster → instalar
-   MEGA MAN Sunrise ou Verminian Trap.
-6. Configuração → Geral → Idioma: Hebraico e Maltês não aparecem mais.
-7. Opcional: num jogo, FN (menu de pausa) → Configurações →
-   RetroAchievements → Conta: usuário e senha → Login.
-8. Ligar o console: som no menu, um jogo de NES com som, Wi-Fi conecta.
-9. Imagem pública: gravar `MustardOS-R36S-port-v1.1.3.img.xz` no
-   original32 (slot 1, test128 fora ou no slot 2): primeiro boot,
-   Instalar exFAT, menu em pt-BR, Wi-Fi, Bluetooth com o fone.
+**Round 7 (test128-m20f; then the public v1.1.3 on original32):**
+1. Bateria: console desligado no carregador durante a noite; ligar sem o
+   carregador: 100 %.
+2. Fone BT conectado (Configuração → Conectividade → Bluetooth): o
+   primeiro Vol+ aumenta (não abaixa); Vol+/Vol− no menu e num jogo
+   mudam o fone com a barra; o máximo é o volume do próprio fone.
+3. 8BitDo em modo Bluetooth e pareamento, Configuração → Conectividade →
+   Bluetooth → Buscar dispositivos Bluetooth → escolher o 8BitDo
+   (até ~1 min): pareia e mexe no menu. Se falhar, só avisar (o log traz
+   a resposta do Bluetooth).
+4. Explorar conteúdo → Ports → Hoopervania: A/B certos, barra de volume
+   aparece; o mesmo em MEGA MAN Sunrise e Doukutsu-rs.
+5. Opcional: Configuração → Configurações perigosas → Máximo do
+   processador → 1512 MHz; Hoopervania: FPS (voltar a 1296 depois).
+6. Dois consoles na mesma rede Wi-Fi (o segundo com a imagem do port):
+   um jogo de GB com 2 jogadores (Gambatte) nos dois; FN (menu de pausa)
+   → Game Link → Modo Link: Anfitrião num, Cliente no outro com o
+   Endereço do host (IP do primeiro): o link conecta. Opcional: Netplay
+   pelo mesmo menu.
+7. Imagem pública `MustardOS-R36S-port-v1.1.3.img.xz` no original32
+   (slot 1, test128 fora ou no slot 2): primeiro boot, Instalar exFAT,
+   menu em pt-BR, Wi-Fi, Bluetooth com o fone.
 
 ## Current milestone: M20 — v1.1.3, upstream parity completed (P1)
 
@@ -237,13 +242,14 @@ Goal: close every difference of upstream-gap.md "Final comparison"
    into round 5.
 10. Image, trial-root T2, the public image as v1.1.3; T3 round 5.
 
-Progress (2026-11-30): T3 round 5 done; its fixes in test128-m20d (bench
-p2, T2 suites all ok) and the public candidate (milestones.md M20). Left:
-T3 round 6, then the user runs `build/release/publish-v1.1.3.sh`
-(the agent's git push is refused by the environment; the user asked to
-publish only after testing), deletes the public files
-(retention `v1.1.3-public`) and m20d becomes recovery if round 6 is ok.
-Next: M19 (P2) resumes.
+Progress (2026-11-30): T3 rounds 5 and 6 done; round 6's fixes in
+test128-m20f (kernel 0014 on the bench; p2 trial-root T2) and the public
+candidate rebuilt from it (milestones.md M20). Left: T3 round 7; then
+write-p2 of m20f, recovery promotion, the source zips and the publish
+script's commit redone, and the user runs
+`build/release/publish-v1.1.3.sh` (the agent's git push is refused by
+the environment; the user publishes only after testing) and the public
+files are deleted (retention `v1.1.3-public`). Next: M19 (P2) resumes.
 
 Progress (2026-11-29): items 1–8 done to T2 on the trial roots of
 test128-m20b and m20c (details in milestones.md M20). Fixes from

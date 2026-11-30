@@ -739,6 +739,13 @@ The open problems behind each "partial" are in STATUS.
   `finish_base` outside CHARGE_FINISH. Patched: rsoc ≥ 99 %, charger
   online, |I| ≤ 100 mA → finish mode, +1 % per ~92 s: 98 → 100 % "Full"
   in 2 min after boot.
+- **Counter past the FCC after charging while off (2026-11-30, kernel
+  patch 0014):** a night on the charger, console off: stored 2256 mAh,
+  counter 4066 at boot (FCC 2434), OCV 4161 mV. The halt path took the
+  counter (dsoc 167 %) and boot sanity reset it to the voltage estimate,
+  96 %: the OCV table reads 96 % at the ~4.16 V a full cell rests at.
+  0014: a counter at or past the FCC with the voltage estimate ≥ 90 %
+  starts at 100 %.
 - **Missed USB disconnect (M4e T3):** a dongle unplugged while Wi-Fi ran
   produced no "USB disconnect" (dwc2, otg port 1-1, runtime PM off) until
   a port reset 15 s later; the first unplug of the same session was

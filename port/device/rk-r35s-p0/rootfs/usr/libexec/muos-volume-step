@@ -21,6 +21,17 @@ OVD=$(GET_VAR "config" "settings/advanced/overdrive")
 [ -n "$INC" ] || INC=1
 [ "$OVD" = "1" ] && MAX=200
 
+# Built-in output only. A Bluetooth (or USB) sink keeps its volume in the
+# device route (A2DP absolute volume), which a node Props update bypasses,
+# and the headset reports its own level back after connecting, so the saved
+# level and the real one drift apart (v1.1.3, T3 round 6: Vol+ first
+# lowered the headset). Upstream audio.sh steps from the sink's live level
+# through wpctl; two wpctl calls per press are acceptable off the speaker.
+BUILTIN=
+read -r BUILTIN < "$AUDIO_BUILTIN_FILE" 2>/dev/null
+SINK=$(CURRENT_SINK_NAME)
+[ -z "$SINK" ] || [ "$SINK" = "$BUILTIN" ] || exit 1
+
 CUR=$(GET_SAVED_AUDIO_VOLUME)
 case "${1:-}" in
     U) VALUE=$((CUR + INC)) ;;

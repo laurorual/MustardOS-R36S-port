@@ -1,0 +1,32 @@
+From: muOS R35S port
+Subject: rk817 battery: a counter past the FCC after charging while off is full
+
+Charging while off runs the coulomb counter past the FCC (2026-11-30:
+stored 2256 mAh, 4066 at boot, FCC 2434, OCV 4161 mV after a night on
+the charger). The halt path took the counter (dsoc 167 %), and boot
+sanity reset it to the voltage estimate: 96 % on a full battery (the
+OCV table says 96 % at the 4.16 V a full cell rests at). A counter at
+or past the FCC with a voltage estimate of at least 90 % now starts at
+the FCC (100 %).
+
+--- a/drivers/power/rk817_battery.c
++++ b/drivers/power/rk817_battery.c
+@@ -1714,6 +1714,18 @@
+ 			 pre_cap, now_cap);
+ 		if (now_cap < 0)
+ 			now_cap = 0;
++		/* muOS R35S port: charging while off runs the counter past
++		 * the FCC (2026-11-30: stored 2256, now 4066, FCC 2434, OCV
++		 * 4161 mV after a night on the charger); boot sanity then
++		 * reset it to the voltage estimate, 96%, on a full battery
++		 * (the OCV table reads 96% at the 4.16 V a full cell rests
++		 * at). A counter at or past the FCC that the voltage agrees
++		 * with is a full battery. */
++		if (now_cap >= battery->fcc && est_soc >= 90 * 1000) {
++			BAT_INFO("muos-gauge: counter %d past fcc %d, voltage %d: full\n",
++				 now_cap, battery->fcc, est_soc);
++			now_cap = battery->fcc;
++		}
+ 		rk817_bat_init_coulomb_cap(battery, now_cap);
+ 		pre_cap = now_cap;
+ 		/* muOS R35S port: battery->rsoc is not set yet here; derive

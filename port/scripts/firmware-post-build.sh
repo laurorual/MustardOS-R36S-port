@@ -48,6 +48,14 @@ ln -sfn /userdata/MUOS/port/news "$1/opt/muos/share/news"
 mkdir -p "$1/roms/ports"
 ln -sfn /mnt/mmc/MUOS/PortMaster "$1/roms/ports/PortMaster"
 ln -sfn /run/muos/gamecontrollerdb.txt "$1/usr/lib/gamecontrollerdb.txt"
+# v1.1.3 (T3 round 6): PortMaster's muos control.txt reads
+# /usr/lib32/gamecontrollerdb.txt whenever /usr/lib32 exists (the armhf
+# userland): without it every port lost the pad mapping (A/B swapped)
+[ ! -d "$1/usr/lib32" ] || ln -sfn /run/muos/gamecontrollerdb.txt "$1/usr/lib32/gamecontrollerdb.txt"
+# v1.1.3 (T3 round 6): launchers preload the volume bar by name
+# (LD_PRELOAD=libmuos-levelbar.so): the aarch64 loader finds this link, the
+# armhf one /usr/lib32/libmuos-levelbar.so through its ld.so.cache
+ln -sfn muos-levelbar.so "$1/usr/lib/libmuos-levelbar.so"
 # T3 round 2: upstream's GPTOKEYB (runtime.sh) links PortMaster's
 # libinterpose into /usr/lib at launch, which fails on the read-only root:
 # gptokeyb2 then can't load and mReader & co. get no buttons

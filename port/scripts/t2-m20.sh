@@ -41,6 +41,7 @@ desc='Zramfile 256 MB on and off'; check zram
 desc='idle inhibit watcher'; check r '[ -s /run/muos/idle.pid ] && kill -0 "$(cat /run/muos/idle.pid)"'
 desc='IRQs spread (USB off core 0)'; check r '[ "$(cat /proc/irq/19/smp_affinity_list)" != 0 ]'
 desc='Direct Link watcher (mulink)'; check r 'pidof mulink'
+desc='Direct Link USB cable supported (tun)'; check r 'grep -qx "cable=off\|cable=waiting\|cable=connected" /run/muos/network/link'
 adb() {
     r 'c=/opt/muos/config/settings/advanced/usb_function; was=$(cat $c 2>/dev/null || echo 0)
        echo 1 > $c; /opt/muos/script/mux/tweak.sh > /dev/null 2>&1; sleep 4; pidof adbd > /dev/null; a=$?

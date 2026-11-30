@@ -23,7 +23,10 @@
 // frt, PortMaster's pysdl2 GUI) get the wrappers from dlsym itself: this
 // exports dlsym, returns the wrapper for the three swap functions on a
 // library handle and passes everything else to libc's dlsym with a tail
-// jump (an aarch64 trampoline, so dlsym(RTLD_NEXT) keeps its caller).
+// jump (an aarch64 or ARM trampoline, so dlsym(RTLD_NEXT) keeps its
+// caller). v1.1.3 (T3 round 6): also built for armhf, /usr/lib32, for the
+// 32-bit ports (GameMaker's gmloader); the launchers preload both and each
+// loader skips the other's ELF class.
 // T2: while /run/muos/levelbar-grab exists, the next frame (with the bar)
 // goes to /run/muos/levelbar-grab.ppm and the trigger is removed (with
 // /run/muos/levelbar-nodraw too, nothing is drawn: muxretro's own bar). Each
@@ -299,7 +302,11 @@ unsigned eglSwapBuffers(void *dpy, void *surface);
 static void load_dlsym(void) {
     if (real_dlsym) return;
     void *p = dlvsym(RTLD_NEXT, "dlsym", "GLIBC_2.34");
+#if defined(__aarch64__)
     if (!p) p = dlvsym(RTLD_NEXT, "dlsym", "GLIBC_2.17");
+#elif defined(__arm__)
+    if (!p) p = dlvsym(RTLD_NEXT, "dlsym", "GLIBC_2.4");
+#endif
     levelbar_real_dlsym = p;
     *(void **) &real_dlsym = p;
 }
@@ -328,6 +335,7 @@ __attribute__((visibility("hidden"))) void *levelbar_dlsym_hook(void *handle, co
     return (void *) SDL_RenderPresent;
 }
 
+#if defined(__aarch64__)
 __asm__(".text\n"
         ".globl dlsym\n"
         ".type dlsym, %function\n"
@@ -346,6 +354,33 @@ __asm__(".text\n"
         "1:  ldp x29, x30, [sp], #32\n"
         "2:  ret\n"
         ".size dlsym, .-dlsym\n");
+#elif defined(__arm__)
+// ARM mode: the hook's answer, else the arguments back and a tail jump to
+// libc's dlsym (NULL without it); the pointer is read PC-relative.
+__asm__(".text\n"
+        ".arm\n"
+        ".globl dlsym\n"
+        ".type dlsym, %function\n"
+        "dlsym:\n"
+        "    push {r0, r1, r4, lr}\n"
+        "    bl levelbar_dlsym_hook\n"
+        "    cmp r0, #0\n"
+        "    bne 1f\n"
+        "    pop {r0, r1, r4, lr}\n"
+        "    ldr r12, 3f\n"
+        "4:  add r12, pc, r12\n"
+        "    ldr r12, [r12]\n"
+        "    cmp r12, #0\n"
+        "    bxne r12\n"
+        "    mov r0, #0\n"
+        "    bx lr\n"
+        "1:  add sp, sp, #8\n"
+        "    pop {r4, pc}\n"
+        "3:  .word levelbar_real_dlsym - (4b + 8)\n"
+        ".size dlsym, .-dlsym\n");
+#else
+#error "muos-levelbar: dlsym trampoline for aarch64 and ARM only"
+#endif
 
 // The next definition of an SDL/EGL function: from the library a wrapper
 // came from, else the global scope after this library.
