@@ -274,7 +274,13 @@ Plan (research started 2026-11-30, host only):
    muhotkey/muinput board config, `muos-press`, the hotkey JSONs.
 4. Battery table 3124 mAh; the seekwave sv6160 node (built-in Wi-Fi?) on
    the stock DTB only.
-5. T2 on the bench where possible (the clone DTB must never boot the
+5. The clone's stock card was copied read-only on 2026-11-30
+   (`build/clone/stock/`, hardware-findings "The clone's stock card").
+   It uses DDR V2.08, a Rockchip evb_px30 U-Boot and a BSP 5.10 kernel,
+   and its pad is a `micro,gamepad` node. Check that the port's idbloader
+   (DDR v1.10) and the dArkOSen clone DTBs' joypad match these GPIOs
+   before the first T3 card.
+6. T2 on the bench where possible (the clone DTB must never boot the
    bench: memory "no foreign-panel DTB trials"); T3 on the clone with a
    test card the user flashes (the clone is not on SSH until it boots).
 

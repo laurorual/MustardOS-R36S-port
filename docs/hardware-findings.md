@@ -742,13 +742,26 @@ The open problems behind each "partial" are in STATUS.
 - **The user's second R36S, a clone (2026-11-30, its stock card's DTB,
   `build/rf3536k3ka.dtb` = `rk3326-evb-lp3-v12-linux.dtb`, md5
   `86aa365c…`):** a generic Rockchip "evb lpddr3 v12" BSP DTB (st7703
-  panel, rk817, a seekwave sv6160 node, no joypad/gpio-keys node: its
-  firmware reads the pad elsewhere), design capacity 3124 mAh. Its panel
+  panel, rk817, a disabled seekwave sv6160 node, design capacity 3124
+  mAh). Input: a `micro,gamepad` node (vendor driver built into its
+  kernel; input name "gamepad"; 18 active-low key GPIOs, 4 SARADC stick
+  channels, rocker GPIOs, red/green/blue LED GPIOs) and `adc-keys` for
+  volume (SARADC ch 2, KEY_VOLUMEDOWN/UP). Its ES map has no separate
+  Fn: hotkey = select (button 8). Its panel
   init sequence equals dArkOSen's clone models G80CA-MB V1.2 (0422/0423)
   Panel 9, G80C-MB V1.1 Panel 9 and R36S-V12 Variant 1 Panel 3 A (all
   rg351v U-Boot DTB, 3124 mAh, joypad only); the stock timing runs the
   panel at ~80 Hz (hfp 46, hbp 44), dArkOSen's at 59.97 Hz (168/161).
   The web tool r36s.dpdns.org calls it "Clone Type 1 Panel 5".
+- **The clone's stock card (2026-11-30, read-only copy in
+  `build/clone/stock/`, MANIFEST.txt):** GPT (p1 vfat boot, p2 ext4
+  root, p3 exFAT EASYROMS); idbloader DDR **V2.08 20220817** (the port's
+  is v1.10 20181114), Rockchip U-Boot `2017.09-g5830f5c-dirty #bruce`
+  (`evb_px30`, extlinux, sectors 16384/24576 as ours), kernel **Linux
+  5.10.160** Rockchip BSP (LibreELEC toolchain), `root=/dev/mmcblk1p2`,
+  an ArkOS userland. Wi-Fi only by USB dongle (no sv6160 firmware). The
+  power LED is GPIO 77 (sysfs export, `fix_power_led`); volume comes from
+  evtest on the adc-keys event (`r36s.sh`).
 - **rg351v U-Boot DTB (M22, 2026-11-30, dArkOSen clone folders
   `rg351v-uboot.dtb` vs the port's `rk3326-muos-r35s-panel0-uboot.dtb`,
   `dts-delta.py`):** the SD controller (dwmmc ff370000, cd-gpio) is the
