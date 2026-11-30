@@ -20,13 +20,13 @@ cfgsink=/opt/muos/config/settings/general/audiosink
 healthy() {
     # shellcheck disable=SC3013 # BusyBox ash has -nt
     [ -p "$fifo" ] && [ ! "$cfgsink" -nt "$info" ] &&
-        read -r sink chans pw cli < "$info" 2>/dev/null && [ -n "$cli" ] &&
+        [ -f "$info" ] && read -r sink chans pw cli < "$info" && [ -n "$cli" ] &&
         [ "$(cat "/proc/$pw/comm" 2>/dev/null)" = pipewire ] &&
         [ "$(cat "/proc/$cli/comm" 2>/dev/null)" = pw-cli ]
 }
 
 stop() {
-    if read -r _ _ _ cli < "$info" 2>/dev/null && [ "$(cat "/proc/$cli/comm" 2>/dev/null)" = pw-cli ]; then
+    if [ -f "$info" ] && read -r _ _ _ cli < "$info" && [ "$(cat "/proc/$cli/comm" 2>/dev/null)" = pw-cli ]; then
         kill "$cli" 2>/dev/null
     fi
     rm -f "$fifo" "$info"
@@ -37,7 +37,13 @@ start)
     healthy && exit 0
     stop
     mkdir -p "$run"
-    pw=$(pidof pipewire | cut -d' ' -f1)
+    # pidof also lists pipewire-pulse (the same binary; v1.1.3 T3 round 7:
+    # its PID was recorded and the client never counted as healthy again,
+    # so every key press fell back to wpctl): the process named pipewire
+    pw=
+    for p in $(pidof pipewire); do
+        [ "$(cat "/proc/$p/comm" 2>/dev/null)" = pipewire ] && { pw=$p; break; }
+    done
     [ -n "$pw" ] || exit 1
     sink=$(wpctl inspect @DEFAULT_AUDIO_SINK@ 2>/dev/null | sed -n '1s/^id \([0-9]*\),.*/\1/p')
     [ -n "$sink" ] || exit 1

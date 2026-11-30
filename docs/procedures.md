@@ -472,7 +472,11 @@ stays rw until the next boot.
 builds `libmuxmod.so` from the C65 source + `port/patches/frontend/`
 (`check`: an unpatched build equals the pinned libmuxmod and has the
 pinned libmuxcom's symbols; `mkpatch NAME FILE…` as in
-`build-muxretro.sh`), `libmuxcom.so` too once a patch touches
+`build-muxretro.sh`: it writes only the FILEs named, diffed against the
+pristine base, so name every file the patch touches and no file another
+patch owns (2026-11-30: 0001 had lost its ui_muxconnect hunks and 0014
+repeated 0012's; the reused src tree hid both until a patch change
+rebuilt it), `libmuxcom.so` too once a patch touches
 `frontend/common/` (function bodies only: muxfrontend and muxretro share
 its structs), and the upstream tool `musftpjail` (M4g). Pin a new
 build in `firmware-inputs.json` (sha256 + origin) and run

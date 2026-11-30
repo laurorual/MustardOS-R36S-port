@@ -108,34 +108,6 @@ SPDX-License-Identifier: GPL-3.0
      apply_theme_list_drop_down(&theme, ui_lbl_battery_power, ui_dro_battery_power, battery_pct);
 --- a/frontend/module/ui/ui_muxshare.h
 +++ b/frontend/module/ui/ui_muxshare.h
-@@ -244,7 +244,17 @@
-     CUSTOM(sound_volume, "soundvolume")                                                                                \
-     CUSTOM(chime, "chime")
- 
-+/* R35S port (M9, decision 28): Undervolt below Processor Maximum. The
-+   upstream rows are DANGER_ELEMENTS_BASE (muxdanger's help array names
-+   their lang fields; the port row's help is looked up at run time). */
- #define DANGER_ELEMENTS                                                                                                \
-+    DANGER_ELEMENTS_BASE                                                                                               \
-+    DANGER(undervolt, "undervolt")                                                                                     \
-+    DANGER(uv_cpu, "uvcpu")                                                                                            \
-+    DANGER(uv_gpu, "uvgpu")                                                                                            \
-+    DANGER(gpu_overclock, "gpuoverclock")
-+
-+#define DANGER_ELEMENTS_BASE                                                                                           \
-     DANGER(kernel_log, "kernellog")                                                                                    \
-     DANGER(vm_swap, "vmswap")                                                                                          \
-     DANGER(dirty_ratio, "dirty-ratio")                                                                                 \
-@@ -262,8 +272,7 @@
-     DANGER(card_mode, "cardmode")                                                                                      \
-     DANGER(state, "state")                                                                                             \
-     DANGER(online_cores, "onlinecores")                                                                                \
--    DANGER(overclock, "overclock")                                                                                     \
--    DANGER(gpu_overclock, "gpuoverclock")
-+    DANGER(overclock, "overclock")
- 
- #define DEVICE_ELEMENTS                                                                                                \
-     DEVICE(has_bluetooth, "bluetooth")                                                                                 \
 @@ -460,7 +469,13 @@
      PASSCFG(setting_msg, "setting_info")                                                                               \
      PASSCFG(safety_code, "safety")

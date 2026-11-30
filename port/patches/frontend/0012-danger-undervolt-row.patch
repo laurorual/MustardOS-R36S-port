@@ -9,15 +9,15 @@ SPDX-License-Identifier: GPL-3.0
      CUSTOM(sound_volume, "soundvolume")                                                                                \
      CUSTOM(chime, "chime")
  
-+/* R35S port (M9, decision 28): Undervolt below Processor Maximum. The
-+   upstream rows are DANGER_ELEMENTS_BASE (muxdanger's help array names
++/* R35S port (M9, decision 28; T3 round 7): Graphics Maximum, then Undervolt
++   below Processor Maximum. The upstream rows are DANGER_ELEMENTS_BASE (muxdanger's help array names
 +   their lang fields; the port row's help is looked up at run time). */
  #define DANGER_ELEMENTS                                                                                                \
 +    DANGER_ELEMENTS_BASE                                                                                               \
++    DANGER(gpu_overclock, "gpuoverclock")                                                                              \
 +    DANGER(undervolt, "undervolt")                                                                                     \
 +    DANGER(uv_cpu, "uvcpu")                                                                                            \
-+    DANGER(uv_gpu, "uvgpu")                                                                                            \
-+    DANGER(gpu_overclock, "gpuoverclock")
++    DANGER(uv_gpu, "uvgpu")
 +
 +#define DANGER_ELEMENTS_BASE                                                                                           \
      DANGER(kernel_log, "kernellog")                                                                                    \
@@ -131,18 +131,20 @@ SPDX-License-Identifier: GPL-3.0
      if (is_modified > 0) {
          if (apply_now) {
              run_tweak_script(lang.generic.saving);
-@@ -263,6 +328,11 @@
+@@ -263,8 +328,13 @@
          -1, danger, overclock, lang.muxdanger.overclock, "overclock", cpu_frequencies.options, cpu_frequencies.count
      );
      INIT_OPTION_ITEM(
+         -1, danger, gpu_overclock, lang.muxdanger.gpuoverclock, "gpuoverclock", gpu_frequencies.options,
+         gpu_frequencies.count
+     );
++    INIT_OPTION_ITEM(
 +        -1, danger, undervolt, translate_specific(UNDERVOLT_LABEL), "overclock", disabled_enabled, 2
 +    );
 +    INIT_OPTION_ITEM(-1, danger, uv_cpu, translate_specific(UV_CPU_LABEL), "overclock", uv_cpu_options, 4);
 +    INIT_OPTION_ITEM(-1, danger, uv_gpu, translate_specific(UV_GPU_LABEL), "gpuoverclock", uv_gpu_options, 4);
-+    INIT_OPTION_ITEM(
-         -1, danger, gpu_overclock, lang.muxdanger.gpuoverclock, "gpuoverclock", gpu_frequencies.options,
-         gpu_frequencies.count
-     );
+ 
+     char *four_values = generate_number_string(0, 100, 4, NULL, NULL, NULL, 0);
 @@ -301,6 +371,11 @@
      if (cpu_frequencies.count < 2) HIDE_OPTION_ITEM(danger, overclock);
      if (!cpu_cores_can_change()) HIDE_OPTION_ITEM(danger, online_cores);

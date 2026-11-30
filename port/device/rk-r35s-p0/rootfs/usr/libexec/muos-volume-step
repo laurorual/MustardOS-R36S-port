@@ -6,6 +6,8 @@
 # set through muos-volumed (one Props update with unmute: upstream unmutes
 # a muted sink on a step, and an unmuted one stays unmuted). Exit 1 without
 # any change when muos-volumed is not ready: the caller runs upstream.
+# Other outputs (Bluetooth, USB): wpctl, from this script's own last level
+# while the keys are in use (see below).
 . /opt/muos/script/var/audio.sh
 
 mkdir -p "$MUOS_RUN_DIR"
@@ -21,16 +23,41 @@ OVD=$(GET_VAR "config" "settings/advanced/overdrive")
 [ -n "$INC" ] || INC=1
 [ "$OVD" = "1" ] && MAX=200
 
-# Built-in output only. A Bluetooth (or USB) sink keeps its volume in the
-# device route (A2DP absolute volume), which a node Props update bypasses,
-# and the headset reports its own level back after connecting, so the saved
-# level and the real one drift apart (v1.1.3, T3 round 6: Vol+ first
-# lowered the headset). Upstream audio.sh steps from the sink's live level
-# through wpctl; two wpctl calls per press are acceptable off the speaker.
+# Another output (Bluetooth, USB) keeps its volume in the device route
+# (A2DP absolute volume), which the resident client's node Props update
+# bypasses, and the headset reports its own level back, rounded to its own
+# steps and late. Stepping from that read-back stuck (v1.1.3 T3 round 7:
+# +1 % rounded back down, no way up past ~50 %); stepping from the saved
+# level alone started from the speaker's after connecting (round 6: the
+# first Vol+ lowered the headset). So: wpctl (route-aware), from the level
+# this script last set while the keys are in use (/run/muos/volume.ext, 10
+# s), else from the sink's live level (connect, the headset's own buttons).
 BUILTIN=
 read -r BUILTIN < "$AUDIO_BUILTIN_FILE" 2>/dev/null
 SINK=$(CURRENT_SINK_NAME)
-[ -z "$SINK" ] || [ "$SINK" = "$BUILTIN" ] || exit 1
+if [ -n "$SINK" ] && [ "$SINK" != "$BUILTIN" ]; then
+    ext=$MUOS_RUN_DIR/volume.ext
+    now=$(cut -d. -f1 /proc/uptime)
+    CUR=
+    if [ -f "$ext" ] && read -r mval mt msink < "$ext" && [ "$msink" = "$SINK" ] &&
+        [ $((now - mt)) -le 10 ] 2>/dev/null; then
+        CUR=$mval
+    fi
+    [ -n "$CUR" ] || CUR=$(GET_ACTIVE_AUDIO_VOLUME)
+    case "${1:-}" in
+        U) VALUE=$((CUR + INC)) ;;
+        D) VALUE=$((CUR - INC)) ;;
+        *) exit 2 ;;
+    esac
+    [ "$VALUE" -lt "$MIN" ] && VALUE=$MIN
+    [ "$VALUE" -gt "$MAX" ] && VALUE=$MAX
+    wpctl set-volume @DEFAULT_AUDIO_SINK@ "${VALUE}%" 9>&- || exit 1
+    wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 9>&-
+    printf '%s %s %s\n' "$VALUE" "$now" "$SINK" > "$ext"
+    SET_SAVED_AUDIO_VOLUME "$VALUE"
+    [ "${MUOS_VOLUME_RESTORE:-0}" = "1" ] || SAVE_SINK_VOLUME
+    exit 0
+fi
 
 CUR=$(GET_SAVED_AUDIO_VOLUME)
 case "${1:-}" in
