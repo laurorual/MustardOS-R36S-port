@@ -79,6 +79,15 @@
     status = "disabled";
 };
 
+&vcc_1v0 {
+    /* M22: unused on the R35S, but rg351v clones need it on: their first
+     * start runs this DTB until muos-model switches to the clone's own,
+     * and without it the late regulator cleanup cut LDO1 and hung the
+     * clone before userspace (a trial with only this change booted). */
+    regulator-always-on;
+    regulator-boot-on;
+};
+
 &cpu0_opp_table {
     /* M3e: rk3326-r35s-linux.dts deletes 408/600/816 MHz, so the CPU never
      * went below 1008 MHz / 1.175 V. Restore px30.dtsi's 408 MHz OPP

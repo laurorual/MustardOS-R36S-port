@@ -780,6 +780,40 @@ The open problems behind each "partial" are in STATUS.
   on SARADC ch 2 (input name "rk29-keypad", `rk_keys.c`, built in); the
   joypad GPIOs equal the stock firmware's `micro,gamepad` key-gpios but
   G3_B7 (unused), the amux pins its "rocker" GPIOs.
+- **Clone bring-up on the user's clone (M22, 2026-11-30, m22a, model
+  Variant 1 Panel 3 A, T2 over SSH):**
+  - *First start on the R35S Panel 0 DTB hung before userspace* (U-Boot
+    logo, then black, LED off, PMIC still on; no p3 write, no trial
+    armed). Cause: LDO1 (`vcc_1v0`, 1.0 V) has no consumer in either DTB
+    but is always-on in the clone's; the R35S DTB let the late regulator
+    cleanup cut it. A trial of the Panel 0 DTB with only LDO1
+    always-on reached the menu (with picture and the Wi-Fi dongle);
+    LDO1+LDO7 too. The Panel 0 DTS now keeps LDO1 on (unused on the
+    R35S). Other R35S-DTB effects on a clone, harmless for the few
+    seconds before the model switch: gpio-keys take G2_A0/A1 (the clone's
+    RGB LED, so it goes dark), panel reset G3_C0 = the clone's A.
+  - *Regulator map differences* (R35S DTB vs clone): LDO7 is the R35S
+    backlight supply but the clone's vccio1 + slot-2 vqmmc; LDO8 the R35S
+    panel supply (2.8 V) but the clone's slot-2 vmmc (3.3 V); DCDC4/LDO4
+    3.3 V vs 3.0 V; LDO9 (1.5 V) only on the clone.
+  - *Sticks:* the clone DTBs set `amux-channel-mapping = <2 3 1 0>`
+    (all 13), which this kernel's odroidgo3-joypad ignores: left stick on
+    ABS_RY/RX, right stick on -ABS_X/-ABS_Y. muinput `rk-r35s-clone`
+    (layout_r35s_clone) maps them back (T3: OK).
+  - *Speaker:* the stock DTB has `spk-ctl-gpios` G3_A7 and the internal
+    class-D (no `use-ext-amplifier`); dArkOSen's Variant 1 Panel 3 A sets
+    `use-ext-amplifier`, which left this unit silent. Without it the
+    port's SPK_HP path drives the class-D and the HP/line output, so
+    both wirings play: make-dtb-model drops it on the 3 clone models that
+    set it (T3: background music heard). spk-ctl follows the codec's
+    digital mute (only a new stream raises it).
+  - *Jack switch:* the stock DTB's hp-det-gpio (G2_C6) is active high;
+    the dArkOSen DTBs say active low, so the clone read "headphones in"
+    with none; S95 sets `jack_inverted` on clones.
+  - *S95 model check:* every model DTB keeps its own model string, so S95
+    refused all non-Panel-0 models (no muinput, no audio) until
+    `muos-model running` (M22).
+  - Battery 3124 mAh design, 4.03 V at 78 %; 640x480p60; 895 MB RAM.
 - **Counter past the FCC after charging while off (2026-11-30, kernel
   patch 0014):** a night on the charger, console off: stored 2256 mAh,
   counter 4066 at boot (FCC 2434), OCV 4161 mV. The halt path took the
