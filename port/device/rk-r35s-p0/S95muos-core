@@ -56,6 +56,12 @@ audio_snapshot() {
         done; echo
     } > /opt/muos/log/audio-codec.txt 2>&1 || :
 }
+# M22: rg351v clones have no odroidgo3-keys; their volume keys are rk_keys'
+# "rk29-keypad"
+is_clone() {
+    ! grep -q '^N: Name="odroidgo3-keys"$' /proc/bus/input/devices &&
+        grep -q '^N: Name="rk29-keypad"$' /proc/bus/input/devices
+}
 uptime_s() { cut -d. -f1 /proc/uptime; }
 # One full attempt: prime, upstream start, then wait for the real target
 # node (upstream audio/ready is also set on some failure paths, and
@@ -85,6 +91,9 @@ case "${1:-}" in
         [ ! -e "$state/ready" ] || exit 0
         mkdir -p "$state" /run/muos/storage /opt/muos/log
         "$vars" build
+        # M22: the clones' jack switch reads the other way round (their stock
+        # DTB: hp-det-gpio active high), muos-headphone flips it
+        if is_clone; then echo 1 > /opt/muos/device/config/audio/jack_inverted; fi
         # Audio failure degrades to a silent UI: input (muinput) must still
         # start, or the autostarted menu would have no controls at all.
         audio_rc=0
@@ -120,13 +129,9 @@ case "${1:-}" in
             [ "$audio_rc" = 0 ] || echo 'muOS core: audio unavailable, continuing silent' >&2
         fi
         if [ "$input" = 1 ]; then
-            # M22: rg351v clones have no odroidgo3-keys; their volume keys
-            # are rk_keys' "rk29-keypad" (muinput profile rk-r35s-clone)
+            # M22: muinput profile rk-r35s-clone on the clones
             profile=rk-r35s-p0
-            if ! grep -q '^N: Name="odroidgo3-keys"$' /proc/bus/input/devices &&
-                grep -q '^N: Name="rk29-keypad"$' /proc/bus/input/devices; then
-                profile=rk-r35s-clone
-            fi
+            if is_clone; then profile=rk-r35s-clone; fi
             start-stop-daemon -S -b -m -p "$state/input.pid" \
                 -x /opt/muos/frontend/muinput -- --device "$profile" --foreground --rumble-strength 0
         fi

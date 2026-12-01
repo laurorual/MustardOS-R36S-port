@@ -1,15 +1,68 @@
 --- a/input/devices/evdev/portable.c
 +++ b/input/devices/evdev/portable.c
-@@ -145,6 +145,8 @@
+@@ -33,6 +33,8 @@
+     layout_zero28,
+     layout_vita,
+     layout_r35s,
++    /* M22: rg351v clones; layout_r35s plus their stick channel order */
++    layout_r35s_clone,
+ };
+ 
+ enum portable_rumble_id {
+@@ -145,6 +147,8 @@
  
  static const struct portable_profile portable_profiles[] = {
      {"rk-r35s-p0", "GO-Super Gamepad", "odroidgo3-keys", &rk_r35s_p0_gamepad, layout_r35s, rumble_none, 1, 1, 0},
 +    /* M22: rg351v clones: the same pad, volume on rk_keys (SARADC) */
-+    {"rk-r35s-clone", "GO-Super Gamepad", "rk29-keypad", &rk_r35s_p0_gamepad, layout_r35s, rumble_none, 1, 1, 0},
++    {"rk-r35s-clone", "GO-Super Gamepad", "rk29-keypad", &rk_r35s_p0_gamepad, layout_r35s_clone, rumble_none, 1, 1, 0},
      {"gcs-h36s", "adc_gamepad", NULL, &gcs_h36s_gamepad, layout_standard, rumble_axp, 1, 1, 0},
      {"mgx-zero28", "magicx-input", NULL, &mgx_zero28_gamepad, layout_zero28, rumble_axp, 1, 1, 0},
      {"rk-g350-v", "g350_joypad", NULL, &rk_g350_v_gamepad, layout_g350, rumble_rk_pwm, 1, 1, 0},
-@@ -698,5 +700,6 @@
+@@ -321,7 +325,7 @@
+ }
+ 
+ static unsigned short map_key(const struct portable_profile *profile, unsigned short code) {
+-    if (profile->layout == layout_r35s) {
++    if (profile->layout == layout_r35s || profile->layout == layout_r35s_clone) {
+         switch (code) {
+             case BTN_TRIGGER_HAPPY1: return BTN_SELECT;
+             case BTN_TRIGGER_HAPPY2: return BTN_START;
+@@ -400,6 +404,24 @@
+                 return -1;
+         }
+     }
++    if (profile->layout == layout_r35s_clone) {
++        /* dArkOSen's clone DTBs set amux-channel-mapping = <2 3 1 0>, which
++         * this kernel's odroidgo3-joypad ignores: its ABS_RY/RX carry the
++         * left stick's X/Y and its (inverted) ABS_X/Y the right stick's. */
++        *invert = 1;
++        switch (code) {
++            case ABS_RY:
++                return 0;
++            case ABS_RX:
++                return 1;
++            case ABS_X:
++                return 2;
++            case ABS_Y:
++                return 3;
++            default:
++                return -1;
++        }
++    }
+     switch (code) {
+         case ABS_X:
+             return 0;
+@@ -623,7 +645,8 @@
+ 
+     for (int i = 0; i < result; ++i) {
+         const struct input_event *event = &events[i];
+-        if (state->profile->layout == layout_r35s && event->type == EV_KEY
++        if ((state->profile->layout == layout_r35s || state->profile->layout == layout_r35s_clone)
++            && event->type == EV_KEY
+             && (event->code == KEY_VOLUMEUP || event->code == KEY_VOLUMEDOWN)) {
+             gamepad_emit_key(state->gamepad, event->code, event->value);
+             dirty = 1;
+@@ -698,5 +721,6 @@
  PORTABLE_BACKEND(rg_vita_pro_profile, "rg-vita-pro", "ANBERNIC RG VITA PRO", rg_vita_pro_gamepad, 0);
  
  PORTABLE_BACKEND(rk_r35s_p0_profile, "rk-r35s-p0", "R35S R36S-V12 Panel 0", rk_r35s_p0_gamepad, 1);
