@@ -1,0 +1,35 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# muos-sd2-detect: give slot 2's card-detect pin a pull-up when it sits on
+# a pull-down (M22 round 10: a card put into the clone's slot 2 while it
+# was on was not seen). The pin comes from the booted DTB (dwmmc@ff380000
+# cd-gpios, active low); no model DTB configures its pull. The 13 clone
+# DTBs use GPIO0_A2, whose reset pull is down: an empty slot then reads
+# "card present", the kernel tries a card at boot that is not there, and an
+# inserted card gives no edge. The other 22 model DTBs use GPIO3_B6 (pulled
+# up on the R35S, hotplug works) and are left alone. GPIO0's pulls are in
+# the PMU GRF (GPIO0A_P at 0xff010010, 2 bits per pin: 1 up, 2 down; the
+# upper 16 bits are the write mask). Run by S90muos-storage before the
+# slot-2 mount; with an empty slot the change is a removal to the kernel,
+# with a card in it changes nothing.
+set -u
+n=/proc/device-tree/dwmmc@ff380000
+[ -r "$n/cd-gpios" ] || exit 0
+# shellcheck disable=SC2046 # one byte per word
+set -- $(od -An -tu1 -v "$n/cd-gpios")
+[ $# -ge 8 ] || exit 0
+ph=$(( ($1 << 24) | ($2 << 16) | ($3 << 8) | $4 )) pin=$(( ($5 << 24) | ($6 << 16) | ($7 << 8) | $8 ))
+bank=
+for g in /proc/device-tree/pinctrl/gpio*@*; do
+    [ -r "$g/phandle" ] || continue
+    # shellcheck disable=SC2046
+    set -- $(od -An -tu1 -v "$g/phandle")
+    [ $(( ($1 << 24) | ($2 << 16) | ($3 << 8) | $4 )) = "$ph" ] && { bank=${g##*/}; break; }
+done
+[ "$bank" = gpio0@ff040000 ] || exit 0
+[ "$pin" -lt 32 ] || exit 0
+reg=$(( 0xff010010 + 4 * (pin / 8) )) shift=$(( 2 * (pin % 8) ))
+v=$(devmem "$reg" 32) || exit 0
+[ $(( (v >> shift) & 3 )) = 2 ] || exit 0
+devmem "$reg" 32 $(( (3 << (16 + shift)) | (1 << shift) ))
+echo "muos-sd2-detect: slot 2 card detect GPIO0 pin $pin: pull-down -> pull-up"

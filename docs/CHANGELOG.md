@@ -32,13 +32,24 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
 - **LED (R35S/R36S):** the centre LED turns red when the low battery
   warning shows and blinks red at 10 % or less.
 - **Colour temperature** (all models): Configuration → General Settings
-  → Colour Temperature warms or cools the screen (−255 cool … +255
+  → Colour Temperature warms or cools the screen (−10 cool … +10
   warm), fixed or on the sunrise/sunset schedule, in the menu and in
   games, kept through sleep. It said "Unavailable" before: the screen's
   colour table had been missed. The default is 0 (colours unchanged).
 - **Bluetooth firmware** for more Realtek adapters (untested): the
   RTL8723BU/DU, RTL8821AU and RTL8822BU Wi-Fi + Bluetooth adapters and
   RTL8761A Bluetooth dongles.
+- **PSP fix (all earlier versions):** the PSP emulator (PPSSPP 2021, the
+  PSP default) left a copy of the game's memory on the system partition
+  at every start; after a few games the partition was full and PSP games
+  crashed or no longer started. It now keeps that memory in RAM, and the
+  update clears the old copies.
+- **Slot 2 on the clones:** a card put in while the console is on is
+  seen (the clones' card-detect pin had no pull-up, so an empty slot
+  read as "card present" and an inserted card was never noticed).
+- Information → Device Details names the console's model (e.g.
+  "R36S-V12 2023-08-18 Panel 0") instead of the same R35S name on every
+  model.
 - THIRD-PARTY.txt lists the cores' current commits (v1.1.3 still listed
   the previous ones).
 

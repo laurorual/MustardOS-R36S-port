@@ -108,8 +108,10 @@ The open problems behind each "partial" are in STATUS.
   and the quit. A raw LUT read during play must pause the game process
   (its page flips re-enable the LUT mid-read and the read returns junk).
   The port listed colour temperature as "no hardware": wrong. `muos-colour`
-  (port/utils) maps upstream's −255…+255 to gains (+255 ≈ 3400 K, −255 ≈
-  10000 K) for upstream's Colour Temperature screen and S08sunrise; a
+  (port/utils) maps −10…+10 to gains (+10 ≈ 3400 K, −10 ≈ 10000 K) for
+  upstream's Colour Temperature screen (frontend patch 0017: −10…10
+  instead of upstream's −255…255, round 10: too many steps) and
+  S08sunrise; a
   value equal to the last applied one is skipped (no one-frame flash on
   S08sunrise's per-minute rewrite). S08sunrise rewrites the file from
   `settings/colour/sunrise_temp`/`sunset_temp` every minute, so a test
@@ -590,6 +592,16 @@ The open problems behind each "partial" are in STATUS.
   board init sets no slot-2 power or pin state that the port lacks
   (GPIO3_B6 = the slot-2 CD; its "wifi_en" output-high is overridden by
   Linux's CD input).
+- **Slot 2 card detect on the clones (M22 round 10):** the 13 clone
+  DTBs put slot 2's CD on GPIO0_A2 (active low) with no pinctrl; its
+  reset pull is down (PMU GRF GPIO0A_P 0xff010010 bits 5:4 = 2; the
+  slot-1 CD GPIO0_A3 is pulled up by its `sdmmc-det` group). An empty
+  slot reads "present" (the kernel tries 400–100 kHz at boot and fails)
+  and a card inserted later gives no edge, so it is never seen; a card
+  in place at boot works. The stock clone DTB has an unreferenced
+  `sdio-det` pull-up group for that pin. `muos-sd2-detect` (S90) sets
+  the pull-up when the booted DTB's slot-2 CD is a GPIO0 pin on
+  pull-down; the other 22 model DTBs use GPIO3_B6 (fine on the R35S).
 - **MMC timeouts (Phase 3, stock image):**
   - `mmcblk0: error -110` and an I/O error at sector 17400328 aborted Btrfs
     and forced the root read-only.

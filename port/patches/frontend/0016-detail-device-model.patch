@@ -1,0 +1,26 @@
+From: muOS R35S port
+Subject: [PATCH] 0016-detail-device-model
+
+SPDX-License-Identifier: GPL-3.0
+---
+--- a/frontend/module/muxdetail.c
++++ b/frontend/module/muxdetail.c
+@@ -455,6 +455,18 @@
+     static char device_info[UI_BUFFER];
+     snprintf(device_info, sizeof(device_info), "%s", board_name());
+ 
++    /* R35S port: one board entry serves every model; name the model the
++     * card runs (the device tree's model string) instead. */
++    FILE *dt = fopen("/proc/device-tree/model", "r");
++    if (dt) {
++        char model[UI_BUFFER] = {0};
++        const size_t n = fread(model, 1, sizeof(model) - 1, dt);
++        fclose(dt);
++        size_t len = strnlen(model, n);
++        while (len > 0 && (model[len - 1] == ' ' || model[len - 1] == '\n')) model[--len] = '\0';
++        if (len > 0) snprintf(device_info, sizeof(device_info), "%s", model);
++    }
++
+     return device_info;
+ }
+ 

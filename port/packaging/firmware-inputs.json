@@ -5279,7 +5279,7 @@
    "path": "/opt/muos/frontend/lib/libmuxmod.so",
    "type": "file",
    "mode": "755",
-   "sha256": "447b05b18a81b18b319f091c614c053a6e4e474fb27bdd7fce72ff7c039b5b5f",
+   "sha256": "627c04dc49c50fe3b5cdddef04bbaa46b8a824333d5cbf06c3d104988eaf8542",
    "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/lib/libmuxmod.so"
   },
   {
@@ -15228,7 +15228,7 @@
    "path": "/opt/muos/share/emulator/ppsspp-2021/PPSSPPSDL",
    "type": "file",
    "mode": "755",
-   "sha256": "34bd7bd4b753b10fdc48a774d8a724d3828f020c081e9471138de524d8c4093e",
+   "sha256": "40d2bec7720748a4139d11c50fdcf0f84564cc9b33465bee962eb3033724f511",
    "origin": "build/m8/ppsspp-2021/tree/opt/muos/share/emulator/ppsspp-2021/PPSSPPSDL"
   },
   {
@@ -19130,7 +19130,7 @@
    "path": "/usr/bin/muos-colour",
    "type": "file",
    "mode": "755",
-   "sha256": "0cb36cee54f8abb6c86847d6ff350ab343fff4b9514f9ff0b828053fb130b2d2",
+   "sha256": "f2b2a8ca6aaf119c7dddbe4948c5e9c07280ddee20a06e22f7f76a6bbf60caa0",
    "origin": "build/m22/colour/tree/usr/bin/muos-colour"
   }
  ],

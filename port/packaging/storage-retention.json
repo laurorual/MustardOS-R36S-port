@@ -20,17 +20,8 @@
         "dist/firmware/test128-m20h.manifest"
       ]
     },
-    "test128-m22e": {
-      "reason": "M22: model undervolt (muos-dtb-uv), panel refresh + battery size from the booted DTB, jack polarity learned per model, Recheck Headphone Jack task",
-      "files": [
-        "dist/firmware/test128-m22e.img.zst",
-        "dist/firmware/test128-m22e.img.zst.sha256",
-        "build/m3a/test128-m22e.p2.img",
-        "dist/firmware/test128-m22e.manifest"
-      ]
-    },
     "v1.2.0-public": {
-      "reason": "Public v1.2.0 candidate (m22f rootfs, colour temperature): T3 round 10, then GitHub release",
+      "reason": "Public v1.2.0 candidate (m22g rootfs, round 10 fixes): T3 round 11, then GitHub release",
       "files": [
         "dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz",
         "dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz.sha256",
@@ -48,6 +39,15 @@
         "dist/firmware/test128-m22f.img.zst.sha256",
         "build/m3a/test128-m22f.p2.img",
         "dist/firmware/test128-m22f.manifest"
+      ]
+    },
+    "test128-m22g": {
+      "reason": "M22 round 10 fixes: PPSSPP 2021 RAM via shm_open (the root filled), slot-2 card detect pull-up on the clones, Device Details model name, colour temperature -10..10; clone p2 after trial-root T2",
+      "files": [
+        "dist/firmware/test128-m22g.img.zst",
+        "dist/firmware/test128-m22g.img.zst.sha256",
+        "build/m3a/test128-m22g.p2.img",
+        "dist/firmware/test128-m22g.manifest"
       ]
     }
   },

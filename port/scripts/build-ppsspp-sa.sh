@@ -22,7 +22,9 @@ export LC_ALL=C
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 # VARIANT 2021 (M8 T3 3, the user: test dArkOSen's other PSP emulator):
 # dArkOS's "standalone-2021", tag v1.12.3 + its ppsspp-2021 patches
-# (port/patches/ppsspp-2021: 001-006, 008, 009), same flags.
+# (port/patches/ppsspp-2021: 001-006, 008, 009; 010 is the port's: the
+# emulated RAM through shm_open, v1.12 left a 151 MB file in / per start),
+# same flags.
 variant=${2:-}
 row=ppsspp name=ppsspp patches=ppsspp
 xc='' xcxx='' xld=''

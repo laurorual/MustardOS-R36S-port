@@ -1,0 +1,91 @@
+From: muOS R35S port
+Subject: [PATCH] 0017-distemp-ten-steps
+
+SPDX-License-Identifier: GPL-3.0
+---
+--- a/frontend/module/muxdistemp.c
++++ b/frontend/module/muxdistemp.c
+@@ -91,13 +91,19 @@
+     free(dev_path);
+ }
+ 
++/* R35S port: -10..10 (muos-colour scales a step to 25.5 LUT units) instead
++ * of upstream's -255..255; an older, larger value shows clamped. */
++static int temp_index(const int temp) {
++    return (temp < -10 ? -10 : temp > 10 ? 10 : temp) + 10;
++}
++
+ static void restore_distemp_options(void) {
+     lv_dropdown_set_selected(ui_dro_schedule_distemp, config.settings.colour.schedule_mode);
+-    lv_dropdown_set_selected(ui_dro_sunrise_temp_distemp, config.settings.colour.sunrise_temp + 255);
+-    lv_dropdown_set_selected(ui_dro_sunset_temp_distemp, config.settings.colour.sunset_temp + 255);
++    lv_dropdown_set_selected(ui_dro_sunrise_temp_distemp, temp_index(config.settings.colour.sunrise_temp));
++    lv_dropdown_set_selected(ui_dro_sunset_temp_distemp, temp_index(config.settings.colour.sunset_temp));
+     lv_dropdown_set_selected(ui_dro_sunrise_time_distemp, config.settings.colour.sunrise_time);
+     lv_dropdown_set_selected(ui_dro_sunset_time_distemp, config.settings.colour.sunset_time);
+-    lv_dropdown_set_selected(ui_dro_temp_distemp, config.settings.colour.sunrise_temp + 255);
++    lv_dropdown_set_selected(ui_dro_temp_distemp, temp_index(config.settings.colour.sunrise_temp));
+ }
+ 
+ static void save_distemp_options(void) {
+@@ -107,12 +113,12 @@
+     CHECK_AND_SAVE_STD(distemp, schedule, "settings/colour/schedule_mode", INT, 0);
+ 
+     if (schedule_enabled()) {
+-        CHECK_AND_SAVE_STD(distemp, sunrise_temp, "settings/colour/sunrise_temp", INT, -255);
+-        CHECK_AND_SAVE_STD(distemp, sunset_temp, "settings/colour/sunset_temp", INT, -255);
++        CHECK_AND_SAVE_STD(distemp, sunrise_temp, "settings/colour/sunrise_temp", INT, -10);
++        CHECK_AND_SAVE_STD(distemp, sunset_temp, "settings/colour/sunset_temp", INT, -10);
+         CHECK_AND_SAVE_STD(distemp, sunrise_time, "settings/colour/sunrise_time", INT, 0);
+         CHECK_AND_SAVE_STD(distemp, sunset_time, "settings/colour/sunset_time", INT, 0);
+     } else {
+-        CHECK_AND_SAVE_STD(distemp, temp, "settings/colour/sunrise_temp", INT, -255);
++        CHECK_AND_SAVE_STD(distemp, temp, "settings/colour/sunrise_temp", INT, -10);
+     }
+ 
+     if (is_modified > 0) {
+@@ -131,7 +137,7 @@
+         }
+ 
+         if (!schedule_enabled()) {
+-            apply_colour_temp((int) lv_dropdown_get_selected(ui_dro_temp_distemp) - 255);
++            apply_colour_temp((int) lv_dropdown_get_selected(ui_dro_temp_distemp) - 10);
+         }
+     }
+ 
+@@ -166,7 +172,7 @@
+     INIT_OPTION_ITEM(-1, distemp, schedule, lang.muxdistemp.schedule, "schedule", schedule_options, 2);
+ 
+     INIT_OPTION_ITEM(-1, distemp, sunrise_temp, lang.muxdistemp.sunrise_temp, "sunrisetemp", NULL, 0);
+-    char *temp_values = generate_number_string(-255, 255, 1, NULL, NULL, NULL, 0);
++    char *temp_values = generate_number_string(-10, 10, 1, NULL, NULL, NULL, 0);
+     apply_theme_list_drop_down(&theme, ui_lbl_sunrise_temp_distemp, ui_dro_sunrise_temp_distemp, temp_values);
+ 
+     INIT_OPTION_ITEM(-1, distemp, sunset_temp, lang.muxdistemp.sunset_temp, "sunsettemp", NULL, 0);
+@@ -182,7 +188,7 @@
+     free(time_values);
+ 
+     INIT_OPTION_ITEM(-1, distemp, temp, lang.muxdistemp.temperature, "temp", NULL, 0);
+-    temp_values = generate_number_string(-255, 255, 1, NULL, NULL, NULL, 0);
++    temp_values = generate_number_string(-10, 10, 1, NULL, NULL, NULL, 0);
+     apply_theme_list_drop_down(&theme, ui_lbl_temp_distemp, ui_dro_temp_distemp, temp_values);
+     free(temp_values);
+ 
+@@ -323,7 +329,7 @@
+     if (msgbox_active || hold_call) return;
+ 
+     if (is_temp_row()) {
+-        const int temp = (int) lv_dropdown_get_selected(lv_group_get_focused(ui_group_value)) - 255;
++        const int temp = (int) lv_dropdown_get_selected(lv_group_get_focused(ui_group_value)) - 10;
+ 
+         play_sound(snd_confirm);
+         apply_colour_temp(temp);
+@@ -359,7 +365,7 @@
+ 
+     play_sound(snd_back);
+     save_distemp_options();
+-    if (!schedule_enabled()) apply_colour_temp((int) lv_dropdown_get_selected(ui_dro_temp_distemp) - 255);
++    if (!schedule_enabled()) apply_colour_temp((int) lv_dropdown_get_selected(ui_dro_temp_distemp) - 10);
+ 
+     write_text_to_file(MUOS_PDI_LOAD, "w", CHAR, "displaytemp");
+ 

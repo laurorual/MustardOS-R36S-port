@@ -1,0 +1,13 @@
+--- a/Common/MemArenaPosix.cpp
++++ b/Common/MemArenaPosix.cpp
+@@ -60,7 +60,9 @@
+ 	for (int i = 0; i < 256; ++i) {
+ 		snprintf(ram_temp_filename, sizeof(ram_temp_filename), "/ppsspp_%d.ram", i);
+ 		// This opens atomically, so will fail if another process is starting.
+-		fd = open(ram_temp_filename, O_RDWR | O_CREAT | O_EXCL, mode);
++		// muOS R35S port: shm_open, as upstream's later code (v1.20.4); open()
++		// left a file of the emulated RAM's size in / on a writable root.
++		fd = shm_open(ram_temp_filename, O_RDWR | O_CREAT | O_EXCL, mode);
+ 		if (fd >= 0) {
+ 			INFO_LOG(MEMMAP, "Got shm file: %s", ram_temp_filename);
+ 			is_shm = true;

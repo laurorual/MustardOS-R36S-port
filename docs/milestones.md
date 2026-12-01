@@ -60,6 +60,17 @@ possible, not only the tested unit):
 - m22f: trial root on the clone (t2-m20 22/22, t2-headphone, 3 in-game
   sleeps with the LUT held), write-p2; public v1.2.0 and source zips
   rebuilt (tag 722916a).
+- Round 10 (2026-12-01, m22f): 2, 3, 4, 5, 11 OK; 7–10 after the fixes.
+  God of War crash/no start: PPSSPP 2021's `/ppsspp_N.ram` on the
+  writable root (~34 MB dirty each run, p2 84 MB free; every published
+  version) → patch 010 (shm_open). Slot 2 not seen on the clone: GPIO0_A2
+  card detect on its reset pull-down (13 clone DTBs) → `muos-sd2-detect`.
+  Device Details model (frontend 0016); colour −10…10 (0017). N64 A/B:
+  same as dArkOSen and upstream (decision open).
+- m22g: trial root on the clone (t2-m20 22/22, t2-headphone, God of War
+  start/quit ×4: no file, root free unchanged; one unexplained clean
+  reboot at a quit, not repeated), write-p2; slot 2 pull-up and mount
+  after reboots; public v1.2.0 rebuilt.
 
 ## M20 — v1.1.3: upstream parity completed (2026-11-29/30)
 

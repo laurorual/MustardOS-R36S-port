@@ -5,9 +5,11 @@
 // cooler .. 0 .. +255 warmer); the RK3326 VOP has a 256-entry gamma LUT
 // instead (dArkOSen's night filter sets it through the DRM CRTC gamma),
 // so this daemon watches a plain file and loads the LUT from its value.
+// The port's screen (frontend patch) offers -10 .. 10 (round 10: 511
+// steps were too many); each step is 25.5 of upstream's scale.
 //   muos-colour watch FILE   keep FILE's value applied (inotify)
 //   muos-colour set VALUE    apply VALUE once
-// Gains: +255 is about 3400 K (R 1, G 0.74, B 0.53), -255 about 10000 K
+// Gains: +10 is about 3400 K (R 1, G 0.74, B 0.53), -10 about 10000 K
 // (R 0.79, G 0.855, B 1), linear in between; 0 is the identity LUT.
 #include <stddef.h>
 #include <stdint.h>
@@ -26,9 +28,9 @@
 #include <unistd.h>
 
 static int apply(int value) {
-    if (value < -255) value = -255;
-    if (value > 255) value = 255;
-    double t = value / 255.0, r = 1, g = 1, b = 1;
+    if (value < -10) value = -10;
+    if (value > 10) value = 10;
+    double t = value / 10.0, r = 1, g = 1, b = 1;
     if (t > 0) {
         g = 1 - 0.26 * t;
         b = 1 - 0.47 * t;

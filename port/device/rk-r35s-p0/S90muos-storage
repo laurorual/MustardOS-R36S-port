@@ -103,6 +103,8 @@ case "${1:-}" in
     bind_path "$data" "$rom"
     # M15: the card in slot 2 first (its MUOS locations win, as upstream)
     st=/opt/muos/script/device/storage.sh
+    # M22: slot 2's card detect pulled up where a model leaves it down
+    [ ! -x /usr/libexec/muos-sd2-detect ] || /usr/libexec/muos-sd2-detect >> /run/muos/sdcard.log 2>&1 || :
     [ ! -x "$st" ] || timeout 15 "$st" sdcard mount 1 < /dev/null >> /run/muos/sdcard.log 2>&1 || :
     for loc in $locations; do
         sel=$(source_of "$loc")

@@ -13,22 +13,26 @@ finished milestones: [milestones.md](milestones.md) (M1–M7 in
 Phase 5 (own-card firmware). M1–M20 done; **v1.1.3 published
 2026-11-30** (GitHub's latest). m20h is the recovery image. **Now: M22,
 v1.2.0 (rg351v clone models, decision 69)**, all items done to T2: the
-user's clone passed T3 on m22c (2026-12-01) and runs **m22f** (m22e +
-colour temperature); the public v1.2.0 candidate (m22f rootfs) and its
-source zips are built. Next: the user's M22 T3 round (below), then publish v1.2.0
-(source zips first) and P2 (M19). Plan: roadmap.md.
+user's clone passed T3 on m22c (2026-12-01); round 10 (m22f) found 4
+problems, fixed in **m22g**, which the clone runs; the public v1.2.0
+candidate (m22g rootfs) and its source zips are built. Next: round 11
+(below), then publish v1.2.0 (source zips first) and P2 (M19). Plan: roadmap.md.
 
 ## Device and bench
 
 - **The clone (2026-12-01, M22):** original32 in the user's clone (model
-  Variant 1 Panel 3 A), p2 = `test128-m22f` (trial-root T2, write-p2
-  2026-12-01 ~14:50 UTC; p2-previous in `MUOS/trial` = m22e + the
-  hand-deployed colour files), main DTB = the model's
+  Variant 1 Panel 3 A), p2 = `test128-m22g` (trial-root T2, write-p2
+  2026-12-01 ~18:10 UTC; p2-previous in `MUOS/trial` = m22f + the
+  hand-deployed round 10 fixes), main DTB = the model's
   (`panel0-655205641a79`, undervolt off), jack polarity learned (=1);
   trial guard installed (`MUOS/init/zz-trial-guard.sh`, user_init 1,
   idle on a main boot). p3: T2 ROMs N64 (MK64, DK64), NDS (NSMB), PSP
-  (God of War), DC (Power Stone 2), NES (SMB3). Volume 10, colour
-  temperature 0. (The SSH loss at 04:52 UTC was a test without the
+  (God of War), DC (Power Stone 2), NES (SMB3). Slot 2: the user's
+  FAT32 card (ROMS/PICO8, 3 games). Volume 55 (the user's), colour
+  temperature 0. One unexplained clean reboot during the m22g trial-root
+  T2 (2026-12-01 ~17:48 UTC, at a God of War quit; ramoops: a normal
+  shutdown; the next boot was a trial root again; not repeated in 2 more
+  cycles). (The SSH loss at 04:52 UTC was a test without the
   `wifi-wake-in-game` hook: Wi-Fi waits for the game's end by design.)
 - **Bench (2026-11-30, M22):** **test128 in slot 1**, p2 =
   `test128-m22c` (trial-root T2 ok; written by write-p2 2026-11-30;
@@ -72,17 +76,17 @@ card, bootloader included (procedures.md).
 | Image | Content | State |
 |---|---|---|
 | **`dist/firmware/test128-m20h.img.zst`** (raw `b2cd354b…`, p2 `2ec64acf…`, `build/m3a/test128-m20h.p2.img`) | v1.1.3 (round 8 fix: no content seeds in the first boot) | **recovery since 2026-11-30** (T3 rounds 8–9 ok, battery item pending; m20c retired); on the test128 p2; all T2 suites ok |
-| `dist/firmware/test128-m22e.img.zst` (raw `a791c5b8…`, p2 `9f472825…`, `build/m3a/test128-m22e.p2.img`) | M22 unattended session: model undervolt (`muos-dtb-uv`), S95 refresh + battery size from the DTB, jack polarity per model, Recheck Headphone Jack task | clone p2-previous (with hand files); bench R35S not on it |
-| `dist/firmware/test128-m22f.img.zst` (raw `34ba4e74…`, p2 `a3aa68a2…`, `build/m3a/test128-m22f.p2.img`) | m22e + colour temperature (`muos-colour`, S08sunrise, `screen/colour`) | on the clone's p2 (trial-root T2: t2-m20 22/22, headphone, 3 in-game sleeps, LUT held) |
-| `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` (+ p2 update assets; raw `7fd984ee…`, p2 `87b683f0…`) | public v1.2.0 candidate (m22f rootfs; check-public-image ok) | T3 pending (round 10) |
+| `dist/firmware/test128-m22f.img.zst` (raw `34ba4e74…`, p2 `a3aa68a2…`, `build/m3a/test128-m22f.p2.img`) | m22e + colour temperature (`muos-colour`, S08sunrise, `screen/colour`) | clone p2-previous (`MUOS/trial/p2-previous.img`, with the hand-deployed round 10 fixes) |
+| `dist/firmware/test128-m22g.img.zst` (raw `01e275d8…`, p2 `e207c42a…`, `build/m3a/test128-m22g.p2.img`) | m22f + round 10 fixes (PPSSPP 2021 patch 010, `muos-sd2-detect`, frontend 0016/0017, colour −10…10) | on the clone's p2 (trial-root T2: t2-m20 22/22, headphone, God of War ×4 with no leak; write-p2 2026-12-01) |
+| `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` (+ p2 update assets; raw `24994bf0…`, p2 `1a1d5942…`) | public v1.2.0 candidate (m22g rootfs; check-public-image ok) | T3 pending (round 11) |
 | (v1.1.3 public, m20h) | on GitHub (release, latest; 8 assets checked); local files and source zips deleted 2026-11-30 | T3 ok 2026-11-30 |
 | (v1.1.2 public, m13e) | on GitHub (release, latest; raw `166bccec…`, p2 `87992779…`); local files and m13e retired 2026-11-29 | T3 ok 2026-11-28 |
 | (v1.1.1 public, m12f) | on GitHub (release); local files and m12f retired | T3 ok 2026-11-27 |
 | (v1.1.0, v1.0.0, v1.0.0-rc2 public) | on GitHub; local files retired | T3 ok 2026-11-25/26 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 
-5/5 versions in `storage-retention.json` (M2, m20h, m22e, m22f,
-v1.2.0-public; m22c, m22d and m20g retired 2026-12-01, earlier ones before).
+5/5 versions in `storage-retention.json` (M2, m20h, m22f, m22g,
+v1.2.0-public; m22e, m22c, m22d and m20g retired 2026-12-01, earlier ones before).
 `build/release`: notes and publish scripts of v1.1.1–v1.1.3 (templates),
 `v1.2.0-notes.md`, `publish-v1.2.0.sh` (tags `722916a`, the source
 zips' and the image's commit) and the v1.2.0 source zips (1.9 + 1.1 GB,
@@ -200,6 +204,13 @@ power-cut recovery. Full list per milestone in milestones.md.
   then it must not boot the port's image.
 - Which [emulator-survey.md](emulator-survey.md) items go into P3
   (decision 53, after P2).
+- **N64 A/B (round 10 item 5):** the standalone Mupen64Plus maps N64 A to
+  the bottom button (labelled B), N64 B to Y and C-Right to A, as dArkOSen
+  (InputAutoCfg "GO-Super Gamepad"), upstream muOS (`[muOS-Keys]`) and the
+  mupen64plus-next core. Recommendation: keep (every reference and the
+  libretro core agree; the labels differ from the N64's, the positions
+  match). Alternative: N64 A on A and B on B (labels), for the standalone
+  only.
 
 ## T3 queue
 
@@ -224,41 +235,56 @@ DTB still the R35S one.
 sleep/wake, headphones, charging icon + red charger LED, off on the
 charger = only that LED as on the R35S, NES with the quit shortcut).
 
-**Round 10 (M22, sent 2026-12-01; item 11 added): the clone on m22f,
-then the public v1.2.0.** Volume low at night.
-1. Clone: Configuração → Configurações perigosas → Undervolt: ligar
-   (padrão CPU −50 / GPU −25). O console reinicia sozinho e volta ao
-   menu com Undervolt ligado. Explorar conteúdo → PSP → God of War e
-   Dreamcast → Power Stone 2: 5 min cada, sem travar. Depois desligar o
-   Undervolt (reinicia e volta ao menu).
-2. Clone, com a música de fundo: conectar o fone → som só no fone;
-   tirar → volta ao alto-falante (o sentido da entrada agora é aprendido
-   sozinho).
-3. Clone, sem fone: Aplicativos → Ferramentas de sistema → Diagnósticos
-   → Verificar entrada de fone → "Entrada de fone verificada"; repetir o
-   item 2.
-4. Clone: Informações → Detalhes do dispositivo → bateria 3124 mAh.
-5. Clone: Explorar conteúdo → Nintendo 64 → Mario Kart 64 e Nintendo DS
-   → New Super Mario Bros.: 1 min cada, imagem e som fluidos.
-6. Clone, slot 2: um cartão exFAT/FAT32 com algumas ROMs → aparece no
-   Explorar conteúdo (SD2) e um jogo dele abre.
-7. Imagem pública `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` num
-   cartão (Etcher) → no PC, SELECT MODEL no cartão → escolher "R36S-V12
-   2023-08-18 Variant 1 Panel 3 A (clone)" → no clone, **sem fone**:
-   reinicia uma vez sozinho, idioma/fuso → Instalar exFAT → menu.
-8. Nesse cartão no clone: botões, sticks, volume, som, Wi-Fi conecta;
-   Configurações perigosas → Undervolt aparece disponível.
-9. A mesma imagem pública gravada de novo, **sem escolher modelo**, no
+**Round 10 (m22f on the clone), results 2026-12-01:** 2, 3, 4, 5, 11 OK;
+7–10 postponed by the user until the fixes. Problems, fixed in m22g (T2
+on the clone, milestones.md M22):
+- 1: God of War crashed in the first cutscene with undervolt and then never
+  started, undervolt off too. Not undervolt: PPSSPP 2021 (v1.12.3, the PSP
+  default) open()ed its emulated RAM as `/ppsspp_N.ram` on the writable
+  root and never removed it; p2 (84 MB free) filled after two games
+  (SIGBUS, then no start). All published versions have it. Patch 010
+  (shm_open, as v1.20); the update rewrites p2, clearing old files.
+- 4: Device Details said "R35S R36S-V12 Panel 0" on the clone (one board
+  entry for every model): now the DT model (frontend patch 0016).
+- 5: N64 A/B feel swapped: the mapping equals dArkOSen's InputAutoCfg
+  (GO-Super Gamepad) and upstream muOS's muOS-Keys one (N64 A = the bottom
+  button B, N64 B = Y, C-Right = A): decision below.
+- 6: a slot-2 card inserted while on was not seen: the 13 clone DTBs leave
+  the slot-2 card detect (GPIO0_A2) on its reset pull-down, so an empty slot
+  reads "present" and an insertion gives no edge; a card in at boot works
+  (seen after a reboot: PICO8 listed, Celeste ran). `muos-sd2-detect` (S90)
+  sets the pull-up.
+- 11: colour temperature −255…255 had too many steps: now −10…10 (frontend
+  patch 0017, muos-colour scales a step to 25.5).
+
+**Round 11 (M22, the clone on m22g, then the public v1.2.0).** Volume low
+at night.
+1. Clone: Configuração → Configurações perigosas → Undervolt: ligar (reinicia
+   sozinho). Explorar conteúdo → PSP → God of War e Dreamcast → Power
+   Stone 2: 5 min cada, sem travar (God of War passando da primeira cena).
+   Sair e abrir o God of War mais 2 vezes → abre sempre. Depois desligar
+   o Undervolt.
+2. Clone: Informações → Detalhes do dispositivo → Dispositivo = "R36S-V12
+   2023-08-18 Variant 1 Panel 3 A".
+3. Clone ligado, no menu: tirar o cartão do slot 2, esperar 5 s, colocar
+   de novo → Explorar conteúdo mostra PICO8 e Celeste abre. Depois
+   desligar com o cartão no slot 2, ligar → PICO8 continua aparecendo.
+4. Clone: Configuração → Configurações gerais → (página 2) Temperatura de
+   cor → Temperatura vai de −10 a 10 (A aplica): 10 amarelada, −10
+   azulada; com 5, abrir God of War → a cor continua; voltar a 0.
+5. Imagem pública `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` num
+   cartão (Etcher) → no PC, SELECT MODEL no cartão → "R36S-V12 2023-08-18
+   Variant 1 Panel 3 A (clone)" → no clone, **sem fone**: reinicia uma vez
+   sozinho, idioma/fuso → Instalar exFAT → menu.
+6. Nesse cartão no clone: botões, sticks, volume, som, Wi-Fi conecta;
+   Configurações perigosas → Undervolt aparece disponível; Detalhes do
+   dispositivo mostra o modelo do clone.
+7. A mesma imagem pública gravada de novo, **sem escolher modelo**, no
    R35S: primeiro boot → Instalar exFAT → menu; Informações → Detalhes
-   do dispositivo → 3140 mAh; fone troca como antes.
-10. (Round 9, item 1, pendente) bateria 100 % depois de uma noite
-    desligado no carregador.
-11. Clone: Configuração → Configurações gerais → Temperatura de cor
-    (agora disponível) → Temperatura +255 e salvar → a tela fica quente
-    (amarelada); −255 → azulada. Com +255: abrir NES (SMB3) e PSP, a cor
-    continua; apertar Power (sleep) e acordar → continua. Voltar a 0 →
-    cores normais. (No R35S com a imagem pública do item 9: o mesmo
-    teste rápido no menu.)
+   do dispositivo → 3140 mAh e "R36S-V12 2023-08-18 Panel 0"; fone troca
+   como antes; Temperatura de cor 10 → amarelada, 0 → normal.
+8. (Round 9, item 1, pendente) bateria 100 % depois de uma noite
+   desligado no carregador.
 
 ## Last milestone: M20 — v1.1.3 (published 2026-11-30)
 
@@ -313,10 +339,15 @@ Items:
     "identity" was S08sunrise rewriting the configured value 0). T3:
     round 10 item 11. In the v1.2.0 candidate (tag 722916a).
 
-Progress: items 1–10 done to T2; m22f on the clone, the public v1.2.0
-candidate built (check-public-image ok). Left: round 10 (T3 queue);
+11. (2026-12-01) Round 10 fixes (T3 queue "Round 10"): PPSSPP 2021
+    patch 010 (shm_open), `muos-sd2-detect`, frontend 0016 (Device
+    Details model) and 0017 (colour −10…10, `muos-colour` rescaled);
+    done to T2 in m22g. Open: the N64 A/B decision.
+
+Progress: items 1–11 done to T2; m22g on the clone, the public v1.2.0
+candidate built (check-public-image ok). Left: round 11 (T3 queue);
 then the user runs `build/release/publish-v1.2.0.sh` (all 8 assets
-ready); m22f → recovery if round 10 passes; the bench R35S onto m22f
+ready); m22g → recovery if round 11 passes; the bench R35S onto m22g
 (write-p2 after its trial-root T2) when it is back on SSH.
 
 **M19 (P2, started 2026-11-29, paused for M20):** dArkOSen 5.10 (DavOS-5.10) built
