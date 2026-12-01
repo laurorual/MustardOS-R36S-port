@@ -12,27 +12,28 @@ in [archive/](archive/milestones-m1-m7.md)); hardware facts:
 
 Phase 5 (own-card firmware). M1–M20 done; **v1.1.3 published
 2026-11-30** (GitHub's latest). **Now: M22, v1.2.0 (rg351v clone
-models, decision 69).** All items done to T3 (rounds 10–13, the last one
-clean on 2026-12-01) except item 12, the clones' centre LED (decision
-73). **m22i is the recovery image** and the v1.2.0 candidate; after the
-LED item: a new image, zips, then the user publishes v1.2.0. Next
-milestone: P2 (M19). Plan: roadmap.md.
+models, decision 69).** Rounds 10–13 done; items 12–13 (the centre LED
+on every model, its settings, kernel patch 0015) done to T2 on both
+consoles in **m22j**, the v1.2.0 candidate (public image and zips
+rebuilt). **m22i is the recovery image** until round 14. Next: round 14,
+then the user publishes v1.2.0; then P2 (M19). Plan: roadmap.md.
 
 ## Device and bench
 
 - **R35S** (Panel 0, DT model "R36S-V12 2023-08-18 Panel 0"): the bench
-  device. Its card state is unknown since round 13 (the public v1.2.0 ran
-  on it): check over SSH before using it. Last known dev state (test128,
-  2026-11-30): p2 `test128-m22c`, kernel `Image-8ce580b6fbd5` (patch
-  0014), main DTB `panel0-fe60c4625ecc` = uv-50-25 with LDO1 on; battery
-  capacity learned 2434 mAh. Next dev update: m22i by trial root +
-  write-p2.
-- **The clone** (R36S-V12 2023-08-18 Variant 1 Panel 3 A, the user's
-  second console, decision 70): **original32 being reflashed with
-  test128-m22i** by the user (2026-12-01) for the LED T2; after its first
-  start: model selected on the host, undervolt off, jack polarity learned
-  again. Stock card untouched (read-only copy in `build/clone/stock/`).
-  Only one of test128/original32 online at a time (same SSH host key).
+  device, test128 in slot 1, **p2 = test128-m22j** (trial-root T2,
+  write-p2 2026-12-01; p2-previous = m22c), kernel `Image-c00fe5926868`
+  (patch 0015) promoted by boot-sync's kernel-update trial, main DTB
+  `panel0-fe60c4625ecc` (uv-50-25, LDO1 on); battery capacity learned
+  2434 mAh.
+- **The clone** (R36S-V12 2023-08-18 Variant 1 Panel 3 A, decision 70):
+  original32, p2 = m22i plus the hand-deployed LED files (muos-led,
+  muos-lowbattery, muos-suspend, a test libmuxmod, the pt-BR strings);
+  kernel `Image-c00fe5926868` (patch 0015) promoted as main (trial
+  `led-0015`); model DTB `panel0-655205641a79`, undervolt off; jack
+  polarity learned. Off now (one of test128/original32 online at a
+  time: same SSH host key). Next time online: m22j by trial root +
+  write-p2. Stock card untouched (`build/clone/stock/`).
 - Wi-Fi dongle 0bda:c820 in the only USB-C port (a hub or an LED
   keyboard browns it out). `user_init` = 1 on the dev cards (trial
   guard `MUOS/init/zz-trial-guard.sh`), time zone −03.
@@ -53,18 +54,18 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| **`dist/firmware/test128-m22i.img.zst`** (raw `91529a85…`, p2 `dedf2a3f…`; `build/m3a/test128-m22i.p2.img`) | v1.2.0 candidate (M22 through PPSSPP patch 011) | **recovery since 2026-12-01** (round 13 clean) |
-| `dist/firmware/test128-m22h.img.zst` (raw `ebcaef17…`, p2 `8b6fbece…`) | m22i without patch 011 | previous (God of War opening OOM) |
-| `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` + p2 update assets (raw `283d4d71…`, p2 `be010312…`) | public v1.2.0 candidate (m22i) | T3 ok (round 13); rebuilt after item 12 |
+| `dist/firmware/test128-m22j.img.zst` (raw `dfc48571…`, p2 `e1c656cf…`; `build/m3a/test128-m22j.p2.img`) | v1.2.0 candidate: m22i + the centre LED (muos-led, Power rows, kernel 0015) | on the R35S (T2: trial root, t2-m20 22/22, headphone, LED red/blue, kernel trial promoted); T3 round 14 |
+| **`dist/firmware/test128-m22i.img.zst`** (raw `91529a85…`, p2 `dedf2a3f…`) | M22 through PPSSPP patch 011 | **recovery since 2026-12-01** (round 13 clean) |
+| `dist/firmware/test128-m22h.img.zst` (raw `ebcaef17…`, p2 `8b6fbece…`) | m22i without patch 011 | retire when m22j becomes recovery |
+| `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` + p2 update assets (raw `b591c218…`, p2 `82c7cbcf…`) | public v1.2.0 candidate (m22j) | T3 round 14 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.1.3 public | on GitHub (v1.1.3 = latest); local files deleted | T3 ok |
 
-`storage-retention.json`: 4/5 (M2, m22h, m22i, v1.2.0-public).
+`storage-retention.json`: 5/5 (M2, m22h, m22i, m22j, v1.2.0-public).
 `build/release`: notes and publish scripts (v1.1.1–v1.2.0),
 `v1.2.0-notes.md` (Portuguese in `docs/releases/v1.2.0.pt-BR.md`),
-`publish-v1.2.0.sh` (commit `a4bd5e1`) and the v1.2.0 source zips
-(1.9 + 1.1 GB). Item 12 means a new image, zips and commit in the
-script.
+`publish-v1.2.0.sh` and the v1.2.0 source zips (rebuilt with each
+candidate; the script's commit names them).
 
 ## Open problems
 
@@ -91,9 +92,11 @@ script.
   (EBUSY) with no process holding a root file for write, no shared
   writable mapping, no deleted-open file, no loop/swap on p2 (checked:
   fds, maps, losetup); the two `muos-cores` bind mounts of `/` are rw.
-  Next: test the remount with the binds/`muos-cores` undone, and S85's
-  timing against S40bluetoothd (writes /var/lib/bluetooth on p2 before
-  S76 mounts the loop over it).
+  Also on the R35S (m22j). Still busy with S99 (UI), S98, S97, S95 and the
+  `muos-cores` binds stopped/undone (2026-12-01). Left: S91, S90, S89,
+  S77 gadget, S76/S40 Bluetooth (bluetoothd writes /var/lib/bluetooth on
+  p2 before S76 mounts the loop over it), S50 crond, S41 network (cuts
+  SSH: test from a user-init script or at S85 with a boot log).
 - **THIRD-PARTY generator:** `third-party.sh` lags the hand-edited M20
   lines of THIRD-PARTY.txt; bring it up to date before regenerating.
 - **Bluetooth controllers:** Player 2 until chosen for Port 1 (Pickles);
@@ -110,27 +113,38 @@ script.
 
 ## T3 queue
 
-Rounds up to 13 done (results in milestones.md). Next: the clone's
-centre LED (item 12), with the user watching while the GPIOs switch.
+Rounds up to 13 done (results in milestones.md); the clone's LED rows
+checked by the user on 2026-12-01 (OK).
+
+**Round 14 (M22, the R35S on m22j, then the public v1.2.0).** Volume low
+at night.
+1. R35S: Configuração → Energia → (fim da lista) LED central: Vermelho →
+   salvar → o LED fica vermelho; Azul → azul. "Desligado" e "Azul e
+   vermelho" no R35S mostram azul e vermelho (LED de um fio só).
+2. R35S: LED central com bateria baixa: Vermelho piscando; Indicador de
+   Bateria Baixa acima da carga atual (ex. 95 %) → salvar → o LED pisca
+   vermelho; voltar o indicador a 25 % e a opção a Vermelho.
+3. R35S: LED central em repouso: Desligado → Power (sleep): o LED apaga?
+   (num fio só deve ficar azul); acordar → normal. Voltar a Como antes.
+4. Imagem pública `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` num
+   cartão, modelo do clone escolhido no PC → no clone: primeiro início,
+   Configuração → Energia mostra as três linhas do LED; LED azul.
+5. R35S com a mesma imagem pública (sem escolher modelo): primeiro
+   início, LED azul, God of War abre o novo jogo.
 
 ## Current milestone: M22 — rg351v clones, v1.2.0
 
-Plan and per-item results: milestones.md M22. Open:
+Plan and per-item results: milestones.md M22. Open: round 14. Items 12
+and 13 (decision 73 and the user's LED request): dArkOSen has no clone
+LED; arkos4clone's driver uses red GPIO 17 + blue GPIO 0 on every clone
+type, the original R36S has one bicolour line (GPIO 77). `muos-led`
+drives each, MustardOS's default (steady red with the warning), with
+Configuration → Power rows (frontend 0014 now battery capacity + LED);
+kernel patch 0015 stops the BSP charger driving GPIO 0. T2 on both
+consoles in m22j.
 
-12. **The clones' centre LED** (decision 73). dArkOSen has nothing for
-    the clones; arkos4clone's kernel driver `leds-arkos4clone` reads a DT
-    node `arkos4clone-leds` that all 14 of its clone DTBs (types 1 and 2,
-    every panel) carry: red = GPIO0_C1 (17), blue = GPIO0_A0 (0), active
-    high; red while charging or under a battery threshold, blue when full
-    or above it. The port drives GPIO 77 (R35S) from `muos-lowbattery`,
-    which does nothing on the clones. Next: T2 of GPIO 0/17 on the clone
-    (the user watching), then `muos-lowbattery` per model, image m22j,
-    T2, public v1.2.0 and zips. The LED lines of CHANGELOG, known-issues
-    and the v1.2.0 notes (EN, pt-BR) change with it; also check S85 (root
-    rw) on the clone.
-
-Then: the user runs `build/release/publish-v1.2.0.sh`; the bench R35S
-onto the new image when it is back on SSH.
+Then: the user runs `build/release/publish-v1.2.0.sh`; m22j → recovery
+(m22h retired); the clone onto m22j when it is back on SSH.
 
 ## Next milestone: M19 (P2, started 2026-11-29, paused)
 

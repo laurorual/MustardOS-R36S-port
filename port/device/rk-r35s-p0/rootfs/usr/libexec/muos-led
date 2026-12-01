@@ -16,9 +16,10 @@
 #   muos-led refresh      apply the settings again (Power screen save)
 #   muos-led show COLOUR  blue|red|both|off, for tests
 #   muos-led status
-# Hardware: the R35S and dArkOSen's other models drive GPIO 77 (G2_B5):
-# low = blue, high = red; one line, so blue+red shows red and off sets
-# the pin to input (untested on the R35S). The rg351v clones (input names
+# Hardware: the R35S and dArkOSen's other models drive GPIO 77 (G2_B5), a
+# single bicolour line (arkos4clone's "origin" DTBs: led-gpio, high red,
+# low blue): blue+red shows red and off shows blue (the pin as input also
+# lit blue on the R35S, 2026-12-01). The rg351v clones (input names
 # as S95's is_clone; G2_B5 is their L3): red = GPIO 17 (G0_C1), blue =
 # GPIO 0 (G0_A0), high = on, as arkos4clone's leds-arkos4clone; G0_A0 needs
 # kernel patch 0015 (the BSP charger's LED worker drove GPIO 0). T1/T2:
@@ -39,13 +40,12 @@ export_pin() { # N: exported, its value path printed
     n=0; while [ ! -w $gpio/gpio$1/direction ] && [ "$n" -lt 20 ]; do sleep 0.1; n=$((n + 1)); done
     echo $gpio/gpio$1/value
 }
-pin() { # VALUE-FILE 0|1|z: a GPIO through direction (output and level at once,
+pin() { # VALUE-FILE 0|1: a GPIO through direction (output and level at once,
     # also if a deep sleep reset the pin), a test file as written
     d=${1%/value}/direction
     if [ "$d" != "$1/direction" ] && [ -w "$d" ]; then
-        case $2 in 1) echo high > "$d" ;; z) echo in > "$d" ;; *) echo low > "$d" ;; esac 2>/dev/null
+        case $2 in 1) echo high > "$d" ;; *) echo low > "$d" ;; esac 2>/dev/null
     else
-        [ "$2" = z ] && set -- "$1" 0
         echo "$2" > "$1" 2>/dev/null
     fi
     :
@@ -58,7 +58,7 @@ hw() { # blue|red|both|off
         case $1 in blue) pin "$red" 0; pin "$blue" 1 ;; red) pin "$red" 1; pin "$blue" 0 ;;
             both) pin "$red" 1; pin "$blue" 1 ;; *) pin "$red" 0; pin "$blue" 0 ;; esac
     else # one line: 0 blue, 1 red
-        case $1 in blue) pin "$red" 0 ;; red|both) pin "$red" 1 ;; *) pin "$red" z ;; esac
+        case $1 in red|both) pin "$red" 1 ;; *) pin "$red" 0 ;; esac
     fi
 }
 stop_blink() {

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # T1 (M22 item 13): muos-led's colours for every setting, on the clones'
 # two lines (red + blue files) and the R35S's one line (red file only:
-# 0 blue, 1 red, off = input, written 0 here), sleep/wake and blinking.
+# 0 blue, 1 red; off shows blue), sleep/wake and blinking.
 set -u
 repo=$(cd "$(dirname "$0")/../.." && pwd)
 led=$repo/port/device/rk-r35s-p0/rootfs/usr/libexec/muos-led

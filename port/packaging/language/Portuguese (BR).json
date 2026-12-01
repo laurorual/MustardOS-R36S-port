@@ -226,7 +226,7 @@
     "Centre LED": "LED central",
     "Centre LED at Low Battery": "LED central com bateria baixa",
     "Centre LED in Sleep": "LED central em repouso",
-    "The colour of the centre LED while the console is on. Off turns it off; the charge LED still lights on the charger.": "A cor do LED central com o console ligado. Desligado apaga o LED; o LED de carga continua acendendo no carregador.",
+    "The colour of the centre LED while the console is on. Off turns it off; the charge LED still lights on the charger. The original R36S and R35S have a two-colour LED on one wire: there Off shows blue and Blue and Red shows red.": "A cor do LED central com o console ligado. Desligado apaga o LED; o LED de carga continua acendendo no carregador. O R36S e o R35S originais têm um LED de duas cores num fio só: neles, Desligado fica azul e Azul e vermelho fica vermelho.",
     "The colour of the centre LED while the low battery warning is up (set in Low Battery Indicator); the same colour as above keeps one LED all the time.": "A cor do LED central enquanto o aviso de bateria baixa estiver ativo (definido em Indicador de Bateria Baixa); a mesma cor de cima mantém um único LED o tempo todo.",
     "Off turns the centre LED off while the console sleeps.": "Desligado apaga o LED central enquanto o console está em repouso.",
     "Blue": "Azul",

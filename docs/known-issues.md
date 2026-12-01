@@ -33,9 +33,10 @@ MustardOS team.
   in 7): unplug and plug it again.
 - At power-on the first Wi-Fi scan sometimes hangs; the system resets the
   adapter after 20 s, so Wi-Fi can take up to ~40 s to connect.
-- No HDMI output, no rumble (the R35S has no motor). The centre LED
-  only turns red at low battery; on the clones it is the
-  charger's own LED and does not change.
+- No HDMI output, no rumble (the R35S has no motor). The original
+  R36S/R35S centre LED has one wire: it can't turn off or show both
+  colours (Off shows blue, Blue and Red shows red). The red charge LED is
+  hardware: it lights on the charger whatever the LED settings say.
 - The single USB-C (OTG) port gives little power: a USB hub or a keyboard
   with lights may not work, and can leave the port dead until a power-off
   (a restart is not enough). One device at a time: Wi-Fi adapter, USB

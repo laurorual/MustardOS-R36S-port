@@ -9,7 +9,7 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
   G80C-MB, G80CA-MB and the R36S-V12 "Variant" ones) can be chosen in
   the model selector (names ending in "(clone)"). Tested on one clone,
   "R36S-V12 2023-08-18 Variant 1 Panel 3 A": buttons, both sticks,
-  volume keys, speaker, headphone switch, battery and LED work. Each
+  volume keys, speaker, headphone switch, battery and centre LED work. Each
   clone model also brings the boot loader's screen settings for its
   panel. At the first start a clone restarts once by itself (about a
   minute, the screen may stay black: don't press any button).
@@ -29,8 +29,14 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
   which way their jack switch reads at their first start (consoles of
   one model are wired either way); Task Toolkit → Diagnostics → Recheck
   Headphone Jack learns it again (headphones unplugged).
-- **LED (R35S/R36S):** the centre LED turns red when the low battery
-  warning shows and blinks red at 10 % or less.
+- **Centre LED (all models, clones included):** blue normally and red
+  while the low battery warning shows, as MustardOS does. Configuration →
+  Power → Centre LED, Centre LED at Low Battery and Centre LED in Sleep
+  choose its colour (blue, red, both, off; blinking red at low battery)
+  or turn it off in sleep. The original R36S/R35S LED has one wire: there
+  Off shows blue and Blue and Red shows red. The charge LED is hardware
+  and always lights on the charger. Fixed on the clones: the system kept
+  forcing the blue LED on (a charger driver bug).
 - **Colour temperature** (all models): Configuration → General Settings
   → Colour Temperature warms or cools the screen (−10 cool … +10
   warm), fixed or on the sunrise/sunset schedule, in the menu and in

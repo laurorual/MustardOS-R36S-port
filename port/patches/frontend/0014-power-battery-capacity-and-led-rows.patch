@@ -42,7 +42,7 @@ SPDX-License-Identifier: GPL-3.0
 +#define LED_NORMAL_LABEL "Centre LED"
 +#define LED_LOW_LABEL "Centre LED at Low Battery"
 +#define LED_SLEEP_LABEL "Centre LED in Sleep"
-+#define LED_NORMAL_HELP "The colour of the centre LED while the console is on. Off turns it off; the charge LED still lights on the charger."
++#define LED_NORMAL_HELP "The colour of the centre LED while the console is on. Off turns it off; the charge LED still lights on the charger. The original R36S and R35S have a two-colour LED on one wire: there Off shows blue and Blue and Red shows red."
 +#define LED_LOW_HELP "The colour of the centre LED while the low battery warning is up (set in Low Battery Indicator); the same colour as above keeps one LED all the time."
 +#define LED_SLEEP_HELP "Off turns the centre LED off while the console sleeps."
 +static char *led_normal_options[4], *led_low_options[5], *led_sleep_options[2];

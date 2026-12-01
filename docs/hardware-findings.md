@@ -32,7 +32,7 @@ The open problems behind each "partial" are in STATUS.
 | Wi-Fi (RTL8821CU dongle; RTL8822BU 2357:0115 user-tested on v1.1.0; others experimental since M10) | T3 partial | Profiles, scan, sleep/wake, replug; warm-reboot H2C 1 in 7, dwc2 missed events (watchdog), firmware error loop with no traffic (once, M5) | Network and USB |
 | SSH / SFTP | T3 partial | Developer SSH/SFTP; menu SFTP jailed on 2022 (FileZilla saved site open) | Network and USB |
 | RTC / clock | T3 | RK817 RTC in UTC, time zone, NTP | Power and battery |
-| LEDs / rumble | T3 partial | Centre LED on GPIO 77 (G2_B5) on the R35S: high = red, low = blue; muos-lowbattery shows red / blinking red. The clones: arkos4clone drives red = GPIO0_C1, blue = GPIO0_A0 (M22 item 12, open); no rumble motor | Power and battery |
+| LEDs / rumble | T3 | Centre LED via `muos-led` (M22): R35S GPIO 77 one bicolour line (high red, low blue: no off, no both); clones red GPIO 17 + blue GPIO 0 (needs kernel 0015); Configuration → Power rows; the red charge LED is hardware; no rumble motor | Power and battery |
 | Colour temperature | T3 | VOP gamma LUT (256 entries, `drmModeCrtcSetGamma`, as dArkOSen's night filter): `muos-colour`, −10…10 (M22) | Display |
 | Bluetooth | T3 | Through the RTL8821CU dongle (btusb/btrtl, bluez, M20); headsets, controllers | Network and USB |
 | Slot 2 (`ff380000.dwmmc`) | T3 | exFAT/FAT32/ext4 at /mnt/sdcard, hotplug; the clones' card detect needs a pull-up (`muos-sd2-detect`, M22) | Storage |
@@ -798,8 +798,11 @@ The open problems behind each "partial" are in STATUS.
   power LED is GPIO 77 (sysfs export, `fix_power_led`); volume comes from
   evtest on the adc-keys event (`r36s.sh`). (GPIO 77 = G2_B5 is the clone's L3 button: the
   stock script's LED line does nothing there.)
-- **The clones' centre LED (M22 item 12, 2026-12-01, to confirm on the
-  clone):** dArkOSen has no clone LED support. arkos4clone (MIT) drives it
+- **The clones' centre LED (M22 item 12, 2026-12-01; confirmed on the
+  user's clone with kernel patch 0015: GPIO 17 = red, GPIO 0 = blue,
+  each alone, both, or off; the BSP rk817 charger's LED worker had been
+  driving GPIO 0 every second because no DTB names `chg_led_gpio`; the
+  R35S's GPIO 77 as input still lights blue, so it can't turn off):** dArkOSen has no clone LED support. arkos4clone (MIT) drives it
   from a kernel driver, `drivers/leds/leds-arkos4clone.c` in
   lcdyk0517/arkos.bsp.4.4, reading a DT node `arkos4clone-leds` that all
   14 of its clone DTBs (types 1 and 2, every panel) carry: `led-red` =

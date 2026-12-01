@@ -105,6 +105,27 @@ possible, not only the tested unit):
   recovery. Extra by the user: a public card first-booted on the R35S
   booted the clone after only `select-model.sh` (model switch on a card
   already set up works). Next: the clone's centre LED (item 12).
+- Items 12–13 (2026-12-01, the clone and then the R35S): the clone's LED
+  is red GPIO 17 + blue GPIO 0 (arkos4clone's leds-arkos4clone, all 14
+  of its clone DTBs); static tests showed blue always lit: the BSP
+  rk817 charger's ODROIDGOA LED worker, with no `chg_led_gpio` in any
+  DTB, wrote GPIO 0 every second (high discharging, toggling charging).
+  Kernel patch 0015 skips those writes; red alone, blue alone, both, off
+  confirmed by the user. The user's rule: MustardOS's LED behaviour first
+  (lowpower.sh: device led/low steady while the warning shows), then
+  dArkOSen, the same on every model: `muos-led` (per-model hardware,
+  states normal/low/sleep), muos-lowbattery and muos-suspend call it;
+  the ArkOS ≤ 10 % blinking dropped (an option now). The user asked for
+  LED settings: Configuration → Power → Centre LED / at Low Battery / in
+  Sleep (frontend 0014 regenerated as battery capacity + LED rows,
+  0012's ui_muxshare.h hunks kept out), pt-BR strings, config defaults
+  `settings/led/*`. The R35S: GPIO 77 is one bicolour line (arkos4clone's
+  origin DTB too); as input it still lights blue, so Off shows blue and
+  Blue and Red shows red there. T1 t1-led.sh, t1-lowbattery.sh; T2: the
+  clone (menu rows, save, sleep), the R35S m22j trial root (t2-m20
+  22/22, headphone, low battery red/blue), write-p2, boot-sync armed and
+  promoted kernel c00fe592. Root rw: S85 "busy" on every model; not the
+  UI, battery, S95 or the muos-cores binds (STATUS).
 
 ## M20 — v1.1.3: upstream parity completed (2026-11-29/30)
 
