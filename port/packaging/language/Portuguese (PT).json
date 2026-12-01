@@ -131,6 +131,11 @@
     "Network Tasks": "Tarefas de rede",
     "Toggle Ethernet": "Alternar Ethernet",
     "Bluetooth Report": "Relatório de Bluetooth",
-    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Alterna a interface de rede que o muOS mostra e verifica entre o Wi-Fi e um adaptador Ethernet USB."
+    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Alterna a interface de rede que o muOS mostra e verifica entre o Wi-Fi e um adaptador Ethernet USB.",
+    "Recheck Headphone Jack": "Verificar entrada de auscultadores",
+    "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Com os auscultadores desligados: aprende de novo como a entrada de auscultadores desta consola funciona (use se o altifalante ficar mudo sem nada ligado).",
+    "Headphone jack checked": "Entrada de auscultadores verificada",
+    "Not needed on this model": "Não é necessário neste modelo",
+    "Unplug the headphones and run it again": "Desligue os auscultadores e execute de novo"
   }
 }

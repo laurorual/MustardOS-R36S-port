@@ -128,3 +128,8 @@ Network Tasks	Tascanna líonra
 Toggle Ethernet	Scoránaigh Ethernet
 Bluetooth Report	Tuairisc Bluetooth
 Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.	Athraíonn sé an comhéadan líonra a thaispeánann agus a sheiceálann muOS idir Wi-Fi agus cuibheoir Ethernet USB.
+Recheck Headphone Jack	Athsheiceáil an soicéad cluasán
+With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).	Gan cluasáin ceangailte: foghlaimíonn sé arís conas a léann an consól seo an soicéad cluasán (úsáid é má fhanann an callaire ciúin gan aon rud ceangailte).
+Headphone jack checked	Soicéad cluasán seiceáilte
+Not needed on this model	Níl gá leis ar an tsamhail seo
+Unplug the headphones and run it again	Bain na cluasáin amach agus rith arís é

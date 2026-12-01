@@ -131,6 +131,11 @@
     "Network Tasks": "Мрежови задачи",
     "Toggle Ethernet": "Превключи Ethernet",
     "Bluetooth Report": "Отчет за Bluetooth",
-    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Превключва мрежовия интерфейс, който muOS показва и проверява, между Wi-Fi и USB Ethernet адаптер."
+    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Превключва мрежовия интерфейс, който muOS показва и проверява, между Wi-Fi и USB Ethernet адаптер.",
+    "Recheck Headphone Jack": "Повторна проверка на жака за слушалки",
+    "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Без включени слушалки: научава отново как тази конзола чете жака за слушалки (ако високоговорителят мълчи без нищо включено).",
+    "Headphone jack checked": "Жакът за слушалки е проверен",
+    "Not needed on this model": "Не е нужно за този модел",
+    "Unplug the headphones and run it again": "Извадете слушалките и стартирайте отново"
   }
 }

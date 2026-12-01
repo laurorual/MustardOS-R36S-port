@@ -131,6 +131,11 @@
     "Network Tasks": "Мережеві завдання",
     "Toggle Ethernet": "Перемкнути Ethernet",
     "Bluetooth Report": "Звіт про Bluetooth",
-    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Перемикає мережевий інтерфейс, який muOS показує та перевіряє, між Wi-Fi і USB-адаптером Ethernet."
+    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Перемикає мережевий інтерфейс, який muOS показує та перевіряє, між Wi-Fi і USB-адаптером Ethernet.",
+    "Recheck Headphone Jack": "Перевірити роз'єм навушників ще раз",
+    "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Без підключених навушників: заново визначає, як ця консоль читає роз'єм навушників (якщо динамік мовчить, коли нічого не підключено).",
+    "Headphone jack checked": "Роз'єм навушників перевірено",
+    "Not needed on this model": "Для цієї моделі не потрібно",
+    "Unplug the headphones and run it again": "Від'єднайте навушники й запустіть знову"
   }
 }

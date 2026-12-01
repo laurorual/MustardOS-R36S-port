@@ -2080,7 +2080,12 @@
     "Network Tasks": "網路任務",
     "Toggle Ethernet": "切換乙太網路",
     "Bluetooth Report": "藍牙報告",
-    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "在 Wi-Fi 與 USB 乙太網路轉接器之間切換 muOS 顯示與檢查的網路介面。"
+    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "在 Wi-Fi 與 USB 乙太網路轉接器之間切換 muOS 顯示與檢查的網路介面。",
+    "Recheck Headphone Jack": "重新檢查耳機插孔",
+    "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "拔出耳機後執行：重新學習本機讀取耳機插孔的方式（未插任何裝置但喇叭無聲時使用）。",
+    "Headphone jack checked": "耳機插孔已檢查",
+    "Not needed on this model": "此型號不需要",
+    "Unplug the headphones and run it again": "請拔出耳機後再執行"
   },
   "muxterm": {
     "Mustard Terminal": "Mustard 終端"

@@ -13,11 +13,12 @@ MustardOS team.
   chips in the README are experimental (since v1.1): untested by the
   port. On another model the boot logo before the menu may look wrong, and the
   battery figures come from dArkOSen's device tree for that model.
-- **Other clones (since v1.2.0):** the headphone switch follows the
-  tested clone, whose jack switch reads the other way round from the
-  R36S. A clone wired like the R36S would play through the headphone
-  output with nothing plugged in (no sound from the speaker): please
-  report it in an issue with your model.
+- **Headphone jack on the clones and other models (since v1.2.0):** the
+  jack switch is wired either way round on consoles that share a model,
+  so the system learns it at the model's first start, when nothing is
+  plugged in. If headphones were plugged in then, the speaker stays
+  silent: unplug them and run Applications → Task Toolkit → Diagnostics
+  → Recheck Headphone Jack.
 - Bluetooth of other Realtek adapters (since v1.2.0, untested): the
   RTL8723BU/DU, RTL8821AU, RTL8822BU and RTL8761A firmware is included;
   the common RTL8761B ("Bluetooth 5.0") dongles are not supported by

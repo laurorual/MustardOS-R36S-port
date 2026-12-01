@@ -131,6 +131,11 @@
     "Network Tasks": "وظایف شبکه",
     "Toggle Ethernet": "تغییر اترنت",
     "Bluetooth Report": "گزارش بلوتوث",
-    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "رابط شبکه‌ای را که muOS نشان می‌دهد و بررسی می‌کند، بین وای‌فای و مبدل اترنت USB جابه‌جا می‌کند."
+    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "رابط شبکه‌ای را که muOS نشان می‌دهد و بررسی می‌کند، بین وای‌فای و مبدل اترنت USB جابه‌جا می‌کند.",
+    "Recheck Headphone Jack": "بررسی دوباره درگاه هدفون",
+    "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "با هدفون جدا شده: دوباره یاد می‌گیرد این کنسول درگاه هدفون را چگونه می‌خواند (اگر بلندگو بدون اتصال چیزی بی‌صدا ماند استفاده کنید).",
+    "Headphone jack checked": "درگاه هدفون بررسی شد",
+    "Not needed on this model": "در این مدل لازم نیست",
+    "Unplug the headphones and run it again": "هدفون را جدا کنید و دوباره اجرا کنید"
   }
 }

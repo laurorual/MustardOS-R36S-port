@@ -128,3 +128,8 @@ Network Tasks	Síťové úlohy
 Toggle Ethernet	Přepnout Ethernet
 Bluetooth Report	Zpráva o Bluetooth
 Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.	Přepíná síťové rozhraní, které muOS zobrazuje a kontroluje, mezi Wi-Fi a USB ethernetovým adaptérem.
+Recheck Headphone Jack	Znovu ověřit konektor sluchátek
+With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).	Bez připojených sluchátek: znovu zjistí, jak tato konzole čte konektor sluchátek (použijte, když reproduktor mlčí bez ničeho připojeného).
+Headphone jack checked	Konektor sluchátek ověřen
+Not needed on this model	U tohoto modelu není potřeba
+Unplug the headphones and run it again	Odpojte sluchátka a spusťte znovu

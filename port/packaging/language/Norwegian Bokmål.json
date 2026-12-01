@@ -131,6 +131,11 @@
     "Network Tasks": "Nettverksoppgaver",
     "Toggle Ethernet": "Bytt Ethernet",
     "Bluetooth Report": "Bluetooth-rapport",
-    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Bytter nettverksgrensesnittet muOS viser og sjekker mellom Wi-Fi og en USB-Ethernet-adapter."
+    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Bytter nettverksgrensesnittet muOS viser og sjekker mellom Wi-Fi og en USB-Ethernet-adapter.",
+    "Recheck Headphone Jack": "Kontroller hodetelefonkontakten på nytt",
+    "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Uten hodetelefoner tilkoblet: lærer på nytt hvordan konsollen leser hodetelefonkontakten (bruk det hvis høyttaleren er stille uten noe tilkoblet).",
+    "Headphone jack checked": "Hodetelefonkontakten kontrollert",
+    "Not needed on this model": "Ikke nødvendig på denne modellen",
+    "Unplug the headphones and run it again": "Koble fra hodetelefonene og kjør på nytt"
   }
 }

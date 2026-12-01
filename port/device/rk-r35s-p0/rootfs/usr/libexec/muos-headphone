@@ -5,6 +5,15 @@
 # RK817 "Playback Path": jack in -> HP, jack out -> the device default
 # (device/config/audio/path, SPK_HP on this unit). Polarity: on = inserted
 # (confirmed at M2 T3); device/config/audio/jack_inverted=1 flips it.
+# M22: the jack switch's wiring differs between units that share a DTB
+# (all 35 model DTBs say active low; the tested clone's own stock DTB says
+# active high), so on any model but the R35S default the polarity is
+# learned once per model: at its first start nothing is plugged in, so a
+# jack that reads "inserted" then reads the other way round. p3
+# MUOS/port/jack-polarity keeps "MODEL=0|1"; `muos-headphone calibrate`
+# (Task Toolkit: Recheck Headphone Jack, headphones out) learns it again.
+#   muos-headphone              follow the jack (S97)
+#   muos-headphone calibrate    learn the running model's polarity now
 #
 # Per-output volume, as upstream SWITCH_OUTPUT_VOLUME: /run/muos/headphones
 # (the muOS flag) makes muOS audio.sh save volume changes under
@@ -16,11 +25,30 @@
 . /opt/muos/script/var/audio.sh
 say() { printf '%s %s\n' "$(cut -d' ' -f1 /proc/uptime)" "$*"; }
 default=$(cat /opt/muos/device/config/audio/path 2>/dev/null); default=${default:-SPK_HP}
+store=/userdata/MUOS/port/jack-polarity
+raw() { amixer -c 0 cget iface=CARD,name='Headphone Jack' 2>/dev/null | sed -n 's/.*: values=//p'; }
+polarity() { # [force]: set device/config/audio/jack_inverted for the running model
+    m=$(/usr/libexec/muos-model running 2>/dev/null)
+    case $m in ''|default|unknown) return 0 ;; esac
+    v=; [ "${1:-}" = force ] || v=$(sed -n "s/^$m=\([01]\)\$/\1/p" "$store" 2>/dev/null | tail -n 1)
+    if [ -z "$v" ]; then
+        # three reads over 2 s must agree (a plug in progress learns nothing)
+        a=$(raw); sleep 1; b=$(raw); sleep 1; c=$(raw)
+        { [ "$a" = "$b" ] && [ "$b" = "$c" ]; } || { say "jack polarity for $m: unsteady ($a $b $c), not learned"; return 1; }
+        case $a in on) v=1 ;; off) v=0 ;; *) say "jack polarity for $m: no Headphone Jack control"; return 1 ;; esac
+        mkdir -p "${store%/*}"
+        { grep -v "^$m=" "$store" 2>/dev/null; echo "$m=$v"; } > "$store.tmp" && mv -f "$store.tmp" "$store"; sync
+        say "jack polarity for $m learned: jack_inverted=$v (read $a with nothing plugged in)"
+    fi
+    echo "$v" > /opt/muos/device/config/audio/jack_inverted
+}
+if [ "${1:-}" = calibrate ]; then polarity force; exit; fi
+polarity || :
 jack() {
     # Re-read each poll: flipping it on the tmpfs device config simulates a
     # plug/unplug for T2 (t2-headphone.sh).
     inv=$(cat /opt/muos/device/config/audio/jack_inverted 2>/dev/null)
-    v=$(amixer -c 0 cget iface=CARD,name='Headphone Jack' 2>/dev/null | sed -n 's/.*: values=//p')
+    v=$(raw)
     case "$v:$inv" in on:1|off:1) [ "$v" = on ] && echo 0 || echo 1 ;; on:*) echo 1 ;; off:*) echo 0 ;; *) echo x ;; esac
 }
 on_builtin() {

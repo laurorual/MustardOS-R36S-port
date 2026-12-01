@@ -128,3 +128,8 @@ Network Tasks	Sarcini de rețea
 Toggle Ethernet	Comută Ethernet
 Bluetooth Report	Raport Bluetooth
 Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.	Comută interfața de rețea pe care muOS o afișează și o verifică între Wi-Fi și un adaptor Ethernet USB.
+Recheck Headphone Jack	Reverifică mufa de căști
+With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).	Cu căștile deconectate: reînvață cum citește această consolă mufa de căști (folosește-l dacă difuzorul rămâne mut fără nimic conectat).
+Headphone jack checked	Mufa de căști verificată
+Not needed on this model	Nu este necesar pe acest model
+Unplug the headphones and run it again	Deconectează căștile și rulează din nou

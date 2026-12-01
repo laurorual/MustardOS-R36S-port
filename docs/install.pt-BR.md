@@ -49,6 +49,8 @@ terminal nela; digite o número do seu modelo (os clones terminam em
 identificá-lo. Na primeira inicialização o console reinicia uma vez
 sozinho para aplicar o modelo; num clone isso leva cerca de um minuto e
 a tela pode ficar preta até reiniciar: não aperte nenhum botão.
+Deixe o fone desconectado nessa inicialização: o sistema aprende como
+a entrada de fone do seu console funciona.
 
 ## Primeira inicialização
 

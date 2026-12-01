@@ -25,6 +25,10 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
   screen's own refresh rate (e.g. 59.97 Hz on the tested clone; the
   R35S value, 60.00 Hz, was used everywhere), and Information → System
   Details shows that model's battery size.
+- **Headphone jack on any model:** the clones and the other models learn
+  which way their jack switch reads at their first start (consoles of
+  one model are wired either way); Task Toolkit → Diagnostics → Recheck
+  Headphone Jack learns it again (headphones unplugged).
 - **LED (R35S/R36S):** the centre LED turns red when the low battery
   warning shows and blinks red at 10 % or less.
 - **Bluetooth firmware** for more Realtek adapters (untested): the

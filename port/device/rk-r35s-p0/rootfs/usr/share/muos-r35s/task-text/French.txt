@@ -128,3 +128,8 @@ Network Tasks	Tâches réseau
 Toggle Ethernet	Basculer Ethernet
 Bluetooth Report	Rapport Bluetooth
 Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.	Bascule l'interface réseau que muOS affiche et vérifie entre le Wi-Fi et un adaptateur Ethernet USB.
+Recheck Headphone Jack	Revérifier la prise casque
+With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).	Casque débranché : réapprend dans quel sens cette console lit sa prise casque (à utiliser si le haut-parleur reste muet sans rien de branché).
+Headphone jack checked	Prise casque vérifiée
+Not needed on this model	Inutile sur ce modèle
+Unplug the headphones and run it again	Débranchez le casque et relancez

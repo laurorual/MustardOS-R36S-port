@@ -131,6 +131,11 @@
     "Network Tasks": "مهام الشبكة",
     "Toggle Ethernet": "تبديل الإيثرنت",
     "Bluetooth Report": "تقرير البلوتوث",
-    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "يبدّل واجهة الشبكة التي يعرضها muOS ويفحصها بين الواي فاي ومحوّل إيثرنت USB."
+    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "يبدّل واجهة الشبكة التي يعرضها muOS ويفحصها بين الواي فاي ومحوّل إيثرنت USB.",
+    "Recheck Headphone Jack": "إعادة فحص منفذ السماعات",
+    "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "مع فصل السماعات: يتعلّم من جديد كيف يقرأ هذا الجهاز منفذ السماعات (استخدمه إذا بقي مكبّر الصوت صامتًا دون توصيل شيء).",
+    "Headphone jack checked": "تم فحص منفذ السماعات",
+    "Not needed on this model": "غير مطلوب في هذا الطراز",
+    "Unplug the headphones and run it again": "افصل السماعات وشغّله مرة أخرى"
   }
 }

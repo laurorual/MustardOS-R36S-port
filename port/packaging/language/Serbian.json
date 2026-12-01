@@ -131,6 +131,11 @@
     "Network Tasks": "Мрежни задаци",
     "Toggle Ethernet": "Пребаци Ethernet",
     "Bluetooth Report": "Извештај о Bluetooth-у",
-    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Пребацује мрежни интерфејс који muOS приказује и проверава између Wi-Fi-ја и USB Ethernet адаптера."
+    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Пребацује мрежни интерфејс који muOS приказује и проверава између Wi-Fi-ја и USB Ethernet адаптера.",
+    "Recheck Headphone Jack": "Поново провери прикључак за слушалице",
+    "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Без прикључених слушалица: поново учи како ова конзола чита прикључак за слушалице (користите ако звучник ћути без ичега прикљученог).",
+    "Headphone jack checked": "Прикључак за слушалице проверен",
+    "Not needed on this model": "Није потребно на овом моделу",
+    "Unplug the headphones and run it again": "Искључите слушалице и покрените поново"
   }
 }

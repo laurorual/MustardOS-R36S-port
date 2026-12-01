@@ -131,6 +131,11 @@
     "Network Tasks": "네트워크 작업",
     "Toggle Ethernet": "이더넷 전환",
     "Bluetooth Report": "블루투스 보고서",
-    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "muOS가 표시하고 확인하는 네트워크 인터페이스를 Wi-Fi와 USB 이더넷 어댑터 사이에서 전환합니다."
+    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "muOS가 표시하고 확인하는 네트워크 인터페이스를 Wi-Fi와 USB 이더넷 어댑터 사이에서 전환합니다.",
+    "Recheck Headphone Jack": "헤드폰 잭 다시 확인",
+    "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "헤드폰을 뺀 상태에서: 이 기기가 헤드폰 잭을 읽는 방식을 다시 학습합니다(아무것도 꽂지 않았는데 스피커가 조용할 때 사용).",
+    "Headphone jack checked": "헤드폰 잭 확인됨",
+    "Not needed on this model": "이 모델에서는 필요 없음",
+    "Unplug the headphones and run it again": "헤드폰을 빼고 다시 실행하세요"
   }
 }

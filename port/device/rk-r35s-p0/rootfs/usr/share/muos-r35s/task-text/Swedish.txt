@@ -128,3 +128,8 @@ Network Tasks	Nätverksuppgifter
 Toggle Ethernet	Växla Ethernet
 Bluetooth Report	Bluetooth-rapport
 Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.	Växlar nätverksgränssnittet som muOS visar och kontrollerar mellan Wi-Fi och en USB-Ethernet-adapter.
+Recheck Headphone Jack	Kontrollera hörlursuttaget igen
+With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).	Utan hörlurar anslutna: lär om hur konsolen läser hörlursuttaget (använd om högtalaren är tyst utan något anslutet).
+Headphone jack checked	Hörlursuttaget kontrollerat
+Not needed on this model	Behövs inte på den här modellen
+Unplug the headphones and run it again	Koppla ur hörlurarna och kör igen

@@ -128,3 +128,8 @@ Network Tasks	Netzwerkaufgaben
 Toggle Ethernet	Ethernet umschalten
 Bluetooth Report	Bluetooth-Bericht
 Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.	Schaltet die Netzwerkschnittstelle, die muOS anzeigt und prüft, zwischen WLAN und einem USB-Ethernet-Adapter um.
+Recheck Headphone Jack	Kopfhörerbuchse neu prüfen
+With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).	Ohne eingesteckten Kopfhörer: lernt neu, wie diese Konsole ihre Kopfhörerbuchse liest (wenn der Lautsprecher ohne Kopfhörer stumm bleibt).
+Headphone jack checked	Kopfhörerbuchse geprüft
+Not needed on this model	Bei diesem Modell nicht nötig
+Unplug the headphones and run it again	Kopfhörer abziehen und erneut ausführen

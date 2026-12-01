@@ -128,3 +128,8 @@ Network Tasks	ネットワークタスク
 Toggle Ethernet	イーサネット切替
 Bluetooth Report	Bluetoothレポート
 Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.	muOSが表示・確認するネットワークインターフェースをWi-FiとUSBイーサネットアダプターの間で切り替えます。
+Recheck Headphone Jack	ヘッドホン端子を再確認
+With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).	ヘッドホンを抜いた状態で：この本体のヘッドホン端子の読み取り方を学習し直します（何も挿していないのにスピーカーが鳴らないときに使用）。
+Headphone jack checked	ヘッドホン端子を確認しました
+Not needed on this model	このモデルでは不要です
+Unplug the headphones and run it again	ヘッドホンを抜いてもう一度実行してください

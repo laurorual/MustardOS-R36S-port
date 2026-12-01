@@ -55,6 +55,8 @@ desc='tasks: Toggle Ethernet, Bluetooth Report'; check r '[ -x "/opt/muos/share/
 manifest() {
     r 'python3 -I -c "
 import json
+import os
+if not os.path.exists(\"/mnt/mmc/MUOS/info/core-manifest.json\"): print(\"no remote manifest yet (Core Management never opened online)\"); raise SystemExit(0)
 l = json.load(open(\"/run/muos/core-manifest.json\")); r = json.load(open(\"/mnt/mmc/MUOS/info/core-manifest.json\"))
 bad = []
 for z, e in l.items():

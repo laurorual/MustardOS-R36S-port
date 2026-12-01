@@ -128,3 +128,8 @@ Network Tasks	Mrežni zadaci
 Toggle Ethernet	Prebaci Ethernet
 Bluetooth Report	Izvješće o Bluetoothu
 Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.	Prebacuje mrežno sučelje koje muOS prikazuje i provjerava između Wi-Fi-ja i USB Ethernet adaptera.
+Recheck Headphone Jack	Ponovno provjeri utičnicu slušalica
+With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).	Bez priključenih slušalica: ponovno uči kako ova konzola čita utičnicu slušalica (koristite ako zvučnik šuti bez ičega priključenog).
+Headphone jack checked	Utičnica slušalica provjerena
+Not needed on this model	Nije potrebno na ovom modelu
+Unplug the headphones and run it again	Isključite slušalice i pokrenite ponovno

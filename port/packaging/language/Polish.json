@@ -131,6 +131,11 @@
     "Network Tasks": "Zadania sieciowe",
     "Toggle Ethernet": "Przełącz Ethernet",
     "Bluetooth Report": "Raport Bluetooth",
-    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Przełącza interfejs sieciowy, który muOS pokazuje i sprawdza, między Wi-Fi a adapterem Ethernet USB."
+    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Przełącza interfejs sieciowy, który muOS pokazuje i sprawdza, między Wi-Fi a adapterem Ethernet USB.",
+    "Recheck Headphone Jack": "Sprawdź ponownie gniazdo słuchawek",
+    "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Bez podłączonych słuchawek: ponownie uczy się, jak ta konsola odczytuje gniazdo słuchawek (użyj, gdy głośnik milczy bez niczego podłączonego).",
+    "Headphone jack checked": "Gniazdo słuchawek sprawdzone",
+    "Not needed on this model": "Niepotrzebne w tym modelu",
+    "Unplug the headphones and run it again": "Odłącz słuchawki i uruchom ponownie"
   }
 }

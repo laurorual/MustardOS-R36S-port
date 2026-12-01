@@ -212,7 +212,12 @@
     "Network Tasks": "Tarefas de rede",
     "Toggle Ethernet": "Alternar Ethernet",
     "Bluetooth Report": "Relatório de Bluetooth",
-    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Alterna a interface de rede que o muOS mostra e verifica entre o Wi-Fi e um adaptador Ethernet USB."
+    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Alterna a interface de rede que o muOS mostra e verifica entre o Wi-Fi e um adaptador Ethernet USB.",
+    "Recheck Headphone Jack": "Verificar entrada de fone",
+    "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Com o fone desconectado: aprende de novo como a entrada de fone deste console funciona (use se o alto-falante ficar mudo sem nada conectado).",
+    "Headphone jack checked": "Entrada de fone verificada",
+    "Not needed on this model": "Não é necessário neste modelo",
+    "Unplug the headphones and run it again": "Desconecte o fone e execute de novo"
   },
   "muxpower": {
     "Battery Capacity": "Capacidade da bateria",

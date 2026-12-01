@@ -128,3 +128,8 @@ Network Tasks	网络任务
 Toggle Ethernet	切换以太网
 Bluetooth Report	蓝牙报告
 Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.	在 Wi-Fi 和 USB 以太网适配器之间切换 muOS 显示和检查的网络接口。
+Recheck Headphone Jack	重新检查耳机插孔
+With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).	拔出耳机后运行：重新学习本机读取耳机插孔的方式（未插任何设备但扬声器无声时使用）。
+Headphone jack checked	耳机插孔已检查
+Not needed on this model	此型号无需此操作
+Unplug the headphones and run it again	请拔出耳机后再运行

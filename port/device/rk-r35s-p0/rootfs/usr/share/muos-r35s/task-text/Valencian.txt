@@ -128,3 +128,8 @@ Network Tasks	Tasques de xarxa
 Toggle Ethernet	Alterna Ethernet
 Bluetooth Report	Informe de Bluetooth
 Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.	Canvia la interfície de xarxa que muOS mostra i comprova entre el Wi-Fi i un adaptador Ethernet USB.
+Recheck Headphone Jack	Revisa el connector d'auriculars
+With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).	Amb els auriculars desconnectats: torna a aprendre com llig esta consola el connector d'auriculars (utilitza-ho si l'altaveu queda mut sense res connectat).
+Headphone jack checked	Connector d'auriculars revisat
+Not needed on this model	No cal en este model
+Unplug the headphones and run it again	Desconnecta els auriculars i torna a executar-ho

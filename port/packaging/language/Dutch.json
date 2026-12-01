@@ -131,6 +131,11 @@
     "Network Tasks": "Netwerktaken",
     "Toggle Ethernet": "Ethernet wisselen",
     "Bluetooth Report": "Bluetooth-rapport",
-    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Wisselt de netwerkinterface die muOS toont en controleert tussen wifi en een USB-ethernetadapter."
+    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Wisselt de netwerkinterface die muOS toont en controleert tussen wifi en een USB-ethernetadapter.",
+    "Recheck Headphone Jack": "Koptelefoonaansluiting opnieuw controleren",
+    "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Zonder koptelefoon: leert opnieuw hoe deze console de koptelefoonaansluiting leest (gebruik dit als de luidspreker stil blijft zonder iets aangesloten).",
+    "Headphone jack checked": "Koptelefoonaansluiting gecontroleerd",
+    "Not needed on this model": "Niet nodig op dit model",
+    "Unplug the headphones and run it again": "Koppel de koptelefoon los en voer het opnieuw uit"
   }
 }

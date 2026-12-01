@@ -131,6 +131,11 @@
     "Network Tasks": "Tác vụ mạng",
     "Toggle Ethernet": "Chuyển Ethernet",
     "Bluetooth Report": "Báo cáo Bluetooth",
-    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Chuyển giao diện mạng mà muOS hiển thị và kiểm tra giữa Wi-Fi và bộ chuyển đổi Ethernet USB."
+    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "Chuyển giao diện mạng mà muOS hiển thị và kiểm tra giữa Wi-Fi và bộ chuyển đổi Ethernet USB.",
+    "Recheck Headphone Jack": "Kiểm tra lại cổng tai nghe",
+    "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Khi đã rút tai nghe: học lại cách máy này đọc cổng tai nghe (dùng khi loa im lặng dù không cắm gì).",
+    "Headphone jack checked": "Đã kiểm tra cổng tai nghe",
+    "Not needed on this model": "Không cần trên mẫu máy này",
+    "Unplug the headphones and run it again": "Rút tai nghe rồi chạy lại"
   }
 }

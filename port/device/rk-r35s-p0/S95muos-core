@@ -119,6 +119,7 @@ case "${1:-}" in
             "$vars" set device battery/size "$mah" || :
         # M22: the clones' jack switch reads the other way round (their stock
         # DTB: hp-det-gpio active high), muos-headphone flips it
+        # (prior until muos-headphone has learned this model's polarity)
         if is_clone; then echo 1 > /opt/muos/device/config/audio/jack_inverted; fi
         # Audio failure degrades to a silent UI: input (muinput) must still
         # start, or the autostarted menu would have no controls at all.

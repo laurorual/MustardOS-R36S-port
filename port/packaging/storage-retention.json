@@ -37,6 +37,15 @@
         "build/m3a/test128-m22c.p2.img",
         "dist/firmware/test128-m22c.manifest"
       ]
+    },
+    "test128-m22d": {
+      "reason": "M22: model undervolt (muos-dtb-uv), S95 panel refresh and battery size from the booted DTB",
+      "files": [
+        "dist/firmware/test128-m22d.img.zst",
+        "dist/firmware/test128-m22d.img.zst.sha256",
+        "build/m3a/test128-m22d.p2.img",
+        "dist/firmware/test128-m22d.manifest"
+      ]
     }
   },
   "keep": {

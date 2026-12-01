@@ -131,6 +131,11 @@
     "Network Tasks": "Ağ görevleri",
     "Toggle Ethernet": "Ethernet değiştir",
     "Bluetooth Report": "Bluetooth raporu",
-    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "muOS'un gösterdiği ve denetlediği ağ arabirimini Wi-Fi ile USB Ethernet bağdaştırıcısı arasında değiştirir."
+    "Switch the network interface muOS shows and checks between Wi-Fi and a USB Ethernet adapter.": "muOS'un gösterdiği ve denetlediği ağ arabirimini Wi-Fi ile USB Ethernet bağdaştırıcısı arasında değiştirir.",
+    "Recheck Headphone Jack": "Kulaklık girişini yeniden denetle",
+    "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Kulaklık takılı değilken: bu konsolun kulaklık girişini nasıl okuduğunu yeniden öğrenir (hiçbir şey takılı değilken hoparlör sessiz kalıyorsa kullanın).",
+    "Headphone jack checked": "Kulaklık girişi denetlendi",
+    "Not needed on this model": "Bu modelde gerekmez",
+    "Unplug the headphones and run it again": "Kulaklığı çıkarın ve yeniden çalıştırın"
   }
 }

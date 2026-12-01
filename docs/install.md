@@ -48,6 +48,8 @@ model, the [dArkOSen](https://github.com/djparentx/dArkOSen-R36S) DTB
 guides help identify it. At the first start the console restarts once by
 itself to apply the model; on a clone that takes about a minute and the
 screen may stay black until the restart: don't press any button.
+Keep headphones unplugged at that start: the system learns how the
+headphone jack of your console reads.
 
 ## First start
 
