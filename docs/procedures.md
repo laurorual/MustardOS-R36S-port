@@ -36,8 +36,9 @@ put together. Current state and the recovery image are in
     images keep `boot/factory_reset` 0 (no first boot, p3 grown as
     before; `MUOS_FIRST_BOOT=1` for one that starts there). T1:
     `t1-install-storage.sh`; T2: `t2-first-boot.sh`.
-- **original32:** no longer stock dArkOSen (decisions 46, 52): it holds
-  the public image or an M13 flash test, flashed by the user like test128.
+- **original32:** no longer stock dArkOSen (decisions 46, 52, 70): the
+  clone's developer card (or a public-image test card), flashed by the
+  user like test128.
 
 ## Flash with the host card reader (primary, since 2026-11-11)
 
@@ -142,8 +143,10 @@ incrementally; rootfs in `build/m3a/output`, boot chain in `build/m3b`):
    MustardOS-R36S-port-<version>` (two stored zips under GitHub's 2 GiB
    asset limit, each with `SHA256SUMS`; delete the folder after). Attach:
    the `.img.xz` + `.sha256`, the p2 update assets, the source zips +
-   `.sha256`; notes from `docs/release-notes.md` (direct download link
-   to the `.img.xz` first).
+   `.sha256`; notes from `docs/release-notes.md` (English; the Portuguese
+   text goes to `docs/releases/<version>.pt-BR.md`, committed before the
+   tag). The agent can't push: it writes `build/release/publish-<version>.sh`
+   (tag at the zips' commit) and the user runs it after their T3.
 
 ## Plan B: inject a component on the PC (decision 36, not used)
 
@@ -299,8 +302,6 @@ byte-identical.
 3. Reboot; check `/proc/cmdline`; `t2-boot-slot.sh` (4 cases).
 - The boot logo is p1 `bootlogo.bmp` (`make-boot-logo.py --bmp
   bootlogo.fb.gz OUT`; remount `/boot` rw to replace it).
-- Unattended trial boots: `port/scripts/trial-guard.sh` as p3
-  `MUOS/init/zz-trial-guard.sh` with `user_init` = 1 (remove after).
 
 ## Update the kernel or DTB via a trial kernel
 
@@ -406,7 +407,7 @@ init, which runs `/usr/libexec/muos-rc start`:
 |---|---|---|
 | 1 | stock `seedrng`, syslog, sysctl, `udev`, D-Bus | standard Buildroot services; the TRNG has the RNG ready at 2.6 s |
 | 2 | S41muos-network | Wi-Fi and SSH in the background (waits for p3's profiles); up at about 20 s |
-| 3 | S85 | root ro |
+| 3 | S85 | root ro (stays rw if busy: "root: stays rw (busy)"; seen rw on the clone with m22f, to check) |
 | 4 | S89 | p3 checked by type (`e2fsck -p`, M13: `fsck.exfat -p`, `fsck.fat -a`; ≤ 100 s; log p3 `MUOS/log/fsck-p3.log`), p3 rw at `/userdata`, p1 ro at `/boot`; M13: a first-boot Install request formats p3 here (`muos-install-storage apply`) |
 | 4b | (frontend) | M13: with `boot/factory_reset` 1 the menu opens MustardOS's first boot (muxinstall); its Install notes the format (`muos-install-task.sh`) and restarts |
 | 5 | S90 | muOS storage binds |

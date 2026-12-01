@@ -20,7 +20,7 @@ listed under "What works" in STATUS is T3-confirmed.
 ## Gap inventory (2026-11-18)
 
 Against upstream muOS at the pinned commit (`upstream-revisions.txt`).
-Superseded by the finer [upstream-gap.md](upstream-gap.md) (2026-11-28).
+Superseded by the finer [upstream-gap-2026-11.md](upstream-gap-2026-11.md) (2026-11-28).
 Every screen is compiled into `muxfrontend`; the gaps are what the
 screens call.
 
@@ -51,8 +51,8 @@ Not wanted: `system/prepare.sh` and `logo.sh` (one card, p1 boot),
 Each milestone is large (several sessions, 6–15 items) and ends with one
 consolidated T3 checklist; the next one starts while the user tests.
 
-Done (details in [milestones.md](milestones.md) and
-[archive/milestones-m1-m7.md](archive/milestones-m1-m7.md)): M5
+Done (details in [milestones.md](../milestones.md) and
+[archive/milestones-m1-m7.md](milestones-m1-m7.md)): M5
 daily-driver completeness (every menu screen works or is hidden), M6
 systems, cores and the build from source, M7 language, performance and
 power, M8 card layout (clean U-Boot, `root=` by slot, 1 GiB p2), the
@@ -62,11 +62,11 @@ logo.
 ### M9 — Public v1.0 (licences and publication first)
 
 From 2026-11-25 (decision 37) every session first advances licences and
-publication, then polish. Decisions 33–38 in [decisions.md](decisions.md).
+publication, then polish. Decisions 33–38 in [decisions.md](../decisions.md).
 
 Licences and publication (priority):
 
-1. [LICENSING.md](LICENSING.md) as the single source: one row per
+1. [LICENSING.md](../LICENSING.md) as the single source: one row per
    distributed component (version/sha, licence, state "open",
    "permitted", "community practice" or "removed") and the request log;
    `pending-licenses.json` and `THIRD-PARTY.txt` agree with it. Gambatte
@@ -133,7 +133,7 @@ panels or clones.
 - **Heavy-system emulators, v1.1.3 (decision 53): M14.** pirry's
   YabaSanshiro built from source as the Saturn default (bench: +59 %
   presented frames in Sonic R), then the analysed items of
-  [emulator-survey.md](emulator-survey.md) (DSperate A/B, Flycast 2021
+  [emulator-survey.md](../emulator-survey.md) (DSperate A/B, Flycast 2021
   A/B, Naomi/Atomiswave, Amiberry, Hatari, VICE, OpenBOR, ...).
 - **MustardOS next release (decision 45): M15.** port the frontend/internal
   pin to the next official release after 2606.0 Andromeda (main on

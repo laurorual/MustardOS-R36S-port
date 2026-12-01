@@ -1,48 +1,35 @@
 # Host storage and retention
 
-This doc merges `storage-retention.md` (07/11), `storage-cleanup.md` (04/11)
-and the host-side lessons from `storage-recovery.md` (Phase 3). The
-originals are in [archive/phase4/](archive/phase4/README.md). The rules
-summarised in AGENTS.md ("Disk Space Rules") apply in full; this file gives
+The rules in AGENTS.md ("Disk Space Rules") apply in full; this file gives
 the details.
 
 ## Workflow
 
-- Edit and version code/docs in this checkout.
-- Rebuild only the component that changed. Script- or doc-only changes never
-  need a new 512 MiB image.
-- Packages and receipts referenced by a proof are immutable. Never recycle a
-  consumed attempt's private files.
-- Git is local only and not yet pushed (the GPL source goes to GitHub in
-  M8, decision 4). The baseline commit `ce01966` was made on 07/11/2026.
-- Git never replaces private backups or frozen proofs.
+- Rebuild only the component that changed; script- or doc-only changes
+  never need a new image.
+- Git: the repository is on GitHub (laurorual/MustardOS-R36S-port); the
+  agent can't push, the user runs the publish scripts.
 - Never in the Git index: ROMs, `refs/`, `build/`, `dist/`, Python caches,
-  keys, provisioning data.
+  keys, provisioning data. Developer images are private (Wi-Fi PSK, SSH
+  host key, authorized key).
+- Packages and receipts referenced by a proof are immutable; Git never
+  replaces private backups or frozen proofs.
 
 ## Limits
 
 - At most **5 firmware versions**, inventoried in
   `port/packaging/storage-retention.json` and managed by
   `port/scripts/retention.py`. The kept versions, their roles and the
-  reason for any exception are only in that file (`retention.py check`
+  reason for any exception live only in that file (`retention.py check`
   prints them); the recovery image is named in STATUS.md. The tool
   refuses a 6th version; only files listed for a version are ever
   deleted. The M2 image stays while `build-image.sh` uses it as the base.
 - At most **5 named Git checkpoints** (tags `checkpoint/*`).
 - `keep` in the inventory lists what is never pruned: private material
-  (`build/phase4/private`), SDKs, sources and
-  downloads, `dist/phase4` proofs, `dist/recovery`, and the latest
-  `build/recovery` capture.
-- Pruned inside kept areas on 2026-11-11 (M3a): the synthetic self-test
-  fixtures in `physical-capture/checks.*` (`fake-card.regular`, `*.ext4`;
-  the result JSONs stay) and the extracted Mali SDK `lib/` under
-  `graphics-config/output/build/rockchip-mali-721653b5…` (only `include/`
-  and `pkgconfig/` are used; the tarball is in `rootfs-downloads`).
-  Deleted on 2026-11-11 at the user's request: the Phase 4 raw card
-  captures (`physical-capture`, `offline-backup`, `card-rearm`; superseded
-  by the flashable recovery images) and all non-project podman images.
-  `legal-info/` dirs are fully reflinked to the downloads: deleting them
-  frees nothing.
+  (`build/phase4/private`), SDKs, sources and downloads, `dist/phase4`
+  proofs, `dist/recovery`, and the latest `build/recovery` capture.
+- Release leftovers: once a release is published and confirmed, its
+  local public image, update assets and source zips are deleted.
 
 ## Cleanup procedure
 
@@ -51,49 +38,25 @@ the details.
    and bytes; add `--apply` to delete them and drop the entry.
 3. `port/scripts/retention.py add VERSION REASON FILE...` after building
    a new image.
-4. Measure the gain with `df`, not `du`, because Btrfs CoW shares blocks.
+4. Measure the gain with `df`, not `du` (Btrfs CoW shares blocks).
 
-The old `retain-phase4-builds.py` replica pruner and its hash-pinned
-dependency trace (`phase4-storage-dependencies.py`) were retired in M1.
-Their history is in Git and in the table below.
-
-To sparsify images, use `port/scripts/sparsify-phase4-images.py`. It runs
-`fallocate --dig-holes` and checks SHA256 before and after. Never use it on
+`port/scripts/sparsify-phase4-images.py` sparsifies images
+(`fallocate --dig-holes`, SHA256 checked before and after); never on
 private, root-migration or offline-backup areas.
 
-## History
+## Big consumers to watch
 
-| Date | What ran | Result |
-|---|---|---|
-| 04/11 | 145 synthetic test trees, 191 package build intermediates, sparsify of 53 images (~3.25 GiB) | ~15.6 GiB freed; free space 9.4 → 25 GiB. Audit in `build/cleanup/`. |
-| 07/11 | Plans `T155500Z`, `T160455Z` | 404,812 files / ~11.8 GiB freed; `build/phase4` 41 → 18 GiB; free space 30 → 42 GiB |
-| 07/11 | Plan `T162254Z` (C106) | 1,381 files / 0.5 GiB more; total 406,193 files / ~12.3 GiB; 1,484 protected files verified |
-| C107–C122 | Dry runs | Zero candidates. Last recorded dry run: `20261110T001746Z`. `build/phase4` is about 17 GiB. |
+- `refs/darkosen/.git` (361 MB) and `build/upstream/internal/.git`
+  (349 MB): fresh blobless/sparse clones would free ~700 MB (refs/ is the
+  user's call).
+- `build/m3a/output` (~14 GB, the firmware Buildroot), `build/m20/armhf`
+  (~10 GB, the armhf Buildroot), `build/release/` (source zips, ~3 GB
+  per release until published).
+- Unstripped or experimental builds (e.g. a debug PPSSPP) are deleted
+  after use.
 
-The summary is in `build/cleanup/retention-summary.json`.
-
-## Steam Deck (retired)
-
-The Deck was used as the offline card reader for C20 and C82–C97. On 05/11
-(C101) the user removed the `muos-r35s-c*` directories, the udev guard rule
-and the task SSH key.
-
-That cleanup is recorded on the user's word only. The C101 helper failed and
-the result was never audited over SSH.
-
-If the Deck is needed again:
-- Reinstall the guard rule and key.
-- The automount `chmod 777` issue still applies; see hardware-findings.
-
-## Lessons from the Phase 3 bench recovery
-
-The live card's state is data, not a disposable cache.
-
-- After the 23/10 MMC timeout, recovery took:
-  - an fsck,
-  - the fstab fix (`compress=zlib:1` → `compress=zlib`),
-  - a Btrfs scrub,
-  - a `fsck.fat -a` repair of the ROMs FAT.
-- No full card image was needed.
-- `build/recovery/boot-panel0-reference.tar.gz` holds only `boot.ini` and two
-  DTBs. It is not a recovery image.
+History: the Phase 3/4 cleanups of 2026-11-04 to 11-11 (~28 GiB freed,
+Phase 4 raw captures and non-project podman images removed) are in
+`build/cleanup/retention-summary.json` and
+[archive/phase4/](archive/phase4/README.md); the Steam Deck reader was
+retired on 2026-11-05.

@@ -4,7 +4,19 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
-## M22 — rg351v clones, v1.2.0 candidate (2026-11-30 / 12-01)
+## M22 — rg351v clones, v1.2.0 (2026-11-30 / 12-01)
+
+Decision 69. Plan: (1) the 13 dArkOSen clone DTBs + port deltas and
+their pinned U-Boot DTBs (`make-dtb-model.sh`, p1 `uboot-<sha12>.dtb`,
+models.txt's third column); (2) the selectors copy the model's U-Boot DTB
+over `rk3326-muos-r35s-panel0-uboot.dtb`; (3) `muos-model` /
+`muos-boot-sync` keep the U-Boot DTB with the model; (4) muinput profile
+`rk-r35s-clone` (volume on "rk29-keypad"), chosen by input names;
+(5) the low-battery LED (GPIO 77; wrong for the clones, item 12);
+(6) host T2 of the selectors; (7) clone test card and public candidate;
+(8) docs; (9) the unattended model-generic fixes below; (10) the "no
+hardware" audit (colour temperature); (11) the T3 round fixes; (12) the
+clones' centre LED (decision 73).
 
 Bring-up (m22a–m22c) and its fixes: hardware-findings "Clone bring-up";
 the clone's T3 of m22c (2026-12-01): buttons (X/Y), Power sleep/wake,
@@ -283,7 +295,7 @@ Decisions 57–67 (STATUS "Current milestone" has the item list).
   Brightness, RetroArch Cache, Thermal Zones, Maximum GPU (live: floor
   520 MHz), Random Theme done; Connect on Wake off not (upstream-gap).
 
-## M14–M17 (+ M18 started) — P1 upstream parity, first checkpoint (2026-11-28, m16b on the bench; T3 pending)
+## M14–M18 — P1 upstream parity, first checkpoint (2026-11-28; T3 in the M20 rounds, released in v1.1.3)
 
 Decisions 54–56: P1 parity with MustardOS 2606.0; large content on p3;
 Core Management with upstream's signed cores. One T3 round for all
@@ -389,7 +401,7 @@ Core Management with upstream's signed cores. One T3 round for all
   (the user's request): kernel 0012, `muos-battery-capacity`, Power →
   Battery Capacity (hardware-findings "Battery capacity per unit").
 
-## M19 — P2 measurement (started 2026-11-29)
+## M19 — P2 measurement (started 2026-11-29, paused; plan in roadmap.md)
 
 - dArkOSen 5.10 (djparentx DavOS-5.10 `5f929b8`, 5.10.252, its CI
   config) cross-built in the rootfs container (`build-kernel-510.sh`,
@@ -439,7 +451,7 @@ SAVEDATA, ScummVM). The model switch moved to S89 (decision 52).
 - Bench 2026-11-28: pirry's YabaSanshiro 35.5 vs ours 22.3 presented
   frames/s in Sonic R (v1.1.3, decision 53; docs/emulator-survey.md).
 
-## M11 + M12 — PortMaster and PICO-8 (done 2026-11-27, v1.1.1 published; m12f is recovery)
+## M11 + M12 — PortMaster and PICO-8 (done 2026-11-27, v1.1.1)
 
 Released together as v1.1.1 (decision 48). v1.1.1 T3 round 4 (2026-11-27,
 m12f on test128, the v1.1.1 update on original32): items 1–5 OK; the user
@@ -606,7 +618,7 @@ navigation and a port download; a played port with sound; quit chord;
 volume bar; one GL port.
 
 
-## M10 — experimental hardware reach (done 2026-11-26, v1.1.0 published; m10a is recovery)
+## M10 — experimental hardware reach (done 2026-11-26, v1.1.0)
 
 Plan, items and T2 results (moved from STATUS):
 
@@ -673,7 +685,7 @@ hot-plugged in place of the 8821cu: 88x2bu, 5 GHz at 867 Mb/s, RSSI
 -38 (hardware-findings "USB Wi-Fi drivers"). m10a promoted to recovery,
 m9k + v1.0.0 local files retired.
 
-## M9 — public v1.0 (done 2026-11-26, v1.0.0 published; m9k is recovery)
+## M9 — public v1.0 (done 2026-11-26, v1.0.0)
 
 **Close (2026-11-26):** v1.0.0 T3 ok (update screens, Build = v1.0.0,
 Task Toolkit in Português, Wi-Fi at power-on); m9k recovery, m9f retired.
@@ -821,7 +833,7 @@ source zips packed; publishing left to the user (the push was refused to the age
 post-v1.0 (roadmap: variants, dongles, next MustardOS release). Done 2026-11-25 evening: kernel patch 0011 (battery finish), trial
 boot T2, promoted; rc2 rebuilt with it.
 
-## M8 — card layout and the heavy systems (done 2026-11-22, M8g T3 passed; m8g is recovery)
+## M8 — card layout and the heavy systems (done 2026-11-22)
 
 Logs `build/logs/m8/`. Image `test128-m8-20261120` (raw `fbd4871c…`, p2
 `0f723304…`) on p2 since 2026-11-20 ~03:05; U-Boot `159e086c…` written

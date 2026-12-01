@@ -6,24 +6,23 @@ MustardOS team.
 
 ## Hardware support
 
-- Only the R35S/R36S **Panel 0** (R36S-V12 board), since v1.2.0 one
-  clone (R36S-V12 2023-08-18 Variant 1 Panel 3 A), and the Realtek
-  **RTL8821CU** Wi-Fi adapter are tested (since v1.1 also a TP-Link
-  RTL8822BU, 2357:0115, by the user). The other models and Wi-Fi
-  chips in the README are experimental (since v1.1): untested by the
-  port. On another model the boot logo before the menu may look wrong, and the
-  battery figures come from dArkOSen's device tree for that model.
-- **Headphone jack on the clones and other models (since v1.2.0):** the
+- Tested: the R35S/R36S **Panel 0**, one clone (R36S-V12 2023-08-18
+  Variant 1 Panel 3 A) and the Realtek **RTL8821CU** and **RTL8822BU**
+  Wi-Fi adapters. The other models and Wi-Fi chips in the README are
+  experimental. On another model the boot logo before the menu may look
+  wrong, and the battery figures come from dArkOSen's device tree for
+  that model.
+- **Headphone jack on the clones and other models:** the
   jack switch is wired either way round on consoles that share a model,
   so the system learns it at the model's first start, when nothing is
   plugged in. If headphones were plugged in then, the speaker stays
   silent: unplug them and run Applications → Task Toolkit → Diagnostics
   → Recheck Headphone Jack.
-- Bluetooth of other Realtek adapters (since v1.2.0, untested): the
+- Bluetooth of other Realtek adapters (untested): the
   RTL8723BU/DU, RTL8821AU, RTL8822BU and RTL8761A firmware is included;
   the common RTL8761B ("Bluetooth 5.0") dongles are not supported by
   this kernel.
-- Bluetooth (since v1.1.3) comes from the RTL8821CU adapter, so it is
+- Bluetooth comes from the RTL8821CU adapter, so it is
   there only while that adapter is plugged in. Tested with a headset and
   an 8BitDo controller. In a game a Bluetooth controller is Player 2:
   choose it for Player 1 in the pause menu (Settings → Input → Port 1 →
@@ -35,7 +34,7 @@ MustardOS team.
 - At power-on the first Wi-Fi scan sometimes hangs; the system resets the
   adapter after 20 s, so Wi-Fi can take up to ~40 s to connect.
 - No HDMI output, no rumble (the R35S has no motor). The centre LED
-  (since v1.2.0) only turns red at low battery; on the clones it is the
+  only turns red at low battery; on the clones it is the
   charger's own LED and does not change.
 - The single USB-C (OTG) port gives little power: a USB hub or a keyboard
   with lights may not work, and can leave the port dead until a power-off
@@ -52,14 +51,14 @@ MustardOS team.
   heavy scenes slow down), Saturn (Sonic R 20–25 fps: only light games
   are playable). Play them on battery; charging while playing heats the
   SoC and slows the CPU.
-- Standalone N64 (Mupen64Plus): no on-screen volume/brightness bar (the
-  keys still work); screenshots are saved without a visual confirmation.
+- Standalone N64 (Mupen64Plus): screenshots are saved without a visual
+  confirmation.
 - Many new systems were checked only with test content; please report
   games that misbehave.
 
-## PortMaster (since v1.1.1)
+## PortMaster
 
-- 32-bit (armhf) ports run since v1.1.3; only a few were tried
+- 32-bit (armhf) ports run; only a few were tried
   (Hoopervania, a GameMaker port): please report the ones that fail.
 - The volume/brightness bar shows when the port draws its next frame: in
   a still screen that waits for a key (a title screen, PortMaster's menu)
@@ -74,7 +73,7 @@ MustardOS team.
 - Ports are not tested one by one: please report the ones that misbehave
   (name, what happens, and `MUOS/log/system/port.log` from the card).
 
-## PICO-8 (since v1.1.1)
+## PICO-8
 
 - The official PICO-8 is not included: bring your own Raspberry Pi
   download. Splore (BBS) needs it; with the free cores, play carts you
@@ -82,7 +81,7 @@ MustardOS team.
 - Without the official PICO-8, choosing the "PICO-8 - Standalone" cores
   only returns to the menu.
 
-## Card storage (since v1.1.2)
+## Card storage
 
 - exFAT and FAT32 have no journal: a power cut while the system writes
   (a save, a setting, an update) can damage files on the card. Shut down

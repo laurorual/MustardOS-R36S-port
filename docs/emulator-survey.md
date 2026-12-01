@@ -19,7 +19,7 @@ agent's tools); threads the user finds can be added here.
 
 | System | Now | Candidate | Evidence | Notes |
 |---|---|---|---|---|
-| Saturn | YabaSanshiro (dArkOSen's retro_arena port, patched) | **yabasanshiro-pirry** 1.6.4 (github.com/pirrypirrypirry/yabasanshiro-pirry, GPL-2.0) | bench 2026-11-28, Sonic R same scene: 35.5 presented frames/s vs 22.3; its table: 140 games, Sonic R 50.9 emulated fps; **ROCKNIX's RK3326 default** (`yabasanshiro-pirry-sa`) | v1.1.3, built from source with our patches (input map, SIGTERM quit, fps log, state on exit); its binaries: the dArkOS one needs GCC 14 libstdc++, the ArkOS one ignored SIGTERM |
+| Saturn | YabaSanshiro (dArkOSen's retro_arena port, patched) | **yabasanshiro-pirry** 1.6.4 (github.com/pirrypirrypirry/yabasanshiro-pirry, GPL-2.0) | bench 2026-11-28, Sonic R same scene: 35.5 presented frames/s vs 22.3; its table: 140 games, Sonic R 50.9 emulated fps; **ROCKNIX's RK3326 default** (`yabasanshiro-pirry-sa`) | P3 first (decision 53 planned it for v1.1.3; decision 54 moved it after P2), to build from source with our patches (input map, SIGTERM quit, fps log, state on exit); its binaries: the dArkOS one needs GCC 14 libstdc++, the ArkOS one ignored SIGTERM |
 
 ## Other builds or emulators for systems the port has
 

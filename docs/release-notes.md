@@ -12,7 +12,7 @@ Copy into the GitHub release text; replace `<version>`. One line per paragraph (
 
 Português (Brasil): [docs/releases/<version>.pt-BR.md](https://github.com/laurorual/MustardOS-R36S-port/blob/<version>/docs/releases/<version>.pt-BR.md).
 
-Tested on the R35S/R36S **Panel 0** (R36S-V12 board) only.
+Tested on: <the tested units, as in the README>.
 
 ### ⬇ New install: [MustardOS-R36S-port-<version>.img.xz](https://github.com/laurorual/MustardOS-R36S-port/releases/download/<version>/MustardOS-R36S-port-<version>.img.xz)
 

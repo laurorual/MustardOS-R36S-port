@@ -10,7 +10,7 @@ unresolved.
 Everything below was measured on **one unit**, so it does not prove anything
 about other R35S/R36S panels or revisions.
 
-## Support summary (2026-11-18)
+## Support summary (2026-12-01)
 
 Replaces the old compatibility matrix (its Phase 4 version is in
 [archive/phase4/compatibility-matrix.md](archive/phase4/compatibility-matrix.md)).
@@ -21,13 +21,13 @@ The open problems behind each "partial" are in STATUS.
 |---|---|---|---|
 | CPU / ABI | T3 | A35, glibc 2.41, 1296 MHz by default; stock OPPs to 1512 MHz as an opt-in (M7, T2) | Power and battery |
 | Boot chain | T3 | Own U-Boot (destructive paths removed), rkbin payloads, boot records main/previous, trial kernel | Boot chain |
-| Kernel / DTB | T3 | `4.4.189-muos-r35s-p4` + patches 0001–0008, own Panel 0 DTB | Boot chain |
-| Root FS / init | T3 | ext4 RO p2, BusyBox init with rcS/rcK, trial root, p3 auto-grow | Storage |
+| Kernel / DTB | T3 | `4.4.189-muos-r35s-p4` + patches 0001–0014, own Panel 0 DTB; the other models from dArkOSen's DTBs + port deltas | Boot chain |
+| Root FS / init | T3 | ext4 p2 (meant ro at runtime; seen rw on the clone, STATUS), BusyBox init with rcS/rcK, trial root, p3 auto-grow | Storage |
 | Display | T3 | 640×480 @ 60.0046 Hz, brightness, blank | Display |
 | GPU | T3 | Mali-G31, r13p0 blob (private licence), SDL2 KMSDRM/GLES | Graphics (GPU) |
 | Controls | T3 | All buttons, sticks, volume keys, Power key (sleep, long press) | Input |
 | Audio | T3 partial | Speaker, headphone switching (jack contact faulty); underrun bursts | Audio |
-| Battery / charging | T3 | RK817 gauge %, kept across power-off, low-battery poweroff, charging screen | Power and battery |
+| Battery / charging | T3 | RK817 gauge % (port patches 0001–0014: end of charge, learned capacity), low-battery poweroff, charging screen | Power and battery |
 | Sleep / poweroff | T3 | mem sleep and wake (~9 s to Wi-Fi), shutdown timer, hard power-cut recovery | Power and battery |
 | Wi-Fi (RTL8821CU dongle; RTL8822BU 2357:0115 user-tested on v1.1.0; others experimental since M10) | T3 partial | Profiles, scan, sleep/wake, replug; warm-reboot H2C 1 in 7, dwc2 missed events (watchdog), firmware error loop with no traffic (once, M5) | Network and USB |
 | SSH / SFTP | T3 partial | Developer SSH/SFTP; menu SFTP jailed on 2022 (FileZilla saved site open) | Network and USB |
@@ -36,7 +36,7 @@ The open problems behind each "partial" are in STATUS.
 | Colour temperature | T3 | VOP gamma LUT (256 entries, `drmModeCrtcSetGamma`, as dArkOSen's night filter): `muos-colour`, −10…10 (M22) | Display |
 | Bluetooth | T3 | Through the RTL8821CU dongle (btusb/btrtl, bluez, M20); headsets, controllers | Network and USB |
 | Slot 2 (`ff380000.dwmmc`) | T3 | exFAT/FAT32/ext4 at /mnt/sdcard, hotplug; the clones' card detect needs a pull-up (`muos-sd2-detect`, M22) | Storage |
-| Emulation | T3 | NES, GB/GBC, GBA, SNES, MD family, PSX at 59.9 fps with saves/states; M6 cores T2 (synthetic 60 fps) | Emulation stack facts |
+| Emulation | T3 | Libretro cores at full speed with saves/states; standalone PSP, NDS, N64, DC, Saturn (heat-limited) | Emulation stack facts |
 | Other panels / clones | T3 one clone | The clone "R36S-V12 2023-08-18 Variant 1 Panel 3 A" T3 (M22); 22 other dArkOSen board models and 12 clones experimental (model selector) | Device identity |
 
 ## Device identity
@@ -796,7 +796,18 @@ The open problems behind each "partial" are in STATUS.
   5.10.160** Rockchip BSP (LibreELEC toolchain), `root=/dev/mmcblk1p2`,
   an ArkOS userland. Wi-Fi only by USB dongle (no sv6160 firmware). The
   power LED is GPIO 77 (sysfs export, `fix_power_led`); volume comes from
-  evtest on the adc-keys event (`r36s.sh`).
+  evtest on the adc-keys event (`r36s.sh`). (GPIO 77 = G2_B5 is the clone's L3 button: the
+  stock script's LED line does nothing there.)
+- **The clones' centre LED (M22 item 12, 2026-12-01, to confirm on the
+  clone):** dArkOSen has no clone LED support. arkos4clone (MIT) drives it
+  from a kernel driver, `drivers/leds/leds-arkos4clone.c` in
+  lcdyk0517/arkos.bsp.4.4, reading a DT node `arkos4clone-leds` that all
+  14 of its clone DTBs (types 1 and 2, every panel) carry: `led-red` =
+  GPIO0_C1 (17), `led-blue` = GPIO0_A0 (0), active high. Its logic: every
+  2 s, charging → red, full → blue; discharging with a threshold set →
+  red below it, blue above; threshold 0 → user control. The same DTBs add
+  a pull-up for the slot-2 card detect (`sdio-det-gpio0-a2`), as
+  `muos-sd2-detect` does.
 - **rg351v U-Boot DTB (M22, 2026-11-30, dArkOSen clone folders
   `rg351v-uboot.dtb` vs the port's `rk3326-muos-r35s-panel0-uboot.dtb`,
   `dts-delta.py`):** the SD controller (dwmmc ff370000, cd-gpio) is the
@@ -860,7 +871,7 @@ The open problems behind each "partial" are in STATUS.
     (1.8–3.3 V, init 3.0 V, fed by a 3.0 V rail): "regulator.14: Failed to
     increase supply voltage" at every card-detect poll is the 3.3 V
     request failing, the same in the stock DTB. 3.0 V signalling is within
-    SD spec; untested with a card (T3).
+    SD spec; a 64 GB FAT32 card runs at SDR104 (round 10/11, 2026-12-01).
   - *Off on the charger:* only the charger LED (red); no charge screen, as
     on the R35S (the port's U-Boot has no `DM_CHARGE_DISPLAY`).
 - **Counter past the FCC after charging while off (2026-11-30, kernel
