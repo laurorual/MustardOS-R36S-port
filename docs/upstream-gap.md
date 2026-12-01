@@ -60,12 +60,25 @@ device config) against internal/frontend at the pin and upstream's
   RetroAchievements, cheats, run-ahead, macros/turbo, screensavers,
   launch splashes, passcode, kiosk, theme downloader, Community News,
   Proxy/static IP.
-- **n/a or replaced:** HDMI/mudisp, RGB/murgb, rumble, LEDs, colour
-  temperature/S08sunrise, eMMC, lid, D-pad swap, the other devices'
+- **n/a or replaced:** HDMI/mudisp, RGB/murgb, rumble, eMMC, lid, D-pad
+  swap (upstream only on stick-less boards, `board/stick` 0), Advanced →
+  LED (an on/off LED during content; the R35S LED only changes colour), the other devices'
   scripts, bootlogo, muxcharge/mususpend/musplash/muscreen/muswitch and
   the init scripts (port equivalents, section 3), Battery Gauge Repair,
   Enable Wi-Fi (8188eu), Restore RetroArch Overrides (its
   `ra.config.zip` is not in upstream's share either).
+
+**Audit of the "no hardware" records against dArkOSen (2026-12-01):**
+two were wrong. The centre LED exists (GPIO 77; M22: low-battery red,
+dArkOSen's fix_power_led drives it on every model). Colour temperature
+works on the VOP gamma LUT (dArkOSen's night filter and gamma hotkeys):
+`muos-colour` + upstream S08sunrise, work in progress (hardware-findings
+"Display"). Confirmed absent: HDMI, RGB lighting, rumble motor (the DTBs
+only carry zero rumble-boost values; dArkOSen's sdl_rumble is for external
+pads), lid, eMMC; D-pad swap is for stick-less boards. The 8188eu task is
+moot (the port's kernel ships 8188eu.ko). dArkOSen extras outside upstream
+parity: GPU 600 MHz (dArkOSen itself dropped it in 09-18), screen
+recording (ffmpeg from fbdev), spoken battery warnings, LED colour choice.
 
 **v1.1.3 (T3 round 5, 2026-11-30):** Hebrew and Maltese dropped again:
 upstream lists them but has no translation (English skeletons; the

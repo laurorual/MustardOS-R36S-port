@@ -33,7 +33,8 @@ The open problems behind each "partial" are in STATUS.
 | SSH / SFTP | T3 partial | Developer SSH/SFTP; menu SFTP jailed on 2022 (FileZilla saved site open) | Network and USB |
 | RTC / clock | T3 | RK817 RTC in UTC, time zone, NTP | Power and battery |
 | LEDs / rumble | T3 partial | Centre LED on GPIO 77 (G2_B5): high = red, low = blue (M22; the clones: green); muos-lowbattery shows red / blinking red; no rumble motor | Power and battery |
-| Bluetooth | — | Not supported (no bluez) | Network and USB |
+| Colour temperature | T2 (WIP) | VOP gamma LUT (256 entries, `drmModeCrtcSetGamma`, as dArkOSen's night filter): `muos-colour` (M22) | Display |
+| Bluetooth | T3 | Through the RTL8821CU dongle (btusb/btrtl, bluez, M20); headsets, controllers | Network and USB |
 | Slot 2 (`ff380000.dwmmc`) | T2 | exFAT/FAT32/ext4 at /mnt/sdcard, hotplug (loop-device T2); the user's spare card never initialises (M5 T3, open) | Storage |
 | Emulation | T3 | NES, GB/GBC, GBA, SNES, MD family, PSX at 59.9 fps with saves/states; M6 cores T2 (synthetic 60 fps) | Emulation stack facts |
 | Other panels / clones | experimental (M10) | 22 dArkOSen models on the port board at 640x480 (model switch); a model DTB boots the bench; others not yet | Device identity |
@@ -92,6 +93,21 @@ The open problems behind each "partial" are in STATUS.
   Wi-Fi; the screen is not checked (another panel's init sequence).
 
 ## Display
+
+- **Colour temperature / gamma (2026-12-01, audit against dArkOSen):** the
+  RK3326 VOP has a 256-entry gamma LUT (`dsp_lut_en`, DSP_CTRL2 bit 5;
+  LUT RAM at the VOP's second reg range, `0xff460a00`, readable only while
+  the LUT is off). The legacy `DRM_IOCTL_MODE_SETGAMMA` works as root
+  while the frontend holds the display (dArkOSen's `gamma` tool and night
+  filter use it on the same kernel family); the driver rewrites the LUT
+  and re-enables it on the next frame, restores it on CRTC enable, and it
+  held through a menu sleep and a game launch/exit (T2 on the clone).
+  The port listed colour temperature as "no hardware": wrong. `muos-colour`
+  (port/utils) maps upstream's −255…+255 to gains (+255 ≈ 3400 K, −255 ≈
+  10000 K) for upstream's Colour Temperature screen and S08sunrise. Open:
+  in one in-game sleep test the LUT was back to identity and the daemon
+  was not running (cause unknown; the next test lost the clone). Not in
+  any image yet.
 
 - **Panel:**
   - Panel `elida,kd35t133`: DSI with 4 lanes, RGB888, 640×480, mode flags

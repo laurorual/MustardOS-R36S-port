@@ -69,6 +69,17 @@ case "${1:-}" in
     # mulink, FunctionFS gadget + host side on the OTG port)
     mkdir -p /run/muos/umtprd
     /opt/muos/script/init/async/S09directlink.sh start > /dev/null 2>&1 &
+    # M22: colour temperature (Display -> Colour Temperature) on the VOP
+    # gamma LUT: muos-colour keeps device screen/colour's file applied,
+    # upstream's S08sunrise.sh writes the scheduled value. The port's
+    # default is 0 (unchanged colours; upstream's is +30, a warm tint).
+    c=/opt/muos/config/settings/colour; mkdir -p "$c"
+    for k in sunrise_temp sunset_temp; do [ -s "$c/$k" ] || echo 0 > "$c/$k"; done
+    if [ ! -e "$state/colour.pid" ] || ! kill -0 "$(cat "$state/colour.pid")" 2>/dev/null; then
+        cat "$c/sunrise_temp" > /run/muos/colour 2>/dev/null || echo 0 > /run/muos/colour
+        start-stop-daemon -S -b -m -p "$state/colour.pid" -x /usr/bin/muos-colour -- watch /run/muos/colour
+    fi
+    /opt/muos/script/init/async/S08sunrise.sh start > /dev/null 2>&1 &
     audio=dummy; [ ! -e /run/muos/core/audio ] || audio=pipewire
     # M6: no text console on the panel while the UI runs. Whenever the
     # frontend or muxretro drops the display, the kernel shows fb0, and

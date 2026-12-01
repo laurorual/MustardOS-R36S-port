@@ -19125,6 +19125,13 @@
    "mode": "755",
    "sha256": "a22dcdc1e775d9c5ab230bd5e3a0c9ca99f789bc19735a2699c8346ec132397c",
    "origin": "build/m20/armhf/tree/usr/lib32/libmuos-levelbar.so"
+  },
+  {
+   "path": "/usr/bin/muos-colour",
+   "type": "file",
+   "mode": "755",
+   "sha256": "0cb36cee54f8abb6c86847d6ff350ab343fff4b9514f9ff0b828053fb130b2d2",
+   "origin": "build/m22/colour/tree/usr/bin/muos-colour"
   }
  ],
  "remove": [
