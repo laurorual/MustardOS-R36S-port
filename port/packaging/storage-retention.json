@@ -29,13 +29,13 @@
         "dist/firmware/test128-m20h.manifest"
       ]
     },
-    "test128-m22b": {
-      "reason": "M22 clone bring-up fixes: Panel 0 DTB keeps LDO1 on (clone first start), muinput clone backend + stick remap, S95 model check and clone jack polarity, clone models without use-ext-amplifier (clone test card original32, decision 70)",
+    "test128-m22c": {
+      "reason": "M22 clone bring-up: m22b fixes + muos-model creates MUOS/update before arming (fresh-card model switch); clone test card original32 (decision 70)",
       "files": [
-        "dist/firmware/test128-m22b.img.zst",
-        "dist/firmware/test128-m22b.img.zst.sha256",
-        "build/m3a/test128-m22b.p2.img",
-        "dist/firmware/test128-m22b.manifest"
+        "dist/firmware/test128-m22c.img.zst",
+        "dist/firmware/test128-m22c.img.zst.sha256",
+        "build/m3a/test128-m22c.p2.img",
+        "dist/firmware/test128-m22c.manifest"
       ]
     }
   },

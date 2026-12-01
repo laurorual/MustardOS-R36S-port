@@ -13,9 +13,10 @@ finished milestones: [milestones.md](milestones.md) (M1–M7 in
 Phase 5 (own-card firmware). M1–M20 done; **v1.1.3 published
 2026-11-30** (GitHub's latest; P1 upstream parity, M14–M20). m20h is the
 recovery image. **Now: M22, v1.2.0 (rg351v clone models, decision 69)**:
-host work done to T0/T1 (clone models, U-Boot DTBs, selectors, muinput
-clone profile) in `test128-m22a`; next the bench T2 and the clone
-bring-up on original32 (decision 70). P2 (M19) after M22.
+the user's clone runs `test128-m22c` from a fresh flash (selector on the
+PC, first start on the Panel 0 DTB, model switch, menu with buttons,
+sticks and sound; 2026-11-30). Next: the bench T2 of m22c (R35S path),
+LEDs, the v1.2.0 public candidate. P2 (M19) after M22.
 Plan: roadmap.md (P1 parity with MustardOS 2606.0, P2 GPU/kernel base,
 P3 extra standalone emulators).
 
@@ -62,7 +63,7 @@ card, bootloader included (procedures.md).
 |---|---|---|
 | `dist/firmware/test128-m20g.img.zst` (raw `fdc2605f…`, p2 `7e0301ed…`, `build/m3a/test128-m20g.p2.img`) | round 7 fixes | T3 round 8: bench items ok; public Install exFAT looped (fixed in m20h); p2-previous on test128 |
 | **`dist/firmware/test128-m20h.img.zst`** (raw `b2cd354b…`, p2 `2ec64acf…`, `build/m3a/test128-m20h.p2.img`) | v1.1.3 (round 8 fix: no content seeds in the first boot) | **recovery since 2026-11-30** (T3 rounds 8–9 ok, battery item pending; m20c retired); on the test128 p2; all T2 suites ok |
-| `dist/firmware/test128-m22a.img.zst` (raw `d658b107…`, p2 `f87ec726…`, `build/m3a/test128-m22a.p2.img`) | M22 clone bring-up (13 clone models + U-Boot DTBs, muinput clone profile) | for original32 on the clone (decision 70); bench T2 pending |
+| `dist/firmware/test128-m22c.img.zst` (raw `bec4a837…`, `build/m3a/test128-m22c.p2.img`) | M22 clone bring-up (clone models + U-Boot DTBs, muinput clone profile + stick remap, Panel 0 DTB with LDO1 on, S95/muos-model fixes) | original32 in the clone: fresh-flash flow OK 2026-11-30; bench T2 pending |
 | (v1.1.3 public, m20h) | on GitHub (release, latest; 8 assets checked); local files and source zips deleted 2026-11-30 | T3 ok 2026-11-30 |
 | (v1.1.2 public, m13e) | on GitHub (release, latest; raw `166bccec…`, p2 `87992779…`); local files and m13e retired 2026-11-29 | T3 ok 2026-11-28 |
 | (v1.1.1 public, m12f) | on GitHub (release); local files and m12f retired | T3 ok 2026-11-27 |
@@ -195,15 +196,17 @@ power-cut recovery. Full list per milestone in milestones.md.
 Rounds 1–8 done (m16b, m16c, m17a, m17b, m20c, m20d, m20f, m20g): results and fixes
 in milestones.md (M14–M17 and M20 entries).
 
-**M22 clone bring-up (`dist/firmware/test128-m22a.img.zst`, decision 70):**
-original32 flashed with m22a on the host (the user runs flash-card.sh,
-sudo); its p1 mounted by udisks and the selector run (Variant 1 Panel 3
-A: same pins as the stock DTB, plus speaker amp and charge LEDs); card
-and the Wi-Fi dongle into the clone. Expected: U-Boot logo (the clone's
-U-Boot DTB), ~30 s black (Panel 0 kernel DTB; no buttons), one restart,
-the menu; then T2 over SSH on the clone. Pending: the bench T2 of m22a's
-R35S path on m22a (muinput profile choice, muos-press); the bench R35S
-already shows "odroidgo3-keys", so S95 keeps rk-r35s-p0.
+**M22 clone bring-up (decision 70), done 2026-11-30 on m22c:** original32
+flashed fresh, selector (Variant 1 Panel 3 A) on the host, card and the
+Wi-Fi dongle in the clone: U-Boot logo, a restart (S89 armed the model),
+menu after ~1 min; buttons, both sticks, speaker and background music OK
+(user). Found and fixed on the way (hardware-findings "Clone bring-up"):
+Panel 0 DTB hung the clone (LDO1), muinput backend not registered, S95
+refused model DTBs, sticks swapped (amux mapping), jack read inverted,
+`use-ext-amplifier` silenced the speaker, a fresh card never restarted
+into the model (MUOS/update missing). Pending: the bench T2 of m22c (the
+R35S on the new Panel 0 DTB through a kernel-update trial, muinput
+rk-r35s-p0, muos-press); the dongle is in the clone.
 
 **Round 9 (the public v1.1.3 on original32; bench test128-m20h):**
 1. Bateria: console desligado no carregador durante a noite; ligar sem o
@@ -296,9 +299,9 @@ Items:
    bench, then the upstream LED rows if they fit.
 6. T2: selector logic on the host (a fake p1), muinput profile choice and
    the R35S unchanged on the bench (clone DTBs never boot the bench).
-7. Image: a clone test card (decision below), v1.2.0 public candidate.
-   Clone first start: U-Boot with its DTB, kernel on the Panel 0 DTB
-   (black, ~30 s, don't press buttons), S89 arms the model, restart.
+7. Image: clone test card m22c (done, flow above); v1.2.0 public
+   candidate after the bench T2. Clone first start: U-Boot with its DTB,
+   kernel on the Panel 0 DTB (LDO1 kept on), S89 arms the model, restart.
 8. Docs: hardware-findings, procedures (models), roadmap.
 
 **M19 (P2, started 2026-11-29, paused for M20):** dArkOSen 5.10 (DavOS-5.10) built
