@@ -60,8 +60,9 @@ System
   are NOT included: Task Toolkit -> Extras downloads them from MustardOS
   (https://github.com/MustardOS/internal, the pinned commit) to the card; Pyxel (MIT) is NOT included:
   Extras -> Install Pyxel downloads it from PyPI (https://pypi.org/project/pyxel/) to the card
-- Model device trees (experimental, 23 R36S models): from dArkOSen (MIT, https://github.com/djparentx/dArkOSen-R36S
-  28f5427f7ae9) with the port's changes; derived from the GPL-2.0 kernel device trees, their source is in the bundle
+- Model device trees (experimental, 36 R36S models): from dArkOSen (MIT, https://github.com/djparentx/dArkOSen-R36S
+  28f5427f7ae9) with the port's changes; derived from the GPL-2.0 kernel device trees, their source is in the bundle;
+  the clone models' U-Boot control device trees (uboot-*.dtb) also from dArkOSen, unmodified, derived from GPL-2.0+ U-Boot
 - Wi-Fi firmware for the mainline USB drivers (mt7601u, rt2800usb, rt73usb, rtl8192cu, r8712u, r8723au):
   linux-firmware 20261019, unmodified, (c) MediaTek/Ralink and Realtek, redistributable
   (LICENCE.ralink-firmware.txt, LICENCE.ralink_a_mediatek_company_firmware, LICENCE.rtlwifi_firmware.txt
@@ -74,20 +75,20 @@ Libretro cores
 - snes9x2005, Snes9x licence (non-commercial): https://github.com/libretro/snes9x2005 a79dfe9047e7fec58808aefe48ad2bf499c7af11
 - gpsp, GPL-2.0: https://github.com/libretro/gpsp 5819380c2ffb0900219d700a382ee68c464ebb99
 - picodrive, PicoDrive licence (non-commercial): https://github.com/libretro/picodrive 1890c2932234c9d30f4cd3851d02228baae8f09e
-- pcsx_rearmed, GPL-2.0: https://github.com/libretro/pcsx_rearmed 7b0e8f8fadfbce3d170d195b9d9eecaabfa08c8e
+- pcsx_rearmed, GPL-2.0: https://github.com/libretro/pcsx_rearmed 69dbebafa1bd71e873a054c1751636907044f0fe
 - stella2014, GPL-2.0: https://github.com/libretro/stella2014-libretro 7d1361e407e63f29e52892655069e5fb4096e691
 - prosystem, GPL-2.0: https://github.com/libretro/prosystem-libretro 8a88014287c7a01cd568067e5a557d0a2b2a051f
 - handy, Zlib: https://github.com/libretro/libretro-handy bc55d462f0b2d6b073ea93dc552ebd73cec60fd1
-- pce_fast, GPL-2.0: https://github.com/libretro/beetle-pce-fast-libretro 2de1ce1c3f237b161c126c54ba407990bb86d1e9
+- pce_fast, GPL-2.0: https://github.com/libretro/beetle-pce-fast-libretro 2e08e70fdb558ad865b738d48ffab5b03c4716e7
 - ngp, GPL-2.0: https://github.com/libretro/beetle-ngp-libretro a50d5ac288a81f2104ddf43195a4efdd15c72227
 - wswan, GPL-2.0: https://github.com/libretro/beetle-wswan-libretro 4b01295838ea89e3f1355bbe4cb5cf98aa6108cd
-- bluemsx, GPL-2.0: https://github.com/libretro/blueMSX-libretro e3086eb5d36d77fa11704cf53dc176686e70127d
-- gearcoleco, GPL-3.0: https://github.com/drhelius/Gearcoleco 8e86678387d0818e87a5b437d74390bf2ad82596
-- gearsystem, GPL-3.0: https://github.com/drhelius/Gearsystem 4b3b1b266e536848ab23b8733f783ae17f0126a6
+- bluemsx, GPL-2.0: https://github.com/libretro/blueMSX-libretro 75de53a3c851e1e951f09add6b59314cdf06b46b
+- gearcoleco, GPL-3.0: https://github.com/drhelius/Gearcoleco e1b903873523e79ed75659fe8e1a2b36500602ef
+- gearsystem, GPL-3.0: https://github.com/drhelius/Gearsystem bcf7408f1b6872016d1492536ec9c9cab7ce7b10
 - pokemini, GPL-3.0: https://github.com/libretro/PokeMini 132111b76343559860532a1ccc094f93f1ed5650
-- fbneo, FBNeo licence (non-commercial): https://github.com/libretro/FBNeo 12ec3ca2de7e5677d03b533c12cd9395a28212b0
-- mame2003_plus, MAME licence (non-commercial): https://github.com/libretro/mame2003-plus-libretro dce2e9a2ef1ccdca174b1ab870f29bd2fed1a97b
-- mupen64plus_next, GPL-2.0: https://github.com/libretro/mupen64plus-libretro-nx 15bada85906593376e8fd697f1b0b3af3a20f512
+- fbneo, FBNeo licence (non-commercial): https://github.com/libretro/FBNeo d31b38812e1b7bc810c864f038bbce6873490288
+- mame2003_plus, MAME licence (non-commercial): https://github.com/libretro/mame2003-plus-libretro aa8f157957c3c70ac624b8e473034a57899d66ae
+- mupen64plus_next, GPL-2.0: https://github.com/libretro/mupen64plus-libretro-nx 8623e490a8773fcb6c10f424cebbdb0ac44e88ea
 - dosbox_pure, GPL-2.0: https://github.com/libretro/dosbox-pure e39497e7c2a32c67c26e6598dd14f6d58c384bfd
 - flycast, GPL-2.0: https://github.com/libretro/flycast 328a768ab56b84623974b935b20d5a518265ba4e
 - ppsspp, GPL-2.0+: https://github.com/hrydgard/ppsspp fa50bb1976065c4f8b1b47af227d367fe9771555
@@ -96,8 +97,8 @@ Libretro cores
 - melonds, GPL-3.0: https://github.com/libretro/melonds 4081e8358e66f1ea11879560be6b813dfeaab75a
 - flycast2022, GPL-2.0: https://github.com/libretro/parallel-dc 4c293f306bc16a265c2d768af5d0cea138426054
 - yabasanshiro, GPL-2.0: https://github.com/libretro/yabause 09ed8e5b2e97e7a848ea2514545c34c7b809e399
-- gambatte, GPL-2.0: https://github.com/libretro/gambatte-libretro 77f2567d718b8973d02caa2daa8dce4953faf811
-- fceumm, GPL-2.0: https://github.com/libretro/libretro-fceumm ac0d00a7fc01166f84c7bac01d1084ebfd2b865e
+- gambatte, GPL-2.0: https://github.com/libretro/gambatte-libretro b14881d382d251c75dcf465ccc9e0f1e1bb39ca9
+- fceumm, GPL-2.0: https://github.com/libretro/libretro-fceumm fb919fb6fa881aaa6279b765d480220579e5c606
 - picante8, GPL-3.0: https://github.com/MustardOS/picante8 86236842fd65500544fba0cf705ca35a379604d3
 - fake08, MIT (z8lua MIT): https://github.com/jtothebell/fake-08 814991a2571ad3970e386cef48f3b148aa1c27b9
 - prboom, GPL-2.0: https://github.com/libretro/libretro-prboom ab781e69a8bdb1e8b086df960b09a786f69850f1
@@ -115,14 +116,14 @@ Libretro cores
 - potator, Unlicense: https://github.com/libretro/potator 227c5f6f3ce74d32e9002ce24c1420288559a860
 - gw, Zlib: https://github.com/libretro/gw-libretro 91d599b951e7bfe7e040347f58667cba20074adc
 - vice_x64, GPL-2.0: https://github.com/libretro/vice-libretro 9dba3735d988a857a596cabcc0281ad20bcc90e4
-- hatari, GPL-2.0: https://github.com/libretro/hatari 12166de654c35a8af31abd80de1365910ba80ec8
+- hatari, GPL-2.0: https://github.com/libretro/hatari 97182f74909036b99ac898f9fc6b6f420a6a7941
 - neocd, LGPL-3.0: https://github.com/libretro/neocd_libretro b1e04c738cb48a1dae0574b8877f6a116d270ca1
 - np2kai, MIT: https://github.com/AZO234/NP2kai 5939e0c6d5985c4c08fc70f289a83290e5d3e6f7
 - puae2021, GPL-2.0: https://github.com/libretro/libretro-uae 5dbac2bf90b2dddf9d3f8d5b2ccad0651f798c1d
-- tic80, MIT: https://github.com/nesbox/TIC-80 3fa64c3afb4a666e95f61dc77b8b55fd722ba118
+- tic80, MIT: https://github.com/nesbox/TIC-80 6d2a8047fab82ead698b53b4afbd57313772f276
 - ardens, MIT: https://github.com/tiberiusbrown/ardens 0af7b20e99fc98352c3f2eab8d76a50cbf6613d2
 - vircon32, BSD-3-Clause: https://github.com/vircon32/vircon32-libretro 8b4ff35efb0f3a4c2599fa85ec0e588713f83182
-- chailove, MIT: https://github.com/libretro/libretro-chailove d5cd5c8d27bb83e339fc3c68e7a70d44e6d85cdd
+- chailove, MIT: https://github.com/libretro/libretro-chailove 16b533f1af5b19a9c03ef7c492587018d69d4a6f
 - mgba, MPL-2.0: https://github.com/libretro/mgba 7a12d6d4b9acb14c0ae62c9166b6a2f3d08007f6
 - genesis_plus_gx, Genesis Plus GX licence (non-commercial): https://github.com/libretro/Genesis-Plus-GX 51348f65738b0c75f4b8b4488fbc67645e3769af
 - snes9x, Snes9x licence (non-commercial): https://github.com/libretro/snes9x 204ea1c0b851f960cbf223075eb1c25641cb483c

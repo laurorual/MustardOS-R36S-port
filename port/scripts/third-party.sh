@@ -58,7 +58,14 @@ System
 - Rockchip rkbin boot payloads (DDR init, miniloader, BL31, BL32), rkbin LICENSE: https://github.com/rockchip-linux/rkbin
 - Buildroot 2025.02 root filesystem packages: licences and sources per package (Buildroot legal-info in the source bundle)
 - Mali-G31 r13p0 userspace driver (c) Arm Limited, as published by Hardkernel for the ODROID-GO Advance
-  (rk3326_r13p0_gbm_with_vulkan_and_cl.zip), unmodified; proprietary, no terms were supplied with it
+  (rk3326_r13p0_gbm_with_vulkan_and_cl.zip), unmodified (the aarch64 and the arm32 member); proprietary, no terms
+  were supplied with it
+- armhf (32-bit) libraries in /usr/lib32 for PortMaster ports: a second Buildroot 2025.02 build (glibc, SDL2, PipeWire
+  client, codecs...); licences and sources per package in the source bundle (legal-info)
+- Bluetooth: BlueZ 5.79 (GPL-2.0+, LGPL-2.1+), SBC (LGPL-2.1+); USB function: android-tools adbd (Apache-2.0, BSD),
+  umtprd (GPL-3.0): Buildroot packages, sources in the bundle
+- Bluetooth firmware rtl_bt/rtl8821c_fw.bin (linux-firmware 20200122) and rtl8821c_config.bin (20261019), unmodified,
+  (c) Realtek, redistributable (LICENCE.rtlwifi_firmware.txt)
 - Fonts: Noto Sans SC/TC/JP/KR and Noto Sans, JetBrains Mono (SIL OFL-1.1), M+ (M+ FONT LICENSE), shipped by MustardOS
 - MustardOS background music and credits media (share/media/music, share/media/credits), Pickles shaders,
   colour filters and overlay images: from MustardOS internal, CC BY-NC 4.0 like the themes
@@ -79,7 +86,8 @@ System
   (https://github.com/MustardOS/internal, the pinned commit) to the card; Pyxel (MIT) is NOT included:
   Extras -> Install Pyxel downloads it from PyPI (https://pypi.org/project/pyxel/) to the card
 - Model device trees (experimental, $(grep -v '^#' "$repo/port/packaging/models.txt" | grep -vc '@uboot ') R36S models): from dArkOSen (MIT, https://github.com/djparentx/dArkOSen-R36S
-  $(awk '$1 == "refs/darkosen" {print substr($2, 1, 12)}' "$repo/docs/upstream-revisions.txt")) with the port's changes; derived from the GPL-2.0 kernel device trees, their source is in the bundle
+  $(awk '$1 == "refs/darkosen" {print substr($2, 1, 12)}' "$repo/docs/upstream-revisions.txt")) with the port's changes; derived from the GPL-2.0 kernel device trees, their source is in the bundle;
+  the clone models' U-Boot control device trees (uboot-*.dtb) also from dArkOSen, unmodified, derived from GPL-2.0+ U-Boot
 - Wi-Fi firmware for the mainline USB drivers (mt7601u, rt2800usb, rt73usb, rtl8192cu, r8712u, r8723au):
   linux-firmware $(awk '$1 == "tag" {print $2}' "$repo/port/packaging/wifi-firmware.txt"), unmodified, (c) MediaTek/Ralink and Realtek, redistributable
   (LICENCE.ralink-firmware.txt, LICENCE.ralink_a_mediatek_company_firmware, LICENCE.rtlwifi_firmware.txt

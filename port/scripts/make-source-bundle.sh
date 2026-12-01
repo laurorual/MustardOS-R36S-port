@@ -103,6 +103,9 @@ bundle)
     # port's deltas, make-dtb-model.sh) with dArkOSen's licence
     tmp=$(mktemp -d "$b/.bundle.XXXXXX"); mkdir "$tmp/model-dts"
     "$repo/port/scripts/make-dtb-model.sh" "$tmp/model-dts" > "$tmp/model-dts/models.list"
+    # M22: the clone models' U-Boot control DTBs as DTS too
+    podman run --rm --network=none -v "$tmp/model-dts:/d:z" localhost/muos-r35s-phase4-kernel:20261024 sh -euc \
+        'cd /d; for f in *.uboot.dtb; do [ -f "$f" ] || continue; dtc -q -I dtb -O dts -o "${f%.dtb}.dts" "$f"; done'
     rm -f "$tmp/model-dts"/*.dtb; cp "$repo/refs/darkosen/LICENSE" "$tmp/model-dts/LICENSE.dArkOSen"
     cp "$repo/port/packaging/models.txt" "$tmp/model-dts/"
     tar -C "$tmp" --sort=name --owner=0 --group=0 --numeric-owner -cf - model-dts | z "$out/model-dts.tar.zst"; rm -rf "$tmp"
