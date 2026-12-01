@@ -4,6 +4,53 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
+## M22 — rg351v clones, v1.2.0 candidate (2026-11-30 / 12-01)
+
+Bring-up (m22a–m22c) and its fixes: hardware-findings "Clone bring-up";
+the clone's T3 of m22c (2026-12-01): buttons (X/Y), Power sleep/wake,
+headphone switching, charging icon and LED (the charger's red LED), off
+on the charger (only that LED, no charge screen: as the R35S, the port's
+U-Boot has none), NES with sound and the quit shortcut: all OK.
+
+Unattended session 2026-12-01 (clone on the charger with the dongle; the
+user asked for R35S parity and for fixes that hold on as many models as
+possible, not only the tested unit):
+- **Undervolt on every model** (`muos-dtb-uv`, Python, in-place FDT edit
+  with the make-dtb-uv.sh rule; byte-identical for all 16 Panel 0
+  variants, checked by every image build; on all 35 model DTBs only
+  opp-microvolt lines change). `muos-undervolt` arms the model's copy,
+  p1 `dtb-uv-models.txt` records it; `muos-model` (S95's `running`, the
+  model check) and `muos-boot-sync` (a kernel update re-makes the copy
+  from the shipped model DTB) follow it. T2 on the clone: −50/−25 armed,
+  trial, promoted, menu and muinput up, vdd_arm table −50 mV at every
+  step (L1 bin); off again: stock voltages.
+- **Panel refresh and battery size from the booted DTB** (S95): the
+  native display timing gives `screen/refresh` (clone 59.973132; R35S
+  unchanged 60.004560, muxretro paces to it); `battery/size` from
+  `charge_full_design` (clone 3124, System Details).
+- **Headphone jack polarity learned per model**: all 35 model DTBs say
+  active low, the tested clone is wired the other way (its stock DTB:
+  active high), so muos-headphone reads the jack at a model's first
+  start (nothing plugged in; three steady reads) and keeps it in p3
+  `MUOS/port/jack-polarity`; the clone prior stays if the read is
+  unsteady; Task Toolkit → Diagnostics → Recheck Headphone Jack learns
+  it again (31 languages). The R35S default is never touched.
+- Survey of the 35 model DTBs for the other clone choices: the stick
+  remap (`amux-channel-mapping <2 3 1 0>`) and the rk29-keypad volume
+  coincide (the 13 rg351v DTBs, and only they), so the muinput profile
+  choice by input names holds for all; all have the same 17-key joypad
+  (Fn included); dArkOSen drives GPIO 77 (the LED) on every model, as
+  muos-lowbattery does; R36S-V30 keeps its `use-ext-amplifier` (as
+  dArkOSen); the clones' LDO6–9 are in use or camera rails on the Panel 0
+  DTB's first start (only LDO1 mattered).
+- Heavy systems on the clone (t2-standalone, 60 s, on the charger): N64
+  Mario Kart 64 28.7 swaps/s (bench 30.0), DS NSMB 52.9 (51.6), PSP God
+  of War intro 15.2 (15.4), DC Power Stone 2 14.9 (14.7): bench speed.
+  A launch during a 1.5 GB SSH copy to p3 waited ~1 min in the
+  frontend's `sync` (writeback), as it would on the R35S.
+- m22e: trial root on the clone (t2-m20 22/22, t2-headphone, 3 sleep
+  cycles in game, model/undervolt/jack state), then write-p2.
+
 ## M20 — v1.1.3: upstream parity completed (2026-11-29/30)
 
 Decisions 57–67 (STATUS "Current milestone" has the item list).
