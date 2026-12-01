@@ -11,17 +11,24 @@ finished milestones: [milestones.md](milestones.md) (M1–M7 in
 ## Current phase
 
 Phase 5 (own-card firmware). M1–M20 done; **v1.1.3 published
-2026-11-30** (GitHub's latest; P1 upstream parity, M14–M20). m20h is the
-recovery image. **Now: M22, v1.2.0 (rg351v clone models, decision 69)**:
-the user's clone runs `test128-m22c` from a fresh flash (selector on the
-PC, first start on the Panel 0 DTB, model switch, menu with buttons,
-sticks and sound; 2026-11-30); the bench R35S passed T2 on m22c. Next:
-LEDs, the v1.2.0 public candidate and its T3. P2 (M19) after M22.
-Plan: roadmap.md (P1 parity with MustardOS 2606.0, P2 GPU/kernel base,
-P3 extra standalone emulators).
+2026-11-30** (GitHub's latest). m20h is the recovery image. **Now: M22,
+v1.2.0 (rg351v clone models, decision 69)**, all items done to T2: the
+user's clone passed T3 on m22c (2026-12-01) and runs **m22e** (model
+undervolt, refresh/battery from the DTB, jack polarity learned per
+model, heavy systems at bench speed); the public v1.2.0 candidate is
+built. Next: the user's M22 T3 round (below), then publish v1.2.0
+(source zips first) and P2 (M19). Plan: roadmap.md.
 
 ## Device and bench
 
+- **The clone (2026-12-01, M22, unattended session):** original32 in
+  the user's clone (model Variant 1 Panel 3 A), p2 = `test128-m22e`
+  (trial-root T2, write-p2 2026-12-01; p2-previous in `MUOS/trial` =
+  m22c + hand-deployed scripts), main DTB = the model's
+  (`panel0-655205641a79`, undervolt off after its T2), jack polarity
+  learned (=1); trial guard installed (`MUOS/init/zz-trial-guard.sh`,
+  user_init 1). p3: T2 ROMs N64 (MK64, DK64), NDS (NSMB), PSP (God of
+  War), DC (Power Stone 2). Volume 10.
 - **Bench (2026-11-30, M22):** **test128 in slot 1**, p2 =
   `test128-m22c` (trial-root T2 ok; written by write-p2 2026-11-30;
   p2-previous = m20h in `MUOS/trial`; main DTB `panel0-fe60c4625ecc`
@@ -63,23 +70,23 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m20g.img.zst` (raw `fdc2605f…`, p2 `7e0301ed…`, `build/m3a/test128-m20g.p2.img`) | round 7 fixes | T3 round 8: bench items ok; public Install exFAT looped (fixed in m20h); p2-previous on test128 |
 | **`dist/firmware/test128-m20h.img.zst`** (raw `b2cd354b…`, p2 `2ec64acf…`, `build/m3a/test128-m20h.p2.img`) | v1.1.3 (round 8 fix: no content seeds in the first boot) | **recovery since 2026-11-30** (T3 rounds 8–9 ok, battery item pending; m20c retired); on the test128 p2; all T2 suites ok |
-| `dist/firmware/test128-m22c.img.zst` (raw `bec4a837…`, `build/m3a/test128-m22c.p2.img`) | M22 clone bring-up (clone models + U-Boot DTBs, muinput clone profile + stick remap, Panel 0 DTB with LDO1 on, S95/muos-model fixes) | original32 in the clone: fresh-flash flow OK 2026-11-30; bench T2 pending |
+| `dist/firmware/test128-m22c.img.zst` (raw `bec4a837…`, `build/m3a/test128-m22c.p2.img`) | M22 clone bring-up (clone models + U-Boot DTBs, muinput clone profile + stick remap, Panel 0 DTB with LDO1 on, S95/muos-model fixes) | original32 in the clone: fresh-flash flow OK 2026-11-30; bench T2 ok; clone T3 ok 2026-12-01 |
+| `dist/firmware/test128-m22e.img.zst` (raw `a791c5b8…`, p2 `9f472825…`, `build/m3a/test128-m22e.p2.img`) | M22 unattended session: model undervolt (`muos-dtb-uv`), S95 refresh + battery size from the DTB, jack polarity per model, Recheck Headphone Jack task | on the clone's p2 (trial-root T2 ok); bench R35S not yet on it |
+| `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` (+ p2 update assets; raw `e6b9a61c…`, p2 `7c97d8a1…`) | public v1.2.0 candidate (m22e rootfs; check-public-image ok) | T3 pending (round 10) |
 | (v1.1.3 public, m20h) | on GitHub (release, latest; 8 assets checked); local files and source zips deleted 2026-11-30 | T3 ok 2026-11-30 |
 | (v1.1.2 public, m13e) | on GitHub (release, latest; raw `166bccec…`, p2 `87992779…`); local files and m13e retired 2026-11-29 | T3 ok 2026-11-28 |
 | (v1.1.1 public, m12f) | on GitHub (release); local files and m12f retired | T3 ok 2026-11-27 |
 | (v1.1.0, v1.0.0, v1.0.0-rc2 public) | on GitHub; local files retired | T3 ok 2026-11-25/26 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 
-4/5 versions in `storage-retention.json` (M2, m20g, m20h, m22a;
-v1.1.3-public retired 2026-11-30, m17b, m20c, m20d, m20e and m20f retired 2026-11-30, p4test, m17a, m20a,
-m20b, m13e and earlier before).
-`build/release`: notes and publish scripts of v1.1.1/v1.1.2 (templates),
-`v1.1.3-notes.md`, `publish-v1.1.3.sh` (pushes main, tags a commit,
-creates the release, uploads 8 assets; its commit still `e6ba20b`) and
-the m20d-era v1.1.3 source zips (1.9 + 1.1 GB): both redone after
-round 7, before publishing.
+5/5 versions in `storage-retention.json` (M2, m20h, m22c, m22e,
+v1.2.0-public; m22d and m20g retired 2026-12-01, earlier ones before).
+`build/release`: notes and publish scripts of v1.1.1–v1.1.3 (templates),
+`v1.2.0-notes.md` and `publish-v1.2.0.sh` (its `commit=COMMIT` is set
+to the release commit when publishing). The v1.2.0 source zips are not
+made yet (`make-source-bundle.sh bundle/pack`, ~3 GB, after the T3 OK;
+`make-source-bundle.sh check` passed 2026-12-01).
 
 ## What works (T3-confirmed)
 
@@ -195,7 +202,7 @@ power-cut recovery. Full list per milestone in milestones.md.
 
 ## T3 queue
 
-Rounds 1–8 done (m16b, m16c, m17a, m17b, m20c, m20d, m20f, m20g): results and fixes
+Rounds 1–9 done (m16b, m16c, m17a, m17b, m20c, m20d, m20f, m20g, v1.1.3 public; round 9's battery item moves to round 10): results and fixes
 in milestones.md (M14–M17 and M20 entries).
 
 **M22 clone bring-up (decision 70), done 2026-11-30 on m22c:** original32
@@ -212,73 +219,47 @@ volume), write-p2, boot-sync copied the 8 U-Boot DTBs and armed the new
 DTB as a kernel-update trial, promoted; vcc_1v0 enabled; active U-Boot
 DTB still the R35S one.
 
-**Round 9 (the public v1.1.3 on original32; bench test128-m20h):**
-1. Bateria: console desligado no carregador durante a noite; ligar sem o
-   carregador: 100 % (pendente).
-2. Imagem pública nova `dist/firmware/MustardOS-R36S-port-v1.1.3.img.xz`
-   no original32 (Etcher; slot 1, test128 fora ou no slot 2): primeiro
-   boot → idioma/fuso → Instalar exFAT → reinicia sozinho e chega ao menu
-   (não volta ao first boot).
-3. No original32 depois disso: menu em pt-BR, Wi-Fi conecta, Bluetooth
-   com o fone, uma música de fundo toca no menu, Explorar conteúdo → Cave
-   Story aparece e abre.
+**M22 clone T3 of m22c, done 2026-12-01:** all 6 OK (buttons, Power
+sleep/wake, headphones, charging icon + red charger LED, off on the
+charger = only that LED as on the R35S, NES with the quit shortcut).
 
-## Last milestone: M20 — v1.1.3, upstream parity completed (P1, published 2026-11-30)
+**Round 10 (M22, sent 2026-12-01): the clone on m22e, then the public
+v1.2.0.** Volume low at night.
+1. Clone: Configuração → Configurações perigosas → Undervolt: ligar
+   (padrão CPU −50 / GPU −25). O console reinicia sozinho e volta ao
+   menu com Undervolt ligado. Explorar conteúdo → PSP → God of War e
+   Dreamcast → Power Stone 2: 5 min cada, sem travar. Depois desligar o
+   Undervolt (reinicia e volta ao menu).
+2. Clone, com a música de fundo: conectar o fone → som só no fone;
+   tirar → volta ao alto-falante (o sentido da entrada agora é aprendido
+   sozinho).
+3. Clone, sem fone: Aplicativos → Ferramentas de sistema → Diagnósticos
+   → Verificar entrada de fone → "Entrada de fone verificada"; repetir o
+   item 2.
+4. Clone: Informações → Detalhes do dispositivo → bateria 3124 mAh.
+5. Clone: Explorar conteúdo → Nintendo 64 → Mario Kart 64 e Nintendo DS
+   → New Super Mario Bros.: 1 min cada, imagem e som fluidos.
+6. Clone, slot 2: um cartão exFAT/FAT32 com algumas ROMs → aparece no
+   Explorar conteúdo (SD2) e um jogo dele abre.
+7. Imagem pública `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` num
+   cartão (Etcher) → no PC, SELECT MODEL no cartão → escolher "R36S-V12
+   2023-08-18 Variant 1 Panel 3 A (clone)" → no clone, **sem fone**:
+   reinicia uma vez sozinho, idioma/fuso → Instalar exFAT → menu.
+8. Nesse cartão no clone: botões, sticks, volume, som, Wi-Fi conecta;
+   Configurações perigosas → Undervolt aparece disponível.
+9. A mesma imagem pública gravada de novo, **sem escolher modelo**, no
+   R35S: primeiro boot → Instalar exFAT → menu; Informações → Detalhes
+   do dispositivo → 3140 mAh; fone troca como antes.
+10. (Round 9, item 1, pendente) bateria 100 % depois de uma noite
+    desligado no carregador.
 
-Goal: close every difference of upstream-gap.md "Final comparison"
-(decisions 57–66) and publish as v1.1.3. Items:
-1. Battery Capacity row order (round 4 item 4).
-2. Core Management: the 7 cores newer than upstream's build never show
-   "update" (core-upstream-sha256.txt; a rule for any bundled core whose
-   remote build is older).
-3. Updates without performance cost: RetroArch v1.22.2, the 13 cores with
-   new commits (fps smoke each; a slower one keeps its pin), language
-   pack 2026-11-27 + Hebrew/Maltese.
-4. Bluetooth on the RTL8821CU (btusb/btrtl, rtl_bt firmware, bluez,
-   upstream's bt_*.sh/S75bluetooth, `board/bluetooth=1`, A2DP through
-   PipeWire, controllers, Bluetooth Report task).
-5. armhf userland for 32-bit PortMaster ports (`/lib32` + loader,
-   gmloader-class smoke).
-6. Missing upstream scripts/binaries: swap.sh (Swapfile/Zramfile), idle.sh
-   (idle inhibit), irq.sh, fixdisk.sh, joycal.sh, RetroArch Network Wait,
-   mulookup, muxmessage, muremap, Toggle Ethernet task.
-7. Hardware-less settings visible but unavailable (HDMI, RGB/LEDs,
-   rumble, colour temperature, lid, D-pad swap…) like Wi-Fi without the
-   dongle.
-8. Direct Link: kernel FunctionFS + TUN, mulink, usb_gadget.sh, the row
-   shown (T3 with a second console).
-9. T2 of the never-tested functions (Netplay, RetroAchievements, cheats,
-   run-ahead, macros/turbo, screensavers, launch splashes, passcode,
-   kiosk, theme downloader, Community News, proxy/static IP); the rest
-   into round 5.
-10. Image, trial-root T2, the public image as v1.1.3; T3 round 5.
+## Last milestone: M20 — v1.1.3 (published 2026-11-30)
 
-Progress (2026-11-30): T3 rounds 5–9 done (battery-while-off check
-still pending: a hotfix if it fails). m20h on the bench p2 and recovery;
-the public v1.1.3 (m20h rootfs) T3 ok on original32; source zips
-redone (repository at `65345d7`), `build/release/publish-v1.1.3.sh`
-tags `65345d7`. Left: the user runs the publish script; then the public
-files are deleted (retention `v1.1.3-public`, the source zips) and M20
-closes. Next: M22 (below), then M19 (P2).
+Details and T3 rounds 5–9 in milestones.md (M20).
 
-Progress (2026-11-29): items 1–8 done to T2 on the trial roots of
-test128-m20b and m20c (details in milestones.md M20). Fixes from
-the m20a trial: btrtl drops the dongle's old firmware after a warm
-reboot (kernel 0013, btrtl.ko through `build-boot.sh extra-modules`);
-zram through sysfs (util-linux 2.40 `zramctl --reset` hot-removes
-zram0); S77muos-gadget (configfs + libcomposite + usb_f_fs: ADB up,
-Wi-Fi unaffected); the UI on all CPUs whoever starts it (a restart from
-SSH had pinned every game to CPU3). PSP God of War 15.4 swaps/s (M19
-baseline 15.3). Item 9: what needs no account or second console is
-covered by the suites; Netplay/RetroAchievements/screensavers/passcode
-go to round 5 (optional row) or wait for a second console (Direct Link,
-Netplay). Item 10: m20c written to p2 (write-p2, then t2-m20 20/21:
-all but the trial-root check); round 5 sent; after it: recovery
-promotion, the public v1.1.3 image, source zips and release notes when
-the user decides. Decision 67 (p2 may grow): not needed (~100 MB free).
+## Current milestone: M22 — rg351v clones, v1.2.0
 
-**Next: M22 — rg351v clones (decision 69; v1.2.0 if the clone works).**
-Findings (2026-11-30, host only): the clone's stock card (read-only copy,
+Decision 69. Findings (2026-11-30, host only): the clone's stock card (read-only copy,
 `build/clone/stock/`) and dArkOSen's 13 clone models (`build/clone/darkosen/`).
 All 13 use `odroidgo3-joypad` "GO-Super Gamepad" with the port's key codes
 (only GPIOs differ, in the DTB); volume is `rockchip,key` ("rk29-keypad",
@@ -309,6 +290,17 @@ Items:
    candidate after the bench T2. Clone first start: U-Boot with its DTB,
    kernel on the Panel 0 DTB (LDO1 kept on), S89 arms the model, restart.
 8. Docs: hardware-findings, procedures (models), roadmap.
+9. (2026-12-01, unattended; the user asked for fixes that hold on every
+   clone and model) Undervolt on model DTBs, refresh and battery size
+   from the booted DTB, jack polarity learned per model + Recheck
+   Headphone Jack task, a 35-DTB survey of the other clone choices,
+   heavy systems on the clone: done to T2 (milestones.md M22).
+
+Progress: items 1–9 done to T2; m22e on the clone, the public v1.2.0
+candidate built (check-public-image ok). Left: round 10 (T3 queue);
+then source zips, `publish-v1.2.0.sh` (set its commit), the user runs
+it; m22e → recovery if round 10 passes; the bench R35S onto m22e
+(write-p2 after its trial-root T2) when it is back on SSH.
 
 **M19 (P2, started 2026-11-29, paused for M20):** dArkOSen 5.10 (DavOS-5.10) built
 (`build-kernel-510.sh`), boots as a trial kernel on the bench with the

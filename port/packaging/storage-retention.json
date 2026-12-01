@@ -11,15 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m20g": {
-      "reason": "M20 T3 round 7 fixes (BT volume steps, muos-volumed PID, Danger row order)",
-      "files": [
-        "dist/firmware/test128-m20g.img.zst",
-        "dist/firmware/test128-m20g.img.zst.sha256",
-        "build/m3a/test128-m20g.p2.img",
-        "dist/firmware/test128-m20g.manifest"
-      ]
-    },
     "test128-m20h": {
       "reason": "M20 T3 round 8 fix: no content seeds during the first boot (Install exFAT/FAT32 looped)",
       "files": [
@@ -38,13 +29,25 @@
         "dist/firmware/test128-m22c.manifest"
       ]
     },
-    "test128-m22d": {
-      "reason": "M22: model undervolt (muos-dtb-uv), S95 panel refresh and battery size from the booted DTB",
+    "test128-m22e": {
+      "reason": "M22: model undervolt (muos-dtb-uv), panel refresh + battery size from the booted DTB, jack polarity learned per model, Recheck Headphone Jack task",
       "files": [
-        "dist/firmware/test128-m22d.img.zst",
-        "dist/firmware/test128-m22d.img.zst.sha256",
-        "build/m3a/test128-m22d.p2.img",
-        "dist/firmware/test128-m22d.manifest"
+        "dist/firmware/test128-m22e.img.zst",
+        "dist/firmware/test128-m22e.img.zst.sha256",
+        "build/m3a/test128-m22e.p2.img",
+        "dist/firmware/test128-m22e.manifest"
+      ]
+    },
+    "v1.2.0-public": {
+      "reason": "public v1.2.0 candidate (m22e rootfs): T3 by the user, then publish",
+      "files": [
+        "dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz",
+        "dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz.sha256",
+        "dist/firmware/MustardOS-R36S-port-v1.2.0.img.zst",
+        "dist/firmware/MustardOS-R36S-port-v1.2.0.img.zst.sha256",
+        "dist/firmware/MustardOS-R36S-port-v1.2.0.p2.img.gz",
+        "dist/firmware/MustardOS-R36S-port-v1.2.0.p2.img.sha256",
+        "dist/firmware/MustardOS-R36S-port-v1.2.0.manifest"
       ]
     }
   },
