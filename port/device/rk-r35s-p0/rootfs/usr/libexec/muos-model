@@ -18,6 +18,8 @@
 # (the PC selectors already do; this covers a hand-written model.txt).
 #
 #   muos-model status    the model main boots (default, an id, or unknown)
+#   muos-model running   the model this start runs (its boot slot's DTB;
+#                        M22: S95 accepts the port's other models by it)
 #   muos-model check     act on p1 model.txt (may reboot): M13 at the very
 #                        start (S89, MUOS_MODEL_EARLY=1: exit 10 instead of
 #                        rebooting, S89 restarts at once), again at
@@ -69,6 +71,10 @@ wanted() { # the choice in p1 model.txt (Windows editors: CR, BOM, spaces)
 }
 case ${1:-status} in
 status) current ;;
+running)
+    b=$(booted); case $b in main|previous|trial) ;; *) echo unknown; exit 0 ;; esac
+    k=$(key_of "$(record "$b" fdt)")
+    case $k in m-*) echo "${k#m-}" ;; stock|uv) echo default ;; *) echo unknown ;; esac ;;
 check)
     [ -f "$boot/model.txt" ] || { rm -f "$armed"; exit 0; }
     [ -f "$variants" ] || exit 0
@@ -108,5 +114,5 @@ promote)
     $slot promote > /dev/null
     rm -f "$armed"
     log "promoted: main = $(record main image) $(record main fdt) (model $(current))" ;;
-*) sed -n '17,19p' "$0"; exit 2 ;;
+*) sed -n '20,27p' "$0"; exit 2 ;;
 esac

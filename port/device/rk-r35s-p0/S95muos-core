@@ -69,9 +69,14 @@ audio_start() {
 }
 check_model() {
     model=$(tr '\000' '\n' < /sys/firmware/devicetree/base/model)
-    [ "$model" = 'R36S-V12 2023-08-18 Panel 0' ] || {
-        echo 'muOS core: unexpected hardware model' >&2; return 1;
-    }
+    [ "$model" = 'R36S-V12 2023-08-18 Panel 0' ] && return 0
+    # M22: a model DTB (M10 panels, clones) keeps its own model string;
+    # accept it when the boot slot runs a DTB this firmware ships
+    case $(/usr/libexec/muos-model running 2>/dev/null) in
+        ''|unknown) ;;
+        *) return 0 ;;
+    esac
+    echo "muOS core: unexpected hardware model '$model'" >&2; return 1
 }
 case "${1:-}" in
     start)
