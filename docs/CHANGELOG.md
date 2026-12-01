@@ -18,6 +18,13 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
   screen but Panel 0.
 - A model chosen on a PC for a freshly written card is applied at the
   first start (it waited for a second start).
+- **Undervolt on every model:** Configuration → Danger Settings →
+  Undervolt and its two voltage rows now work on the clones and the
+  other R36S models too (they said "Unavailable" off the R35S panel).
+- On the clones and the other models the games now pace to that
+  screen's own refresh rate (e.g. 59.97 Hz on the tested clone; the
+  R35S value, 60.00 Hz, was used everywhere), and Information → System
+  Details shows that model's battery size.
 - **LED (R35S/R36S):** the centre LED turns red when the low battery
   warning shows and blinks red at 10 % or less.
 - **Bluetooth firmware** for more Realtek adapters (untested): the

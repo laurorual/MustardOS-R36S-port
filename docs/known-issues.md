@@ -11,8 +11,7 @@ MustardOS team.
   **RTL8821CU** Wi-Fi adapter are tested (since v1.1 also a TP-Link
   RTL8822BU, 2357:0115, by the user). The other models and Wi-Fi
   chips in the README are experimental (since v1.1): untested by the
-  port. On another model the undervolt rows (Danger Settings) are
-  unavailable, the boot logo before the menu may look wrong, and the
+  port. On another model the boot logo before the menu may look wrong, and the
   battery figures come from dArkOSen's device tree for that model.
 - **Other clones (since v1.2.0):** the headphone switch follows the
   tested clone, whose jack switch reads the other way round from the

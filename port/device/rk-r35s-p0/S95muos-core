@@ -63,6 +63,25 @@ is_clone() {
         grep -q '^N: Name="rk29-keypad"$' /proc/bus/input/devices
 }
 uptime_s() { cut -d. -f1 /proc/uptime; }
+# M22: the booted DTB's native panel mode in Hz (6 decimals), from its
+# display timing: a clone or another model runs other porches than the
+# R35S Panel 0's 60.004560 (the rootfs value), and muxretro paces to it
+panel_refresh() {
+    t=$(ls -d /proc/device-tree/dsi@*/panel@0/display-timings 2>/dev/null | head -n 1)
+    [ -n "$t" ] || return 1
+    u32() { od -An -tx1 "$1" 2>/dev/null | tr -d ' \n' | cut -c1-8; }
+    want=$(u32 "$t/native-mode") || return 1
+    for n in "$t"/*/; do
+        [ "$(u32 "$n/phandle")" = "$want" ] || continue
+        set --; for p in clock-frequency hactive hfront-porch hsync-len hback-porch vactive vfront-porch vsync-len vback-porch; do
+            v=$(u32 "$n/$p"); [ -n "$v" ] || return 1; set -- "$@" $((0x$v))
+        done
+        awk -v c="$1" -v h=$(($2 + $3 + $4 + $5)) -v v=$(($6 + $7 + $8 + $9)) \
+            'BEGIN { if (h * v == 0) exit 1; r = c / (h * v); if (r < 20 || r > 240) exit 1; printf "%.6f\n", r }'
+        return
+    done
+    return 1
+}
 # One full attempt: prime, upstream start, then wait for the real target
 # node (upstream audio/ready is also set on some failure paths, and
 # WirePlumber creates the sink asynchronously after S80 start returns).
@@ -91,6 +110,13 @@ case "${1:-}" in
         [ ! -e "$state/ready" ] || exit 0
         mkdir -p "$state" /run/muos/storage /opt/muos/log
         "$vars" build
+        hz=$(panel_refresh) && [ "$hz" != "$("$vars" get device screen/refresh)" ] &&
+            "$vars" set device screen/refresh "$hz" || :
+        # M22: the design capacity System Details shows (the R35S 3140 mAh
+        # in the rootfs; the booted DTB's battery node, e.g. a clone's 3124)
+        mah=$(($(cat /sys/class/power_supply/battery/charge_full_design 2>/dev/null || echo 0) / 1000))
+        [ "$mah" -lt 1000 ] || [ "$mah" = "$("$vars" get device battery/size)" ] ||
+            "$vars" set device battery/size "$mah" || :
         # M22: the clones' jack switch reads the other way round (their stock
         # DTB: hp-det-gpio active high), muos-headphone flips it
         if is_clone; then echo 1 > /opt/muos/device/config/audio/jack_inverted; fi

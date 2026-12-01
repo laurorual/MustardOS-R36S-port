@@ -346,6 +346,11 @@ By hand (development):
   `muos-frontend` promotes it after 20 s of menu (`muos-undervolt
   promote`) and `sync` sets the row from the booted DTB. A card from an
   older image needs `dtb-variants.txt` on p1 (both DTBs already there).
+  M22: on a model DTB (`m-<id>`) `arm` makes the undervolted copy on the
+  device (`muos-dtb-uv`, the make-dtb-uv.sh rule; the image build checks
+  both give the same bytes) and records it in p1 `dtb-uv-models.txt`
+  (`panel0-<sha12>.dtb=BASE CPU GPU`); muos-model and muos-boot-sync read
+  it (a kernel update re-makes the copy from the shipped model DTB).
 - Models (M10, decision 43): `models.txt` pins dArkOSen DTBs;
   `make-dtb-model.sh OUT` adds the port's deltas (mmc aliases, no GPU
   600 MHz OPP; `dts-delta.py` proves nothing else changed); the image

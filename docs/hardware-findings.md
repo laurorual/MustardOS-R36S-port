@@ -814,6 +814,20 @@ The open problems behind each "partial" are in STATUS.
     refused all non-Panel-0 models (no muinput, no audio) until
     `muos-model running` (M22).
   - Battery 3124 mAh design, 4.03 V at 78 %; 640x480p60; 895 MB RAM.
+  - *CPU bin (2026-12-01):* bin 0, leakage 12, pvtm-volt-sel 1 (the bench
+    R35S: leakage 19, sel 2), so the clone runs the L1 column: vdd_arm
+    1125/1275/1300/1350 mV at 1008/1200/1248/1296 MHz. The clone models
+    carry the same OPP tables as the Panel 0 DTB (cpu0-opp-table with
+    L0–L3 bins, gpu-opp-table). Undervolt −50/−25 (`muos-dtb-uv` copy of
+    the model DTB) read exactly the table −50 mV at every step (no
+    irdrop offset seen at this bin).
+  - *Slot 2 regulators:* slot 2 (dwmmc ff380000) takes vqmmc from LDO7
+    (1.8–3.3 V, init 3.0 V, fed by a 3.0 V rail): "regulator.14: Failed to
+    increase supply voltage" at every card-detect poll is the 3.3 V
+    request failing, the same in the stock DTB. 3.0 V signalling is within
+    SD spec; untested with a card (T3).
+  - *Off on the charger:* only the charger LED (red); no charge screen, as
+    on the R35S (the port's U-Boot has no `DM_CHARGE_DISPLAY`).
 - **Counter past the FCC after charging while off (2026-11-30, kernel
   patch 0014):** a night on the charger, console off: stored 2256 mAh,
   counter 4066 at boot (FCC 2434), OCV 4161 mV. The halt path took the
