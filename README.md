@@ -37,7 +37,7 @@ Tested on the port's own devices:
 | | |
 |---|---|
 | Consoles | R35S/R36S **Panel 0** (default); R36S clone **R36S-V12 2023-08-18 Variant 1 Panel 3 A** |
-| System | MustardOS menu, themes, languages, sleep, battery, charging, headphones, volume and brightness, colour temperature, undervolt, online update |
+| System | MustardOS menu, themes, languages, sleep, battery, charging, headphones, volume and brightness, colour temperature, centre LED settings, undervolt, online update |
 | Games | About 30 libretro cores (NES to PlayStation, arcade, DOS, ScummVM) and standalone emulators for PSP, NDS, N64, Dreamcast and Saturn; PortMaster; PICO-8 (Picante8, or your own official PICO-8) |
 | Storage | Card in slot 1 (system and games); a second card in slot 2 for games |
 | Wi-Fi | USB adapters with **Realtek RTL8821CU** or **RTL8822BU** (the R36S has no internal Wi-Fi) |
