@@ -25,8 +25,12 @@ test device:
   v1.1.3) through the RTL8821CU dongle's own Bluetooth.
 - Slot 1 (the card slot the system boots from). An optional second card
   in slot 2 can hold ROMs.
+- **Since v1.2.0, one R36S clone:** the "R36S-V12 2023-08-18 Variant 1
+  Panel 3 A" model (a clone whose stock DTB is a generic Rockchip "evb
+  lpddr3 v12" one, 3124 mAh battery): buttons, both sticks, speaker,
+  headphones switch, battery, LED and Wi-Fi tested.
 
-**Experimental since v1.1 (untested by the port; feedback welcome):**
+**Experimental (untested by the port; feedback welcome):**
 
 - **Other R36S models** with the same 640x480 screen and buttons, from
   dArkOSen's device trees: HL-R36H-V20 2024-05-18, HL-R36H-V21 2024-11-18,
@@ -37,6 +41,13 @@ test device:
   2604, R36S-V22 2024-12-18 2534, R36S-V22 2024-12-18 2535, R36S-V22
   2024-12-18 2545, R36S-V22 2024-12-18 2548, R36S-V22 2024-12-18, R36S-V30
   2025-18-11 2603, R36S-Y02 2024-12-18, R36XX-V21 2024-12-18, RK3326-D3.
+- **R36S clones** (since v1.2.0; the "rg351v" board, their names end in
+  "(clone)" in the selector), from dArkOSen's clone device trees:
+  G80CA-MB V1.2-20250422 Panel 8 and Panel 9, G80CA-MB V1.2-20250423
+  Panel 8 and Panel 9, G80CA-MB V1.3-20251212 Panel 8, G80C-MB
+  V1.1-20250319 Panel 8 and Panel 9, R36S-V12 2023-08-18 Variant 1 Panel
+  8 A, Variant 2 Panel 1, Variant 2 Panel 1 A, Variant 3 Panel 3, Variant
+  3 Panel A (and the tested Variant 1 Panel 3 A above).
 
 - **Other USB Wi-Fi dongles** with these chips (the drivers come with the
   system): Realtek RTL8188EU/ETV, RTL8188FTV, RTL8188CUS/RTL8192CU,
@@ -50,12 +61,12 @@ Linux, open a terminal there and type `sh select-model.sh`.
 How to change DTB manually: create `model.txt` there with the id
 of your model (the first word of its line in `models.txt`).
 
-Then start the console: it restarts once by itself to apply it. If the screen then stays black or wrong, run the
+Then start the console: it restarts once by itself to apply it (about a minute on a clone, the screen may stay black until the restart: don't press any button). If the screen then stays black or wrong, run the
 selector again and pick another model or the default (a start that
 freezes before the menu goes back to the previous model by itself: hold
 Power to turn it off, then on again).
 
-Not working yet: the G80C/G80CA and other "clone" boards, the Y3506 ("soysauce") boards, the R50S and the 720/1024
+Not working yet: the Y3506 ("soysauce") boards, the R50S and the 720/1024
 screens.
 
 The port can't test these on real hardware, so **any feedback is
@@ -173,11 +184,19 @@ testes do port: **R35S com Panel 0** (modelo "R36S-V12 2023-08-18 Panel
 0", o padrão; R36S com a mesma placa e tela funcionam igual) e adaptador
 USB com chip **Realtek RTL8821CU** (desde a v1.1 também um TP-Link com
 **Realtek RTL8822BU**, USB ID 2357:0115, 5 GHz a 867 Mb/s); Bluetooth
-(desde a v1.1.3) pelo próprio adaptador RTL8821CU.
+(desde a v1.1.3) pelo próprio adaptador RTL8821CU. **Desde a v1.2.0, um
+clone do R36S:** o modelo "R36S-V12 2023-08-18 Variant 1 Panel 3 A" (um
+clone cujo DTB de fábrica é um genérico Rockchip "evb lpddr3 v12",
+bateria de 3124 mAh): botões, os dois analógicos, alto-falante, troca
+para o fone de ouvido, bateria, LED e Wi-Fi testados.
 
-**Experimental desde a v1.1 (não testado pelo port; retorno bem-vindo):**
-outros modelos do R36S com a mesma tela 640x480 e botões, dos device
-trees do dArkOSen (lista acima, em inglês).
+**Experimental (não testado pelo port; retorno bem-vindo):** outros
+modelos do R36S com a mesma tela 640x480 e botões, dos device trees do
+dArkOSen, e desde a v1.2.0 os demais clones do R36S (placa "rg351v",
+com "(clone)" no nome no seletor): listas acima, em inglês. Também
+outros adaptadores Wi-Fi USB com os chips da lista acima (Realtek
+RTL8188EU/FTV, RTL8192CU, RTL8723BU, RTL8812AU, RTL8822BU e outros;
+MediaTek MT7601U; Ralink RT5370 e outros).
 
 Escolha o seu DTB num PC: abra a partição de boot do cartão e rode `select-model.bat` (Windows),
 `select-model.command` (macOS) ou, no Linux, abra um terminal nela e
@@ -185,16 +204,13 @@ digite `sh select-model.sh`.
 Como mudar o DTB manualmente: crie nela um `model.txt` com o id do seu modelo (a primeira
 palavra da linha dele em `models.txt`).
 
-Depois ligue o console, que reinicia uma vez sozinho para aplicar. Se a tela ficar
+Depois ligue o console, que reinicia uma vez sozinho para aplicar (num clone leva cerca de um minuto e a tela pode ficar preta até reiniciar: não aperte nenhum botão). Se a tela ficar
 preta ou errada, rode o seletor de novo e escolha outro modelo ou o
 padrão (um início que trava antes do menu volta sozinho ao modelo
 anterior: segure Power para desligar e ligue de novo).
 
-Ainda não funciona: placas "clone" G80C/G80CA e
-outras, placas Y3506 ("soysauce"), R50S e telas 720/1024. Também outros
-adaptadores Wi-Fi USB com os chips da lista acima (Realtek RTL8188EU/FTV,
-RTL8192CU, RTL8723BU, RTL8812AU, RTL8822BU e outros; MediaTek MT7601U;
-Ralink RT5370 e outros). O port não tem como testá-los em hardware real,
+Ainda não funciona: placas Y3506 ("soysauce"), R50S e telas 720/1024.
+O port não tem como testar os modelos e adaptadores experimentais em hardware real,
 então **qualquer retorno é bem-vindo**: abra uma
 [issue](https://github.com/laurorual/MustardOS-R36S-port/issues) com o
 seu modelo ou adaptador (o chip ou o ID USB) e se funcionou.

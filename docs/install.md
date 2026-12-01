@@ -9,9 +9,11 @@ Português (Brasil): [install.pt-BR.md](install.pt-BR.md).
 ## What you need
 
 - An R36S or R35S with the **Panel 0** screen (board R36S V12, device tree
-  "R36S-V12 2023-08-18 Panel 0"). That is the only tested unit. Other
-  panels and clones may show a black or garbled screen: nothing breaks,
-  just put your old card back.
+  "R36S-V12 2023-08-18 Panel 0"), the default, or since v1.2.0 the R36S
+  clone "R36S-V12 2023-08-18 Variant 1 Panel 3 A": the tested units.
+  Other panels and clones are experimental (choose them as below) and
+  may show a black or garbled screen: nothing breaks, just put your old
+  card back.
 - A microSD card of 8 GB or more (a good brand; the card in slot 1 holds
   the system and your saves).
 - A PC with a card reader and balenaEtcher, Rufus or Raspberry Pi Imager.
@@ -34,6 +36,18 @@ Keep your original card: writing this image erases the card you use.
    (sdX = the card; check with `lsblk`).
 3. Windows may offer to "format" the card afterwards: say **no** (its
    partitions are Linux partitions).
+
+## Another model or a clone
+
+Skip this for the R35S/R36S Panel 0. Otherwise, before the first start,
+choose your model on the PC: open the card's small boot partition
+(MUOSDIAG) and run `select-model.bat` (Windows), `select-model.command`
+(macOS) or, on Linux, `sh select-model.sh` in a terminal there; type the
+number of your model (clones end in "(clone)"). If you don't know your
+model, the [dArkOSen](https://github.com/djparentx/dArkOSen-R36S) DTB
+guides help identify it. At the first start the console restarts once by
+itself to apply the model; on a clone that takes about a minute and the
+screen may stay black until the restart: don't press any button.
 
 ## First start
 

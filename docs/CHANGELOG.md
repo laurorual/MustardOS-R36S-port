@@ -3,6 +3,26 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
+## v1.2.0 (unreleased)
+
+- **R36S clones:** the 13 clone models of dArkOSen (the "rg351v" board:
+  G80C-MB, G80CA-MB and the R36S-V12 "Variant" ones) can be chosen in
+  the model selector (names ending in "(clone)"). Tested on one clone,
+  "R36S-V12 2023-08-18 Variant 1 Panel 3 A": buttons, both sticks,
+  volume keys, speaker, headphone switch, battery and LED work. Each
+  clone model also brings the boot loader's screen settings for its
+  panel. At the first start a clone restarts once by itself (about a
+  minute, the screen may stay black: don't press any button).
+- Other R36S models chosen in the selector (since v1.1) now get the
+  controller and the sound: the system refused to start them on any
+  screen but Panel 0.
+- A model chosen on a PC for a freshly written card is applied at the
+  first start (it waited for a second start).
+- **LED:** the centre LED turns red when the low battery warning shows
+  and blinks red at 10 % or less.
+- THIRD-PARTY.txt lists the cores' current commits (v1.1.3 still listed
+  the previous ones).
+
 ## v1.1.3 (2026-11-30)
 
 What MustardOS 2606.0 has and the port lacked (upstream parity):

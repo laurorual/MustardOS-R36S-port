@@ -9,9 +9,11 @@ English: [install.md](install.md).
 ## O que você precisa
 
 - Um R36S ou R35S com a tela **Panel 0** (placa R36S V12, device tree
-  "R36S-V12 2023-08-18 Panel 0"). É o único aparelho testado. Outras
-  telas e clones podem mostrar tela preta ou imagem embaralhada: nada
-  estraga, basta voltar o cartão antigo.
+  "R36S-V12 2023-08-18 Panel 0"), o padrão, ou desde a v1.2.0 o clone do
+  R36S "R36S-V12 2023-08-18 Variant 1 Panel 3 A": os aparelhos testados.
+  Outras telas e clones são experimentais (escolha-os como abaixo) e
+  podem mostrar tela preta ou imagem embaralhada: nada estraga, basta
+  voltar o cartão antigo.
 - Um cartão microSD de 8 GB ou mais (de boa marca; o cartão do slot 1
   guarda o sistema e os seus saves).
 - Um PC com leitor de cartão e balenaEtcher, Rufus ou Raspberry Pi Imager.
@@ -34,6 +36,19 @@ Guarde o seu cartão original: gravar esta imagem apaga o cartão usado.
    (sdX = o cartão; confira com `lsblk`).
 3. Se o Windows oferecer "formatar" o cartão depois, responda **não**
    (as partições são do Linux).
+
+## Outro modelo ou um clone
+
+Pule esta parte no R35S/R36S Panel 0. Nos outros, antes da primeira
+inicialização, escolha o modelo no PC: abra a partição pequena de boot
+do cartão (MUOSDIAG) e rode `select-model.bat` (Windows),
+`select-model.command` (macOS) ou, no Linux, `sh select-model.sh` num
+terminal nela; digite o número do seu modelo (os clones terminam em
+"(clone)"). Se não souber o seu modelo, os guias de DTB do
+[dArkOSen](https://github.com/djparentx/dArkOSen-R36S) ajudam a
+identificá-lo. Na primeira inicialização o console reinicia uma vez
+sozinho para aplicar o modelo; num clone isso leva cerca de um minuto e
+a tela pode ficar preta até reiniciar: não aperte nenhum botão.
 
 ## Primeira inicialização
 
