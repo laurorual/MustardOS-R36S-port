@@ -28,12 +28,12 @@ built. Next: the user's M22 T3 round (below), then publish v1.2.0
   (`panel0-655205641a79`, undervolt off after its T2), jack polarity
   learned (=1); trial guard installed (`MUOS/init/zz-trial-guard.sh`,
   user_init 1). p3: T2 ROMs N64 (MK64, DK64), NDS (NSMB), PSP (God of
-  War), DC (Power Stone 2). Volume 10. **Lost at 04:52 UTC 2026-12-01**
-  in a colour-temperature test (an in-game sleep whose Power press ran
-  synchronously over SSH, unlike t2-sleep-cycle's `nohup &`): asleep or
-  powered off; p2 is the verified m22e plus hand-deployed colour files
-  (`/usr/bin/muos-colour`, S99, S08sunrise; harmless: neutral default).
-  The user powers it on; then `device.sh find`.
+  War), DC (Power Stone 2). Volume 10. Dropped off SSH at 04:52 UTC
+  2026-12-01 in a colour-temperature test (an in-game sleep whose Power
+  press ran synchronously over SSH); back on SSH later that day. The
+  hand-deployed colour files (`/usr/bin/muos-colour`, S99, S08sunrise)
+  were removed 2026-12-01 13:53 (S99 from the m22e p2): p2 = pure m22e,
+  rebooted to the menu, ready for round 10.
 - **Bench (2026-11-30, M22):** **test128 in slot 1**, p2 =
   `test128-m22c` (trial-root T2 ok; written by write-p2 2026-11-30;
   p2-previous = m20h in `MUOS/trial`; main DTB `panel0-fe60c4625ecc`
