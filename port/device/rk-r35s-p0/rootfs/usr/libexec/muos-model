@@ -10,8 +10,8 @@
 # trial that keeps the menu up for 20 s becomes main (promote). A trial
 # that never gets there falls back to the old main by itself; the next
 # start renames model.txt to model.txt.failed (no retry loop). Without
-# model.txt nothing changes. On a model DTB the undervolt rows say
-# unavailable (muos-undervolt), and muos-boot-sync keeps the model across
+# model.txt nothing changes. On a model DTB the undervolt rows make its
+# undervolted copy (muos-undervolt, M22), and muos-boot-sync keeps the model across
 # kernel updates (its m-<id> key). M22: p1 models.txt's third column names
 # the model's U-Boot control DTB (uboot-<sha12>.dtb, the clones' own);
 # check copies it over rk3326-muos-r35s-panel0-uboot.dtb when they differ
@@ -38,8 +38,12 @@ record() { # SLOT FIELD
     $tool decode "$tmp/rec" 2>/dev/null | sed -n "s/^$2=//p"
 }
 variant() { sed -n "s/^$1=//p" "$variants" 2>/dev/null | head -n 1; }
+base_of() { # FDT: a model's undervolted copy (muos-undervolt, M22) -> the model DTB
+    b=$(sed -n "s/^$1=\([^ ]*\) .*/\1/p" "$boot/dtb-uv-models.txt" 2>/dev/null | head -n 1)
+    echo "${b:-$1}"
+}
 key_of() { # FDT: m-<id>, stock, uv (any undervolt DTB) or unknown
-    k=$(sed -n "s/^\([a-z0-9-]*\)=$1\$/\1/p" "$variants" 2>/dev/null | head -n 1)
+    k=$(sed -n "s/^\([a-z0-9-]*\)=$(base_of "$1")\$/\1/p" "$variants" 2>/dev/null | head -n 1)
     case $k in m-*|stock) echo "$k" ;; uv-*|undervolt) echo uv ;; *) echo unknown ;; esac
 }
 current() { # the model main boots
@@ -91,8 +95,9 @@ check)
     else
         dtb=$(variant "m-$want")
         [ -n "$dtb" ] || { log "model $want: not in this firmware (model.txt.unknown)"; retire unknown; exit 0; }
-        # by file: two models may share one DTB
-        [ "$dtb" != "$(record main fdt)" ] || { rm -f "$armed"; exit 0; }
+        # by file: two models may share one DTB (M22: or main boots its
+        # undervolted copy)
+        [ "$dtb" != "$(base_of "$(record main fdt)")" ] || { rm -f "$armed"; exit 0; }
     fi
     # an armed switch that came back here: its trial did not reach the menu
     if [ -f "$armed" ] && [ "$(cat "$armed")" = "$want" ]; then

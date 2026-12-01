@@ -60,8 +60,21 @@ target() { # "IMAGE FDT" the shipped files that main should boot
     # while an armed update has already replaced dtb-variants.txt
     cur=$boot/dtb-variants.txt; [ ! -f "$cur.previous" ] || cur=$cur.previous
     img=$(cd "$src" && ls Image-* 2>/dev/null | head -n 1)
-    fdt=$(file_of "$(key_of "$(record main fdt)" "$cur")" "$v")
+    # M22: main may boot a model's undervolted copy (muos-undervolt: p1
+    # dtb-uv-models.txt "FILE=BASE CPU GPU"): follow its model, and make
+    # the same undervolt of the shipped model DTB ($tmp/uv.dtb, not in $src)
+    mfdt=$(record main fdt); rm -f "$tmp/uv.dtb" "$tmp/uv.base"
+    m=$(sed -n "s/^$mfdt=//p" $boot/dtb-uv-models.txt 2>/dev/null | head -n 1)
+    b=$mfdt; [ -z "$m" ] || b=${m%% *}
+    k=$(key_of "$b" "$cur")
+    fdt=$(file_of "$k" "$v")
     [ -n "$fdt" ] || fdt=$(file_of stock "$v")
+    case $k in m-*)
+        # shellcheck disable=SC2086 # BASE CPU GPU
+        if [ -n "$m" ] && set -- $m && /usr/libexec/muos-dtb-uv "$src/$fdt" "$tmp/uv.dtb" "$2" "$3" > /dev/null 2>&1; then
+            echo "$fdt $2 $3" > "$tmp/uv.base"; fdt=panel0-$(sha256sum "$tmp/uv.dtb" | cut -c1-12).dtb
+        fi ;;
+    esac
     echo "$img $fdt"
 }
 case ${1:-status} in
@@ -129,8 +142,13 @@ arm)
     for f in "$src"/panel0-*.dtb; do put "$f" "${f##*/}"; done
     [ -f "$boot/dtb-variants.txt.previous" ] || cp "$boot/dtb-variants.txt" "$boot/dtb-variants.txt.previous" 2>/dev/null || :
     put "$src/dtb-variants.txt" dtb-variants.txt
+    dsrc=$src/$2
+    if [ ! -f "$dsrc" ] && [ -f "$tmp/uv.base" ]; then # M22: a model's undervolted copy
+        dsrc=$tmp/uv.dtb u=$boot/dtb-uv-models.txt
+        { grep -v "^$2=" "$u" 2>/dev/null; echo "$2=$(cat "$tmp/uv.base")"; } > "$u.tmp" && mv -f "$u.tmp" "$u"
+    fi
     p1_ro
-    $slot install-trial "$src/$1" "$src/$2" $label > /dev/null || { log "arming $want failed"; exit 1; }
+    $slot install-trial "$src/$1" "$dsrc" $label > /dev/null || { log "arming $want failed"; exit 1; }
     printf '%s\n%s\n' "$want" $((n + 1)) > "$st/boot-armed"; sync
     log "kernel update armed (try $((n + 1))): $want, tried on the next start" ;;
 promote)

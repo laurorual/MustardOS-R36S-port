@@ -163,6 +163,10 @@ cp "$kimg" "$bf/$kin"; cp "$kdtb" "$bf/$kdn"
 printf 'stock=%s\n' "$kdn" > "$bf/dtb-variants.txt"
 for c in 25 50 75 100; do for g in 0 25 50 75; do
     "$repo/port/scripts/make-dtb-uv.sh" "$kdtb" "$work/uv.dtb" $c $g > /dev/null
+    # M22: the device's own generator (model DTBs) must give the same bytes
+    python3 -I "$repo/port/device/rk-r35s-p0/rootfs/usr/libexec/muos-dtb-uv" "$kdtb" "$work/uv-dev.dtb" $c $g > /dev/null
+    cmp -s "$work/uv.dtb" "$work/uv-dev.dtb" || { echo "muos-dtb-uv differs from make-dtb-uv ($c/$g)" >&2; exit 1; }
+    rm -f "$work/uv-dev.dtb"
     n=panel0-$(sha "$work/uv.dtb" | cut -c1-12).dtb
     mv "$work/uv.dtb" "$bf/$n"
     echo "uv-$c-$g=$n" >> "$bf/dtb-variants.txt"

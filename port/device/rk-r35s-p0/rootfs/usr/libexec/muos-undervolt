@@ -7,6 +7,10 @@
 # steps, danger/uv_cpu + uv_gpu, default 50/25); the choice is the DTB of the
 # main boot record, switched through a one-shot trial boot: a start that
 # freezes before the menu falls back to the old main on the next start.
+# M22: a model DTB (a clone, an M10 panel; dtb-variants.txt m-<id>) gets the
+# same rows: arm makes its undervolted copy on the device (muos-dtb-uv, the
+# make-dtb-uv.sh rule) and p1 dtb-uv-models.txt records it as
+# "panel0-<sha12>.dtb=BASE CPU_MV GPU_MV" (BASE: the model's own DTB).
 #
 #   muos-undervolt status    on CPU_MV GPU_MV | off | unavailable
 #   muos-undervolt sync      frontend start: danger/undervolt := the booted
@@ -18,12 +22,15 @@
 #                            menu: make it main (muos-boot-slot promote)
 set -eu
 variants=/boot/dtb-variants.txt cfgd=/opt/muos/config/danger
+local=/boot/dtb-uv-models.txt gen=/usr/libexec/muos-dtb-uv
 slot=/usr/libexec/muos-boot-slot tool=/usr/libexec/muos-bootrec
 disk=$(/usr/libexec/muos-boot-disk)
 tmp=/run/muos-undervolt; mkdir -p "$tmp"
 log() { echo "muos-undervolt: $*"; }
 put() { [ "$(cat "$cfgd/$1" 2>/dev/null)" = "$2" ] || { echo "$2" > "$cfgd/$1"; log "danger/$1 -> $2"; }; }
 variant() { sed -n "s/^$1=//p" "$variants" 2>/dev/null; }
+is_model() { grep -q "^m-[a-z0-9-]*=$1\$" "$variants" 2>/dev/null; }
+uvmodel() { sed -n "s/^$1=//p" "$local" 2>/dev/null | head -n 1; } # BASE CPU GPU
 booted() { sed -n 's/.*muos_slot=\([a-z]*\).*/\1/p' /proc/cmdline; }
 record() { # SLOT FIELD: a field of a boot record
     case $1 in main) s=32 ;; previous) s=33 ;; trial) s=34 ;; *) return 1 ;; esac
@@ -37,6 +44,10 @@ state() { # the booted slot's DTB: off, on CPU_MV GPU_MV, or unavailable
     stock=$(variant stock)
     if [ -z "$fdt" ] || [ -z "$stock" ]; then echo unavailable; return; fi
     [ "$fdt" = "$stock" ] && { echo off; return; }
+    # M22: a model DTB and its undervolted copies
+    is_model "$fdt" && { echo off; return; }
+    m=$(uvmodel "$fdt")
+    if [ -n "$m" ] && is_model "${m%% *}"; then echo "on ${m#* }"; return; fi
     # uv-CPU-GPU=NAME lines (M9b: every combination); undervolt= the m9a default
     v=$(sed -n "s/^uv-\([0-9]*\)-\([0-9]*\)=$fdt\$/\1 \2/p" "$variants" | head -n 1)
     [ -n "$v" ] || { [ "$fdt" = "$(variant undervolt)" ] && v='50 25'; }
@@ -59,13 +70,33 @@ arm)
     rm -f /run/muos-undervolt.armed
     [ "$(state)" != unavailable ] || { log 'no known DTB variant booted'; exit 1; }
     c=$(cat "$cfgd/uv_cpu" 2>/dev/null || echo 50) g=$(cat "$cfgd/uv_gpu" 2>/dev/null || echo 25)
+    case $c$g in *[!0-9]*) log "bad voltages CPU '$c' GPU '$g'"; exit 1 ;; esac
+    fdt=$(cat "$tmp/booted-fdt") image=$(record "$(booted)" image)
+    base=; if is_model "$fdt"; then base=$fdt; else base=$(uvmodel "$fdt" | cut -d' ' -f1); fi
+    if [ -n "$base" ]; then # M22: a model DTB
+        [ -f "/boot/$base" ] || { log "missing on p1: $base"; exit 1; }
+        if [ "$(cat "$cfgd/undervolt" 2>/dev/null)" = 1 ]; then
+            $gen "/boot/$base" "$tmp/uv.dtb" "$c" "$g" > /dev/null || { log "no undervolt DTB for $base"; exit 1; }
+            n=panel0-$(sha256sum "$tmp/uv.dtb" | cut -c1-12).dtb dtb=$tmp/uv.dtb label=undervolt-on
+            if [ "$(uvmodel "$n")" != "$base $c $g" ]; then
+                mount -o remount,rw /boot
+                { grep -v "^$n=" "$local" 2>/dev/null; echo "$n=$base $c $g"; } > "$local.tmp" && mv -f "$local.tmp" "$local"
+                sync; mount -o remount,ro /boot
+            fi
+        else
+            dtb=/boot/$base label=undervolt-off
+        fi
+        { [ -f "/boot/$image" ] && [ -f "$dtb" ]; } || { log "missing on p1: $image or $dtb"; exit 1; }
+        $slot install-trial "/boot/$image" "$dtb" "$label"
+        : > /run/muos-undervolt.armed; log "armed $label CPU -$c GPU -$g mV ($image + model $base)"
+        exit 0
+    fi
     case $(cat "$cfgd/undervolt" 2>/dev/null) in
     1) dtb=$(variant "uv-$c-$g") label=undervolt-on
        [ -n "$dtb" ] || { [ "$c-$g" = 50-25 ] && dtb=$(variant undervolt); } ;;
     *) dtb=$(variant stock) label=undervolt-off ;;
     esac
     [ -n "$dtb" ] || { log "no DTB for CPU -$c GPU -$g mV"; exit 1; }
-    image=$(record "$(booted)" image)
     { [ -f "/boot/$image" ] && [ -f "/boot/$dtb" ]; } || { log "missing on p1: $image or $dtb"; exit 1; }
     $slot install-trial "/boot/$image" "/boot/$dtb" "$label"
     : > /run/muos-undervolt.armed; log "armed $label CPU -$c GPU -$g mV ($image + $dtb)" ;;
@@ -74,5 +105,5 @@ promote)
     case $(record trial label) in undervolt-on|undervolt-off) ;; *) exit 0 ;; esac
     [ "$(record trial state)" = trial-consumed ] || exit 0
     $slot promote && log "promoted $(record main label)" ;;
-*) sed -n '10,18p' "$0"; exit 2 ;;
+*) sed -n '15,23p' "$0"; exit 2 ;;
 esac
