@@ -13,7 +13,10 @@
 # M22: the clone models (dArkOSen's clone/ folders, rg351v board) also pin
 # their U-Boot control DTB, a line "ID@uboot SHA256 PATH" below the model's
 # own (every clone/ model needs one; copied unchanged). Their names end in
-# " (clone)".
+# " (clone)". Their RK817 codec loses use-ext-amplifier (3 of 13 set it):
+# the port's SPK_HP path then drives the class-D speaker output and the
+# HP/line output that an external amp takes, so both wirings play (a
+# Variant 1 Panel 3 A whose stock DTB has no such flag was silent with it).
 #   make-dtb-model.sh OUTDIR   writes OUTDIR/ID.dtb, its source OUTDIR/ID.dts
 #                              and OUTDIR/ID.dts.diff (dts-delta.py lines),
 #                              OUTDIR/ID.uboot.dtb for a clone model,
@@ -72,6 +75,11 @@ for in in *.in.dtb; do
         d=$(cat "$id.delta"); np=${d%%=*}
         fdtput -t u "$o" "${np%:*}" "${np##*:}" "${d#*=}"
     fi
+    # M22: clones drop use-ext-amplifier (see the header)
+    c=/i2c@ff180000/pmic@20/codec
+    if [ -f "$id.uboot" ] && fdtget "$o" $c use-ext-amplifier > /dev/null 2>&1; then
+        fdtput -d "$o" $c use-ext-amplifier
+    fi
     dtc -q -I dtb -O dts -o "$id.in.dts" "$in"; dtc -q -I dtb -O dts -o "$id.dts" "$o"
 done'
 # Only the aliases and the removed OPP (its node and a __symbols__ entry
@@ -85,7 +93,7 @@ while IFS=$'\t' read -r id name; do
         extra="^prop ${np%:*} ${np##*:}: <0x[0-9a-f]+> => <$(printf '0x%x' "${dl#*=}")>\$"
         grep -qE "$extra" "$d" || { echo "make-dtb-model: $id: delta $dl not applied" >&2; exit 1; }
     fi
-    bad=$(grep -vE -e "$extra" -e '^prop /aliases mmc0: <none> => "/dwmmc@ff370000"$|^prop /aliases mmc1: <none> => "/dwmmc@ff380000"$|^-node /gpu-opp-table/opp-600000000$|^prop /__symbols__ [a-z0-9_]+: "/gpu-opp-table/opp-600000000" => <none>$' "$d" || :)
+    bad=$(grep -vE -e "$extra" -e '^prop /i2c@ff180000/pmic@20/codec use-ext-amplifier: .* => <none>$' -e '^prop /aliases mmc0: <none> => "/dwmmc@ff370000"$|^prop /aliases mmc1: <none> => "/dwmmc@ff380000"$|^-node /gpu-opp-table/opp-600000000$|^prop /__symbols__ [a-z0-9_]+: "/gpu-opp-table/opp-600000000" => <none>$' "$d" || :)
     [ -z "$bad" ] || { echo "make-dtb-model: $id: unexpected DTB diff:" >&2; echo "$bad" | head >&2; exit 1; }
     # added, or already the same (the clone DTBs carry them)
     [ "$(grep -c '^prop /aliases mmc[01]: ' "$d")" = 2 ] || {
