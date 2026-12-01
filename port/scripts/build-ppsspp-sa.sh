@@ -22,9 +22,12 @@ export LC_ALL=C
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 # VARIANT 2021 (M8 T3 3, the user: test dArkOSen's other PSP emulator):
 # dArkOS's "standalone-2021", tag v1.12.3 + its ppsspp-2021 patches
-# (port/patches/ppsspp-2021: 001-006, 008, 009; 010 is the port's: the
+# (port/patches/ppsspp-2021: 001-005, 008, 009; 010 is the port's: the
 # emulated RAM through shm_open, v1.12 left a 151 MB file in / per start),
-# same flags.
+# same flags. dArkOS's 006 (fix-fmv-stutter: SetupStreams skipped, the
+# old "reads too much" path) is left out: with the bundled FFmpeg it grew
+# the process ~15 MB/s during God of War's opening video until the OOM
+# killer ended it (M22 round 11); without it RSS stays ~210 MB.
 variant=${2:-}
 row=ppsspp name=ppsspp patches=ppsspp
 xc='' xcxx='' xld=''

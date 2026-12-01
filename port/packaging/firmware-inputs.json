@@ -15228,7 +15228,7 @@
    "path": "/opt/muos/share/emulator/ppsspp-2021/PPSSPPSDL",
    "type": "file",
    "mode": "755",
-   "sha256": "40d2bec7720748a4139d11c50fdcf0f84564cc9b33465bee962eb3033724f511",
+   "sha256": "5c382d5f60d19385d813153068b772400745110d821e86e0a22d454a3c4803f0",
    "origin": "build/m8/ppsspp-2021/tree/opt/muos/share/emulator/ppsspp-2021/PPSSPPSDL"
   },
   {

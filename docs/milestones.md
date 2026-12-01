@@ -71,6 +71,13 @@ possible, not only the tested unit):
   start/quit ×4: no file, root free unchanged; one unexplained clean
   reboot at a quit, not repeated), write-p2; slot 2 pull-up and mount
   after reboots; public v1.2.0 rebuilt.
+- Round 11 (m22g): slot-2 hotplug, Device Details, colour −10…10 OK. God
+  of War closed in a new game's opening (undervolt on): OOM kill, PPSSPP
+  2021 RSS +15.7 MB/s from the opening video (dArkOS patch 006 forces
+  FFmpeg's fallback stream setup; v1.20 and 2021 without 006 stay at
+  ~210–270 MB). m22h drops 006: trial root on the clone (t2-m20 22/22,
+  headphone, new game to the first fight), write-p2; public v1.2.0
+  rebuilt.
 
 ## M20 — v1.1.3: upstream parity completed (2026-11-29/30)
 

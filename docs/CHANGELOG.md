@@ -43,7 +43,8 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
   PSP default) left a copy of the game's memory on the system partition
   at every start; after a few games the partition was full and PSP games
   crashed or no longer started. It now keeps that memory in RAM, and the
-  update clears the old copies.
+  update clears the old copies. God of War's opening video no longer
+  closes the game (the emulator's video playback used up all memory).
 - **Slot 2 on the clones:** a card put in while the console is on is
   seen (the clones' card-detect pin had no pull-up, so an empty slot
   read as "card present" and an inserted card was never noticed).
