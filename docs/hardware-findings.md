@@ -32,7 +32,7 @@ The open problems behind each "partial" are in STATUS.
 | Wi-Fi (RTL8821CU dongle; RTL8822BU 2357:0115 user-tested on v1.1.0; others experimental since M10) | T3 partial | Profiles, scan, sleep/wake, replug; warm-reboot H2C 1 in 7, dwc2 missed events (watchdog), firmware error loop with no traffic (once, M5) | Network and USB |
 | SSH / SFTP | T3 partial | Developer SSH/SFTP; menu SFTP jailed on 2022 (FileZilla saved site open) | Network and USB |
 | RTC / clock | T3 | RK817 RTC in UTC, time zone, NTP | Power and battery |
-| LEDs / rumble | n/a | No controllable LED, no rumble motor on this unit | Power and battery |
+| LEDs / rumble | T2 | Centre LED on GPIO 77 (G2_B5): high = red, low = blue (M22); no rumble motor | Power and battery |
 | Bluetooth | — | Not supported (no bluez) | Network and USB |
 | Slot 2 (`ff380000.dwmmc`) | T2 | exFAT/FAT32/ext4 at /mnt/sdcard, hotplug (loop-device T2); the user's spare card never initialises (M5 T3, open) | Storage |
 | Emulation | T3 | NES, GB/GBC, GBA, SNES, MD family, PSX at 59.9 fps with saves/states; M6 cores T2 (synthetic 60 fps) | Emulation stack facts |

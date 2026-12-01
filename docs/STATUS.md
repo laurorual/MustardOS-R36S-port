@@ -153,7 +153,7 @@ power-cut recovery. Full list per milestone in milestones.md.
 - **Pinned, not rebuilt:** idbloader/trust (rkbin files, identical to
   rkbin).
 - **Hardware:** headphone jack contact (deprioritized); slot 2 fails only
-  with the spare card (closed); no controllable LEDs; DDR devfreq not
+  with the spare card (closed); DDR devfreq not
   synced to the VOP.
 - **Trial root:** p3 can't be unmounted at shutdown while it runs.
 - **p2 space:** 1 GiB, ~100 MB free (m20).
@@ -202,8 +202,8 @@ A: same pins as the stock DTB, plus speaker amp and charge LEDs); card
 and the Wi-Fi dongle into the clone. Expected: U-Boot logo (the clone's
 U-Boot DTB), ~30 s black (Panel 0 kernel DTB; no buttons), one restart,
 the menu; then T2 over SSH on the clone. Pending: the bench T2 of m22a's
-R35S path (muinput profile choice, muos-press) and the LED test (GPIO 77)
-when the R35S is on.
+R35S path on m22a (muinput profile choice, muos-press); the bench R35S
+already shows "odroidgo3-keys", so S95 keeps rk-r35s-p0.
 
 **Round 9 (the public v1.1.3 on original32; bench test128-m20h):**
 1. Bateria: console desligado no carregador durante a noite; ligar sem o
@@ -291,8 +291,8 @@ Items:
    (sync new `uboot-*.dtb`, never gc them; `check` repairs a mismatch).
 4. Input: muinput profile `rk-r35s-clone` (aux "rk29-keypad"), S95 picks
    it by the input names; `muos-press` falls back to rk29-keypad.
-5. LEDs: the R35S LED (GPIO 77, red/blue per the user; dArkOSen uses it)
-   and the clone's (charge red G0_C1/blue G0_A0, RGB G2_A0-2): T2 on the
+5. LEDs: the R35S LED (GPIO 77 output: high = red, low = blue, seen
+   2026-11-30; idle it is an input reading 0) and the clone's (charge red G0_C1/blue G0_A0, RGB G2_A0-2): T2 on the
    bench, then the upstream LED rows if they fit.
 6. T2: selector logic on the host (a fake p1), muinput profile choice and
    the R35S unchanged on the bench (clone DTBs never boot the bench).
