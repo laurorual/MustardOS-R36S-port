@@ -11,15 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m20h": {
-      "reason": "M20 T3 round 8 fix: no content seeds during the first boot (Install exFAT/FAT32 looped)",
-      "files": [
-        "dist/firmware/test128-m20h.img.zst",
-        "dist/firmware/test128-m20h.img.zst.sha256",
-        "build/m3a/test128-m20h.p2.img",
-        "dist/firmware/test128-m20h.manifest"
-      ]
-    },
     "v1.2.0-public": {
       "reason": "Public v1.2.0 candidate (m22i rootfs, round 10-12 fixes): T3 round 13, then GitHub release",
       "files": [
@@ -42,7 +33,7 @@
       ]
     },
     "test128-m22i": {
-      "reason": "M22 round 12 fix: PPSSPP 2021 patch 011 (frameskip left God of War's opening video without host frames: frozen screen, DrawPixels uploads piled up to an OOM kill); clone p2 after trial-root T2",
+      "reason": "RECOVERY since 2026-12-01 (round 13 clean). M22 round 12 fix: PPSSPP 2021 patch 011 (frameskip left God of War's opening video without host frames: frozen screen, DrawPixels uploads piled up to an OOM kill); clone p2 after trial-root T2",
       "files": [
         "dist/firmware/test128-m22i.img.zst",
         "dist/firmware/test128-m22i.img.zst.sha256",

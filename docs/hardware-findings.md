@@ -32,12 +32,12 @@ The open problems behind each "partial" are in STATUS.
 | Wi-Fi (RTL8821CU dongle; RTL8822BU 2357:0115 user-tested on v1.1.0; others experimental since M10) | T3 partial | Profiles, scan, sleep/wake, replug; warm-reboot H2C 1 in 7, dwc2 missed events (watchdog), firmware error loop with no traffic (once, M5) | Network and USB |
 | SSH / SFTP | T3 partial | Developer SSH/SFTP; menu SFTP jailed on 2022 (FileZilla saved site open) | Network and USB |
 | RTC / clock | T3 | RK817 RTC in UTC, time zone, NTP | Power and battery |
-| LEDs / rumble | T3 partial | Centre LED on GPIO 77 (G2_B5): high = red, low = blue (M22; the clones: green); muos-lowbattery shows red / blinking red; no rumble motor | Power and battery |
-| Colour temperature | T2 | VOP gamma LUT (256 entries, `drmModeCrtcSetGamma`, as dArkOSen's night filter): `muos-colour` (M22) | Display |
+| LEDs / rumble | T3 partial | Centre LED on GPIO 77 (G2_B5) on the R35S: high = red, low = blue; muos-lowbattery shows red / blinking red. The clones: arkos4clone drives red = GPIO0_C1, blue = GPIO0_A0 (M22 item 12, open); no rumble motor | Power and battery |
+| Colour temperature | T3 | VOP gamma LUT (256 entries, `drmModeCrtcSetGamma`, as dArkOSen's night filter): `muos-colour`, −10…10 (M22) | Display |
 | Bluetooth | T3 | Through the RTL8821CU dongle (btusb/btrtl, bluez, M20); headsets, controllers | Network and USB |
-| Slot 2 (`ff380000.dwmmc`) | T2 | exFAT/FAT32/ext4 at /mnt/sdcard, hotplug (loop-device T2); the user's spare card never initialises (M5 T3, open) | Storage |
+| Slot 2 (`ff380000.dwmmc`) | T3 | exFAT/FAT32/ext4 at /mnt/sdcard, hotplug; the clones' card detect needs a pull-up (`muos-sd2-detect`, M22) | Storage |
 | Emulation | T3 | NES, GB/GBC, GBA, SNES, MD family, PSX at 59.9 fps with saves/states; M6 cores T2 (synthetic 60 fps) | Emulation stack facts |
-| Other panels / clones | experimental (M10) | 22 dArkOSen models on the port board at 640x480 (model switch); a model DTB boots the bench; others not yet | Device identity |
+| Other panels / clones | T3 one clone | The clone "R36S-V12 2023-08-18 Variant 1 Panel 3 A" T3 (M22); 22 other dArkOSen board models and 12 clones experimental (model selector) | Device identity |
 
 ## Device identity
 

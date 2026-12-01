@@ -225,6 +225,15 @@ overrides an earlier one where they conflict (noted inline).
 70. (2026-11-30) The clone's test card is original32 with a developer
     image (SSH: T2 on the clone with the Wi-Fi dongle moved to it); the
     clone's stock card stays untouched (read-only copy only).
+71. (2026-12-01) The standalone N64 buttons stay as upstream muOS maps
+    them (N64 A = the bottom button B, N64 B = Y, C-Right = A; also
+    dArkOSen's and mupen64plus-next's layout).
+72. (2026-12-01) The README describes only the latest build (tested and
+    experimental, simple); the Portuguese texts of the README and of each
+    release live in their own documents (`docs/README.pt-BR.md`,
+    `docs/releases/<version>.pt-BR.md`), linked.
+73. (2026-12-01) Before publishing v1.2.0: a last look at the clone's
+    centre LED, with arkos4clone (MIT) as a reference besides dArkOSen.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

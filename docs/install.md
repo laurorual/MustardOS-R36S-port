@@ -9,7 +9,7 @@ Português (Brasil): [install.pt-BR.md](install.pt-BR.md).
 ## What you need
 
 - An R36S or R35S with the **Panel 0** screen (board R36S V12, device tree
-  "R36S-V12 2023-08-18 Panel 0"), the default, or since v1.2.0 the R36S
+  "R36S-V12 2023-08-18 Panel 0"), the default, or the R36S
   clone "R36S-V12 2023-08-18 Variant 1 Panel 3 A": the tested units.
   Other panels and clones are experimental (choose them as below) and
   may show a black or garbled screen: nothing breaks, just put your old
@@ -17,7 +17,8 @@ Português (Brasil): [install.pt-BR.md](install.pt-BR.md).
 - A microSD card of 8 GB or more (a good brand; the card in slot 1 holds
   the system and your saves).
 - A PC with a card reader and balenaEtcher, Rufus or Raspberry Pi Imager.
-- Optional: a USB Wi-Fi adapter with the **Realtek RTL8821CU** chip (for
+- Optional: a USB Wi-Fi adapter with the **Realtek RTL8821CU** or
+  **RTL8822BU** chip (for
   SFTP, time sync and updates); a second microSD (FAT32 or exFAT) for
   ROMs in slot 2.
 
@@ -97,7 +98,8 @@ No games or BIOS files are included; use only dumps of games you own.
   the handheld's IP address, port **2022**, user **muos**, password
   **muos**. Put games in `ROMS/<system>` and BIOS files in `MUOS/bios`.
 - **On a second card (slot 2):** a FAT32/exFAT card with a `ROMS` folder
-  (`ROMS/<system>`); MustardOS lists it as SD2 in Explore Content.
+  (`ROMS/<system>`); its games appear in Explore Content with the ones
+  on the main card. It can go in or out with the console on.
 
 Systems that need BIOS files: PlayStation (`scph5501.bin` or similar),
 Sega CD (`bios_CD_U.bin`…), PC Engine CD (`syscard3.pce`), Dreamcast
@@ -122,6 +124,22 @@ Nothing is downloaded without asking.
   it reaches the menu.
 - A full reflash (the steps above) erases saves: copy `MUOS/save` and
   `MUOS/pickles` off the card first.
+
+## PortMaster and PICO-8
+
+- **PortMaster:** Applications → PortMaster downloads PC game ports made
+  for Linux handhelds. Its first start installs PortMaster from its
+  official release (Wi-Fi, about 25 MB; offline: copy `muos.portmaster.zip`
+  from [PortMaster's releases](https://github.com/PortsMaster/PortMaster-GUI/releases)
+  to `MUOS/update` first). Installed ports appear in the **Ports**
+  system; Fn+Start quits a port. PortMaster, its runtimes and its ports
+  come from the PortMaster project and their authors.
+- **PICO-8:** carts (`.p8`, `.p8.png`) in `ROMS/PICO-8` play with the
+  free Picante8 core (FAKE-08 is the other choice). If you own the
+  official PICO-8, copy its Raspberry Pi download (`pico-8_*_raspi.zip`)
+  to `MUOS/bios/pico8` and restart: choose the core "PICO-8 -
+  Standalone" for the folder or a cart, and Applications gets
+  **Splore**. The official PICO-8 is not included.
 
 ## Good to know
 

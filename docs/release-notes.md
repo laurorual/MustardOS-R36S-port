@@ -1,6 +1,6 @@
 # Release notes template
 
-Copy into the GitHub release text; replace `<version>`. One line per paragraph (no hard wraps): the GitHub page wraps it. Keep the download links at the top. For a release candidate, replace the "Update" paragraph with: "**Release candidate** (pre-release): flash the card image; Check for Online Update only offers normal releases."
+Copy into the GitHub release text; replace `<version>`. One line per paragraph (no hard wraps): the GitHub page wraps it. Keep the download links at the top. The Portuguese text is not in the release: it goes to `docs/releases/<version>.pt-BR.md` in the repository (same content, committed before the tag), linked from the top of the notes. For a release candidate, replace the "Update" paragraph with: "**Release candidate** (pre-release): flash the card image; Check for Online Update only offers normal releases."
 
 ---
 
@@ -9,6 +9,8 @@ Copy into the GitHub release text; replace `<version>`. One line per paragraph (
 > **Unofficial port. Not made, approved or supported by the MustardOS
 > team.** Ask for help only in this repository's issues, never on the
 > MustardOS Discord, forum or GitHub.
+
+Português (Brasil): [docs/releases/<version>.pt-BR.md](https://github.com/laurorual/MustardOS-R36S-port/blob/<version>/docs/releases/<version>.pt-BR.md).
 
 Tested on the R35S/R36S **Panel 0** (R36S-V12 board) only.
 
@@ -33,19 +35,3 @@ Known issues: [docs/known-issues.md](https://github.com/laurorual/MustardOS-R36S
 
 **Licences:** the port's code is MIT; every component's licence is in [docs/LICENSING.md](https://github.com/laurorual/MustardOS-R36S-port/blob/<version>/docs/LICENSING.md) and `THIRD-PARTY.txt` in the image.
 MustardOS name, themes and assets: CC BY-NC 4.0, used with the MustardOS team's permission. Some cores are non-commercial: **do not sell this firmware**. Closed components without published terms (Mali GPU driver, DraStic, the DraStic hook and layout art) are included as other community firmwares do, with credit; authors who want a component removed can open an issue. No games or BIOS files are included.
-
----
-
-### Português (Brasil)
-
-> **Port não oficial. Não é feito, aprovado nem suportado pela equipe do
-> MustardOS.** Peça ajuda somente nas issues deste repositório, nunca no
-> Discord, fórum ou GitHub do MustardOS.
-
-**⬇ Instalação nova: [MustardOS-R36S-port-<version>.img.xz](https://github.com/laurorual/MustardOS-R36S-port/releases/download/<version>/MustardOS-R36S-port-<version>.img.xz)** (o arquivo para gravar no cartão).
-
-**⬇ Atualização: [MustardOS-R36S-port-<version>.p2.img.gz](https://github.com/laurorual/MustardOS-R36S-port/releases/download/<version>/MustardOS-R36S-port-<version>.p2.img.gz) + [.p2.img.sha256](https://github.com/laurorual/MustardOS-R36S-port/releases/download/<version>/MustardOS-R36S-port-<version>.p2.img.sha256)** (jogos, saves e configurações ficam).
-
-Testado somente no R35S/R36S **Panel 0**. Grave o `MustardOS-R36S-port-<version>.img.xz` num microSD (balenaEtcher, Rufus ou Raspberry Pi Imager), coloque no slot 1 e ligue. Guia: [docs/install.pt-BR.md](https://github.com/laurorual/MustardOS-R36S-port/blob/<version>/docs/install.pt-BR.md).
-Para atualizar: com Wi-Fi, Aplicativos → Ferramentas de sistema → Buscar atualização online mostra a nova versão e pergunta antes de baixar e instalar; sem Wi-Fi, copie os dois arquivos de atualização para `MUOS/update` no cartão (num cartão exFAT ou FAT32 dá para fazer isso no PC) e rode Aplicativos → Ferramentas de sistema → Instalar atualização do sistema. A atualização mostra o progresso e reinicia o aparelho duas vezes (cerca de 10 minutos): deixe ligado, no carregador ou com pelo menos 30 % de bateria.
-Este firmware não pode ser vendido (licenças não comerciais de alguns cores).

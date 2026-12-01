@@ -1,0 +1,70 @@
+# MustardOS para R36S/R35S (port não oficial)
+
+O [MustardOS](https://muos.dev) (muOS) para os portáteis R36S e R35S
+(RK3326): uma imagem completa de cartão que inicia direto no menu do
+MustardOS.
+
+> **Port não oficial. Não é feito, aprovado nem suportado pela equipe do
+> MustardOS.** Peça ajuda somente nas
+> [issues](https://github.com/laurorual/MustardOS-R36S-port/issues) deste
+> repositório, nunca no Discord, fórum ou GitHub do MustardOS.
+
+English: [README.md](../README.md).
+
+## Instalação
+
+1. Baixe o `MustardOS-R36S-port-<versão>.img.xz` mais recente em
+   [releases](https://github.com/laurorual/MustardOS-R36S-port/releases).
+2. Grave num cartão microSD (8 GB ou mais) com balenaEtcher, Rufus ou
+   Raspberry Pi Imager. O cartão é apagado.
+3. **Não é um R35S/R36S com Panel 0?** No PC, abra a partição de boot do
+   cartão e rode `select-model.bat` (Windows), `select-model.command`
+   (macOS) ou `sh select-model.sh` (Linux) e escolha o seu modelo.
+4. Coloque o cartão no slot 1 e ligue. O primeiro início pergunta como
+   formatar o armazenamento do cartão: **exFAT** é a escolha comum (os
+   jogos vão direto para as pastas `ROMS` em qualquer PC).
+
+Guia completo, opções de armazenamento e escolha de modelo:
+[install.pt-BR.md](install.pt-BR.md). Atualizações: Aplicativos →
+Ferramentas de sistema → Buscar atualização online (Wi-Fi).
+
+Nenhum jogo ou BIOS acompanha o sistema.
+
+## O que funciona
+
+Testado nos aparelhos do próprio port:
+
+| | |
+|---|---|
+| Consoles | R35S/R36S **Panel 0** (padrão); clone do R36S **R36S-V12 2023-08-18 Variant 1 Panel 3 A** |
+| Sistema | Menu do MustardOS, temas, idiomas, sleep, bateria, carregamento, fone, volume e brilho, temperatura de cor, undervolt, atualização online |
+| Jogos | Cerca de 30 cores libretro (do NES ao PlayStation, arcade, DOS, ScummVM) e emuladores standalone para PSP, NDS, N64, Dreamcast e Saturn; PortMaster; PICO-8 (Picante8, ou o seu PICO-8 oficial) |
+| Armazenamento | Cartão no slot 1 (sistema e jogos); um segundo cartão no slot 2 para jogos |
+| Wi-Fi | Adaptadores USB com **Realtek RTL8821CU** ou **RTL8822BU** (o R36S não tem Wi-Fi interno) |
+| Bluetooth | Pelo adaptador RTL8821CU: fones, caixas de som, controles |
+
+Experimental (não testado, retorno bem-vindo):
+
+- **Outros modelos** do seletor: mais 22 placas do R36S e mais 12 clones
+  (com "(clone)" no nome).
+- **Outros chips de Wi-Fi USB:** Realtek RTL8188EU/FTV, RTL8192CU,
+  RTL8723BU, RTL8812AU/8821AU, RTL8192SU, RTL8723AU, RTL8187; MediaTek
+  MT7601U; famílias Ralink RT5370 e RT73. Bluetooth de outros adaptadores
+  Realtek.
+- Função USB (MTP, ADB) e Direct Link.
+
+Não suportado: placas Y3506 ("soysauce"), R50S, telas 720p e 1024x768.
+
+Problemas conhecidos: [known-issues.md](known-issues.md) (em inglês).
+Testou outro modelo ou adaptador? Abra uma
+[issue](https://github.com/laurorual/MustardOS-R36S-port/issues) com o
+modelo ou o chip do adaptador e se funcionou.
+
+## Licenças
+
+O código do port é MIT ([LICENSE](../LICENSE)); os demais componentes e
+suas licenças: [LICENSING.md](LICENSING.md). O nome e os temas do
+MustardOS são CC BY-NC 4.0, incluídos com permissão da equipe do
+MustardOS. Alguns cores são só para uso não comercial: **este firmware
+não pode ser vendido.** Cada release traz o código-fonte completo. Veja
+[NOTICE](../NOTICE).

@@ -11,7 +11,7 @@ finished milestones: [milestones.md](milestones.md) (M1–M7 in
 ## Current phase
 
 Phase 5 (own-card firmware). M1–M20 done; **v1.1.3 published
-2026-11-30** (GitHub's latest). m20h is the recovery image. **Now: M22,
+2026-11-30** (GitHub's latest). **m22i is the recovery image** (2026-12-01). **Now: M22,
 v1.2.0 (rg351v clone models, decision 69)**, all items done to T2: the
 user's clone passed T3 on m22c (2026-12-01); round 10 (m22f) found 4
 problems, fixed in m22g; round 11 found God of War's opening OOM, fixed
@@ -78,18 +78,17 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| **`dist/firmware/test128-m20h.img.zst`** (raw `b2cd354b…`, p2 `2ec64acf…`, `build/m3a/test128-m20h.p2.img`) | v1.1.3 (round 8 fix: no content seeds in the first boot) | **recovery since 2026-11-30** (T3 rounds 8–9 ok, battery item pending; m20c retired); on the test128 p2; all T2 suites ok |
 | `dist/firmware/test128-m22h.img.zst` (raw `ebcaef17…`, p2 `8b6fbece…`, `build/m3a/test128-m22h.p2.img`) | m22g, PPSSPP 2021 without patch 006 | clone p2-previous; round 12: the opening OOM again (fast start) |
-| `dist/firmware/test128-m22i.img.zst` (raw `91529a85…`, p2 `dedf2a3f…`, `build/m3a/test128-m22i.p2.img`) | m22h + PPSSPP 2021 patch 011 (frameskip stale output) | on the clone's p2 (trial-root T2 with undervolt: t2-m20 22/22, headphone, fast start ×2 ≤ 210 MB; write-p2 2026-12-01) |
-| `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` (+ p2 update assets; raw `283d4d71…`, p2 `be010312…`) | public v1.2.0 candidate (m22i rootfs; check-public-image ok) | T3 pending (round 13) |
+| **`dist/firmware/test128-m22i.img.zst`** (raw `91529a85…`, p2 `dedf2a3f…`, `build/m3a/test128-m22i.p2.img`) | v1.2.0 candidate: m22h + PPSSPP 2021 patch 011 (frameskip stale output) | **recovery since 2026-12-01** (round 13 clean; m20h retired); on the clone's p2 (trial-root T2 with undervolt: t2-m20 22/22, headphone, fast start ×2 ≤ 210 MB; write-p2 2026-12-01) |
+| `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` (+ p2 update assets; raw `283d4d71…`, p2 `be010312…`) | public v1.2.0 candidate (m22i rootfs; check-public-image ok) | T3 ok (round 13, 2026-12-01) |
 | (v1.1.3 public, m20h) | on GitHub (release, latest; 8 assets checked); local files and source zips deleted 2026-11-30 | T3 ok 2026-11-30 |
 | (v1.1.2 public, m13e) | on GitHub (release, latest; raw `166bccec…`, p2 `87992779…`); local files and m13e retired 2026-11-29 | T3 ok 2026-11-28 |
 | (v1.1.1 public, m12f) | on GitHub (release); local files and m12f retired | T3 ok 2026-11-27 |
 | (v1.1.0, v1.0.0, v1.0.0-rc2 public) | on GitHub; local files retired | T3 ok 2026-11-25/26 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 
-5/5 versions in `storage-retention.json` (M2, m20h, m22h, m22i,
-v1.2.0-public; m22g, m22f, m22e, m22c, m22d and m20g retired 2026-12-01, earlier ones before).
+4/5 versions in `storage-retention.json` (M2, m22h, m22i,
+v1.2.0-public; m20h, m22g, m22f, m22e, m22c, m22d and m20g retired 2026-12-01, earlier ones before).
 `build/release`: notes and publish scripts of v1.1.1–v1.1.3 (templates),
 `v1.2.0-notes.md`, `publish-v1.2.0.sh` (tags `a4bd5e1`, the source
 zips' and the image's commit) and the v1.2.0 source zips (1.9 + 1.1 GB,
@@ -207,13 +206,7 @@ power-cut recovery. Full list per milestone in milestones.md.
   then it must not boot the port's image.
 - Which [emulator-survey.md](emulator-survey.md) items go into P3
   (decision 53, after P2).
-- **N64 A/B (round 10 item 5):** the standalone Mupen64Plus maps N64 A to
-  the bottom button (labelled B), N64 B to Y and C-Right to A, as dArkOSen
-  (InputAutoCfg "GO-Super Gamepad"), upstream muOS (`[muOS-Keys]`) and the
-  mupen64plus-next core. Recommendation: keep (every reference and the
-  libretro core agree; the labels differ from the N64's, the positions
-  match). Alternative: N64 A on A and B on B (labels), for the standalone
-  only.
+- Answered 2026-12-01: N64 buttons as upstream (decision 71).
 
 ## T3 queue
 
@@ -282,26 +275,14 @@ forces output after 4 flips without any. Undervolt was never the cause
 t2-m20 22/22, headphone, the fast start ×5 at ≤ 213 MB with a moving
 picture; in-game 10.9 frames/s before and after).
 
-**Round 13 (M22, the clone on m22i, then the public v1.2.0).** Volume low
-at night.
-1. Clone (Undervolt ligado, como está): Explorar conteúdo → PSP → God of
-   War: novo jogo (X do PSP 2×, rápido como você faz) → o vídeo de abertura
-   toca **sem engasgar e sem congelar** e o jogo chega à primeira luta;
-   jogar 5 min. Repetir mais uma vez. Dreamcast → Power Stone 2: 5 min.
-   Depois desligar o Undervolt.
-2. Imagem pública `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` num
-   cartão (Etcher) → no PC, SELECT MODEL no cartão → "R36S-V12 2023-08-18
-   Variant 1 Panel 3 A (clone)" → no clone, **sem fone**: reinicia uma vez
-   sozinho, idioma/fuso → Instalar exFAT → menu.
-3. Nesse cartão no clone: botões, sticks, volume, som, Wi-Fi conecta;
-   Configurações perigosas → Undervolt aparece disponível; Detalhes do
-   dispositivo mostra o modelo do clone.
-4. A mesma imagem pública gravada de novo, **sem escolher modelo**, no
-   R35S: primeiro boot → Instalar exFAT → menu; Informações → Detalhes
-   do dispositivo → 3140 mAh e "R36S-V12 2023-08-18 Panel 0"; fone troca
-   como antes; Temperatura de cor 10 → amarelada, 0 → normal.
-5. (Round 9, item 1, pendente) bateria 100 % depois de uma noite
-   desligado no carregador.
+**Round 13 (m22i + the public v1.2.0), done 2026-12-01:** all OK (God of
+War opening with undervolt, public image on the clone and on the R35S).
+The R35S shows 2500 mAh: right (the booted Panel 0 DTB's design capacity
+since M22; the checklist's 3140 was the old rootfs constant; the bench
+learned 2434). Battery after a night on the charger: the user confirmed it
+on v1.1.3 (charging unchanged since), closed.
+
+**Next T3 (after the LED item):** the clone's centre LED (item 12 below).
 
 ## Last milestone: M20 — v1.1.3 (published 2026-11-30)
 
@@ -364,10 +345,19 @@ Items:
     without host frames (PPSSPP patch 011), m22i. Open: the N64 A/B
     decision.
 
-Progress: items 1–11 done to T2; m22i on the clone, the public v1.2.0
-candidate built (check-public-image ok). Left: round 13 (T3 queue);
+12. (2026-12-01, decision 73) The clone's centre LED: arkos4clone's
+    `leds-arkos4clone` driver (DT node `arkos4clone-leds` in its clone
+    DTBs, not in dArkOSen's) drives red = GPIO0_C1 and blue = GPIO0_A0
+    (active high): red while charging or under a battery threshold, blue
+    when full or above it. Next: T2 of those GPIOs on the clone (the dev
+    card), then muos-lowbattery per model. Also: README rewritten
+    (decision 72, `docs/README.pt-BR.md`), release notes' Portuguese in
+    `docs/releases/v1.2.0.pt-BR.md`.
+
+Progress: items 1–11 done to T2, round 13 clean; item 12 open; m22i on the clone, the public v1.2.0
+candidate built (check-public-image ok). Left: item 12 (the clone's LED);
 then the user runs `build/release/publish-v1.2.0.sh` (all 8 assets
-ready); m22i → recovery if round 13 passes; the bench R35S onto m22i
+ready); m22i is recovery; the bench R35S onto m22i
 (write-p2 after its trial-root T2) when it is back on SSH.
 
 **M19 (P2, started 2026-11-29, paused for M20):** dArkOSen 5.10 (DavOS-5.10) built
