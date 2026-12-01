@@ -53,6 +53,10 @@ a tela pode ficar preta até reiniciar: não aperte nenhum botão.
 Deixe o fone desconectado nessa inicialização: o sistema aprende como
 a entrada de fone do seu console funciona.
 
+Um cartão já em uso passa para outro console do mesmo jeito: rode o
+seletor de novo com o modelo do novo console; jogos, saves e
+configurações ficam.
+
 ## Primeira inicialização
 
 1. Coloque o cartão no **slot 1** (o slot de onde o aparelho inicia; na

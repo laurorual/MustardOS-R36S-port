@@ -280,7 +280,10 @@ War opening with undervolt, public image on the clone and on the R35S).
 The R35S shows 2500 mAh: right (the booted Panel 0 DTB's design capacity
 since M22; the checklist's 3140 was the old rootfs constant; the bench
 learned 2434). Battery after a night on the charger: the user confirmed it
-on v1.1.3 (charging unchanged since), closed.
+on v1.1.3 (charging unchanged since), closed. Extra (user, 2026-12-01):
+original32 with the public image, first-booted on the R35S, moved to the
+clone with only `select-model.sh` run on the PC: booted and everything
+worked (a set-up card changes model like a fresh one).
 
 **Next T3 (after the LED item):** the clone's centre LED (item 12 below).
 

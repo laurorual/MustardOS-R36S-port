@@ -89,6 +89,10 @@ possible, not only the tested unit):
   flips without any): no leak; in-game 10.9 frames/s unchanged. m22i:
   trial root with undervolt (t2-m20 22/22, headphone, fast start ×2),
   write-p2; public v1.2.0 rebuilt.
+- Round 13 (m22i + public v1.2.0, 2026-12-01): all OK; m22i promoted to
+  recovery. Extra by the user: a public card first-booted on the R35S
+  booted the clone after only `select-model.sh` (model switch on a card
+  already set up works). Next: the clone's centre LED (item 12).
 
 ## M20 — v1.1.3: upstream parity completed (2026-11-29/30)
 

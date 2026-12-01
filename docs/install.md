@@ -52,6 +52,10 @@ screen may stay black until the restart: don't press any button.
 Keep headphones unplugged at that start: the system learns how the
 headphone jack of your console reads.
 
+A card already in use moves to another console the same way: run the
+selector again for the new console's model; games, saves and settings
+stay.
+
 ## First start
 
 1. Put the card in **slot 1** (the one the handheld boots from; on most
