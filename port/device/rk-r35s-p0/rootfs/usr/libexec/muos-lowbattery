@@ -18,12 +18,9 @@
 # load the plain voltage reads 3.45 V at ~15%, so the old 3500 mV guard
 # would have let a gauge error power off a battery with charge left.
 # The kernel (ODROIDGOA) still powers off by itself below 3300 mV.
-# M22: the centre LED, red while the low battery warning is up, blinking
-# at or below 10 % (the stock ArkOS rule). R35S (and any model where GPIO
-# 77, G2_B5, is free, as dArkOSen drives it): one line, 0 = blue, 1 = red.
-# The rg351v clones have none: G2_B5 is their L3 (claimed), and the stock
-# DTB's red/green/blue gamepad GPIOs (G2_A2/A1/A0) lit nothing on the
-# user's clone (2026-12-01); its centre LED is the charger's.
+# M22: the centre LED as upstream's device led/low: muos-led low while the
+# low battery warning is up (cleared by charging), muos-led normal
+# otherwise; colours per model and the user's choices are muos-led's.
 run=${MUOS_RUN_DIR:-/run/muos}
 bat=${MUOS_BATTERY_SYSFS:-/sys/class/power_supply/battery}
 cfgdir=${MUOS_CONFIG_DIR:-/opt/muos/config}
@@ -46,25 +43,11 @@ empty() {
     /usr/libexec/muos-splash && sleep 3
     poweroff
 }
-gpio=/sys/class/gpio
-out() { # GPIO: an output at 0 (exported here if needed)
-    [ -e $gpio/gpio$1 ] || echo "$1" > $gpio/export 2>/dev/null || return 1
-    n=0; while [ ! -w $gpio/gpio$1/direction ] && [ "$n" -lt 20 ]; do sleep 0.1; n=$((n + 1)); done
-    echo low > $gpio/gpio$1/direction 2>/dev/null
-}
-w() { [ -w "$1" ] && echo "$2" > "$1" 2>/dev/null; :; }
-mode=none led=${MUOS_LED:-}
-if [ -n "$led" ]; then mode=one # T1: a value file
-elif out 77; then mode=one led=$gpio/gpio77/value
-fi
-say "led: $mode"
-led() { # 0 = blue, 1 = red; a GPIO through direction (high/low): it
-    # sets output and level at once, also if a deep sleep reset the pin
-    [ "$mode" = none ] && return 0
-    d=${led%/value}/direction
-    if [ "$d" != "$led/direction" ] && [ -w "$d" ]; then
-        case $1 in 1) w "$d" high ;; *) w "$d" low ;; esac
-    else w "$led" "$1"; fi
+ledbin=${MUOS_LED_BIN:-/usr/libexec/muos-led} ledstate=
+led() { # 0 normal, 1 low: muos-led on a change only
+    want=normal; [ "$1" = 1 ] && want=low
+    [ "$want" = "$ledstate" ] && return 0
+    ledstate=$want; "$ledbin" "$want" 2>/dev/null; :
 }
 led 0
 until [ -f "$cap" ] && [ -f "$chg" ]; do sleep 2; done
@@ -88,12 +71,5 @@ while :; do
             low=0
         fi
     fi
-    # at or below 10 % (warning up) the wait is spent blinking red
-    if [ -e "$ovl" ] && [ "$c" -le 10 ]; then
-        i=0; case $interval in *[!0-9]*) i=$interval ;; esac # T1 runs 0.05 s
-        while [ "$i" -lt "$interval" ] 2>/dev/null; do led 0; sleep 0.5; led 1; sleep 0.5; i=$((i + 1)); done
-        case $interval in *[!0-9]*) sleep "$interval" ;; esac
-    else
-        sleep "$interval"
-    fi
+    sleep "$interval"
 done

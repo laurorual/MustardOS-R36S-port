@@ -1,11 +1,11 @@
 From: muOS R35S port
-Subject: [PATCH] 0014-power-battery-capacity-row
+Subject: [PATCH] 0014-power-battery-capacity-and-led-rows
 
 SPDX-License-Identifier: GPL-3.0
 ---
 --- a/frontend/module/muxpower.c
 +++ b/frontend/module/muxpower.c
-@@ -4,6 +4,33 @@
+@@ -4,6 +4,44 @@
  
  static mux_dialogue save_dlg;
  
@@ -36,10 +36,21 @@ SPDX-License-Identifier: GPL-3.0
 +    return 0;
 +}
 +
++/* R35S port (M22 item 13): the centre LED (muos-led). Labels, help and
++   colour names are translated from the language file at run time. */
++#define LED_TOOL "/usr/libexec/muos-led"
++#define LED_NORMAL_LABEL "Centre LED"
++#define LED_LOW_LABEL "Centre LED at Low Battery"
++#define LED_SLEEP_LABEL "Centre LED in Sleep"
++#define LED_NORMAL_HELP "The colour of the centre LED while the console is on. Off turns it off; the charge LED still lights on the charger."
++#define LED_LOW_HELP "The colour of the centre LED while the low battery warning is up (set in Low Battery Indicator); the same colour as above keeps one LED all the time."
++#define LED_SLEEP_HELP "Off turns the centre LED off while the console sleeps."
++static char *led_normal_options[4], *led_low_options[5], *led_sleep_options[2];
++
  static mux_dialogue wr_dlg;
  
  #define POWER(NAME, UDATA) 1,
-@@ -80,8 +107,9 @@
+@@ -80,8 +118,12 @@
  static void show_help(void) {
      const struct help_msg help_messages[] = {
  #define POWER(NAME, UDATA) {UDATA, lang.muxpower.help.NAME},
@@ -47,10 +58,13 @@ SPDX-License-Identifier: GPL-3.0
 +        POWER_ELEMENTS_BASE
  #undef POWER
 +        {"bat_capacity", translate_specific(BAT_CAPACITY_HELP)},
++        {"led_normal", translate_specific(LED_NORMAL_HELP)},
++        {"led_low", translate_specific(LED_LOW_HELP)},
++        {"led_sleep", translate_specific(LED_SLEEP_HELP)},
      };
  
      gen_help(current_item_index, help_messages, A_SIZE(help_messages), ui_group, items);
-@@ -236,6 +264,10 @@
+@@ -236,6 +278,18 @@
      map_drop_down_to_index(ui_dro_shutdown_power, config.settings.power.shutdown, shutdown_values, SHUTDOWN_COUNT, 0);
  
      lv_dropdown_set_selected(ui_dro_battery_power, int_to_pct(config.settings.power.low_battery, 0, 100));
@@ -58,10 +72,18 @@ SPDX-License-Identifier: GPL-3.0
 +        ui_dro_bat_capacity_power,
 +        bat_capacity_index(cfg_file_read_int(CONF_CONFIG_PATH "settings/power/battery_capacity", 0))
 +    );
++    {
++        const int n = cfg_file_read_int(CONF_CONFIG_PATH "settings/led/normal", 0);
++        const int l = cfg_file_read_int(CONF_CONFIG_PATH "settings/led/low", 0);
++        const int z = cfg_file_read_int(CONF_CONFIG_PATH "settings/led/sleep", 0);
++        lv_dropdown_set_selected(ui_dro_led_normal_power, n >= 0 && n < 4 ? n : 0);
++        lv_dropdown_set_selected(ui_dro_led_low_power, l >= 0 && l < 5 ? l : 0);
++        lv_dropdown_set_selected(ui_dro_led_sleep_power, z == 1 ? 1 : 0);
++    }
      lv_dropdown_set_selected(ui_dro_idle_mute_power, config.settings.power.idle.mute);
      lv_dropdown_set_selected(ui_dro_gov_idle_power, find_governor(config.settings.power.gov.idle));
      lv_dropdown_set_selected(ui_dro_gov_default_power, find_governor(config.settings.power.gov.dflt));
-@@ -302,6 +334,19 @@
+@@ -302,6 +356,38 @@
      }
  
      const int idx_battery = pct_to_int(lv_dropdown_get_selected(ui_dro_battery_power), 0, 100);
@@ -78,10 +100,29 @@ SPDX-License-Identifier: GPL-3.0
 +        }
 +    }
 +
++    {
++        int led_changed = 0;
++#define LED_SAVE(NAME, FILE)                                                                                           \
++    if (lv_dropdown_get_selected(ui_dro_##NAME##_power) != NAME##_original) {                                         \
++        is_modified++;                                                                                                 \
++        led_changed++;                                                                                                 \
++        if (!write_text_to_file_atomic(CONF_CONFIG_PATH FILE, INT, (int) lv_dropdown_get_selected(ui_dro_##NAME##_power))) \
++            save_failed++;                                                                                             \
++    }
++        LED_SAVE(led_normal, "settings/led/normal")
++        LED_SAVE(led_low, "settings/led/low")
++        LED_SAVE(led_sleep, "settings/led/sleep")
++#undef LED_SAVE
++        if (led_changed) {
++            const char *args[] = {LED_TOOL, "refresh", NULL};
++            run_exec(args, A_SIZE(args), 0, 0, NULL, NULL);
++        }
++    }
++
      if (lv_dropdown_get_selected(ui_dro_battery_power) != battery_original) {
          is_modified++;
          if (!write_text_to_file_atomic(CONF_CONFIG_PATH "settings/power/low_battery", INT, idx_battery)) save_failed++;
-@@ -447,6 +492,24 @@
+@@ -447,6 +533,40 @@
      INIT_OPTION_ITEM(
          -1, power, saver_speed, lang.muxpower.saver.speed.title, "saver_speed", (char **) saver_speed, SAVER_SPEED_COUNT
      );
@@ -103,12 +144,28 @@ SPDX-License-Identifier: GPL-3.0
 +        -1, power, bat_capacity, translate_specific(BAT_CAPACITY_LABEL), "battery", bat_capacity_options,
 +        BAT_CAPACITY_COUNT
 +    );
++    /* R35S port (M22 item 13): the centre LED rows, after Battery Capacity */
++    led_normal_options[0] = translate_specific("Blue");
++    led_normal_options[1] = translate_specific("Red");
++    led_normal_options[2] = translate_specific("Blue and Red");
++    led_normal_options[3] = translate_specific("Off");
++    led_low_options[0] = led_normal_options[1];
++    led_low_options[1] = led_normal_options[0];
++    led_low_options[2] = led_normal_options[2];
++    led_low_options[3] = led_normal_options[3];
++    led_low_options[4] = translate_specific("Red, Blinking");
++    led_sleep_options[0] = translate_specific("As Before");
++    led_sleep_options[1] = led_normal_options[3];
++    INIT_OPTION_ITEM(-1, power, led_normal, translate_specific(LED_NORMAL_LABEL), "battery", led_normal_options, 4);
++    INIT_OPTION_ITEM(-1, power, led_low, translate_specific(LED_LOW_LABEL), "battery", led_low_options, 5);
++    INIT_OPTION_ITEM(-1, power, led_sleep, translate_specific(LED_SLEEP_LABEL), "idle_sleep", led_sleep_options, 2);
++
  
      char *battery_pct = generate_number_string(0, 100, 1, NULL, "%", NULL, 1);
      apply_theme_list_drop_down(&theme, ui_lbl_battery_power, ui_dro_battery_power, battery_pct);
 --- a/frontend/module/ui/ui_muxshare.h
 +++ b/frontend/module/ui/ui_muxshare.h
-@@ -460,7 +469,13 @@
+@@ -460,7 +469,16 @@
      PASSCFG(setting_msg, "setting_info")                                                                               \
      PASSCFG(safety_code, "safety")
  
@@ -116,7 +173,10 @@ SPDX-License-Identifier: GPL-3.0
 +   help is looked up at run time: upstream's lang struct has no field) */
  #define POWER_ELEMENTS                                                                                                 \
 +    POWER_ELEMENTS_BASE                                                                                                \
-+    POWER(bat_capacity, "bat_capacity")
++    POWER(bat_capacity, "bat_capacity")                                                                                \
++    POWER(led_normal, "led_normal")                                                                                    \
++    POWER(led_low, "led_low")                                                                                          \
++    POWER(led_sleep, "led_sleep")
 +
 +#define POWER_ELEMENTS_BASE                                                                                            \
      POWER(shutdown, "shutdown")                                                                                        \

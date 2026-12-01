@@ -222,6 +222,18 @@
   "muxpower": {
     "Battery Capacity": "Capacidade da bateria",
     "Auto": "Automática",
-    "The capacity of this unit's battery, so the battery percentage and the low battery warning are right. R36S units ship with different batteries.\n\nAuto learns it from a full charge started below 25%; until then it uses the default. Choose a value only if you know your battery's capacity.": "A capacidade da bateria deste aparelho, para que a porcentagem da bateria e o aviso de bateria fraca fiquem certos. Unidades do R36S vêm com baterias diferentes.\n\nAutomática aprende a capacidade com uma carga completa iniciada abaixo de 25%; até lá usa o padrão. Escolha um valor só se souber a capacidade da sua bateria."
+    "The capacity of this unit's battery, so the battery percentage and the low battery warning are right. R36S units ship with different batteries.\n\nAuto learns it from a full charge started below 25%; until then it uses the default. Choose a value only if you know your battery's capacity.": "A capacidade da bateria deste aparelho, para que a porcentagem da bateria e o aviso de bateria fraca fiquem certos. Unidades do R36S vêm com baterias diferentes.\n\nAutomática aprende a capacidade com uma carga completa iniciada abaixo de 25%; até lá usa o padrão. Escolha um valor só se souber a capacidade da sua bateria.",
+    "Centre LED": "LED central",
+    "Centre LED at Low Battery": "LED central com bateria baixa",
+    "Centre LED in Sleep": "LED central em repouso",
+    "The colour of the centre LED while the console is on. Off turns it off; the charge LED still lights on the charger.": "A cor do LED central com o console ligado. Desligado apaga o LED; o LED de carga continua acendendo no carregador.",
+    "The colour of the centre LED while the low battery warning is up (set in Low Battery Indicator); the same colour as above keeps one LED all the time.": "A cor do LED central enquanto o aviso de bateria baixa estiver ativo (definido em Indicador de Bateria Baixa); a mesma cor de cima mantém um único LED o tempo todo.",
+    "Off turns the centre LED off while the console sleeps.": "Desligado apaga o LED central enquanto o console está em repouso.",
+    "Blue": "Azul",
+    "Red": "Vermelho",
+    "Blue and Red": "Azul e vermelho",
+    "Off": "Desligado",
+    "Red, Blinking": "Vermelho piscando",
+    "As Before": "Como antes"
   }
 }

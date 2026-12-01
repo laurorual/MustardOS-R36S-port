@@ -13,9 +13,9 @@ case_() { # NAME CAP CHARGING MV MA EXPECT(off|ignored|warn|none)
     rm -rf "$t/r" "$t/s" "$t/c"; mkdir -p "$t/r/battery" "$t/s" "$t/c/settings/power"
     echo "$2" > "$t/r/battery/capacity"; echo "$3" > "$t/r/battery/charging"
     echo $(($4 * 1000)) > "$t/s/voltage_now"; echo $(($5 * 1000)) > "$t/s/current_now"
-    echo 25 > "$t/c/settings/power/low_battery"; echo x > "$t/led"
+    echo 25 > "$t/c/settings/power/low_battery"; echo x > "$t/led"; echo x > "$t/blue"
     # No timeout(1) in the device's busybox: run for 2 s, then kill.
-    MUOS_RUN_DIR=$t/r MUOS_BATTERY_SYSFS=$t/s MUOS_CONFIG_DIR=$t/c MUOS_BATTERY_INTERVAL=0.05 MUOS_LED=$t/led \
+    MUOS_RUN_DIR=$t/r MUOS_BATTERY_SYSFS=$t/s MUOS_CONFIG_DIR=$t/c MUOS_BATTERY_INTERVAL=0.05 MUOS_LED_RED=$t/led MUOS_LED_BLUE=$t/blue MUOS_LED_BIN="$repo/port/device/rk-r35s-p0/rootfs/usr/libexec/muos-led" \
         MUOS_BATTERY_EMPTY_CMD="touch $t/r/off" sh "$lb" > "$t/out" 2>&1 &
     pid=$!; sleep 2; kill "$pid" 2>/dev/null; wait "$pid" 2>/dev/null
     out=$(cat "$t/out")
@@ -25,6 +25,7 @@ case_() { # NAME CAP CHARGING MV MA EXPECT(off|ignored|warn|none)
     [ -e "$t/r/off" ] && got=off
     led=$(cat "$t/led"); wl=0; [ "$6" = none ] || wl=1
     [ "$led" = "$wl" ] || { echo "FAIL $1: led $led, want $wl"; ok=0; }
+    [ "$(cat "$t/blue")" = $((1 - wl)) ] || { echo "FAIL $1: blue $(cat "$t/blue"), want $((1 - wl))"; ok=0; }
     if [ "$got" = "$6" ]; then echo "ok   $1 ($got, led $led)"; else echo "FAIL $1: got $got, want $6"; printf '%s\n' "$out" | sed 's/^/     /'; ok=0; fi
 }
 case_ 'CTR end: 1%, 3352 mV at 729 mA (corrected 3497)'  1 0 3352 -729 off

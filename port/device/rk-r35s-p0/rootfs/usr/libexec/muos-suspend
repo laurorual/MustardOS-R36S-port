@@ -51,6 +51,8 @@ trap '( sleep 6; rm -f "$run/recent_wake" ) 9>&- &' EXIT
 # blanks first too ("so it seems like sleep enters quicker", sleep.rk3326).
 bright=$(cat "$bl"); [ "$bright" -gt 0 ] 2>/dev/null || bright=$(cfg settings/general/brightness 60)
 echo 0 > "$bl"
+# M22: the centre LED in sleep (Configuration -> Power; default unchanged)
+[ ! -x /usr/libexec/muos-led ] || /usr/libexec/muos-led sleep 9>&- 2>/dev/null
 sa=$(for p in /proc/[0-9]*; do
     case "$(readlink "$p/exe")" in
         */emulator/mupen64plus/mupen64plus|*/PPSSPPSDL|*/drastic|*/yabasanshiro|*/scummvm|*/emulator/flycast/flycast) echo "${p#/proc/}" ;;
@@ -184,6 +186,7 @@ fi
 # ---- RESUME
 /usr/libexec/muos-governor "$saved_gov"
 echo "$bright" > "$bl"
+[ ! -x /usr/libexec/muos-led ] || /usr/libexec/muos-led wake 9>&- 2>/dev/null
 defer=0
 if [ "$fake" != 1 ]; then
     if [ -n "$retro$sa" ] && [ ! -e "$run/wifi-wake-in-game" ]; then

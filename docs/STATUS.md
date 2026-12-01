@@ -85,9 +85,15 @@ script.
   devfreq not synced to the VOP.
 - **Trial root:** p3 can't be unmounted at shutdown while it runs.
 - **p2 space:** 1 GiB, ~84 MB free.
-- **Root rw at runtime?** S85 remounts `/` ro but leaves it rw when
-  busy; the clone (m22f) ran with `/` rw, which let PPSSPP 2021 fill p2.
-  Check `/proc/mounts` and the S85 line on m22i; find the writer.
+- **Root rw at runtime (confirmed on m22i, 2026-12-01):** S85 logs
+  "root: stays rw (busy)" every boot, so p2 is rw all along (it let
+  PPSSPP 2021 fill p2). A later `mount -o remount,ro /` also fails
+  (EBUSY) with no process holding a root file for write, no shared
+  writable mapping, no deleted-open file, no loop/swap on p2 (checked:
+  fds, maps, losetup); the two `muos-cores` bind mounts of `/` are rw.
+  Next: test the remount with the binds/`muos-cores` undone, and S85's
+  timing against S40bluetoothd (writes /var/lib/bluetooth on p2 before
+  S76 mounts the loop over it).
 - **THIRD-PARTY generator:** `third-party.sh` lags the hand-edited M20
   lines of THIRD-PARTY.txt; bring it up to date before regenerating.
 - **Bluetooth controllers:** Player 2 until chosen for Port 1 (Pickles);

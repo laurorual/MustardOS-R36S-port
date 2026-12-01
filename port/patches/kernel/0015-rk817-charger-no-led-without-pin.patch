@@ -1,0 +1,34 @@
+From: muOS R35S port
+Subject: rk817_charger: no charge LED writes without chg_led_gpio
+
+The ODROIDGOA charge LED worker runs every second whether or not the DT
+names a charge LED. Without chg_led_gpio, pdata->chg_led_pin stays 0 and
+the worker drives GPIO 0 (GPIO0_A0) through gpio_set_value(): high while
+discharging, toggling while charging. None of the port's DTBs name a
+charge LED, and on the rg351v clones GPIO0_A0 is the centre LED's blue
+(arkos4clone's led-blue): userspace could not keep it low (M22 item 12,
+2026-12-01: written low, back high within a second). Skip the LED writes
+when there is no pin; the worker's charge-full check stays.
+---
+--- a/drivers/power/rk817_charger.c
++++ b/drivers/power/rk817_charger.c
+@@ -923,14 +923,17 @@
+ 			queue_delayed_work(charge->dc_charger_wq, &charge->dc_work,
+ 					msecs_to_jiffies(2000));
+ 
+-		if (charge->prop_status == POWER_SUPPLY_STATUS_CHARGING)
++		/* No chg_led_gpio in the DT: pin 0 is GPIO0_A0, not ours */
++		if (!charge->pdata->chg_led_pin)
++			;
++		else if (charge->prop_status == POWER_SUPPLY_STATUS_CHARGING)
+ 			gpio_set_value(charge->pdata->chg_led_pin,
+ 					!gpio_get_value(charge->pdata->chg_led_pin));
+ 		else
+ 			gpio_set_value(charge->pdata->chg_led_pin,
+ 					charge->pdata->chg_led_on);
+ 	}
+-	else
++	else if (charge->pdata->chg_led_pin)
+ 		gpio_set_value(charge->pdata->chg_led_pin,
+ 				!charge->pdata->chg_led_on);
+ 

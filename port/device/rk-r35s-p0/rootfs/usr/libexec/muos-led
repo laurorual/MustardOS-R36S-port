@@ -1,0 +1,94 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# muos-led: the centre LED (M22 item 12/13). One place for every model's
+# LED hardware and the user's choices (Configuration -> Power, frontend
+# patch 0018); muos-lowbattery and muos-suspend only name the situation.
+# Defaults follow MustardOS (upstream lowpower.sh: device led/low = 1 while
+# the low battery warning is up, steady): blue normally, red at low
+# battery, unchanged in sleep. The hardware charge LED (red, on the
+# charger) is not under software control on any model.
+#   config settings/led/normal  0 blue (default), 1 red, 2 blue+red, 3 off
+#          settings/led/low     0 red (default), 1 blue, 2 blue+red, 3 off,
+#                               4 red blinking
+#          settings/led/sleep   0 as before (default), 1 off
+#   muos-led normal|low   set the situation (remembered in /run/muos/led.state)
+#   muos-led sleep|wake   muos-suspend, around the backlight
+#   muos-led refresh      apply the settings again (Power screen save)
+#   muos-led show COLOUR  blue|red|both|off, for tests
+#   muos-led status
+# Hardware: the R35S and dArkOSen's other models drive GPIO 77 (G2_B5):
+# low = blue, high = red; one line, so blue+red shows red and off sets
+# the pin to input (untested on the R35S). The rg351v clones (input names
+# as S95's is_clone; G2_B5 is their L3): red = GPIO 17 (G0_C1), blue =
+# GPIO 0 (G0_A0), high = on, as arkos4clone's leds-arkos4clone; G0_A0 needs
+# kernel patch 0015 (the BSP charger's LED worker drove GPIO 0). T1/T2:
+# MUOS_LED_RED / MUOS_LED_BLUE name value files instead of GPIOs.
+set -u
+cfgdir=${MUOS_CONFIG_DIR:-/opt/muos/config}
+run=${MUOS_RUN_DIR:-/run/muos}
+gpio=/sys/class/gpio
+state=$run/led.state blinkpid=$run/led.blink.pid
+
+cfg() { v=$(cat "$cfgdir/settings/led/$1" 2>/dev/null); case $v in ''|*[!0-9]*) echo "$2" ;; *) echo "$v" ;; esac; }
+is_clone() {
+    d=${MUOS_INPUT_DEVICES:-/proc/bus/input/devices}
+    ! grep -q '^N: Name="odroidgo3-keys"$' "$d" && grep -q '^N: Name="rk29-keypad"$' "$d"
+}
+export_pin() { # N: exported, its value path printed
+    [ -e $gpio/gpio$1 ] || echo "$1" > $gpio/export 2>/dev/null || return 1
+    n=0; while [ ! -w $gpio/gpio$1/direction ] && [ "$n" -lt 20 ]; do sleep 0.1; n=$((n + 1)); done
+    echo $gpio/gpio$1/value
+}
+pin() { # VALUE-FILE 0|1|z: a GPIO through direction (output and level at once,
+    # also if a deep sleep reset the pin), a test file as written
+    d=${1%/value}/direction
+    if [ "$d" != "$1/direction" ] && [ -w "$d" ]; then
+        case $2 in 1) echo high > "$d" ;; z) echo in > "$d" ;; *) echo low > "$d" ;; esac 2>/dev/null
+    else
+        [ "$2" = z ] && set -- "$1" 0
+        echo "$2" > "$1" 2>/dev/null
+    fi
+    :
+}
+hw() { # blue|red|both|off
+    if [ -n "${MUOS_LED_RED:-}" ]; then red=$MUOS_LED_RED blue=${MUOS_LED_BLUE:-}
+    elif is_clone; then red=$(export_pin 17) || return 0; blue=$(export_pin 0) || blue=
+    else red=$(export_pin 77) || return 0; blue=; fi
+    if [ -n "$blue" ]; then
+        case $1 in blue) pin "$red" 0; pin "$blue" 1 ;; red) pin "$red" 1; pin "$blue" 0 ;;
+            both) pin "$red" 1; pin "$blue" 1 ;; *) pin "$red" 0; pin "$blue" 0 ;; esac
+    else # one line: 0 blue, 1 red
+        case $1 in blue) pin "$red" 0 ;; red|both) pin "$red" 1 ;; *) pin "$red" z ;; esac
+    fi
+}
+stop_blink() {
+    [ -s "$blinkpid" ] && kill "$(cat "$blinkpid")" 2>/dev/null
+    rm -f "$blinkpid"
+}
+colour() { # SITUATION -> blue|red|both|off|blink
+    case $1 in
+        low) case $(cfg low 0) in 1) echo blue ;; 2) echo both ;; 3) echo off ;; 4) echo blink ;; *) echo red ;; esac ;;
+        *) case $(cfg normal 0) in 1) echo red ;; 2) echo both ;; 3) echo off ;; *) echo blue ;; esac ;;
+    esac
+}
+apply() { # SITUATION
+    stop_blink
+    c=$(colour "$1")
+    if [ "$c" = blink ]; then
+        hw red
+        (trap 'exit 0' TERM; while :; do sleep 0.5; hw off; sleep 0.5; hw red; done) > /dev/null 2>&1 &
+        echo $! > "$blinkpid"
+    else
+        hw "$c"
+    fi
+}
+current() { s=$(cat "$state" 2>/dev/null); [ "$s" = low ] && echo low || echo normal; }
+
+case "${1:-}" in
+    normal|low) mkdir -p "$run"; echo "$1" > "$state"; apply "$1" ;;
+    refresh|wake) apply "$(current)" ;;
+    sleep) [ "$(cfg sleep 0)" = 1 ] && { stop_blink; hw off; }; : ;;
+    show) stop_blink; hw "${2:?show blue|red|both|off}" ;;
+    status) echo "state $(current) colour $(colour "$(current)") sleep $(cfg sleep 0)$(is_clone && echo ' clone')" ;;
+    *) sed -n '2,20p' "$0"; exit 2 ;;
+esac

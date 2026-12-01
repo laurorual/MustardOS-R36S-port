@@ -5279,7 +5279,7 @@
    "path": "/opt/muos/frontend/lib/libmuxmod.so",
    "type": "file",
    "mode": "755",
-   "sha256": "627c04dc49c50fe3b5cdddef04bbaa46b8a824333d5cbf06c3d104988eaf8542",
+   "sha256": "13e012d821a583ecac4a67a4e5649ed2252216ba0f275738bc843ba691f9ed5a",
    "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/lib/libmuxmod.so"
   },
   {
