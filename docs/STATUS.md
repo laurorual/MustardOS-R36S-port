@@ -15,16 +15,17 @@ Phase 5 (own-card firmware). M1–M20 done; **v1.1.3 published
 recovery image. **Now: M22, v1.2.0 (rg351v clone models, decision 69)**:
 the user's clone runs `test128-m22c` from a fresh flash (selector on the
 PC, first start on the Panel 0 DTB, model switch, menu with buttons,
-sticks and sound; 2026-11-30). Next: the bench T2 of m22c (R35S path),
-LEDs, the v1.2.0 public candidate. P2 (M19) after M22.
+sticks and sound; 2026-11-30); the bench R35S passed T2 on m22c. Next:
+LEDs, the v1.2.0 public candidate and its T3. P2 (M19) after M22.
 Plan: roadmap.md (P1 parity with MustardOS 2606.0, P2 GPU/kernel base,
 P3 extra standalone emulators).
 
 ## Device and bench
 
-- **Bench (2026-11-30, M20):** **test128 in slot 1**, p2 =
-  `test128-m20h` (trial-root T2 below; written by write-p2 2026-11-30;
-  p2-previous = m20g in `MUOS/trial`; Hoopervania
+- **Bench (2026-11-30, M22):** **test128 in slot 1**, p2 =
+  `test128-m22c` (trial-root T2 ok; written by write-p2 2026-11-30;
+  p2-previous = m20h in `MUOS/trial`; main DTB `panel0-fe60c4625ecc`
+  = uv-50-25 with LDO1 on, promoted through boot-sync; Hoopervania
   and MEGA MAN Sunrise in Ports), kernel `Image-8ce580b6fbd5` (patch
   0014) main. p3 as before plus Extras (vTree Gold, 2048
   Plus, RetroArch data, mReader, XRoar, Crisp, OpenBOR), Pyxel 3.0.5 in
@@ -32,8 +33,9 @@ P3 extra standalone emulators).
   background music, T2 content in ROMS/{MEDIA,BOOKS,OPENBOR,COCO,PYXEL},
   `ROMS/DOOM/Freedoom.doom/`, Dashboard and Local DNS on. Battery
   capacity: Auto, learned 2434 mAh (full charge 2026-11-29). Bluetooth
-  pairings store `MUOS/port/bluetooth` (ext4 p3). original32 (out) holds
-  the public v1.1.2 candidate 2. Wi-Fi dongle 0bda:c820 in the only
+  pairings store `MUOS/port/bluetooth` (ext4 p3). original32 holds
+  test128-m22c and lives in the user's clone (decision 70; SSH by the
+  same host key as test128, so only one of them online at a time). Wi-Fi dongle 0bda:c820 in the only
   USB-C port (a hub or an LED keyboard browns it out; USB tests swap one
   device at a time).
 - **Device:** R35S Panel 0 (DT model R36S-V12 2023-08-18 Panel 0), the
@@ -204,9 +206,11 @@ menu after ~1 min; buttons, both sticks, speaker and background music OK
 Panel 0 DTB hung the clone (LDO1), muinput backend not registered, S95
 refused model DTBs, sticks swapped (amux mapping), jack read inverted,
 `use-ext-amplifier` silenced the speaker, a fresh card never restarted
-into the model (MUOS/update missing). Pending: the bench T2 of m22c (the
-R35S on the new Panel 0 DTB through a kernel-update trial, muinput
-rk-r35s-p0, muos-press); the dongle is in the clone.
+into the model (MUOS/update missing). Bench T2 of m22c done 2026-11-30: trial
+root (S95 rc 0, muinput rk-r35s-p0, no jack_inverted, muos-press
+volume), write-p2, boot-sync copied the 8 U-Boot DTBs and armed the new
+DTB as a kernel-update trial, promoted; vcc_1v0 enabled; active U-Boot
+DTB still the R35S one.
 
 **Round 9 (the public v1.1.3 on original32; bench test128-m20h):**
 1. Bateria: console desligado no carregador durante a noite; ligar sem o
