@@ -89,7 +89,7 @@ card, bootloader included (procedures.md).
 5/5 versions in `storage-retention.json` (M2, m20h, m22g, m22h,
 v1.2.0-public; m22f, m22e, m22c, m22d and m20g retired 2026-12-01, earlier ones before).
 `build/release`: notes and publish scripts of v1.1.1–v1.1.3 (templates),
-`v1.2.0-notes.md`, `publish-v1.2.0.sh` (tags `96babef`, the source
+`v1.2.0-notes.md`, `publish-v1.2.0.sh` (tags `4e5314c`, the source
 zips' and the image's commit) and the v1.2.0 source zips (1.9 + 1.1 GB,
 2026-12-01). A T3 fix
 means a new image, zips and commit in the script.
