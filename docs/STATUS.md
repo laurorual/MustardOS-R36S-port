@@ -13,27 +13,23 @@ finished milestones: [milestones.md](milestones.md) (M1–M7 in
 Phase 5 (own-card firmware). M1–M20 done; **v1.1.3 published
 2026-11-30** (GitHub's latest). m20h is the recovery image. **Now: M22,
 v1.2.0 (rg351v clone models, decision 69)**, all items done to T2: the
-user's clone passed T3 on m22c (2026-12-01) and runs **m22e** (model
-undervolt, refresh/battery from the DTB, jack polarity learned per
-model, heavy systems at bench speed); the public v1.2.0 candidate is
-built. Next: the user's M22 T3 round (below), then publish v1.2.0
+user's clone passed T3 on m22c (2026-12-01) and runs **m22f** (m22e +
+colour temperature); the public v1.2.0 candidate (m22f rootfs) and its
+source zips are built. Next: the user's M22 T3 round (below), then publish v1.2.0
 (source zips first) and P2 (M19). Plan: roadmap.md.
 
 ## Device and bench
 
-- **The clone (2026-12-01, M22, unattended session):** original32 in
-  the user's clone (model Variant 1 Panel 3 A), p2 = `test128-m22e`
-  (trial-root T2, write-p2 2026-12-01; p2-previous in `MUOS/trial` =
-  m22c + hand-deployed scripts), main DTB = the model's
-  (`panel0-655205641a79`, undervolt off after its T2), jack polarity
-  learned (=1); trial guard installed (`MUOS/init/zz-trial-guard.sh`,
-  user_init 1). p3: T2 ROMs N64 (MK64, DK64), NDS (NSMB), PSP (God of
-  War), DC (Power Stone 2). Volume 10. Dropped off SSH at 04:52 UTC
-  2026-12-01 in a colour-temperature test (an in-game sleep whose Power
-  press ran synchronously over SSH); back on SSH later that day. The
-  hand-deployed colour files (`/usr/bin/muos-colour`, S99, S08sunrise)
-  were removed 2026-12-01 13:53 (S99 from the m22e p2): p2 = pure m22e,
-  rebooted to the menu, ready for round 10.
+- **The clone (2026-12-01, M22):** original32 in the user's clone (model
+  Variant 1 Panel 3 A), p2 = `test128-m22f` (trial-root T2, write-p2
+  2026-12-01 ~14:50 UTC; p2-previous in `MUOS/trial` = m22e + the
+  hand-deployed colour files), main DTB = the model's
+  (`panel0-655205641a79`, undervolt off), jack polarity learned (=1);
+  trial guard installed (`MUOS/init/zz-trial-guard.sh`, user_init 1,
+  idle on a main boot). p3: T2 ROMs N64 (MK64, DK64), NDS (NSMB), PSP
+  (God of War), DC (Power Stone 2), NES (SMB3). Volume 10, colour
+  temperature 0. (The SSH loss at 04:52 UTC was a test without the
+  `wifi-wake-in-game` hook: Wi-Fi waits for the game's end by design.)
 - **Bench (2026-11-30, M22):** **test128 in slot 1**, p2 =
   `test128-m22c` (trial-root T2 ok; written by write-p2 2026-11-30;
   p2-previous = m20h in `MUOS/trial`; main DTB `panel0-fe60c4625ecc`
@@ -46,7 +42,7 @@ built. Next: the user's M22 T3 round (below), then publish v1.2.0
   `ROMS/DOOM/Freedoom.doom/`, Dashboard and Local DNS on. Battery
   capacity: Auto, learned 2434 mAh (full charge 2026-11-29). Bluetooth
   pairings store `MUOS/port/bluetooth` (ext4 p3). original32 holds
-  test128-m22c and lives in the user's clone (decision 70; SSH by the
+  test128-m22f and lives in the user's clone (decision 70; SSH by the
   same host key as test128, so only one of them online at a time). Wi-Fi dongle 0bda:c820 in the only
   USB-C port (a hub or an LED keyboard browns it out; USB tests swap one
   device at a time).
@@ -76,21 +72,21 @@ card, bootloader included (procedures.md).
 | Image | Content | State |
 |---|---|---|
 | **`dist/firmware/test128-m20h.img.zst`** (raw `b2cd354b…`, p2 `2ec64acf…`, `build/m3a/test128-m20h.p2.img`) | v1.1.3 (round 8 fix: no content seeds in the first boot) | **recovery since 2026-11-30** (T3 rounds 8–9 ok, battery item pending; m20c retired); on the test128 p2; all T2 suites ok |
-| `dist/firmware/test128-m22c.img.zst` (raw `bec4a837…`, `build/m3a/test128-m22c.p2.img`) | M22 clone bring-up (clone models + U-Boot DTBs, muinput clone profile + stick remap, Panel 0 DTB with LDO1 on, S95/muos-model fixes) | original32 in the clone: fresh-flash flow OK 2026-11-30; bench T2 ok; clone T3 ok 2026-12-01 |
-| `dist/firmware/test128-m22e.img.zst` (raw `a791c5b8…`, p2 `9f472825…`, `build/m3a/test128-m22e.p2.img`) | M22 unattended session: model undervolt (`muos-dtb-uv`), S95 refresh + battery size from the DTB, jack polarity per model, Recheck Headphone Jack task | on the clone's p2 (trial-root T2 ok); bench R35S not yet on it |
-| `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` (+ p2 update assets; raw `e6b9a61c…`, p2 `7c97d8a1…`) | public v1.2.0 candidate (m22e rootfs; check-public-image ok) | T3 pending (round 10) |
+| `dist/firmware/test128-m22e.img.zst` (raw `a791c5b8…`, p2 `9f472825…`, `build/m3a/test128-m22e.p2.img`) | M22 unattended session: model undervolt (`muos-dtb-uv`), S95 refresh + battery size from the DTB, jack polarity per model, Recheck Headphone Jack task | clone p2-previous (with hand files); bench R35S not on it |
+| `dist/firmware/test128-m22f.img.zst` (raw `34ba4e74…`, p2 `a3aa68a2…`, `build/m3a/test128-m22f.p2.img`) | m22e + colour temperature (`muos-colour`, S08sunrise, `screen/colour`) | on the clone's p2 (trial-root T2: t2-m20 22/22, headphone, 3 in-game sleeps, LUT held) |
+| `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` (+ p2 update assets; raw `7fd984ee…`, p2 `87b683f0…`) | public v1.2.0 candidate (m22f rootfs; check-public-image ok) | T3 pending (round 10) |
 | (v1.1.3 public, m20h) | on GitHub (release, latest; 8 assets checked); local files and source zips deleted 2026-11-30 | T3 ok 2026-11-30 |
 | (v1.1.2 public, m13e) | on GitHub (release, latest; raw `166bccec…`, p2 `87992779…`); local files and m13e retired 2026-11-29 | T3 ok 2026-11-28 |
 | (v1.1.1 public, m12f) | on GitHub (release); local files and m12f retired | T3 ok 2026-11-27 |
 | (v1.1.0, v1.0.0, v1.0.0-rc2 public) | on GitHub; local files retired | T3 ok 2026-11-25/26 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 
-5/5 versions in `storage-retention.json` (M2, m20h, m22c, m22e,
-v1.2.0-public; m22d and m20g retired 2026-12-01, earlier ones before).
+5/5 versions in `storage-retention.json` (M2, m20h, m22e, m22f,
+v1.2.0-public; m22c, m22d and m20g retired 2026-12-01, earlier ones before).
 `build/release`: notes and publish scripts of v1.1.1–v1.1.3 (templates),
-`v1.2.0-notes.md`, `publish-v1.2.0.sh` (tags `c61e5bb`, the source
-zips' commit; the image's code is that of 9b7e654, later commits docs
-only) and the v1.2.0 source zips (1.9 + 1.1 GB, 2026-12-01). A T3 fix
+`v1.2.0-notes.md`, `publish-v1.2.0.sh` (tags `722916a`, the source
+zips' and the image's commit) and the v1.2.0 source zips (1.9 + 1.1 GB,
+2026-12-01). A T3 fix
 means a new image, zips and commit in the script.
 
 ## What works (T3-confirmed)
@@ -228,8 +224,8 @@ DTB still the R35S one.
 sleep/wake, headphones, charging icon + red charger LED, off on the
 charger = only that LED as on the R35S, NES with the quit shortcut).
 
-**Round 10 (M22, sent 2026-12-01): the clone on m22e, then the public
-v1.2.0.** Volume low at night.
+**Round 10 (M22, sent 2026-12-01; item 11 added): the clone on m22f,
+then the public v1.2.0.** Volume low at night.
 1. Clone: Configuração → Configurações perigosas → Undervolt: ligar
    (padrão CPU −50 / GPU −25). O console reinicia sozinho e volta ao
    menu com Undervolt ligado. Explorar conteúdo → PSP → God of War e
@@ -257,6 +253,12 @@ v1.2.0.** Volume low at night.
    do dispositivo → 3140 mAh; fone troca como antes.
 10. (Round 9, item 1, pendente) bateria 100 % depois de uma noite
     desligado no carregador.
+11. Clone: Configuração → Configurações gerais → Temperatura de cor
+    (agora disponível) → Temperatura +255 e salvar → a tela fica quente
+    (amarelada); −255 → azulada. Com +255: abrir NES (SMB3) e PSP, a cor
+    continua; apertar Power (sleep) e acordar → continua. Voltar a 0 →
+    cores normais. (No R35S com a imagem pública do item 9: o mesmo
+    teste rápido no menu.)
 
 ## Last milestone: M20 — v1.1.3 (published 2026-11-30)
 
@@ -306,16 +308,15 @@ Items:
     wrong. Colour temperature on the VOP gamma LUT: `muos-colour`
     (port/utils, pinned), S99 start + port default 0, upstream
     S08sunrise pinned, device `screen/colour` = /run/muos/colour;
-    committed but **work in progress**: T2 of the menu, sleep and a game
-    passed, then one in-game sleep left the LUT at identity with the
-    daemon gone (unknown) and the clone dropped off. Before the next
-    image: find that, T2 again, T3 (eyes). The v1.2.0 candidate, its zips
-    and m22e predate it (tag c61e5bb).
+    done to T2 on m22f (menu and NES sleeps, PSP/NDS/N64 standalone with
+    an in-game sleep and the quit: hardware LUT held; the earlier
+    "identity" was S08sunrise rewriting the configured value 0). T3:
+    round 10 item 11. In the v1.2.0 candidate (tag 722916a).
 
-Progress: items 1–9 done to T2; m22e on the clone, the public v1.2.0
+Progress: items 1–10 done to T2; m22f on the clone, the public v1.2.0
 candidate built (check-public-image ok). Left: round 10 (T3 queue);
 then the user runs `build/release/publish-v1.2.0.sh` (all 8 assets
-ready); m22e → recovery if round 10 passes; the bench R35S onto m22e
+ready); m22f → recovery if round 10 passes; the bench R35S onto m22f
 (write-p2 after its trial-root T2) when it is back on SSH.
 
 **M19 (P2, started 2026-11-29, paused for M20):** dArkOSen 5.10 (DavOS-5.10) built

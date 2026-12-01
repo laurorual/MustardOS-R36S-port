@@ -50,6 +50,16 @@ possible, not only the tested unit):
   frontend's `sync` (writeback), as it would on the R35S.
 - m22e: trial root on the clone (t2-m20 22/22, t2-headphone, 3 sleep
   cycles in game, model/undervolt/jack state), then write-p2.
+- Colour temperature (item 10, 2026-12-01): `muos-colour` + upstream
+  S08sunrise + device `screen/colour` = /run/muos/colour. T2 on the
+  clone at +150 (hardware LUT entry 200 = C8A990, read with the game
+  paused): menu sleep, NES 2 + 3 in-game sleeps, PSP/NDS/N64 standalone
+  in game, after an in-game sleep and after the quit. The first test's
+  "identity after a sleep" was S08sunrise's per-minute rewrite of the
+  configured 0, and its SSH loss the missing `wifi-wake-in-game` hook.
+- m22f: trial root on the clone (t2-m20 22/22, t2-headphone, 3 in-game
+  sleeps with the LUT held), write-p2; public v1.2.0 and source zips
+  rebuilt (tag 722916a).
 
 ## M20 — v1.1.3: upstream parity completed (2026-11-29/30)
 
