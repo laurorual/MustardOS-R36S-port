@@ -366,6 +366,13 @@ By hand (development):
   `rk3326-muos-r35s-panel0-uboot.dtb` (the file U-Boot loads) before
   writing `model.txt`; `muos-model check` repairs a mismatch. A clone
   U-Boot DTB never boots the bench (it drives other pins).
+  A clone's first start runs the Panel 0 DTB (LDO1 kept on for it) until
+  S89 arms the model and restarts (~1 min to the menu). Clone test card:
+  original32 (decision 70) with a developer image, in the clone with the
+  Wi-Fi dongle; it answers on the same host key as test128, so keep one
+  of them offline. A DTB experiment on the clone: `muos-boot-slot
+  install-trial` with a label other than `model` (no promote; S95 needs
+  the DTB in p1 `dtb-variants.txt`).
 - Wi-Fi dongles (M10): `t2-wifi-detect.sh` (the worker's detection
   against fake USB IDs; read-only); firmware from
   `fetch-wifi-firmware.sh` (pinned linux-firmware, staged by

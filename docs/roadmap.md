@@ -147,13 +147,14 @@ Management pin dates. Interrupts M19 (decision 54-style: P1 first).
 
 ### M22 — rg351v clone models (decision 69, after v1.1.3, before P2)
 
-dArkOSen's 13 clone models on the rg351v board (the user's second R36S
-matches G80CA/G80C Panel 9 and Variant 1 Panel 3 A: hardware-findings
-"The user's second R36S"): the rg351v U-Boot (board DTB), the clone DTBs
-in the model selector with the port's deltas, input without
-`odroidgo3-keys` (volume/power from the joypad: muhotkey/muinput board
-config), the battery table, T3 on the clone. Then Game Link/Netplay
-between two consoles.
+dArkOSen's 13 clone models on the rg351v board, v1.2.0. Status
+2026-11-30: done to T2 and the user's checks on the user's clone
+(Variant 1 Panel 3 A, fresh-flash flow) and the bench; per-model U-Boot
+control DTBs swapped by the selectors, muinput `rk-r35s-clone` (volume on
+rk29-keypad, stick remap), jack polarity, no `use-ext-amplifier`, LDO1
+kept on in the Panel 0 DTB for the clones' first start, the centre LED.
+Left: the public candidate's T3. Then Game Link/Netplay between two
+consoles (later).
 
 ## P2 — GPU and kernel base
 
