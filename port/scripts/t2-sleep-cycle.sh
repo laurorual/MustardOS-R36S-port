@@ -21,6 +21,9 @@ pid_of() { pids_of "$1"; }
 fail() { echo "FAIL $*"; r 'tail -5 /opt/muos/log/suspend.log' || :; exit 1; }
 
 r "echo $wake > /run/muos/suspend-test-wake"
+# M8 keeps Wi-Fi down after a wake in a game; the test needs SSH back
+# (muos-suspend's T2 hook; M22: it was never set, --game lost SSH)
+[ "$game" = 0 ] || r ': > /run/muos/wifi-wake-in-game'
 if [ "$game" = 1 ]; then
     game_start "${T2_GAME_ROM:-$(game_rom)}" "${T2_GAME_DIR:-NES}"
     sleep 4
@@ -46,6 +49,6 @@ for i in $(seq 1 "$cycles"); do
     pass=$((pass+1)); echo "cycle $i ok"
     sleep 8   # past the recent_wake guard
 done
-r 'rm -f /run/muos/suspend-test-wake'
+r 'rm -f /run/muos/suspend-test-wake /run/muos/wifi-wake-in-game'
 if [ "$game" = 1 ]; then game_stop; fi
 echo "PASS $pass/$cycles sleep cycles$( [ "$game" = 1 ] && echo ' (in game)')"
