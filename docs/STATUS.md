@@ -298,9 +298,11 @@ Items:
    (sync new `uboot-*.dtb`, never gc them; `check` repairs a mismatch).
 4. Input: muinput profile `rk-r35s-clone` (aux "rk29-keypad"), S95 picks
    it by the input names; `muos-press` falls back to rk29-keypad.
-5. LEDs: the R35S LED (GPIO 77 output: high = red, low = blue, seen
-   2026-11-30; idle it is an input reading 0) and the clone's (charge red G0_C1/blue G0_A0, RGB G2_A0-2): T2 on the
-   bench, then the upstream LED rows if they fit.
+5. LEDs (done on the bench 2026-11-30): the centre LED is GPIO 77 on the
+   R35S and the clones (stock ArkOS `fix_power_led`): 0 = normal (blue
+   R35S, green clone), 1 = red. `muos-lowbattery` exports it, red with
+   the low battery warning, blinking at <= 10 % (T1 + bench simulation
+   seen by the user). The clone: T2 pending (dongle on the bench).
 6. T2: selector logic on the host (a fake p1), muinput profile choice and
    the R35S unchanged on the bench (clone DTBs never boot the bench).
 7. Image: clone test card m22c (done, flow above); v1.2.0 public

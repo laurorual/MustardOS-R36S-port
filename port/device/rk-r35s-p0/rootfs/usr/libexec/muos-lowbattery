@@ -18,6 +18,10 @@
 # load the plain voltage reads 3.45 V at ~15%, so the old 3500 mV guard
 # would have let a gauge error power off a battery with charge left.
 # The kernel (ODROIDGOA) still powers off by itself below 3300 mV.
+# M22: the centre LED (GPIO 77, G2_B5, on the R35S and the rg351v clones,
+# as dArkOSen and the clones' stock ArkOS drive it): 0 = the normal colour
+# (blue on the R35S, green on the clone), 1 = red. Red while the low
+# battery warning is up, blinking at or below 10 % (the stock ArkOS rule).
 run=${MUOS_RUN_DIR:-/run/muos}
 bat=${MUOS_BATTERY_SYSFS:-/sys/class/power_supply/battery}
 cfgdir=${MUOS_CONFIG_DIR:-/opt/muos/config}
@@ -40,6 +44,14 @@ empty() {
     /usr/libexec/muos-splash && sleep 3
     poweroff
 }
+gpio=/sys/class/gpio led=${MUOS_LED:-$gpio/gpio77/value}
+led() { [ -w "$led" ] && echo "$1" > "$led" 2>/dev/null; :; }
+if [ -z "${MUOS_LED:-}" ] && [ ! -e "$led" ]; then
+    echo 77 > $gpio/export 2>/dev/null || :
+    n=0; while [ ! -w $gpio/gpio77/direction ] && [ "$n" -lt 20 ]; do sleep 0.1; n=$((n + 1)); done
+    echo low > $gpio/gpio77/direction 2>/dev/null || say "led: GPIO 77 unavailable"
+fi
+led 0
 until [ -f "$cap" ] && [ -f "$chg" ]; do sleep 2; done
 low=0 ignored=
 while :; do
@@ -47,9 +59,10 @@ while :; do
     case "$c:$g" in *[!0-9:]*|:*|*:) sleep "$interval"; continue ;; esac
     if [ "$g" -ne 0 ] || [ "$c" -gt "$(cfg settings/power/low_battery 25)" ]; then
         [ ! -e "$ovl" ] || { rm -f "$ovl"; say "battery ok ($c%, charging=$g)"; }
-        low=0 ignored=
+        low=0 ignored=; led 0
     else
         [ -e "$ovl" ] || { : > "$ovl"; say "low battery warning ($c%)"; }
+        led 1
         if [ "$c" -le "$critical" ] && [ "$(ocv_mv)" -lt "$volt" ]; then
             low=$((low + 1))
             [ "$low" -lt 3 ] || { say "critical battery ($c%, $(bat_mv) mV, corrected $(ocv_mv) mV): power off"; empty; exit 0; }
@@ -60,5 +73,12 @@ while :; do
             low=0
         fi
     fi
-    sleep "$interval"
+    # at or below 10 % (warning up) the wait is spent blinking red
+    if [ -e "$ovl" ] && [ "$c" -le 10 ]; then
+        i=0; case $interval in *[!0-9]*) i=$interval ;; esac # T1 runs 0.05 s
+        while [ "$i" -lt "$interval" ] 2>/dev/null; do led 0; sleep 0.5; led 1; sleep 0.5; i=$((i + 1)); done
+        case $interval in *[!0-9]*) sleep "$interval" ;; esac
+    else
+        sleep "$interval"
+    fi
 done
