@@ -1,0 +1,30 @@
+--- a/Core/HLE/sceDisplay.cpp
++++ b/Core/HLE/sceDisplay.cpp
+@@ -795,15 +795,26 @@
+ 
+ 		// Setting CORE_NEXTFRAME causes a swap.
+ 		const bool fbReallyDirty = gpu->FramebufferReallyDirty();
+-		if (fbReallyDirty || noRecentFlip || postEffectRequiresFlip) {
++		// muOS R35S port: with frameskip, a video drawn from memory (sceMpeg ->
++		// DrawPixels) at half the flip rate can land only in skipped flips: the
++		// display buffer is then never "really dirty", the host frame never ends,
++		// the screen freezes and every DrawPixels upload stays queued (God of
++		// War's opening: +15 MB/s until the OOM killer). Force output after a
++		// few flips without any, as noRecentFlip intends.
++		static int flipsWithoutOutput = 0;
++		const bool staleOutput = flipsWithoutOutput >= 4;
++		bool output = false;
++		if (fbReallyDirty || noRecentFlip || postEffectRequiresFlip || staleOutput) {
+ 			// Check first though, might've just quit / been paused.
+ 			if (!forceNoFlip && Core_NextFrame()) {
++				output = true;
+ 				gpu->CopyDisplayToOutput(fbReallyDirty);
+ 				if (fbReallyDirty) {
+ 					actualFlips++;
+ 				}
+ 			}
+ 		}
++		flipsWithoutOutput = output ? 0 : flipsWithoutOutput + 1;
+ 
+ 		if (fbDirty) {
+ 			gpuStats.numFlips++;

@@ -78,6 +78,17 @@ possible, not only the tested unit):
   ~210–270 MB). m22h drops 006: trial root on the clone (t2-m20 22/22,
   headphone, new game to the first fight), write-p2; public v1.2.0
   rebuilt.
+- Round 12 (m22h): the opening OOM again (undervolt on). A background RSS
+  watcher caught it live (anon growth outside [heap], thread Emu);
+  reproduced by a quick Cross ×2; an LD_PRELOAD allocation tracer with an
+  unstripped build: 825 unfreed 522240-byte blocks from sceMpegAvcDecode →
+  UpdateFromMemory → DrawPixels → MakePixelTexture; two screenshots 5 s
+  apart identical (no host frames). FrameSkip 1 + a 30 Hz video drawn only
+  in skipped flips: never "really dirty", no Core_NextFrame, the GL init
+  steps queue forever. FrameSkip 0 or patch 011 (force output after 4
+  flips without any): no leak; in-game 10.9 frames/s unchanged. m22i:
+  trial root with undervolt (t2-m20 22/22, headphone, fast start ×2),
+  write-p2; public v1.2.0 rebuilt.
 
 ## M20 — v1.1.3: upstream parity completed (2026-11-29/30)
 

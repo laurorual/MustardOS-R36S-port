@@ -25,9 +25,13 @@ repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 # (port/patches/ppsspp-2021: 001-005, 008, 009; 010 is the port's: the
 # emulated RAM through shm_open, v1.12 left a 151 MB file in / per start),
 # same flags. dArkOS's 006 (fix-fmv-stutter: SetupStreams skipped, the
-# old "reads too much" path) is left out: with the bundled FFmpeg it grew
-# the process ~15 MB/s during God of War's opening video until the OOM
-# killer ended it (M22 round 11); without it RSS stays ~210 MB.
+# old "reads too much" FFmpeg path) is left out (M22 round 11, first
+# suspect of God of War's opening OOM; videos play at full rate without
+# it). 011 is the port's: with FrameSkip 1 (dArkOS's ini) a video drawn
+# from memory can land only in skipped flips; the host frame then never
+# ends (screen frozen) and every DrawPixels upload stays queued (+15 MB/s
+# until the OOM killer, round 12); output is forced after 4 flips
+# without any.
 variant=${2:-}
 row=ppsspp name=ppsspp patches=ppsspp
 xc='' xcxx='' xld=''

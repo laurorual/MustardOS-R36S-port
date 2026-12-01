@@ -15,20 +15,22 @@ Phase 5 (own-card firmware). M1–M20 done; **v1.1.3 published
 v1.2.0 (rg351v clone models, decision 69)**, all items done to T2: the
 user's clone passed T3 on m22c (2026-12-01); round 10 (m22f) found 4
 problems, fixed in m22g; round 11 found God of War's opening OOM, fixed
-in **m22h**, which the clone runs; the public v1.2.0 candidate (m22h
-rootfs) and its source zips are built. Next: round 12
+in m22h; round 12 traced it to frameskip (PPSSPP patch 011, **m22i**,
+which the clone runs); the public v1.2.0 candidate (m22i rootfs) and its
+source zips are built. Next: round 13
 (below), then publish v1.2.0 (source zips first) and P2 (M19). Plan: roadmap.md.
 
 ## Device and bench
 
 - **The clone (2026-12-01, M22):** original32 in the user's clone (model
-  Variant 1 Panel 3 A), p2 = `test128-m22h` (trial-root T2, write-p2
-  2026-12-01 ~19:30 UTC; p2-previous in `MUOS/trial` = m22g + the
-  hand-deployed no-006 PPSSPP), main DTB = the model's
-  (`panel0-655205641a79`, undervolt off), jack polarity learned (=1);
+  Variant 1 Panel 3 A), p2 = `test128-m22i` (trial-root T2, write-p2
+  2026-12-01 ~20:50 UTC; p2-previous in `MUOS/trial` = m22h), main DTB = the model's
+  (`panel0-655205641a79`; undervolt on −50/−25 since round 12, main =
+  `panel0-ff3d294d11e2`), jack polarity learned (=1);
   trial guard installed (`MUOS/init/zz-trial-guard.sh`, user_init 1,
   idle on a main boot). p3: T2 ROMs N64 (MK64, DK64), NDS (NSMB), PSP
-  (God of War), DC (Power Stone 2), NES (SMB3). Slot 2: empty (the
+  (God of War; `MUOS/t2-gow-user.ppst` = the user's first-fight state for
+  t2-psp-fps.sh `T2_PSP_STATE`), DC (Power Stone 2), NES (SMB3). Slot 2: empty (the
   user's FAT32 card, ROMS/PICO8, was taken out in round 11). Volume 55 (the user's), colour
   temperature 0. One unexplained clean reboot during the m22g trial-root
   T2 (2026-12-01 ~17:48 UTC, at a God of War quit; ramoops: a normal
@@ -77,17 +79,17 @@ card, bootloader included (procedures.md).
 | Image | Content | State |
 |---|---|---|
 | **`dist/firmware/test128-m20h.img.zst`** (raw `b2cd354b…`, p2 `2ec64acf…`, `build/m3a/test128-m20h.p2.img`) | v1.1.3 (round 8 fix: no content seeds in the first boot) | **recovery since 2026-11-30** (T3 rounds 8–9 ok, battery item pending; m20c retired); on the test128 p2; all T2 suites ok |
-| `dist/firmware/test128-m22g.img.zst` (raw `01e275d8…`, p2 `e207c42a…`, `build/m3a/test128-m22g.p2.img`) | m22f + round 10 fixes (PPSSPP 2021 patch 010, `muos-sd2-detect`, frontend 0016/0017, colour −10…10) | clone p2-previous (with the hand-deployed no-006 PPSSPP); round 11: God of War opening OOM |
-| `dist/firmware/test128-m22h.img.zst` (raw `ebcaef17…`, p2 `8b6fbece…`, `build/m3a/test128-m22h.p2.img`) | m22g, PPSSPP 2021 without patch 006 | on the clone's p2 (trial-root T2: t2-m20 22/22, headphone, God of War new game to the first fight at RSS ≤ 270 MB; write-p2 2026-12-01) |
-| `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` (+ p2 update assets; raw `809c9c68…`, p2 `d13bd4bd…`) | public v1.2.0 candidate (m22h rootfs; check-public-image ok) | T3 pending (round 12) |
+| `dist/firmware/test128-m22h.img.zst` (raw `ebcaef17…`, p2 `8b6fbece…`, `build/m3a/test128-m22h.p2.img`) | m22g, PPSSPP 2021 without patch 006 | clone p2-previous; round 12: the opening OOM again (fast start) |
+| `dist/firmware/test128-m22i.img.zst` (raw `91529a85…`, p2 `dedf2a3f…`, `build/m3a/test128-m22i.p2.img`) | m22h + PPSSPP 2021 patch 011 (frameskip stale output) | on the clone's p2 (trial-root T2 with undervolt: t2-m20 22/22, headphone, fast start ×2 ≤ 210 MB; write-p2 2026-12-01) |
+| `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` (+ p2 update assets; raw `283d4d71…`, p2 `be010312…`) | public v1.2.0 candidate (m22i rootfs; check-public-image ok) | T3 pending (round 13) |
 | (v1.1.3 public, m20h) | on GitHub (release, latest; 8 assets checked); local files and source zips deleted 2026-11-30 | T3 ok 2026-11-30 |
 | (v1.1.2 public, m13e) | on GitHub (release, latest; raw `166bccec…`, p2 `87992779…`); local files and m13e retired 2026-11-29 | T3 ok 2026-11-28 |
 | (v1.1.1 public, m12f) | on GitHub (release); local files and m12f retired | T3 ok 2026-11-27 |
 | (v1.1.0, v1.0.0, v1.0.0-rc2 public) | on GitHub; local files retired | T3 ok 2026-11-25/26 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 
-5/5 versions in `storage-retention.json` (M2, m20h, m22g, m22h,
-v1.2.0-public; m22f, m22e, m22c, m22d and m20g retired 2026-12-01, earlier ones before).
+5/5 versions in `storage-retention.json` (M2, m20h, m22h, m22i,
+v1.2.0-public; m22g, m22f, m22e, m22c, m22d and m20g retired 2026-12-01, earlier ones before).
 `build/release`: notes and publish scripts of v1.1.1–v1.1.3 (templates),
 `v1.2.0-notes.md`, `publish-v1.2.0.sh` (tags `4e5314c`, the source
 zips' and the image's commit) and the v1.2.0 source zips (1.9 + 1.1 GB,
@@ -267,12 +269,25 @@ the opening and the first fight play at RSS ~210–270 MB (also v1.20:
 ~225 MB). m22h = m22g without 006 (T2 on the clone: trial root, t2-m20
 22/22, headphone, God of War new game to the first tutorial).
 
-**Round 12 (M22, the clone on m22h, then the public v1.2.0).** Volume low
+**Round 12 (m22h on the clone), result 2026-12-01:** God of War still
+closed in the opening (undervolt on). Reproduced on the clone by pressing
+Cross quickly (the user's way): RSS +15.7 MB/s, screen frozen on the first
+subtitle. An allocation tracer (LD_PRELOAD, unstripped build) showed 825
+unfreed 480x272 RGBA blocks from sceMpegAvcDecode → UpdateFromMemory →
+DrawPixels → MakePixelTexture: with FrameSkip 1 (dArkOS's ini) the 30 Hz
+video landed only in skipped flips, the display buffer was never "really
+dirty", the host frame never ended, every upload stayed queued. Patch 011
+forces output after 4 flips without any. Undervolt was never the cause
+(FrameSkip 0: no leak). m22i (T2 on the clone, undervolt on: trial root,
+t2-m20 22/22, headphone, the fast start ×5 at ≤ 213 MB with a moving
+picture; in-game 10.9 frames/s before and after).
+
+**Round 13 (M22, the clone on m22i, then the public v1.2.0).** Volume low
 at night.
-1. Clone: Configuração → Configurações perigosas → Undervolt: ligar
-   (reinicia sozinho). Explorar conteúdo → PSP → God of War: novo jogo
-   (X do PSP 2×) → o vídeo de abertura toca **sem engasgar** e o jogo
-   chega à primeira luta; jogar 5 min. Dreamcast → Power Stone 2: 5 min.
+1. Clone (Undervolt ligado, como está): Explorar conteúdo → PSP → God of
+   War: novo jogo (X do PSP 2×, rápido como você faz) → o vídeo de abertura
+   toca **sem engasgar e sem congelar** e o jogo chega à primeira luta;
+   jogar 5 min. Repetir mais uma vez. Dreamcast → Power Stone 2: 5 min.
    Depois desligar o Undervolt.
 2. Imagem pública `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` num
    cartão (Etcher) → no PC, SELECT MODEL no cartão → "R36S-V12 2023-08-18
@@ -345,12 +360,14 @@ Items:
     patch 010 (shm_open), `muos-sd2-detect`, frontend 0016 (Device
     Details model) and 0017 (colour −10…10, `muos-colour` rescaled);
     done to T2 in m22g. Round 11: PPSSPP 2021 without dArkOS patch 006
-    (God of War's opening OOM), m22h. Open: the N64 A/B decision.
+    (God of War's opening OOM), m22h. Round 12: the real cause, frameskip
+    without host frames (PPSSPP patch 011), m22i. Open: the N64 A/B
+    decision.
 
-Progress: items 1–11 done to T2; m22h on the clone, the public v1.2.0
-candidate built (check-public-image ok). Left: round 12 (T3 queue);
+Progress: items 1–11 done to T2; m22i on the clone, the public v1.2.0
+candidate built (check-public-image ok). Left: round 13 (T3 queue);
 then the user runs `build/release/publish-v1.2.0.sh` (all 8 assets
-ready); m22h → recovery if round 12 passes; the bench R35S onto m22h
+ready); m22i → recovery if round 13 passes; the bench R35S onto m22i
 (write-p2 after its trial-root T2) when it is back on SSH.
 
 **M19 (P2, started 2026-11-29, paused for M20):** dArkOSen 5.10 (DavOS-5.10) built
