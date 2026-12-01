@@ -46,9 +46,11 @@ private, root-migration or offline-backup areas.
 
 ## Big consumers to watch
 
-- `refs/darkosen/.git` (361 MB) and `build/upstream/internal/.git`
-  (349 MB): fresh blobless/sparse clones would free ~700 MB (refs/ is the
-  user's call).
+- `refs/darkosen/.git` (361 MB): a blobless clone at the same commit
+  frees most of it; refs/ is the user's to change
+  (`build/tools/reclone-darkosen.sh`, run by the user).
+  `build/upstream/internal` was re-cloned on 2026-12-01
+  (`fetch-upstream-share.sh fetch`, .git 349 → 73 MB, files identical).
 - `build/m3a/output` (~14 GB, the firmware Buildroot), `build/m20/armhf`
   (~10 GB, the armhf Buildroot), `build/release/` (source zips, ~3 GB
   per release until published).
