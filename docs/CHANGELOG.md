@@ -31,6 +31,11 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
   Headphone Jack learns it again (headphones unplugged).
 - **LED (R35S/R36S):** the centre LED turns red when the low battery
   warning shows and blinks red at 10 % or less.
+- **Colour temperature** (all models): Configuration → General Settings
+  → Colour Temperature warms or cools the screen (−255 cool … +255
+  warm), fixed or on the sunrise/sunset schedule, in the menu and in
+  games, kept through sleep. It said "Unavailable" before: the screen's
+  colour table had been missed. The default is 0 (colours unchanged).
 - **Bluetooth firmware** for more Realtek adapters (untested): the
   RTL8723BU/DU, RTL8821AU and RTL8822BU Wi-Fi + Bluetooth adapters and
   RTL8761A Bluetooth dongles.

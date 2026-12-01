@@ -33,7 +33,7 @@ The open problems behind each "partial" are in STATUS.
 | SSH / SFTP | T3 partial | Developer SSH/SFTP; menu SFTP jailed on 2022 (FileZilla saved site open) | Network and USB |
 | RTC / clock | T3 | RK817 RTC in UTC, time zone, NTP | Power and battery |
 | LEDs / rumble | T3 partial | Centre LED on GPIO 77 (G2_B5): high = red, low = blue (M22; the clones: green); muos-lowbattery shows red / blinking red; no rumble motor | Power and battery |
-| Colour temperature | T2 (WIP) | VOP gamma LUT (256 entries, `drmModeCrtcSetGamma`, as dArkOSen's night filter): `muos-colour` (M22) | Display |
+| Colour temperature | T2 | VOP gamma LUT (256 entries, `drmModeCrtcSetGamma`, as dArkOSen's night filter): `muos-colour` (M22) | Display |
 | Bluetooth | T3 | Through the RTL8821CU dongle (btusb/btrtl, bluez, M20); headsets, controllers | Network and USB |
 | Slot 2 (`ff380000.dwmmc`) | T2 | exFAT/FAT32/ext4 at /mnt/sdcard, hotplug (loop-device T2); the user's spare card never initialises (M5 T3, open) | Storage |
 | Emulation | T3 | NES, GB/GBC, GBA, SNES, MD family, PSX at 59.9 fps with saves/states; M6 cores T2 (synthetic 60 fps) | Emulation stack facts |
@@ -100,14 +100,21 @@ The open problems behind each "partial" are in STATUS.
   the LUT is off). The legacy `DRM_IOCTL_MODE_SETGAMMA` works as root
   while the frontend holds the display (dArkOSen's `gamma` tool and night
   filter use it on the same kernel family); the driver rewrites the LUT
-  and re-enables it on the next frame, restores it on CRTC enable, and it
-  held through a menu sleep and a game launch/exit (T2 on the clone).
+  and re-enables it on the next frame and restores it on CRTC enable
+  (`vop->lut_active`). Debugfs `dri/0/ff460000.vop/gamma_lut` shows the
+  driver's copy without touching the display. T2 on the clone (m22f
+  files): the hardware LUT held a warm value through menu sleeps, NES
+  (muxretro) sleeps, and PSP/NDS/N64 standalone runs with an in-game sleep
+  and the quit. A raw LUT read during play must pause the game process
+  (its page flips re-enable the LUT mid-read and the read returns junk).
   The port listed colour temperature as "no hardware": wrong. `muos-colour`
   (port/utils) maps upstream's −255…+255 to gains (+255 ≈ 3400 K, −255 ≈
-  10000 K) for upstream's Colour Temperature screen and S08sunrise. Open:
-  in one in-game sleep test the LUT was back to identity and the daemon
-  was not running (cause unknown; the next test lost the clone). Not in
-  any image yet.
+  10000 K) for upstream's Colour Temperature screen and S08sunrise; a
+  value equal to the last applied one is skipped (no one-frame flash on
+  S08sunrise's per-minute rewrite). S08sunrise rewrites the file from
+  `settings/colour/sunrise_temp`/`sunset_temp` every minute, so a test
+  must set those, not only the file (the "back to identity after a sleep"
+  of the first test was this).
 
 - **Panel:**
   - Panel `elida,kd35t133`: DSI with 4 lanes, RGB888, 640×480, mode flags

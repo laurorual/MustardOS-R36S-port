@@ -20,15 +20,6 @@
         "dist/firmware/test128-m20h.manifest"
       ]
     },
-    "test128-m22c": {
-      "reason": "M22 clone bring-up: m22b fixes + muos-model creates MUOS/update before arming (fresh-card model switch); clone test card original32 (decision 70)",
-      "files": [
-        "dist/firmware/test128-m22c.img.zst",
-        "dist/firmware/test128-m22c.img.zst.sha256",
-        "build/m3a/test128-m22c.p2.img",
-        "dist/firmware/test128-m22c.manifest"
-      ]
-    },
     "test128-m22e": {
       "reason": "M22: model undervolt (muos-dtb-uv), panel refresh + battery size from the booted DTB, jack polarity learned per model, Recheck Headphone Jack task",
       "files": [
@@ -39,7 +30,7 @@
       ]
     },
     "v1.2.0-public": {
-      "reason": "public v1.2.0 candidate (m22e rootfs): T3 by the user, then publish",
+      "reason": "Public v1.2.0 candidate (m22f rootfs, colour temperature): T3 round 10, then GitHub release",
       "files": [
         "dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz",
         "dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz.sha256",
@@ -48,6 +39,15 @@
         "dist/firmware/MustardOS-R36S-port-v1.2.0.p2.img.gz",
         "dist/firmware/MustardOS-R36S-port-v1.2.0.p2.img.sha256",
         "dist/firmware/MustardOS-R36S-port-v1.2.0.manifest"
+      ]
+    },
+    "test128-m22f": {
+      "reason": "M22: colour temperature (muos-colour on the VOP gamma LUT, S08sunrise, screen/colour); clone p2 after trial-root T2",
+      "files": [
+        "dist/firmware/test128-m22f.img.zst",
+        "dist/firmware/test128-m22f.img.zst.sha256",
+        "build/m3a/test128-m22f.p2.img",
+        "dist/firmware/test128-m22f.manifest"
       ]
     }
   },

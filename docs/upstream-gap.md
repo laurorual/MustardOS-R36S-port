@@ -72,7 +72,7 @@ device config) against internal/frontend at the pin and upstream's
 two were wrong. The centre LED exists (GPIO 77; M22: low-battery red,
 dArkOSen's fix_power_led drives it on every model). Colour temperature
 works on the VOP gamma LUT (dArkOSen's night filter and gamma hotkeys):
-`muos-colour` + upstream S08sunrise, work in progress (hardware-findings
+`muos-colour` + upstream S08sunrise, in v1.2.0 (hardware-findings
 "Display"). Confirmed absent: HDMI, RGB lighting, rumble motor (the DTBs
 only carry zero rumble-boost values; dArkOSen's sdl_rumble is for external
 pads), lid, eMMC; D-pad swap is for stick-less boards. The 8188eu task is
