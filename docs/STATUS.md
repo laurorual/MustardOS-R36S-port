@@ -83,10 +83,10 @@ card, bootloader included (procedures.md).
 5/5 versions in `storage-retention.json` (M2, m20h, m22c, m22e,
 v1.2.0-public; m22d and m20g retired 2026-12-01, earlier ones before).
 `build/release`: notes and publish scripts of v1.1.1–v1.1.3 (templates),
-`v1.2.0-notes.md` and `publish-v1.2.0.sh` (its `commit=COMMIT` is set
-to the release commit when publishing). The v1.2.0 source zips are not
-made yet (`make-source-bundle.sh bundle/pack`, ~3 GB, after the T3 OK;
-`make-source-bundle.sh check` passed 2026-12-01).
+`v1.2.0-notes.md`, `publish-v1.2.0.sh` (tags `c61e5bb`, the source
+zips' commit; the image's code is that of 9b7e654, later commits docs
+only) and the v1.2.0 source zips (1.9 + 1.1 GB, 2026-12-01). A T3 fix
+means a new image, zips and commit in the script.
 
 ## What works (T3-confirmed)
 
@@ -298,8 +298,8 @@ Items:
 
 Progress: items 1–9 done to T2; m22e on the clone, the public v1.2.0
 candidate built (check-public-image ok). Left: round 10 (T3 queue);
-then source zips, `publish-v1.2.0.sh` (set its commit), the user runs
-it; m22e → recovery if round 10 passes; the bench R35S onto m22e
+then the user runs `build/release/publish-v1.2.0.sh` (all 8 assets
+ready); m22e → recovery if round 10 passes; the bench R35S onto m22e
 (write-p2 after its trial-root T2) when it is back on SSH.
 
 **M19 (P2, started 2026-11-29, paused for M20):** dArkOSen 5.10 (DavOS-5.10) built
