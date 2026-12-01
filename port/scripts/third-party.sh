@@ -64,8 +64,9 @@ System
   client, codecs...); licences and sources per package in the source bundle (legal-info)
 - Bluetooth: BlueZ 5.79 (GPL-2.0+, LGPL-2.1+), SBC (LGPL-2.1+); USB function: android-tools adbd (Apache-2.0, BSD),
   umtprd (GPL-3.0): Buildroot packages, sources in the bundle
-- Bluetooth firmware rtl_bt/rtl8821c_fw.bin (linux-firmware 20200122) and rtl8821c_config.bin (20261019), unmodified,
-  (c) Realtek, redistributable (LICENCE.rtlwifi_firmware.txt)
+- Bluetooth firmware rtl_bt/rtl8821c_fw.bin (linux-firmware 20200122) and rtl8821c_config.bin (20261019); rtl8723b,
+  rtl8723d, rtl8821a, rtl8822b and rtl8761a (20200122), unmodified, (c) Realtek, redistributable
+  (LICENCE.rtlwifi_firmware.txt)
 - Fonts: Noto Sans SC/TC/JP/KR and Noto Sans, JetBrains Mono (SIL OFL-1.1), M+ (M+ FONT LICENSE), shipped by MustardOS
 - MustardOS background music and credits media (share/media/music, share/media/credits), Pickles shaders,
   colour filters and overlay images: from MustardOS internal, CC BY-NC 4.0 like the themes

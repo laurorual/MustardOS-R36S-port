@@ -18,8 +18,11 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
   screen but Panel 0.
 - A model chosen on a PC for a freshly written card is applied at the
   first start (it waited for a second start).
-- **LED:** the centre LED turns red when the low battery warning shows
-  and blinks red at 10 % or less.
+- **LED (R35S/R36S):** the centre LED turns red when the low battery
+  warning shows and blinks red at 10 % or less.
+- **Bluetooth firmware** for more Realtek adapters (untested): the
+  RTL8723BU/DU, RTL8821AU and RTL8822BU Wi-Fi + Bluetooth adapters and
+  RTL8761A Bluetooth dongles.
 - THIRD-PARTY.txt lists the cores' current commits (v1.1.3 still listed
   the previous ones).
 

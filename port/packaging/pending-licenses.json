@@ -101,8 +101,8 @@
   },
   {
    "id": "bt-firmware-rtl8821c",
-   "component": "rtl_bt/rtl8821c_fw.bin, rtl8821c_config.bin",
-   "status": "removed from the image (decision 38, 2026-11-25)",
+   "component": "rtl_bt/rtl8821c_fw.bin, rtl8821c_config.bin (M22: also rtl8723b, rtl8723d, rtl8821a, rtl8822b, rtl8761a)",
+   "status": "shipped again since M20 (decision 59); Realtek redistributable licence, permitted",
    "reference": "docs/LICENSING.md"
   },
   {

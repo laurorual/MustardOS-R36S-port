@@ -6,13 +6,23 @@ MustardOS team.
 
 ## Hardware support
 
-- Only the R35S/R36S **Panel 0** (R36S-V12 board) and the Realtek
+- Only the R35S/R36S **Panel 0** (R36S-V12 board), since v1.2.0 one
+  clone (R36S-V12 2023-08-18 Variant 1 Panel 3 A), and the Realtek
   **RTL8821CU** Wi-Fi adapter are tested (since v1.1 also a TP-Link
   RTL8822BU, 2357:0115, by the user). The other models and Wi-Fi
   chips in the README are experimental (since v1.1): untested by the
   port. On another model the undervolt rows (Danger Settings) are
   unavailable, the boot logo before the menu may look wrong, and the
   battery figures come from dArkOSen's device tree for that model.
+- **Other clones (since v1.2.0):** the headphone switch follows the
+  tested clone, whose jack switch reads the other way round from the
+  R36S. A clone wired like the R36S would play through the headphone
+  output with nothing plugged in (no sound from the speaker): please
+  report it in an issue with your model.
+- Bluetooth of other Realtek adapters (since v1.2.0, untested): the
+  RTL8723BU/DU, RTL8821AU, RTL8822BU and RTL8761A firmware is included;
+  the common RTL8761B ("Bluetooth 5.0") dongles are not supported by
+  this kernel.
 - Bluetooth (since v1.1.3) comes from the RTL8821CU adapter, so it is
   there only while that adapter is plugged in. Tested with a headset and
   an 8BitDo controller. In a game a Bluetooth controller is Player 2:
@@ -24,7 +34,9 @@ MustardOS team.
   in 7): unplug and plug it again.
 - At power-on the first Wi-Fi scan sometimes hangs; the system resets the
   adapter after 20 s, so Wi-Fi can take up to ~40 s to connect.
-- No HDMI output, no rumble (the R35S has no motor), no controllable LEDs.
+- No HDMI output, no rumble (the R35S has no motor). The centre LED
+  (since v1.2.0) only turns red at low battery; on the clones it is the
+  charger's own LED and does not change.
 - The single USB-C (OTG) port gives little power: a USB hub or a keyboard
   with lights may not work, and can leave the port dead until a power-off
   (a restart is not enough). One device at a time: Wi-Fi adapter, USB

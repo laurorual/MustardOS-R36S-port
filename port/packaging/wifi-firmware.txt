@@ -30,3 +30,16 @@ a61351665b4f264f6c631364f85b907d8f8f41f8b369533ef4021765f9f3b62e LICENSES/LICENC
 # kernel (hardware-findings "Bluetooth on the RTL8821CU dongle").
 d42b2164b09650e9f5dac980a925e11790ff94a5e51c173c6932f47e1415d16c rtl_bt/rtl8821c_fw.bin@20200122
 292717b0610ce920f66b734c299d349ea59a4c4400044078d8fc65625f17e382 rtl_bt/rtl8821c_config.bin
+# M22: the other Realtek Bluetooth chips the 4.4 btrtl knows (combo
+# Wi-Fi dongles whose Wi-Fi the port drives: RTL8723BU/DU, RTL8811AU/
+# RTL8821AU, RTL8812BU/RTL8822BU; and the RTL8761A dongles), from the
+# same 20200122 tag as the working RTL8821C file (newer ones may time out
+# on this btrtl). Untested (no such hardware). Not the RTL8761B: the 4.4
+# btrtl has no entry for it. Configs only where btrtl needs one.
+c9c8a9f6ebd90b7449a7e4d38ee39952dc7cc47d6c1d054e42cfbb5e4d818853 rtl_bt/rtl8723b_fw.bin@20200122
+6b70723b2db9b658cd9535fe36f1494b4494699e1ad07920c9356f8bd90d9263 rtl_bt/rtl8723d_fw.bin@20200122
+292717b0610ce920f66b734c299d349ea59a4c4400044078d8fc65625f17e382 rtl_bt/rtl8723d_config.bin@20200122
+3ed5077f8f02ff2b06be257691dc72061efac976cd2dc174057833624c820b9d rtl_bt/rtl8821a_fw.bin@20200122
+eecef2c3b2ff03c3a41292a93a25eca6f4ec38eb4a7491a3651b530be89a04fc rtl_bt/rtl8822b_fw.bin@20200122
+ea082136d5285655372e3805cd50d961bd7d42085c6fc1058a115a7e844df9c1 rtl_bt/rtl8822b_config.bin@20200122
+581e5e81f5b51a29f475f8a276be95ad3210b3e3065987541c508e7f7a83a462 rtl_bt/rtl8761a_fw.bin@20200122
