@@ -153,7 +153,10 @@ dArkOSen's 13 clone models on the rg351v board, v1.2.0. Status
 control DTBs swapped by the selectors, muinput `rk-r35s-clone` (volume on
 rk29-keypad, stick remap), jack polarity, no `use-ext-amplifier`, LDO1
 kept on in the Panel 0 DTB for the clones' first start, the centre LED.
-Left: the public candidate's T3. Then Game Link/Netplay between two
+2026-12-01: fixes made general for every model (undervolt on any model
+DTB, refresh and battery size from the booted DTB, jack polarity learned
+per model), heavy systems at bench speed on the clone, the public
+candidate built. Left: its T3 (round 10) and publishing. Then Game Link/Netplay between two
 consoles (later).
 
 ## P2 — GPU and kernel base
