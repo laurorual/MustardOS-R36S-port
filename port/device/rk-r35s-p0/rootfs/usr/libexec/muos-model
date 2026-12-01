@@ -103,7 +103,9 @@ check)
     f=$boot/$dtb; [ -f "$f" ] || f=$src/$dtb
     { [ -f "$boot/$image" ] && [ -f "$f" ]; } || { log "missing: $image or $dtb"; exit 1; }
     $slot install-trial "$boot/$image" "$f" "$label" > /dev/null
-    echo "$want" > "$armed"; sync
+    # a fresh card has no MUOS/update yet (M22: the write failed, set -e
+    # ended check before the restart and the log)
+    mkdir -p "$st"; echo "$want" > "$armed"; sync
     log "model $want armed ($image + $dtb): restart"
     [ "${MUOS_MODEL_EARLY:-0}" != 1 ] || exit 10
     reboot ;;

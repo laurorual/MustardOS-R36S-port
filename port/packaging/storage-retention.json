@@ -29,13 +29,13 @@
         "dist/firmware/test128-m20h.manifest"
       ]
     },
-    "test128-m22a": {
-      "reason": "M22 clone bring-up: 13 clone models + U-Boot DTBs on p1, muinput rk-r35s-clone profile (clone test card original32, decision 70)",
+    "test128-m22b": {
+      "reason": "M22 clone bring-up fixes: Panel 0 DTB keeps LDO1 on (clone first start), muinput clone backend + stick remap, S95 model check and clone jack polarity, clone models without use-ext-amplifier (clone test card original32, decision 70)",
       "files": [
-        "dist/firmware/test128-m22a.img.zst",
-        "dist/firmware/test128-m22a.img.zst.sha256",
-        "build/m3a/test128-m22a.p2.img",
-        "dist/firmware/test128-m22a.manifest"
+        "dist/firmware/test128-m22b.img.zst",
+        "dist/firmware/test128-m22b.img.zst.sha256",
+        "build/m3a/test128-m22b.p2.img",
+        "dist/firmware/test128-m22b.manifest"
       ]
     }
   },
