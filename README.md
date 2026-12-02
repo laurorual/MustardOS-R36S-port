@@ -19,14 +19,20 @@ Português (Brasil): [README.pt-BR.md](docs/README.pt-BR.md).
    Raspberry Pi Imager. This erases the card.
 3. **Not an R35S/R36S with Panel 0?** Open the card's boot partition on
    the PC and run `select-model.bat` (Windows), `select-model.command`
-   (macOS) or `sh select-model.sh` (Linux), then pick your model.
+   (macOS) or `sh select-model.sh` (Linux), then pick your model (not
+   sure which? the [R36S DTB tools](https://r36s.dpdns.org/dtbTools.html)
+   help identify it).
 4. Put the card in slot 1 and power on. The first start asks how to
    format the card's storage: **exFAT** is the usual choice (games copy
    straight to its `ROMS` folders from any PC).
 
 Full guide, storage choices and model selection:
-[docs/install.md](docs/install.md). Updates: Applications → Task Toolkit
-→ Check for Online Update (Wi-Fi).
+[docs/install.md](docs/install.md).
+
+**Updates** (games, saves and settings stay): with Wi-Fi, Applications →
+Task Toolkit → Check for Online Update. Without Wi-Fi, copy the release's
+`.p2.img.gz` and `.p2.img.sha256` to `MUOS/update` on the card, then
+Applications → Task Toolkit → Install Firmware Update.
 
 No games or BIOS files are included.
 

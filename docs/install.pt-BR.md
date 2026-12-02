@@ -8,19 +8,18 @@ English: [install.md](install.md).
 
 ## O que você precisa
 
-- Um R36S ou R35S com a tela **Panel 0** (placa R36S V12, device tree
-  "R36S-V12 2023-08-18 Panel 0"), o padrão, ou o clone do
-  R36S "R36S-V12 2023-08-18 Variant 1 Panel 3 A": os aparelhos testados.
-  Outras telas e clones são experimentais (escolha-os como abaixo) e
-  podem mostrar tela preta ou imagem embaralhada: nada estraga, basta
-  voltar o cartão antigo.
+- Um R36S ou R35S, original ou clone (escolha o seu modelo como abaixo).
+  Testado até agora num R35S com a tela Panel 0 e no clone "R36S-V12
+  2023-08-18 Variant 1 Panel 3 A"; em outros modelos a tela pode ficar
+  preta ou embaralhada: nada estraga, basta voltar o cartão antigo.
 - Um cartão microSD de 8 GB ou mais (de boa marca; o cartão do slot 1
   guarda o sistema e os seus saves).
 - Um PC com leitor de cartão e balenaEtcher, Rufus ou Raspberry Pi Imager.
-- Opcional: um adaptador Wi-Fi USB com chip **Realtek RTL8821CU** ou
-  **RTL8822BU** (para
-  SFTP, hora automática e atualizações); um segundo microSD (FAT32 ou
-  exFAT) para ROMs no slot 2.
+- Opcional: um adaptador Wi-Fi USB (para SFTP, hora automática,
+  atualizações e, se ele tiver, Bluetooth); testado até agora com os
+  chips Realtek RTL8821CU (Wi-Fi e Bluetooth) e RTL8822BU, outros chips
+  são experimentais (README). Um segundo microSD (FAT32 ou exFAT) para
+  ROMs no slot 2.
 
 Guarde o seu cartão original: gravar esta imagem apaga o cartão usado.
 
@@ -45,9 +44,9 @@ inicialização, escolha o modelo no PC: abra a partição pequena de boot
 do cartão (MUOSDIAG) e rode `select-model.bat` (Windows),
 `select-model.command` (macOS) ou, no Linux, `sh select-model.sh` num
 terminal nela; digite o número do seu modelo (os clones terminam em
-"(clone)"). Se não souber o seu modelo, os guias de DTB do
-[dArkOSen](https://github.com/djparentx/dArkOSen-R36S) ajudam a
-identificá-lo. Na primeira inicialização o console reinicia uma vez
+"(clone)"). Se não souber o seu modelo, as
+[ferramentas de DTB do R36S](https://r36s.dpdns.org/dtbTools.html)
+ajudam a identificá-lo. Na primeira inicialização o console reinicia uma vez
 sozinho para aplicar o modelo; num clone isso leva cerca de um minuto e
 a tela pode ficar preta até reiniciar: não aperte nenhum botão.
 Deixe o fone desconectado nessa inicialização: o sistema aprende como
@@ -104,6 +103,11 @@ você possui.
 - **Num segundo cartão (slot 2):** cartão FAT32/exFAT com a pasta `ROMS`
   (`ROMS/<sistema>`); os jogos dele aparecem em Explorar conteúdo junto
   com os do cartão principal. Pode entrar e sair com o console ligado.
+- **Pelo cabo USB (MTP, experimental):** Configuração → X (Avançado) →
+  Função USB → MTP, com o adaptador Wi-Fi fora da porta USB-C; o
+  armazenamento do cartão aparece no PC. **Tire antes o carregador da
+  porta DC:** a porta USB-C sempre fornece 5 V, e o PC também. Volte a
+  Função USB para Desativado para usar o adaptador Wi-Fi de novo.
 
 Sistemas que precisam de BIOS: PlayStation (`scph5501.bin` ou similar),
 Sega CD (`bios_CD_U.bin`…), PC Engine CD (`syscard3.pce`), Dreamcast

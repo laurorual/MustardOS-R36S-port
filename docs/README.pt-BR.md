@@ -19,14 +19,21 @@ English: [README.md](../README.md).
    Raspberry Pi Imager. O cartão é apagado.
 3. **Não é um R35S/R36S com Panel 0?** No PC, abra a partição de boot do
    cartão e rode `select-model.bat` (Windows), `select-model.command`
-   (macOS) ou `sh select-model.sh` (Linux) e escolha o seu modelo.
+   (macOS) ou `sh select-model.sh` (Linux) e escolha o seu modelo (na
+   dúvida, as [ferramentas de DTB do R36S](https://r36s.dpdns.org/dtbTools.html)
+   ajudam a identificá-lo).
 4. Coloque o cartão no slot 1 e ligue. O primeiro início pergunta como
    formatar o armazenamento do cartão: **exFAT** é a escolha comum (os
    jogos vão direto para as pastas `ROMS` em qualquer PC).
 
 Guia completo, opções de armazenamento e escolha de modelo:
-[install.pt-BR.md](install.pt-BR.md). Atualizações: Aplicativos →
-Ferramentas de sistema → Buscar atualização online (Wi-Fi).
+[install.pt-BR.md](install.pt-BR.md).
+
+**Atualizações** (jogos, saves e configurações ficam): com Wi-Fi,
+Aplicativos → Ferramentas de sistema → Buscar atualização online. Sem
+Wi-Fi, copie o `.p2.img.gz` e o `.p2.img.sha256` da release para
+`MUOS/update` no cartão e use Aplicativos → Ferramentas de sistema →
+Instalar atualização do sistema.
 
 Nenhum jogo ou BIOS acompanha o sistema.
 

@@ -117,7 +117,7 @@ Standalone emulators
 - YabaSanshiro standalone, GPL-2.0: https://github.com/christianhaitian/yabasanshiro-standalone c7618d2ecbf77b1e8188fa8af4fa1cfb34833a72 (Boost 1.83.0 static, BSL-1.0)
 - ScummVM v2026.4.0 (standalone and libretro core), GPL-3.0+: https://github.com/scummvm/scummvm $(git -C "$repo/build/scummvm-src" rev-parse HEAD 2>/dev/null) (libogg, libvorbis, FLAC: BSD-3-Clause)
 - DraStic r2.5.2.2 (c) Exophase, freeware, closed source, unmodified: https://drastic-ds.com
-- advanced_drastic hook libadvdrastic.so (trngaje, based on steward-fu's drastic-steward work), no licence file:
+- advanced_drastic hook libadvdrastic.so (trngaje, based on steward-fu's drastic-steward work), redistributed with the author's permission (no licence yet):
   https://github.com/trngaje/advanced_drastic d445a56349cce68f5337d02c9fe890de9d390f3f (libjson-c: MIT)
 - DraStic 640x480 layout art (steward-fu's collection; redistributed and modified with steward-fu's permission, 2026-11-27), via
   https://github.com/trngaje/drastic_layout e8dc3eb5bb51351bf3e93229e388ae9e5fea9adc

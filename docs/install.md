@@ -8,19 +8,17 @@ Português (Brasil): [install.pt-BR.md](install.pt-BR.md).
 
 ## What you need
 
-- An R36S or R35S with the **Panel 0** screen (board R36S V12, device tree
-  "R36S-V12 2023-08-18 Panel 0"), the default, or the R36S
-  clone "R36S-V12 2023-08-18 Variant 1 Panel 3 A": the tested units.
-  Other panels and clones are experimental (choose them as below) and
-  may show a black or garbled screen: nothing breaks, just put your old
-  card back.
+- An R36S or R35S, original or clone (choose your model as below). Tested
+  so far on an R35S with the Panel 0 screen and on the clone "R36S-V12
+  2023-08-18 Variant 1 Panel 3 A"; on other models the screen may stay
+  black or garbled: nothing breaks, just put your old card back.
 - A microSD card of 8 GB or more (a good brand; the card in slot 1 holds
   the system and your saves).
 - A PC with a card reader and balenaEtcher, Rufus or Raspberry Pi Imager.
-- Optional: a USB Wi-Fi adapter with the **Realtek RTL8821CU** or
-  **RTL8822BU** chip (for
-  SFTP, time sync and updates); a second microSD (FAT32 or exFAT) for
-  ROMs in slot 2.
+- Optional: a USB Wi-Fi adapter (for SFTP, time sync, updates and, if it
+  has it, Bluetooth); tested so far with the Realtek RTL8821CU (Wi-Fi and
+  Bluetooth) and RTL8822BU chips, other chips are experimental (README).
+  A second microSD (FAT32 or exFAT) for ROMs in slot 2.
 
 Keep your original card: writing this image erases the card you use.
 
@@ -45,8 +43,8 @@ choose your model on the PC: open the card's small boot partition
 (MUOSDIAG) and run `select-model.bat` (Windows), `select-model.command`
 (macOS) or, on Linux, `sh select-model.sh` in a terminal there; type the
 number of your model (clones end in "(clone)"). If you don't know your
-model, the [dArkOSen](https://github.com/djparentx/dArkOSen-R36S) DTB
-guides help identify it. At the first start the console restarts once by
+model, the [R36S DTB tools](https://r36s.dpdns.org/dtbTools.html) help
+identify it. At the first start the console restarts once by
 itself to apply the model; on a clone that takes about a minute and the
 screen may stay black until the restart: don't press any button.
 Keep headphones unplugged at that start: the system learns how the
@@ -104,6 +102,11 @@ No games or BIOS files are included; use only dumps of games you own.
 - **On a second card (slot 2):** a FAT32/exFAT card with a `ROMS` folder
   (`ROMS/<system>`); its games appear in Explore Content with the ones
   on the main card. It can go in or out with the console on.
+- **By USB cable (MTP, experimental):** Configuration → X (Advanced) →
+  USB Function → MTP, with the Wi-Fi adapter out of the USB-C port; the
+  card's storage shows up on the PC. **Unplug the charger from the DC
+  port first:** the USB-C port always puts out 5 V, and the PC does too.
+  Set USB Function back to Disabled to use the Wi-Fi adapter again.
 
 Systems that need BIOS files: PlayStation (`scph5501.bin` or similar),
 Sega CD (`bios_CD_U.bin`…), PC Engine CD (`syscard3.pce`), Dreamcast

@@ -11,18 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "v1.2.0-public": {
-      "reason": "Public v1.2.0 (m22k rootfs): round 14 clean, to publish on GitHub; delete after the release is confirmed",
-      "files": [
-        "dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz",
-        "dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.2.0.img.zst",
-        "dist/firmware/MustardOS-R36S-port-v1.2.0.img.zst.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.2.0.p2.img.gz",
-        "dist/firmware/MustardOS-R36S-port-v1.2.0.p2.img.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.2.0.manifest"
-      ]
-    },
     "test128-m22j": {
       "reason": "M22 items 12-13: centre LED on every model (muos-led, Power rows), kernel patch 0015; R35S p2 after trial-root T2 (kernel promoted by boot-sync)",
       "files": [

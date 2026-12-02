@@ -7,12 +7,13 @@ the current state is in [STATUS.md](STATUS.md), finished milestones in
 
 ## Where we are
 
-v1.1.3 (2026-11-30) reached parity with **MustardOS 2606.0 Andromeda**
-(the current stable release, pinned in `upstream-revisions.txt`; what
-remains: [upstream-gap.md](upstream-gap.md)). v1.2.0 (M22, to publish)
-adds dArkOSen's 13 rg351v clone models, colour temperature and the PSP
-fixes. Tested units: the R35S/R36S Panel 0 and one clone (Variant 1
-Panel 3 A); 22 other R36S models and 12 clones are experimental.
+**v1.2.0 published 2026-12-02** (GitHub's latest). It matches **MustardOS
+2606.0 Andromeda**, the current stable release (pinned in
+`upstream-revisions.txt`; what remains: [upstream-gap.md](upstream-gap.md)),
+and adds dArkOSen's 13 rg351v clone models, colour temperature, the
+centre LED settings and the PSP fixes. Tested units: an R35S (Panel 0)
+and one clone (Variant 1 Panel 3 A); 22 other R36S models and 12 clones
+are experimental. Next: P2 (M19), resumed.
 
 ## Priorities (decision 54)
 
@@ -47,13 +48,13 @@ through Core Management and Task Toolkit → Extras (decisions 55–56).
 | M14–M17 | v1.1.3 | Upstream hotkeys, Restore tasks, Pickles assets, credits, Mustard Terminal, Local DNS, Web Dashboard, ttyd, Syncthing, USB storage, storage migration, Core Management on p3, the missing systems and alternative cores, Wasabi, mReader, upstream applications and external launchers |
 | M18 | v1.1.3 | RetroArch as an application and second runtime |
 | M20 | v1.1.3 | Bluetooth (RTL8821CU), armhf userland, Danger settings, swap/zram, Direct Link + USB Function, hardware-less rows shown unavailable |
-| M22 | v1.2.0 | rg351v clone models (per-model U-Boot DTBs, muinput `rk-r35s-clone`, jack polarity learned per model), undervolt on every model, colour temperature, PSP fixes, the clones' centre LED |
+| M22 | v1.2.0 (2026-12-02) | rg351v clone models (per-model U-Boot DTBs, muinput `rk-r35s-clone`, jack polarity learned per model), undervolt on every model, colour temperature, the centre LED on every model with its settings (kernel patch 0015), PSP fixes (PPSSPP 2021 patches 010, 011) |
 
 Details per item: milestones.md.
 
 ## P2 — GPU and kernel base
 
-### M19 — Measurement (trial kernels only)
+### M19 — Measurement (trial kernels only; the next milestone)
 
 Both candidates boot as trial kernels (`muos-boot-slot`, fallback to the
 current kernel), never as main until M21:
@@ -91,6 +92,9 @@ VICE, ...). Heavy-system rule (AGENTS.md): performance first.
 
 ## Other tracks (unscheduled)
 
+- Fixes found in M22, before or with P2: the root filesystem stays rw at
+  runtime (S85 "busy" on every model); menu stalls during an SFTP copy
+  (smaller dirty limits to measure); the first boot's clock.
 - Game Link / Netplay between two consoles over Wi-Fi.
 - Overclock beyond stock (CPU above 1512 MHz, GPU above 520 MHz) as a
   labelled option.

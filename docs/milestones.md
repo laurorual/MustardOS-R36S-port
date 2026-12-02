@@ -4,7 +4,7 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
-## M22 — rg351v clones, v1.2.0 (2026-11-30 / 12-01)
+## M22 — rg351v clones, v1.2.0 (2026-11-30 / 12-01, published 2026-12-02)
 
 Decision 69. Plan: (1) the 13 dArkOSen clone DTBs + port deltas and
 their pinned U-Boot DTBs (`make-dtb-model.sh`, p1 `uboot-<sha12>.dtb`,
@@ -137,6 +137,11 @@ possible, not only the tested unit):
   to recovery, m22i retired. A menu stall the user saw while copying a
   game by SFTP to the public card's exFAT: measured 3 MB/s, CPU mostly
   idle, iowait ~25 % (dirty 16 %/4 %, upstream's defaults): known issue.
+- v1.2.0 published by the user 2026-12-02 (tag at 3c1cbe9, GitHub's
+  latest, 8 assets checked); local public image and zips deleted.
+  After it: trngaje allowed libadvdrastic.so (LICENSING 3b), README and
+  install guides reworded (offline update, generic hardware lines, the
+  DTB tools site, MTP with the charger caution), roadmap updated.
 
 ## M20 — v1.1.3: upstream parity completed (2026-11-29/30)
 
