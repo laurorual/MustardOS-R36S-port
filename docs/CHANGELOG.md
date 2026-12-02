@@ -3,6 +3,22 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
+## v1.2.0.1 (unreleased)
+
+A hotfix of v1.2.0.
+
+- **Scrappy** (artwork scraper) in Applications: its first start opens
+  Task Toolkit → Extras → Install Scrappy, which downloads the newest
+  Scrappy release (about 45 s over Wi-Fi); it is not part of the image.
+  Its Skyscraper now runs (the missing libgomp.so.1 is in the system).
+- **Smoother GBA and other systems with a shader:** with a colour shader,
+  or when a game misses frames, the emulator core now runs beside the
+  screen drawing instead of before it (on 15 cores: gpSP, mGBA, Snes9x,
+  Genesis Plus GX, PicoDrive, SwanStation, FBNeo and others). A gpSP game
+  with Dot Matrix - Advanced, colour correction and frame blending went
+  from 58.3 to 60 fps, without the audio crackle.
+- **PortMaster:** Options → Choose Language no longer closes PortMaster.
+
 ## v1.2.0 (unreleased)
 
 - **R36S clones:** the 13 clone models of dArkOSen (the "rg351v" board:

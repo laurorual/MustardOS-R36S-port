@@ -64,10 +64,11 @@ card, bootloader included (procedures.md).
 |---|---|---|
 | **`dist/firmware/test128-m22k.img.zst`** (raw `dd8897c1…`, p2 `f44c01c7…`; `build/m3a/test128-m22k.p2.img`) | v1.2.0: m22j + the Power rows per LED hardware | **recovery since 2026-12-01** (round 14 clean; m22i retired); on the R35S |
 | `dist/firmware/test128-m22j.img.zst` (raw `dfc48571…`, p2 `e1c656cf…`) | m22i + the centre LED (muos-led, Power rows, kernel 0015) | the R35S's p2-previous; the user found Off/Both meaningless on the R35S |
+| **`dist/firmware/MustardOS-R36S-port-v1.2.0.1.img.xz`** (public; raw `124c8047…`, p2 `68bee7e1…`; `.img.zst`, p2 update assets, `build/m3a/…v1.2.0.1.p2.img`) | v1.2.0 + the v1.2.0.1 items below | built 2026-12-02, check-public-image clean; **T3 on test128 in the R35S** (pending) |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.2.0 public | on GitHub (v1.2.0 = latest, 2026-12-02, 8 assets checked); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 3/5 (M2, m22j, m22k). `build/release`: notes
+`storage-retention.json`: 4/5 (M2, m22j, m22k, v1.2.0.1). `build/release`: notes
 and publish scripts of v1.1.1–v1.2.0 (templates; the v1.2.0 Portuguese
 notes in `docs/releases/v1.2.0.pt-BR.md`).
 
@@ -123,8 +124,11 @@ notes in `docs/releases/v1.2.0.pt-BR.md`).
 
 ## T3 queue
 
-Rounds up to 14 done (results in milestones.md). For the v1.2.0.1 image
-(not built yet; items done to T2 on the public card, see below):
+Rounds up to 14 done (results in milestones.md). Round 15, the public
+v1.2.0.1 image on **test128 in the R35S** (the only test card:
+original32 and the clone's card hold the user's public images and are
+never overwritten; SSH as root with the default password once Web
+Services is on, so the agent can collect logs):
 1. Applications → Scrappy on a card without it: the task screen
    "Instalar Scrappy" downloads (~45 s), then Applications → Scrappy
    opens Scrappy; a scrape of one system finishes (Skyscraper runs).

@@ -1457,6 +1457,12 @@ The open problems behind each "partial" are in STATUS.
 - **Exit:** every pugwash quit ends in a segfault after SDL's "Could not
   restore CRTC" (rc 0 from PortMaster.sh, the menu returns, audio
   intact): harmless, at SDL/libmali teardown.
+- **Scrappy's artwork size (v1.2.0.1):** its templates write full-screen
+  640x480 box art; muOS fits box art into the screen minus header,
+  footer and padding unless Configuration → Customisation → Content Box
+  Art is Fullscreen + Behind/Front (muxshare.c
+  `resolve_box_art_geometry`): with the default (Behind) it shows about
+  80 % size, centred. Upstream behaviour, not the port's.
 - **libretro ports** (2048 and others) call `/usr/bin/retroarch -L CORE`:
   the port's shim runs muxretro (`--no-content` when no file is given).
 - **Pad mapping (v1.1.1 T3):** the gamecontrollerdb store
