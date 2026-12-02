@@ -32,8 +32,8 @@ Next milestone: **M19 (P2)**, resumed. Plan: roadmap.md.
 - **The clone, 2026-12-02:** the user's public v1.2.0 card (SSH as
   root, default password, 192.168.15.10), Scrappy v8.0.7 installed by
   the new `muos-scrappy` (+ libgomp in its libs); until its reboot, bind
-  mounts of the v1.2.0.1 muxretro (adaptive run), `muos-shader-floor`
-  and `muos-governor`.
+  mounts of the v1.2.0.1 muxretro (adaptive run), `muos-shader-floor`,
+  `muos-governor`, `muos-portmaster` (LANG) and `func.sh`.
 - **The clone** (R36S-V12 2023-08-18 Variant 1 Panel 3 A, decision 70):
   original32, p2 = m22i plus the hand-deployed LED files (muos-led,
   muos-lowbattery, muos-suspend, a test libmuxmod, the pt-BR strings);
@@ -134,6 +134,9 @@ Rounds up to 14 done (results in milestones.md). For the v1.2.0.1 image
 3. A SNES game with a colour shader (moves to the run thread) and one
    without, a NES game (not on the allowlist), a PlayStation game:
    input feels as before, no stutter.
+4. Applications → PortMaster → Opções → Escolher idioma: the language
+   list opens (no return to the menu); Voltar twice, Sair: back in
+   Applications with the menu sounds.
 
 ## v1.2.0.1 items (2026-12-02, user requests)
 
@@ -154,6 +157,18 @@ Rounds up to 14 done (results in milestones.md). For the v1.2.0.1 image
   floor to 786 MHz while a shader is live. T2 (ROWE walk, ~70 s): 58.3 →
   60.0 fps, slow frames 8 % → <1 %, audio underruns 104 → 0
   (hardware-findings "The present blocks for the GPU's frame").
+- **PortMaster's Choose Language crashed it** (clone, user report):
+  pugwash reads `LANG` there but only `LC_ALL` came from muos-frontend
+  (`KeyError: 'LANG'`, reproduced over SSH). `muos-portmaster run`
+  exports `LANG=C.UTF-8` (PortMaster's default stays English, as on
+  muOS). The reported "no sound until a reboot" did not reproduce
+  (PipeWire graph, codec path and volume normal after the crash and
+  after pugwash's exit segfault); muos-frontend now also runs its
+  stuck-PipeWire check when an app returns. T2 on the clone: the
+  language list opens, quit back to Applications.
+- **Scrappy on the legacy path:** its `mux_launch.sh` calls upstream's
+  `SETUP_SDL_ENVIRONMENT` (not in the port's `func.sh`: "not found" in
+  app.log); `func.sh` defines it as a no-op (`sdl_env` already did it).
 
 ## Last milestone: M22 — rg351v clones, v1.2.0 (published 2026-12-02)
 

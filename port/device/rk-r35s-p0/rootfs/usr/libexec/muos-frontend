@@ -188,6 +188,10 @@ launch_app() {
     say "app ${a##*/}"
     run_session /opt/muos/log/app.log "$a/mux_launch.sh" "$a"
     say "app ${a##*/} exit rc=$?"
+    # v1.2.0.1: an app that crashed (PortMaster's language screen, clone
+    # T3: "no sound until a reboot", not reproduced) is checked on its way
+    # back, not only at the next launch
+    audio_check
     # an app may queue a task screen (PortMaster's first start installs it)
     [ "$(head -n 1 "$act" 2>/dev/null)" = task ] || echo appmenu > "$act"
     default_governor
