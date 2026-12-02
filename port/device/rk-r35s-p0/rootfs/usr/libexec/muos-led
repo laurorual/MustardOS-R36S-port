@@ -16,6 +16,9 @@
 #   muos-led refresh      apply the settings again (Power screen save)
 #   muos-led show COLOUR  blue|red|both|off, for tests
 #   muos-led status
+#   /run/muos/led.lines: "one" or "two", written on every hardware use: the
+#   Power screen offers only what the LED can show (one line: blue or red,
+#   no Off/Both, no sleep row)
 # Hardware: the R35S and dArkOSen's other models drive GPIO 77 (G2_B5), a
 # single bicolour line (arkos4clone's "origin" DTBs: led-gpio, high red,
 # low blue): blue+red shows red and off shows blue (the pin as input also
@@ -54,6 +57,8 @@ hw() { # blue|red|both|off
     if [ -n "${MUOS_LED_RED:-}" ]; then red=$MUOS_LED_RED blue=${MUOS_LED_BLUE:-}
     elif is_clone; then red=$(export_pin 17) || return 0; blue=$(export_pin 0) || blue=
     else red=$(export_pin 77) || return 0; blue=; fi
+    lines=one; [ -n "$blue" ] && lines=two
+    [ "$(cat "$run/led.lines" 2>/dev/null)" = "$lines" ] || { mkdir -p "$run"; echo "$lines" > "$run/led.lines"; }
     if [ -n "$blue" ]; then
         case $1 in blue) pin "$red" 0; pin "$blue" 1 ;; red) pin "$red" 1; pin "$blue" 0 ;;
             both) pin "$red" 1; pin "$blue" 1 ;; *) pin "$red" 0; pin "$blue" 0 ;; esac

@@ -14,15 +14,15 @@ Phase 5 (own-card firmware). M1–M20 done; **v1.1.3 published
 2026-11-30** (GitHub's latest). **Now: M22, v1.2.0 (rg351v clone
 models, decision 69).** Rounds 10–13 done; items 12–13 (the centre LED
 on every model, its settings, kernel patch 0015) done to T2 on both
-consoles in **m22j**, the v1.2.0 candidate (public image and zips
+consoles in **m22k**, the v1.2.0 candidate (public image and zips
 rebuilt). **m22i is the recovery image** until round 14. Next: round 14,
 then the user publishes v1.2.0; then P2 (M19). Plan: roadmap.md.
 
 ## Device and bench
 
 - **R35S** (Panel 0, DT model "R36S-V12 2023-08-18 Panel 0"): the bench
-  device, test128 in slot 1, **p2 = test128-m22j** (trial-root T2,
-  write-p2 2026-12-01; p2-previous = m22c), kernel `Image-c00fe5926868`
+  device, test128 in slot 1, **p2 = test128-m22k** (trial-root T2,
+  write-p2 2026-12-01; p2-previous = m22j), kernel `Image-c00fe5926868`
   (patch 0015) promoted by boot-sync's kernel-update trial, main DTB
   `panel0-fe60c4625ecc` (uv-50-25, LDO1 on); battery capacity learned
   2434 mAh.
@@ -32,7 +32,7 @@ then the user publishes v1.2.0; then P2 (M19). Plan: roadmap.md.
   kernel `Image-c00fe5926868` (patch 0015) promoted as main (trial
   `led-0015`); model DTB `panel0-655205641a79`, undervolt off; jack
   polarity learned. Off now (one of test128/original32 online at a
-  time: same SSH host key). Next time online: m22j by trial root +
+  time: same SSH host key). Next time online: m22k by trial root +
   write-p2. Stock card untouched (`build/clone/stock/`).
 - Wi-Fi dongle 0bda:c820 in the only USB-C port (a hub or an LED
   keyboard browns it out). `user_init` = 1 on the dev cards (trial
@@ -54,14 +54,14 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m22j.img.zst` (raw `dfc48571…`, p2 `e1c656cf…`; `build/m3a/test128-m22j.p2.img`) | v1.2.0 candidate: m22i + the centre LED (muos-led, Power rows, kernel 0015) | on the R35S (T2: trial root, t2-m20 22/22, headphone, LED red/blue, kernel trial promoted); T3 round 14 |
+| `dist/firmware/test128-m22k.img.zst` (raw `dd8897c1…`, p2 `f44c01c7…`; `build/m3a/test128-m22k.p2.img`) | v1.2.0 candidate: m22j + the Power rows per LED hardware (one-line R35S: blue/red, no sleep row) | on the R35S (T2: trial root, t2-m20 22/22, headphone, the rows checked on screen); T3 round 14 |
+| `dist/firmware/test128-m22j.img.zst` (raw `dfc48571…`, p2 `e1c656cf…`) | m22i + the centre LED (muos-led, Power rows, kernel 0015) | the R35S's p2-previous; the user found Off/Both meaningless on the R35S |
 | **`dist/firmware/test128-m22i.img.zst`** (raw `91529a85…`, p2 `dedf2a3f…`) | M22 through PPSSPP patch 011 | **recovery since 2026-12-01** (round 13 clean) |
-| `dist/firmware/test128-m22h.img.zst` (raw `ebcaef17…`, p2 `8b6fbece…`) | m22i without patch 011 | retire when m22j becomes recovery |
-| `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` + p2 update assets (raw `b591c218…`, p2 `82c7cbcf…`) | public v1.2.0 candidate (m22j) | T3 round 14 |
+| `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` + p2 update assets (raw `74b0744b…`, p2 `6309060e…`) | public v1.2.0 candidate (m22k) | T3 round 14 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.1.3 public | on GitHub (v1.1.3 = latest); local files deleted | T3 ok |
 
-`storage-retention.json`: 5/5 (M2, m22h, m22i, m22j, v1.2.0-public).
+`storage-retention.json`: 5/5 (M2, m22i, m22j, m22k, v1.2.0-public; m22h retired).
 `build/release`: notes and publish scripts (v1.1.1–v1.2.0),
 `v1.2.0-notes.md` (Portuguese in `docs/releases/v1.2.0.pt-BR.md`),
 `publish-v1.2.0.sh` and the v1.2.0 source zips (rebuilt with each
@@ -116,20 +116,19 @@ candidate; the script's commit names them).
 Rounds up to 13 done (results in milestones.md); the clone's LED rows
 checked by the user on 2026-12-01 (OK).
 
-**Round 14 (M22, the R35S on m22j, then the public v1.2.0).** Volume low
+**Round 14 (M22, the R35S on m22k, then the public v1.2.0).** Volume low
 at night.
-1. R35S: Configuração → Energia → (fim da lista) LED central: Vermelho →
-   salvar → o LED fica vermelho; Azul → azul. "Desligado" e "Azul e
-   vermelho" no R35S mostram azul e vermelho (LED de um fio só).
+1. R35S: Configuração → Energia → (fim da lista) LED central: só Azul e
+   Vermelho; Vermelho → salvar → vermelho; Azul → azul. A linha "em
+   repouso" não aparece no R35S.
 2. R35S: LED central com bateria baixa: Vermelho piscando; Indicador de
    Bateria Baixa acima da carga atual (ex. 95 %) → salvar → o LED pisca
    vermelho; voltar o indicador a 25 % e a opção a Vermelho.
-3. R35S: LED central em repouso: Desligado → Power (sleep): o LED apaga?
-   (num fio só deve ficar azul); acordar → normal. Voltar a Como antes.
-4. Imagem pública `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` num
+3. Imagem pública `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` num
    cartão, modelo do clone escolhido no PC → no clone: primeiro início,
-   Configuração → Energia mostra as três linhas do LED; LED azul.
-5. R35S com a mesma imagem pública (sem escolher modelo): primeiro
+   Configuração → Energia mostra as três linhas do LED com todas as
+   opções; LED azul.
+4. R35S com a mesma imagem pública (sem escolher modelo): primeiro
    início, LED azul, God of War abre o novo jogo.
 
 ## Current milestone: M22 — rg351v clones, v1.2.0
@@ -141,10 +140,10 @@ type, the original R36S has one bicolour line (GPIO 77). `muos-led`
 drives each, MustardOS's default (steady red with the warning), with
 Configuration → Power rows (frontend 0014 now battery capacity + LED);
 kernel patch 0015 stops the BSP charger driving GPIO 0. T2 on both
-consoles in m22j.
+consoles in m22k (the R35S's rows: blue/red only, round 13 extra).
 
-Then: the user runs `build/release/publish-v1.2.0.sh`; m22j → recovery
-(m22h retired); the clone onto m22j when it is back on SSH.
+Then: the user runs `build/release/publish-v1.2.0.sh`; m22k → recovery;
+the clone onto m22k when it is back on SSH.
 
 ## Next milestone: M19 (P2, started 2026-11-29, paused)
 

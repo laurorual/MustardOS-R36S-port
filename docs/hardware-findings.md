@@ -32,7 +32,7 @@ The open problems behind each "partial" are in STATUS.
 | Wi-Fi (RTL8821CU dongle; RTL8822BU 2357:0115 user-tested on v1.1.0; others experimental since M10) | T3 partial | Profiles, scan, sleep/wake, replug; warm-reboot H2C 1 in 7, dwc2 missed events (watchdog), firmware error loop with no traffic (once, M5) | Network and USB |
 | SSH / SFTP | T3 partial | Developer SSH/SFTP; menu SFTP jailed on 2022 (FileZilla saved site open) | Network and USB |
 | RTC / clock | T3 | RK817 RTC in UTC, time zone, NTP | Power and battery |
-| LEDs / rumble | T3 | Centre LED via `muos-led` (M22): R35S GPIO 77 one bicolour line (high red, low blue: no off, no both); clones red GPIO 17 + blue GPIO 0 (needs kernel 0015); Configuration → Power rows; the red charge LED is hardware; no rumble motor | Power and battery |
+| LEDs / rumble | T3 | Centre LED via `muos-led` (M22): R35S GPIO 77 one bicolour line (high red, low blue: no off, no both; the Power rows offer blue/red only there, `/run/muos/led.lines`); clones red GPIO 17 + blue GPIO 0 (needs kernel 0015); Configuration → Power rows; the red charge LED is hardware; no rumble motor | Power and battery |
 | Colour temperature | T3 | VOP gamma LUT (256 entries, `drmModeCrtcSetGamma`, as dArkOSen's night filter): `muos-colour`, −10…10 (M22) | Display |
 | Bluetooth | T3 | Through the RTL8821CU dongle (btusb/btrtl, bluez, M20); headsets, controllers | Network and USB |
 | Slot 2 (`ff380000.dwmmc`) | T3 | exFAT/FAT32/ext4 at /mnt/sdcard, hotplug; the clones' card detect needs a pull-up (`muos-sd2-detect`, M22) | Storage |

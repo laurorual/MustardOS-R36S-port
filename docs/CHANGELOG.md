@@ -33,8 +33,8 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
   while the low battery warning shows, as MustardOS does. Configuration →
   Power → Centre LED, Centre LED at Low Battery and Centre LED in Sleep
   choose its colour (blue, red, both, off; blinking red at low battery)
-  or turn it off in sleep. The original R36S/R35S LED has one wire: there
-  Off shows blue and Blue and Red shows red. The charge LED is hardware
+  or turn it off in sleep. The original R36S/R35S LED has one wire, so
+  there the screen offers blue or red only. The charge LED is hardware
   and always lights on the charger. Fixed on the clones: the system kept
   forcing the blue LED on (a charger driver bug).
 - **Colour temperature** (all models): Configuration → General Settings

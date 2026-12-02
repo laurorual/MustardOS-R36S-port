@@ -12,7 +12,7 @@
       ]
     },
     "v1.2.0-public": {
-      "reason": "Public v1.2.0 candidate (m22j rootfs: LED settings, kernel 0015): T3 round 14, then GitHub release",
+      "reason": "Public v1.2.0 candidate (m22k rootfs: LED settings per hardware, kernel 0015): T3 round 14, then GitHub release",
       "files": [
         "dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz",
         "dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz.sha256",
@@ -21,15 +21,6 @@
         "dist/firmware/MustardOS-R36S-port-v1.2.0.p2.img.gz",
         "dist/firmware/MustardOS-R36S-port-v1.2.0.p2.img.sha256",
         "dist/firmware/MustardOS-R36S-port-v1.2.0.manifest"
-      ]
-    },
-    "test128-m22h": {
-      "reason": "M22 round 11 fix: PPSSPP 2021 without dArkOS patch 006 (God of War's opening video grew it to an OOM kill); clone p2 after trial-root T2",
-      "files": [
-        "dist/firmware/test128-m22h.img.zst",
-        "dist/firmware/test128-m22h.img.zst.sha256",
-        "build/m3a/test128-m22h.p2.img",
-        "dist/firmware/test128-m22h.manifest"
       ]
     },
     "test128-m22i": {
@@ -48,6 +39,15 @@
         "dist/firmware/test128-m22j.img.zst.sha256",
         "build/m3a/test128-m22j.p2.img",
         "dist/firmware/test128-m22j.manifest"
+      ]
+    },
+    "test128-m22k": {
+      "reason": "M22 item 13 fix: the Power screen offers only what the LED can show (one-line R35S: blue/red, no sleep row; muos-led writes led.lines); R35S p2 after trial-root T2",
+      "files": [
+        "dist/firmware/test128-m22k.img.zst",
+        "dist/firmware/test128-m22k.img.zst.sha256",
+        "build/m3a/test128-m22k.p2.img",
+        "dist/firmware/test128-m22k.manifest"
       ]
     }
   },

@@ -126,6 +126,13 @@ possible, not only the tested unit):
   22/22, headphone, low battery red/blue), write-p2, boot-sync armed and
   promoted kernel c00fe592. Root rw: S85 "busy" on every model; not the
   UI, battery, S95 or the muos-cores binds (STATUS).
+- The user on the R35S (m22j): Blue and Red showed red, Off showed blue
+  (the one-line LED). m22k: muos-led writes `/run/muos/led.lines`; on
+  "one" the Power screen offers Blue/Red, Red/Blue/Red blinking and hides
+  the sleep row (codes unchanged, index <-> code maps). T2 on the R35S:
+  the rows on screen (t2-ui open power), trial root t2-m20 22/22,
+  headphone, write-p2. (A blind launcher navigation opened a History
+  game: killed without a save; use `t2-ui.sh open MODULE`.)
 
 ## M20 — v1.1.3: upstream parity completed (2026-11-29/30)
 
