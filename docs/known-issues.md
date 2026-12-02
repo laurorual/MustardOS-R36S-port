@@ -42,7 +42,11 @@ MustardOS team.
   (a restart is not enough). One device at a time: Wi-Fi adapter, USB
   drive, USB-C headphones or a USB Ethernet adapter. With USB Function
   (MTP or ADB) on, the port works as a device for a PC: the Wi-Fi
-  adapter does not work there until USB Function is Disabled again. USB headphones with
+  adapter does not work there until USB Function is Disabled again. The
+  port's 5 V output stays on in that mode too (its ID pin is wired to
+  ground; no software switch): with a PC connected, unplug the charger
+  from the DC port first, and never connect it to another console's
+  USB-C port. USB headphones with
   a USB-A plug on an adapter did not work on the bench (USB-C ones did).
 
 ## Systems

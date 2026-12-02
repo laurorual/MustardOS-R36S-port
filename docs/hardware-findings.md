@@ -897,7 +897,11 @@ The open problems behind each "partial" are in STATUS.
 - **RK817 BOOST** is `RK817_POWER_EN_REG(3)` = 0xB4, enable bit 1 with
   write mask bit 5 (0x20 off, 0x22 on). It is **not** the USB port's 5 V
   (M4f): with it off (0xB4 read 0x00) the dongle stayed connected, on
-  battery and on the charger. The port's supply is not in the DT.
+  battery and on the charger. The port's supply is not in the DT. So the OTG port puts out 5 V whatever its role: in
+  USB Function's device mode (muos-usb-role, ID forced high) a PC's 5 V
+  meets the console's on VBUS. User-facing caution (README, 2026-12-01):
+  MTP/ADB without the charger on the DC port, never USB-C to another
+  console. Not measured with a meter.
 - **dwc2 rebind** (`/sys/bus/platform/drivers/dwc2/{unbind,bind}`
   `ff300000.usb`) re-detects the port and re-enumerates the dongle in
   < 1 s (M4f; muos-usb-watchdog uses it).

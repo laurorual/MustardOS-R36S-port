@@ -52,6 +52,11 @@ Experimental (not tested, feedback welcome):
   Ralink RT5370 and RT73 families. Bluetooth of other Realtek adapters.
 - USB Function (MTP, ADB) and Direct Link.
 
+> **USB-C (OTG) port caution:** this port always puts out 5 V (the
+> hardware gives software no switch for it). With USB Function (MTP, ADB)
+> connected to a PC, unplug the charger from the DC port first, and never
+> connect the USB-C port to another console's USB-C port.
+
 Not supported: Y3506 ("soysauce") boards, R50S, 720p and 1024x768
 screens.
 

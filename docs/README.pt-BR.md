@@ -53,6 +53,11 @@ Experimental (não testado, retorno bem-vindo):
   Realtek.
 - Função USB (MTP, ADB) e Direct Link.
 
+> **Cuidado com a porta USB-C (OTG):** ela sempre fornece 5 V (o hardware
+> não deixa o software desligar). Com a Função USB (MTP, ADB) ligada a um
+> PC, tire antes o carregador da porta DC, e nunca ligue a USB-C a outro
+> console pela USB-C dele.
+
 Não suportado: placas Y3506 ("soysauce"), R50S, telas 720p e 1024x768.
 
 Problemas conhecidos: [known-issues.md](known-issues.md) (em inglês).
