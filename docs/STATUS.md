@@ -64,7 +64,7 @@ card, bootloader included (procedures.md).
 |---|---|---|
 | **`dist/firmware/test128-m22k.img.zst`** (raw `dd8897c1…`, p2 `f44c01c7…`; `build/m3a/test128-m22k.p2.img`) | v1.2.0: m22j + the Power rows per LED hardware | **recovery since 2026-12-01** (round 14 clean; m22i retired); on the R35S |
 | `dist/firmware/test128-m22j.img.zst` (raw `dfc48571…`, p2 `e1c656cf…`) | m22i + the centre LED (muos-led, Power rows, kernel 0015) | the R35S's p2-previous; the user found Off/Both meaningless on the R35S |
-| **`dist/firmware/MustardOS-R36S-port-v1.2.0.1.img.xz`** (public; raw `124c8047…`, p2 `68bee7e1…`; `.img.zst`, p2 update assets, `build/m3a/…v1.2.0.1.p2.img`) | v1.2.0 + the v1.2.0.1 items below | built 2026-12-02, check-public-image clean; **T3 on test128 in the R35S** (pending) |
+| **`dist/firmware/MustardOS-R36S-port-v1.2.0.1.img.xz`** (public; raw `e806c2d2…`, p2 `61ff6de1…`; `.img.zst`, p2 update assets, `build/m3a/…v1.2.0.1.p2.img`) | v1.2.0 + the v1.2.0.1 items below | built 2026-12-02, check-public-image clean; **T3 on test128 in the R35S** (pending) |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.2.0 public | on GitHub (v1.2.0 = latest, 2026-12-02, 8 assets checked); local files and source zips deleted | T3 ok |
 
@@ -141,6 +141,10 @@ Services is on, so the agent can collect logs):
 4. Applications → PortMaster → Opções → Escolher idioma: the language
    list opens (no return to the menu); Voltar twice, Sair: back in
    Applications with the menu sounds.
+5. Fresh card: Explore a system with artwork (Scrappy's): the box art
+   fills the screen behind the list, centred; Configuração →
+   Personalização shows Capa do conteúdo = Tela cheia + Atrás and its
+   alignment = Centro.
 
 ## v1.2.0.1 items (2026-12-02, user requests)
 
@@ -170,6 +174,11 @@ Services is on, so the agent can collect logs):
   after pugwash's exit segfault); muos-frontend now also runs its
   stuck-PipeWire check when an app returns. T2 on the clone: the
   language list opens, quit back to Applications.
+- **Box art defaults** (user request after the Scrappy artwork report):
+  `config/visual/boxart` 2 (Content Box Art = Fullscreen + Behind) and
+  `boxartalign` 9 (Middle Centre; muxcustom saves the dropdown index,
+  alignment + 1). S91 adds them to a p3 config that lacks them, so an
+  updated card that never changed these settings gets them too.
 - **Scrappy on the legacy path:** its `mux_launch.sh` calls upstream's
   `SETUP_SDL_ENVIRONMENT` (not in the port's `func.sh`: "not found" in
   app.log); `func.sh` defines it as a no-op (`sdl_env` already did it).

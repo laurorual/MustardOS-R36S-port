@@ -18,6 +18,10 @@ A hotfix of v1.2.0.
   with Dot Matrix - Advanced, colour correction and frame blending went
   from 58.3 to 60 fps, without the audio crackle.
 - **PortMaster:** Options → Choose Language no longer closes PortMaster.
+- **Box art fills the screen by default:** Configuration → Customisation
+  → Content Box Art is now Fullscreen + Behind, centred (Scrappy's
+  artwork is made for the whole screen). A card that already changed
+  these settings keeps its own choice.
 
 ## v1.2.0 (unreleased)
 
