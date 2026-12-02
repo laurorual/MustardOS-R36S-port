@@ -32,7 +32,7 @@ Português (Brasil): [README.pt-BR.md](docs/README.pt-BR.md).
 Full guide, storage choices and model selection:
 [docs/install.md](docs/install.md).
 
-**Updates** (games, saves and settings stay): with Wi-Fi, Applications →
+**Updates** (games, saves, settings and the chosen model stay): with Wi-Fi, Applications →
 Task Toolkit → Check for Online Update. Without Wi-Fi, copy the release's
 `.p2.img.gz` and `.p2.img.sha256` to `MUOS/update` on the card, then
 Applications → Task Toolkit → Install Firmware Update.

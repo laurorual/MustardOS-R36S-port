@@ -32,7 +32,7 @@ English: [README.md](../README.md).
 Guia completo, opções de armazenamento e escolha de modelo:
 [install.pt-BR.md](install.pt-BR.md).
 
-**Atualizações** (jogos, saves e configurações ficam): com Wi-Fi,
+**Atualizações** (jogos, saves, configurações e o modelo escolhido ficam): com Wi-Fi,
 Aplicativos → Ferramentas de sistema → Buscar atualização online. Sem
 Wi-Fi, copie o `.p2.img.gz` e o `.p2.img.sha256` da release para
 `MUOS/update` no cartão e use Aplicativos → Ferramentas de sistema →

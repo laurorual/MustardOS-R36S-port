@@ -115,8 +115,9 @@ Sega CD (`bios_CD_U.bin`…), PC Engine CD (`syscard3.pce`), Dreamcast
 
 ## Atualizações
 
-Só a partição do sistema muda; jogos, saves e configurações ficam. Nada
-é baixado sem perguntar.
+Só a partição do sistema muda; jogos, saves e configurações ficam, assim
+como o modelo escolhido no seletor (e a escolha do undervolt): não é
+preciso rodar o seletor de novo. Nada é baixado sem perguntar.
 
 - Com Wi-Fi: Aplicativos → Ferramentas de sistema → "Buscar atualização
   online" mostra uma versão nova e pergunta antes de baixar e antes de

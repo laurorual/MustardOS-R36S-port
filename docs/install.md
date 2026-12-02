@@ -114,8 +114,9 @@ Sega CD (`bios_CD_U.bin`…), PC Engine CD (`syscard3.pce`), Dreamcast
 
 ## Updates
 
-Only the system partition changes; games, saves and settings stay.
-Nothing is downloaded without asking.
+Only the system partition changes; games, saves and settings stay, and
+so does the model chosen with the selector (and the undervolt choice): no
+need to run the selector again. Nothing is downloaded without asking.
 
 - With Wi-Fi: Applications → Task Toolkit → "Check for Online Update"
   shows a newer release and asks before downloading it and before
