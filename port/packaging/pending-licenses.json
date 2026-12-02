@@ -1,6 +1,6 @@
 {
  "policy": "docs/LICENSING.md is the single source (states: open, permitted, community practice, removed); this file mirrors its non-open rows",
- "updated": "2026-11-28",
+ "updated": "2026-12-02",
  "items": [
   {
    "id": "hardkernel-mali-r13p0-rk3326",
@@ -125,7 +125,7 @@
   },
   {
    "id": "downloads-not-distributed",
-   "component": "Syncthing v2.0.2, Core Management cores (MustardOS/extra), Extras (vTree Gold, 2048 Plus, RetroArch data from MustardOS/internal)",
+   "component": "Syncthing v2.0.2, Core Management cores (MustardOS/extra), Extras (vTree Gold, 2048 Plus, RetroArch data from MustardOS/internal), Scrappy v8.0.7 (saitamasahil/scrappy, MIT)",
    "status": "not distributed by the port: the user downloads them from their projects (decisions 55-56)",
    "reference": "docs/LICENSING.md"
   }

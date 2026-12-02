@@ -230,6 +230,17 @@ The open problems behind each "partial" are in STATUS.
     59.63 fps average, frame median 16.687 ms, p95 16.904 ms.
   - With the GBM provider it needed 3 local patches.
   - (phase4-native-graphics.md, phase4-graphics.md)
+- **The present blocks for the GPU's frame (2026-12-02, public v1.2.0,
+  muxretro perf capture):** `SDL_RenderPresent` returns only after about
+  7.5 ms (≈ the Mali's busy time per frame, its load ~44 % at 520 MHz)
+  whatever the time to vblank, so on one thread core + draw + flip run in
+  series. Pokemon R.O.W.E. on gpSP with Dot Matrix - Advanced, colour
+  correction and frame mixing: core 5–13 ms, colour pass 2.4 ms, flip
+  8.4 ms → 58.3 fps, 8 % of frames over 18.5 ms, 104 audio underruns in
+  ~70 s. With the core on muxretro's run thread (patch 0007, as
+  pcsx_rearmed): 60.0 fps, 1.4 %, 6; with the DDR floor at 786 MHz too
+  (dmc_ondemand sat at 528 MHz; colour pass 3.4 → 2.6 ms): 0 underruns.
+  Without a shader the single thread kept 60 fps (p95 17.8 ms).
 
 ## Input
 

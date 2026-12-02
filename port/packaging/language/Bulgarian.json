@@ -136,6 +136,8 @@
     "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Без включени слушалки: научава отново как тази конзола чете жака за слушалки (ако високоговорителят мълчи без нищо включено).",
     "Headphone jack checked": "Жакът за слушалки е проверен",
     "Not needed on this model": "Не е нужно за този модел",
-    "Unplug the headphones and run it again": "Извадете слушалките и стартирайте отново"
+    "Unplug the headphones and run it again": "Извадете слушалките и стартирайте отново",
+    "Install Scrappy": "Инсталиране на Scrappy",
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Изтегля Scrappy (около 55 MB, от изданията му в GitHub) на картата (нужен е Wi-Fi). След това се отваря от Приложения и изтегля обложки за игрите ви."
   }
 }

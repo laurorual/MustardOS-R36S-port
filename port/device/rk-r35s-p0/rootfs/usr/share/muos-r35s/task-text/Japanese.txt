@@ -122,6 +122,8 @@ Install OpenBOR	OpenBOR をインストール
 Download this MustardOS emulator to the card (needs Wi-Fi). Its games then open from Explore Content.	この MustardOS エミュレーターをカードにダウンロードします（Wi-Fi が必要）。その後ゲームはコンテンツ探索から開きます。
 Install Pyxel	Pyxel をインストール
 Download Pyxel (about 45 MB, from the Python Package Index) to the card (needs Wi-Fi). Its .pyxapp games then open from Explore Content.	Pyxel（約 45 MB、Python パッケージインデックスから）をカードにダウンロードします（Wi-Fi が必要）。その後 .pyxapp ゲームはコンテンツ探索から開きます。
+Install Scrappy	Scrappy をインストール
+Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.	Scrappy（約 55 MB、GitHub のリリースから）をカードにダウンロードします（Wi-Fi が必要）。その後アプリケーションから開き、ゲームのカバー画像を取得します。
 Install MIDI Soundfonts	MIDI Soundfonts をインストール
 Download MustardOS's MIDI soundfonts (about 128 MB) to MUOS/soundfont on the card (needs Wi-Fi), for MIDI music in games and the menu. Your own soundfonts there stay.	MustardOS の MIDI サウンドフォント（約 128 MB）をカードの MUOS/soundfont にダウンロードします（Wi-Fi が必要）。ゲームとメニューの MIDI 音楽用で、そこにある自分のサウンドフォントは残ります。
 Network Tasks	ネットワークタスク

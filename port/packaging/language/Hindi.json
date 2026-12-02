@@ -136,6 +136,8 @@
     "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "हेडफ़ोन निकालकर: यह कंसोल हेडफ़ोन जैक को कैसे पढ़ता है, फिर से सीखता है (जब कुछ न लगा हो और स्पीकर चुप रहे तब उपयोग करें)।",
     "Headphone jack checked": "हेडफ़ोन जैक जाँचा गया",
     "Not needed on this model": "इस मॉडल पर ज़रूरी नहीं",
-    "Unplug the headphones and run it again": "हेडफ़ोन निकालें और फिर से चलाएँ"
+    "Unplug the headphones and run it again": "हेडफ़ोन निकालें और फिर से चलाएँ",
+    "Install Scrappy": "Scrappy इंस्टॉल करें",
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Scrappy (लगभग 55 MB, इसके GitHub रिलीज़ से) कार्ड पर डाउनलोड करता है (Wi-Fi चाहिए)। फिर यह ऐप्लिकेशन से खुलता है और आपके गेम के कवर डाउनलोड करता है।"
   }
 }

@@ -136,6 +136,8 @@
     "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Casque débranché : réapprend dans quel sens cette console lit sa prise casque (à utiliser si le haut-parleur reste muet sans rien de branché).",
     "Headphone jack checked": "Prise casque vérifiée",
     "Not needed on this model": "Inutile sur ce modèle",
-    "Unplug the headphones and run it again": "Débranchez le casque et relancez"
+    "Unplug the headphones and run it again": "Débranchez le casque et relancez",
+    "Install Scrappy": "Installer Scrappy",
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Télécharge Scrappy (environ 55 Mo, depuis ses versions GitHub) sur la carte (Wi-Fi requis). Il s'ouvre ensuite depuis Applications, où il récupère les jaquettes de vos jeux."
   }
 }

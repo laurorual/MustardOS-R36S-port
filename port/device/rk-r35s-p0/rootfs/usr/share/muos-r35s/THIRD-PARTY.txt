@@ -57,6 +57,8 @@ System
   (MPL-2.0, https://github.com/syncthing/syncthing) to the card on its first start
 - libvpx 1.13.1 (libvpx.so.8, decoders only), BSD-3-Clause: https://github.com/webmproject/libvpx
   10b9492dcf05b652e2e4b370e205bd605d421972 (for MustardOS's OpenBOR builds)
+- libgomp.so.1 (GCC 13.4.0's OpenMP runtime, for Scrappy's Skyscraper), GPL-3.0-or-later with the GCC Runtime Library
+  Exception 3.1: built from the toolchain's gcc-13.4.0 source (in the source bundle, legal-info gcc-final)
 - vTree Gold, 2048 Plus, RetroArch's data, the Java runtime, mReader, XRoar, Crisp Game Lib, OpenBOR and the MIDI soundfonts
   are NOT included: Task Toolkit -> Extras downloads them from MustardOS
   (https://github.com/MustardOS/internal, the pinned commit) to the card; Pyxel (MIT) is NOT included:
@@ -71,6 +73,8 @@ System
 - PortMaster is NOT included: Applications -> PortMaster downloads it on its first start from
   https://github.com/PortsMaster/PortMaster-GUI (MIT; its tools carry their own licences in
   MUOS/PortMaster/licenses); its runtimes and ports come from the PortMaster project and their authors
+- Scrappy is NOT included: Applications -> Scrappy downloads it on its first start from
+  https://github.com/saitamasahil/scrappy (MIT; its bundled Skyscraper, LOVE and libraries carry their own licences)
 
 Libretro cores
 - snes9x2005, Snes9x licence (non-commercial): https://github.com/libretro/snes9x2005 a79dfe9047e7fec58808aefe48ad2bf499c7af11

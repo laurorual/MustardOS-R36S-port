@@ -731,6 +731,8 @@
     "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "拔出耳机后运行：重新学习本机读取耳机插孔的方式（未插任何设备但扬声器无声时使用）。",
     "Headphone jack checked": "耳机插孔已检查",
     "Not needed on this model": "此型号无需此操作",
-    "Unplug the headphones and run it again": "请拔出耳机后再运行"
+    "Unplug the headphones and run it again": "请拔出耳机后再运行",
+    "Install Scrappy": "安装 Scrappy",
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "将 Scrappy（约 55 MB，来自其 GitHub 发布版）下载到存储卡（需要 Wi-Fi）。然后从应用程序中打开，为你的游戏获取封面图。"
   }
 }

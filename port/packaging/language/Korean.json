@@ -136,6 +136,8 @@
     "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "헤드폰을 뺀 상태에서: 이 기기가 헤드폰 잭을 읽는 방식을 다시 학습합니다(아무것도 꽂지 않았는데 스피커가 조용할 때 사용).",
     "Headphone jack checked": "헤드폰 잭 확인됨",
     "Not needed on this model": "이 모델에서는 필요 없음",
-    "Unplug the headphones and run it again": "헤드폰을 빼고 다시 실행하세요"
+    "Unplug the headphones and run it again": "헤드폰을 빼고 다시 실행하세요",
+    "Install Scrappy": "Scrappy 설치",
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Scrappy(약 55MB, GitHub 릴리스에서)를 카드에 다운로드합니다(Wi-Fi 필요). 그런 다음 응용 프로그램에서 열어 게임 표지 이미지를 받아옵니다."
   }
 }

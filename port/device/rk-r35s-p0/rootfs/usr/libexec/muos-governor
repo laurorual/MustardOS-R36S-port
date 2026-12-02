@@ -78,6 +78,9 @@ if [ -w "$dmc/governor" ]; then
         cat "$saved" > "$dmc/governor" && rm -f "$saved"
     fi
 fi
+# A colour shader's DDR floor (muos-shader-floor) ends with its flag.
+[ -e /run/muos/shader.gpufloor ] || [ ! -w "$dmc/min_freq" ] ||
+    tr ' ' '\n' < "$dmc/available_frequencies" | grep . | sort -n | head -n1 > "$dmc/min_freq" 2>/dev/null
 # The profile in force, for muos-boost (muxretro's own governor boost
 # flips scaling_governor to performance for a while; this does not).
 mkdir -p /run/muos && printf '%s\n' "$gov" > /run/muos/governor.active

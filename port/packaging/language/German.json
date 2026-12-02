@@ -136,6 +136,8 @@
     "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Ohne eingesteckten Kopfhörer: lernt neu, wie diese Konsole ihre Kopfhörerbuchse liest (wenn der Lautsprecher ohne Kopfhörer stumm bleibt).",
     "Headphone jack checked": "Kopfhörerbuchse geprüft",
     "Not needed on this model": "Bei diesem Modell nicht nötig",
-    "Unplug the headphones and run it again": "Kopfhörer abziehen und erneut ausführen"
+    "Unplug the headphones and run it again": "Kopfhörer abziehen und erneut ausführen",
+    "Install Scrappy": "Scrappy installieren",
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Lädt Scrappy (etwa 55 MB, aus seinen GitHub-Releases) auf die Karte (benötigt WLAN). Danach startet es unter Anwendungen und lädt Cover für deine Spiele."
   }
 }

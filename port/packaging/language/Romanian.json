@@ -136,6 +136,8 @@
     "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Cu căștile deconectate: reînvață cum citește această consolă mufa de căști (folosește-l dacă difuzorul rămâne mut fără nimic conectat).",
     "Headphone jack checked": "Mufa de căști verificată",
     "Not needed on this model": "Nu este necesar pe acest model",
-    "Unplug the headphones and run it again": "Deconectează căștile și rulează din nou"
+    "Unplug the headphones and run it again": "Deconectează căștile și rulează din nou",
+    "Install Scrappy": "Instalează Scrappy",
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Descarcă Scrappy (aproximativ 55 MB, din versiunile sale de pe GitHub) pe card (necesită Wi-Fi). Apoi se deschide din Aplicații, unde descarcă copertele jocurilor tale."
   }
 }

@@ -136,6 +136,8 @@
     "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "با هدفون جدا شده: دوباره یاد می‌گیرد این کنسول درگاه هدفون را چگونه می‌خواند (اگر بلندگو بدون اتصال چیزی بی‌صدا ماند استفاده کنید).",
     "Headphone jack checked": "درگاه هدفون بررسی شد",
     "Not needed on this model": "در این مدل لازم نیست",
-    "Unplug the headphones and run it again": "هدفون را جدا کنید و دوباره اجرا کنید"
+    "Unplug the headphones and run it again": "هدفون را جدا کنید و دوباره اجرا کنید",
+    "Install Scrappy": "نصب Scrappy",
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Scrappy را (حدود ۵۵ مگابایت، از نسخه‌های آن در GitHub) روی کارت دانلود می‌کند (به Wi-Fi نیاز دارد). سپس از برنامه‌ها باز می‌شود و جلدهای بازی‌های شما را دانلود می‌کند."
   }
 }

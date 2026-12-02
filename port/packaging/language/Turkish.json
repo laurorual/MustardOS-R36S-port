@@ -136,6 +136,8 @@
     "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Kulaklık takılı değilken: bu konsolun kulaklık girişini nasıl okuduğunu yeniden öğrenir (hiçbir şey takılı değilken hoparlör sessiz kalıyorsa kullanın).",
     "Headphone jack checked": "Kulaklık girişi denetlendi",
     "Not needed on this model": "Bu modelde gerekmez",
-    "Unplug the headphones and run it again": "Kulaklığı çıkarın ve yeniden çalıştırın"
+    "Unplug the headphones and run it again": "Kulaklığı çıkarın ve yeniden çalıştırın",
+    "Install Scrappy": "Scrappy'yi yükle",
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Scrappy'yi (yaklaşık 55 MB, GitHub sürümlerinden) karta indirir (Wi-Fi gerekir). Ardından Uygulamalar'dan açılır ve oyunlarınızın kapak görsellerini indirir."
   }
 }

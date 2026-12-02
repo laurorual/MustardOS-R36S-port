@@ -10,6 +10,9 @@
 # theme is copied once (marker MUOS/port/seeded-theme/<name>; the theme
 # list shows every folder in MUOS/theme), so a theme the
 # user deletes stays deleted, and nothing the user has is overwritten.
+# v1.2.1: the Scrappy stub (/usr/share/muos-r35s/scrappy-stub, see
+# muos-scrappy) into MUOS/application/Scrappy, once (marker
+# MUOS/port/seeded-app/Scrappy) and only where no Scrappy is.
 # Log: p3 MUOS/log/seed-share.log (only when something was copied).
 # M13: p3 may be exFAT/FAT32 (the first boot's format): plain copies (no
 # ownership or links); the port's own state is named by /userdata.
@@ -30,6 +33,16 @@ for t in "$share"/theme/*/; do
     fi
     : > "$store/port/seeded-theme/$n"
 done
+stub=/usr/share/muos-r35s/scrappy-stub
+if [ -d "$stub" ] && [ ! -e "$store/port/seeded-app/Scrappy" ]; then
+    mkdir -p "$store/port/seeded-app" "$store/application"
+    if [ ! -e "$store/application/Scrappy" ]; then
+        cp -R "$stub" "$store/application/Scrappy.tmp" && mv "$store/application/Scrappy.tmp" "$store/application/Scrappy" &&
+            echo "$(date) application/Scrappy stub copied" >> "$log" || {
+            rm -rf "${store:?}/application/Scrappy.tmp"; echo "$(date) application/Scrappy stub: copy failed" >> "$log"; }
+    fi
+    [ -e "$store/application/Scrappy" ] && : > "$store/port/seeded-app/Scrappy"
+fi
 for f in "$share"/info/name/*; do
     [ -e "$f" ] || continue
     [ -e "$store/info/name/${f##*/}" ] && continue

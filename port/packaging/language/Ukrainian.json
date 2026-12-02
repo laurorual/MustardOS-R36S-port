@@ -136,6 +136,8 @@
     "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Без підключених навушників: заново визначає, як ця консоль читає роз'єм навушників (якщо динамік мовчить, коли нічого не підключено).",
     "Headphone jack checked": "Роз'єм навушників перевірено",
     "Not needed on this model": "Для цієї моделі не потрібно",
-    "Unplug the headphones and run it again": "Від'єднайте навушники й запустіть знову"
+    "Unplug the headphones and run it again": "Від'єднайте навушники й запустіть знову",
+    "Install Scrappy": "Установити Scrappy",
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Завантажує Scrappy (близько 55 МБ, з його випусків на GitHub) на картку (потрібен Wi-Fi). Потім він відкривається в Програмах і завантажує обкладинки ваших ігор."
   }
 }

@@ -2007,7 +2007,9 @@
     "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "ヘッドホンを抜いた状態で：この本体のヘッドホン端子の読み取り方を学習し直します（何も挿していないのにスピーカーが鳴らないときに使用）。",
     "Headphone jack checked": "ヘッドホン端子を確認しました",
     "Not needed on this model": "このモデルでは不要です",
-    "Unplug the headphones and run it again": "ヘッドホンを抜いてもう一度実行してください"
+    "Unplug the headphones and run it again": "ヘッドホンを抜いてもう一度実行してください",
+    "Install Scrappy": "Scrappy をインストール",
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Scrappy（約 55 MB、GitHub のリリースから）をカードにダウンロードします（Wi-Fi が必要）。その後アプリケーションから開き、ゲームのカバー画像を取得します。"
   },
   "muxterm": {
     "Black": "黒",

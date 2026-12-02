@@ -136,6 +136,8 @@
     "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "مع فصل السماعات: يتعلّم من جديد كيف يقرأ هذا الجهاز منفذ السماعات (استخدمه إذا بقي مكبّر الصوت صامتًا دون توصيل شيء).",
     "Headphone jack checked": "تم فحص منفذ السماعات",
     "Not needed on this model": "غير مطلوب في هذا الطراز",
-    "Unplug the headphones and run it again": "افصل السماعات وشغّله مرة أخرى"
+    "Unplug the headphones and run it again": "افصل السماعات وشغّله مرة أخرى",
+    "Install Scrappy": "تثبيت Scrappy",
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "ينزّل Scrappy (نحو 55 ميغابايت، من إصداراته على GitHub) إلى البطاقة (يحتاج إلى Wi-Fi). ثم يُفتح من التطبيقات، حيث ينزّل أغلفة ألعابك."
   }
 }

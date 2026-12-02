@@ -6,17 +6,23 @@
 # at its top OPP 16.7 ms. While /run/muos/shader.gpufloor exists the GPU
 # floor stays at the top OPP (muos-boost keeps it; the frontend drops the
 # flag and resets the floor through muos-governor after the content).
+# 2026-12-02: the DDR floor too. Pokemon R.O.W.E. (gpSP, Dot Matrix -
+# Advanced, colour correction, frame mixing) with dmc_ondemand at 528 MHz:
+# colour pass 3.4 ms, 6 audio underruns per walk; at 786 MHz 2.6 ms, none.
 #   muos-shader-floor on|off
 gpu=/sys/class/devfreq/ff400000.gpu
+dmc=/sys/class/devfreq/dmc
 flag=/run/muos/shader.gpufloor
 [ -w "$gpu/min_freq" ] || exit 0
 case "${1:-}" in
 on)
     : > "$flag"
-    cat "$gpu/max_freq" > "$gpu/min_freq" 2>/dev/null ;;
+    cat "$gpu/max_freq" > "$gpu/min_freq" 2>/dev/null
+    [ -w "$dmc/min_freq" ] && cat "$dmc/max_freq" > "$dmc/min_freq" 2>/dev/null ;;
 off)
     [ -e "$flag" ] || exit 0
     rm -f "$flag"
+    [ -w "$dmc/min_freq" ] && tr ' ' '\n' < "$dmc/available_frequencies" | grep . | sort -n | head -n1 > "$dmc/min_freq" 2>/dev/null
     # muos-governor's performance profile keeps the top OPP itself
     [ "$(cat /run/muos/governor.active 2>/dev/null)" = performance ] && exit 0
     tr ' ' '\n' < "$gpu/available_frequencies" | grep . | sort -n | head -n1 > "$gpu/min_freq" 2>/dev/null ;;

@@ -136,6 +136,8 @@
     "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Khi đã rút tai nghe: học lại cách máy này đọc cổng tai nghe (dùng khi loa im lặng dù không cắm gì).",
     "Headphone jack checked": "Đã kiểm tra cổng tai nghe",
     "Not needed on this model": "Không cần trên mẫu máy này",
-    "Unplug the headphones and run it again": "Rút tai nghe rồi chạy lại"
+    "Unplug the headphones and run it again": "Rút tai nghe rồi chạy lại",
+    "Install Scrappy": "Cài đặt Scrappy",
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Tải Scrappy (khoảng 55 MB, từ các bản phát hành trên GitHub) về thẻ (cần Wi-Fi). Sau đó mở trong Ứng dụng để tải ảnh bìa cho trò chơi của bạn."
   }
 }

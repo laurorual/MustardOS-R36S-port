@@ -23,6 +23,12 @@ Next milestone: **M19 (P2)**, resumed. Plan: roadmap.md.
   (patch 0015) promoted by boot-sync's kernel-update trial, main DTB
   `panel0-fe60c4625ecc` (uv-50-25, LDO1 on); battery capacity learned
   2434 mAh.
+- **2026-12-02:** the R35S runs the user's public v1.2.0 card (SSH as
+  root with the default password on port 22, Web Services on; no
+  developer key). Until its next reboot it carries bind mounts of the
+  v1.2.1 muxretro (`/tmp/muxretro.new`), `muos-shader-floor` and
+  `muos-governor`; libgomp.so.1 was added to its Scrappy's
+  `.scrappy/bin/libs.aarch64`.
 - **The clone** (R36S-V12 2023-08-18 Variant 1 Panel 3 A, decision 70):
   original32, p2 = m22i plus the hand-deployed LED files (muos-led,
   muos-lowbattery, muos-suspend, a test libmuxmod, the pt-BR strings);
@@ -113,7 +119,34 @@ notes in `docs/releases/v1.2.0.pt-BR.md`).
 
 ## T3 queue
 
-Rounds up to 14 done (results in milestones.md). Nothing pending.
+Rounds up to 14 done (results in milestones.md). For the v1.2.1 image
+(not built yet; items done to T2 on the public card, see below):
+1. Applications → Scrappy on a card without it: the task screen
+   "Instalar Scrappy" downloads (~45 s), then Applications → Scrappy
+   opens Scrappy; a scrape of one system finishes (Skyscraper runs).
+2. Pokémon R.O.W.E. (gpSP, Dot Matrix - Advanced, colour correction,
+   frame mixing): walking feels steady, no audio crackle; also one mGBA
+   game (mGBA now runs threaded too).
+3. A PlayStation game (pcsx_rearmed, already threaded) and a shader-less
+   GBA game: unchanged.
+
+## v1.2.1 items (2026-12-02, user requests)
+
+- **Scrappy in Applications** (PortMaster-like): `muos-seed-share` puts a
+  stub in p3 `MUOS/application/Scrappy` once; it opens Tasks → Extras →
+  Install Scrappy (`muos-scrappy`: pinned v8.0.7 `.muxapp`, SHA256, or a
+  full `Scrappy_v*.muxapp` in `MUOS/ARCHIVE`); the `.muxapp` replaces
+  the stub. T2 on the public card: online 43 s and offline installs into
+  a test folder, `status` installed.
+- **Skyscraper's libgomp.so.1** (Ubuntu libb2 needs OpenMP; Buildroot has
+  none): `build-libgomp.sh` (GCC 13.4.0, the toolchain's source) →
+  `/usr/lib/libgomp.so.1` pinned. T2: Skyscraper 3.21.2 runs, the sample
+  artwork generates.
+- **gpSP stutter with a colour shader**: muxretro patch 0007 runs gpsp
+  and mgba on the core thread; `muos-shader-floor` also raises the DDR
+  floor to 786 MHz while a shader is live. T2 (ROWE walk, ~70 s): 58.3 →
+  60.0 fps, slow frames 8 % → <1 %, audio underruns 104 → 0
+  (hardware-findings "The present blocks for the GPU's frame").
 
 ## Last milestone: M22 — rg351v clones, v1.2.0 (published 2026-12-02)
 

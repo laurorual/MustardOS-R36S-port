@@ -136,6 +136,8 @@
     "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Utan hörlurar anslutna: lär om hur konsolen läser hörlursuttaget (använd om högtalaren är tyst utan något anslutet).",
     "Headphone jack checked": "Hörlursuttaget kontrollerat",
     "Not needed on this model": "Behövs inte på den här modellen",
-    "Unplug the headphones and run it again": "Koppla ur hörlurarna och kör igen"
+    "Unplug the headphones and run it again": "Koppla ur hörlurarna och kör igen",
+    "Install Scrappy": "Installera Scrappy",
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Laddar ner Scrappy (cirka 55 MB, från dess GitHub-utgåvor) till kortet (kräver Wi-Fi). Sedan öppnas det från Program, där det hämtar omslagsbilder till dina spel."
   }
 }

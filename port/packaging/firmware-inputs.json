@@ -5328,7 +5328,7 @@
    "path": "/opt/muos/frontend/muxretro",
    "type": "file",
    "mode": "755",
-   "sha256": "9aee2808ad0a0a11824f5153fd019ef8e60616acedefa6e6feced79dc8e88a9a",
+   "sha256": "e7c9efcf8dfbb742bd0dacc4341996c55ef6950d2c61080ab82fe80469445b9e",
    "origin": "build/m3d/muxretro/release/opt/muos/frontend/muxretro"
   },
   {
@@ -17651,6 +17651,13 @@
    "mode": "755",
    "sha256": "1752973d50d79fa0dde5c14d3d328453a8ff5b91b5270de62449f86b0819dbce",
    "origin": "build/m17/libvpx/usr/lib/libvpx.so.8"
+  },
+  {
+   "path": "/usr/lib/libgomp.so.1",
+   "type": "file",
+   "mode": "755",
+   "sha256": "aad1a44e6da2d45f0710705494f26a6d26b6be15ed8f3cafcd640badfcb64a8e",
+   "origin": "build/m23/libgomp/tree/usr/lib/libgomp.so.1"
   },
   {
    "path": "/lib/modules/4.4.189-muos-r35s-p4/kernel/drivers/usb/gadget/function/usb_f_fs.ko",

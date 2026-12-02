@@ -217,7 +217,9 @@
     "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "Com o fone desconectado: aprende de novo como a entrada de fone deste console funciona (use se o alto-falante ficar mudo sem nada conectado).",
     "Headphone jack checked": "Entrada de fone verificada",
     "Not needed on this model": "Não é necessário neste modelo",
-    "Unplug the headphones and run it again": "Desconecte o fone e execute de novo"
+    "Unplug the headphones and run it again": "Desconecte o fone e execute de novo",
+    "Install Scrappy": "Instalar Scrappy",
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Baixa o Scrappy (cerca de 55 MB, das versões no GitHub) para o cartão (precisa de Wi-Fi). Depois ele abre em Aplicativos, onde baixa as capas dos seus jogos."
   },
   "muxpower": {
     "Battery Capacity": "Capacidade da bateria",

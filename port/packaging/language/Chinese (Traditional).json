@@ -2085,7 +2085,9 @@
     "With the headphones unplugged: learn again which way this console's headphone jack reads (use it when the speaker stays silent with nothing plugged in).": "拔出耳機後執行：重新學習本機讀取耳機插孔的方式（未插任何裝置但喇叭無聲時使用）。",
     "Headphone jack checked": "耳機插孔已檢查",
     "Not needed on this model": "此型號不需要",
-    "Unplug the headphones and run it again": "請拔出耳機後再執行"
+    "Unplug the headphones and run it again": "請拔出耳機後再執行",
+    "Install Scrappy": "安裝 Scrappy",
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "將 Scrappy（約 55 MB，來自其 GitHub 發行版）下載到記憶卡（需要 Wi-Fi）。然後從應用程式中開啟，為你的遊戲取得封面圖。"
   },
   "muxterm": {
     "Mustard Terminal": "Mustard 終端"
