@@ -26,9 +26,14 @@ Next milestone: **M19 (P2)**, resumed. Plan: roadmap.md.
 - **2026-12-02:** the R35S runs the user's public v1.2.0 card (SSH as
   root with the default password on port 22, Web Services on; no
   developer key). Until its next reboot it carries bind mounts of the
-  v1.2.1 muxretro (`/tmp/muxretro.new`), `muos-shader-floor` and
+  v1.2.0.1 muxretro (`/tmp/muxretro.new`), `muos-shader-floor` and
   `muos-governor`; libgomp.so.1 was added to its Scrappy's
   `.scrappy/bin/libs.aarch64`.
+- **The clone, 2026-12-02:** the user's public v1.2.0 card (SSH as
+  root, default password, 192.168.15.10), Scrappy v8.0.7 installed by
+  the new `muos-scrappy` (+ libgomp in its libs); until its reboot, bind
+  mounts of the v1.2.0.1 muxretro (adaptive run), `muos-shader-floor`
+  and `muos-governor`.
 - **The clone** (R36S-V12 2023-08-18 Variant 1 Panel 3 A, decision 70):
   original32, p2 = m22i plus the hand-deployed LED files (muos-led,
   muos-lowbattery, muos-suspend, a test libmuxmod, the pt-BR strings);
@@ -114,30 +119,23 @@ notes in `docs/releases/v1.2.0.pt-BR.md`).
 
 - Which [emulator-survey.md](emulator-survey.md) items go into P3
   (decision 53, after P2).
-- **Threaded core run beyond GBA/PSX (2026-12-02):** (A) an allowlist of
-  heavy software cores (snes9x*, picodrive, genesis_plus_gx, fbneo,
-  mame2003_plus, swanstation, neocd, pcfx); (B, recommended) adaptive:
-  allowlisted cores start on one thread and muxretro moves the core to
-  its run thread when vsyncs are missed or a colour shader is on; (C)
-  every core, as dArkOSen's RetroArch (`video_threaded = "true"`). Data:
-  hardware-findings "The present blocks for the GPU's frame".
-- Answered recently: 71 (N64 buttons as upstream), 72 (README and
-  release notes layout), 73 (the clone LED before v1.2.0).
+- Answered recently: 74 (adaptive threaded run), 75 (v1.2.0.1).
 
 ## T3 queue
 
-Rounds up to 14 done (results in milestones.md). For the v1.2.1 image
+Rounds up to 14 done (results in milestones.md). For the v1.2.0.1 image
 (not built yet; items done to T2 on the public card, see below):
 1. Applications → Scrappy on a card without it: the task screen
    "Instalar Scrappy" downloads (~45 s), then Applications → Scrappy
    opens Scrappy; a scrape of one system finishes (Skyscraper runs).
 2. Pokémon R.O.W.E. (gpSP, Dot Matrix - Advanced, colour correction,
    frame mixing): walking feels steady, no audio crackle; also one mGBA
-   game (mGBA now runs threaded too).
-3. A PlayStation game (pcsx_rearmed, already threaded) and a shader-less
-   GBA game: unchanged.
+   game with a shader.
+3. A SNES game with a colour shader (moves to the run thread) and one
+   without, a NES game (not on the allowlist), a PlayStation game:
+   input feels as before, no stutter.
 
-## v1.2.1 items (2026-12-02, user requests)
+## v1.2.0.1 items (2026-12-02, user requests)
 
 - **Scrappy in Applications** (PortMaster-like): `muos-seed-share` puts a
   stub in p3 `MUOS/application/Scrappy` once; it opens Tasks → Extras →
@@ -150,8 +148,9 @@ Rounds up to 14 done (results in milestones.md). For the v1.2.1 image
   none): `build-libgomp.sh` (GCC 13.4.0, the toolchain's source) →
   `/usr/lib/libgomp.so.1` pinned. T2: Skyscraper 3.21.2 runs, the sample
   artwork generates.
-- **gpSP stutter with a colour shader**: muxretro patch 0007 runs gpsp
-  and mgba on the core thread; `muos-shader-floor` also raises the DDR
+- **gpSP stutter with a colour shader**: muxretro patch 0007 (adaptive
+  threaded run, decision 74: 15 allowlisted cores move to the run thread
+  when a colour shader is live or vsyncs are missed; T2 on the clone); `muos-shader-floor` also raises the DDR
   floor to 786 MHz while a shader is live. T2 (ROWE walk, ~70 s): 58.3 →
   60.0 fps, slow frames 8 % → <1 %, audio underruns 104 → 0
   (hardware-findings "The present blocks for the GPU's frame").

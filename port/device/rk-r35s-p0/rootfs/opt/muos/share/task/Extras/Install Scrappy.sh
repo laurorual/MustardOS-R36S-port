@@ -5,7 +5,7 @@
 # CAN_CANCEL: 0
 # PROTOCOL_VERSION: 1
 # SPDX-License-Identifier: MIT
-# muOS R35S port (v1.2.1): Scrappy, the artwork scraper, from its project's
+# muOS R35S port (v1.2.0.1): Scrappy, the artwork scraper, from its project's
 # pinned release (muos-scrappy install); Applications -> Scrappy opens this
 # task while it is missing.
 

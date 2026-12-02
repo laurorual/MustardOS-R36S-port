@@ -237,8 +237,8 @@ The open problems behind each "partial" are in STATUS.
   series. Pokemon R.O.W.E. on gpSP with Dot Matrix - Advanced, colour
   correction and frame mixing: core 5–13 ms, colour pass 2.4 ms, flip
   8.4 ms → 58.3 fps, 8 % of frames over 18.5 ms, 104 audio underruns in
-  ~70 s. With the core on muxretro's run thread (patch 0007, as
-  pcsx_rearmed): 60.0 fps, 1.4 %, 6; with the DDR floor at 786 MHz too
+  ~70 s. With the core on muxretro's run thread (as
+  pcsx_rearmed; since patch 0007 adaptive, decision 74): 60.0 fps, 1.4 %, 6; with the DDR floor at 786 MHz too
   (dmc_ondemand sat at 528 MHz; colour pass 3.4 → 2.6 ms): 0 underruns.
   Without a shader the single thread kept 60 fps (p95 17.8 ms).
   Earlier captures (one thread, no shader, 60 fps, < 0.15 % missed):
@@ -254,6 +254,15 @@ The open problems behind each "partial" are in STATUS.
   runs RetroArch with `video_threaded = "true"` for every core,
   `video_max_swapchain_images = 3`, `audio_driver = "alsathread"`,
   `audio_latency = "128"`.
+  Adaptive run (muxretro patch 0007, decision 74, T2 on the clone
+  2026-12-02): an allowlisted core starts on one thread and moves to
+  the run thread at once when a colour shader is live (Golden Sun with
+  Dot Matrix - Advanced: in < 1 s, 59.94 fps) or after 6 frames over
+  1.2 periods in a 5 s window (DKC at 1008 MHz with 8 busy loops: moved
+  at 17 s); Golden Sun and DKC without a shader stayed on one thread
+  (60 fps, ≤ 0.34 % missed), as DKC at 1008 MHz alone (0.22 %). The
+  release build writes no muxretro log: the move shows as a third
+  `muxretro` thread in /proc/PID/task.
 
 ## Input
 

@@ -515,8 +515,9 @@ folder (`/usr/lib`: libvpx, libgomp) is added to firmware-inputs.json by
 hand. Extra target libraries from the toolchain's GCC source (not
 enabled in Buildroot): `build-libgomp.sh` (OpenMP, for Scrappy).
 Threaded core run (the core overlaps the present): a muxretro coredef
-with `COREDEF_CORE_THREADED` (patches 0003 pcsx_rearmed, 0007 gpsp and
-mgba); measure with `/run/muos/perf-capture` (`performance.csv`:
+with `COREDEF_CORE_THREADED` (patch 0003 pcsx_rearmed), or adaptive:
+`coredef_threaded_adaptive`'s allowlist (patch 0007; only cores that
+call no libco); measure with `/run/muos/perf-capture` (`performance.csv`:
 `emulation_fps`, frame histogram, `audio_underruns`).
 
 **Cores (M3c, M6):** `build-cores.sh fetch|build NAME…` (table: repo,

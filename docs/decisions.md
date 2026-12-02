@@ -234,6 +234,12 @@ overrides an earlier one where they conflict (noted inline).
     `docs/releases/<version>.pt-BR.md`), linked.
 73. (2026-12-01) Before publishing v1.2.0: a last look at the clone's
     centre LED, with arkos4clone (MIT) as a reference besides dArkOSen.
+74. (2026-12-02) Threaded core run beyond GBA/PSX: adaptive (option B):
+    an allowlist of software cores without libco starts on one thread and
+    muxretro moves the core to its run thread when a colour shader is live
+    or vsyncs are missed (dArkOSen threads every core's video instead).
+75. (2026-12-02) The hotfix after v1.2.0 (Scrappy, libgomp, the threaded
+    run) is v1.2.0.1, not v1.2.1: a fourth number for a hotfix.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

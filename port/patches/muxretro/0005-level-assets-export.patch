@@ -15,7 +15,17 @@ SPDX-License-Identifier: GPL-3.0
  #include "remote.h"
  #include "muxretro.h"
  #include "../ui/options.h"
-@@ -695,6 +698,17 @@
+@@ -84,6 +87,9 @@
+ static int active_core_is_flycast = 0;
+ static int active_core_freezes_children = 0;
+ static int active_core_threaded_run = 0;
++// muOS R35S port (decision 74): an allowlisted core still on one thread that may move to
++// the run thread (run_thread_adaptive_due)
++static int adaptive_core_threaded_run = 0;
+ static int async_run_pending = 0;
+ static int children_frozen = 0;
+ static int children_lost_reported = 0;
+@@ -695,6 +701,17 @@
          return EXIT_SUCCESS;
      }
      startup_options startup;
@@ -33,3 +43,31 @@ SPDX-License-Identifier: GPL-3.0
      if (!startup_options_parse(argc, argv, &startup)) {
          if (startup.unknown_option) fprintf(stderr, "Unknown option: %s\n", startup.unknown_option);
          startup_options_print_usage(stderr, argv[0]);
+@@ -875,6 +892,9 @@
+     active_core_threaded_run = core_name_available && coredef_threaded_run(loaded_core_name)
+                                && !hw_render_bridge_active() && run_thread_start();
+     if (active_core_threaded_run) LOG_INFO(mux_module, "Core runs on its own thread, overlapped with presenting");
++    adaptive_core_threaded_run = !active_core_threaded_run && core_name_available
++                                 && coredef_threaded_adaptive(loaded_core_name) && !hw_render_bridge_active();
++    if (adaptive_core_threaded_run) LOG_INFO(mux_module, "Core starts on one thread (adaptive threaded run)");
+ 
+     audio_bridge_set_latency_floor(active_core_is_ppsspp ? PPSSPP_AUDIO_LATENCY_FLOOR_MS : 0);
+     audio_bridge_open(av_info.timing.sample_rate > 0 ? av_info.timing.sample_rate : 48000.0);
+@@ -1408,6 +1428,17 @@
+ 
+         if (core_ran) pace_core_output(frame_start, core_frames, speed_multiplier);
+         perf_frame_complete(core_ran);
++        if (adaptive_core_threaded_run) {
++            const int counted = core_ran && core_frames == 1 && speed_multiplier > 0.9999 && speed_multiplier < 1.0001
++                                && !netplay_active && !pause_menu_is_active();
++            if (run_thread_adaptive_due(counted, target_fps)) {
++                adaptive_core_threaded_run = 0;
++                if (!hw_render_bridge_active() && run_thread_start()) {
++                    active_core_threaded_run = 1;
++                    LOG_INFO(mux_module, "Core moved to its own thread (missed vsyncs or a colour shader)");
++                }
++            }
++        }
+         if (startup.diagnostic_seconds && SDL_TICKS_PASSED(SDL_GetTicks(), diagnostic_deadline)) {
+             diagnostic_expired = 1;
+             quit = 1;

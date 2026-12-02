@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
-# v1.2.1: Scrappy (saitamasahil/scrappy, MIT; an artwork scraper built on
+# v1.2.0.1: Scrappy (saitamasahil/scrappy, MIT; an artwork scraper built on
 # LOVE and a bundled Skyscraper) as on muOS: its .muxapp unpacked into
 # MUOS/application/Scrappy on p3, unmodified. Not in the image: Applications
 # -> Scrappy is a stub muos-seed-share puts there once

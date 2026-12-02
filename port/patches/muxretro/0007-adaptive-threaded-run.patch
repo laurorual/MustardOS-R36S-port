@@ -1,0 +1,104 @@
+From: muOS R35S port
+Subject: [PATCH] 0007-adaptive-threaded-run
+
+SPDX-License-Identifier: GPL-3.0
+---
+--- a/frontend/retro/coredef/coredef.h
++++ b/frontend/retro/coredef/coredef.h
+@@ -47,6 +47,10 @@
+ 
+ int coredef_threaded_run(const char *core_name);
+ 
++// muOS R35S port (decision 74): cores that may move to the run thread mid-session when
++// they miss vsyncs or a colour shader is live (software rendering, no libco of their own).
++int coredef_threaded_adaptive(const char *core_name);
++
+ // One entry per core file in this directory!
+ #define COREDEF_LIST                                                                                                   \
+     COREDEF(dosbox_pure)                                                                                               \
+--- a/frontend/retro/coredef/coredef.c
++++ b/frontend/retro/coredef/coredef.c
+@@ -53,3 +53,24 @@
+ 
+     return NULL;
+ }
++
++// muOS R35S port (decision 74): the adaptive threaded run's allowlist. Each core here
++// renders in software and calls no libco itself (checked in the port's pinned sources,
++// 2026-12-02): retro_run may then run on the worker or, for catch-up batches, on the
++// main thread. A core whose frame nears the 16.7 ms budget with the present (SNES chips,
++// 32X/Sega CD, arcade, PSX, GBA with a colour shader) gains the overlap; light cores
++// never trigger it and keep their lower latency.
++static const char *const threaded_adaptive[] = {
++    "fbneo",          "genesis_plus_gx",     "gpsp",         "mame2003_plus", "mednafen_pce_fast",
++    "mednafen_pcfx",  "mednafen_supergrafx", "mgba",         "neocd",         "picodrive",
++    "prosystem",      "snes9x",              "snes9x2005",   "snes9x2005_plus", "swanstation",
++};
++
++int coredef_threaded_adaptive(const char *core_name) {
++    if (!core_name || !*core_name) return 0;
++
++    for (size_t i = 0; i < sizeof(threaded_adaptive) / sizeof(threaded_adaptive[0]); i++)
++        if (strcmp(threaded_adaptive[i], core_name) == 0) return 1;
++
++    return 0;
++}
+--- a/frontend/retro/core/run_thread.c
++++ b/frontend/retro/core/run_thread.c
+@@ -161,3 +161,41 @@
+ 
+     return 1;
+ }
++
++// muOS R35S port (decision 74): when an adaptive core moves to the run thread. On one
++// thread the core, the colour pass and the page flip (which waits ~7.5 ms for the GPU's
++// frame) run in series: Pokemon R.O.W.E. on gpSP with a colour shader missed 8 % of
++// vsyncs (58.3 fps); overlapped it held 60.0 fps.
++int colour_shader_floor_active(void);
++
++#define ADAPTIVE_ARM_MS 3000.0
++#define ADAPTIVE_WINDOW_MS 5000.0
++#define ADAPTIVE_LATE_PERIODS 1.2
++#define ADAPTIVE_LATE_FRAMES 6
++#define ADAPTIVE_GAP_MS 100.0
++
++int run_thread_adaptive_due(const int counted, const double target_hz) {
++    static double armed_at, window_start, prev;
++    static int prev_counted;
++    static unsigned late;
++
++    const double now = now_ms();
++    if (armed_at == 0.0) armed_at = now + ADAPTIVE_ARM_MS;
++
++    if (colour_shader_floor_active()) return 1;
++
++    int due = 0;
++    if (counted && prev_counted && target_hz > 0.0 && now >= armed_at) {
++        if (window_start == 0.0 || now - window_start >= ADAPTIVE_WINDOW_MS) {
++            window_start = now;
++            late = 0;
++        }
++        const double frame_ms = now - prev;
++        if (frame_ms < ADAPTIVE_GAP_MS && frame_ms > 1000.0 / target_hz * ADAPTIVE_LATE_PERIODS) late++;
++        due = late >= ADAPTIVE_LATE_FRAMES;
++    }
++
++    prev = now;
++    prev_counted = counted;
++    return due;
++}
+--- a/frontend/retro/core/muxretro.h
++++ b/frontend/retro/core/muxretro.h
+@@ -18,6 +18,12 @@
+ 
+ int run_thread_marshal(unsigned cmd, void *data, bool *result);
+ 
++// muOS R35S port (decision 74): call once per main-loop pass of an adaptive core still on
++// one thread; COUNTED is a plain gameplay frame (one core frame, normal speed, no menu or
++// netplay). Returns 1 when the core should move to the run thread: a colour shader is live,
++// or 6 frames of a 5 s window ran over 1.2 frame periods (after the first 3 s).
++int run_thread_adaptive_due(int counted, double target_hz);
++
+ void video_bridge_set_staging(int staging);
+ 
+ void video_bridge_commit_staged(void);
