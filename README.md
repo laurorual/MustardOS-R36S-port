@@ -1,5 +1,8 @@
 # MustardOS for R36S/R35S (unofficial port)
 
+<img width="1419" height="1064" alt="image" src="https://github.com/user-attachments/assets/fe3859d4-bfe0-4de9-bff4-a12003516e8c" />
+
+
 [MustardOS](https://muos.dev) (muOS) for the RK3326 R36S and R35S
 handhelds: a complete card image that boots straight to the MustardOS
 menu.
