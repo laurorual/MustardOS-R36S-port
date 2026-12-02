@@ -133,6 +133,10 @@ possible, not only the tested unit):
   the rows on screen (t2-ui open power), trial root t2-m20 22/22,
   headphone, write-p2. (A blind launcher navigation opened a History
   game: killed without a save; use `t2-ui.sh open MODULE`.)
+- Round 14 (m22k + the public v1.2.0, 2026-12-01): all OK; m22k promoted
+  to recovery, m22i retired. A menu stall the user saw while copying a
+  game by SFTP to the public card's exFAT: measured 3 MB/s, CPU mostly
+  idle, iowait ~25 % (dirty 16 %/4 %, upstream's defaults): known issue.
 
 ## M20 — v1.1.3: upstream parity completed (2026-11-29/30)
 

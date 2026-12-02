@@ -15,8 +15,8 @@ Phase 5 (own-card firmware). M1–M20 done; **v1.1.3 published
 models, decision 69).** Rounds 10–13 done; items 12–13 (the centre LED
 on every model, its settings, kernel patch 0015) done to T2 on both
 consoles in **m22k**, the v1.2.0 candidate (public image and zips
-rebuilt). **m22i is the recovery image** until round 14. Next: round 14,
-then the user publishes v1.2.0; then P2 (M19). Plan: roadmap.md.
+rebuilt). Round 14 clean (2026-12-01): **m22k is the recovery image**;
+the user publishes v1.2.0; then P2 (M19). Plan: roadmap.md.
 
 ## Device and bench
 
@@ -54,14 +54,13 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m22k.img.zst` (raw `dd8897c1…`, p2 `f44c01c7…`; `build/m3a/test128-m22k.p2.img`) | v1.2.0 candidate: m22j + the Power rows per LED hardware (one-line R35S: blue/red, no sleep row) | on the R35S (T2: trial root, t2-m20 22/22, headphone, the rows checked on screen); T3 round 14 |
+| **`dist/firmware/test128-m22k.img.zst`** (raw `dd8897c1…`, p2 `f44c01c7…`; `build/m3a/test128-m22k.p2.img`) | v1.2.0: m22j + the Power rows per LED hardware | **recovery since 2026-12-01** (round 14 clean; m22i retired); on the R35S |
 | `dist/firmware/test128-m22j.img.zst` (raw `dfc48571…`, p2 `e1c656cf…`) | m22i + the centre LED (muos-led, Power rows, kernel 0015) | the R35S's p2-previous; the user found Off/Both meaningless on the R35S |
-| **`dist/firmware/test128-m22i.img.zst`** (raw `91529a85…`, p2 `dedf2a3f…`) | M22 through PPSSPP patch 011 | **recovery since 2026-12-01** (round 13 clean) |
-| `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` + p2 update assets (raw `74b0744b…`, p2 `6309060e…`) | public v1.2.0 candidate (m22k) | T3 round 14 |
+| `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` + p2 update assets (raw `74b0744b…`, p2 `6309060e…`) | public v1.2.0 (m22k) | T3 ok (round 14); to publish |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.1.3 public | on GitHub (v1.1.3 = latest); local files deleted | T3 ok |
 
-`storage-retention.json`: 5/5 (M2, m22i, m22j, m22k, v1.2.0-public; m22h retired).
+`storage-retention.json`: 4/5 (M2, m22j, m22k, v1.2.0-public; m22i and m22h retired).
 `build/release`: notes and publish scripts (v1.1.1–v1.2.0),
 `v1.2.0-notes.md` (Portuguese in `docs/releases/v1.2.0.pt-BR.md`),
 `publish-v1.2.0.sh` and the v1.2.0 source zips (rebuilt with each
@@ -123,24 +122,14 @@ candidate; the script's commit names them).
 Rounds up to 13 done (results in milestones.md); the clone's LED rows
 checked by the user on 2026-12-01 (OK).
 
-**Round 14 (M22, the R35S on m22k, then the public v1.2.0).** Volume low
-at night.
-1. R35S: Configuração → Energia → (fim da lista) LED central: só Azul e
-   Vermelho; Vermelho → salvar → vermelho; Azul → azul. A linha "em
-   repouso" não aparece no R35S.
-2. R35S: LED central com bateria baixa: Vermelho piscando; Indicador de
-   Bateria Baixa acima da carga atual (ex. 95 %) → salvar → o LED pisca
-   vermelho; voltar o indicador a 25 % e a opção a Vermelho.
-3. Imagem pública `dist/firmware/MustardOS-R36S-port-v1.2.0.img.xz` num
-   cartão, modelo do clone escolhido no PC → no clone: primeiro início,
-   Configuração → Energia mostra as três linhas do LED com todas as
-   opções; LED azul.
-4. R35S com a mesma imagem pública (sem escolher modelo): primeiro
-   início, LED azul, God of War abre o novo jogo.
+**Round 14 (m22k + the public v1.2.0), done 2026-12-01:** all OK (the
+R35S's LED rows, blinking at low battery, the public image on the clone
+and on the R35S). Found on the way: menu stalls during an SFTP copy
+(known issue, open problems).
 
 ## Current milestone: M22 — rg351v clones, v1.2.0
 
-Plan and per-item results: milestones.md M22. Open: round 14. Items 12
+Plan and per-item results: milestones.md M22. All items and T3 rounds done. Items 12
 and 13 (decision 73 and the user's LED request): dArkOSen has no clone
 LED; arkos4clone's driver uses red GPIO 17 + blue GPIO 0 on every clone
 type, the original R36S has one bicolour line (GPIO 77). `muos-led`
@@ -149,8 +138,10 @@ Configuration → Power rows (frontend 0014 now battery capacity + LED);
 kernel patch 0015 stops the BSP charger driving GPIO 0. T2 on both
 consoles in m22k (the R35S's rows: blue/red only, round 13 extra).
 
-Then: the user runs `build/release/publish-v1.2.0.sh`; m22k → recovery;
-the clone onto m22k when it is back on SSH.
+Then: the user runs `build/release/publish-v1.2.0.sh` (source zips and
+tag at the final M22 commit); after it is confirmed the local public
+image, update assets and zips are deleted; the clone onto m22k when it
+is back on SSH.
 
 ## Next milestone: M19 (P2, started 2026-11-29, paused)
 
