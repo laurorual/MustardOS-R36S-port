@@ -102,6 +102,10 @@ MustardOS team.
   distorts, as in MustardOS.
 - After waking from sleep inside a game, Wi-Fi returns when the game
   ends.
+- While a game is copied over Wi-Fi (SFTP), the menu can stall for
+  seconds at a time: the card writes at about 3 MB/s and the menu waits
+  for it whenever it reads or saves something. It is back to normal when
+  the copy ends. Copy big games on a PC, or don't play during a copy.
 - Menus not yet tested on this port: Direct Link (cable only: two
   USB-Ethernet adapters; never connect two R36S USB-C ports directly),
   Proxy Settings, static IP addresses.

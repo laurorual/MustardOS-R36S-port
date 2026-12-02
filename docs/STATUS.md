@@ -101,6 +101,13 @@ candidate; the script's commit names them).
   lines of THIRD-PARTY.txt; bring it up to date before regenerating.
 - **Bluetooth controllers:** Player 2 until chosen for Port 1 (Pickles);
   turning Wi-Fi back on reconnects them (the combo dongle's USB reset).
+- **Menu stalls during an SFTP copy** (round 14, the public image on the
+  R35S): ~3 MB/s to exFAT, CPU 60–89 % idle, iowait ~25 %; dirty 16 % /
+  background 4 % (upstream's Danger defaults). Known issue; smaller
+  dirty limits could shorten the stalls (to measure after v1.2.0).
+- **First-boot clock:** the public card's first boot ran at 2026-01-01
+  until NTP stepped it 335 days at 22:30 (RTC written then); check
+  whether muxinstall's date screen sets the RTC from its default.
 - One unexplained clean reboot during the m22g trial-root T2 (at a God
   of War quit; not repeated).
 
