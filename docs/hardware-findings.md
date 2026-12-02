@@ -241,6 +241,19 @@ The open problems behind each "partial" are in STATUS.
   pcsx_rearmed): 60.0 fps, 1.4 %, 6; with the DDR floor at 786 MHz too
   (dmc_ondemand sat at 528 MHz; colour pass 3.4 → 2.6 ms): 0 underruns.
   Without a shader the single thread kept 60 fps (p95 17.8 ms).
+  Earlier captures (one thread, no shader, 60 fps, < 0.15 % missed):
+  core ms mean–p99 GB 2.5–3.2, GG/SMS 2.6–5.7, 2600 4.7–7.1, Lynx
+  4.1–7.0, GBA 4.0–5.5, PCE 6.3–8.3, MD 5.9–9.3, NES 6–9.9, 7800 7.2–9.6,
+  32X 9.3–10.1, SNES 9.4–10.6; PSX 8–31 (missed 4–16 % before patch
+  0003); NDS (melonDS) 40–62. The run thread pays off where the core
+  nears ~9 ms or varies (SNES chips, 32X/Sega CD, arcade, PSX, a colour
+  shader on top); hw-render cores (N64, PSP, DC) are excluded by
+  muxretro and the standalones thread themselves. No core in the build
+  cache calls libco from its own code (atari800: a comment; ScummVM
+  built without it). dArkOS (`retroarch/configs/retroarch.cfg.rg351mp`)
+  runs RetroArch with `video_threaded = "true"` for every core,
+  `video_max_swapchain_images = 3`, `audio_driver = "alsathread"`,
+  `audio_latency = "128"`.
 
 ## Input
 

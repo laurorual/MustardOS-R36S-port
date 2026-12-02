@@ -114,6 +114,13 @@ notes in `docs/releases/v1.2.0.pt-BR.md`).
 
 - Which [emulator-survey.md](emulator-survey.md) items go into P3
   (decision 53, after P2).
+- **Threaded core run beyond GBA/PSX (2026-12-02):** (A) an allowlist of
+  heavy software cores (snes9x*, picodrive, genesis_plus_gx, fbneo,
+  mame2003_plus, swanstation, neocd, pcfx); (B, recommended) adaptive:
+  allowlisted cores start on one thread and muxretro moves the core to
+  its run thread when vsyncs are missed or a colour shader is on; (C)
+  every core, as dArkOSen's RetroArch (`video_threaded = "true"`). Data:
+  hardware-findings "The present blocks for the GPU's frame".
 - Answered recently: 71 (N64 buttons as upstream), 72 (README and
   release notes layout), 73 (the clone LED before v1.2.0).
 
