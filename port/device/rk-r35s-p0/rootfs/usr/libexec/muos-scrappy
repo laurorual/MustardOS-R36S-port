@@ -5,8 +5,11 @@
 # MUOS/application/Scrappy on p3, unmodified. Not in the image: Applications
 # -> Scrappy is a stub muos-seed-share puts there once
 # (/usr/share/muos-r35s/scrappy-stub); it opens Task Toolkit -> Extras ->
-# Install Scrappy, which runs "install" below from the pinned release
-# (SHA256) or offline from a full Scrappy_v*.muxapp in MUOS/ARCHIVE (kept;
+# Install Scrappy, which runs "install" below: the newest release (GitHub
+# API releases/latest: its full Scrappy_v*.muxapp, checked against the
+# asset's published SHA256 digest when the API gives one, and always for
+# the .muxapp's layout); the pinned v8.0.7 (SHA256) when the API does not
+# answer; or offline a full Scrappy_v*.muxapp in MUOS/ARCHIVE (kept;
 # Archive Manager then lists it as installed). The .muxapp's own
 # mux_launch.sh replaces the stub's, so the stub is gone afterwards and
 # Scrappy updates itself (its OTA update package). Its Skyscraper needs
@@ -16,11 +19,30 @@
 set -eu
 apps=/mnt/mmc/MUOS/application
 app=$apps/Scrappy
-url=https://github.com/saitamasahil/scrappy/releases/download/v8.0.7/Scrappy_v8.0.7.muxapp
-sha=6174c5ca4bad71da81ef0f916a6828b23c03685100aea1e762582185ddf25707
+repo=saitamasahil/scrappy
+api=https://api.github.com/repos/$repo/releases/latest
+# fallback when the API does not answer (rate limit, outage)
+pin_url=https://github.com/$repo/releases/download/v8.0.7/Scrappy_v8.0.7.muxapp
+pin_sha=6174c5ca4bad71da81ef0f916a6828b23c03685100aea1e762582185ddf25707
 archive=/mnt/mmc/MUOS/ARCHIVE
 part=$apps/.Scrappy.muxapp.part
 log() { echo "muos-scrappy: $*" >&2; }
+# The newest release's full .muxapp: "URL SHA256" (SHA256 "-" when the API
+# gives no digest); only a download URL of this repository is taken.
+latest() {
+    curl -fsSL --connect-timeout 15 --retry 2 -H 'Accept: application/vnd.github+json' "$api" |
+        python3 -c '
+import json, re, sys
+r = json.load(sys.stdin)
+for a in r.get("assets", []):
+    n, u = a.get("name", ""), a.get("browser_download_url", "")
+    if re.fullmatch(r"Scrappy_v[0-9][0-9A-Za-z.-]*\.muxapp", n) and not n.endswith("_update.muxapp") \
+            and u.startswith("https://github.com/'"$repo"'/releases/download/"):
+        d = a.get("digest") or ""
+        print(u, d[7:] if re.fullmatch(r"sha256:[0-9a-f]{64}", d) else "-")
+        break
+'
+}
 installed() { [ -f "$app/.scrappy/main.lua" ] && [ -f "$app/.scrappy/bin/Skyscraper.aarch64" ] && [ -f "$app/.scrappy/bin/love" ]; }
 # a full Scrappy muxapp: the app's launcher and its LOVE game
 is_scrappy() {
@@ -47,9 +69,17 @@ install)
         echo "progress 2 4"
     else
         rm -f "$part"
+        rel=$(latest 2> /dev/null) || rel=
+        # shellcheck disable=SC2086 # "URL SHA256", split on purpose
+        set -- $rel
+        if [ $# -eq 2 ]; then url=$1 sha=$2; log "latest: ${url##*/}"
+        else url=$pin_url sha=$pin_sha; log "release list unavailable: pinned ${url##*/}"; fi
         curl -fsSL --connect-timeout 15 --retry 2 -o "$part" "$url" || { rm -f "$part"; log "download failed (Wi-Fi?)"; exit 5; }
         echo "progress 1 4"
-        [ "$(sha256sum "$part" | cut -d' ' -f1)" = "$sha" ] || { rm -f "$part"; log "download damaged (SHA256)"; exit 6; }
+        if [ "$sha" != - ] && [ "$(sha256sum "$part" | cut -d' ' -f1)" != "$sha" ]; then
+            rm -f "$part"; log "download damaged (SHA256)"; exit 6
+        fi
+        is_scrappy "$part" || { rm -f "$part"; log "${url##*/} is not a full Scrappy .muxapp"; exit 4; }
         zip=$part
         echo "progress 2 4"
     fi
@@ -70,5 +100,5 @@ install)
     installed || { log "incomplete after unzip"; exit 8; }
     log "installed from ${zip##*/}"
     echo "progress 4 4" ;;
-*) sed -n '15,16p' "$0"; exit 2 ;;
+*) sed -n '17,18p' "$0"; exit 2 ;;
 esac

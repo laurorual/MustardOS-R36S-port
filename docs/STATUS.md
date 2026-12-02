@@ -134,7 +134,8 @@ Rounds up to 14 done (results in milestones.md). For the v1.2.1 image
 
 - **Scrappy in Applications** (PortMaster-like): `muos-seed-share` puts a
   stub in p3 `MUOS/application/Scrappy` once; it opens Tasks → Extras →
-  Install Scrappy (`muos-scrappy`: pinned v8.0.7 `.muxapp`, SHA256, or a
+  Install Scrappy (`muos-scrappy`: the newest release's `.muxapp`, its
+  GitHub SHA256 digest; v8.0.7 pinned as fallback; or a
   full `Scrappy_v*.muxapp` in `MUOS/ARCHIVE`); the `.muxapp` replaces
   the stub. T2 on the public card: online 43 s and offline installs into
   a test folder, `status` installed.
