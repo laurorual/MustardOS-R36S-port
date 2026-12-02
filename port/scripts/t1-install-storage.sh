@@ -17,6 +17,8 @@
 #   ext4 on ext4: p3 grown in place (type 83), no format, factory_reset 0
 #   ext4 on an exFAT p3 (an earlier install): formatted ext4, state back
 #   a ROM on the card: refused, nothing written, request removed
+#   a changed file in the Scrappy stub (an app): refused (v1.2.0.1: the
+#                 unchanged stub, on every first boot, is formatted over)
 #   a failing exFAT format: ext4 again with the state and factory_reset 1
 #   another disk id: refused
 set -euo pipefail
@@ -43,6 +45,9 @@ fresh() { # a first-boot p3 tree in $w/t/data (+ request FS)
     : > "$d/MUOS/port/seeded-theme/MustardOS"; echo boot > "$d/MUOS/log/system.log"
     mkdir -p "$d/MUOS/pickles/coreopt/core"; printf "[options]\nreicast_framerate=normal\n" > "$d/MUOS/pickles/coreopt/core/flycast2022.ini" # the S91 seed
     printf "MUOS-R35S-DATA-V1\n" > "$d/.muos-r35s-data-v1"
+    # v1.2.0.1: muos-seed-share puts the Scrappy stub there before the Install
+    mkdir -p "$d/MUOS/application" "$d/MUOS/port/seeded-app"; cp -R /usr/share/muos-r35s/scrappy-stub "$d/MUOS/application/Scrappy"
+    : > "$d/MUOS/port/seeded-app/Scrappy"
     MUOS_INSTALL_TEST=$w/t /usr/libexec/muos-install-storage request "$1" > /dev/null
 }
 run() { # LABEL NAME [env] -> rc, table, fs check, state
@@ -57,7 +62,7 @@ run() { # LABEL NAME [env] -> rc, table, fs check, state
         esac
     fi
     r=$w/t/restored st=-
-    [ -d "$r" ] && st="factory=$(cat "$r/MUOS/port/config/boot/factory_reset") lang=$(tr " " _ < "$r/MUOS/port/config/settings/general/language") zone=$(cat "$r/MUOS/port/config/localtime") marker=$([ -f "$r/.muos-r35s-data-v1" ] && echo y || echo n) themes=$(ls "$r/MUOS/port/seeded-theme" 2>/dev/null | wc -l) pickles=$(grep -c reicast "$r/MUOS/pickles/coreopt/core/flycast2022.ini" 2>/dev/null) req=$([ -e "$r/MUOS/port/install-storage" ] && echo y || echo n) log=$(grep -c "" "$r/MUOS/log/install-storage.log" 2>/dev/null)"
+    [ -d "$r" ] && st="factory=$(cat "$r/MUOS/port/config/boot/factory_reset") lang=$(tr " " _ < "$r/MUOS/port/config/settings/general/language") zone=$(cat "$r/MUOS/port/config/localtime") marker=$([ -f "$r/.muos-r35s-data-v1" ] && echo y || echo n) themes=$(ls "$r/MUOS/port/seeded-theme" "$r/MUOS/port/seeded-app" 2>/dev/null | grep -vc ":$") pickles=$(grep -c reicast "$r/MUOS/pickles/coreopt/core/flycast2022.ini" 2>/dev/null) req=$([ -e "$r/MUOS/port/install-storage" ] && echo y || echo n) log=$(grep -c "" "$r/MUOS/log/install-storage.log" 2>/dev/null)"
     inplace="factory=$(cat "$w/t/data/MUOS/port/config/boot/factory_reset") req=$([ -e "$w/t/data/MUOS/port/install-storage" ] && echo y || echo n)"
     echo "case $1: rc=$rc table=[$tab] fs=$fs check=[$chk] state=[$st] data=[$inplace] err=[$(tail -n 1 "$w/t/err")]"
 }
@@ -66,6 +71,7 @@ card c32.img 32; fresh vfat; run vfat c32.img
 card c32.img 32; fresh ext4; run ext4-in-place c32.img
 card c32.img 32; fresh ext4; echo exfat > "$w/t/p3.type"; run ext4-over-exfat c32.img
 card c32.img 32; fresh exfat; : > "$w/t/data/ROMS/NES/game.nes"; run rom-on-card c32.img
+card c32.img 32; fresh exfat; echo x >> "$w/t/data/MUOS/application/Scrappy/mux_launch.sh"; run app-on-card c32.img
 card c32.img 32; fresh exfat; run exfat-fails c32.img MUOS_INSTALL_FAIL=exfat
 card cx.img 32 12345678; fresh exfat; run foreign cx.img'
 podman run --rm --network=none -v "$work:/w:z" -v "$src:/usr/libexec/muos-install-storage:ro" --rootfs "$target:O" \
@@ -83,7 +89,8 @@ expect "case vfat: rc=0 table=[$head $full:c ] fs=vfat check=[MUSTARDOS] state=[
 expect "case ext4-in-place: rc=0 table=[$head $full:83 ] fs=- check=[-] state=[-] data=[factory=0 req=n]"
 expect "case ext4-over-exfat: rc=0 table=[$head $full:83 ] fs=ext4 check=[MUOSDATA] state=[$st0"
 expect "case rom-on-card: rc=1 table=[$head p3=$p3+2097152:83 ] fs=- check=[-] state=[-] data=[factory=1 req=n] err=[the card already has files in ROMS"
+expect "case app-on-card: rc=1 table=[$head p3=$p3+2097152:83 ] fs=- check=[-] state=[-] data=[factory=1 req=n] err=[the card already has files in MUOS/application"
 expect "case exfat-fails: rc=1 table=[$head $full:83 ] fs=ext4 check=[MUOSDATA] state=[factory=1 lang=Portuguese_(BR)"
 expect "case foreign: rc=1 table=[p1=32768+204800:c p2=262144+2097152:83 p3=$p3+2097152:83 ] fs=- check=[-] state=[-] data=[factory=1 req=y] err=[not the port card (disk id)]"
-if [ "$ok" = 1 ]; then echo 'PASS install storage (exfat, vfat, ext4 grow, ext4 over exfat, a card with games, a failing format, foreign card)'
+if [ "$ok" = 1 ]; then echo 'PASS install storage (exfat, vfat, ext4 grow, ext4 over exfat, a card with games or an app, a failing format (the Scrappy stub on every card), foreign card)'
 else echo 'FAIL install storage'; exit 1; fi

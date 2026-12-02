@@ -81,8 +81,20 @@ fi
 # (MUOS/pickles is not a sign of use: S91's one-shot migrations seed the
 # Flycast options there on the first start; it is kept below instead, as
 # .migrations in MUOS/port says they already ran.)
+# v1.2.0.1: muos-seed-share's Scrappy stub (Applications -> Scrappy) is on
+# every fresh card before the first boot's Install: its files, unchanged,
+# are not the user's (it is seeded again after the format, as the themes).
+stub=/usr/share/muos-r35s/scrappy-stub
+users() { # files under $1 that are not copies of the stub
+    find "$1" -type f 2>/dev/null | while IFS= read -r f; do
+        case $f in "$data/MUOS/application/Scrappy/"*)
+            cmp -s "$f" "$stub/${f#"$data/MUOS/application/Scrappy/"}" && continue ;;
+        esac
+        echo "$f"; break
+    done
+}
 for d in ROMS MUOS/bios MUOS/save MUOS/screenshot MUOS/PortMaster MUOS/application; do
-    [ -z "$(find "$data/$d" -type f 2>/dev/null | head -n 1)" ] ||
+    [ -z "$(users "$data/$d")" ] ||
         { rm -f "$req"; die "the card already has files in $d: not formatted (choose EXT4, or flash it again)"; }
 done
 keep=${test:-/run}/muos-install-keep
@@ -91,7 +103,7 @@ for d in MUOS/port MUOS/pickles MUOS/log MUOS/preferences; do
     [ -d "$data/$d" ] && { cp -R "$data/$d" "$keep/$d" || die "cannot keep $d"; }
 done
 [ ! -f "$data/.muos-r35s-data-v1" ] || cp "$data/.muos-r35s-data-v1" "$keep/"
-rm -rf "$keep/MUOS/port/seeded-theme" "$keep/MUOS/port/install-storage"
+rm -rf "$keep/MUOS/port/seeded-theme" "$keep/MUOS/port/seeded-app" "$keep/MUOS/port/install-storage"
 kb=$(du -sk "$keep" | cut -f1)
 [ "$kb" -le $((128 * 1024)) ] || die "the first boot's state is ${kb} KiB: not formatted"
 set_factory0 "$keep" || die 'cannot clear boot/factory_reset'

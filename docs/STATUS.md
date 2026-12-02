@@ -64,7 +64,7 @@ card, bootloader included (procedures.md).
 |---|---|---|
 | **`dist/firmware/test128-m22k.img.zst`** (raw `dd8897c1…`, p2 `f44c01c7…`; `build/m3a/test128-m22k.p2.img`) | v1.2.0: m22j + the Power rows per LED hardware | **recovery since 2026-12-01** (round 14 clean; m22i retired); on the R35S |
 | `dist/firmware/test128-m22j.img.zst` (raw `dfc48571…`, p2 `e1c656cf…`) | m22i + the centre LED (muos-led, Power rows, kernel 0015) | the R35S's p2-previous; the user found Off/Both meaningless on the R35S |
-| **`dist/firmware/MustardOS-R36S-port-v1.2.0.1.img.xz`** (public; raw `e806c2d2…`, p2 `61ff6de1…`; `.img.zst`, p2 update assets, `build/m3a/…v1.2.0.1.p2.img`) | v1.2.0 + the v1.2.0.1 items below | built 2026-12-02, check-public-image clean; **T3 on test128 in the R35S** (pending) |
+| **`dist/firmware/MustardOS-R36S-port-v1.2.0.1.img.xz`** (public; raw `58de7fec…`, p2 `4ff524ce…`; `.img.zst`, p2 update assets, `build/m3a/…v1.2.0.1.p2.img`) | v1.2.0 + the v1.2.0.1 items below | built 2026-12-02, check-public-image clean; **T3 on test128 in the R35S** (pending) |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.2.0 public | on GitHub (v1.2.0 = latest, 2026-12-02, 8 assets checked); local files and source zips deleted | T3 ok |
 
@@ -179,6 +179,13 @@ Services is on, so the agent can collect logs):
   `boxartalign` 9 (Middle Centre; muxcustom saves the dropdown index,
   alignment + 1). S91 adds them to a p3 config that lacks them, so an
   updated card that never changed these settings gets them too.
+- **First boot's exFAT/FAT32 Install looped** (round 15 T3, R35S): the
+  seeded Scrappy stub in `MUOS/application` made `muos-install-storage`
+  refuse the format as "a card in use"; the first boot came back after
+  the restart. Unchanged stub files no longer count, and the
+  `seeded-app` marker is not kept, so the stub returns after the format.
+  T1 `t1-install-storage.sh` (stub on every case, a changed stub
+  refused): PASS; the old script fails its exFAT case.
 - **Scrappy on the legacy path:** its `mux_launch.sh` calls upstream's
   `SETUP_SDL_ENVIRONMENT` (not in the port's `func.sh`: "not found" in
   app.log); `func.sh` defines it as a no-op (`sdl_env` already did it).
