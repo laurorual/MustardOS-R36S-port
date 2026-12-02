@@ -1,5 +1,8 @@
 # MustardOS para R36S/R35S (port não oficial)
 
+<img width="1419" height="1064" alt="image" src="https://github.com/user-attachments/assets/b1360a12-6ab3-4816-a286-58b4a9ab863e" />
+
+
 O [MustardOS](https://muos.dev) (muOS) para os portáteis R36S e R35S
 (RK3326): uma imagem completa de cartão que inicia direto no menu do
 MustardOS.
