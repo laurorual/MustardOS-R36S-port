@@ -14,7 +14,26 @@ gpu=/sys/class/devfreq/ff400000.gpu
 dmc=/sys/class/devfreq/dmc
 flag=/run/muos/shader.gpufloor
 [ -w "$gpu/min_freq" ] || exit 0
-case "${1:-}" in
+case "${1:-}" in on|off) ;; *) echo "usage: $0 on|off" >&2; exit 2 ;; esac
+# v1.2.0.1 (round 15 T3): muxretro starts this in the background ("&"), so
+# an "off" and the "on" right after it ran at once and interleaved: the
+# flag and the DDR floor said on, the GPU floor was back at 400 MHz. One
+# run at a time, in call order: the background process of a later call has
+# the higher PID (forked before muxretro's system() returns), so a request
+# older than the one applied last is dropped. A PID wrap (a far lower PID)
+# counts as newer; the frontend drops the record with the flag.
+lock=/run/muos/shader.lock seq=/run/muos/shader.seq
+n=0
+until mkdir "$lock" 2> /dev/null; do
+    n=$((n + 1)); [ "$n" -lt 40 ] || { rm -rf "$lock"; n=0; } # a killed holder: take it over after 2 s
+    sleep 0.05
+done
+trap 'rmdir "$lock" 2> /dev/null' EXIT
+last=$(cat "$seq" 2> /dev/null || echo 0)
+case $last in '' | *[!0-9]*) last=0 ;; esac
+if [ "$$" -lt "$last" ] && [ $((last - $$)) -lt 16384 ]; then exit 0; fi
+echo "$$" > "$seq"
+case "$1" in
 on)
     : > "$flag"
     cat "$gpu/max_freq" > "$gpu/min_freq" 2>/dev/null
@@ -26,6 +45,5 @@ off)
     # muos-governor's performance profile keeps the top OPP itself
     [ "$(cat /run/muos/governor.active 2>/dev/null)" = performance ] && exit 0
     tr ' ' '\n' < "$gpu/available_frequencies" | grep . | sort -n | head -n1 > "$gpu/min_freq" 2>/dev/null ;;
-*) echo "usage: $0 on|off" >&2; exit 2 ;;
 esac
 exit 0

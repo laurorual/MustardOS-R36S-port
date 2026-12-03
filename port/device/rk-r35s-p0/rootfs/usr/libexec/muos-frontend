@@ -43,7 +43,7 @@ set_governor() {
     fi
 }
 # (a colour shader's GPU floor, muos-shader-floor, ends with the content)
-default_governor() { rm -f /run/muos/shader.gpufloor; set_governor "$(cat /opt/muos/device/config/cpu/default 2>/dev/null || echo schedutil)"; }
+default_governor() { rm -f /run/muos/shader.gpufloor /run/muos/shader.seq; set_governor "$(cat /opt/muos/device/config/cpu/default 2>/dev/null || echo schedutil)"; }
 
 # Per-launch request files the frontend writes for launch.sh (governor,
 # controller, filter, ...). Upstream consumes them; left behind, the next

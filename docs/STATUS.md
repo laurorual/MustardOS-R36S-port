@@ -186,6 +186,12 @@ Services is on, so the agent can collect logs):
   `seeded-app` marker is not kept, so the stub returns after the format.
   T1 `t1-install-storage.sh` (stub on every case, a changed stub
   refused): PASS; the old script fails its exFAT case.
+- **Shader GPU floor lost** (round 15 T3, R35S): muxretro starts
+  `muos-shader-floor on|off` in the background; an "off" and the "on"
+  after it interleaved (flag and DDR floor on, GPU floor 400 MHz). The
+  helper now runs one call at a time in call order (lock, PID order).
+  T2: 30 off/on pairs: old script 24 wrong, new 0 (reverse order 0/20);
+  ROWE walk with the floors right: 60.0 fps, 0.14 % missed, 0 underruns.
 - **Scrappy on the legacy path:** its `mux_launch.sh` calls upstream's
   `SETUP_SDL_ENVIRONMENT` (not in the port's `func.sh`: "not found" in
   app.log); `func.sh` defines it as a no-op (`sdl_env` already did it).
