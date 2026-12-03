@@ -17,7 +17,14 @@ A hotfix of v1.2.0.
   Genesis Plus GX, PicoDrive, SwanStation, FBNeo and others). A gpSP game
   with Dot Matrix - Advanced, colour correction and frame blending went
   from 58.3 to 60 fps, without the audio crackle.
-- **PortMaster:** Options → Choose Language no longer closes PortMaster.
+- **PortMaster:** Options → Choose Language no longer closes PortMaster,
+  and PortMaster no longer starts without sound (also the "no sound until
+  a restart" some users saw after an app: the system's audio now stays at
+  one rate).
+- Installing Scrappy, PortMaster or RetroArch from Applications returns
+  to Applications (it ended on the Task Toolkit list).
+- With a shader the GPU now always stays at full speed (it sometimes
+  dropped back to its lowest speed).
 - **Box art fills the screen by default:** Configuration → Customisation
   → Content Box Art is now Fullscreen + Behind, centred (Scrappy's
   artwork is made for the whole screen). A card that already changed

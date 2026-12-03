@@ -42,7 +42,30 @@ SPDX-License-Identifier: GPL-3.0
              }
          }
      }
-@@ -309,6 +328,32 @@
+@@ -169,8 +188,21 @@
+     orientation_handle_skip();
+ }
+ 
++/* R35S port (v1.2.0.1): an install an application asked for (task_autorun
++ * line 3 "app": Scrappy, PortMaster, RetroArch) goes back to Applications
++ * when its finished progress screen is closed, not to this task list. */
++static int autorun_back_to_app = 0;
++
+ static void handle_b(void) {
+-    if (task_progress_handle_b()) return;
++    if (task_progress_handle_b()) {
++        if (autorun_back_to_app && !task_progress_active()) {
++            autorun_back_to_app = 0;
++            remove(EXPLORE_DIR);
++            load_mux("app");
++            mux_input_stop();
++        }
++        return;
++    }
+     if (hold_call) return;
+ 
+     if (msgbox_active) {
+@@ -309,6 +341,35 @@
      }
      init_timer(ui_refresh_task, NULL);
  
@@ -52,6 +75,9 @@ SPDX-License-Identifier: GPL-3.0
 +    if (file_exist("/run/muos/task_autorun")) {
 +        char *a_script = read_line_char_from("/run/muos/task_autorun", 1);
 +        char *a_title = read_line_char_from("/run/muos/task_autorun", 2);
++        char *a_back = read_line_char_from("/run/muos/task_autorun", 3);
++        autorun_back_to_app = a_back && strcmp(a_back, "app") == 0;
++        free(a_back);
 +        remove("/run/muos/task_autorun");
 +
 +        if (a_script && a_script[0] && file_exist(a_script)) {

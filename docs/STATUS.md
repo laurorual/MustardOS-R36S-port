@@ -64,7 +64,7 @@ card, bootloader included (procedures.md).
 |---|---|---|
 | **`dist/firmware/test128-m22k.img.zst`** (raw `dd8897c1…`, p2 `f44c01c7…`; `build/m3a/test128-m22k.p2.img`) | v1.2.0: m22j + the Power rows per LED hardware | **recovery since 2026-12-01** (round 14 clean; m22i retired); on the R35S |
 | `dist/firmware/test128-m22j.img.zst` (raw `dfc48571…`, p2 `e1c656cf…`) | m22i + the centre LED (muos-led, Power rows, kernel 0015) | the R35S's p2-previous; the user found Off/Both meaningless on the R35S |
-| **`dist/firmware/MustardOS-R36S-port-v1.2.0.1.img.xz`** (public; raw `58de7fec…`, p2 `4ff524ce…`; `.img.zst`, p2 update assets, `build/m3a/…v1.2.0.1.p2.img`) | v1.2.0 + the v1.2.0.1 items below | built 2026-12-02, check-public-image clean; **T3 on test128 in the R35S** (pending) |
+| **`dist/firmware/MustardOS-R36S-port-v1.2.0.1.img.xz`** (public; raw `828b1edb…`, p2 `03ce3500…`; `.img.zst`, p2 update assets, `build/m3a/…v1.2.0.1.p2.img`) | v1.2.0 + the v1.2.0.1 items below | built 2026-12-02, check-public-image clean; **T3 on test128 in the R35S** (pending) |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.2.0 public | on GitHub (v1.2.0 = latest, 2026-12-02, 8 assets checked); local files and source zips deleted | T3 ok |
 
@@ -115,6 +115,13 @@ notes in `docs/releases/v1.2.0.pt-BR.md`).
   whether muxinstall's date screen sets the RTC from its default.
 - One unexplained clean reboot during the m22g trial-root T2 (at a God
   of War quit; not repeated).
+
+- **CTR (pcsx_rearmed, HLE BIOS) on the R35S** (round 15 T3, 15 s
+  windows): 7–12 % missed vsyncs with or without a shader (core 16–18 ms,
+  p95 25–29 ms; the core is already threaded); CRT Dreams adds ~1 ms of
+  core time and most audio underruns (+150–250 per window vs ~3 without).
+  Not a v1.2.0.1 regression; next: real BIOS on the test card, the core's
+  `gpu_thread_rendering` mode, audio queue under a shader.
 
 ## Decisions for the user
 
@@ -192,6 +199,18 @@ Services is on, so the agent can collect logs):
   helper now runs one call at a time in call order (lock, PID order).
   T2: 30 off/on pairs: old script 24 wrong, new 0 (reverse order 0/20);
   ROWE walk with the floors right: 60.0 fps, 0.14 % missed, 0 underruns.
+- **Installs return to Applications** (round 15 T3: they ended on the
+  Task Toolkit list): `task_autorun` line 3 `app` (Scrappy stub,
+  PortMaster, RetroArch); frontend patch 0013 closes muxtask to
+  Applications when the finished progress screen is closed. T2: a dummy
+  autorun task, B → Applications (screenshot).
+- **PortMaster without sound** (round 15 T3; the clone's "no sound"
+  too): a graph rate change reopens the RK817 PCM and PipeWire stops
+  writing (appl_ptr frozen at 2048): 12/12 forced switches; PortMaster's
+  LÖVE splash (48 kHz, alone after muxfrontend exits) did it in 2 of 4
+  sessions. The port's `opt/muos/share/conf/pipewire.conf` allows only
+  44100 (others resampled). T2: 3/3 PortMaster sessions with sound, the
+  PCM never reopened.
 - **Scrappy on the legacy path:** its `mux_launch.sh` calls upstream's
   `SETUP_SDL_ENVIRONMENT` (not in the port's `func.sh`: "not found" in
   app.log); `func.sh` defines it as a no-op (`sdl_env` already did it).

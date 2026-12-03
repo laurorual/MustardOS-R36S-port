@@ -77,7 +77,7 @@ install)
 run)
     if ! installed; then
         log "not installed: install task"
-        printf '%s\n%s\n' /usr/libexec/muos-portmaster-install.sh 'Installing PortMaster' > "$run/task_autorun"
+        printf '%s\n%s\n%s\n' /usr/libexec/muos-portmaster-install.sh 'Installing PortMaster' app > "$run/task_autorun"
         echo task > "$run/action"
         exit 0
     fi
