@@ -240,6 +240,10 @@ overrides an earlier one where they conflict (noted inline).
     or vsyncs are missed (dArkOSen threads every core's video instead).
 75. (2026-12-02) The hotfix after v1.2.0 (Scrappy, libgomp, the threaded
     run) is v1.2.0.1, not v1.2.1: a fourth number for a hotfix.
+76. (2026-12-02) Replaces 75 for this release: published as **v1.2.1**.
+    The online updater of v1.2.0 and earlier reads three numbers (v1.2.0.1
+    = v1.2.0, "up to date"); `muos-update` from v1.2.1 orders a fourth
+    number, so later hotfixes can use it.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

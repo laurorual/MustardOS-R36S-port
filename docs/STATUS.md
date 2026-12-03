@@ -10,9 +10,11 @@ in [archive/](archive/milestones-m1-m7.md)); hardware facts:
 
 ## Current phase
 
-Phase 5 (own-card firmware). M1–M22 done; **v1.2.0 published
-2026-12-02** (GitHub's latest: rg351v clone models, colour temperature,
-the centre LED settings, PSP fixes). **m22k is the recovery image.**
+Phase 5 (own-card firmware). M1–M22 done; v1.2.0 published 2026-12-02.
+**v1.2.1 prepared** (Scrappy, threaded core run, audio fixes; round 15
+T3 clean): `build/release/publish-v1.2.1.sh` for the user to run.
+**m22k is the recovery image** (v1.2.1 is a public build: no developer
+SSH, so it is not a recovery image).
 Next milestone: **M19 (P2)**, resumed. Plan: roadmap.md.
 
 ## Device and bench
@@ -26,13 +28,13 @@ Next milestone: **M19 (P2)**, resumed. Plan: roadmap.md.
 - **2026-12-02:** the R35S runs the user's public v1.2.0 card (SSH as
   root with the default password on port 22, Web Services on; no
   developer key). Until its next reboot it carries bind mounts of the
-  v1.2.0.1 muxretro (`/tmp/muxretro.new`), `muos-shader-floor` and
+  v1.2.1 muxretro (`/tmp/muxretro.new`), `muos-shader-floor` and
   `muos-governor`; libgomp.so.1 was added to its Scrappy's
   `.scrappy/bin/libs.aarch64`.
 - **The clone, 2026-12-02:** the user's public v1.2.0 card (SSH as
   root, default password, 192.168.15.10), Scrappy v8.0.7 installed by
   the new `muos-scrappy` (+ libgomp in its libs); until its reboot, bind
-  mounts of the v1.2.0.1 muxretro (adaptive run), `muos-shader-floor`,
+  mounts of the v1.2.1 muxretro (adaptive run), `muos-shader-floor`,
   `muos-governor`, `muos-portmaster` (LANG) and `func.sh`.
 - **The clone** (R36S-V12 2023-08-18 Variant 1 Panel 3 A, decision 70):
   original32, p2 = m22i plus the hand-deployed LED files (muos-led,
@@ -64,11 +66,11 @@ card, bootloader included (procedures.md).
 |---|---|---|
 | **`dist/firmware/test128-m22k.img.zst`** (raw `dd8897c1…`, p2 `f44c01c7…`; `build/m3a/test128-m22k.p2.img`) | v1.2.0: m22j + the Power rows per LED hardware | **recovery since 2026-12-01** (round 14 clean; m22i retired); on the R35S |
 | `dist/firmware/test128-m22j.img.zst` (raw `dfc48571…`, p2 `e1c656cf…`) | m22i + the centre LED (muos-led, Power rows, kernel 0015) | the R35S's p2-previous; the user found Off/Both meaningless on the R35S |
-| **`dist/firmware/MustardOS-R36S-port-v1.2.0.1.img.xz`** (public; raw `828b1edb…`, p2 `03ce3500…`; `.img.zst`, p2 update assets, `build/m3a/…v1.2.0.1.p2.img`) | v1.2.0 + the v1.2.0.1 items below | built 2026-12-02, check-public-image clean; **T3 on test128 in the R35S** (pending) |
+| **`dist/firmware/MustardOS-R36S-port-v1.2.1.img.xz`** (public; raw `dff02fba…`, p2 `e870f121…`; `.img.zst`, p2 update assets, `build/m3a/…v1.2.1.p2.img`) | v1.2.0 + the v1.2.1 items below | round 15 T3 clean (on the identical build named v1.2.0.1); **release prepared**, publish script for the user |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.2.0 public | on GitHub (v1.2.0 = latest, 2026-12-02, 8 assets checked); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 4/5 (M2, m22j, m22k, v1.2.0.1). `build/release`: notes
+`storage-retention.json`: 4/5 (M2, m22j, m22k, v1.2.1; v1.2.0.1 retired, renamed). `build/release`: notes
 and publish scripts of v1.1.1–v1.2.0 (templates; the v1.2.0 Portuguese
 notes in `docs/releases/v1.2.0.pt-BR.md`).
 
@@ -120,40 +122,22 @@ notes in `docs/releases/v1.2.0.pt-BR.md`).
   windows): 7–12 % missed vsyncs with or without a shader (core 16–18 ms,
   p95 25–29 ms; the core is already threaded); CRT Dreams adds ~1 ms of
   core time and most audio underruns (+150–250 per window vs ~3 without).
-  Not a v1.2.0.1 regression; next: real BIOS on the test card, the core's
+  Not a v1.2.1 regression; next: real BIOS on the test card, the core's
   `gpu_thread_rendering` mode, audio queue under a shader.
 
 ## Decisions for the user
 
 - Which [emulator-survey.md](emulator-survey.md) items go into P3
   (decision 53, after P2).
-- Answered recently: 74 (adaptive threaded run), 75 (v1.2.0.1).
+- Answered recently: 74 (adaptive threaded run), 76 (published as v1.2.1: v1.2.0's updater reads three numbers; `muos-update` now orders a fourth).
 
 ## T3 queue
 
-Rounds up to 14 done (results in milestones.md). Round 15, the public
-v1.2.0.1 image on **test128 in the R35S** (the only test card:
-original32 and the clone's card hold the user's public images and are
-never overwritten; SSH as root with the default password once Web
-Services is on, so the agent can collect logs):
-1. Applications → Scrappy on a card without it: the task screen
-   "Instalar Scrappy" downloads (~45 s), then Applications → Scrappy
-   opens Scrappy; a scrape of one system finishes (Skyscraper runs).
-2. Pokémon R.O.W.E. (gpSP, Dot Matrix - Advanced, colour correction,
-   frame mixing): walking feels steady, no audio crackle; also one mGBA
-   game with a shader.
-3. A SNES game with a colour shader (moves to the run thread) and one
-   without, a NES game (not on the allowlist), a PlayStation game:
-   input feels as before, no stutter.
-4. Applications → PortMaster → Opções → Escolher idioma: the language
-   list opens (no return to the menu); Voltar twice, Sair: back in
-   Applications with the menu sounds.
-5. Fresh card: Explore a system with artwork (Scrappy's): the box art
-   fills the screen behind the list, centred; Configuração →
-   Personalização shows Capa do conteúdo = Tela cheia + Atrás and its
-   alignment = Centro.
+Rounds up to 15 done (results in milestones.md; round 15 = v1.2.1, all
+OK). Empty until the next milestone. After publishing: Check for Online
+Update on a v1.2.0 card (original32 or the clone's card) offers v1.2.1.
 
-## v1.2.0.1 items (2026-12-02, user requests)
+## v1.2.1 items (2026-12-02, user requests)
 
 - **Scrappy in Applications** (PortMaster-like): `muos-seed-share` puts a
   stub in p3 `MUOS/application/Scrappy` once; it opens Tasks → Extras →

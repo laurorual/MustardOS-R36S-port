@@ -17,7 +17,7 @@
 #   ext4 on ext4: p3 grown in place (type 83), no format, factory_reset 0
 #   ext4 on an exFAT p3 (an earlier install): formatted ext4, state back
 #   a ROM on the card: refused, nothing written, request removed
-#   a changed file in the Scrappy stub (an app): refused (v1.2.0.1: the
+#   a changed file in the Scrappy stub (an app): refused (v1.2.1: the
 #                 unchanged stub, on every first boot, is formatted over)
 #   a failing exFAT format: ext4 again with the state and factory_reset 1
 #   another disk id: refused
@@ -45,7 +45,7 @@ fresh() { # a first-boot p3 tree in $w/t/data (+ request FS)
     : > "$d/MUOS/port/seeded-theme/MustardOS"; echo boot > "$d/MUOS/log/system.log"
     mkdir -p "$d/MUOS/pickles/coreopt/core"; printf "[options]\nreicast_framerate=normal\n" > "$d/MUOS/pickles/coreopt/core/flycast2022.ini" # the S91 seed
     printf "MUOS-R35S-DATA-V1\n" > "$d/.muos-r35s-data-v1"
-    # v1.2.0.1: muos-seed-share puts the Scrappy stub there before the Install
+    # v1.2.1: muos-seed-share puts the Scrappy stub there before the Install
     mkdir -p "$d/MUOS/application" "$d/MUOS/port/seeded-app"; cp -R /usr/share/muos-r35s/scrappy-stub "$d/MUOS/application/Scrappy"
     : > "$d/MUOS/port/seeded-app/Scrappy"
     MUOS_INSTALL_TEST=$w/t /usr/libexec/muos-install-storage request "$1" > /dev/null

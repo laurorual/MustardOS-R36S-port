@@ -46,7 +46,7 @@ SPDX-License-Identifier: GPL-3.0
      orientation_handle_skip();
  }
  
-+/* R35S port (v1.2.0.1): an install an application asked for (task_autorun
++/* R35S port (v1.2.1): an install an application asked for (task_autorun
 + * line 3 "app": Scrappy, PortMaster, RetroArch) goes back to Applications
 + * when its finished progress screen is closed, not to this task list. */
 +static int autorun_back_to_app = 0;

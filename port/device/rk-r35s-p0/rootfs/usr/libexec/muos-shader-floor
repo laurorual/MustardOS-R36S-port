@@ -15,7 +15,7 @@ dmc=/sys/class/devfreq/dmc
 flag=/run/muos/shader.gpufloor
 [ -w "$gpu/min_freq" ] || exit 0
 case "${1:-}" in on|off) ;; *) echo "usage: $0 on|off" >&2; exit 2 ;; esac
-# v1.2.0.1 (round 15 T3): muxretro starts this in the background ("&"), so
+# v1.2.1 (round 15 T3): muxretro starts this in the background ("&"), so
 # an "off" and the "on" right after it ran at once and interleaved: the
 # flag and the DDR floor said on, the GPU floor was back at 400 MHz. One
 # run at a time, in call order: the background process of a later call has

@@ -3,9 +3,9 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
-## v1.2.0.1 (unreleased)
+## v1.2.1
 
-A hotfix of v1.2.0.
+Fixes after v1.2.0, Scrappy and smoother games with a shader.
 
 - **Scrappy** (artwork scraper) in Applications: its first start opens
   Task Toolkit → Extras → Install Scrappy, which downloads the newest
@@ -25,12 +25,14 @@ A hotfix of v1.2.0.
   to Applications (it ended on the Task Toolkit list).
 - With a shader the GPU now always stays at full speed (it sometimes
   dropped back to its lowest speed).
+- Check for Online Update also understands hotfix versions (v1.2.1.1)
+  for later releases.
 - **Box art fills the screen by default:** Configuration → Customisation
   → Content Box Art is now Fullscreen + Behind, centred (Scrappy's
   artwork is made for the whole screen). A card that already changed
   these settings keeps its own choice.
 
-## v1.2.0 (unreleased)
+## v1.2.0
 
 - **R36S clones:** the 13 clone models of dArkOSen (the "rg351v" board:
   G80C-MB, G80CA-MB and the R36S-V12 "Variant" ones) can be chosen in

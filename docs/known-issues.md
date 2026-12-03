@@ -56,6 +56,10 @@ MustardOS team.
   heavy scenes slow down), Saturn (Sonic R 20–25 fps: only light games
   are playable). Play them on battery; charging while playing heats the
   SoC and slows the CPU.
+- **PlayStation with a shader:** the heaviest games (Crash Team Racing)
+  slow down a little and the sound can crackle with a colour shader on;
+  without a shader they run well. The real BIOS (`scph5501.bin` in
+  `MUOS/bios`) helps. Lighter games (NASCAR Rumble) run well with one.
 - Standalone N64 (Mupen64Plus): screenshots are saved without a visual
   confirmation.
 - Many new systems were checked only with test content; please report

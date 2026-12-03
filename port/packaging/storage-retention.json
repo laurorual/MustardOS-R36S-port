@@ -29,17 +29,17 @@
         "dist/firmware/test128-m22k.manifest"
       ]
     },
-    "MustardOS-R36S-port-v1.2.0.1": {
-      "reason": "v1.2.0.1 hotfix public image (Scrappy, libgomp, adaptive threaded run, PortMaster LANG); awaiting the user's T3 on test128",
+    "MustardOS-R36S-port-v1.2.1": {
+      "reason": "v1.2.1 public release (Scrappy, libgomp, adaptive threaded run, shader floors, PipeWire one rate, installs back to Applications, box art defaults); round 15 T3 on the v1.2.0.1-named build",
       "files": [
-        "dist/firmware/MustardOS-R36S-port-v1.2.0.1.img.zst",
-        "dist/firmware/MustardOS-R36S-port-v1.2.0.1.img.zst.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.2.0.1.img.xz",
-        "dist/firmware/MustardOS-R36S-port-v1.2.0.1.img.xz.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.2.0.1.manifest",
-        "dist/firmware/MustardOS-R36S-port-v1.2.0.1.p2.img.gz",
-        "dist/firmware/MustardOS-R36S-port-v1.2.0.1.p2.img.sha256",
-        "build/m3a/MustardOS-R36S-port-v1.2.0.1.p2.img"
+        "dist/firmware/MustardOS-R36S-port-v1.2.1.img.zst",
+        "dist/firmware/MustardOS-R36S-port-v1.2.1.img.zst.sha256",
+        "dist/firmware/MustardOS-R36S-port-v1.2.1.img.xz",
+        "dist/firmware/MustardOS-R36S-port-v1.2.1.img.xz.sha256",
+        "dist/firmware/MustardOS-R36S-port-v1.2.1.manifest",
+        "dist/firmware/MustardOS-R36S-port-v1.2.1.p2.img.gz",
+        "dist/firmware/MustardOS-R36S-port-v1.2.1.p2.img.sha256",
+        "build/m3a/MustardOS-R36S-port-v1.2.1.p2.img"
       ]
     }
   },

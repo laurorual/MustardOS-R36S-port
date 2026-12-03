@@ -54,13 +54,17 @@ lock() {
     flock -n 9 || { echo 'another update is running: wait for it to end' >&2; exit 1; }
 }
 # version NAME: a number that orders release names (MustardOS-R36S-port-
-# v1.2.3[-rcN]; a release after its candidates); 0 for any other name
-# (developer images: every release is newer).
+# v1.2.3[.H][-rcN]; a release after its candidates, a hotfix .H after its
+# release and before the next one's candidates); 0 for any other name
+# (developer images: every release is newer). v1.2.1: the hotfix number
+# (releases up to v1.2.0 read v1.2.0.1 as v1.2.0, so that one became
+# v1.2.1); %.0f, as the number is past 2^31.
 version() {
-    echo "$1" | awk '{ if (!match($0, /v[0-9]+\.[0-9]+\.[0-9]+(-rc[0-9]+)?/)) { print 0; exit }
+    echo "$1" | awk '{ if (!match($0, /v[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?(-rc[0-9]+)?/)) { print 0; exit }
         v = substr($0, RSTART + 1, RLENGTH - 1); rc = 999
         if (sub(/-rc/, " ", v)) { split(v, r, " "); rc = r[2]; v = r[1] }
-        split(v, n, "."); printf "%d\n", ((n[1] * 1000 + n[2]) * 1000 + n[3]) * 1000 + rc }'
+        k = split(v, n, "."); h = k > 3 ? n[4] : 0
+        printf "%.0f\n", (((n[1] * 1000 + n[2]) * 1000 + n[3]) * 1000 + rc) * 1000 + h }'
 }
 # latest: print "NAME P2_URL SHA_URL P2_BYTES" of the newest release's p2
 # assets (GitHub lists an asset's size before its download URL).

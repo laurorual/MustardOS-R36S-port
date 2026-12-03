@@ -81,7 +81,7 @@ fi
 # (MUOS/pickles is not a sign of use: S91's one-shot migrations seed the
 # Flycast options there on the first start; it is kept below instead, as
 # .migrations in MUOS/port says they already ran.)
-# v1.2.0.1: muos-seed-share's Scrappy stub (Applications -> Scrappy) is on
+# v1.2.1: muos-seed-share's Scrappy stub (Applications -> Scrappy) is on
 # every fresh card before the first boot's Install: its files, unchanged,
 # are not the user's (it is seeded again after the format, as the themes).
 stub=/usr/share/muos-r35s/scrappy-stub

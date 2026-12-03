@@ -8,7 +8,7 @@
 MUOS_FUNC_LOADED=1
 . /opt/muos/script/var/config.sh
 . /opt/muos/script/var/log.sh
-# v1.2.0.1: upstream display.sh's SDL setup for apps on its pre-SETUP_APP
+# v1.2.1: upstream display.sh's SDL setup for apps on its pre-SETUP_APP
 # path (Scrappy's mux_launch.sh calls it): muos-frontend's sdl_env already
 # set the controller database and video variables for every app session.
 SETUP_SDL_ENVIRONMENT() { :; }

@@ -84,7 +84,7 @@ run)
     # the SDL controller environment comes from muos-frontend (sdl_env)
     muvarctl set system foreground_process portmaster > /dev/null 2>&1 || :
     export HOME=/root XDG_CONFIG_HOME=/root/.config SDL_RENDER_VSYNC=1 SDL_HINT_VIDEO_DOUBLE_BUFFER=1
-    # v1.2.0.1: pugwash keeps the first of LANG/LANGUAGE/LC_ALL/LC_MESSAGES
+    # v1.2.1: pugwash keeps the first of LANG/LANGUAGE/LC_ALL/LC_MESSAGES
     # as its language variable, but Options -> Choose Language reads LANG:
     # with only muos-frontend's LC_ALL it died there (KeyError, clone T3).
     # C.UTF-8 is no PortMaster language, so its default stays en_US as on

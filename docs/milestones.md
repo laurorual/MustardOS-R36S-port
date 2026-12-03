@@ -4,6 +4,25 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
+## v1.2.1 — Scrappy, threaded core run, audio fixes (2026-12-02, between M22 and M19)
+
+User requests after v1.2.0, first planned as the hotfix v1.2.0.1 (decision
+75), published as v1.2.1 (decision 76: v1.2.0's updater reads three
+numbers). Items and T2 numbers: STATUS "v1.2.1 items" of 2026-12-02
+(Scrappy + libgomp, adaptive threaded run 0007, DDR floor with a shader,
+PortMaster LANG, SETUP_SDL_ENVIRONMENT shim, box art defaults, exFAT
+first boot with the Scrappy stub, serialised `muos-shader-floor`, installs
+back to Applications, PipeWire at 44100 only, `muos-update` fourth number).
+
+- Round 15 (public build on test128 in the R35S, the user + SSH): Scrappy
+  install/scrape OK; ROWE gpSP + Dot Matrix - Advanced 60.0 fps, 0.14 %
+  missed, 0 underruns (after the GPU floor race fix); mGBA 60.04 fps,
+  0.11 %, 0; SNES/NES OK; PortMaster language OK but no sound (rate
+  switch, fixed); box art OK; installs ended on Task Toolkit (fixed);
+  the exFAT first boot looped on the first build (fixed). Final build:
+  all five items OK; CTR with a shader still slows a little (real BIOS
+  too), without one OK; NASCAR Rumble OK with a shader (known-issues).
+
 ## M22 — rg351v clones, v1.2.0 (2026-11-30 / 12-01, published 2026-12-02)
 
 Decision 69. Plan: (1) the 13 dArkOSen clone DTBs + port deltas and

@@ -1449,7 +1449,7 @@ The open problems behind each "partial" are in STATUS.
   binary (a test SSH command line containing that name dies with it).
   Some games ignore SIGTERM (SDL Sopwith): the session's whole process
   group must be ended (muos-standalone-quit, then SIGKILL).
-- **Locale (v1.2.0.1):** pugwash takes the first of LANG, LANGUAGE,
+- **Locale (v1.2.1):** pugwash takes the first of LANG, LANGUAGE,
   LC_ALL, LC_MESSAGES as its language variable, but its Choose Language
   screen reads `LANG` itself: with muos-frontend's `LC_ALL` alone it
   raised KeyError. `muos-portmaster` exports `LANG=C.UTF-8` (no
@@ -1457,7 +1457,7 @@ The open problems behind each "partial" are in STATUS.
 - **Exit:** every pugwash quit ends in a segfault after SDL's "Could not
   restore CRTC" (rc 0 from PortMaster.sh, the menu returns, audio
   intact): harmless, at SDL/libmali teardown.
-- **Scrappy's artwork size (v1.2.0.1):** its templates write full-screen
+- **Scrappy's artwork size (v1.2.1):** its templates write full-screen
   640x480 box art; muOS fits box art into the screen minus header,
   footer and padding unless Configuration → Customisation → Content Box
   Art is Fullscreen + Behind/Front (muxshare.c
