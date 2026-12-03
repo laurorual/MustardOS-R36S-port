@@ -10,9 +10,9 @@ in [archive/](archive/milestones-m1-m7.md)); hardware facts:
 
 ## Current phase
 
-Phase 5 (own-card firmware). M1–M22 done; v1.2.0 published 2026-12-02.
-**v1.2.1 prepared** (Scrappy, threaded core run, audio fixes; round 15
-T3 clean): `build/release/publish-v1.2.1.sh` for the user to run.
+Phase 5 (own-card firmware). M1–M22 done; **v1.2.1 published**
+2026-12-02 (Scrappy, threaded core run, audio fixes; round 15 T3 clean;
+the R35S's public card updated online from v1.2.0 and verified over SSH).
 **m22k is the recovery image** (v1.2.1 is a public build: no developer
 SSH, so it is not a recovery image).
 Next milestone: **M19 (P2)**, resumed. Plan: roadmap.md.
@@ -66,13 +66,13 @@ card, bootloader included (procedures.md).
 |---|---|---|
 | **`dist/firmware/test128-m22k.img.zst`** (raw `dd8897c1…`, p2 `f44c01c7…`; `build/m3a/test128-m22k.p2.img`) | v1.2.0: m22j + the Power rows per LED hardware | **recovery since 2026-12-01** (round 14 clean; m22i retired); on the R35S |
 | `dist/firmware/test128-m22j.img.zst` (raw `dfc48571…`, p2 `e1c656cf…`) | m22i + the centre LED (muos-led, Power rows, kernel 0015) | the R35S's p2-previous; the user found Off/Both meaningless on the R35S |
-| **`dist/firmware/MustardOS-R36S-port-v1.2.1.img.xz`** (public; raw `dff02fba…`, p2 `e870f121…`; `.img.zst`, p2 update assets, `build/m3a/…v1.2.1.p2.img`) | v1.2.0 + the v1.2.1 items below | round 15 T3 clean (on the identical build named v1.2.0.1); **release prepared**, publish script for the user |
+| `dist/firmware/MustardOS-R36S-port-v1.2.1.img.zst` (public build; raw `dff02fba…`, p2 `e870f121…`) | v1.2.0 + the v1.2.1 items below | round 15 T3 clean; **published** (the .img.xz, p2 update assets and source zips are on GitHub only) |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
-| v1.0.0-rc2 … v1.2.0 public | on GitHub (v1.2.0 = latest, 2026-12-02, 8 assets checked); local files and source zips deleted | T3 ok |
+| v1.0.0-rc2 … v1.2.1 public | on GitHub (v1.2.1 = latest, 2026-12-02, 8 assets checked); local files and source zips deleted | T3 ok |
 
 `storage-retention.json`: 4/5 (M2, m22j, m22k, v1.2.1; v1.2.0.1 retired, renamed). `build/release`: notes
-and publish scripts of v1.1.1–v1.2.0 (templates; the v1.2.0 Portuguese
-notes in `docs/releases/v1.2.0.pt-BR.md`).
+and publish script of v1.2.1 (template; Portuguese notes in
+`docs/releases/`).
 
 ## Open problems
 
@@ -134,8 +134,8 @@ notes in `docs/releases/v1.2.0.pt-BR.md`).
 ## T3 queue
 
 Rounds up to 15 done (results in milestones.md; round 15 = v1.2.1, all
-OK). Empty until the next milestone. After publishing: Check for Online
-Update on a v1.2.0 card (original32 or the clone's card) offers v1.2.1.
+OK; online update v1.2.0 → v1.2.1 on original32 verified: p2 sha256,
+settings and data kept, ~14 min). Empty until the next milestone.
 
 ## v1.2.1 items (2026-12-02, user requests)
 
