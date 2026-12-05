@@ -750,7 +750,11 @@ The open problems behind each "partial" are in STATUS.
   unlike dArkOSen's hub boards). The GRF override (0xff2c0100: bit 9
   iddig_en, bit 10 iddig_output, hiword mask) forces ID high: write
   `0x06000600` → dwc2 switches to device mode at once (GINTSTS CurMod 0,
-  GOTGCTL 0x000D0000 = B-session valid, the dongle disconnects);
+  GOTGCTL 0x000D0000 = B-session valid, the dongle disconnects; the
+  GRF write sets no bvalid override, so the PHY's own comparator saw
+  VBUS above the B-session threshold with only the dongle, a sink, on
+  the port: the console's own 5 V); MTP to a PC works in this mode
+  (user, 2026-12-05);
   `0x02000000` (back to the pin) → host again, the dongle re-enumerates
   by itself, Wi-Fi and Bluetooth back in ~10 s (T2 2026-11-30, no
   rebind). `muos-usb-role` does this for USB Function; HPRT0 is
