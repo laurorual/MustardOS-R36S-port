@@ -939,6 +939,19 @@ The open problems behind each "partial" are in STATUS.
   meets the console's on VBUS. User-facing caution (README, 2026-12-01):
   MTP/ADB without the charger on the DC port, never USB-C to another
   console. Not measured with a meter.
+- **VBUS in the DTBs (2026-12-05):** 101 of dArkOSen's R36S-family
+  kernel DTBs have RK817 BOOST `regulator-always-on` + `boot-on` and
+  OTG_SWITCH `boot-on` only, no `vbus-supply` on dwc2 (ours too). Only
+  R36S-V22 2024-12-18 2534/2535 describe a port supply: `vcc_host`,
+  regulator-fixed from vccsys, GPIO0_B7 active high, always-on (the same
+  pin is pwm0's pinmux, the rumble PWM on V12). On the R35S OTG_SWITCH
+  read disabled with the dongle working (phase 4), so the RK817 switch
+  is not in the port's path. Open: a disabled boost converter normally
+  passes VSYS (~3.6–4.2 V) through, which can keep a dongle alive, so
+  M4f's BOOST-off test does not fully rule BOOST out; a USB meter on the
+  port with 0xB4 = 0x20 (5.x V vs ~4 V vs 0) settles it. If BOOST is
+  the source, device mode could switch it off (needs the user present:
+  PMIC write; BOOST may feed other loads).
 - **dwc2 rebind** (`/sys/bus/platform/drivers/dwc2/{unbind,bind}`
   `ff300000.usb`) re-detects the port and re-enumerates the dongle in
   < 1 s (M4f; muos-usb-watchdog uses it).
