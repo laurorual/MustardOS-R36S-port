@@ -96,6 +96,16 @@ VICE, ...). Heavy-system rule (AGENTS.md): performance first.
   runtime (S85 "busy" on every model); menu stalls during an SFTP copy
   (smaller dirty limits to measure); the first boot's clock.
 - Game Link / Netplay between two consoles over Wi-Fi.
+- **OTG VBUS source and Direct Link by cable** (waits for the user's
+  meter; user present: PMIC write). With a meter on the OTG port, the
+  agent switches the RK817 BOOST off for a few seconds (0xB4 = 0x20,
+  auto-restored), in host mode and in device mode (USB Function). 5 V
+  stays → a board supply software can't switch: console-to-console only
+  with a VBUS-cut cable. ~4 V or 0 → BOOST feeds the port: find its
+  other loads (speaker amp?), then `muos-usb-role` switches BOOST off in
+  device mode and Direct Link between two consoles gets a T3. Must hold
+  for every model (R36S-V22's `vcc_host` on GPIO0_B7 is a real switch).
+  Details: hardware-findings "VBUS in the DTBs".
 - Overclock beyond stock (CPU above 1512 MHz, GPU above 520 MHz) as a
   labelled option.
 - Later model waves: R50S (other input names), the Y3506 boards, the
