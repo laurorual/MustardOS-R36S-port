@@ -19,7 +19,12 @@
 #        slot 0 kept in /run and put back), the game boots and L3 (Load
 #        State) loads it after 30 s
 #        T2_PSP_GRAB=1: a screenshot every 5 s (t2-swapstat.sh grab) into
-#        build/logs/m8/psp-LABEL-N.png
+#        build/logs/m8/psp-LABEL-N.png (T2_PSP_FBGRAB=1: fbgrab, Vulkan too)
+#        M19: T2_PSP_STATE=none (no state: the game's own boot, e.g. the
+#        title screen), T2_PSP_BACKEND ("3 (VULKAN)"), T2_PSP_ENV (a device
+#        file muos-ppsspp sources: the trial's LD_LIBRARY_PATH and
+#        VK_ICD_FILENAMES), T2_FLIPS=1 (count KMS page flips instead of GL
+#        swaps: the same measure for GLES and Vulkan)
 set -euo pipefail
 dev=$(dirname "$0")/device.sh
 repo=$(cd "$(dirname "$0")/../.." && pwd)
@@ -31,13 +36,14 @@ state=${T2_PSP_STATE:-/userdata/MUOS/port/ppsspp/PSP/PPSSPP_STATE/UCUS98653_1.00
 . "$(dirname "$0")/t2-game.lib.sh"
 ini=/userdata/MUOS/port/ppsspp/PSP/SYSTEM/ppsspp.ini
 [ "${T2_PSP_CORE:-ext-ppsspp-2021}" = ext-ppsspp ] || ini=/userdata/MUOS/port/ppsspp-2021/ppsspp/PSP/SYSTEM/ppsspp.ini
-r "test -f '$state' && test -f '/userdata/ROMS/PSP/$rom'" || fail "missing state or ROM"
+[ "$state" = none ] && state=
+r "{ [ -z '$state' ] || test -f '$state'; } && test -f '/userdata/ROMS/PSP/$rom'" || fail "missing state or ROM"
 # volume 10 for the run (T2 rule); T2_CAP: CPU cap in kHz for the run
 env_pw='export PIPEWIRE_RUNTIME_DIR=/run XDG_RUNTIME_DIR=/run'
 vol=$(r 'cat /opt/muos/config/settings/general/volume') capwas=$(r 'cat /opt/muos/config/danger/cpu_max')
 r "$env_pw; /opt/muos/script/device/audio.sh 10 >/dev/null 2>&1" || :
 [ -z "${T2_CAP:-}" ] || r "echo $T2_CAP > /opt/muos/config/danger/cpu_max"
-trap 'r "${trap_slot:-} cp -a /run/t2-ppsspp.ini.user $ini 2>/dev/null; rm -f /run/muos/ppsspp-state /run/muos/ppsspp-emu /run/muos/perf-capture; echo $capwas > /opt/muos/config/danger/cpu_max; $env_pw; /opt/muos/script/device/audio.sh $vol >/dev/null 2>&1" || :' EXIT
+trap 'r "${trap_slot:-} cp -a /run/t2-ppsspp.ini.user $ini 2>/dev/null; rm -f /run/muos/ppsspp-state /run/muos/ppsspp-emu /run/muos/ppsspp-backend /run/muos/ppsspp-env /run/swapstat-flips /run/muos/perf-capture; echo $capwas > /opt/muos/config/danger/cpu_max; $env_pw; /opt/muos/script/device/audio.sh $vol >/dev/null 2>&1" || :' EXIT
 for kv in "$@"; do printf 's|^%s = .*|%s = %s|\n' "${kv%%=*}" "${kv%%=*}" "${kv#*=}"; done |
     r "cat > /run/t2-ppsspp.sed; cp -a $ini /run/t2-ppsspp.ini.user; sed -i -f /run/t2-ppsspp.sed $ini"
 stick=/userdata/MUOS/port/ppsspp; [ "${T2_PSP_CORE:-ext-ppsspp-2021}" = ext-ppsspp ] || stick=/userdata/MUOS/port/ppsspp-2021/ppsspp
@@ -45,10 +51,10 @@ slot=$stick/PSP/PPSSPP_STATE/UCUS98653_1.00_0.ppst
 if [ -n "${T2_PSP_BYKEY:-}" ]; then
     r "cp -a '$slot' /run/t2-slot0.ppst && cp '$state' '$slot'" || fail "slot 0 swap"
     trap_slot="cp -a /run/t2-slot0.ppst '$slot';"
-else
+elif [ -n "$state" ]; then
     r "printf '%s\n' '$state' > /run/muos/ppsspp-state"
 fi
-r " ${T2_PSP_EMU:+echo '$T2_PSP_EMU' > /run/muos/ppsspp-emu;} echo 1 > /dev/null"
+r " ${T2_PSP_EMU:+echo '$T2_PSP_EMU' > /run/muos/ppsspp-emu;} ${T2_PSP_BACKEND:+echo '$T2_PSP_BACKEND' > /run/muos/ppsspp-backend;} ${T2_PSP_ENV:+cp '$T2_PSP_ENV' /run/muos/ppsspp-env;} rm -f /run/swapstat-flips; ${T2_FLIPS:+touch /run/swapstat-flips;} echo 1 > /dev/null"
 "$(dirname "$0")/t2-swapstat.sh" arm
 wait_module muxlaunch 5 || { for _ in 1 2 3; do r "/usr/libexec/muos-press b"; sleep 2; done; wait_module muxlaunch 10 || fail "not at launcher"; }
 core=${T2_PSP_CORE:-ext-ppsspp-2021}
@@ -63,10 +69,11 @@ sleep 15  # boot + state load (the report skips the first 15 s of swaps)
 for i in $(seq 1 $((secs / 5))); do
     sleep 5
     [ -z "${T2_PSP_GRAB:-}" ] || "$(dirname "$0")/t2-swapstat.sh" grab "$logs/psp-$label-$i.png" >/dev/null || :
+    [ -z "${T2_PSP_FBGRAB:-}" ] || "$(dirname "$0")/t2-swapstat.sh" fbgrab "$logs/psp-$label-$i.png" >/dev/null 2>&1 || :
     r 'echo "$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq) $(cat /sys/class/thermal/thermal_zone0/temp) $(cat /sys/class/devfreq/dmc/cur_freq) $(cat /sys/class/devfreq/ff400000.gpu/cur_freq)"' >> "$logs/psp-$label.samples"
 done
 rep=$("$(dirname "$0")/t2-swapstat.sh" report $(( ${T2_PSP_BYKEY:+30} + 15 )))
-r 'cp /run/swapstat.log /run/t2-psp-swap.log; kill -TERM $(pidof PPSSPPSDL) 2>/dev/null; rm -f /run/muos/ppsspp-state /run/muos/ppsspp-emu /run/muos/perf-capture'
+r 'cp /run/swapstat.log /run/t2-psp-swap.log; kill -TERM $(pidof PPSSPPSDL) 2>/dev/null; rm -f /run/muos/ppsspp-state /run/muos/ppsspp-emu /run/muos/ppsspp-backend /run/muos/ppsspp-env /run/swapstat-flips /run/muos/perf-capture'
 sleep 4
 wait_module muxplore 20 || :
 for _ in 1 2 3; do [ "$(module)" = muxlaunch ] && break; r '/usr/libexec/muos-press b'; sleep 2; done

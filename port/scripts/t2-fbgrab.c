@@ -1,0 +1,56 @@
+// SPDX-License-Identifier: MIT
+// T2 (M19): screenshot of what the display scans out, whatever drew it
+// (GLES through SDL's KMSDRM, Vulkan through libmali's VK_KHR_display):
+// the framebuffer on the first active CRTC (drmModeGetFB as root), exported
+// as a dma-buf and mapped, written as a binary PPM (XRGB8888/ARGB8888 or
+// RGB565). An AFBC-compressed buffer would come out as noise.
+//   t2-fbgrab OUT.ppm      (built and run by t2-swapstat.sh fbgrab)
+#include <fcntl.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/ioctl.h>
+#include <sys/mman.h>
+#include <unistd.h>
+#include <xf86drm.h>
+#include <xf86drmMode.h>
+
+int main(int argc, char **argv) {
+    if (argc != 2) { fprintf(stderr, "usage: t2-fbgrab OUT.ppm\n"); return 2; }
+    int fd = open("/dev/dri/card0", O_RDWR | O_CLOEXEC);
+    if (fd < 0) { perror("card0"); return 1; }
+    drmModeRes *res = drmModeGetResources(fd);
+    if (!res) { perror("resources"); return 1; }
+    uint32_t fb_id = 0;
+    for (int i = 0; i < res->count_crtcs && !fb_id; i++) {
+        drmModeCrtc *c = drmModeGetCrtc(fd, res->crtcs[i]);
+        if (c && c->mode_valid && c->buffer_id) fb_id = c->buffer_id;
+        drmModeFreeCrtc(c);
+    }
+    if (!fb_id) { fprintf(stderr, "no active crtc framebuffer\n"); return 1; }
+    drmModeFB *fb = drmModeGetFB(fd, fb_id);
+    if (!fb || !fb->handle) { fprintf(stderr, "getfb %u: no handle (root?)\n", fb_id); return 1; }
+    int dmafd = -1;
+    if (drmPrimeHandleToFD(fd, fb->handle, O_RDONLY | O_CLOEXEC, &dmafd)) { perror("prime"); return 1; }
+    size_t size = (size_t) fb->pitch * fb->height;
+    uint8_t *p = mmap(NULL, size, PROT_READ, MAP_SHARED, dmafd, 0);
+    if (p == MAP_FAILED) { perror("mmap"); return 1; }
+    FILE *f = fopen(argv[1], "w");
+    if (!f) { perror(argv[1]); return 1; }
+    fprintf(f, "P6\n%u %u\n255\n", fb->width, fb->height);
+    for (uint32_t y = 0; y < fb->height; y++)
+        for (uint32_t x = 0; x < fb->width; x++) {
+            uint8_t rgb[3];
+            if (fb->bpp == 16) {
+                uint16_t v = ((const uint16_t *) (p + (size_t) y * fb->pitch))[x];
+                rgb[0] = (v >> 11) << 3; rgb[1] = ((v >> 5) & 63) << 2; rgb[2] = (v & 31) << 3;
+            } else {
+                const uint8_t *q = p + (size_t) y * fb->pitch + x * 4; // B G R X
+                rgb[0] = q[2]; rgb[1] = q[1]; rgb[2] = q[0];
+            }
+            fwrite(rgb, 1, 3, f);
+        }
+    fclose(f);
+    printf("fb %u: %ux%u bpp %u depth %u pitch %u\n", fb_id, fb->width, fb->height, fb->bpp, fb->depth, fb->pitch);
+    return 0;
+}

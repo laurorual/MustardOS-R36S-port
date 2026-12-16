@@ -17,6 +17,10 @@
 #                              share/emulator/ppsspp/ (PPSSPPSDL, assets/)
 #   build-ppsspp-sa.sh build 2021   v1.12.3 -> build/m8/ppsspp-2021/tree
 #                              (share/emulator/ppsspp-2021)
+#   build-ppsspp-sa.sh build vk     M19 (5.10 + libmali g29p1): v1.20.4 with
+#                              Vulkan through VK_KHR_display on SDL's
+#                              KMSDRM window (needs an SDL2 built with
+#                              Vulkan) -> build/m8/ppsspp-vk/tree
 set -euo pipefail
 export LC_ALL=C
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
@@ -34,7 +38,8 @@ repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 # without any.
 variant=${2:-}
 row=ppsspp name=ppsspp patches=ppsspp
-xc='' xcxx='' xld=''
+xc='' xcxx='' xld='' vk=OFF
+[ "$variant" != vk ] || { name=ppsspp-vk vk=ON; }
 # 2021 code predates GCC 14's header clean-ups (strcasecmp, uint8_t)
 [ "$variant" != 2021 ] || { row=ppsspp2021 name=ppsspp-2021 patches=ppsspp-2021
     xc='-include strings.h' xcxx='-include cstdint -include strings.h'
@@ -61,7 +66,7 @@ sed -i "s/^\(\s*\)pkg_check_modules(SDL2_ttf_PKGCONFIG /\1#&/" CMakeLists.txt
 mkdir -p build && cd build
 cmake .. -DCMAKE_TOOLCHAIN_FILE=$sdk/share/buildroot/toolchainfile.cmake \
     -DCMAKE_BUILD_TYPE=Release -DUSING_EGL=OFF -DUSING_GLES2=ON -DUSE_FFMPEG=YES \
-    -DUSE_SYSTEM_FFMPEG=NO -DUSE_SYSTEM_LIBPNG=OFF -DVULKAN=OFF -DUSE_VULKAN_DISPLAY_KHR=OFF \
+    -DUSE_SYSTEM_FFMPEG=NO -DUSE_SYSTEM_LIBPNG=OFF -DVULKAN=$VK -DUSE_VULKAN_DISPLAY_KHR=$VK \
     -DUSING_X11_VULKAN=OFF -DUSE_WAYLAND_WSI=OFF -DUSING_FBDEV=ON -DUSE_MINIUPNPC=OFF \
     -DUSING_QT_UI=OFF -DUSE_DISCORD=OFF -DUNITTEST=OFF -DHEADLESS=OFF \
     -DCMAKE_DISABLE_FIND_PACKAGE_SDL2_ttf=TRUE -DCMAKE_DISABLE_FIND_PACKAGE_Fontconfig=TRUE \
@@ -70,7 +75,7 @@ cmake .. -DCMAKE_TOOLCHAIN_FILE=$sdk/share/buildroot/toolchainfile.cmake \
 make -j8 PPSSPPSDL
 aarch64-buildroot-linux-gnu-strip PPSSPPSDL'
     podman run --rm --network=none --read-only --cap-drop=all --security-opt=no-new-privileges \
-        --userns=keep-id --tmpfs /tmp:rw,nosuid,nodev,exec -e XC="$xc" -e XCXX="$xcxx" -e XLD="$xld" -v "$work:/work:ro,z" -v "$stage:/stage:rw,z" \
+        --userns=keep-id --tmpfs /tmp:rw,nosuid,nodev,exec -e XC="$xc" -e XCXX="$xcxx" -e XLD="$xld" -e VK="$vk" -v "$work:/work:ro,z" -v "$stage:/stage:rw,z" \
         -v "$repo/port/patches/$patches:/patches:ro,z" "$(cat "$work/rootfs-container.iid")" sh -c "$code" \
         > "$area/logs/build.log" 2>&1 ||
         { tail -25 "$area/logs/build.log"; echo "build failed (log $area/logs/build.log)" >&2; exit 1; }

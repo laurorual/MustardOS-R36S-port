@@ -6,6 +6,8 @@
 #                           (/run/muos/perf-capture), clear /run/swapstat.log
 #   t2-swapstat.sh disarm   remove the hook file
 #   t2-swapstat.sh grab FILE   next frame as PNG/PPM (host FILE)
+#   t2-swapstat.sh fbgrab FILE   M19: the scanned-out framebuffer as PNG
+#                           (t2-fbgrab.c through DRM: GLES and Vulkan alike)
 #   t2-swapstat.sh report [FROM_S]   per-second lines of /run/swapstat.log
 #                           from FROM_S s after the first line: mean swaps/s,
 #                           worst gap; mean VI/s (60 = full speed), seconds
@@ -21,17 +23,23 @@ build)
         --userns=keep-id -v "$repo/build/phase4:/work:ro,z" -v "$repo/port/scripts:/src:ro,z" \
         -v "$repo/build/m7:/out:rw,z" "$(cat "$repo/build/phase4/rootfs-container.iid")" sh -c \
         't=/work/graphics-config/output/host/bin/aarch64-buildroot-linux-gnu-
-         ${t}gcc -O2 -Wall -Wextra -shared -fPIC -o /out/swapstat.so /src/t2-swapstat.c -ldl && ${t}strip /out/swapstat.so'
+         ${t}gcc -O2 -Wall -Wextra -shared -fPIC -o /out/swapstat.so /src/t2-swapstat.c -ldl && ${t}strip /out/swapstat.so &&
+         ${t}gcc -O2 -Wall -Wextra -o /out/t2-fbgrab /src/t2-fbgrab.c -I/work/graphics-config/output/host/aarch64-buildroot-linux-gnu/sysroot/usr/include/libdrm -ldrm && ${t}strip /out/t2-fbgrab'
     ls -la "$so" ;;
 arm)
     "$dev" push "$so" /run/muos >/dev/null
     "$dev" run 'chmod 755 /run/muos/swapstat.so; touch /run/muos/perf-capture; rm -f /run/swapstat.log' ;;
 disarm) "$dev" run 'rm -f /run/muos/perf-capture' ;;
-grab)
+grab|fbgrab)
     out=${2:?host file}
+    if [ "$1" = fbgrab ]; then
+        "$dev" push "$repo/build/m7/t2-fbgrab" /run >/dev/null
+        "$dev" run 'chmod 755 /run/t2-fbgrab && /run/t2-fbgrab /run/fbgrab.ppm >&2 && cat /run/fbgrab.ppm' > "$out.ppm"
+    else
     "$dev" run 'rm -f /run/swapstat-grab.ppm; touch /run/swapstat-grab
         for _ in 1 2 3 4 5 6 7 8 9 10; do [ -e /run/swapstat-grab ] || break; sleep 0.3; done
         sleep 0.3; cat /run/swapstat-grab.ppm' > "$out.ppm"
+    fi
     python3 -c 'import sys,zlib,struct
 d=open(sys.argv[1],"rb").read(); h=d.split(b"\n",3); w,hh=map(int,h[1].split()); px=h[3]
 raw=b"".join(b"\0"+px[y*w*3:(y+1)*w*3] for y in range(hh))

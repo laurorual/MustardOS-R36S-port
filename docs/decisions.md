@@ -244,6 +244,13 @@ overrides an earlier one where they conflict (noted inline).
     The online updater of v1.2.0 and earlier reads three numbers (v1.2.0.1
     = v1.2.0, "up to date"); `muos-update` from v1.2.1 orders a fourth
     number, so later hotfixes can use it.
+77. (2026-12-16) P2 goes to the dArkOSen 5.10 BSP kernel (DavOS-5.10)
+    with Vulkan: djparentx's coming DavOS release brings features the port
+    will take, and part of them needs 5.10 and Vulkan. M19 continues as the
+    5.10 integration (trial, measurements, delivery beside 4.4); the
+    ROCKNIX/Panfrost measurement is no longer a precondition.
+78. (2026-12-16) Bench: only the R35S (Panel 0) from now on; the clone unit
+    is no longer available. Clone models get DTB-level checks only.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

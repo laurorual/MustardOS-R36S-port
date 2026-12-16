@@ -12,6 +12,12 @@
 // read before the swap) is written to /run/swapstat-grab.ppm and the
 // trigger file is removed: screenshots of GL emulators for T2 (also at
 // eglSwapBuffers, v1.1.1).
+// M19: while /run/swapstat-flips exists KMS page flips by the program's
+// own libdrm imports (drmModePageFlip / drmModeAtomicCommit with a
+// page-flip event) count as well: libmali's VK_KHR_display WSI presents
+// that way, which no GL hook sees. SDL's KMSDRM resolves libdrm with
+// dlsym on its own handle, so its flips are not seen twice: a GLES
+// program still counts its SDL_GL_SwapWindow calls.
 #define _GNU_SOURCE
 #include <dlfcn.h>
 #include <stdio.h>
@@ -76,19 +82,17 @@ static double now(void) {
     return ts.tv_sec + ts.tv_nsec / 1e9;
 }
 
-void SDL_GL_SwapWindow(void *window) {
-    if (!real_swap) {
-        real_swap = (void (*)(void *)) dlsym(RTLD_NEXT, "SDL_GL_SwapWindow");
-        const char *path = getenv("SWAPSTAT_OUT");
-        out = fopen(path ? path : "/run/swapstat.log", "a");
-        window_start = last = now();
-    }
-    if (access("/run/swapstat-grab", F_OK) == 0) {
-        grab();
-        unlink("/run/swapstat-grab");
-    }
-    const double before = now();
-    real_swap(window);
+static int flips = -1; // 1: page flips count too
+
+static void open_out(void) {
+    if (out || flips >= 0) return;
+    const char *path = getenv("SWAPSTAT_OUT");
+    out = fopen(path ? path : "/run/swapstat.log", "a");
+    flips = access("/run/swapstat-flips", F_OK) == 0;
+    window_start = last = now();
+}
+
+static void count(double before) {
     const double t = now(), gap = t - last;
     in_swap += t - before;
     last = t;
@@ -104,6 +108,38 @@ void SDL_GL_SwapWindow(void *window) {
         swaps = slow = vis = 0;
         max_gap = in_swap = 0;
     }
+}
+
+void SDL_GL_SwapWindow(void *window) {
+    if (!real_swap) real_swap = (void (*)(void *)) dlsym(RTLD_NEXT, "SDL_GL_SwapWindow");
+    open_out();
+    if (access("/run/swapstat-grab", F_OK) == 0) {
+        grab();
+        unlink("/run/swapstat-grab");
+    }
+    const double before = now();
+    real_swap(window);
+    count(before);
+}
+
+int drmModePageFlip(int fd, unsigned crtc, unsigned fb, unsigned flags, void *data) {
+    static int (*real)(int, unsigned, unsigned, unsigned, void *);
+    if (!real) real = (int (*)(int, unsigned, unsigned, unsigned, void *)) dlsym(RTLD_NEXT, "drmModePageFlip");
+    open_out();
+    const double before = now();
+    const int r = real ? real(fd, crtc, fb, flags, data) : -1;
+    if (flips && r == 0) count(before);
+    return r;
+}
+
+int drmModeAtomicCommit(int fd, void *req, unsigned flags, void *data) {
+    static int (*real)(int, void *, unsigned, void *);
+    if (!real) real = (int (*)(int, void *, unsigned, void *)) dlsym(RTLD_NEXT, "drmModeAtomicCommit");
+    open_out();
+    const double before = now();
+    const int r = real ? real(fd, req, flags, data) : -1;
+    if (flips && r == 0 && (flags & 0x01 /* DRM_MODE_PAGE_FLIP_EVENT */)) count(before);
+    return r;
 }
 
 // v1.1.1: the same grab for programs that swap through EGL themselves
