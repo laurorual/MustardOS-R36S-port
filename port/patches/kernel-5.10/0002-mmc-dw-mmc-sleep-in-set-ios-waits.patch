@@ -1,0 +1,88 @@
+From: muOS R35S port
+Subject: [PATCH] mmc: dw_mmc: sleep in the set_ios waits
+
+4.4's patch 0010 on 5.10: dw_mci_setup_bus() (process context: set_ios,
+runtime resume) sends its clock-update commands with sleeping polls, so
+a card that holds DAT0 busy no longer spins a per-CPU kworker for
+seconds (DRM page flips starved after a wake on the R35S, 4.4).
+
+SPDX-License-Identifier: GPL-2.0
+---
+diff --git a/drivers/mmc/host/dw_mmc.c b/drivers/mmc/host/dw_mmc.c
+index a4e2880..da5cefe 100644
+--- a/drivers/mmc/host/dw_mmc.c
++++ b/drivers/mmc/host/dw_mmc.c
+@@ -276,6 +276,39 @@ static void mci_send_cmd(struct dw_mci_slot *slot, u32 cmd, u32 arg)
+ 			cmd, arg, cmd_status);
+ }
+ 
++/*
++ * muOS R35S port: mci_send_cmd() for dw_mci_setup_bus(), i.e. .set_ios,
++ * which the MMC core calls in process context without host spinlocks (it
++ * already sleeps in the regulator calls). A card that holds DAT0 busy (a
++ * card that fails to initialise) costs up to 2 x 500 ms per clock update;
++ * spinning there kept a per-CPU kworker busy for seconds on every resume
++ * rescan and starved the other work items of that CPU, the DRM page flips
++ * among them (R35S on 4.4: stutter after a wake with such a card in slot
++ * 2). Sleep instead, with the same timeouts and messages.
++ */
++static void mci_send_cmd_sleep(struct dw_mci_slot *slot, u32 cmd, u32 arg)
++{
++	struct dw_mci *host = slot->host;
++	unsigned int cmd_status = 0;
++	u32 status;
++
++	mci_writel(host, CMDARG, arg);
++	wmb(); /* drain writebuffer */
++	if ((cmd & SDMMC_CMD_PRV_DAT_WAIT) && !(cmd & SDMMC_CMD_VOLT_SWITCH) &&
++	    readl_poll_timeout(host->regs + SDMMC_STATUS, status,
++			       !(status & SDMMC_STATUS_BUSY),
++			       100, 500 * USEC_PER_MSEC))
++		dev_err(host->dev, "Busy; trying anyway\n");
++	mci_writel(host, CMD, SDMMC_CMD_START | cmd);
++
++	if (readl_poll_timeout(host->regs + SDMMC_CMD, cmd_status,
++			       !(cmd_status & SDMMC_CMD_START),
++			       20, 500 * USEC_PER_MSEC))
++		dev_err(&slot->mmc->class_dev,
++			"Timeout sending command (cmd %#x arg %#x status %#x)\n",
++			cmd, arg, cmd_status);
++}
++
+ static u32 dw_mci_prepare_command(struct mmc_host *mmc, struct mmc_command *cmd)
+ {
+ 	struct dw_mci_slot *slot = mmc_priv(mmc);
+@@ -1259,7 +1292,7 @@ static void dw_mci_setup_bus(struct dw_mci_slot *slot, bool force_clkinit)
+ 
+ 	if (!clock) {
+ 		mci_writel(host, CLKENA, 0);
+-		mci_send_cmd(slot, sdmmc_cmd_bits, 0);
++		mci_send_cmd_sleep(slot, sdmmc_cmd_bits, 0);
+ 	} else if (clock != host->current_speed || force_clkinit) {
+ 		div = host->bus_hz / clock;
+ 		if (host->bus_hz % clock && host->bus_hz > clock)
+@@ -1296,13 +1329,13 @@ static void dw_mci_setup_bus(struct dw_mci_slot *slot, bool force_clkinit)
+ 		mci_writel(host, CLKSRC, 0);
+ 
+ 		/* inform CIU */
+-		mci_send_cmd(slot, sdmmc_cmd_bits, 0);
++		mci_send_cmd_sleep(slot, sdmmc_cmd_bits, 0);
+ 
+ 		/* set clock to desired speed */
+ 		mci_writel(host, CLKDIV, div);
+ 
+ 		/* inform CIU */
+-		mci_send_cmd(slot, sdmmc_cmd_bits, 0);
++		mci_send_cmd_sleep(slot, sdmmc_cmd_bits, 0);
+ 
+ 		/* enable clock; only low power if no SDIO */
+ 		clk_en_a = SDMMC_CLKEN_ENABLE << slot->id;
+@@ -1311,7 +1344,7 @@ static void dw_mci_setup_bus(struct dw_mci_slot *slot, bool force_clkinit)
+ 		mci_writel(host, CLKENA, clk_en_a);
+ 
+ 		/* inform CIU */
+-		mci_send_cmd(slot, sdmmc_cmd_bits, 0);
++		mci_send_cmd_sleep(slot, sdmmc_cmd_bits, 0);
+ 
+ 		/* keep the last clock value that was requested from core */
+ 		slot->__clk_old = clock;

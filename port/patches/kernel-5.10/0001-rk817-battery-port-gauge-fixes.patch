@@ -1,0 +1,454 @@
+From: muOS R35S port
+Subject: [PATCH] power: rk817_battery: the port's 4.4 gauge fixes on DavOS-5.10
+
+The 4.4 patches 0001-0008, 0011, 0012 and 0014 (port/patches/kernel)
+ported to the 5.10 BSP driver, which is the same rk351-flavoured driver:
+- capacity is the fuel gauge's display SOC, not the rg351p voltage map
+  (also for capacity_level);
+- boot sanity check of dsoc, unsampled/stale OCV, lost counter (keep a
+  plausible stored SOC), counter past the FCC after charging while off,
+  OFF_CNT cleared once read, the coulomb seed written as four bytes and
+  verified;
+- SOC units: on 5.10 MAX_PERCENTAGE is 100 * 1000, so vol2soc() is
+  already in 1/1000 %; the force-calibration (80) and max_soc_offset
+  tests still compared it with % values and are fixed in 1/1000 %;
+- fake finish at rsoc >= 99 % with the charger online, finish base kept;
+- writable charge_full (FCC 1000-6000 mAh), charge_full_design and
+  charge_now.
+4.4's 0015 (charge LED on GPIO0_A0) is not needed: the 5.10 charger has
+no LED worker.
+
+SPDX-License-Identifier: GPL-2.0
+---
+diff --git a/drivers/power/supply/rk817_battery.c b/drivers/power/supply/rk817_battery.c
+index 0bbac0f..652bde2 100644
+--- a/drivers/power/supply/rk817_battery.c
++++ b/drivers/power/supply/rk817_battery.c
+@@ -111,6 +111,9 @@ module_param_named(dbg_level, dbg_enable, int, 0644);
+ #define TIMER_MS_COUNTS			1000
+ /* fcc */
+ #define MIN_FCC				500
++/* muOS R35S port: limits of a capacity set through charge_full (mAh) */
++#define MUOS_FCC_MIN			1000
++#define MUOS_FCC_MAX			6000
+ #define CAP_INVALID			0x80
+ 
+ /* virtual params */
+@@ -1142,9 +1145,12 @@ static int rk817_bat_get_fcc(struct rk817_battery_device *battery)
+ 		DBG("invalid fcc(%d), use design cap", fcc);
+ 		fcc = battery->pdata->design_capacity;
+ 		rk817_bat_save_fcc(battery, fcc);
+-	} else if (fcc > battery->pdata->design_qmax) {
+-		DBG("invalid fcc(%d), use qmax", fcc);
+-		fcc = battery->pdata->design_qmax;
++	} else if (fcc > MUOS_FCC_MAX) {
++		/* muOS R35S port: R36S units ship with different batteries, so
++		 * the capacity set from userspace (charge_full, learned or
++		 * chosen by the user) may exceed the DT's design_qmax */
++		DBG("invalid fcc(%d), use design cap", fcc);
++		fcc = battery->pdata->design_capacity;
+ 		rk817_bat_save_fcc(battery, fcc);
+ 	}
+ 
+@@ -1315,8 +1321,14 @@ static bool rk817_bat_fake_finish_mode(struct rk817_battery_device *battery)
+ 	int status;
+ 
+ 	status = rk817_bat_get_charge_status(battery);
+-	if ((battery->rsoc / 1000 == 100) &&
+-	    (status == CC_OR_CV_CHRG) &&
++	/* muOS R35S port: the R35S's analog 150 mA termination is not
++	 * reached in practice: the counter sits at the FCC (rsoc wobbling a
++	 * few thousandths around 100 %) while the current tapers below
++	 * 100 mA, and CHG_STS may read 0 (charge off) with the charger
++	 * online (2026-11-25, on 4.4). Test rsoc >= 99 % and the charger
++	 * online instead of rsoc == 100.xxx % and CC/CV. */
++	if ((battery->rsoc >= 99 * 1000) &&
++	    power_supply_is_system_supplied() &&
+ 	    (abs(battery->current_avg) <= 100))
+ 		return true;
+ 	if ((status == CC_OR_CV_CHRG) &&
+@@ -1522,33 +1534,124 @@ static void rk817_bat_first_pwron(struct rk817_battery_device *battery)
+ 	    __func__, battery->rsoc, battery->dsoc, battery->fcc, battery->nac);
+ }
+ 
++/* muOS R35S port: on some warm reboots the PMIC's OCV register holds no
++ * sample (18 mV seen, 2026-11-13: 5 of 20 reboots), which the BSP turned
++ * into a 0% OCV estimate and a forced calibration to 0%. A real cell
++ * reads within the OCV table's range; anything outside 3.0-4.5 V is no
++ * sample. */
++static bool rk817_bat_ocv_sampled(struct rk817_battery_device *battery)
++{
++	int vol = rk817_bat_get_ocv_voltage(battery);
++
++	return vol >= 3000 && vol <= 4500;
++}
++
++/* muOS R35S port: SOC (1/1000 %) from the battery voltage corrected for
++ * the load or charge current (V - I * R). Coarse (10-20 points in the flat
++ * part of the curve): only to catch gross gauge errors. R is the cell's
++ * effective resistance measured on the R35S (2026-11-14: ~197 mOhm in
++ * 1-min load steps, ~217 mOhm at charge start), not the DT bat_res
++ * (100): with it a boot on the charger at 1.6 A read 33% on a ~4%
++ * battery. */
++#define MUOS_EST_RES_MOHM 200
++static int rk817_bat_est_soc(struct rk817_battery_device *battery)
++{
++	int vol = rk817_bat_get_battery_voltage(battery);
++	int cur = rk817_bat_get_avg_current(battery);
++
++	vol -= cur * MUOS_EST_RES_MOHM / 1000;
++	return rk817_bat_vol2soc(battery, vol);
++}
++
+ static void rk817_bat_not_first_pwron(struct rk817_battery_device *battery)
+ {
+-	int now_cap, pre_soc, pre_cap, ocv_cap, ocv_soc, ocv_vol;
++	int now_cap, pre_soc, pre_cap, ocv_cap, ocv_soc, ocv_vol, est_soc;
++	bool counter_lost;
+ 
+ 	battery->fcc = rk817_bat_get_fcc(battery);
+ 	pre_soc = rk817_bat_get_prev_dsoc(battery);
+ 	pre_cap = rk817_bat_get_prev_cap(battery);
+ 	now_cap = rk817_bat_get_capacity_mah(battery);
+ 	battery->remain_cap = pre_cap * 1000;
+-	battery->is_halt = is_rk817_bat_last_halt(battery);
++	est_soc = rk817_bat_est_soc(battery);
++	/* muOS R35S port: after a low-battery poweroff and hours on the
++	 * charger while off (2026-11-14) the coulomb counter read 0 mAh
++	 * (invalid) against a stored 974 mAh; the BSP took the jump for a
++	 * halt, trusted the counter and showed 0% on a full battery. A lost
++	 * counter is no halt: start from the voltage estimate. */
++	counter_lost = !rk817_bat_remain_cap_is_valid(battery) || now_cap <= 0;
++	battery->is_halt = !counter_lost && is_rk817_bat_last_halt(battery);
+ 	battery->halt_cnt = rk817_bat_get_halt_cnt(battery);
+ 	battery->is_initialized = is_rk817_bat_initialized(battery);
+ 	battery->is_ocv_calib = is_rk817_bat_ocv_valid(battery);
+-
+-	if (battery->is_halt) {
++	BAT_INFO("muos-gauge: stored dsoc=%d cap=%d now_cap=%d ocv_v=%d off=%dmin\n",
++		 pre_soc, pre_cap, now_cap, rk817_bat_get_ocv_voltage(battery),
++		 battery->pwroff_min);
++
++	if (counter_lost && abs(pre_soc - est_soc) <= 30 * 1000) {
++		/* muOS R35S port: the counter is also lost after a plain
++		 * low-battery poweroff (2026-11-14: stored dsoc 3%, plugged in
++		 * and powered on: the estimate, 3900 mV at +1.6 A, said 20%).
++		 * The estimate is coarse and reads high on the charger; keep a
++		 * stored SOC it doesn't contradict and seed the counter from
++		 * it (the stored cap is the counter's, 18% here: the zero
++		 * algorithm takes dsoc below it near the cut-off). */
++		pre_cap = pre_soc / 10 * battery->fcc / 10000;
++		rk817_bat_init_coulomb_cap(battery, pre_cap);
++		BAT_INFO("muos-gauge: coulomb counter lost (now=%d): kept dsoc %d (voltage says %d), cap %d\n",
++			 now_cap, pre_soc, est_soc, pre_cap);
++		goto finish;
++	} else if (counter_lost) {
++		pre_soc = est_soc;
++		pre_cap = est_soc / 10 * battery->fcc / 10000;
++		BAT_INFO("muos-gauge: coulomb counter lost (now=%d): dsoc %d cap %d from the voltage\n",
++			 now_cap, pre_soc, pre_cap);
++		goto finish;
++	} else if (battery->is_halt) {
+ 		BAT_INFO("system halt last time... cap: pre=%d, now=%d\n",
+ 			 pre_cap, now_cap);
+ 		if (now_cap < 0)
+ 			now_cap = 0;
++		/* muOS R35S port: charging while off runs the counter past
++		 * the FCC (2026-11-30: stored 2256, now 4066, FCC 2434, OCV
++		 * 4161 mV after a night on the charger); boot sanity then
++		 * reset it to the voltage estimate, 96%, on a full battery
++		 * (the OCV table reads 96% at the 4.16 V a full cell rests
++		 * at). A counter at or past the FCC that the voltage agrees
++		 * with is a full battery. */
++		if (now_cap >= battery->fcc && est_soc >= 90 * 1000) {
++			BAT_INFO("muos-gauge: counter %d past fcc %d, voltage %d: full\n",
++				 now_cap, battery->fcc, est_soc);
++			now_cap = battery->fcc;
++		}
+ 		rk817_bat_init_coulomb_cap(battery, now_cap);
+ 		pre_cap = now_cap;
+-		pre_soc = battery->rsoc;
++		/* muOS R35S port: battery->rsoc is not set yet here; derive
++		 * the display SOC (1/1000 %) from the live counter. */
++		pre_soc = battery->fcc > 0 ?
++			  now_cap * 100 * 1000 / battery->fcc : 0;
+ 		goto finish;
+ 	} else if (battery->is_initialized) {
+ 		/* uboot initialized */
+ 		BAT_INFO("initialized yet..\n");
+ 		goto finish;
++	} else if ((battery->is_ocv_calib || battery->pwroff_min > 0) &&
++		   !rk817_bat_ocv_sampled(battery)) {
++		/* muOS R35S port: no OCV sample (warm reboot): keep the
++		 * stored SOC and capacity. */
++		BAT_INFO("muos-gauge: ocv %d mV not sampled, kept dsoc %d\n",
++			 rk817_bat_get_ocv_voltage(battery), pre_soc);
++	} else if ((battery->is_ocv_calib || battery->pwroff_min > 0) &&
++		   abs(rk817_bat_vol2soc(battery,
++				rk817_bat_get_ocv_voltage(battery)) -
++		       est_soc) > 30 * 1000) {
++		/* muOS R35S port: the OCV sample dates from the PMIC's
++		 * power-up; after charging while off it is stale (3751 mV,
++		 * 48%, on a full battery) and the off timer stays set across
++		 * warm reboots, so every reboot recalibrated to it. Skip an
++		 * OCV that the corrected voltage contradicts. */
++		BAT_INFO("muos-gauge: ocv %d mV stale (voltage says %d), kept dsoc %d\n",
++			 rk817_bat_get_ocv_voltage(battery), est_soc, pre_soc);
+ 	} else if (battery->is_ocv_calib) {
+ 		/* not initialized and poweroff_cnt above 30 min */
+ 		ocv_vol = rk817_bat_get_ocv_voltage(battery);
+@@ -1557,7 +1660,10 @@ static void rk817_bat_not_first_pwron(struct rk817_battery_device *battery)
+ 		pre_cap = ocv_cap;
+ 		battery->ocv_pre_dsoc = pre_soc;
+ 		battery->ocv_new_dsoc = ocv_soc;
+-		if (abs(ocv_soc - pre_soc) >= battery->pdata->max_soc_offset) {
++		/* muOS R35S port: both in 1/1000 % on 5.10 (MAX_PERCENTAGE
++		 * 100 * 1000); max_soc_offset is in % (DT). */
++		if (abs(ocv_soc - pre_soc) >=
++		    battery->pdata->max_soc_offset * 1000) {
+ 			battery->ocv_pre_dsoc = pre_soc;
+ 			battery->ocv_new_dsoc = ocv_soc;
+ 			battery->is_max_soc_offset = true;
+@@ -1572,7 +1678,13 @@ static void rk817_bat_not_first_pwron(struct rk817_battery_device *battery)
+ 		ocv_cap = rk817_bat_vol2cap(battery, ocv_vol);
+ 		battery->force_pre_dsoc = pre_soc;
+ 		battery->force_new_dsoc = ocv_soc;
+-		if (abs(ocv_soc - pre_soc) >= 80) {
++		/* muOS R35S port: both are in 1/1000 % on 5.10, so the BSP's
++		 * "80" (80 points on 4.4, where ocv_soc was in %) fired on
++		 * nearly every boot after a short power-off and replaced the
++		 * counted SOC by the OCV estimate (+5-13% after a rest or with
++		 * the charger in). A short power-off keeps the counter; only a
++		 * gross (80 points) disagreement recalibrates. */
++		if (abs(ocv_soc - pre_soc) >= 80 * 1000) {
+ 			battery->is_force_calib = true;
+ 			BAT_INFO("dsoc force calib: %d -> %d\n",
+ 				 pre_soc, ocv_soc);
+@@ -1598,6 +1710,16 @@ static void rk817_bat_rsoc_init(struct rk817_battery_device *battery)
+ {
+ 	battery->is_first_power_on = is_rk817_bat_first_pwron(battery);
+ 	battery->pwroff_min = rk817_bat_get_off_count(battery);
++	/* muOS R35S port: the PMIC sets OFF_CNT (minutes off) at a power-up
++	 * but a warm reboot keeps the old value: on 2026-11-17 every reboot
++	 * read off=141min, so the BSP recalibrated to the OCV register, which
++	 * is only sampled at a power-up too (3880 mV, 69%, against a counted
++	 * 57%: +12 points after a reboot). Clear it once read, so a warm
++	 * reboot reads 0 and keeps the counted SOC. */
++	if (battery->pwroff_min)
++		rk817_bat_field_write(battery, OFF_CNT, 0);
++	BAT_INFO("muos-gauge: off count %d min (now %d)\n", battery->pwroff_min,
++		 rk817_bat_get_off_count(battery));
+ 	battery->pwron_voltage = rk817_bat_get_pwron_voltage(battery);
+ 
+ 	DBG("%s, is_first_power_on = %d, pwroff_min = %d, pwron_voltage = %d\n",
+@@ -1647,6 +1769,58 @@ static void rk817_bat_init_caltimer(struct rk817_battery_device *battery)
+ 	INIT_DELAYED_WORK(&battery->calib_delay_work, rk817_bat_internal_calib);
+ }
+ 
++/* muOS R35S port: boot sanity check of the display SOC. The BSP init
++ * restores dsoc from PMIC registers through several paths (halt, U-Boot
++ * init, OCV/force calibration); on the R35S one of them left dsoc at 0%
++ * with the coulomb counter at 99% (2026-11-13), and the display SOC then
++ * only creeps toward it at the charge rate. When dsoc and the coulomb SOC
++ * disagree by more than 10%, trust the one closer to the voltage estimate
++ * (inflated while charging, depressed under load: only a tie-breaker).
++ * Every boot logs its inputs ("muos-gauge:") for the port's battery log.
++ */
++static void rk817_bat_boot_sanity(struct rk817_battery_device *battery)
++{
++	int vol = rk817_bat_get_battery_voltage(battery);
++	int vsoc = rk817_bat_vol2soc(battery, vol);
++	int esoc = rk817_bat_est_soc(battery);
++	int rsoc = rk817_bat_get_rsoc(battery);
++	int cap;
++
++	BAT_INFO("muos-gauge: boot first=%d off=%dmin halt=%d init=%d ocv=%d force=%d dsoc=%d rsoc=%d vsoc=%d esoc=%d v=%d i=%d nac=%d fcc=%d\n",
++		 battery->is_first_power_on, battery->pwroff_min,
++		 battery->is_halt, battery->is_initialized,
++		 battery->is_ocv_calib, battery->is_force_calib,
++		 battery->dsoc, rsoc, vsoc, esoc, vol,
++		 rk817_bat_get_avg_current(battery), battery->nac, battery->fcc);
++	/* muOS R35S port: both far from the current-corrected voltage (0%
++	 * shown on a full battery, 2026-11-14): take the voltage. */
++	if (abs(battery->dsoc - esoc) > 40 * 1000 &&
++	    abs(rsoc - esoc) > 40 * 1000) {
++		cap = esoc / 10 * battery->fcc / 10000;
++		BAT_INFO("muos-gauge: dsoc %d and coulomb %d contradict the voltage %d: reset (%d mAh)\n",
++			 battery->dsoc, rsoc, esoc, cap);
++		rk817_bat_init_coulomb_cap(battery, cap);
++		battery->dsoc = esoc;
++	} else if (abs(battery->dsoc - rsoc) <= 10 * 1000) {
++		return;
++	} else if (abs(rsoc - esoc) <= abs(battery->dsoc - esoc)) {
++		BAT_INFO("muos-gauge: dsoc %d -> coulomb %d\n", battery->dsoc, rsoc);
++		battery->dsoc = rsoc;
++	} else {
++		cap = battery->dsoc / 1000 * battery->fcc / 100;
++		BAT_INFO("muos-gauge: coulomb %d -> dsoc %d (%d mAh)\n",
++			 rsoc, battery->dsoc, cap);
++		rk817_bat_init_coulomb_cap(battery, cap);
++	}
++	if (battery->dsoc > 100 * 1000)
++		battery->dsoc = 100 * 1000;
++	else if (battery->dsoc < 0)
++		battery->dsoc = 0;
++	battery->rsoc = rk817_bat_get_rsoc(battery);
++	rk817_bat_save_dsoc(battery, battery->dsoc);
++	rk817_bat_save_cap(battery, battery->remain_cap / 1000);
++}
++
+ static void rk817_bat_init_fg(struct rk817_battery_device *battery)
+ {
+ 	rk817_bat_adc_init(battery);
+@@ -1658,6 +1832,7 @@ static void rk817_bat_init_fg(struct rk817_battery_device *battery)
+ 	rk817_bat_init_caltimer(battery);
+ 	rk817_bat_rsoc_init(battery);
+ 	rk817_bat_init_coulomb_cap(battery, battery->nac);
++	rk817_bat_boot_sanity(battery);
+ 	DBG("rsoc%d, fcc = %d\n", battery->rsoc, battery->fcc);
+ 	rk817_bat_init_dsoc_algorithm(battery);
+ 	battery->qmax = rk817_bat_get_qmax(battery);
+@@ -1855,26 +2030,23 @@ static enum power_supply_property rk817_bat_props[] = {
+ 	POWER_SUPPLY_PROP_CHARGE_FULL,
+ 	POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN,
+ 	POWER_SUPPLY_PROP_TIME_TO_FULL_NOW,
++	POWER_SUPPLY_PROP_CHARGE_NOW,
+ };
+ 
+-static int rg351p_battery_pre_voltage = 5000;
+-#define RG351_BAT_MAX_VOLTAGE 3900
+-#define RG351_BAT_MIN_VOLTAGE 3300
+-static int rk817_battery_rg351p_capacity_get(int voltage, int charge_status)
++/* muOS R35S port: report the fuel gauge's display SOC (coulomb counter,
++ * kept in the PMIC across reboots and OCV-corrected after rest) instead of
++ * the rg351p linear voltage estimate (3.3-3.9 V, 100% at >= 3.9 V), which
++ * jumps to 100% whenever the voltage recovers: after a rest, a cold boot
++ * or on charge. */
++static int rk817_bat_dsoc_percent(struct rk817_battery_device *battery)
+ {
+-	if (rg351p_battery_pre_voltage >= 5000)
+-		rg351p_battery_pre_voltage = RG351_BAT_MAX_VOLTAGE;
+-
+-	if (voltage < 3900 && voltage > 3300 &&
+-	    (voltage < rg351p_battery_pre_voltage || charge_status))
+-		rg351p_battery_pre_voltage = voltage;
+-	else if (voltage >= 3900)
+-		rg351p_battery_pre_voltage = RG351_BAT_MAX_VOLTAGE;
+-	else if (voltage <= 3300)
+-		rg351p_battery_pre_voltage = RG351_BAT_MIN_VOLTAGE;
++	int soc = (battery->dsoc + 500) / 1000;
+ 
+-	return (rg351p_battery_pre_voltage - RG351_BAT_MIN_VOLTAGE) /
+-	       ((RG351_BAT_MAX_VOLTAGE - RG351_BAT_MIN_VOLTAGE) / 100);
++	if (soc > 100)
++		soc = 100;
++	else if (soc < 0)
++		soc = 0;
++	return soc;
+ }
+ 
+ static int rk817_get_capacity_leve(struct rk817_battery_device *battery)
+@@ -1884,8 +2056,7 @@ static int rk817_get_capacity_leve(struct rk817_battery_device *battery)
+ 	if (battery->pdata->bat_mode == MODE_VIRTUAL)
+ 		return POWER_SUPPLY_CAPACITY_LEVEL_NORMAL;
+ 
+-	dsoc = rk817_battery_rg351p_capacity_get(battery->voltage_avg,
+-						 power_supply_is_system_supplied());
++	dsoc = rk817_bat_dsoc_percent(battery);
+ 	if (dsoc < 1)
+ 		return POWER_SUPPLY_CAPACITY_LEVEL_CRITICAL;
+ 	else if (dsoc <= 20)
+@@ -1935,8 +2106,9 @@ static int rk817_battery_get_property(struct power_supply *psy,
+ 			val->intval = VIRTUAL_VOLTAGE * 1000;
+ 		break;
+ 	case POWER_SUPPLY_PROP_CAPACITY:
+-		val->intval = rk817_battery_rg351p_capacity_get(battery->voltage_avg,
+-								 power_supply_is_system_supplied());
++		val->intval = rk817_bat_dsoc_percent(battery);
++		if (battery->pdata->bat_mode == MODE_VIRTUAL)
++			val->intval = VIRTUAL_SOC;
+ 		break;
+ 	case POWER_SUPPLY_PROP_CAPACITY_LEVEL:
+ 		val->intval = rk817_get_capacity_leve(battery);
+@@ -1966,9 +2138,15 @@ static int rk817_battery_get_property(struct power_supply *psy,
+ 		}
+ 		break;
+ 	case POWER_SUPPLY_PROP_CHARGE_FULL:
++		/* muOS R35S port: the capacity in use, not the DT's */
++		val->intval = battery->fcc * 1000;/* uAh */
++		break;
+ 	case POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN:
+ 		val->intval = battery->pdata->design_capacity * 1000;/* uAh */
+ 		break;
++	case POWER_SUPPLY_PROP_CHARGE_NOW:
++		val->intval = battery->remain_cap;/* uAh, the coulomb counter */
++		break;
+ 	case POWER_SUPPLY_PROP_TIME_TO_FULL_NOW:
+ 		val->intval = rk817_battery_time_to_full(battery);
+ 		break;
+@@ -1985,12 +2163,53 @@ static int rk817_battery_get_property(struct power_supply *psy,
+ 	return 0;
+ }
+ 
++static void rk817_bat_init_capacity(struct rk817_battery_device *battery,
++				    u32 cap);
++
++/*
++ * muOS R35S port: charge_full is writable (uAh). The new capacity is kept
++ * in the PMIC (NEW_FCC, survives reboots while the battery stays
++ * connected) and the coulomb counter is scaled to it, so the shown % does
++ * not jump.
++ */
++static int rk817_battery_set_property(struct power_supply *psy,
++				      enum power_supply_property psp,
++				      const union power_supply_propval *val)
++{
++	struct rk817_battery_device *battery = power_supply_get_drvdata(psy);
++	int fcc, old;
++
++	if (psp != POWER_SUPPLY_PROP_CHARGE_FULL)
++		return -EINVAL;
++	fcc = val->intval / 1000;
++	if (fcc < MUOS_FCC_MIN || fcc > MUOS_FCC_MAX)
++		return -EINVAL;
++	old = battery->fcc;
++	if (fcc == old)
++		return 0;
++	rk817_bat_save_fcc(battery, fcc);
++	battery->fcc = fcc;
++	if (old > 0)
++		rk817_bat_init_capacity(battery,
++			(u32)((u64)battery->remain_cap / 1000 * fcc / old));
++	BAT_INFO("muos-gauge: fcc %d -> %d mAh\n", old, fcc);
++	return 0;
++}
++
++static int rk817_battery_property_is_writeable(struct power_supply *psy,
++					       enum power_supply_property psp)
++{
++	return psp == POWER_SUPPLY_PROP_CHARGE_FULL;
++}
++
+ static const struct power_supply_desc rk817_bat_desc = {
+ 	.name		= "battery",
+ 	.type		= POWER_SUPPLY_TYPE_BATTERY,
+ 	.properties	= rk817_bat_props,
+ 	.num_properties	= ARRAY_SIZE(rk817_bat_props),
+ 	.get_property	= rk817_battery_get_property,
++	.set_property	= rk817_battery_set_property,
++	.property_is_writeable = rk817_battery_property_is_writeable,
+ };
+ 
+ static int rk817_bat_init_power_supply(struct rk817_battery_device *battery)
+@@ -2148,7 +2367,10 @@ static void rk817_bat_update_fg_info(struct rk817_battery_device *battery)
+ 	}
+ 
+ 	/* (battery->chrg_status != CHARGE_FINISH) */
+-	if (battery->chrg_status == CC_OR_CV_CHRG)
++	/* muOS R35S port: keep the finish base in fake finish too, or the
++	 * finish algorithm never sees time pass (sec_finish=0). */
++	if (battery->chrg_status == CC_OR_CV_CHRG &&
++	    !rk817_bat_fake_finish_mode(battery))
+ 		battery->finish_base = get_boot_sec();
+ }
+ 
