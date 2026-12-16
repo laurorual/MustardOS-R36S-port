@@ -26,7 +26,19 @@
 say() { printf '%s %s\n' "$(cut -d' ' -f1 /proc/uptime)" "$*"; }
 default=$(cat /opt/muos/device/config/audio/path 2>/dev/null); default=${default:-SPK_HP}
 store=/userdata/MUOS/port/jack-polarity
-raw() { amixer -c 0 cget iface=CARD,name='Headphone Jack' 2>/dev/null | sed -n 's/.*: values=//p'; }
+# M19: the 5.10 BSP names the jack control "Headphones Jack"
+raw() {
+    for n in 'Headphone Jack' 'Headphones Jack'; do
+        v=$(amixer -c 0 cget iface=CARD,name="$n" 2>/dev/null | sed -n 's/.*: values=//p')
+        [ -z "$v" ] || { echo "$v"; return; }
+    done
+}
+# M19: on 4.4 the codec's power-up list sets the DAC to 0x0a (-3.75 dB) and
+# PipeWire does the volume. The 5.10 BSP (DavOS) keeps the DAC level across
+# power-ups and alsactl restores it from the shared asound.state (0 there:
+# -95 dB, silent); its "DAC Playback Volume" (5.10 only) 245 = 0x0a, the
+# 4.4 level. A no-op on 4.4 (no such control).
+dac_level() { amixer -q -c 0 cset name='DAC Playback Volume' 245,245 2>/dev/null && say "dac 0x0a (5.10)"; }
 polarity() { # [force]: set device/config/audio/jack_inverted for the running model
     m=$(/usr/libexec/muos-model running 2>/dev/null)
     case $m in ''|default|unknown) return 0 ;; esac
@@ -35,7 +47,7 @@ polarity() { # [force]: set device/config/audio/jack_inverted for the running mo
         # three reads over 2 s must agree (a plug in progress learns nothing)
         a=$(raw); sleep 1; b=$(raw); sleep 1; c=$(raw)
         { [ "$a" = "$b" ] && [ "$b" = "$c" ]; } || { say "jack polarity for $m: unsteady ($a $b $c), not learned"; return 1; }
-        case $a in on) v=1 ;; off) v=0 ;; *) say "jack polarity for $m: no Headphone Jack control"; return 1 ;; esac
+        case $a in on) v=1 ;; off) v=0 ;; *) say "jack polarity for $m: no headphone jack control"; return 1 ;; esac
         mkdir -p "${store%/*}"
         { grep -v "^$m=" "$store" 2>/dev/null; echo "$m=$v"; } > "$store.tmp" && mv -f "$store.tmp" "$store"; sync
         say "jack polarity for $m learned: jack_inverted=$v (read $a with nothing plugged in)"
@@ -76,6 +88,7 @@ while :; do
         if [ "$now" = 1 ]; then path=HP; else path=$default; fi
         switch_volume "$now" "$first"
         amixer -q -c 0 sset 'Playback Path' "$path" 2>/dev/null && say "jack=$now path=$path" || say "jack=$now path $path refused"
+        [ "$first" = 0 ] || dac_level
         last=$now first=0
     fi
     sleep 1

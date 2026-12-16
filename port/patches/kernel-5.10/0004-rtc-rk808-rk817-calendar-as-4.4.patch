@@ -1,0 +1,27 @@
+From: muOS R35S port
+Subject: [PATCH] rtc: rk808: the 4.4 calendar convention on the RK817
+
+The rk351 4.4 BSP converts the RK808 "November 31st" calendar on every
+PMIC, the 5.10 BSP (as mainline) only on the RK808/RK818. A port device
+switching between its two kernels read the RTC 10 days apart (2016
+anchor). Apply the transitions on the RK809/RK817 too, so both kernels
+read the time the other wrote.
+
+SPDX-License-Identifier: GPL-2.0
+---
+diff --git a/drivers/rtc/rtc-rk808.c b/drivers/rtc/rtc-rk808.c
+index c5e19fb..90d1810 100644
+--- a/drivers/rtc/rtc-rk808.c
++++ b/drivers/rtc/rtc-rk808.c
+@@ -446,6 +446,11 @@ static int rk808_rtc_probe(struct platform_device *pdev)
+ 	case RK809_ID:
+ 	case RK817_ID:
+ 		rk808_rtc->creg = &rk817_creg;
++		/* muOS R35S port: the rk351 4.4 BSP, the port's other kernel,
++		 * applies the Nov 31st transitions on every PMIC; without them
++		 * here the RTC read 10 days apart after a switch between the
++		 * kernels (M19, 2026-11-29). Keep the 4.4 convention. */
++		rk808_rtc->flag |= RTC_NEED_TRANSITIONS;
+ 		break;
+ 	default:
+ 		rk808_rtc->creg = &rk808_creg;

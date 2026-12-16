@@ -29,8 +29,11 @@ if [ "$st" = RUNNING ]; then
     b=$(sed -n "s/hw_ptr *: //p" $s); t2=$(cut -d" " -f1 /proc/uptime)
     rate=$(awk -v a="$a" -v b="$b" -v t1="$t1" -v t2="$t2" "BEGIN{printf \"%d\", (b-a)/(t2-t1)}")
 fi
-path=$(amixer -c0 cget numid=1 | sed -n "s/.*: values=//p")
-vol=$(amixer -c0 cget numid=3 | sed -n "s/.*: values=//p")
+# by name: the 5.10 BSP numbers the controls differently (M19); vol is the
+# DDAC level as 4.4 "Playback Volume" or 5.10 "DAC Playback Volume" shows it
+path=$(amixer -c0 cget name="Playback Path" | sed -n "s/.*: values=//p")
+vol=$(amixer -c0 cget name="DAC Playback Volume" 2>/dev/null | sed -n "s/.*: values=//p")
+[ -n "$vol" ] || vol=$(amixer -c0 cget name="Playback Volume" | sed -n "s/.*: values=//p")
 # BusyBox i2cget parses a bare number as hex: always pass 0x-prefixed.
 regs=; r=18; while [ $r -le 79 ]; do regs="$regs$(i2cget -f -y 0 0x20 "$(printf 0x%02x $r)" b | cut -c3-)"; r=$((r+1)); done
 att=$(cat /run/muos/core/audio-attempts 2>/dev/null); s95=$(sed -n "s/.*S95muos-core start rc=\([0-9]*\).*/\1/p" /run/muos-rc.log)
