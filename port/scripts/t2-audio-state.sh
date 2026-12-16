@@ -70,6 +70,10 @@ verdict() { # the probe line -> PASS/FAIL with every failed criterion
     v=$(sed -n 's/.* streams=\([^ ]*\).*/\1/p' <<< "$1"); [ "$v" != none ] || why+=" no-stream"
     v=$(sed -n 's/.* sdl=\([^ ]*\).*/\1/p' <<< "$1"); [ "$v" = ok ] || why+=" sdl=$v"
     v=$(sed -n 's/.* sdlopen=\([^ ]*\).*/\1/p' <<< "$1"); [ "$v" = pipewire@44100 ] || why+=" sdlopen=${v:-?}"
+    # DDAC at 0x0a, the level the 4.4 power-up list sets (M19: a 5.10
+    # shutdown stores a level that left both kernels at -95 dB)
+    v=$(sed -n 's/.* regs=\([^ ]*\).*/\1/p' <<< "$1"); v=${v:62:4}   # 0x31-0x32 from 0x12
+    [ "$v" = 0a0a ] || why+=" ddac=${v:-?}"
     v=$(sed -n 's/.* slot=\([^ ]*\).*/\1/p' <<< "$1"); [ "$v" = main ] || why+=" slot=${v:-?}"
     v=$(sed -n 's/.* gauge=\([^ ]*\).*/\1/p' <<< "$1"); case "$v" in force0,*) ;; *) why+=" gauge=${v:-?}" ;; esac
     if [ -z "$why" ]; then echo 'PASS audio'; else echo "FAIL audio:$why"; return 1; fi

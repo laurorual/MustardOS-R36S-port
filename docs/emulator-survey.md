@@ -162,6 +162,27 @@ No Vulkan in the G31 g24p0 builds. So far no performance case for 5.10
 on what the port runs; its value would be newer drivers and what needs
 a newer GPU stack.
 
+**Measured with Vulkan (M19, 2026-12-16, R35S, DavOS-5.10 `fec2d9b` +
+the port's 5.10 patches, `libmali-bifrost-g31-g29p1` from libmali-next:
+GLES, GBM and Vulkan 1.3 in one file).** GLES cores on g29p1 run as on
+4.4: NES SMB3 59.99, GBA ROWE 59.99, MD Sonic 2 59.98, SNES DKC 59.95,
+PSX CTR 59.62 fps; N64 SM64 (standalone) 61.4 VI/s; DC Power Stone 2
+intro 48. PSP God of War title screen, PPSSPP 1.20.4 (`build-ppsspp-sa.sh
+build vk`: Vulkan + `VK_KHR_display`, the SDL KMSDRM window), FrameSkip 1,
+PPSSPP's own speed counter (`t2-psp-fps.sh`, fbgrab screenshots):
+
+| Kernel, driver, backend | PPSSPP counter | presented/s |
+|---|---|---|
+| 4.4, r13p0, GLES | 24–28/60 (78–91 %) | 25.6 swaps |
+| 5.10, g29p1, GLES | 25–26/60 (81–85 %) | 27–29 swaps |
+| 5.10, g29p1, **Vulkan** | **32–35/60 (~100 %)** | 35 flips |
+
+So the kernel and the newer GLES driver change nothing; **Vulkan is the
+gain** (full speed where GLES runs at ~80 %; SoC 84–86 °C either way).
+Menu idle (backlight 70, Wi-Fi on, 120 s after 10 min up): 5.10 461 mA,
+4.4 428 mA (+8 %: 5.10 spends 42 % of the time at 1296 MHz vs 7 %, and
+twice the system CPU time; to trace).
+
 Costs for the port: a second kernel to qualify (panel and the 22 model
 DTBs, rk817 audio/charger/battery gauge, joypad, sleep, the port's
 kernel patches incl. the battery fix 0011, rtl8821cu and the M10 USB

@@ -13,15 +13,15 @@ the current state is in [STATUS.md](STATUS.md), finished milestones in
 and adds dArkOSen's 13 rg351v clone models, colour temperature, the
 centre LED settings and the PSP fixes. Tested units: an R35S (Panel 0)
 and one clone (Variant 1 Panel 3 A); 22 other R36S models and 12 clones
-are experimental. Next: P2 (M19), resumed.
+are experimental. Current: P2 (M19), the 5.10 kernel with Vulkan.
 
 ## Priorities (decision 54)
 
 1. **P1 — upstream parity.** Done (M14–M18, M20); new upstream features
    come with the next stable release (interrupt rule).
-2. **P2 — the GPU/kernel base.** Measure the dArkOSen 5.10 kernel and
-   mainline with Panfrost (ROCKNIX) against 4.4; the larger gain in
-   performance or compatibility goes first (M19, M21).
+2. **P2 — the GPU/kernel base.** The dArkOSen 5.10 kernel (DavOS-5.10)
+   with Vulkan, beside 4.4 first, then as the main kernel (M19, M21;
+   decision 77).
 3. **P3 — standalone emulators upstream doesn't have**, for more
    compatible or faster systems ([emulator-survey.md](emulator-survey.md);
    pirry's YabaSanshiro first, decision 53).
@@ -54,27 +54,41 @@ Details per item: milestones.md.
 
 ## P2 — GPU and kernel base
 
-### M19 — Measurement (trial kernels only; the next milestone)
+### M19 — DavOS-5.10 with Vulkan (current; decision 77)
 
-Both candidates boot as trial kernels (`muos-boot-slot`, fallback to the
-current kernel), never as main until M21:
+The 5.10 kernel runs as a one-shot trial (`muos-boot-slot`, fallback to
+4.4) until it is delivered beside 4.4. Bench: the R35S only (decision 78).
 
-1. dArkOSen 5.10 (DavOS-5.10, kbase g29p1, newer Mali userspace, Vulkan)
-   built from source with the port's patches. **Done:** boots with the
-   port's DTB and p2, menu with libmali g24p0 (first numbers in
-   emulator-survey "Kernel 5.10": no gain on PSP, NES core ~10 % faster,
-   DC equal).
-2. ROCKNIX mainline 6.x + Panfrost/Mesa (open GPU stack, no Mali blob)
-   with the port's userspace.
-3. One benchmark set on both and on 4.4: the heavy systems (PSP God of
-   War, DC, Saturn Sonic R, N64, NDS), the menu, the 8/16-bit fps, power
-   draw, sleep/resume, Wi-Fi, audio, battery; plus what only the newer
-   stacks run (Vulkan, Dolphin, Azahar).
-4. Decision for the user with the numbers.
+Done (2026-11-29, 2026-12-16):
+1. DavOS-5.10 `fec2d9b` built from source (`build-kernel-510.sh`,
+   `davos.config`) with `port/patches/kernel-5.10`: the 4.4 gauge fixes
+   in 5.10's units + its `vol2soc` saturation (0001), dw_mmc sleeping
+   waits (0002), btrtl after a warm reboot (0003), the RTC calendar as
+   4.4 (0004). The 4.4 charge LED patch (0015) has no 5.10 counterpart
+   (no LED worker in its charger).
+2. Trial with the port's DTB and p2: display, input, power key, audio
+   (`muos-headphone` fix for both kernels), Wi-Fi, Bluetooth, sleep 3/3,
+   gauge and RTC consistent across kernel switches.
+3. libmali g29p1 (GLES + GBM + Vulkan 1.3, Arm EULA allows
+   redistribution), Khronos loader 1.3.262, SDL2 with Vulkan, PPSSPP
+   1.20.4 Vulkan (`build-ppsspp-sa.sh build vk`).
+4. Measurements (emulator-survey "Kernel 5.10"): GLES equal on both
+   kernels; PSP God of War Vulkan ~100 % vs GLES ~80 %; idle +8 %.
 
-Open for 5.10: the rk817 gauge/charger with the port's fixes, muhotkey's
-power key, the RTC convention, modules and libmali on p2 (space), the
-heavier GPU cases, power draw.
+Left:
+5. Delivery beside 4.4 (decision pending in STATUS): the 5.10 Image on
+   p1, its modules, libmali g29p1 and the Vulkan loader where the p2
+   budget allows, a setting that switches the boot record with the
+   trial fallback, `muos-ppsspp` picking Vulkan on 5.10; every model's
+   DTB checked on 5.10 at DTB level (decision 78).
+6. 5.10-only items: the idle +33 mA (schedutil at 1296 MHz, system
+   time), the charger and gauge over a full charge, muhotkey on
+   `rk805 pwrkey`, the heavy systems on Vulkan (Flycast, DC/N64/NDS
+   standalones), what DavOS adds as it is released.
+7. T3 on the R35S under 5.10 (STATUS).
+
+The ROCKNIX/Panfrost mainline measurement is no longer a precondition
+(decision 77); it stays an option in "Kernel base".
 
 ### M21 — Switch to the winner
 
@@ -137,8 +151,8 @@ VICE, ...). Heavy-system rule (AGENTS.md): performance first.
 | Option | For | Against |
 |---|---|---|
 | **rk351 4.4.189 BSP (current)** | Everything qualified (sleep, audio, battery, Wi-Fi, panel, the clones); reproducible build | Mali r13p0 blob with unclear terms; vendor boot payloads; no uclamp; DWC2 unbound around suspend; DDR devfreq not synced to the VOP |
-| **dArkOSen 5.10** (github.com/djparentx/dArkOSen-BSP-kernel, `DavOS-5.10`) | Newer drivers, kbase g29p1, Vulkan, Dolphin/Azahar; arkos4clone ships it beside 4.4 | Still a Mali blob and vendor boot chain; its rk817 gauge lacks the port's fixes |
+| **dArkOSen 5.10** (github.com/djparentx/dArkOSen-BSP-kernel, `DavOS-5.10`; **chosen, decision 77**) | Newer drivers, kbase g29p1, Vulkan (PSP full speed on the R35S), Dolphin/Azahar, DavOS's coming features; arkos4clone ships it beside 4.4 | Still a Mali blob (g29p1, but with an Arm EULA that allows redistribution) and the vendor boot chain; +8 % idle draw so far; the port's fixes carried as `port/patches/kernel-5.10` |
 | **ROCKNIX mainline (6.x)** | Panfrost + Mesa removes the Mali licence blocker; open TF-A for PX30; rtw88 in-tree; maintained R36S panel mode | Full re-qualification (rk817 audio/charger, joypad, sleep, panel, battery); DDR init blob stays; months of work |
 
-M19 decides with numbers; the Mali licence question counts for
-Panfrost.
+5.10 is the P2 base (decision 77); the Mali licence question still
+counts for Panfrost later.

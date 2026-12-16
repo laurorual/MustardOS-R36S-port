@@ -1056,15 +1056,30 @@ The open problems behind each "partial" are in STATUS.
   from `current_now` every 20 s, gives the capacity (charged mAh / (1 −
   start SOC)); Configuration → Power → Battery Capacity: Auto (learned,
   else the DTB's) or 2000–5000 mAh.
-- **5.10 BSP on the R35S (M19, 2026-11-29, DavOS-5.10 trial):** boots
+- **5.10 BSP on the R35S (M19, DavOS-5.10 trial, 2026-11-29 and
+  2026-12-16 at `fec2d9b` with `port/patches/kernel-5.10`):** boots
   with the 4.4 DTB; the power key's input name is `rk805 pwrkey` (4.4:
-  `rk8xx_pwrkey`; `muos-press` takes both, muhotkey's board config to
-  check); its rk817 gauge (driver 1.10, none of the port's fixes) shows
-  ~15 points less than 4.4 on the same battery and writes its own
-  dsoc to the PMIC; the RTC date moves ±10 days when switching between
-  4.4 and 5.10 (the RK808 "November 31" quirk handled differently; NTP
-  corrects it once Wi-Fi is up); kbase g29p1 needs a g-series libmali
-  (g24p0 for the G31).
+  `rk8xx_pwrkey`; `muos-press` takes both). Its rk817 gauge (driver
+  1.10) works in 1/1000 % (`MAX_PERCENTAGE` 100000) and its `vol2soc`
+  saturates at 32767 in `ab_div_c` (an OCV read as 32 %): patch 0001
+  carries the port's 4.4 gauge fixes adapted to those units plus the
+  `vol2soc` fix; with it both kernels keep the same dsoc across
+  switches. The RTC: 4.4 applies the RK808 "November 31" calendar
+  transitions on every PMIC, 5.10 and mainline only on RK808/RK818, so
+  the date moved ±10 days at each switch; patch 0004 makes 5.10 do as
+  4.4. The codec: the jack control is `Headphones Jack` (4.4: `Headphone
+  Jack`), control numids differ, a DavOS `Playback Volume` (0–237 curve)
+  and a 5.10 `DAC Playback Volume` (0–255) both drive DDAC_VOL, and
+  resume keeps the DAC level; the DavOS curve reads 0x0a as 0, so a 5.10
+  shutdown stores 0 in the shared `asound.state` (p2), which S80 restores
+  as −95 dB on either kernel: `muos-headphone` takes the path through
+  OFF at its first pass (the power-up list sets 0x0a on both kernels).
+  Bluetooth: `btusb` + the port's btrtl patch (0003) load the rtl8821c
+  firmware after a warm reboot from 4.4. kbase g29p1 needs a g-series
+  libmali: `libmali-bifrost-g31-g29p1` (libmali-next, JeffyCN mirrors
+  `bf621d15`; GLES, GBM and Vulkan 1.3 in one 60 MB file, Arm EULA) runs
+  the menu and every core; `vulkaninfo` (Khronos loader 1.3.262):
+  Mali-G31, driver 29.1, API 1.3.303, `VK_KHR_display`.
 - **Battery effective resistance (2026-11-14):** ~197 mΩ from 1-min load
   steps, ~217 mΩ at charge start (DT `bat_res` says 100).
 - **RTC wake from power-off:** an alarm in `/sys/class/rtc/rtc0/wakealarm`

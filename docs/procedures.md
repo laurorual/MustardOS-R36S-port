@@ -334,6 +334,19 @@ By hand (development):
    the fallbacks (3 reboots).
 - Never overwrite or delete a p1 file that main or previous points to.
 - The label is short (about 20 characters; longer ones: "bad argument").
+- The 5.10 kernel (M19): `build-kernel-510.sh fetch|build` (pin and
+  `port/patches/kernel-5.10` in the script; outputs `build/m19/out`:
+  Image, config, modules tarball), trial as above with the main DTB.
+  Its userland lives on p3 until delivery: modules in
+  `MUOS/kernel/lib/modules/<release>`, libmali g29p1 as
+  `MUOS/kernel/lib/libmali.so`, `MUOS/kernel/vulkan` (loader,
+  vulkaninfo, `mali.json`, SDL2 with Vulkan, `ppsspp-vk.env`) from
+  `build-vulkan-trial.sh` / `build-sdl2-vk-trial.sh`, and
+  `MUOS/kernel/ppsspp-vk` (`build-ppsspp-sa.sh build vk`). User init
+  (user_init 1) binds them: `00-trial-kmods.sh` (`port/scripts/
+  trial-kmods.sh`); a PSP Vulkan run: `t2-psp-fps.sh` with
+  `T2_PSP_EMU`, `T2_PSP_BACKEND='3 (VULKAN)'`, `T2_PSP_ENV`,
+  `T2_FLIPS=1`.
 - Undervolt DTBs (M8f): `port/scripts/make-dtb-uv.sh MAIN.dtb OUT.dtb CPU_MV
   GPU_MV` from the main DTB (pull `/boot/<fdt>`), then a DTB-only trial
   with the main `Image`. Stability T2: PSP God of War for 5 min (GPU

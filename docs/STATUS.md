@@ -15,43 +15,30 @@ Phase 5 (own-card firmware). M1–M22 done; **v1.2.1 published**
 the R35S's public card updated online from v1.2.0 and verified over SSH).
 **m22k is the recovery image** (v1.2.1 is a public build: no developer
 SSH, so it is not a recovery image).
-Next milestone: **M19 (P2)**, resumed. Plan: roadmap.md.
+Current milestone: **M19 (P2)**: DavOS-5.10 with Vulkan (decision 77).
 
 ## Device and bench
 
-- **R35S** (Panel 0, DT model "R36S-V12 2023-08-18 Panel 0"): the bench
-  device, test128 in slot 1, **p2 = test128-m22k** (trial-root T2,
-  write-p2 2026-12-01; p2-previous = m22j), kernel `Image-c00fe5926868`
-  (patch 0015) promoted by boot-sync's kernel-update trial, main DTB
-  `panel0-fe60c4625ecc` (uv-50-25, LDO1 on); battery capacity learned
-  2434 mAh.
-- **2026-12-02:** the R35S runs the user's public v1.2.0 card (SSH as
-  root with the default password on port 22, Web Services on; no
-  developer key). Until its next reboot it carries bind mounts of the
-  v1.2.1 muxretro (`/tmp/muxretro.new`), `muos-shader-floor` and
-  `muos-governor`; libgomp.so.1 was added to its Scrappy's
-  `.scrappy/bin/libs.aarch64`.
-- **The clone, 2026-12-02:** the user's public v1.2.0 card (SSH as
-  root, default password, 192.168.15.10), Scrappy v8.0.7 installed by
-  the new `muos-scrappy` (+ libgomp in its libs); until its reboot, bind
-  mounts of the v1.2.1 muxretro (adaptive run), `muos-shader-floor`,
-  `muos-governor`, `muos-portmaster` (LANG) and `func.sh`.
-- **The clone** (R36S-V12 2023-08-18 Variant 1 Panel 3 A, decision 70):
-  original32, p2 = m22i plus the hand-deployed LED files (muos-led,
-  muos-lowbattery, muos-suspend, a test libmuxmod, the pt-BR strings);
-  kernel `Image-c00fe5926868` (patch 0015) promoted as main (trial
-  `led-0015`); model DTB `panel0-655205641a79`, undervolt off; jack
-  polarity learned. Off now (one of test128/original32 online at a
-  time: same SSH host key). Next time online: m22k by trial root +
-  write-p2. Stock card untouched (`build/clone/stock/`).
+- **The R35S is the only bench device** (decision 78; the clone unit is
+  gone: clone models get DTB-level checks only). Panel 0, DT model
+  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1, **reflashed with
+  m22k 2026-12-16** (fresh p3), main kernel `Image-c00fe5926868`
+  (4.4, patch 0015), main DTB `panel0-5346aacd6365`; battery capacity
+  learned 2434 mAh (before the reflash). p1 also holds the 5.10 trial
+  Image `Image-ecba124b3b28` (50 MB free).
+- **M19 state on test128 (p3):** `MUOS/kernel` (5.10 modules, libmali
+  g29p1, `vulkan/`: loader, vulkaninfo, ICD json, SDL2 with Vulkan,
+  `ppsspp-vk.env`; `ppsspp-vk/`), `MUOS/init` (user_init 1):
+  `00-trial-kmods.sh`, `zz-trial-guard.sh`, `50-t2-headphone.sh` (runs
+  `MUOS/t2/muos-headphone` in place of p2's until the image has it).
+  Each 5.10 boot is a one-shot trial (`muos-boot-slot install-trial`;
+  the next reboot is 4.4). ROMs for T2: NES, GBA ROWE, MD Sonic 2, SNES
+  DKC, PSX CTR, N64 SM64, DC Power Stone 2, PSP God of War; BIOS in
+  `MUOS/bios`. `MUOS/PPSSPP/.../ppsspp.ini` has `iShowStatusFlags = 6`
+  (fps + speed overlay).
 - Wi-Fi dongle 0bda:c820 in the only USB-C port (a hub or an LED
   keyboard browns it out). `user_init` = 1 on the dev cards (trial
   guard `MUOS/init/zz-trial-guard.sh`), time zone −03.
-- **test128 p3 (T2 data):** ROMs (also `port/roms/`), Wi-Fi profile
-  `Home.ini`, six themes, BIOS (PSX, DC, Saturn, Sega CD, PCE CD),
-  `MUOS/t2` (God of War and DC states), CTR state, ScummVM test game,
-  Extras and Pyxel (milestones M20). original32 after the reflash: none
-  yet (God of War, MK64, NSMB, Power Stone 2, SMB3 to copy back for T2).
 - Access, identity, card layout: procedures.md.
 - `build/a4c`: a sparse arkos4clone clone (scripts, clone DTBs). Host
   disk: storage.md.
@@ -93,7 +80,10 @@ and publish script of v1.2.1 (template; Portuguese notes in
 - **Hardware:** the R35S headphone jack contact (deprioritized); DDR
   devfreq not synced to the VOP.
 - **Trial root:** p3 can't be unmounted at shutdown while it runs.
-- **p2 space:** 1 GiB, ~84 MB free.
+- **p2 space:** 1 GiB, ~84 MB free (~66 MB usable after the update
+  reserve).
+- **5.10 trial:** idle draw +33 mA vs 4.4 (more time at 1296 MHz, twice
+  the system CPU time; not traced yet).
 - **Root rw at runtime (confirmed on m22i, 2026-12-01):** S85 logs
   "root: stays rw (busy)" every boot, so p2 is rw all along (it let
   PPSSPP 2021 fill p2). A later `mount -o remount,ro /` also fails
@@ -128,77 +118,47 @@ and publish script of v1.2.1 (template; Portuguese notes in
 
 ## Decisions for the user
 
+- **How 5.10 reaches users (M19 item 5).** Recommendation: **an opt-in
+  "Kernel 5.10 (experimental)" beside 4.4**: the 5.10 Image on p1
+  (17.7 MB; p1 has room), a "5.10 pack" (modules 14 MB, libmali g29p1
+  60 MB, Vulkan loader, SDL2 and PPSSPP with Vulkan, ~80 MB) installed to
+  p3 by Task Toolkit → Extras from a release asset, a Danger setting
+  that boots 5.10 through the trial record (automatic fallback to 4.4)
+  and promotes it when it came up; on 5.10 the PSP runs PPSSPP 1.20.4
+  Vulkan. p2 gets only the small hooks (its ~66 MB usable can't hold
+  libmali + modules without squeezing later updates). Alternatives:
+  ship it all on p2 (no download, p2 nearly full), or wait for M21 and
+  switch everyone at once.
 - Which [emulator-survey.md](emulator-survey.md) items go into P3
   (decision 53, after P2).
-- Answered recently: 74 (adaptive threaded run), 76 (published as v1.2.1: v1.2.0's updater reads three numbers; `muos-update` now orders a fourth).
+- Answered recently: 77 (P2 = DavOS-5.10 with Vulkan), 78 (bench = the
+  R35S only).
 
 ## T3 queue
 
-Rounds up to 15 done (results in milestones.md; round 15 = v1.2.1, all
-OK; online update v1.2.0 → v1.2.1 on original32 verified: p2 sha256,
-settings and data kept, ~14 min). Empty until the next milestone.
+**Round 16 (M19, the 5.10 trial on the R35S; test128).** The console is
+booted in 5.10 now: a reboot or power-off goes back to 4.4 (say so and
+the agent re-arms it); suspend is fine. Do item 9 last.
 
-## v1.2.1 items (2026-12-02, user requests)
-
-- **Scrappy in Applications** (PortMaster-like): `muos-seed-share` puts a
-  stub in p3 `MUOS/application/Scrappy` once; it opens Tasks → Extras →
-  Install Scrappy (`muos-scrappy`: the newest release's `.muxapp`, its
-  GitHub SHA256 digest; v8.0.7 pinned as fallback; or a
-  full `Scrappy_v*.muxapp` in `MUOS/ARCHIVE`); the `.muxapp` replaces
-  the stub. T2 on the public card: online 43 s and offline installs into
-  a test folder, `status` installed.
-- **Skyscraper's libgomp.so.1** (Ubuntu libb2 needs OpenMP; Buildroot has
-  none): `build-libgomp.sh` (GCC 13.4.0, the toolchain's source) →
-  `/usr/lib/libgomp.so.1` pinned. T2: Skyscraper 3.21.2 runs, the sample
-  artwork generates.
-- **gpSP stutter with a colour shader**: muxretro patch 0007 (adaptive
-  threaded run, decision 74: 15 allowlisted cores move to the run thread
-  when a colour shader is live or vsyncs are missed; T2 on the clone); `muos-shader-floor` also raises the DDR
-  floor to 786 MHz while a shader is live. T2 (ROWE walk, ~70 s): 58.3 →
-  60.0 fps, slow frames 8 % → <1 %, audio underruns 104 → 0
-  (hardware-findings "The present blocks for the GPU's frame").
-- **PortMaster's Choose Language crashed it** (clone, user report):
-  pugwash reads `LANG` there but only `LC_ALL` came from muos-frontend
-  (`KeyError: 'LANG'`, reproduced over SSH). `muos-portmaster run`
-  exports `LANG=C.UTF-8` (PortMaster's default stays English, as on
-  muOS). The reported "no sound until a reboot" did not reproduce
-  (PipeWire graph, codec path and volume normal after the crash and
-  after pugwash's exit segfault); muos-frontend now also runs its
-  stuck-PipeWire check when an app returns. T2 on the clone: the
-  language list opens, quit back to Applications.
-- **Box art defaults** (user request after the Scrappy artwork report):
-  `config/visual/boxart` 2 (Content Box Art = Fullscreen + Behind) and
-  `boxartalign` 9 (Middle Centre; muxcustom saves the dropdown index,
-  alignment + 1). S91 adds them to a p3 config that lacks them, so an
-  updated card that never changed these settings gets them too.
-- **First boot's exFAT/FAT32 Install looped** (round 15 T3, R35S): the
-  seeded Scrappy stub in `MUOS/application` made `muos-install-storage`
-  refuse the format as "a card in use"; the first boot came back after
-  the restart. Unchanged stub files no longer count, and the
-  `seeded-app` marker is not kept, so the stub returns after the format.
-  T1 `t1-install-storage.sh` (stub on every case, a changed stub
-  refused): PASS; the old script fails its exFAT case.
-- **Shader GPU floor lost** (round 15 T3, R35S): muxretro starts
-  `muos-shader-floor on|off` in the background; an "off" and the "on"
-  after it interleaved (flag and DDR floor on, GPU floor 400 MHz). The
-  helper now runs one call at a time in call order (lock, PID order).
-  T2: 30 off/on pairs: old script 24 wrong, new 0 (reverse order 0/20);
-  ROWE walk with the floors right: 60.0 fps, 0.14 % missed, 0 underruns.
-- **Installs return to Applications** (round 15 T3: they ended on the
-  Task Toolkit list): `task_autorun` line 3 `app` (Scrappy stub,
-  PortMaster, RetroArch); frontend patch 0013 closes muxtask to
-  Applications when the finished progress screen is closed. T2: a dummy
-  autorun task, B → Applications (screenshot).
-- **PortMaster without sound** (round 15 T3; the clone's "no sound"
-  too): a graph rate change reopens the RK817 PCM and PipeWire stops
-  writing (appl_ptr frozen at 2048): 12/12 forced switches; PortMaster's
-  LÖVE splash (48 kHz, alone after muxfrontend exits) did it in 2 of 4
-  sessions. The port's `opt/muos/share/conf/pipewire.conf` allows only
-  44100 (others resampled). T2: 3/3 PortMaster sessions with sound, the
-  PCM never reopened.
-- **Scrappy on the legacy path:** its `mux_launch.sh` calls upstream's
-  `SETUP_SDL_ENVIRONMENT` (not in the port's `func.sh`: "not found" in
-  app.log); `func.sh` defines it as a no-op (`sdl_env` already did it).
+1. Main menu: colours, brightness steps (Fn + Vol), no flicker or haze.
+2. Menu Principal → Informações → Teste de botões: every button, both
+   sticks, Vol +/−, the Power key shown.
+3. Speaker sound (menu sounds; then in a game); Vol +/− change it.
+4. Power key short press: suspends; again: image and sound come back
+   (menu and in a game).
+5. Menu Principal → Conteúdo → PSP → God of War - Chains of Olympus:
+   runs on PPSSPP 1.20.4 **Vulkan**; the counter at the top right reads
+   ~30/60 (~100 %); picture correct (sky, effects, no corruption) into
+   the first fight; Fn → pause menu works; Fn + Start quits to the menu.
+6. Conteúdo → SNES → Donkey Kong Country and Conteúdo → N64 → Super Mario
+   64: smooth, with sound; quit back to the menu.
+7. Conteúdo → DC → Power Stone 2: starts (intro, a fight), report the
+   smoothness.
+8. Charger plugged in with the console on: the battery icon shows
+   charging; the centre LED (no 5.10 charge-LED patch yet: report what it
+   does); unplug: back to battery.
+9. Menu Principal → Desligar: powers off cleanly; the next power-on is
+   4.4 (normal).
 
 ## Last milestone: M22 — rg351v clones, v1.2.0 (published 2026-12-02)
 
@@ -206,7 +166,13 @@ Plan, items and T3 rounds 10–14: milestones.md M22. Left over: the clone
 onto m22k when it is back on SSH (it runs m22i + hand-deployed LED files
 + kernel 0015).
 
-## Current milestone: M19 (P2, started 2026-11-29, resumed after v1.2.0)
+## Current milestone: M19 (P2): DavOS-5.10 with Vulkan (decision 77)
 
-Plan and progress: roadmap.md "M19". Test data: `build/logs/m19`,
-`build/m19/out`, `build/m19/libmali`.
+Plan and progress: roadmap.md "M19" (items 1–4 done to T2; 5 waits for
+the decision above; 6 open; 7 = T3 round 16). Commits e024304, 236eeba,
+0325288 and the docs commit. Test data: `build/logs/m19`, `build/m19/out`
+(kernel), `build/m19/libmali-next`, `build/m19/vulkan`, `build/m19/sdl2-vk`,
+`build/m8/ppsspp-vk`. Next without the decision: item 6 (idle +33 mA,
+charger/gauge over a charge, Flycast/N64/NDS on Vulkan), then the image
+side of item 5 that every option needs (SDL2 with Vulkan in the image,
+`muos-ppsspp` picking the backend per kernel, the 5.10 model DTB check).

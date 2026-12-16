@@ -8,11 +8,67 @@ Results and checklists of finished Phase 5 milestones, moved out of
 
 User requests after v1.2.0, first planned as the hotfix v1.2.0.1 (decision
 75), published as v1.2.1 (decision 76: v1.2.0's updater reads three
-numbers). Items and T2 numbers: STATUS "v1.2.1 items" of 2026-12-02
-(Scrappy + libgomp, adaptive threaded run 0007, DDR floor with a shader,
-PortMaster LANG, SETUP_SDL_ENVIRONMENT shim, box art defaults, exFAT
-first boot with the Scrappy stub, serialised `muos-shader-floor`, installs
-back to Applications, PipeWire at 44100 only, `muos-update` fourth number).
+numbers). Items and T2 numbers (moved from STATUS):
+
+- **Scrappy in Applications** (PortMaster-like): `muos-seed-share` puts a
+  stub in p3 `MUOS/application/Scrappy` once; it opens Tasks → Extras →
+  Install Scrappy (`muos-scrappy`: the newest release's `.muxapp`, its
+  GitHub SHA256 digest; v8.0.7 pinned as fallback; or a
+  full `Scrappy_v*.muxapp` in `MUOS/ARCHIVE`); the `.muxapp` replaces
+  the stub. T2 on the public card: online 43 s and offline installs into
+  a test folder, `status` installed.
+- **Skyscraper's libgomp.so.1** (Ubuntu libb2 needs OpenMP; Buildroot has
+  none): `build-libgomp.sh` (GCC 13.4.0, the toolchain's source) →
+  `/usr/lib/libgomp.so.1` pinned. T2: Skyscraper 3.21.2 runs, the sample
+  artwork generates.
+- **gpSP stutter with a colour shader**: muxretro patch 0007 (adaptive
+  threaded run, decision 74: 15 allowlisted cores move to the run thread
+  when a colour shader is live or vsyncs are missed; T2 on the clone); `muos-shader-floor` also raises the DDR
+  floor to 786 MHz while a shader is live. T2 (ROWE walk, ~70 s): 58.3 →
+  60.0 fps, slow frames 8 % → <1 %, audio underruns 104 → 0
+  (hardware-findings "The present blocks for the GPU's frame").
+- **PortMaster's Choose Language crashed it** (clone, user report):
+  pugwash reads `LANG` there but only `LC_ALL` came from muos-frontend
+  (`KeyError: 'LANG'`, reproduced over SSH). `muos-portmaster run`
+  exports `LANG=C.UTF-8` (PortMaster's default stays English, as on
+  muOS). The reported "no sound until a reboot" did not reproduce
+  (PipeWire graph, codec path and volume normal after the crash and
+  after pugwash's exit segfault); muos-frontend now also runs its
+  stuck-PipeWire check when an app returns. T2 on the clone: the
+  language list opens, quit back to Applications.
+- **Box art defaults** (user request after the Scrappy artwork report):
+  `config/visual/boxart` 2 (Content Box Art = Fullscreen + Behind) and
+  `boxartalign` 9 (Middle Centre; muxcustom saves the dropdown index,
+  alignment + 1). S91 adds them to a p3 config that lacks them, so an
+  updated card that never changed these settings gets them too.
+- **First boot's exFAT/FAT32 Install looped** (round 15 T3, R35S): the
+  seeded Scrappy stub in `MUOS/application` made `muos-install-storage`
+  refuse the format as "a card in use"; the first boot came back after
+  the restart. Unchanged stub files no longer count, and the
+  `seeded-app` marker is not kept, so the stub returns after the format.
+  T1 `t1-install-storage.sh` (stub on every case, a changed stub
+  refused): PASS; the old script fails its exFAT case.
+- **Shader GPU floor lost** (round 15 T3, R35S): muxretro starts
+  `muos-shader-floor on|off` in the background; an "off" and the "on"
+  after it interleaved (flag and DDR floor on, GPU floor 400 MHz). The
+  helper now runs one call at a time in call order (lock, PID order).
+  T2: 30 off/on pairs: old script 24 wrong, new 0 (reverse order 0/20);
+  ROWE walk with the floors right: 60.0 fps, 0.14 % missed, 0 underruns.
+- **Installs return to Applications** (round 15 T3: they ended on the
+  Task Toolkit list): `task_autorun` line 3 `app` (Scrappy stub,
+  PortMaster, RetroArch); frontend patch 0013 closes muxtask to
+  Applications when the finished progress screen is closed. T2: a dummy
+  autorun task, B → Applications (screenshot).
+- **PortMaster without sound** (round 15 T3; the clone's "no sound"
+  too): a graph rate change reopens the RK817 PCM and PipeWire stops
+  writing (appl_ptr frozen at 2048): 12/12 forced switches; PortMaster's
+  LÖVE splash (48 kHz, alone after muxfrontend exits) did it in 2 of 4
+  sessions. The port's `opt/muos/share/conf/pipewire.conf` allows only
+  44100 (others resampled). T2: 3/3 PortMaster sessions with sound, the
+  PCM never reopened.
+- **Scrappy on the legacy path:** its `mux_launch.sh` calls upstream's
+  `SETUP_SDL_ENVIRONMENT` (not in the port's `func.sh`: "not found" in
+  app.log); `func.sh` defines it as a no-op (`sdl_env` already did it).
 
 - Round 15 (public build on test128 in the R35S, the user + SSH): Scrappy
   install/scrape OK; ROWE gpSP + Dot Matrix - Advanced 60.0 fps, 0.14 %
@@ -457,7 +513,7 @@ Core Management with upstream's signed cores. One T3 round for all
   (the user's request): kernel 0012, `muos-battery-capacity`, Power →
   Battery Capacity (hardware-findings "Battery capacity per unit").
 
-## M19 — P2 measurement (started 2026-11-29, paused; plan in roadmap.md)
+## M19 — DavOS-5.10 with Vulkan (started 2026-11-29, resumed 2026-12-16; plan in roadmap.md)
 
 - dArkOSen 5.10 (djparentx DavOS-5.10 `5f929b8`, 5.10.252, its CI
   config) cross-built in the rootfs container (`build-kernel-510.sh`,
@@ -468,6 +524,23 @@ Core Management with upstream's signed cores. One T3 round for all
   side by side (emulator-survey "Kernel 5.10"). Findings in
   hardware-findings "5.10 BSP on the R35S". The trial guard and the
   kmods hook stay in `MUOS/init` (user_init 1; both do nothing on main).
+- 2026-12-16 (decisions 77, 78; bench R35S only, test128 reflashed with
+  m22k): DavOS-5.10 moved to `fec2d9b` (3 upstream commits:
+  `davos.config`, PVTM voltage grading, rk817 codec volume curve);
+  dArkOSen-R36S had no update (`28f5427`). `port/patches/kernel-5.10`
+  0001–0004 (gauge fixes in 1/1000 % units and the `vol2soc`
+  saturation that read the OCV as 32 %, dw_mmc, btrtl, RTC calendar),
+  applied by `build-kernel-510.sh build`. T2 on the 5.10 trial: sleep
+  3/3, Bluetooth, gauge/RTC consistent across switches, GLES cores at
+  full speed on libmali g29p1, `vulkaninfo` (`build-vulkan-trial.sh`),
+  PPSSPP 1.20.4 Vulkan (`build-ppsspp-sa.sh build vk`, SDL2 with Vulkan
+  by `build-sdl2-vk-trial.sh`): God of War title ~100 % vs GLES ~80 %
+  (4.4 GLES the same ~80 %). `t2-swapstat` counts KMS page flips
+  (`T2_FLIPS=1`), `t2-fbgrab` grabs the scanout (Vulkan too). Audio: a
+  5.10 shutdown stored a DAC level that muted both kernels;
+  `muos-headphone` takes the path through OFF at its first pass and
+  follows `Headphones Jack`; `t2-audio-state` checks DDAC 0x0a (PASS on
+  4.4 and 5.10). Idle draw 5.10 461 vs 4.4 428 mA.
 
 ## M13 — First Boot and the games card format (done 2026-11-28, v1.1.2)
 

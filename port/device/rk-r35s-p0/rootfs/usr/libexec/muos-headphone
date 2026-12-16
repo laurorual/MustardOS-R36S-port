@@ -33,12 +33,14 @@ raw() {
         [ -z "$v" ] || { echo "$v"; return; }
     done
 }
-# M19: on 4.4 the codec's power-up list sets the DAC to 0x0a (-3.75 dB) and
-# PipeWire does the volume. The 5.10 BSP (DavOS) keeps the DAC level across
-# power-ups and alsactl restores it from the shared asound.state (0 there:
-# -95 dB, silent); its "DAC Playback Volume" (5.10 only) 245 = 0x0a, the
-# 4.4 level. A no-op on 4.4 (no such control).
-dac_level() { amixer -q -c 0 cset name='DAC Playback Volume' 245,245 2>/dev/null && say "dac 0x0a (5.10)"; }
+# M19: the DAC sits at 0x0a (-3.75 dB), the level the codec's power-up list
+# sets on both kernels; PipeWire does the volume. alsactl (S80) restores
+# the path and then the DAC level from asound.state on p2, so the level a
+# kernel stored there at shutdown wins: a 5.10 shutdown stores "Playback
+# Volume" 0 (the DavOS 0-237 curve reads 0x0a as 0), -95 dB on either
+# kernel, and the 4.4 control can't set 0x0a (its range stops at 0x12).
+# The first pass goes through OFF: the next path change runs the power-up
+# list (DDAC 0x0a) on both kernels.
 polarity() { # [force]: set device/config/audio/jack_inverted for the running model
     m=$(/usr/libexec/muos-model running 2>/dev/null)
     case $m in ''|default|unknown) return 0 ;; esac
@@ -87,8 +89,8 @@ while :; do
     if [ "$now" != x ] && [ "$now" != "$last" ]; then
         if [ "$now" = 1 ]; then path=HP; else path=$default; fi
         switch_volume "$now" "$first"
+        [ "$first" = 0 ] || amixer -q -c 0 sset 'Playback Path' OFF 2>/dev/null
         amixer -q -c 0 sset 'Playback Path' "$path" 2>/dev/null && say "jack=$now path=$path" || say "jack=$now path $path refused"
-        [ "$first" = 0 ] || dac_level
         last=$now first=0
     fi
     sleep 1
