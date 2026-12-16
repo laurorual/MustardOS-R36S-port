@@ -412,7 +412,10 @@ The open problems behind each "partial" are in STATUS.
 - **muOS help sounds:**
   - `info_open.wav` / `info_close.wav` are bass-heavy and inaudible on the
     speaker.
-  - `navigate.wav` was boosted +8.80 dB to peak 30000 (SHA `adac7879…`).
+  - `navigate.wav` was boosted +8.80 dB to peak 30000 (SHA `adac7879…`)
+    and info_open/info_close high-passed until M19, when the user asked
+    for MustardOS's own sounds again (the image's originals; `muos-seed-share`
+    puts them back in p3 MUOS/theme where the old boost is unchanged).
   - (phase3-audio-resume.md, phase4-native-frontend-audio.md)
 
 ## Boot chain

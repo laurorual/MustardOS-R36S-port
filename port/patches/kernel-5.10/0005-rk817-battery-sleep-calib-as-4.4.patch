@@ -1,0 +1,63 @@
+From: muOS R35S port
+Subject: [PATCH] power: rk817_battery: sleep OCV calibration as the 4.4 BSP
+
+The 5.10 BSP sets the coulomb counter from the relax voltage at every
+resume. On the R35S, short sleeps after a game (minutes) re-seeded it
+from the flat part of the OCV curve: the counter said 55 % while the
+shown SOC had fallen to 39 %, and the next boot took the counter. The
+4.4 BSP calibrates only after 60 min of discharge sleep (10 near the
+power-off voltage); do the same.
+
+SPDX-License-Identifier: GPL-2.0
+---
+diff --git a/drivers/power/supply/rk817_battery.c b/drivers/power/supply/rk817_battery.c
+--- a/drivers/power/supply/rk817_battery.c
++++ b/drivers/power/supply/rk817_battery.c
+@@ -3031,6 +3031,18 @@ static void rk817_bat_relax_vol_calib(struct rk817_battery_device *battery)
+ 	BAT_INFO("sleep relax voltage calib: rsoc=%d, cap=%d\n", soc, cap);
+ }
+ 
++/* muOS R35S port: the 4.4 BSP's condition for a sleep OCV calibration */
++static bool muos_bat_sleep_calib_due(struct rk817_battery_device *battery)
++{
++	unsigned long step = MINUTE(60);
++
++	if (battery->sleep_chrg_online)
++		return false;
++	if (battery->voltage_avg <= battery->pdata->pwroff_vol + 50)
++		step = MINUTE(10);
++	return battery->sleep_dischrg_sec > step;
++}
++
+ static void rk817_bat_resume_profile_smoothing(struct rk817_battery_device *battery)
+ {
+ 	int delta_cap = 0, old_cap = 0;
+@@ -3123,11 +3135,17 @@ static void rk817_bat_resume_profile_smoothing(struct rk817_battery_device *batt
+ 	rk817_bat_output_info(battery);
+ 
+ 	DBG("Resume: voltage_relax: %d\n", battery->voltage_relax);
+-	if (is_rk817_bat_relax_mode(battery)) {
++	/* muOS R35S port: as the 4.4 BSP (rk817_bat_sleep_dischrg), set the
++	 * coulomb counter from the relax voltage only after enough discharge
++	 * sleep (60 min, 10 near power-off). The 5.10 BSP did it at every
++	 * resume: after a game, minutes of sleep re-seeded the counter from a
++	 * flat part of the OCV curve (55 % while the shown SOC was 39 %). */
++	if (is_rk817_bat_relax_mode(battery) && muos_bat_sleep_calib_due(battery)) {
+ 		if (battery->voltage_relax >= battery->voltage_avg) {
+ 			rk817_bat_relax_vol_calib(battery);
+ 			rk817_bat_restart_relax(battery);
+ 			rk817_bat_relife_age_flag(battery);
++			battery->sleep_dischrg_sec = 0;
+ 		}
+ 		DBG("Resume:relax:\n");
+ 		rk817_bat_output_info(battery);
+@@ -3145,6 +3163,9 @@ static int rk817_bat_pm_resume(struct device *dev)
+ 	battery->s2r = true;
+ 	interval_sec = rk817_bat_rtc_sleep_sec(battery);
+ 	battery->sleep_sum_sec += interval_sec;
++	/* muOS R35S port: discharge sleep, as the 4.4 BSP counts it */
++	if (!battery->sleep_chrg_online)
++		battery->sleep_dischrg_sec += interval_sec;
+ 
+ 	rk817_bat_resume_profile_smoothing(battery);
+ 	rk817_bat_save_data(battery);

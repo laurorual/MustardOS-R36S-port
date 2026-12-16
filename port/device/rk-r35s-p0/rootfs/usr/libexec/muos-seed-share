@@ -33,6 +33,22 @@ for t in "$share"/theme/*/; do
     fi
     : > "$store/port/seeded-theme/$n"
 done
+# M19 T3 (user request): MustardOS's own menu sounds again. The theme copy
+# in MUOS/theme still holds the port's old speaker boosts (navigate +8.8 dB,
+# info_open/info_close high-passed); put back the image's originals where
+# the file is still exactly the old boost (a changed sound stays).
+snd=MustardOS/sound
+if [ -d "$store/theme/$snd" ] && [ ! -e "$store/port/seeded-theme/.sounds-original" ]; then
+    for f in navigate:adac78795e6810ce5d17effa5593e9de87051d3ef36231ba9d530921951bb3ee \
+             info_open:3aac74576a8c804e72bc00553e73b247cfc60c24ddda39da8768420f9d5cfaad \
+             info_close:3aac74576a8c804e72bc00553e73b247cfc60c24ddda39da8768420f9d5cfaad; do
+        w=$store/theme/$snd/${f%%:*}.wav
+        [ "$(sha256sum "$w" 2>/dev/null | cut -d' ' -f1)" = "${f#*:}" ] || continue
+        cp "$share/theme/$snd/${f%%:*}.wav" "$w.tmp" && mv "$w.tmp" "$w" &&
+            echo "$(date) theme $snd/${f%%:*}.wav: MustardOS's original" >> "$log"
+    done
+    : > "$store/port/seeded-theme/.sounds-original"
+fi
 stub=/usr/share/muos-r35s/scrappy-stub
 if [ -d "$stub" ] && [ ! -e "$store/port/seeded-app/Scrappy" ]; then
     mkdir -p "$store/port/seeded-app" "$store/application"

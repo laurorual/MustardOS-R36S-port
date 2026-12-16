@@ -12,7 +12,6 @@
 # - muxretro's provider metadata for the source build (M3e);
 # - board/network = 1 (M4a: the port's Wi-Fi backend drives muOS's
 #   Connectivity menu; the pinned device config says 0);
-# - info_open/info_close.wav high-passed for the speaker (M4a, wav-highpass.py);
 # - /etc/localtime -> the zone link on p3, RTC in UTC (M4d);
 # - share/profile/state, share/news -> p3 MUOS/port/ (M5);
 # - a save-state warm-up for mupen64plus-next (M7).
@@ -64,10 +63,9 @@ ln -sfn /mnt/mmc/MUOS/PortMaster/libinterpose.aarch64.so "$1/usr/lib/libinterpos
 # is read-only, so it must exist in the image); T3 round 3: the same for
 # M15's USB storage (the mount found no /mnt/usb)
 mkdir -p "$1/mnt/sdcard" "$1/mnt/usb"
-snd=$1/opt/muos/share/theme/MustardOS/sound
-for n in info_open info_close; do
-    python3 /port/scripts/wav-highpass.py "$snd/$n.wav" "$snd/$n.wav.tmp" && mv "$snd/$n.wav.tmp" "$snd/$n.wav"
-done
+# M19 T3 (user request): the theme's sounds stay MustardOS's own (the
+# M4a speaker boosts of navigate/info_open/info_close are gone; p3 copies:
+# muos-seed-share)
 # M7 T3: mupen64plus-next rejects a state loaded before its first frames
 # (the exit autosave never resumed); muxretro runs this many frames first
 # (coreinfo savestate_warmup_frames; 3 restored MK64 and DK64 on the device)

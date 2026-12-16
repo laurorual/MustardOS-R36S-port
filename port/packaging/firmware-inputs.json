@@ -12860,8 +12860,8 @@
    "path": "/opt/muos/share/theme/MustardOS/sound/navigate.wav",
    "type": "file",
    "mode": "644",
-   "sha256": "adac78795e6810ce5d17effa5593e9de87051d3ef36231ba9d530921951bb3ee",
-   "origin": "build/phase4/linux-diagnostic/frontend-navigation-level.ed62uz58/assets/usr_share_muos-diagnostic_c06-navigate-normalized.wav"
+   "sha256": "7b2c53f02bed004fe757302b1838d5c0a4511a479643bf80bff0cddc3eb540d7",
+   "origin": "build/phase4/graphics-config/output/target/opt/muos/share/theme/MustardOS/sound/navigate.wav"
   },
   {
    "path": "/opt/muos/share/theme/MustardOS/sound/option.wav",
@@ -13679,8 +13679,8 @@
    "path": "/usr/share/muos-r35s-profile/overlay/opt/muos/share/theme/MustardOS/sound/navigate.wav",
    "type": "file",
    "mode": "644",
-   "sha256": "adac78795e6810ce5d17effa5593e9de87051d3ef36231ba9d530921951bb3ee",
-   "origin": "build/phase4/linux-diagnostic/frontend-navigation-level.ed62uz58/assets/usr_share_muos-diagnostic_c06-navigate-normalized.wav"
+   "sha256": "7b2c53f02bed004fe757302b1838d5c0a4511a479643bf80bff0cddc3eb540d7",
+   "origin": "build/phase4/graphics-config/output/target/opt/muos/share/theme/MustardOS/sound/navigate.wav"
   },
   {
    "path": "/usr/share/muos-r35s-profile/profile.json",

@@ -17,6 +17,9 @@
 //     mode, clip, viewport, scale and logical size restored; not on a
 //     render target)
 // Without the assets a plain panel of rectangles is drawn instead.
+//   vkQueuePresentKHR (M19, -DLEVELBAR_VULKAN): a Vulkan layer in this
+//     library blends the bar on the CPU into the presented image
+//     (muos-levelbar-vk.c, manifest muos_levelbar.json)
 // No SDL/GL headers or link: the hooked and used functions are looked up at
 // run time, so it adds nothing to a program that never swaps. Programs that
 // load SDL2 or EGL with dlopen and look the functions up with dlsym (Godot
@@ -1117,3 +1120,8 @@ void SDL_RenderPresent(void *renderer) {
     if (real_present) real_present(renderer);
     in_sdl--;
 }
+
+#ifdef LEVELBAR_VULKAN
+// M19: the Vulkan layer (aarch64 build only)
+#include "muos-levelbar-vk.c"
+#endif
