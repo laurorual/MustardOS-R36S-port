@@ -118,44 +118,23 @@ and publish script of v1.2.1 (template; Portuguese notes in
 
 ## Decisions for the user
 
-- **How 5.10 reaches users (M19 item 5).** Recommendation: **an opt-in
-  "Kernel 5.10 (experimental)" beside 4.4**: the 5.10 Image on p1
-  (17.7 MB; p1 has room), a "5.10 pack" (modules 14 MB, libmali g29p1
-  60 MB, Vulkan loader, SDL2 and PPSSPP with Vulkan, ~80 MB) installed to
-  p3 by Task Toolkit → Extras from a release asset, a Danger setting
-  that boots 5.10 through the trial record (automatic fallback to 4.4)
-  and promotes it when it came up; on 5.10 the PSP runs PPSSPP 1.12.3
-  Vulkan (1.20.4 Vulkan as the second core). p2 gets only the small hooks (its ~66 MB usable can't hold
-  libmali + modules without squeezing later updates). Alternatives:
-  ship it all on p2 (no download, p2 nearly full), or wait for M21 and
-  switch everyone at once.
 - Which [emulator-survey.md](emulator-survey.md) items go into P3
   (decision 53, after P2).
 - Answered recently: 77 (P2 = DavOS-5.10 with Vulkan), 78 (bench = the
-  R35S only).
+  R35S only), 79 (5.10 becomes the default once its T3 is OK, 4.4 an
+  option).
 
 ## T3 queue
 
 Round 16 (2026-12-16): 1–4 and 6–8 OK; item 5 (PSP slow, no volume bar
 over Vulkan) and the sounds handled in M19 (milestones.md M19).
+Round 17 (2026-12-16): 1 (PSP 1.12.3 Vulkan, bar, states) and 2 (pause
+menu) OK; 4 (power-off → 4.4) by the user now.
 
-**Round 17 (M19, the 5.10 trial on the R35S; test128).** The console is
-on 5.10 now: a reboot or power-off goes back to 4.4 (tell the agent to
-re-arm it). On 5.10 the PSP default core is PPSSPP 1.12.3 with Vulkan.
-
-1. Menu Principal → Conteúdo → PSP → God of War - Chains of Olympus
-   (default core): starts, picture correct; New Game or a save; Vol +/−
-   show the volume bar over the game; the beach fight feels at least as
-   smooth as in round 16. R3 saves a state, L3 loads it; Fn + Start
-   quits to the menu.
-2. Same game, a short play, then Fn → PPSSPP's pause menu → back to the
-   game: no black screen or corruption.
-3. Battery on 5.10 (charger unplugged, battery above ~40 %): note the %,
-   use the menu or a game ~15 min, then suspend (Power) for ~10 min and
-   wake: the % keeps going down smoothly (no jump up of several points
-   at wake, as in round 16).
-4. Menu Principal → Desligar: powers off cleanly; the next power-on is
-   4.4 (normal).
+**Open from round 17:** item 3, battery on 5.10 (charger unplugged,
+battery above ~40 %): note the %, use the menu or a game ~15 min,
+suspend (Power) ~10 min and wake: the % keeps going down smoothly, no
+jump of several points at wake. Needs 5.10 re-armed by the agent.
 
 ## Last milestone: M22 — rg351v clones, v1.2.0 (published 2026-12-02)
 
@@ -165,8 +144,8 @@ onto m22k when it is back on SSH (it runs m22i + hand-deployed LED files
 
 ## Current milestone: M19 (P2): DavOS-5.10 with Vulkan (decision 77)
 
-Plan and progress: roadmap.md "M19" (items 1–4 done to T2; 5 waits for
-the decision above; 6 open; 7 = T3 round 17). Commits e024304, 236eeba,
+Plan and progress: roadmap.md "M19" (items 1–4 done to T2; 5 = 5.10 as
+the default, decision 79; 6 open; 7 = T3 round 17). Commits e024304, 236eeba,
 0325288, 9ca246f, d40f7dc and the round 16 fixes. Test data: `build/logs/m19`, `build/m19/out`
 (kernel), `build/m19/libmali-next`, `build/m19/vulkan`, `build/m19/sdl2-vk`,
 `build/m8/ppsspp-vk`, `build/m8/ppsspp-2021-vk`. Next without the decision: item 6 (idle +33 mA,

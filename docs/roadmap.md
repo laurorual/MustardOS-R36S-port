@@ -80,10 +80,11 @@ Done (2026-11-29, 2026-12-16):
    fight CPU-bound (Vulkan +10–15 %); idle +8 %.
 
 Left:
-5. Delivery beside 4.4 (decision pending in STATUS): the 5.10 Image on
-   p1, its modules, libmali g29p1 and the Vulkan loader where the p2
-   budget allows, a setting that switches the boot record with the
-   trial fallback, `muos-ppsspp` picking Vulkan on 5.10 (the level-bar
+5. Delivery (decision 79): 5.10 the default kernel once its T3 is OK,
+   4.4 an option. The 5.10 Image on p1, its modules, libmali g29p1 and
+   the Vulkan loader in the image (p2 is nearly full: what of the 4.4
+   stack moves to an optional p3 pack), a setting that boots 4.4
+   instead, the update path's kernel trial with fallback, `muos-ppsspp` picking Vulkan on 5.10 (the level-bar
    layer manifest as an implicit layer); every model's
    DTB checked on 5.10 at DTB level (decision 78).
 6. 5.10-only items: the idle +33 mA (schedutil at 1296 MHz, system

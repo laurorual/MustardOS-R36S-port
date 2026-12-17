@@ -251,6 +251,9 @@ overrides an earlier one where they conflict (noted inline).
     ROCKNIX/Panfrost measurement is no longer a precondition.
 78. (2026-12-16) Bench: only the R35S (Panel 0) from now on; the clone unit
     is no longer available. Clone models get DTB-level checks only.
+79. (2026-12-16) Delivery of 5.10: once its T3 is all OK, DavOS-5.10
+    becomes the default kernel of the port and 4.4 an option (not an
+    opt-in 5.10 beside 4.4). M19 item 5 and M21 follow this.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.
