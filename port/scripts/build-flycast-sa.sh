@@ -12,10 +12,18 @@
 # setup, not its bundled copy) from the same flyinghead/flycast commit
 # as the Flycast v2.7 core (build-cores.sh row flycast2).
 #   build-flycast-sa.sh build  -> build/m8f/flycast-sa/tree/opt/muos/share/emulator/flycast/flycast
+#   build-flycast-sa.sh build vk  M19 item 6: the same with Vulkan too
+#                       (USE_VULKAN=ON: volk loads libvulkan at run time,
+#                       SDL makes the Vulkan window; renderer pvr.rend 4)
+#                       -> build/m8f/flycast-sa-vk/tree (5.10 + g29p1 only)
 set -euo pipefail
 export LC_ALL=C
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
-work=$repo/build/phase4 area=$repo/build/m8f/flycast-sa
+vk=OFF name=flycast-sa
+[ "${2:-}" != vk ] || { vk=ON name=flycast-sa-vk; }
+# diagnostics: FLYCAST_LOG=1 keeps INFO/DEBUG log lines (-dbg tree)
+xcxx=''; [ -z "${FLYCAST_LOG:-}" ] || { xcxx='-DMAX_LOGLEVEL=LogTypes::LOG_LEVELS::LDEBUG'; name=$name-dbg; }
+work=$repo/build/phase4 area=$repo/build/m8f/$name
 tree=$area/tree dest=opt/muos/share/emulator/flycast
 mkdir -p "$area/logs"
 read -r _ _ commit want _ < <(grep "^flycast2 " "$repo/port/scripts/build-cores.sh")
@@ -33,16 +41,26 @@ export PATH=$sdk/bin:$PATH CCACHE_DISABLE=1
 cd /stage/src
 patch -s -Np1 < /stage/flycastsa-patch-003-fix-sdl-controller.patch
 sed -i "s/\-O[23]/-Ofast/" CMakeLists.txt
+if [ -n "$XCXX" ]; then # diagnostics: why the Vulkan swap chain is recreated
+    v=core/rend/vulkan/vulkan_context.cpp
+    sed -i -e "s/resized = true;/{ resized = true; NOTICE_LOG(RENDERER, \"diag: resized at %d\", __LINE__); }/" \
+        -e "s/DEBUG_LOG(RENDERER, \"Surface capabilities/NOTICE_LOG(RENDERER, \"diag: Surface capabilities/" \
+        -e "s/INFO_LOG(RENDERER, \"vk::SystemError/NOTICE_LOG(RENDERER, \"diag: vk::SystemError/" \
+        -e "s/throw InvalidVulkanContext();/{ NOTICE_LOG(RENDERER, \"diag: invalid at %d\", __LINE__); throw InvalidVulkanContext(); }/" $v
+    sed -i "s/if (resized || HasSurfaceDimensionChanged())/if (resized || (HasSurfaceDimensionChanged() \&\& (GenericLog(LogTypes::LNOTICE, LogTypes::RENDERER, __FILE__, __LINE__, \"diag: dimension changed %u x %u\", width, height), true)))/" $v
+    sed -i "s/if (res != vk::Result::eSuccess)/if (res != vk::Result::eSuccess \&\& (GenericLog(LogTypes::LNOTICE, LogTypes::RENDERER, __FILE__, __LINE__, \"diag: result %d\", (int) res), true))/" $v
+    grep -c "diag:" $v
+fi
 mkdir -p sa && cd sa
 cmake .. -DCMAKE_TOOLCHAIN_FILE=$sdk/share/buildroot/toolchainfile.cmake -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_C_FLAGS_RELEASE="-DNDEBUG" -DCMAKE_CXX_FLAGS_RELEASE="-DNDEBUG" \
     -DCMAKE_C_FLAGS="-march=armv8-a+crc -mtune=cortex-a35 -ffile-prefix-map=/stage=." \
-    -DCMAKE_CXX_FLAGS="-march=armv8-a+crc -mtune=cortex-a35 -ffile-prefix-map=/stage=. -Wno-error=array-bounds" \
-    -DWITH_SYSTEM_ZLIB=ON -DUSE_HOST_SDL=ON -DUSE_PULSEAUDIO=OFF -DUSE_LIBAO=OFF -DUSE_BREAKPAD=OFF -DUSE_OPENMP=ON -DUSE_VULKAN=OFF -DUSE_GLES=ON
+    -DCMAKE_CXX_FLAGS="-march=armv8-a+crc -mtune=cortex-a35 -ffile-prefix-map=/stage=. -Wno-error=array-bounds $XCXX" \
+    -DWITH_SYSTEM_ZLIB=ON -DUSE_HOST_SDL=ON -DUSE_PULSEAUDIO=OFF -DUSE_LIBAO=OFF -DUSE_BREAKPAD=OFF -DUSE_OPENMP=ON -DUSE_VULKAN=$VK -DUSE_GLES=ON
 make -j16 flycast
 aarch64-buildroot-linux-gnu-strip flycast'
     podman run --rm --network=none --read-only --cap-drop=all --security-opt=no-new-privileges \
-        --userns=keep-id --tmpfs /tmp:rw,nosuid,nodev,exec -v "$work:/work:ro,z" -v "$stage:/stage:rw,z" \
+        --userns=keep-id --tmpfs /tmp:rw,nosuid,nodev,exec -e VK="$vk" -e XCXX="$xcxx" -v "$work:/work:ro,z" -v "$stage:/stage:rw,z" \
         "$(cat "$work/rootfs-container.iid")" sh -c "$code" > "$area/logs/build.log" 2>&1 ||
         { tail -25 "$area/logs/build.log"; echo "build failed (log $area/logs/build.log)" >&2; exit 1; }
     mkdir -p "$tree/$dest"

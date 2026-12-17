@@ -163,4 +163,6 @@ stays (decision 84). Test data: `build/logs/m19`, `build/logs/m24`,
 `build/m19/out` (kernel), `build/m24/{out,mesa,glmark2}`. Round 19 fixes in m19d (p2
 space solved, decision 86). Next: the battery cycle report (round 20
 item 5), the rest of item 6 (charger/gauge over the logged cycle now running,
-muhotkey on `rk805 pwrkey`, Flycast/N64/NDS on Vulkan), then M21.
+muhotkey on `rk805 pwrkey`), then M21. Vulkan for Flycast standalone
+measured (+3–4 %, CPU-bound, not worth switching); YabaSanshiro/N64/NDS
+have no Linux Vulkan backend (emulator-survey).

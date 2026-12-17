@@ -109,8 +109,10 @@ Left:
    by decision 83, m19c: the menu runs interactive), 32-bit GLES ports
    (round 18: the g29p1 arm32 driver aborted on GameMaker ports; m19c
    ships arm32 g24p0 in mali32.sqfs), the charger and gauge over a full charge, muhotkey on
-   `rk805 pwrkey`, the heavy systems on Vulkan (Flycast, DC/N64/NDS
-   standalones), what DavOS adds as it is released.
+   `rk805 pwrkey`, the heavy systems on Vulkan (Flycast standalone
+   measured 2026-12-17: +3–4 %, CPU-bound, stays GLES; YabaSanshiro,
+   N64 and NDS have no Linux Vulkan path: emulator-survey), what DavOS
+   adds as it is released.
 7. T3 on the R35S under 5.10 (STATUS).
 
 The ROCKNIX/Panfrost mainline measurement is no longer a precondition

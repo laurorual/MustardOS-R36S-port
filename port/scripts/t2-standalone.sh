@@ -20,7 +20,8 @@ out=build/logs/m8f/sa-$name; mkdir -p "$out"
 env_pw='export PIPEWIRE_RUNTIME_DIR=/run XDG_RUNTIME_DIR=/run'
 vol0=$(r 'cat /opt/muos/config/settings/general/volume')
 trap 'port/scripts/t2-swapstat.sh disarm >/dev/null 2>&1; r "$env_pw; /opt/muos/script/device/audio.sh $vol0 >/dev/null 2>&1" || :' EXIT
-r "$env_pw; /opt/muos/script/device/audio.sh 10 >/dev/null 2>&1" || :
+# T2_VOLUME: the level during the run (default 10; 0 when the user asks for silence)
+r "$env_pw; /opt/muos/script/device/audio.sh ${T2_VOLUME:-10} >/dev/null 2>&1" || :
 port/scripts/t2-swapstat.sh arm >/dev/null
 wait_module muxlaunch 40 || { r '/usr/libexec/muos-press b'; sleep 2; }
 n0=$(r 'wc -l < /opt/muos/log/frontend.log')

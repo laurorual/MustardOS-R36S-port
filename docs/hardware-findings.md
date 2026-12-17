@@ -1241,7 +1241,12 @@ The open problems behind each "partial" are in STATUS.
   `muos-mupen64plus` (T2 hook, only with `/run/muos/perf-capture`):
   swaps/s, worst gap, ms inside the swap and, for Mupen64Plus, emulated
   VIs per second (the core pumps SDL events once per VI; 60 = full
-  speed, whatever the game's own frame rate).
+  speed, whatever the game's own frame rate). On 5.10 its
+  drmModeAtomicCommit/PageFlip hooks break libmali's Vulkan display
+  surface (VK_ERROR_SURFACE_LOST_KHR ~3×/s, the swapchain is rebuilt
+  and nothing shows); for Vulkan count presented frames with
+  `t2-swapstat.sh flips SECS` (`t2-flipcount`: polls every plane's
+  fb_id every 2 ms, any API) and keep the production preload only.
 - **N64 speed (M7, 1296 MHz, from a cold boot, no input):** Donkey Kong
   64's intro (the DK Rap): libretro mupen64plus-next (GLideN64 GLES3)
   30.6 fps, core 30 ms/frame, i.e. half speed (the user's in-game save

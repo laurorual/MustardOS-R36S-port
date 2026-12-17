@@ -190,6 +190,16 @@ display for GBM/EGL and the display surface fails) on its own state
 (beach fight, charging, 85 °C): Vulkan 13.4–13.6 (CPU mean 1150 MHz) vs
 GLES 11.8 (890 MHz) = +14 %. States of the two versions are not
 compatible, so 1.12.3 and 1.20.4 were not compared in the same scene.
+Flycast standalone (`build-flycast-sa.sh build vk`: `USE_VULKAN`, volk
++ SDL KMSDRM `VK_KHR_display`; `pvr.rend` 4 vs 0, same binary, frame
+skip off, Power Stone 2 attract, presented frames/s by
+`t2-swapstat.sh flips`, M19 2026-12-17): Vulkan 14.2 vs GLES 13.7 over
+two minutes (+3–4 %), Flycast-emu thread at 103 % CPU in both: the SH4
+interpreter/JIT is the limit, not the GPU. The libretro Flycast 2022
+default runs the same intro at ~48, so the standalone stays as it is.
+YabaSanshiro has no Linux Vulkan backend (Vulkan only in its Windows
+GLFW and Android NDK builds; the retro_arena frontend lists only
+VIDOGL): a port of the window code plus shaderc, not measured.
 Menu idle (backlight 70, Wi-Fi on, 120 s after 10 min up): 5.10 461 mA,
 4.4 428 mA (+8 %: 5.10 spends 42 % of the time at 1296 MHz vs 7 %, and
 twice the system CPU time; to trace).

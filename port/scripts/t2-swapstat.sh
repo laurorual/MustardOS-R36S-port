@@ -6,6 +6,9 @@
 #                           (/run/muos/perf-capture), clear /run/swapstat.log
 #   t2-swapstat.sh disarm   remove the hook file
 #   t2-swapstat.sh grab FILE   next frame as PNG/PPM (host FILE)
+#   t2-swapstat.sh flips SECS    M19 item 6: frames on screen per second
+#                           (t2-flipcount.c: plane framebuffer changes
+#                           through DRM, GLES and Vulkan alike)
 #   t2-swapstat.sh fbgrab FILE   M19: the scanned-out framebuffer as PNG
 #                           (t2-fbgrab.c through DRM: GLES and Vulkan alike)
 #   t2-swapstat.sh report [FROM_S]   per-second lines of /run/swapstat.log
@@ -24,12 +27,16 @@ build)
         -v "$repo/build/m7:/out:rw,z" "$(cat "$repo/build/phase4/rootfs-container.iid")" sh -c \
         't=/work/graphics-config/output/host/bin/aarch64-buildroot-linux-gnu-
          ${t}gcc -O2 -Wall -Wextra -shared -fPIC -o /out/swapstat.so /src/t2-swapstat.c -ldl && ${t}strip /out/swapstat.so &&
-         ${t}gcc -O2 -Wall -Wextra -o /out/t2-fbgrab /src/t2-fbgrab.c -I/work/graphics-config/output/host/aarch64-buildroot-linux-gnu/sysroot/usr/include/libdrm -ldrm && ${t}strip /out/t2-fbgrab'
+         ${t}gcc -O2 -Wall -Wextra -o /out/t2-fbgrab /src/t2-fbgrab.c -I/work/graphics-config/output/host/aarch64-buildroot-linux-gnu/sysroot/usr/include/libdrm -ldrm && ${t}strip /out/t2-fbgrab &&
+         ${t}gcc -O2 -Wall -Wextra -o /out/t2-flipcount /src/t2-flipcount.c -I/work/graphics-config/output/host/aarch64-buildroot-linux-gnu/sysroot/usr/include/libdrm -ldrm && ${t}strip /out/t2-flipcount'
     ls -la "$so" ;;
 arm)
     "$dev" push "$so" /run/muos >/dev/null
     "$dev" run 'chmod 755 /run/muos/swapstat.so; touch /run/muos/perf-capture; rm -f /run/swapstat.log' ;;
 disarm) "$dev" run 'rm -f /run/muos/perf-capture' ;;
+flips)
+    "$dev" push "$repo/build/m7/t2-flipcount" /run >/dev/null
+    "$dev" run "chmod 755 /run/t2-flipcount && /run/t2-flipcount ${2:-10}" ;;
 grab|fbgrab)
     out=${2:?host file}
     if [ "$1" = fbgrab ]; then
