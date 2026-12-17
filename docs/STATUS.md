@@ -169,4 +169,6 @@ done to T2 on 2026-12-17 (roadmap M24: libmali stays). Test data:
 Kernel task both ways, a Wi-Fi dongle on 5.10, PSP Vulkan default, the
 menu and a GLES port), the rest of item 6 (charger/gauge over a full
 charge, muhotkey on `rk805 pwrkey`, Flycast/N64/NDS on Vulkan), an
-image with the muos-boot-slot fix, then M21.
+image with the muos-boot-slot fix and the fake-sleep power key fix
+(`muos-suspend` matched only 4.4's `rk8xx_pwrkey`: sleeping on the
+charger under 5.10 never woke; detection T2 on 5.10), then M21.

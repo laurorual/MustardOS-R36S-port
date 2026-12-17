@@ -149,10 +149,13 @@ if [ "$fake" = 1 ]; then
     # shellcheck disable=SC2086  # list of PIDs
     [ -z "${pids% }" ] || kill -STOP $pids
     /usr/libexec/muos-governor powersave
-    dev=$(grep -l '^rk8xx_pwrkey$' /sys/class/input/event*/device/name | head -n1)
+    # M19: 4.4 names the power key rk8xx_pwrkey, the 5.10 BSP "rk805 pwrkey"
+    # (no match left node a folder: dd failed in a busy loop, no wake)
+    dev=$(grep -lxE 'rk8xx_pwrkey|rk805 pwrkey' /sys/class/input/event*/device/name | head -n1)
     node=/dev/input/${dev#/sys/class/input/}; node=${node%/device/name}
+    [ -c "$node" ] || { say "fake sleep: no power key device"; node=; }
     # struct input_event (24 B): wait for EV_KEY KEY_POWER (116) press.
-    while :; do
+    while [ -n "$node" ]; do
         ev=$(dd if="$node" bs=24 count=1 2>/dev/null | od -An -tu2 | tr -s ' ')
         # shellcheck disable=SC2086  # one field per word
         set -- $ev
