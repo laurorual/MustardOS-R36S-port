@@ -128,13 +128,13 @@ and publish script of v1.2.1 (template; Portuguese notes in
 
 Round 16 (2026-12-16): 1–4 and 6–8 OK; item 5 (PSP slow, no volume bar
 over Vulkan) and the sounds handled in M19 (milestones.md M19).
-Round 17 (2026-12-16): 1 (PSP 1.12.3 Vulkan, bar, states) and 2 (pause
-menu) OK; 4 (power-off → 4.4) by the user now.
+Round 17 (2026-12-16/17): all OK. 1 (PSP 1.12.3 Vulkan, bar, states),
+2 (pause menu), 4 (power-off → 4.4), 3 (battery on 5.10 with 0006:
+98 % off the charger, 90 % after 15 min of N64, 90 % after 10 min of
+suspend, then 89 % and falling; no jump at wake). Decision 79 applies:
+5.10 becomes the default.
 
-**Open from round 17:** item 3, battery on 5.10 (charger unplugged,
-battery above ~40 %): note the %, use the menu or a game ~15 min,
-suspend (Power) ~10 min and wake: the % keeps going down smoothly, no
-jump of several points at wake. Needs 5.10 re-armed by the agent.
+No open T3 items.
 
 ## Last milestone: M22 — rg351v clones, v1.2.0 (published 2026-12-02)
 

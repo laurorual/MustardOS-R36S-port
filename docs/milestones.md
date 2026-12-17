@@ -554,6 +554,14 @@ Core Management with upstream's signed cores. One T3 round for all
   1.20.4 and 1.12.3). Gauge: on 5.10 the relax calibration re-seeded the
   coulomb counter at every resume (39 % shown vs 55 % counted): 0005
   gates it as 4.4 (60 min of discharge sleep, 10 near power-off).
+- T3 round 17 (2026-12-16/17, R35S on 5.10): all OK (PSP 1.12.3 Vulkan
+  with the bar and states, pause menu, power-off back to 4.4, battery).
+  Before item 3 the shown % froze while charging (22 % shown, 92 %
+  counted): 0006 fixes the charge smoothing (CHG_STS reads "charge off"
+  while charging on the R35S, u32 `pwroff_vol` made the math unsigned);
+  then 98 → 90 % over 15 min of N64, 90 % after 10 min of suspend, no
+  jump at wake. 32-bit GLES on 5.10: the image's armhf r13p0 aborts, the
+  armhf g29p1 GLES build works (`t2-gbm-gles`, GLES 3.2).
 
 ## M13 — First Boot and the games card format (done 2026-11-28, v1.1.2)
 
