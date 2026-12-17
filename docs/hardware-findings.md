@@ -1091,7 +1091,12 @@ The open problems behind each "partial" are in STATUS.
   libmali: `libmali-bifrost-g31-g29p1` (libmali-next, JeffyCN mirrors
   `bf621d15`; GLES, GBM and Vulkan 1.3 in one 60 MB file, Arm EULA) runs
   the menu and every core; `vulkaninfo` (Khronos loader 1.3.262):
-  Mali-G31, driver 29.1, API 1.3.303, `VK_KHR_display`.
+  Mali-G31, driver 29.1, API 1.3.303, `VK_KHR_display`. 32-bit: the
+  image's armhf r13p0 aborts on 5.10; libmali-next's armhf
+  `libmali-bifrost-g31-g29p1-gles.so` (16 MB, GLES + GBM) works
+  (`t2-gbm-gles`: GLES 3.2, readback OK) but only through
+  `eglGetPlatformDisplay(EGL_PLATFORM_GBM_KHR)`: `eglGetDisplay(gbm)`
+  gives EGL_BAD_DISPLAY (SDL2 takes the platform call).
 - **Battery effective resistance (2026-11-14):** ~197 mΩ from 1-min load
   steps, ~217 mΩ at charge start (DT `bat_res` says 100).
 - **RTC wake from power-off:** an alarm in `/sys/class/rtc/rtc0/wakealarm`
