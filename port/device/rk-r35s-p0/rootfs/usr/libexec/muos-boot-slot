@@ -80,6 +80,14 @@ promote)
     v() { sed -n "s/^$1=//p" "$tmp/t.txt"; }
     encode valid "$(v image)" "$(v fdt)" "$(v label)" "$tmp/new"
     read_rec main "$tmp/old"
+    # M19: a trial of main's own files (a repeated kernel update or switch)
+    # keeps previous; copying main there lost the 4.4 fallback on the bench.
+    if $tool decode "$tmp/old" > "$tmp/old.txt" 2>/dev/null &&
+        [ "$(sed -n 's/^image=//p' "$tmp/old.txt")" = "$(v image)" ] &&
+        [ "$(sed -n 's/^fdt=//p' "$tmp/old.txt")" = "$(v fdt)" ]; then
+        write_rec main "$tmp/new"
+        echo "promoted: main = $(v image) + $(v fdt) ($(v label)) as before; previous kept"; exit 0
+    fi
     # previous first: an interruption leaves main = previous = old main.
     write_rec previous "$tmp/old"; write_rec main "$tmp/new"
     echo "promoted: main = $(v image) + $(v fdt) ($(v label)); previous = old main" ;;

@@ -99,8 +99,11 @@ Left:
    4.4 and 5.10 (menu, 32-bit GLES, PSP 12.3 GLES on 4.4 / 13.8 Vulkan on
    5.10, the bar over Vulkan, Flycast, N64, sleep 2/2), write-p2, the
    update path's arming and promotion, Switch Kernel both ways.
-6. 5.10-only items: the idle +33 mA (schedutil at 1296 MHz, system
-   time), the charger and gauge over a full charge, muhotkey on
+6. 5.10-only items: the idle +33 mA (traced 2026-12-17: schedutil
+   keeps the idle menu at 1200+ MHz ~40 % of the time and its sugov
+   kthread spends ~9 % of a CPU on I2C voltage switches; 359 mA vs
+   320–334 with interactive/conservative/ondemand at backlight 0; the
+   fix is decision-bound, STATUS), the charger and gauge over a full charge, muhotkey on
    `rk805 pwrkey`, the heavy systems on Vulkan (Flycast, DC/N64/NDS
    standalones), what DavOS adds as it is released.
 7. T3 on the R35S under 5.10 (STATUS).
@@ -126,6 +129,20 @@ and Vulkan; Flycast, N64 standalone, the menu, a GLES port), frame rate
 and CPU/GPU clocks at fixed governor, power draw, correctness (no
 rendering errors in those scenes). Decision by the numbers: switch, keep
 the blob, or ship both.
+
+Round 1 (2026-12-17, T2, decision 81: 5.10 only): DavOS-5.10 with
+Panfrost in place of kbase (`build-kernel-510.sh` K510_VARIANT=panfrost,
+release `-DavOS-pf`; `make-dtb-panfrost.sh`) and Mesa 24.0.9
+(`build-mesa-panfrost.sh`; p3 via `t2-panfrost-init.sh`) as a one-shot
+trial. Menu, PSP and glmark2 render correctly. At CPU 1296 / GPU 520 MHz:
+glmark2 (`t2-glmark2.sh`, off-screen) libmali 471, Panfrost 451 (texture
+and fill +30–60 %, vertex-heavy scenes −55–70 %); PSP God of War 1.12.3
+GLES 12.5 → 10.2 fps (libmali Vulkan 13.8–14.1). PanVK 24.0 has only a
+Wayland surface (no VK_KHR_display): no Vulkan on our KMS-only system.
+**Result: libmali g29p1 stays.** Open for a round 2 (needs the user's
+go-ahead): Mesa 25.x (PanVK with display WSI, newer Bifrost compiler;
+needs LLVM/libclc for its CL shaders at build time) or a 6.x mainline
+kernel (ROCKNIX's).
 
 ## P3 — standalone emulators beyond upstream
 

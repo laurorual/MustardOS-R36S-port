@@ -36,6 +36,15 @@
         "dist/firmware/MustardOS-R36S-port-v1.2.1.img.zst.sha256",
         "dist/firmware/MustardOS-R36S-port-v1.2.1.manifest"
       ]
+    },
+    "test128-m19a": {
+      "reason": "M19 item 5 (decision 79): DavOS-5.10 as the default kernel (main), 4.4 optional (kernel44.sqfs, Switch Kernel task); R35S p2 after trial-root T2 (written 2026-12-17)",
+      "files": [
+        "dist/firmware/test128-m19a.img.zst",
+        "dist/firmware/test128-m19a.img.zst.sha256",
+        "build/m3a/test128-m19a.p2.img",
+        "dist/firmware/test128-m19a.manifest"
+      ]
     }
   },
   "keep": {

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // T2 (M19): screenshot of what the display scans out, whatever drew it
 // (GLES through SDL's KMSDRM, Vulkan through libmali's VK_KHR_display):
-// the framebuffer on the first active CRTC (drmModeGetFB as root), exported
+// the framebuffer on the first active CRTC of any card (drmModeGetFB as root), exported
 // as a dma-buf and mapped, written as a binary PPM (XRGB8888/ARGB8888 or
 // RGB565). An AFBC-compressed buffer would come out as noise.
 //   t2-fbgrab OUT.ppm      (built and run by t2-swapstat.sh fbgrab)
@@ -17,15 +17,23 @@
 
 int main(int argc, char **argv) {
     if (argc != 2) { fprintf(stderr, "usage: t2-fbgrab OUT.ppm\n"); return 2; }
-    int fd = open("/dev/dri/card0", O_RDWR | O_CLOEXEC);
-    if (fd < 0) { perror("card0"); return 1; }
-    drmModeRes *res = drmModeGetResources(fd);
-    if (!res) { perror("resources"); return 1; }
+    // M24: the first card with an active CRTC (card0 is the GPU itself
+    // when Panfrost probes before rockchip-drm).
+    int fd = -1;
     uint32_t fb_id = 0;
-    for (int i = 0; i < res->count_crtcs && !fb_id; i++) {
-        drmModeCrtc *c = drmModeGetCrtc(fd, res->crtcs[i]);
-        if (c && c->mode_valid && c->buffer_id) fb_id = c->buffer_id;
-        drmModeFreeCrtc(c);
+    for (int n = 0; n < 4 && !fb_id; n++) {
+        char path[32];
+        snprintf(path, sizeof path, "/dev/dri/card%d", n);
+        if (fd >= 0) close(fd);
+        fd = open(path, O_RDWR | O_CLOEXEC);
+        if (fd < 0) continue;
+        drmModeRes *res = drmModeGetResources(fd);
+        for (int i = 0; res && i < res->count_crtcs && !fb_id; i++) {
+            drmModeCrtc *c = drmModeGetCrtc(fd, res->crtcs[i]);
+            if (c && c->mode_valid && c->buffer_id) fb_id = c->buffer_id;
+            drmModeFreeCrtc(c);
+        }
+        drmModeFreeResources(res);
     }
     if (!fb_id) { fprintf(stderr, "no active crtc framebuffer\n"); return 1; }
     drmModeFB *fb = drmModeGetFB(fd, fb_id);

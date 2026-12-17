@@ -212,6 +212,19 @@ The open problems behind each "partial" are in STATUS.
     so the two are different binaries.
   - The ROCKNIX rxp0 blob is untested.
   - (phase4-graphics.md, phase2-display-input.md)
+- **Panfrost on DavOS-5.10 (M24 round 1, 2026-12-17):** the tree's
+  `drm/panfrost` drives the G31 (id 0x7093, one shader core) with the
+  DTB's GPU node changed to `rockchip,px30-mali`, `arm,mali-bifrost` and
+  interrupt names `gpu mmu job`. It probes before rockchip-drm, so the
+  GPU is `card0`/`renderD128` and the display `card1` (tools that open
+  card0 for KMS must scan). Its devfreq cooling device has no power
+  model: in soc-thermal's power_allocator map it oopses
+  (`devfreq_cooling_power2state` NULL) at the first passive trip and
+  panics; the map is removed. Programs built against the sysroot link
+  `libmali.so.1` (the soname of libmali's EGL/GLES/GBM), so a Mesa swap
+  needs a shim of that name. Mesa 24.0.9: GLES 3.1, glmark2 451 vs
+  libmali 471, vertex-heavy scenes −55–70 %, PSP GLES −18 %; PanVK 24.0
+  exposes no VK_KHR_display (Wayland only). Kernel has no overlayfs.
 - **GLES context for libretro cores (M7):** muxretro's hw_render gives
   a GLES2 core a 2.0 context, but the blob still lists
   `GL_EXT_buffer_storage`: GLideN64 (mupen64plus-next) then picks its
@@ -1126,6 +1139,17 @@ The open problems behind each "partial" are in STATUS.
   3.40–3.56 V; 22 % → clean low-battery poweroff in 91 min, ~486 mAh by
   1-min samples (FCC 2550). The 1-min sampler itself wakes the CPU
   (samples read 1200–1296 MHz).
+- **Menu idle on 5.10 (M19 item 6, 2026-12-17, backlight 0, Wi-Fi up,
+  60 s per variant, `build/logs/m19/idle-governors.log`):** schedutil
+  359 mA (1200+ MHz 25 s of 60; the `sugov:0` kthread 5.2 s of CPU: the
+  Rockchip cpufreq driver has no fast switch, every change is an I2C
+  voltage write), rate_limit 40 ms 355, floor 1008 MHz 376, ondemand 334,
+  interactive 321, conservative 320. The menu's pollers (muxlaunch ~7 %,
+  muhotkey, muinput of a CPU) drive schedutil up; this is the "+33 mA vs
+  4.4". A menu-only governor does not stick: the upstream frontend
+  modules restore `device.cpu.dflt` after each turbo moment (explore,
+  history, collections, tasks; `turbo_time`), and muhotkey restores what
+  it saved at idle.
 - **LEDs and rumble:** GPIO77 is the battery LED. LEDs and rumble are
   untested. (compatibility-matrix.md)
 - **Power key:** `rk8xx_pwrkey`, event0, `KEY_POWER`. The port board entry

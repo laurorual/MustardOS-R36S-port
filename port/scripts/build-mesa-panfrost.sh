@@ -8,11 +8,15 @@
 # firmware Buildroot SDK (meson 1.7, python 3.12) in the rootfs container;
 # Mako (pure Python) from PyPI, pinned below, on PYTHONPATH (MarkupSafe
 # from its sdist without the C speedups).
-# Output: build/m24/mesa/stage/usr/{lib,share} for p3 (LD_LIBRARY_PATH;
-# never in the image).
+# Output: build/m24/mesa/stage/usr/{lib,share} for p3 (t2-panfrost-init.sh
+# points /usr/lib at it; never in the image). Programs built against the
+# image's sysroot link libmali.so.1 (the soname behind its libEGL, libGLESv2
+# and libgbm): the stage gets a libmali.so.1 shim, an empty library that
+# only needs Mesa's three, so their symbols resolve to Mesa.
 #
 #   build-mesa-panfrost.sh fetch   network
-#   build-mesa-panfrost.sh build   offline, in the rootfs container
+#   build-mesa-panfrost.sh build   offline, in the rootfs container (+ shim)
+#   build-mesa-panfrost.sh shim    the libmali.so.1 shim alone
 set -euo pipefail
 export LC_ALL=C
 repo=$(cd "$(dirname "$0")/../.." && pwd)
@@ -26,7 +30,17 @@ MarkupSafe-2.1.5.tar.gz d283d37a890ba4c1ae73ffadf8046435c76e7bc2247bbb63c00bd1a7
 mkdir -p "$dl"
 check() { echo "$files" | while read -r f s _; do
     [ "$(sha256sum < "$dl/$f" | cut -d' ' -f1)" = "$s" ] || { echo "$f: sha256 differs" >&2; exit 1; }; done; }
+shim() {
+    podman run --rm --network=none --cap-drop=all --security-opt=no-new-privileges \
+        --userns=keep-id -v "$sdk:/m3a/output:ro,z" -v "$area:/s:rw,z" "$iid" sh -euc '
+        t=/m3a/output/host/bin/aarch64-buildroot-linux-gnu-
+        echo > /tmp/shim.c
+        ${t}gcc -shared -nostartfiles -o /s/stage/usr/lib/libmali.so.1 -Wl,-soname,libmali.so.1 \
+            -Wl,--no-as-needed -L/s/stage/usr/lib /tmp/shim.c -lEGL -lGLESv2 -lgbm
+        ${t}readelf -d /s/stage/usr/lib/libmali.so.1 | grep -E "NEEDED|SONAME"'
+}
 case ${1:-} in
+shim) shim ;;
 fetch)
     echo "$files" | while read -r f _ u; do [ -s "$dl/$f" ] || curl -sfL -o "$dl/$f" "$u"; done
     check; echo fetched ;;
@@ -57,6 +71,7 @@ build)
         DESTDIR=/s/stage ninja -C /s/b install > /s/install.log 2>&1
         $h/bin/aarch64-buildroot-linux-gnu-strip --strip-unneeded /s/stage/usr/lib/*.so.*.* /s/stage/usr/lib/dri/*.so 2>/dev/null || :
         ls /s/stage/usr/lib /s/stage/usr/lib/dri'
+    shim
     echo "built: $area/stage" ;;
 *) sed -n '3,15p' "$0" >&2; exit 2 ;;
 esac
