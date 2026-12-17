@@ -1067,7 +1067,16 @@ The open problems behind each "partial" are in STATUS.
   saturates at 32767 in `ab_div_c` (an OCV read as 32 %): patch 0001
   carries the port's 4.4 gauge fixes adapted to those units plus the
   `vol2soc` fix; with it both kernels keep the same dsoc across
-  switches. The RTC: 4.4 applies the RK808 "November 31" calendar
+  switches. 5.10 also re-seeds the counter by its relax calibration at
+  every resume (0005 gates it as 4.4), and its charge smoothing froze
+  the shown SOC while charging (22 % shown, counter 92 %): CHG_STS reads
+  "charge off" while charging (+270 mA; seen on 4.4 too) and the u32
+  `pwroff_vol` turned the expected-voltage math unsigned, so linek
+  divided by zero (0 on arm64); 0006 takes the direction from the
+  current as 4.4. **Never read `/sys/kernel/debug/regmap/*/registers`
+  wholesale:** the MMIO "dummy-*" regmaps (cpu-boost, the PMU at
+  ff000000) hung the SoC at once (2026-12-17, power cycle); read the
+  PMIC's `0-0020` only. The RTC: 4.4 applies the RK808 "November 31" calendar
   transitions on every PMIC, 5.10 and mainline only on RK808/RK818, so
   the date moved ±10 days at each switch; patch 0004 makes 5.10 do as
   4.4. The codec: the jack control is `Headphones Jack` (4.4: `Headphone

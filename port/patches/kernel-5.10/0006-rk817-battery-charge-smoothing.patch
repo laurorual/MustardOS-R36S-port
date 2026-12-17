@@ -1,0 +1,60 @@
+From: muOS R35S port
+Subject: [PATCH] rk817 battery: charge smoothing direction and signed math
+
+On the R35S CHG_STS reads "charge off" while the battery charges, and
+pwroff_vol (u32) turned the expected-voltage products unsigned: the
+charging linek came out 0 and the displayed SOC froze while charging.
+
+--- a/drivers/power/supply/rk817_battery.c
++++ b/drivers/power/supply/rk817_battery.c
+@@ -1440,13 +1440,21 @@
+ 	int status;
+ 	int linek;
+ 
++	/* muOS R35S port: pwroff_vol is u32, so the signed products below
++	 * became unsigned: while charging (voltage_avg above the OCV) the
++	 * expected voltage read ~1.3 V * 1000, expected_rsoc 100 %, and the
++	 * discharge linek divided by zero (0 on arm64): the displayed SOC
++	 * froze while the counter charged (R35S, 22 % shown vs 92 %). */
++	long pwroff = battery->pdata->pwroff_vol;
++	int den;
++
+ 	current_avg = rk817_bat_get_avg_current(battery);
+ 	soc2vol = rk817_bat_soc2vol(battery, battery->rsoc);
+-	expected_voltage = battery->pdata->pwroff_vol +
+-		soc2vol * (soc2vol - battery->voltage_avg) / battery->pdata->pwroff_vol;
++	expected_voltage = pwroff +
++		(long)soc2vol * (soc2vol - battery->voltage_avg) / pwroff;
+ 
+-	expected_res2voltage = battery->pdata->pwroff_vol +
+-		(soc2vol * abs(current_avg) * battery->bat_res) / battery->pdata->pwroff_vol / 1000;
++	expected_res2voltage = pwroff +
++		((long)soc2vol * abs(current_avg) * battery->bat_res) / pwroff / 1000;
+ 
+ 	DBG("expected_voltage: %ld, expected_res2voltage: %ld\n",
+ 	    expected_voltage, expected_res2voltage);
+@@ -1462,14 +1470,21 @@
+ 	    expected_voltage, battery->rsoc, expected_rsoc, battery->delta_rsoc);
+ 
+ 	status = rk817_bat_get_charge_status(battery);
+-	if ((status == CHRG_OFF) || ((status == CC_OR_CV_CHRG) && (current_avg < 0)) ||
++	/* muOS R35S port: CHG_STS reads "charge off" on the R35S while the
++	 * battery charges (+270 mA, 5.10): take the direction from the
++	 * current as 4.4 does; "off" counts only without a charging current. */
++	if (((status == CHRG_OFF) && (current_avg <= 0)) ||
++	    ((status != CHARGE_FINISH) && (current_avg < 0)) ||
+ 	    ((status == CHARGE_FINISH) && (current_avg < FINISH_CURR_THRESD))) {
+ 		/* When the discharge current is less than 30A and the charging IC reports a
+ 		 * full charge status, the system will determine that the current operation is
+ 		 *in discharge mode.
+ 		 */
+-		linek = -(MAX_PERCENTAGE - battery->rsoc + battery->dsoc) * 1000;
+-		linek /= (MAX_PERCENTAGE - battery->delta_rsoc);
++		den = MAX_PERCENTAGE - battery->delta_rsoc;
++		if (den <= 0)
++			linek = -1000;
++		else
++			linek = -(MAX_PERCENTAGE - battery->rsoc + battery->dsoc) * 1000 / den;
+ 	} else {
+ 		linek = MAX_PERCENTAGE * 1000 / (MAX_PERCENTAGE - battery->rsoc + battery->dsoc);
+ 	}

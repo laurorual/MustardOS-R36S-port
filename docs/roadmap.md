@@ -82,8 +82,13 @@ Done (2026-11-29, 2026-12-16):
 Left:
 5. Delivery (decision 79): 5.10 the default kernel once its T3 is OK,
    4.4 an option. The 5.10 Image on p1, its modules, libmali g29p1 and
-   the Vulkan loader in the image (p2 is nearly full: what of the 4.4
-   stack moves to an optional p3 pack), a setting that boots 4.4
+   the Vulkan loader in the image. p2 budget (m22k: 1 GiB, 84 MB free):
+   4.4-only today are libmali r13p0 (39 MB), its armhf twin (29 MB) and
+   the 4.4 modules (33 MB) = ~100 MB, which move to an optional p3 "4.4
+   pack"; 5.10 brings libmali g29p1 (60 MB), modules (15 MB), an armhf
+   g-series libmali for the 32-bit cores (to find in libmali-next) and
+   the loader; the PPSSPP builds become their Vulkan builds (GLES too)
+   in place, a setting that boots 4.4
    instead, the update path's kernel trial with fallback, `muos-ppsspp` picking Vulkan on 5.10 (the level-bar
    layer manifest as an implicit layer); every model's
    DTB checked on 5.10 at DTB level (decision 78).
