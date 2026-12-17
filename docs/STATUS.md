@@ -145,7 +145,12 @@ Round 20 (m19d, 2026-12-17): 1 (PSP quick quit), 2 (Cave Story stays
 deleted), 3 (games from the packs: first start a little slower than
 estimated, acceptable), 4 (Núcleos) OK; 5 (battery cycle) in progress:
 the logger runs (Device and bench); `t2-discharge.sh report` when the
-user says the charge reached 100 %.
+user says the charge reached 100 %. The discharge ended at 10% shown:
+the 5.10 kernel's own cut-off at 3.3 V under the Flycast load (user: no
+button pressed); fixed for m19e by a voltage guard in muos-lowbattery
+and the "battery empty" splash on a kernel cut-off (hardware-findings
+"5.10 cut-off"; deployed by hand on the bench, T1 PASS). Next T3: the
+splash at the end of a discharge.
 
 ## Last milestone: M22 — rg351v clones, v1.2.0 (published 2026-12-02)
 

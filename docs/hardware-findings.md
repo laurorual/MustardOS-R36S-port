@@ -799,6 +799,17 @@ The open problems behind each "partial" are in STATUS.
   the ~10–18% left at a game's cut-off (OCV ≈ 3.50 V at 730 mA) is not
   reachable at that load: the CTR run hit 3% at 3352 mV loaded, falling
   ~5 mV/min, ~1%/min. Cutting at 1% instead of 3% gains ~2–3 min.
+- **5.10 cut-off (M19, round 20 cycle, 2026-12-17):** the 5.10 BSP gauge
+  (`rk817_battery.c`) has no zero algorithm, only the linek smoothing;
+  its `rk817_bat_lowpwr_check()` calls `orderly_poweroff()` after 1 min
+  of `voltage_avg` below `power_off_thresd` (3300) or at once ≤ 3250. In
+  Flycast at ~0.8–1 A the shown % fell 1%/min and the kernel powered off
+  at **10% shown** (3256 mV at 1012 mA; 13% at 3326, 10% at 3305): a
+  clean stop, but no warning beyond the 25% overlay and no "battery
+  empty" splash. Since m19e `muos-lowbattery` also powers off cleanly
+  (splash, LED) after three checks below 3300 mV while discharging,
+  whatever the %, and `muos-rc stop` shows the splash when a stop finds
+  the battery discharging below 3330 mV (the kernel's own cut-off).
 - **Rumble (M4e):** the R35S has no motor (user, 2026-11-17); some R36S
   do, and every R36S-family DT (dArkOSen, ROCKNIX) declares the joypad's
   PWM anyway. FF_RUMBLE through the gamepad's evdev node reaches the PWM

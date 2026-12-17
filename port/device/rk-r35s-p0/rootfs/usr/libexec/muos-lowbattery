@@ -21,12 +21,21 @@
 # M22: the centre LED as upstream's device led/low: muos-led low while the
 # low battery warning is up (cleared by charging), muos-led normal
 # otherwise; colours per model and the user's choices are muos-led's.
+# M19 (5.10, round 20 battery cycle): the 5.10 BSP gauge has no zero
+# algorithm, so under a game load (~0.8-1 A) the loaded voltage reaches
+# the kernel's own cut-off (power_off_thresd 3300 mV: orderly_poweroff
+# after 1 min below it, at once at <= 3250) with 9-10% still shown. A
+# voltage guard independent of the %: discharging and below CUTOFF mV
+# (default 3300, the kernel's) on three checks in a row (20-30 s, the
+# kernel waits 60 s), the same clean "battery empty"
+# poweroff, ahead of the kernel's.
 run=${MUOS_RUN_DIR:-/run/muos}
 bat=${MUOS_BATTERY_SYSFS:-/sys/class/power_supply/battery}
 cfgdir=${MUOS_CONFIG_DIR:-/opt/muos/config}
 cap=$run/battery/capacity chg=$run/battery/charging ovl=$run/overlay.battery
 critical=${MUOS_BATTERY_CRITICAL:-1} interval=${MUOS_BATTERY_INTERVAL:-10}
 volt=${MUOS_BATTERY_VOLTAGE:-3550} res=${MUOS_BATTERY_RES_MOHM:-200}
+cutoff=${MUOS_BATTERY_CUTOFF:-3300}
 bat_mv() { v=$(cat "$bat/voltage_now" 2>/dev/null); echo $(( ${v:-0} / 1000 )); }
 # Open-circuit estimate: the discharge current (current_now < 0) times res.
 ocv_mv() {
@@ -51,10 +60,17 @@ led() { # 0 normal, 1 low: muos-led on a change only
 }
 led 0
 until [ -f "$cap" ] && [ -f "$chg" ]; do sleep 2; done
-low=0 ignored=
+low=0 ignored= vlow=0
 while :; do
     c=$(cat "$cap" 2>/dev/null); g=$(cat "$chg" 2>/dev/null)
     case "$c:$g" in *[!0-9:]*|:*|*:) sleep "$interval"; continue ;; esac
+    mv=$(bat_mv)
+    if [ "$g" -eq 0 ] && [ "$mv" -gt 0 ] && [ "$mv" -lt "$cutoff" ]; then
+        vlow=$((vlow + 1))
+        [ "$vlow" -lt 3 ] || { led 1; say "cut-off voltage ($c%, $mv mV < $cutoff): power off"; empty; exit 0; }
+    else
+        vlow=0
+    fi
     if [ "$g" -ne 0 ] || [ "$c" -gt "$(cfg settings/power/low_battery 25)" ]; then
         [ ! -e "$ovl" ] || { rm -f "$ovl"; say "battery ok ($c%, charging=$g)"; }
         low=0 ignored=; led 0

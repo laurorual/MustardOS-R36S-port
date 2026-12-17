@@ -4,6 +4,7 @@
 # Cases (M4d): the cut-off at CRITICAL % judged on the current-corrected
 # voltage (V + I x 200 mOhm < 3550 mV), the warning overlay, charging.
 # M22: the centre LED (a fake value file): 1 (red) with the warning, else 0.
+# M19: the cut-off voltage guard (any %, discharging, < 3300 mV).
 set -u
 repo=$(cd "$(dirname "$0")/../.." && pwd)
 lb=$repo/port/device/rk-r35s-p0/rootfs/usr/libexec/muos-lowbattery
@@ -36,4 +37,8 @@ case_ '2%: warning only'                                  2 0 3360 -700 warn
 case_ '24%: warning only'                                24 0 3600 -400 warn
 case_ 'charging at 1%'                                    1 1 3700 1200 none
 case_ 'no current reading: plain voltage'                 1 0 3400 0 off
+case_ '5.10 cut-off: 10% shown, 3256 mV at 1 A'           10 0 3256 -1012 off
+case_ '5.10 cut-off before the warning: 30%, 3290 mV'    30 0 3290 -900 off
+case_ 'game load at ~12%: 3305 mV'                       12 0 3305 -833 warn
+case_ 'charging, low reading: 3290 mV'                   10 1 3290 800 none
 [ "$ok" = 1 ] && echo PASS || { echo FAIL; exit 1; }

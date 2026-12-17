@@ -25,6 +25,14 @@ case "$action" in
            # image's danger/cpu_max on p2; the user's value from p3 later).
            /usr/libexec/muos-governor cap 2>/dev/null || : ;;
     stop) list=$(ls -r /etc/init.d/S??* 2>/dev/null)
+          # M19: the kernel's own cut-off (rk817 orderly_poweroff below
+          # 3300 mV) also gets the "battery empty" splash: discharging
+          # below 3330 mV at a stop means an empty battery.
+          b=/sys/class/power_supply/battery
+          if [ "$(cat $b/status 2>/dev/null)" = Discharging ] &&
+             [ "$(( $(cat $b/voltage_now 2>/dev/null || echo 9999000) / 1000 ))" -lt 3330 ]; then
+              : > /run/muos/battery-empty
+          fi
           /usr/libexec/muos-rumble-setup event shutdown 2>/dev/null || : ;; # M4e
     *) echo 'Usage: muos-rc start|stop' >&2; exit 2 ;;
 esac
@@ -45,6 +53,10 @@ for script in $list; do
     rc=$?
     printf '%s %s %s rc=%s (started %s)\n' "$(cut -d' ' -f1 /proc/uptime)" \
         "${script##*/}" "$action" "$rc" "$t0" >> "$log"
+    # The splash as soon as the UI is gone (muos-lowbattery shows it itself).
+    case "$action:${script##*/}" in
+        stop:S99*) [ ! -e /run/muos/battery-empty ] || /usr/libexec/muos-splash || : ;;
+    esac
 done
 # Low-battery poweroff (muos-lowbattery): the splash again, over whatever
 # the console printed while the services stopped.
