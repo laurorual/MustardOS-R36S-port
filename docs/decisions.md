@@ -260,5 +260,9 @@ overrides an earlier one where they conflict (noted inline).
     Mali blob (g29p1) by measurement; switch only if the tests show an
     advantage (M24 in the roadmap).
 
+81. (2026-12-17) Kernel 4.4 stays as a switchable option (Switch Kernel
+    task) but its support is discontinued: no new work or GPU-driver tests
+    on 4.4; all optimisation targets 5.10 (M24 tests run on 5.10 only).
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.
