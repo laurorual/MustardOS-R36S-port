@@ -541,6 +541,19 @@ Core Management with upstream's signed cores. One T3 round for all
   `muos-headphone` takes the path through OFF at its first pass and
   follows `Headphones Jack`; `t2-audio-state` checks DDAC 0x0a (PASS on
   4.4 and 5.10). Idle draw 5.10 461 vs 4.4 428 mA.
+- T3 round 16 (2026-12-16, R35S on 5.10): 1–4 and 6–8 OK (menu, buttons,
+  sound, suspend, SNES, N64, Power Stone 2 "better than before", charger
+  with the red LED). Item 3: the R35S volume was the same as the clone's;
+  the port's boosted navigate/info sounds went back to MustardOS's
+  originals (`muos-seed-share` restores them on p3; `wav-highpass.py`
+  dropped). Item 5: God of War slow in game on both backends: measured
+  CPU-bound (emulator-survey), PPSSPP 1.12.3 Vulkan built (+14 % over its
+  GLES) and made the 5.10 default; no volume bar over Vulkan: Vulkan
+  layer `VK_LAYER_MUOS_levelbar` in `muos-levelbar.so` (copy to a host
+  buffer, CPU blend, copy back before present; fbgrab shows the bar on
+  1.20.4 and 1.12.3). Gauge: on 5.10 the relax calibration re-seeded the
+  coulomb counter at every resume (39 % shown vs 55 % counted): 0005
+  gates it as 4.4 (60 min of discharge sleep, 10 near power-off).
 
 ## M13 — First Boot and the games card format (done 2026-11-28, v1.1.2)
 

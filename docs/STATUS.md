@@ -124,8 +124,8 @@ and publish script of v1.2.1 (template; Portuguese notes in
   60 MB, Vulkan loader, SDL2 and PPSSPP with Vulkan, ~80 MB) installed to
   p3 by Task Toolkit → Extras from a release asset, a Danger setting
   that boots 5.10 through the trial record (automatic fallback to 4.4)
-  and promotes it when it came up; on 5.10 the PSP runs PPSSPP 1.20.4
-  Vulkan. p2 gets only the small hooks (its ~66 MB usable can't hold
+  and promotes it when it came up; on 5.10 the PSP runs PPSSPP 1.12.3
+  Vulkan (1.20.4 Vulkan as the second core). p2 gets only the small hooks (its ~66 MB usable can't hold
   libmali + modules without squeezing later updates). Alternatives:
   ship it all on p2 (no download, p2 nearly full), or wait for M21 and
   switch everyone at once.
@@ -136,28 +136,25 @@ and publish script of v1.2.1 (template; Portuguese notes in
 
 ## T3 queue
 
-**Round 16 (M19, the 5.10 trial on the R35S; test128).** The console is
-booted in 5.10 now: a reboot or power-off goes back to 4.4 (say so and
-the agent re-arms it); suspend is fine. Do item 9 last.
+Round 16 (2026-12-16): 1–4 and 6–8 OK; item 5 (PSP slow, no volume bar
+over Vulkan) and the sounds handled in M19 (milestones.md M19).
 
-1. Main menu: colours, brightness steps (Fn + Vol), no flicker or haze.
-2. Menu Principal → Informações → Teste de botões: every button, both
-   sticks, Vol +/−, the Power key shown.
-3. Speaker sound (menu sounds; then in a game); Vol +/− change it.
-4. Power key short press: suspends; again: image and sound come back
-   (menu and in a game).
-5. Menu Principal → Conteúdo → PSP → God of War - Chains of Olympus:
-   runs on PPSSPP 1.20.4 **Vulkan**; the counter at the top right reads
-   ~30/60 (~100 %); picture correct (sky, effects, no corruption) into
-   the first fight; Fn → pause menu works; Fn + Start quits to the menu.
-6. Conteúdo → SNES → Donkey Kong Country and Conteúdo → N64 → Super Mario
-   64: smooth, with sound; quit back to the menu.
-7. Conteúdo → DC → Power Stone 2: starts (intro, a fight), report the
-   smoothness.
-8. Charger plugged in with the console on: the battery icon shows
-   charging; the centre LED (no 5.10 charge-LED patch yet: report what it
-   does); unplug: back to battery.
-9. Menu Principal → Desligar: powers off cleanly; the next power-on is
+**Round 17 (M19, the 5.10 trial on the R35S; test128).** The console is
+on 5.10 now: a reboot or power-off goes back to 4.4 (tell the agent to
+re-arm it). On 5.10 the PSP default core is PPSSPP 1.12.3 with Vulkan.
+
+1. Menu Principal → Conteúdo → PSP → God of War - Chains of Olympus
+   (default core): starts, picture correct; New Game or a save; Vol +/−
+   show the volume bar over the game; the beach fight feels at least as
+   smooth as in round 16. R3 saves a state, L3 loads it; Fn + Start
+   quits to the menu.
+2. Same game, a short play, then Fn → PPSSPP's pause menu → back to the
+   game: no black screen or corruption.
+3. Battery on 5.10 (charger unplugged, battery above ~40 %): note the %,
+   use the menu or a game ~15 min, then suspend (Power) for ~10 min and
+   wake: the % keeps going down smoothly (no jump up of several points
+   at wake, as in round 16).
+4. Menu Principal → Desligar: powers off cleanly; the next power-on is
    4.4 (normal).
 
 ## Last milestone: M22 — rg351v clones, v1.2.0 (published 2026-12-02)
@@ -169,10 +166,10 @@ onto m22k when it is back on SSH (it runs m22i + hand-deployed LED files
 ## Current milestone: M19 (P2): DavOS-5.10 with Vulkan (decision 77)
 
 Plan and progress: roadmap.md "M19" (items 1–4 done to T2; 5 waits for
-the decision above; 6 open; 7 = T3 round 16). Commits e024304, 236eeba,
-0325288 and the docs commit. Test data: `build/logs/m19`, `build/m19/out`
+the decision above; 6 open; 7 = T3 round 17). Commits e024304, 236eeba,
+0325288, 9ca246f, d40f7dc and the round 16 fixes. Test data: `build/logs/m19`, `build/m19/out`
 (kernel), `build/m19/libmali-next`, `build/m19/vulkan`, `build/m19/sdl2-vk`,
-`build/m8/ppsspp-vk`. Next without the decision: item 6 (idle +33 mA,
+`build/m8/ppsspp-vk`, `build/m8/ppsspp-2021-vk`. Next without the decision: item 6 (idle +33 mA,
 charger/gauge over a charge, Flycast/N64/NDS on Vulkan), then the image
 side of item 5 that every option needs (SDL2 with Vulkan in the image,
 `muos-ppsspp` picking the backend per kernel, the 5.10 model DTB check).

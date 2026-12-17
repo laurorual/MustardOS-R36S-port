@@ -26,6 +26,8 @@ name=ppsspp cfg=/userdata/MUOS/port
 emu=/opt/muos/share/emulator/$name
 # T2 hook (t2-psp-fps.sh T2_PSP_EMU): another PPSSPPSDL build to compare
 [ -s /run/muos/ppsspp-emu ] && emu=$(cat /run/muos/ppsspp-emu)
+# M19: per version (/run/muos/ppsspp-2021-emu: the 2021 core's build)
+[ -s "/run/muos/$name-emu" ] && emu=$(cat "/run/muos/$name-emu")
 sys=$cfg/ppsspp/PSP/SYSTEM
 rom=${1:?rom}
 # M17: Applications -> PPSSPP (upstream's app): "--ui" opens PPSSPP's own

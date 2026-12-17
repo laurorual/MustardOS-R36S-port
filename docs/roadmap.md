@@ -71,15 +71,20 @@ Done (2026-11-29, 2026-12-16):
    gauge and RTC consistent across kernel switches.
 3. libmali g29p1 (GLES + GBM + Vulkan 1.3, Arm EULA allows
    redistribution), Khronos loader 1.3.262, SDL2 with Vulkan, PPSSPP
-   1.20.4 Vulkan (`build-ppsspp-sa.sh build vk`).
+   1.20.4 and 1.12.3 Vulkan (`build-ppsspp-sa.sh build vk|2021vk`);
+   the volume bar over Vulkan by a Vulkan layer in `muos-levelbar.so`
+   (`VK_LAYER_MUOS_levelbar`); the 5.10 gauge's relax calibration
+   gated as 4.4 (0005).
 4. Measurements (emulator-survey "Kernel 5.10"): GLES equal on both
-   kernels; PSP God of War Vulkan ~100 % vs GLES ~80 %; idle +8 %.
+   kernels; PSP God of War title Vulkan ~100 % vs GLES ~80 %, in a heavy
+   fight CPU-bound (Vulkan +10–15 %); idle +8 %.
 
 Left:
 5. Delivery beside 4.4 (decision pending in STATUS): the 5.10 Image on
    p1, its modules, libmali g29p1 and the Vulkan loader where the p2
    budget allows, a setting that switches the boot record with the
-   trial fallback, `muos-ppsspp` picking Vulkan on 5.10; every model's
+   trial fallback, `muos-ppsspp` picking Vulkan on 5.10 (the level-bar
+   layer manifest as an implicit layer); every model's
    DTB checked on 5.10 at DTB level (decision 78).
 6. 5.10-only items: the idle +33 mA (schedutil at 1296 MHz, system
    time), the charger and gauge over a full charge, muhotkey on

@@ -179,6 +179,16 @@ PPSSPP's own speed counter (`t2-psp-fps.sh`, fbgrab screenshots):
 
 So the kernel and the newer GLES driver change nothing; **Vulkan is the
 gain** (full speed where GLES runs at ~80 %; SoC 84–86 °C either way).
+In game (T3 round 16: the user's state in a heavy fight, presented
+frames/s by KMS page flips; GoW runs at 30): 4.4 GLES 8.9, 5.10 GLES 9.0,
+5.10 Vulkan 10.3 on PPSSPP 1.20.4: CPU-bound on both kernels, Vulkan
++10–15 %. PPSSPP 1.12.3 (the default core, ~17 % faster CPU in M8) with
+Vulkan (`build-ppsspp-sa.sh build 2021vk`, patch 012: a
+`SDL_WINDOW_VULKAN` window as 1.20 makes, else SDL's KMSDRM takes the
+display for GBM/EGL and the display surface fails) on its own state
+(beach fight, charging, 85 °C): Vulkan 13.4–13.6 (CPU mean 1150 MHz) vs
+GLES 11.8 (890 MHz) = +14 %. States of the two versions are not
+compatible, so 1.12.3 and 1.20.4 were not compared in the same scene.
 Menu idle (backlight 70, Wi-Fi on, 120 s after 10 min up): 5.10 461 mA,
 4.4 428 mA (+8 %: 5.10 spends 42 % of the time at 1296 MHz vs 7 %, and
 twice the system CPU time; to trace).

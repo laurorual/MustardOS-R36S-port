@@ -43,7 +43,7 @@ env_pw='export PIPEWIRE_RUNTIME_DIR=/run XDG_RUNTIME_DIR=/run'
 vol=$(r 'cat /opt/muos/config/settings/general/volume') capwas=$(r 'cat /opt/muos/config/danger/cpu_max')
 r "$env_pw; /opt/muos/script/device/audio.sh 10 >/dev/null 2>&1" || :
 [ -z "${T2_CAP:-}" ] || r "echo $T2_CAP > /opt/muos/config/danger/cpu_max"
-trap 'r "${trap_slot:-} cp -a /run/t2-ppsspp.ini.user $ini 2>/dev/null; rm -f /run/muos/ppsspp-state /run/muos/ppsspp-emu /run/muos/ppsspp-backend /run/muos/ppsspp-env /run/swapstat-flips /run/muos/perf-capture; echo $capwas > /opt/muos/config/danger/cpu_max; $env_pw; /opt/muos/script/device/audio.sh $vol >/dev/null 2>&1" || :' EXIT
+trap 'r "${trap_slot:-} cp -a /run/t2-ppsspp.ini.user $ini 2>/dev/null; rm -f /run/muos/ppsspp-state /run/muos/ppsspp-emu /run/muos/ppsspp-2021-emu /run/muos/ppsspp-backend /run/muos/ppsspp-env /run/swapstat-flips /run/muos/perf-capture; echo $capwas > /opt/muos/config/danger/cpu_max; $env_pw; /opt/muos/script/device/audio.sh $vol >/dev/null 2>&1" || :' EXIT
 for kv in "$@"; do printf 's|^%s = .*|%s = %s|\n' "${kv%%=*}" "${kv%%=*}" "${kv#*=}"; done |
     r "cat > /run/t2-ppsspp.sed; cp -a $ini /run/t2-ppsspp.ini.user; sed -i -f /run/t2-ppsspp.sed $ini"
 stick=/userdata/MUOS/port/ppsspp; [ "${T2_PSP_CORE:-ext-ppsspp-2021}" = ext-ppsspp ] || stick=/userdata/MUOS/port/ppsspp-2021/ppsspp
@@ -54,7 +54,7 @@ if [ -n "${T2_PSP_BYKEY:-}" ]; then
 elif [ -n "$state" ]; then
     r "printf '%s\n' '$state' > /run/muos/ppsspp-state"
 fi
-r " ${T2_PSP_EMU:+echo '$T2_PSP_EMU' > /run/muos/ppsspp-emu;} ${T2_PSP_BACKEND:+echo '$T2_PSP_BACKEND' > /run/muos/ppsspp-backend;} ${T2_PSP_ENV:+cp '$T2_PSP_ENV' /run/muos/ppsspp-env;} rm -f /run/swapstat-flips; ${T2_FLIPS:+touch /run/swapstat-flips;} echo 1 > /dev/null"
+r " rm -f /run/muos/ppsspp-2021-emu; ${T2_PSP_EMU:+echo '$T2_PSP_EMU' > /run/muos/ppsspp-emu;} ${T2_PSP_BACKEND:+echo '$T2_PSP_BACKEND' > /run/muos/ppsspp-backend;} ${T2_PSP_ENV:+cp '$T2_PSP_ENV' /run/muos/ppsspp-env;} rm -f /run/swapstat-flips; ${T2_FLIPS:+touch /run/swapstat-flips;} echo 1 > /dev/null"
 "$(dirname "$0")/t2-swapstat.sh" arm
 wait_module muxlaunch 5 || { for _ in 1 2 3; do r "/usr/libexec/muos-press b"; sleep 2; done; wait_module muxlaunch 10 || fail "not at launcher"; }
 core=${T2_PSP_CORE:-ext-ppsspp-2021}
@@ -73,7 +73,7 @@ for i in $(seq 1 $((secs / 5))); do
     r 'echo "$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq) $(cat /sys/class/thermal/thermal_zone0/temp) $(cat /sys/class/devfreq/dmc/cur_freq) $(cat /sys/class/devfreq/ff400000.gpu/cur_freq)"' >> "$logs/psp-$label.samples"
 done
 rep=$("$(dirname "$0")/t2-swapstat.sh" report $(( ${T2_PSP_BYKEY:+30} + 15 )))
-r 'cp /run/swapstat.log /run/t2-psp-swap.log; kill -TERM $(pidof PPSSPPSDL) 2>/dev/null; rm -f /run/muos/ppsspp-state /run/muos/ppsspp-emu /run/muos/ppsspp-backend /run/muos/ppsspp-env /run/swapstat-flips /run/muos/perf-capture'
+r 'cp /run/swapstat.log /run/t2-psp-swap.log; kill -TERM $(pidof PPSSPPSDL) 2>/dev/null; rm -f /run/muos/ppsspp-state /run/muos/ppsspp-emu /run/muos/ppsspp-2021-emu /run/muos/ppsspp-backend /run/muos/ppsspp-env /run/swapstat-flips /run/muos/perf-capture'
 sleep 4
 wait_module muxplore 20 || :
 for _ in 1 2 3; do [ "$(module)" = muxlaunch ] && break; r '/usr/libexec/muos-press b'; sleep 2; done

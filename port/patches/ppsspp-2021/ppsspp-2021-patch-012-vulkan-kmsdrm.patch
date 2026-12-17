@@ -1,0 +1,121 @@
+--- a/SDL/SDLMain.cpp
++++ b/SDL/SDLMain.cpp
+@@ -698,7 +698,9 @@
+ 		graphicsContext = ctx;
+ 	} else if (g_Config.iGPUBackend == (int)GPUBackend::VULKAN) {
+ 		SDLVulkanGraphicsContext *ctx = new SDLVulkanGraphicsContext();
+-		if (!ctx->Init(window, x, y, mode, &error_message)) {
++		// muOS R35S port (M19): a Vulkan window, as v1.20 (on KMSDRM SDL
++		// otherwise sets up GBM/EGL and the display is not free for Vulkan)
++		if (!ctx->Init(window, x, y, mode | SDL_WINDOW_VULKAN, &error_message)) {
+ 			printf("Vulkan init error '%s' - falling back to GL\n", error_message.c_str());
+ 			g_Config.iGPUBackend = (int)GPUBackend::OPENGL;
+ 			SetGPUBackend((GPUBackend)g_Config.iGPUBackend);
+--- a/SDL/SDLVulkanGraphicsContext.cpp
++++ b/SDL/SDLVulkanGraphicsContext.cpp
+@@ -104,6 +104,17 @@
+ 		break;
+ #endif
+ #endif
++#if defined(VK_USE_PLATFORM_DISPLAY_KHR)
++	// muOS R35S port (M19): Vulkan on SDL's KMSDRM window through
++	// VK_KHR_display, as v1.20 (the 5.10 kernel's libmali g29p1); the
++	// VulkanContext already has WINDOWSYSTEM_DISPLAY
++	case SDL_SYSWM_KMSDRM:
++		if (vulkan_->InitSurface(WINDOWSYSTEM_DISPLAY, nullptr, nullptr) != VK_SUCCESS) {
++			fprintf(stderr, "Vulkan display surface failed\n");
++			exit(1);
++		}
++		break;
++#endif
+ 	default:
+ 		fprintf(stderr, "Vulkan subsystem %d not supported\n", sys_info.subsystem);
+ 		exit(1);
+--- a/Common/GPU/Vulkan/VulkanContext.cpp
++++ b/Common/GPU/Vulkan/VulkanContext.cpp
+@@ -3,6 +3,7 @@
+ #include <cstdlib>
+ #include <cstdint>
+ #include <cstring>
++#include <vector>
+ #include <iostream>
+ 
+ #include "Common/System/Display.h"
+@@ -780,6 +781,77 @@
+ 	case WINDOWSYSTEM_DISPLAY:
+ 	{
+ 		VkDisplaySurfaceCreateInfoKHR display{ VK_STRUCTURE_TYPE_DISPLAY_SURFACE_CREATE_INFO_KHR };
++		// muOS R35S port (M19): a complete VkDisplaySurfaceCreateInfoKHR, as
++		// v1.20 does (an empty one crashes libmali g29p1): the first display,
++		// its mode at the window's size (else its first mode), the first
++		// plane that is free or on that display and can show it opaque.
++		VkPhysicalDevice phys = physical_devices_[physical_device_];
++		auto getDisplays = (PFN_vkGetPhysicalDeviceDisplayPropertiesKHR)vkGetInstanceProcAddr(instance_, "vkGetPhysicalDeviceDisplayPropertiesKHR");
++		auto getPlanes = (PFN_vkGetPhysicalDeviceDisplayPlanePropertiesKHR)vkGetInstanceProcAddr(instance_, "vkGetPhysicalDeviceDisplayPlanePropertiesKHR");
++		auto getModes = (PFN_vkGetDisplayModePropertiesKHR)vkGetInstanceProcAddr(instance_, "vkGetDisplayModePropertiesKHR");
++		auto getPlaneDisplays = (PFN_vkGetDisplayPlaneSupportedDisplaysKHR)vkGetInstanceProcAddr(instance_, "vkGetDisplayPlaneSupportedDisplaysKHR");
++		auto getPlaneCaps = (PFN_vkGetDisplayPlaneCapabilitiesKHR)vkGetInstanceProcAddr(instance_, "vkGetDisplayPlaneCapabilitiesKHR");
++		if (!getDisplays || !getPlanes || !getModes || !getPlaneDisplays || !getPlaneCaps) {
++			ERROR_LOG(G3D, "DISPLAY Vulkan: VK_KHR_display functions missing");
++			return VK_ERROR_INITIALIZATION_FAILED;
++		}
++		uint32_t displayCount = 0, planeCount = 0, modeCount = 0;
++		getDisplays(phys, &displayCount, nullptr);
++		getPlanes(phys, &planeCount, nullptr);
++		if (displayCount == 0 || planeCount == 0) {
++			ERROR_LOG(G3D, "DISPLAY Vulkan: no display or plane");
++			return VK_ERROR_INITIALIZATION_FAILED;
++		}
++		std::vector<VkDisplayPropertiesKHR> displays(displayCount);
++		std::vector<VkDisplayPlanePropertiesKHR> planes(planeCount);
++		getDisplays(phys, &displayCount, displays.data());
++		getPlanes(phys, &planeCount, planes.data());
++		VkDisplayKHR myDisplay = displays[0].display;
++		getModes(phys, myDisplay, &modeCount, nullptr);
++		if (modeCount == 0) {
++			ERROR_LOG(G3D, "DISPLAY Vulkan: no display mode");
++			return VK_ERROR_INITIALIZATION_FAILED;
++		}
++		std::vector<VkDisplayModePropertiesKHR> modes(modeCount);
++		getModes(phys, myDisplay, &modeCount, modes.data());
++		const VkDisplayModePropertiesKHR *mode = &modes[0];
++		for (uint32_t i = 0; i < modeCount; i++) {
++			if ((int)modes[i].parameters.visibleRegion.width == pixel_xres &&
++			    (int)modes[i].parameters.visibleRegion.height == pixel_yres) {
++				mode = &modes[i];
++				break;
++			}
++		}
++		uint32_t plane = UINT32_MAX;
++		for (uint32_t i = 0; i < planeCount && plane == UINT32_MAX; i++) {
++			if (planes[i].currentDisplay != myDisplay && planes[i].currentDisplay != VK_NULL_HANDLE)
++				continue;
++			uint32_t n = 0;
++			getPlaneDisplays(phys, i, &n, nullptr);
++			std::vector<VkDisplayKHR> supported(n);
++			if (n)
++				getPlaneDisplays(phys, i, &n, supported.data());
++			for (uint32_t j = 0; j < n; j++) {
++				if (supported[j] != myDisplay)
++					continue;
++				VkDisplayPlaneCapabilitiesKHR caps{};
++				getPlaneCaps(phys, mode->displayMode, i, &caps);
++				if (caps.supportedAlpha & VK_DISPLAY_PLANE_ALPHA_OPAQUE_BIT_KHR)
++					plane = i;
++				break;
++			}
++		}
++		if (plane == UINT32_MAX) {
++			ERROR_LOG(G3D, "DISPLAY Vulkan: no usable plane");
++			return VK_ERROR_INITIALIZATION_FAILED;
++		}
++		display.displayMode = mode->displayMode;
++		display.imageExtent = mode->parameters.visibleRegion;
++		display.transform = VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR;
++		display.alphaMode = VK_DISPLAY_PLANE_ALPHA_OPAQUE_BIT_KHR;
++		display.globalAlpha = 1.0f;
++		display.planeIndex = plane;
++		display.planeStackIndex = planes[plane].currentStackIndex;
+ 		display.flags = 0;
+ 		retval = vkCreateDisplayPlaneSurfaceKHR(instance_, &display, nullptr, &surface_);
+ 		break;

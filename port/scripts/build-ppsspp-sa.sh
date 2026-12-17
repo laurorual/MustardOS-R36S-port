@@ -21,6 +21,9 @@
 #                              Vulkan through VK_KHR_display on SDL's
 #                              KMSDRM window (needs an SDL2 built with
 #                              Vulkan) -> build/m8/ppsspp-vk/tree
+#   build-ppsspp-sa.sh build 2021vk M19 T3 round 16: v1.12.3 (its CPU core is
+#                              faster than 1.20's on God of War) with the same
+#                              Vulkan options -> build/m8/ppsspp-2021-vk/tree
 set -euo pipefail
 export LC_ALL=C
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
@@ -41,9 +44,10 @@ row=ppsspp name=ppsspp patches=ppsspp
 xc='' xcxx='' xld='' vk=OFF
 [ "$variant" != vk ] || { name=ppsspp-vk vk=ON; }
 # 2021 code predates GCC 14's header clean-ups (strcasecmp, uint8_t)
-[ "$variant" != 2021 ] || { row=ppsspp2021 name=ppsspp-2021 patches=ppsspp-2021
+case $variant in 2021*) ;; *) false ;; esac && { row=ppsspp2021 name=ppsspp-2021 patches=ppsspp-2021
     xc='-include strings.h' xcxx='-include cstdint -include strings.h'
     xld=-no-pie; } # its bundled FFmpeg .a files are not PIC (dArkOS rebuilds them)
+[ "$variant" != 2021vk ] || { name=ppsspp-2021-vk vk=ON; }
 work=$repo/build/phase4 area=$repo/build/m8/$name
 tree=$area/tree dest=opt/muos/share/emulator/$name
 mkdir -p "$area/logs"
