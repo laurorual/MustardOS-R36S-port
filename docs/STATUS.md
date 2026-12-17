@@ -13,8 +13,8 @@ in [archive/](archive/milestones-m1-m7.md)); hardware facts:
 Phase 5 (own-card firmware). M1–M22 done; **v1.2.1 published**
 2026-12-02 (Scrappy, threaded core run, audio fixes; round 15 T3 clean;
 the R35S's public card updated online from v1.2.0 and verified over SSH).
-**m19c is the recovery image** since 2026-12-17 (round 19 clean; v1.2.1
-is a public build: no developer SSH, so it is not a recovery image).
+**m19d is the recovery image** since 2026-12-17 (round 20 items 1–4
+OK; the public v1.2.1 is on GitHub only).
 Current milestone: **M19 (P2)**: DavOS-5.10 with Vulkan (decision 77).
 
 ## Device and bench
@@ -57,13 +57,12 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m19d.img.zst` (raw `b1f29528…`, p2 `025f313c…`; `build/m3a/test128-m19d.p2.img`) | m19c + round 19 fixes: PSP quick quit, no states on quit (decision 85), Cave Story entry once per card, cores and emulators in gzip squashfs packs (decision 86: p2 336 MB free) | **on the R35S** (trial-root T2: NES, PSP quit 0.9 s, Hoopervania, Flycast, sleep 2/2; on p2: 4.4 NES and PSP); T3 round 20 pending |
-| **`dist/firmware/test128-m19c.img.zst`** (raw `659d26ce…`, p2 `d5e8010b…`; `build/m3a/test128-m19c.p2.img`) | m19b + round 18 fixes: PSP save on quit/auto-load, menu governor interactive (decision 83), arm32 libmali g24p0 (`mali32.sqfs`), "->" in Switch Kernel, root password on developer images | **recovery since 2026-12-17** (round 19 clean; m22k and m19b retired); the R35S's p2-previous |
-| `dist/firmware/MustardOS-R36S-port-v1.2.1.img.zst` (public build; raw `dff02fba…`, p2 `e870f121…`) | v1.2.0 + the v1.2.1 items below | round 15 T3 clean; **published** (the .img.xz, p2 update assets and source zips are on GitHub only) |
+| `dist/firmware/test128-m19d.img.zst` (raw `b1f29528…`, p2 `025f313c…`; `build/m3a/test128-m19d.p2.img`) | m19c + round 19 fixes: PSP quick quit, no states on quit (decision 85), Cave Story entry once per card, cores and emulators in gzip squashfs packs (decision 86: p2 336 MB free) | **recovery since 2026-12-17**, on the R35S (trial-root T2: NES, PSP quit 0.9 s, Hoopervania, Flycast, sleep 2/2; on p2: 4.4 NES and PSP); round 20 items 1–4 OK |
+| **`dist/firmware/test128-m19c.img.zst`** (raw `659d26ce…`, p2 `d5e8010b…`; `build/m3a/test128-m19c.p2.img`) | m19b + round 18 fixes: PSP save on quit/auto-load, menu governor interactive (decision 83), arm32 libmali g24p0 (`mali32.sqfs`), "->" in Switch Kernel, root password on developer images | round 19 clean (recovery until m19d); the R35S's p2-previous |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.2.1 public | on GitHub (v1.2.1 = latest, 2026-12-02, 8 assets checked); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 4/5 (M2, v1.2.1, m19c, m19d; m22k and m19b retired 2026-12-17). `build/release`: notes
+`storage-retention.json`: 3/5 (M2, m19c, m19d; m22k, m19b and the local v1.2.1 image retired 2026-12-17). `build/release`: notes
 and publish script of v1.2.1 (template; Portuguese notes in
 `docs/releases/`).
 
@@ -142,23 +141,11 @@ Round 19 (m19c, 2026-12-17): 1, 3, 4, 5 OK; 2 (PSP quit too slow with
 the state) and Cave Story coming back after deletion: fixed in m19d
 (milestones.md M19), with p2 space (decision 86).
 
-Round 20 (m19d, ready 2026-12-17; the R35S on 5.10, menu in pt-BR):
-1. Explorar Conteúdo → PSP → God of War: Fn+Start goes back to the
-   menu in ~1–2 s, like the other emulators (no long dark screen). Open
-   the game again: it starts from the title (no auto-load). L3/R3 (or
-   Fn → PPSSPP's menu) still save and load states by hand.
-2. Explorar Conteúdo → CAVESTORY → "Cave Story" → delete it (the
-   content options, as you did before), restart the console: it stays
-   deleted.
-3. Games from several systems (e.g. NES, SNES, PSX, N64, DC, NDS, PSP,
-   Ports → Hoopervania): each starts and quits normally; the first start
-   of each may take a fraction of a second longer (cores and emulators
-   are now read from compressed packs).
-4. Configuração → Núcleos (Core Management): the list opens and the
-   bundled cores show as installed, as before.
-5. Battery (no action needed beyond normal use): use it on battery until
-   ~15–20 %, then charge to 100 % with the console on or asleep, then
-   tell me; a logger records the whole cycle every minute.
+Round 20 (m19d, 2026-12-17): 1 (PSP quick quit), 2 (Cave Story stays
+deleted), 3 (games from the packs: first start a little slower than
+estimated, acceptable), 4 (Núcleos) OK; 5 (battery cycle) in progress:
+the logger runs (Device and bench); `t2-discharge.sh report` when the
+user says the charge reached 100 %.
 
 ## Last milestone: M22 — rg351v clones, v1.2.0 (published 2026-12-02)
 
@@ -174,6 +161,6 @@ default since m19a; 6: the idle +33 mA fixed by the menu governor
 7 = T3 rounds 17 and 18 done). M24 round 1 (Panfrost) done: libmali
 stays (decision 84). Test data: `build/logs/m19`, `build/logs/m24`,
 `build/m19/out` (kernel), `build/m24/{out,mesa,glmark2}`. Round 19 fixes in m19d (p2
-space solved, decision 86). Next: T3 round 20 on m19d (T3 queue), the
-rest of item 6 (charger/gauge over the logged cycle now running,
+space solved, decision 86). Next: the battery cycle report (round 20
+item 5), the rest of item 6 (charger/gauge over the logged cycle now running,
 muhotkey on `rk805 pwrkey`, Flycast/N64/NDS on Vulkan), then M21.

@@ -606,6 +606,9 @@ Core Management with upstream's signed cores. One T3 round for all
     `t2-discharge.sh log-start` now runs on 5.10 (its gauge columns read
     5.10's "rsoc: N" lines; the logger's sleeps no longer hold its lock)
     for a full discharge-charge cycle.
+- T3 round 20 (2026-12-17, m19d): 1–4 OK (first starts from the packs a
+  little slower than estimated, acceptable); m19d promoted to recovery,
+  the local v1.2.1 image retired (on GitHub); 5 (battery cycle) running.
 
 ## M13 — First Boot and the games card format (done 2026-11-28, v1.1.2)
 
