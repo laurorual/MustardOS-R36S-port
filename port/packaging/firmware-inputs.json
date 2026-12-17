@@ -5272,7 +5272,7 @@
    "path": "/opt/muos/frontend/lib/libmuxcom.so",
    "type": "file",
    "mode": "755",
-   "sha256": "7bac67fd1316350788f116d42abed0dbf2e826dfad0d32d17fb93115a6e524d0",
+   "sha256": "ee6f9aed4148946030daa928a33c80f3143bfdf0ac62c2e0bdabdbbb8626ceb1",
    "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/lib/libmuxcom.so"
   },
   {
@@ -20617,11 +20617,11 @@
    "origin": "build/m19/stage/usr/lib/libmali-bifrost-g31-g29p1.so"
   },
   {
-   "path": "/usr/lib32/libmali-bifrost-g31-g29p1-gles.so",
+   "path": "/usr/lib32/libmali-bifrost-g31-g24p0-gbm.so",
    "type": "file",
    "mode": "755",
-   "sha256": "fa1446933d78dea600effdd8bc9a7ad30767ab41d323a15c74541a691a4193c5",
-   "origin": "build/m19/stage/usr/lib32/libmali-bifrost-g31-g29p1-gles.so"
+   "sha256": "b49886c16f0bf624f270e22e03031dc334878a2b902d1de6bbbb474701d35fe0",
+   "origin": "build/m19/stage/usr/lib32/libmali-bifrost-g31-g24p0-gbm.so"
   }
  ],
  "remove": [
@@ -20637,6 +20637,7 @@
   "/usr/lib/spa-0.2/ffmpeg",
   "/usr/sbin/usb_modeswitch_dispatcher",
   "/var/lib/usb_modeswitch",
-  "/usr/share/vulkan/registry"
+  "/usr/share/vulkan/registry",
+  "/usr/lib32/libmali-bifrost-g31-g29p1-gles.so"
  ]
 }

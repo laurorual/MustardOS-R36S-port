@@ -44,6 +44,20 @@ set_governor() {
 }
 # (a colour shader's GPU floor, muos-shader-floor, ends with the content)
 default_governor() { rm -f /run/muos/shader.gpufloor /run/muos/shader.seq; set_governor "$(cat /opt/muos/device/config/cpu/default 2>/dev/null || echo schedutil)"; }
+# M19 (decision 83): the menu's own governor, set whenever the menu comes
+# back: interactive on the 5.10 kernel (schedutil ramps on the menu's
+# pollers: ~38 mA more in the idle menu, hardware-findings "Menu idle on
+# 5.10"), the device default on 4.4. Content without a governor of its own
+# keeps the device default (default_governor). /run/muos/menu-governor
+# tells the frontend's turbo restore (frontend patch 0018); muhotkey's
+# idle governor restores what was running.
+menu_governor() {
+    rm -f /run/muos/shader.gpufloor /run/muos/shader.seq
+    g=$(cat /opt/muos/device/config/cpu/default 2>/dev/null || echo schedutil)
+    [ "$(cat /run/muos/kernel-stack 2>/dev/null)" != k510 ] || g=interactive
+    printf '%s\n' "$g" > /run/muos/menu-governor
+    set_governor "$g"
+}
 
 # Per-launch request files the frontend writes for launch.sh (governor,
 # controller, filter, ...). Upstream consumes them; left behind, the next
@@ -194,7 +208,7 @@ launch_app() {
     audio_check
     # an app may queue a task screen (PortMaster's first start installs it)
     [ "$(head -n 1 "$act" 2>/dev/null)" = task ] || echo appmenu > "$act"
-    default_governor
+    menu_governor
     sync
 }
 launch_content() {
@@ -298,7 +312,7 @@ launch_content() {
         rc=$?
         say "$ext exit rc=$rc"
         TRACK_EXIT=$rc "$track" "$name" "$core" "$content" stop >> /opt/muos/log/frontend.log 2>&1 || :
-        default_governor
+        menu_governor
         sync
         return 0
     fi
@@ -381,7 +395,7 @@ launch_content() {
     rc=$?
     say "muxretro exit rc=$rc"
     TRACK_EXIT=$rc "$track" "$name" "$core" "$content" stop >> /opt/muos/log/frontend.log 2>&1 || :
-    default_governor
+    menu_governor
     sync
 }
 
@@ -400,7 +414,7 @@ if [ -f /userdata/MUOS/update/pending ] && /usr/libexec/muos-root-trial status 2
     printf '%s\n%s\n' /usr/libexec/muos-update-finish.sh 'Finishing Firmware Update' > "$run/task_autorun"
     echo task > "$act"; say "update pending on the trial root: progress screen"
 fi
-default_governor
+menu_governor
 # M9 (decision 28): the Undervolt row shows the booted DTB; an undervolt
 # trial boot that keeps the menu up for 20 s becomes main (a grandchild,
 # so quit's wait doesn't wait for it).

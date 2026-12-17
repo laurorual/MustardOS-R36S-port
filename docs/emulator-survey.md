@@ -7,7 +7,8 @@ bench measurement before it replaces anything (AGENTS.md "Heavy
 systems": performance first, dArkOSen the first reference). Since
 decision 54 the standalones here are P3 (roadmap.md M21+, after P1
 parity and the P2 kernel measurement); the "Kernel 5.10" section feeds
-P2 (M19).
+P2 (M19). Decision 82 (2026-12-17): nothing new from this list for now;
+DavOS's coming R36S emulators are ported first when released.
 
 Sources: arkos4clone's tree and release notes (2026-11-28), the local references (`refs/darkosen` launchers in
 `usr/local/bin`; ROCKNIX `packages/virtual/emulators/package.mk` on

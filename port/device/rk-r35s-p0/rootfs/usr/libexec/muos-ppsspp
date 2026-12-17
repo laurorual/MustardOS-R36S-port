@@ -22,7 +22,8 @@
 # retro.txt, the one dArkOSen's controls.ini expects: Cross = B, Circle =
 # A, Square = Y, Triangle = X). Fn = PPSSPP's pause menu (save/load state,
 # settings, exit); Fn+Start quits (muos-standalone-quit, as dArkOSen's
-# killer_daemon); L3/R3 load/save state (dArkOSen).
+# killer_daemon) after saving a state that the next start loads (M19);
+# L3/R3 load/save state (dArkOSen).
 # Sleep: muos-suspend stops and continues the process.
 set -u
 name=ppsspp cfg=/userdata/MUOS/port
@@ -60,6 +61,12 @@ sed -i "/^GraphicsBackend =/c\\GraphicsBackend = $backend" "$sys/ppsspp.ini"
 # before (the user can still pick non-buffered in PPSSPP's menu).
 if [ "$name" = ppsspp-2021 ] && [ ! -e "$sys/.muos-buffered" ]; then
     sed -i '/^RenderingMode =/c\RenderingMode = 1' "$sys/ppsspp.ini" && : > "$sys/.muos-buffered"
+fi
+# M19 (round 18 T3 4): resume where Fn+Start left (muos-standalone-quit
+# saves a state first): AutoLoadSaveState 2 = the newest state of the
+# game. Once (a later choice in PPSSPP's menu stays).
+if [ ! -e "$sys/.muos-autoload" ]; then
+    sed -i '/^AutoLoadSaveState =/c\AutoLoadSaveState = 2' "$sys/ppsspp.ini" && : > "$sys/.muos-autoload"
 fi
 map=/userdata/MUOS/port/gamecontrollerdb/retro.txt
 [ -s "$map" ] || map=/opt/muos/share/info/gamecontrollerdb/retro.txt

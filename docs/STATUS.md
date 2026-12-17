@@ -21,8 +21,9 @@ Current milestone: **M19 (P2)**: DavOS-5.10 with Vulkan (decision 77).
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m19b** (p2
-  `539e7df3…`, written 2026-12-17; m19a in `MUOS/trial/p2-previous.img`): main = 5.10 `Image-81ec4dd51147`,
+  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m19c** (p2
+  `d5e8010b…`, written 2026-12-17; m19b with hand-deployed round-18 fixes
+  in `MUOS/trial/p2-previous.img`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
   and the M24 Panfrost trial (`Image-dc67460efdac`,
   `panel0-00d29e54b11f.dtb`); previous = 4.4 `Image-c00fe5926868`.
@@ -33,7 +34,8 @@ Current milestone: **M19 (P2)**: DavOS-5.10 with Vulkan (decision 77).
   `50-t2-headphone.sh`, `52-pf-mesa.sh` (acts on `-pf` kernels only),
   `zz-trial-guard.sh` (`51-t3-psp-vk.sh.off`); `MUOS/kernel`: `glmark2/`,
   `mesa/` (Mesa 24.0.9 + libmali.so.1 shim), `lib/modules/5.10.252-DavOS-pf`;
-  `MUOS/trial`: `rootfs.img` (m19b), `p2-previous.img` (m19a); `MUOS/t2`:
+  `MUOS/trial`: `rootfs.img` (m19c), `p2-previous.img` (m19b); PortMaster
+  and Hoopervania (32-bit GLES, `ROMS/Ports`) installed; `MUOS/t2`:
   `gow.ppst` (God of War state for `T2_PSP_STATE`), `panvk.env`. ROMs for
   T2: NES, GBA ROWE, MD Sonic 2, SNES DKC, PSX CTR, N64 SM64, DC Power
   Stone 2, PSP God of War; BIOS in `MUOS/bios`.
@@ -52,14 +54,14 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m19b.img.zst` (raw `d40685bb…`, p2 `539e7df3…`; `build/m3a/test128-m19b.p2.img`) | m19a + promote keeps previous + the fake-sleep power key on 5.10 | **on the R35S** (trial-root T2: sleep 2 cycles, PSP Vulkan 13.9 fps); T3 round 18 pending |
-| `dist/firmware/test128-m19a.img.zst` (raw `e621728a…`, p2 `b1ad572b…`; `build/m3a/test128-m19a.p2.img`) | M19 item 5: 5.10 the default kernel, 4.4 optional (decision 79) | the R35S's p2-previous |
+| `dist/firmware/test128-m19c.img.zst` (raw `659d26ce…`, p2 `d5e8010b…`; `build/m3a/test128-m19c.p2.img`) | m19b + round 18 fixes: PSP save on quit/auto-load, menu governor interactive (decision 83), arm32 libmali g24p0 (`mali32.sqfs`), "->" in Switch Kernel, root password on developer images | **on the R35S** (trial-root T2: Hoopervania, NES governor, PSP save on quit, sleep 2/2); T3 round 19 pending |
+| `dist/firmware/test128-m19b.img.zst` (raw `d40685bb…`, p2 `539e7df3…`; `build/m3a/test128-m19b.p2.img`) | m19a + promote keeps previous + the fake-sleep power key on 5.10 | round 18 T3 (findings fixed in m19c); the R35S's p2-previous |
 | **`dist/firmware/test128-m22k.img.zst`** (raw `dd8897c1…`, p2 `f44c01c7…`; `build/m3a/test128-m22k.p2.img`) | v1.2.0: m22j + the Power rows per LED hardware | **recovery since 2026-12-01** (round 14 clean; m22i retired) |
 | `dist/firmware/MustardOS-R36S-port-v1.2.1.img.zst` (public build; raw `dff02fba…`, p2 `e870f121…`) | v1.2.0 + the v1.2.1 items below | round 15 T3 clean; **published** (the .img.xz, p2 update assets and source zips are on GitHub only) |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.2.1 public | on GitHub (v1.2.1 = latest, 2026-12-02, 8 assets checked); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 5/5 (M2, m22k, v1.2.1, m19a, m19b; m22j retired 2026-12-17). `build/release`: notes
+`storage-retention.json`: 5/5 (M2, m22k, v1.2.1, m19b, m19c; m19a retired 2026-12-17). `build/release`: notes
 and publish script of v1.2.1 (template; Portuguese notes in
 `docs/releases/`).
 
@@ -82,10 +84,11 @@ and publish script of v1.2.1 (template; Portuguese notes in
 - **Hardware:** the R35S headphone jack contact (deprioritized); DDR
   devfreq not synced to the VOP.
 - **Trial root:** p3 can't be unmounted at shutdown while it runs.
-- **p2 space:** 1 GiB, ~84 MB free (~66 MB usable after the update
-  reserve).
-- **5.10 menu idle +33 mA vs 4.4:** traced to schedutil (hardware-findings
-  "Menu idle on 5.10"); interactive saves ~38 mA; decision below.
+- **p2 space:** 1 GiB; m19c has 26.5 MB free, inside ext4's 51 MB root
+  reserve (`df` shows 0 available; root still writes). The 5.10 stack
+  filled it (g29p1 60 MB, kernel44.sqfs 42 MB, modules 25 MB,
+  mali32.sqfs 18 MB, both kernels in /usr/share/muos-r35s/boot). Anything
+  new on p2 needs room first (more into squashfs, or a smaller reserve).
 - **Root rw at runtime (confirmed on m22i, 2026-12-01):** S85 logs
   "root: stays rw (busy)" every boot, so p2 is rw all along (it let
   PPSSPP 2021 fill p2). A later `mount -o remount,ro /` also fails
@@ -120,47 +123,38 @@ and publish script of v1.2.1 (template; Portuguese notes in
 
 ## Decisions for the user
 
-- Which [emulator-survey.md](emulator-survey.md) items go into P3
-  (decision 53, after P2).
-- **Menu governor on 5.10** (M19 item 6): schedutil costs ~38 mA in the
-  idle menu (359 vs 321 mA with interactive). A menu-only switch does not
-  stick (upstream frontend restores the device default). Options: (a)
-  the device default on 5.10 becomes interactive: menu and content
-  without its own governor (apps, ports); systems with a core.gov keep
-  theirs; (b) a frontend patch so the menu alone uses interactive; (c)
-  keep schedutil. Recommendation: (b), (a) as a quicker interim.
-- **M24 round 2?** Panfrost + Mesa 24.0.9 lost to libmali (PSP GLES
-  −18 %, no PanVK display). Recommendation: keep libmali; try Mesa 25.x
-  (needs an LLVM/libclc build, ~several GB of build/) only if you want
-  the Vulkan-on-Mesa path explored.
-- Answered recently: 81 (4.4 stays switchable, no new 4.4 work), 77 (P2 = DavOS-5.10 with Vulkan), 78 (bench = the
-  R35S only), 79 (5.10 becomes the default once its T3 is OK, 4.4 an
-  option), 80 (after 5.10: measure Panfrost or another GPU driver
-  against g29p1, roadmap M24).
+- None open.
+- Answered recently: 82 (P3: keep the current emulators; DavOS's R36S
+  emulators first when released), 83 (menu governor: the menu alone on
+  interactive, done in m19c), 84 (libmali stays; Mesa 25.x not tested),
+  81 (4.4 stays switchable, no new 4.4 work), 77 (P2 = DavOS-5.10 with
+  Vulkan), 79 (5.10 the default, 4.4 an option).
 
 ## T3 queue
 
-Round 16 (2026-12-16): 1–4 and 6–8 OK; item 5 (PSP slow, no volume bar
-over Vulkan) and the sounds handled in M19 (milestones.md M19).
-Round 17 (2026-12-16/17): all OK. 1 (PSP 1.12.3 Vulkan, bar, states),
-2 (pause menu), 4 (power-off → 4.4), 3 (battery on 5.10 with 0006:
-98 % off the charger, 90 % after 15 min of N64, 90 % after 10 min of
-suspend, then 89 % and falling; no jump at wake). Decision 79 applies:
-5.10 becomes the default.
+Rounds 16 and 17 (2026-12-16/17): done (milestones.md M19).
+Round 18 (m19b, 2026-12-17): 2 and 6 OK; 1 OK but the title's arrow
+showed as a box; 3 (how to try SSH), 4 (no PSP save on quit /
+auto-load), 5 (no 32-bit port to try): all fixed in m19c (milestones.md
+M19), with the menu governor (decision 83).
 
-Round 18 (m19b, ready 2026-12-17; the R35S on 5.10, menu in pt-BR):
-1. Configuração → Ferramentas de sistema → Trocar kernel → confirm:
-   restarts into 4.4 (the task prompt shows), menu works; run it again:
-   back on 5.10.
-2. On the charger: short Power → screen off (fake sleep); Power again →
-   wakes to the same screen (5.10 used to stay asleep).
-3. Wi-Fi with each dongle you have on 5.10 (8821cu known good; 88x2bu,
-   8812au, rtl8188fu are new on 5.10): connects, SSH/Scrappy reachable.
-4. PSP God of War (default Vulkan): plays, volume bar shows, save state
-   on exit / load on start.
-5. A 32-bit GLES port (PortMaster): starts and plays.
-6. Menu navigation (Explorar Conteúdo, Configuração): as responsive as
-   before (input for the menu-governor decision).
+Round 19 (m19c, ready 2026-12-17; the R35S on 5.10, menu in pt-BR):
+1. Configuração → Ferramentas de sistema → Trocar kernel → A: the
+   title reads "Trocar kernel: 5.10 -> 4.4" (Cancelar is enough).
+2. Explorar Conteúdo → PSP → God of War: play a little, Fn+Start: the
+   screen fades and stays dark ~6 s, then the menu. Open the game again:
+   it resumes at the same spot (no title screen). Fn alone still opens
+   PPSSPP's menu in game.
+3. SSH: Configuração → Conectividade → Serviços web → Shell seguro (SSH)
+   = Ligado. IP: Configuração → Conectividade → Rede Wi-Fi (Endereço IP).
+   On the PC: `ssh root@IP`, password `root`: a shell opens (`exit`
+   leaves). Repeat with each Wi-Fi dongle you have (8821cu known good;
+   88x2bu, 8812au, rtl8188fu new on 5.10): connects, SSH answers.
+4. Explorar Conteúdo → Ports → Hoopervania (32-bit GameMaker): starts,
+   the title and the first level play with the buttons, Fn+Start back to
+   the menu.
+5. Menu navigation (Explorar Conteúdo, Configuração, long lists): as
+   responsive as before now that the menu runs interactive.
 
 ## Last milestone: M22 — rg351v clones, v1.2.0 (published 2026-12-02)
 
@@ -170,14 +164,12 @@ onto m22k when it is back on SSH (it runs m22i + hand-deployed LED files
 
 ## Current milestone: M19 (P2): DavOS-5.10 with Vulkan (decision 77)
 
-Plan and progress: roadmap.md "M19" (items 1–4 done to T2; 5 = 5.10 as
-the default, decision 79: done to T2, image m19a on the bench p2, main =
-5.10, commit affa4ef; image m19b on the bench; 6: the idle +33 mA traced, its fix waits on the
-menu-governor decision; 7 = T3 round 17 done). M24 round 1 (Panfrost)
-done to T2 on 2026-12-17 (roadmap M24: libmali stays). Test data:
-`build/logs/m19`, `build/logs/m24`, `build/m19/out` (kernel),
-`build/m24/{out,mesa,glmark2}`. Next: T3 round 18 on m19b (T3
-queue), the rest of item 6 (charger/gauge over a full
+Plan and progress: roadmap.md "M19" (items 1–5 done to T2; 5.10 the
+default since m19a; 6: the idle +33 mA fixed by the menu governor
+(decision 83) and 32-bit GLES fixed (arm32 libmali g24p0), both in m19c;
+7 = T3 rounds 17 and 18 done). M24 round 1 (Panfrost) done: libmali
+stays (decision 84). Test data: `build/logs/m19`, `build/logs/m24`,
+`build/m19/out` (kernel), `build/m24/{out,mesa,glmark2}`. Next: T3 round
+19 on m19c (T3 queue), the rest of item 6 (charger/gauge over a full
 charge, muhotkey on `rk805 pwrkey`, Flycast/N64/NDS on Vulkan), then
-M21. (m19b fixed `muos-suspend`'s fake sleep: it matched only 4.4's
-`rk8xx_pwrkey`, so sleeping on the charger under 5.10 never woke.)
+M21.

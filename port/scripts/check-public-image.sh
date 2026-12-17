@@ -68,8 +68,15 @@ check "Bluetooth firmware rtl_bt/rtl8821c_fw.bin is the pinned 2020 file" \
 # ships unmodified inside kernel44.sqfs
 check "libmali g29p1 is the unmodified Rockchip binary" \
     p2_sha /usr/lib/libmali-bifrost-g31-g29p1.so 9a931238bf5dd65d58e30bc92d6ab4e8417f858b5778dc2fb7fb6430dc7d3b83
-check "libmali g29p1 arm32 GLES is the unmodified Rockchip binary" \
-    p2_sha /usr/lib32/libmali-bifrost-g31-g29p1-gles.so fa1446933d78dea600effdd8bc9a7ad30767ab41d323a15c74541a691a4193c5
+# round 18 T3 5: the arm32 driver is libmali g24p0, unmodified in mali32.sqfs
+# shellcheck disable=SC2329
+m32_mali() {
+    debugfs -R 'dump /usr/share/muos-r35s/mali32.sqfs '"$work/m32.sqfs" "$work/p2.img" > /dev/null 2>&1 &&
+        [ "$(unsquashfs -cat "$work/m32.sqfs" libmali-bifrost-g31-g24p0-gbm.so 2>/dev/null | sha256sum | cut -d' ' -f1)" = \
+            b49886c16f0bf624f270e22e03031dc334878a2b902d1de6bbbb474701d35fe0 ]
+    r=$?; rm -f "$work/m32.sqfs"; return $r
+}
+check "mali32.sqfs holds the unmodified Rockchip arm32 g24p0 binary" m32_mali
 check "the Arm Mali EULA ships with g29p1" \
     p2_sha /usr/share/licenses/libmali-g29p1/END_USER_LICENCE_AGREEMENT.txt a78acc73de9909efb879800d4daa4640c4aaa55cd751238a133954aba15e4285
 # shellcheck disable=SC2329

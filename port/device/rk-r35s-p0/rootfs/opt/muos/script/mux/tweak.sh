@@ -9,7 +9,8 @@
 #   - audio/max from settings/advanced/overdrive (1 = 200 %, as upstream);
 #     the device config is S91's tmpfs copy, so the boot needs it too
 #   - the saved brightness (device/bright.sh, the port's)
-#   - the default CPU governor (muos-governor, as SET_DEFAULT_GOVERNOR),
+#   - the menu's CPU governor (muos-governor, as SET_DEFAULT_GOVERNOR; M19:
+#     /run/muos/menu-governor, else the device default),
 #     only while no content runs; it also applies the Danger CPU/GPU
 #     speed caps (M7; in a game they apply at the next content start)
 # Hotkeys come from the port's own JSON (S99 loop). M20: the Danger
@@ -50,6 +51,8 @@ done
 b=$(get $cfg/settings/general/brightness)
 case "$b" in ''|*[!0-9]*) ;; *) /opt/muos/script/device/bright.sh "$b" > /dev/null 2>&1 || say "brightness $b failed" ;; esac
 if ! pidof muxretro > /dev/null 2>&1; then
-    /usr/libexec/muos-governor "$(get $dev/cpu/default schedutil)" > /dev/null 2>&1 || say 'governor failed'
+    # M19 (decision 83): the menu's governor (muos-frontend menu_governor)
+    g=$(cat /run/muos/menu-governor 2>/dev/null); [ -n "$g" ] || g=$(get $dev/cpu/default schedutil)
+    /usr/libexec/muos-governor "$g" > /dev/null 2>&1 || say 'governor failed'
 fi
 say applied

@@ -6,7 +6,13 @@
 #   /lib/modules/<krel>                  build-kernel-510.sh build (modules
 #                                        + out-of-tree Wi-Fi)
 #   /usr/lib/libmali-bifrost-g31-g29p1.so        libmali-next bf621d15,
-#   /usr/lib32/libmali-bifrost-g31-g29p1-gles.so unmodified (Arm EULA)
+#                                        unmodified (Arm EULA)
+#   /usr/lib32/libmali-bifrost-g31-g24p0-gbm.so  the arm32 driver: libmali
+#                                        34f62629 (round 18 T3 5: g29p1's
+#                                        arm32 builds abort or deadlock on
+#                                        GameMaker ports), unmodified;
+#                                        firmware-post-build.sh packs it
+#                                        into mali32.sqfs
 #   /usr/share/licenses/libmali-g29p1/END_USER_LICENCE_AGREEMENT.txt
 #   /opt/muos/share/emulator/ppsspp      the Vulkan builds (build-ppsspp-sa.sh
 #   /opt/muos/share/emulator/ppsspp-2021 build vk | 2021vk), GLES too
@@ -23,21 +29,22 @@ repo=$(cd "$(dirname "$0")/../.." && pwd)
 st=$repo/build/m19/stage man=$repo/port/packaging/firmware-inputs.json
 fi=$repo/port/scripts/firmware-inputs.py
 mali=$repo/build/m19/libmali-next
-mali_sha=9a931238 mali32_sha=fa144693 eula_sha=a78acc73 # sha256 prefixes
+mali_sha=9a931238 mali32_sha=b49886c1 eula_sha=a78acc73 # sha256 prefixes
+mali32=$repo/build/m19/libmali-armhf/libmali-bifrost-g31-g24p0-gbm.so
 cmd=${1:-}; case $cmd in check|pin) ;; *) sed -n '3,20p' "$0" >&2; exit 2 ;; esac
 (cd "$repo/build/m19/out" && sha256sum -c --quiet SHA256SUMS)
 krel=$(cat "$repo/build/m19/out/krel")
 pre() { [ "$(sha256sum < "$1" | cut -c1-8)" = "$2" ] || { echo "$1: sha256 is not $2..." >&2; exit 1; }; }
 pre "$mali/libmali-bifrost-g31-g29p1.so" $mali_sha
-pre "$mali/armhf/libmali-bifrost-g31-g29p1-gles.so" $mali32_sha
+pre "$mali32" $mali32_sha
 pre "$mali/END_USER_LICENCE_AGREEMENT.txt" $eula_sha
 rm -rf "$st"; mkdir -p "$st/usr/lib" "$st/usr/lib32" "$st/usr/share/licenses/libmali-g29p1" \
     "$st/opt/muos/share/emulator"
 tar -C "$st" -xzf "$repo/build/m19/out/modules-$krel.tar.gz"
 c() { cp --reflink=auto "$1" "$2"; }
 c "$mali/libmali-bifrost-g31-g29p1.so" "$st/usr/lib/"
-c "$mali/armhf/libmali-bifrost-g31-g29p1-gles.so" "$st/usr/lib32/"
-chmod 755 "$st/usr/lib/libmali-bifrost-g31-g29p1.so" "$st/usr/lib32/libmali-bifrost-g31-g29p1-gles.so"
+c "$mali32" "$st/usr/lib32/"
+chmod 755 "$st/usr/lib/libmali-bifrost-g31-g29p1.so" "$st/usr/lib32/libmali-bifrost-g31-g24p0-gbm.so"
 c "$mali/END_USER_LICENCE_AGREEMENT.txt" "$st/usr/share/licenses/libmali-g29p1/"
 cp -a --reflink=auto "$repo/build/m8/ppsspp-vk/tree/opt/muos/share/emulator/ppsspp-vk" "$st/opt/muos/share/emulator/ppsspp"
 cp -a --reflink=auto "$repo/build/m8/ppsspp-2021-vk/tree/opt/muos/share/emulator/ppsspp-2021-vk" "$st/opt/muos/share/emulator/ppsspp-2021"
@@ -65,6 +72,6 @@ for t in "lib/modules/$krel" opt/muos/share/emulator/ppsspp opt/muos/share/emula
     python3 "$fi" pin-tree "$man" "$st" "$t"
 done
 python3 "$fi" pin-tree "$man" "$st" usr/share/licenses/libmali-g29p1
-for f in usr/lib/libmali-bifrost-g31-g29p1.so usr/lib32/libmali-bifrost-g31-g29p1-gles.so usr/lib/muos-levelbar.so; do
+for f in usr/lib/libmali-bifrost-g31-g29p1.so usr/lib32/libmali-bifrost-g31-g24p0-gbm.so usr/lib/muos-levelbar.so; do
     python3 "$fi" pin-file "$man" "/$f" "$st/$f"
 done

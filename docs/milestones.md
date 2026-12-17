@@ -562,6 +562,29 @@ Core Management with upstream's signed cores. One T3 round for all
   then 98 → 90 % over 15 min of N64, 90 % after 10 min of suspend, no
   jump at wake. 32-bit GLES on 5.10: the image's armhf r13p0 aborts, the
   armhf g29p1 GLES build works (`t2-gbm-gles`, GLES 3.2).
+- m19b (2026-12-17): `muos-boot-slot` keeps previous on a same-file
+  promote; fake sleep finds 5.10's `rk805 pwrkey`.
+- T3 round 18 (2026-12-17, m19b): 1 (Switch Kernel), 2 (fake sleep), 6
+  (menu responsive) OK; findings, fixed in m19c (2026-12-17, written to
+  p2 after trial-root T2: Hoopervania, NES governor, PSP save on quit,
+  sleep 2/2):
+  - 1: the prompt title's "→" has no glyph in the theme font: ASCII "->".
+  - 3: the user needs a way to try SSH: the developer image had no root
+    password (dropbear refuses an empty one); `firmware-image.sh` now sets
+    `root` on both variants.
+  - 4: PSP had no save on quit / auto-load (only L3/R3), the checklist
+    was wrong: `muos-standalone-quit` presses PPSSPP's Save State key and
+    waits for the state (closing PPSSPP's pause menu first: Fn opened it;
+    `muos-press up:KEY`), one instance at a time (a held Fn+Start fired
+    twice); `muos-ppsspp` sets AutoLoadSaveState 2 (newest) once. T2 on
+    1.12.3 and 1.20.4: state written, quit in ~6 s, loaded at the next
+    start.
+  - 5: no 32-bit port on the card; PortMaster + Hoopervania installed:
+    it crashed on 5.10 (the g29p1 arm32 shader compiler); arm32 libmali
+    g24p0 in `mali32.sqfs` (hardware-findings "32-bit GLES on 5.10"). T2
+    through the frontend on 5.10 and 4.4 (Switch Kernel both ways).
+  - Decisions 82 (P3: DavOS emulators first), 83 (menu governor B: done,
+    frontend patch 0018), 84 (libmali stays; Mesa 25.x not tested).
 
 ## M13 — First Boot and the games card format (done 2026-11-28, v1.1.2)
 

@@ -24,7 +24,8 @@ case $run in
 		;;
 esac
 yes=$(T 'Restart') no=$(T 'Cancel')
-answer=$(TASK_PROMPT switch_kernel confirm "$(T 'Switch Kernel'): $cur → $new" \
+# ASCII "->": the theme font has no arrow glyph (round 18 T3 1)
+answer=$(TASK_PROMPT switch_kernel confirm "$(T 'Switch Kernel'): $cur -> $new" \
 	"$(T 'The device restarts on the other kernel; if it does not start, the current one comes back by itself.')" \
 	"$yes|$no" "$no") || answer=$no
 if [ "$answer" != "$yes" ]; then

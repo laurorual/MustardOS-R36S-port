@@ -24,7 +24,8 @@ are experimental. Current: P2 (M19), the 5.10 kernel with Vulkan.
    decision 77).
 3. **P3 — standalone emulators upstream doesn't have**, for more
    compatible or faster systems ([emulator-survey.md](emulator-survey.md);
-   pirry's YabaSanshiro first, decision 53).
+   pirry's YabaSanshiro first, decision 53). Decision 82: the current set
+   stays; DavOS's coming R36S emulators are ported first when released.
 
 **Interrupt rule:** when MustardOS publishes a new stable release (next:
 2612 Supernova), porting it becomes the next milestone (frontend and
@@ -102,8 +103,10 @@ Left:
 6. 5.10-only items: the idle +33 mA (traced 2026-12-17: schedutil
    keeps the idle menu at 1200+ MHz ~40 % of the time and its sugov
    kthread spends ~9 % of a CPU on I2C voltage switches; 359 mA vs
-   320–334 with interactive/conservative/ondemand at backlight 0; the
-   fix is decision-bound, STATUS), the charger and gauge over a full charge, muhotkey on
+   320–334 with interactive/conservative/ondemand at backlight 0; fixed
+   by decision 83, m19c: the menu runs interactive), 32-bit GLES ports
+   (round 18: the g29p1 arm32 driver aborted on GameMaker ports; m19c
+   ships arm32 g24p0 in mali32.sqfs), the charger and gauge over a full charge, muhotkey on
    `rk805 pwrkey`, the heavy systems on Vulkan (Flycast, DC/N64/NDS
    standalones), what DavOS adds as it is released.
 7. T3 on the R35S under 5.10 (STATUS).
@@ -139,18 +142,20 @@ glmark2 (`t2-glmark2.sh`, off-screen) libmali 471, Panfrost 451 (texture
 and fill +30–60 %, vertex-heavy scenes −55–70 %); PSP God of War 1.12.3
 GLES 12.5 → 10.2 fps (libmali Vulkan 13.8–14.1). PanVK 24.0 has only a
 Wayland surface (no VK_KHR_display): no Vulkan on our KMS-only system.
-**Result: libmali g29p1 stays.** Open for a round 2 (needs the user's
-go-ahead): Mesa 25.x (PanVK with display WSI, newer Bifrost compiler;
-needs LLVM/libclc for its CL shaders at build time) or a 6.x mainline
-kernel (ROCKNIX's).
+**Result: libmali g29p1 stays** (decision 84). Round 2 not planned:
+Mesa 25.x (PanVK with display WSI, newer Bifrost compiler; needs
+LLVM/libclc at build time) or a 6.x mainline kernel (ROCKNIX's) only if
+another RK3326 system shows better numbers.
 
 ## P3 — standalone emulators beyond upstream
 
 pirry's YabaSanshiro as the Saturn default (decision 53: build in the
 container with the port's input map, quit and state patches;
-`muos-yabasanshiro` picks it; Sonic R T2), then the survey items the
-user picks (DSperate, Flycast 2021, Naomi/Atomiswave, Amiberry, Hatari,
-VICE, ...). Heavy-system rule (AGENTS.md): performance first.
+`muos-yabasanshiro` picks it; Sonic R T2). Decision 82: no new survey
+items for now; the emulators DavOS writes for the R36S are ported first
+when released, other survey items (DSperate, Flycast 2021,
+Naomi/Atomiswave, Amiberry, Hatari, VICE, ...) after that. Heavy-system
+rule (AGENTS.md): performance first.
 
 ## Other tracks (unscheduled)
 

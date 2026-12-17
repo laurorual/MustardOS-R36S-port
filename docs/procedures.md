@@ -117,8 +117,9 @@ incrementally; rootfs in `build/m3a/output`, boot chain in `build/m3b`):
    `build/m3b/boot`: U-Boot at 16384, the kernel on p1 under content
    names, records main = it, previous = the M2 kernel.
    - `image <name> --public` (M4a): the public variant, no developer
-     identity (no Wi-Fi config, host key, authorized key; root password
-     `MUOS_PUBLIC_ROOT_PASSWORD`, default `root`; empty p3). It runs
+     identity (no Wi-Fi config, host key, authorized key; empty p3). Both
+     variants set the root password (`MUOS_PUBLIC_ROOT_PASSWORD`, default
+     `root`; developer images since m19c) for the menu's password SSH. It runs
      `check-public-image.sh` against the base p2's secrets and refuses to
      finish if anything leaks. Never boot it on the bench device unless
      the user can reflash: it has no SSH until enabled in the menu.

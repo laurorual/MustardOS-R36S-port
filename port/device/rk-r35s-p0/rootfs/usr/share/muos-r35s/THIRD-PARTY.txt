@@ -36,7 +36,8 @@ System
 - Rockchip rkbin boot payloads (DDR init, miniloader, BL31, BL32), rkbin LICENSE: https://github.com/rockchip-linux/rkbin
 - Buildroot 2025.02 root filesystem packages: licences and sources per package (Buildroot legal-info in the source bundle)
 - Mali-G31 g29p1 userspace driver (c) Arm Limited, as published by Rockchip (libmali-next), unmodified (aarch64 with
-  Vulkan, arm32 GLES), for the 5.10 kernel; Arm Mali userspace driver EULA in /usr/share/licenses/libmali-g29p1
+  Vulkan), and the arm32 g24p0 one (libmali, in mali32.sqfs), unmodified, for the 5.10 kernel; Arm Mali userspace
+  driver EULA in /usr/share/licenses/libmali-g29p1
 - Mali-G31 r13p0 userspace driver (c) Arm Limited, as published by Hardkernel for the ODROID-GO Advance
   (rk3326_r13p0_gbm_with_vulkan_and_cl.zip), unmodified (the aarch64 and the arm32 member), for the 4.4 kernel;
   proprietary, no terms were supplied with it

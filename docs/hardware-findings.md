@@ -722,7 +722,9 @@ The open problems behind each "partial" are in STATUS.
 - **SSH:**
   - Developer images: port 2222, root, key only. M4a adds muOS's web
     services: password SSH on `web/sshd_port` (22) and SFTP-only on
-    `web/sftp_port` (2022), both off by default. The host key is generated on the device after
+    `web/sftp_port` (2022), both off by default; root's password is
+    `root` on both image variants (developer images since m19c: dropbear
+    refuses an empty one). The host key is generated on the device after
     the RNG is ready.
   - Use `port/scripts/device.sh` (find/run/sh/push/pull/reboot/capture).
     It finds the device by the pinned fingerprint below, because DHCP
@@ -1149,7 +1151,30 @@ The open problems behind each "partial" are in STATUS.
   4.4". A menu-only governor does not stick: the upstream frontend
   modules restore `device.cpu.dflt` after each turbo moment (explore,
   history, collections, tasks; `turbo_time`), and muhotkey restores what
-  it saved at idle.
+  it saved at idle. Fix (decision 83, m19c): `muos-frontend` sets the
+  menu governor (interactive on 5.10) at every return to the menu and
+  writes `/run/muos/menu-governor`, which frontend patch 0018's
+  `turbo_time` restores (T2: explore turbo → performance → interactive;
+  NES schedutil in game, interactive after).
+- **32-bit GLES on 5.10 (round 18 T3 5, 2026-12-17):** the arm32
+  `libmali-bifrost-g31-g29p1-gles.so` (libmali-next) runs simple GLES
+  (`t2-gbm-gles`) but GameMaker ports (gmloader, Hoopervania) crash right
+  after the splash: a raise() from the driver's shader compiler (`_essl_*`
+  frames, core dump decoded by hand). The libmali branch's arm32
+  `g24p0-nocl-wayland-gbm` (15.7 MB, needs libwayland) deadlocks in the
+  same place (all threads on futexes); `g24p0-gbm` (38 MB, GLES + GBM +
+  OpenCL, `34f62629`) runs it on 5.10's g29p1 kbase (Hoopervania 64 %
+  CPU, as r13p0 on 4.4). p2 has no room for 38 MB: it ships in
+  `/usr/share/muos-r35s/mali32.sqfs` (xz, 18 MB), bound by
+  S05muos-kernel-stack over an empty placeholder that `libmali.so.1`
+  names (r13p0's arm32 member takes that path on 4.4).
+- **PPSSPP pause menu and keys (round 18 T3 4):** Fn toggles PPSSPP's
+  pause menu on press; its Save State key (R3) does nothing while that
+  menu is open and is not queued. Fn+Start therefore leaves the menu open
+  when the quit hotkey fires. An injected key press is dropped while the
+  physical key is still down (the input core filters a repeated value),
+  so `muos-press up:fn` releases Fn first. A 13 MB God of War state takes
+  ~3 s to write (1.12.3; the .jpg first, the .ppst ~3 s later).
 - **LEDs and rumble:** GPIO77 is the battery LED. LEDs and rumble are
   untested. (compatibility-matrix.md)
 - **Power key:** `rk8xx_pwrkey`, event0, `KEY_POWER`. The port board entry

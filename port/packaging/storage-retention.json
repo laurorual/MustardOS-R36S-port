@@ -28,15 +28,6 @@
         "dist/firmware/MustardOS-R36S-port-v1.2.1.manifest"
       ]
     },
-    "test128-m19a": {
-      "reason": "M19 item 5 (decision 79): DavOS-5.10 as the default kernel (main), 4.4 optional (kernel44.sqfs, Switch Kernel task); R35S p2 after trial-root T2 (written 2026-12-17)",
-      "files": [
-        "dist/firmware/test128-m19a.img.zst",
-        "dist/firmware/test128-m19a.img.zst.sha256",
-        "build/m3a/test128-m19a.p2.img",
-        "dist/firmware/test128-m19a.manifest"
-      ]
-    },
     "test128-m19b": {
       "reason": "M19: m19a + muos-boot-slot keeps previous on a same-file promote + fake-sleep power key on 5.10; R35S p2 after trial-root T2 (written 2026-12-17)",
       "files": [
@@ -44,6 +35,15 @@
         "dist/firmware/test128-m19b.img.zst.sha256",
         "build/m3a/test128-m19b.p2.img",
         "dist/firmware/test128-m19b.manifest"
+      ]
+    },
+    "test128-m19c": {
+      "reason": "M19: m19b + round 18 fixes: PSP save on quit/auto-load, menu governor interactive (decision 83), arm32 libmali g24p0 in mali32.sqfs, root password on dev images; on the R35S",
+      "files": [
+        "dist/firmware/test128-m19c.img.zst",
+        "dist/firmware/test128-m19c.img.zst.sha256",
+        "dist/firmware/test128-m19c.manifest",
+        "build/m3a/test128-m19c.p2.img"
       ]
     }
   },

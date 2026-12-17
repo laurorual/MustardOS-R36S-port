@@ -172,7 +172,11 @@ grep -v "^#" /port/packaging/core-pin-dates.txt > "$1/usr/share/muos-r35s/core-p
 # M19 (decision 79): 5.10 is the default kernel, so its Mali userspace is
 # the active one: libmali g29p1 (GLES, GBM, Vulkan 1.3), shipped
 # unmodified with its Arm EULA (pinned inputs: stage-k510.sh), and the
-# arm32 g29p1 GLES build for the 32-bit ports. The 4.4 stack, which only
+# arm32 driver for the 32-bit ports: libmali g24p0 (round 18 T3 5: the
+# g29p1 arm32 builds abort or deadlock on GameMaker ports), 38 MB, packed
+# below into mali32.sqfs (xz: read on 5.10 only) with an empty placeholder
+# at its path, the bind target of S05muos-kernel-stack (the sqfs on 5.10,
+# r13p0's arm32 member on 4.4). The 4.4 stack, which only
 # runs on 4.4's r13p0 kbase, goes into /usr/share/muos-r35s/kernel44.sqfs
 # (gzip: 4.4's squashfs has zlib only): its modules, the Hardkernel r13p0
 # aarch64 binary (M9, decision 35: unmodified, sha256 2a067ea3...) and the
@@ -186,7 +190,7 @@ cp "$mali" $k44/usr/lib/libmali-bifrost-g31-rxp0-gbm.so
 [ "$(sha256sum < "$1/usr/lib32/libmali.so.1" | cut -d' ' -f1)" = c02265ed3168d0be1313bc61f9e6832bf148a5e49bf4090d01e1626bfb17632c ] ||
     { echo 'post-build: /usr/lib32/libmali.so.1 is not r13p0' >&2; exit 1; }
 mv "$1/usr/lib32/libmali.so.1" $k44/usr/lib32/libmali.so.1
-ln -sfn libmali-bifrost-g31-g29p1-gles.so "$1/usr/lib32/libmali.so.1"
+ln -sfn libmali-bifrost-g31-g24p0-gbm.so "$1/usr/lib32/libmali.so.1"
 mv "$1/lib/modules/$k44rel" $k44/lib/modules/
 mkdir "$1/lib/modules/$k44rel" # mount point
 chmod 755 $k44/usr/lib/*.so $k44/usr/lib32/*
@@ -194,6 +198,13 @@ rm -f "$1/usr/lib/libmali-bifrost-g31-rxp0-gbm.so"
 /m3a/output/host/bin/mksquashfs $k44 "$1/usr/share/muos-r35s/kernel44.sqfs" \
     -comp gzip -noappend -all-root -no-xattrs -quiet > /dev/null
 rm -rf $k44
+m32=/m3a/output/build/mali32 lib32mali=$1/usr/lib32/libmali-bifrost-g31-g24p0-gbm.so
+[ "$(sha256sum < "$lib32mali" | cut -d' ' -f1)" = b49886c16f0bf624f270e22e03031dc334878a2b902d1de6bbbb474701d35fe0 ] ||
+    { echo 'post-build: the arm32 libmali is not g24p0' >&2; exit 1; }
+rm -rf $m32; mkdir -p $m32; mv "$lib32mali" $m32/; chmod 755 $m32/*
+/m3a/output/host/bin/mksquashfs $m32 "$1/usr/share/muos-r35s/mali32.sqfs" \
+    -comp xz -noappend -all-root -no-xattrs -quiet > /dev/null
+rm -rf $m32; : > "$lib32mali"; chmod 755 "$lib32mali"
 # v1.1.2: the versioned names Mesa systems have (PortMaster ports and the
 # prebuilt standalone emulators link libGLESv2.so.2 / libEGL.so.1)
 # M17: libmali.so too, the name upstream applications look for to point SDL

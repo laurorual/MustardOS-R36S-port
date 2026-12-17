@@ -264,5 +264,21 @@ overrides an earlier one where they conflict (noted inline).
     task) but its support is discontinued: no new work or GPU-driver tests
     on 4.4; all optimisation targets 5.10 (M24 tests run on 5.10 only).
 
+82. (2026-12-17) P3: keep the standalone emulators the port already has;
+    no new survey items for now. DavOS (formerly dArkOSen) will soon
+    release emulators written for the R36S: porting those to the port comes
+    first once they are out; other emulators are considered after that.
+
+83. (2026-12-17) Menu governor on 5.10: option B, the menu alone runs
+    interactive (frontend patch 0018 + `muos-frontend` menu_governor);
+    content without a governor of its own keeps the device default
+    (schedutil). 4.4 keeps the device default in the menu.
+
+84. (2026-12-17) libmali stays (Panfrost round 1 brought no advantage).
+    Mesa 25.x is left to the agent's judgement: not tested now (no gain
+    expected that closes the −18 % GLES gap or beats libmali's Vulkan on
+    the G31, and its LLVM/libclc build costs several GB); revisit if DavOS
+    or another RK3326 system shows better numbers with it.
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

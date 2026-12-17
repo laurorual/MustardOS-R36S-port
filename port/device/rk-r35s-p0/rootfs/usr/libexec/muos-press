@@ -10,7 +10,11 @@
 #                             (1 s hold) go to the rk8xx_pwrkey node;
 #                             hold:KEY or hold:fn+KEY keeps KEY down for
 #                             $MUOS_PRESS_HOLD s (default 2; muOS repeats
-#                             a held key after its repeat delay).
+#                             a held key after its repeat delay);
+#                             up:KEY releases KEY only (a key held on the
+#                             pad: the input core drops a second press of
+#                             a key that is already down).
+# Also used outside tests: muos-standalone-quit (PPSSPP's save on quit).
 # Private char nodes in /dev (/run is nodev) for the hidden physical nodes.
 node_for() { # NODE INPUT_NAME
     [ -c "$1" ] && return 0
@@ -49,6 +53,7 @@ for k in "$@"; do
         power-long) key 116 1 "$pwr"; sleep 1; key 116 0 "$pwr"; sleep 0.5 ;;
         hold:fn+*) f=$(code fn) c=$(code "${k#hold:fn+}") || exit 1
               key "$f" 1; sleep 0.1; key "$c" 1; sleep "${MUOS_PRESS_HOLD:-2}"; key "$c" 0; sleep 0.1; key "$f" 0; sleep 0.5 ;;
+        up:*) c=$(code "${k#up:}") || exit 1; key "$c" 0; sleep 0.1 ;;
         hold:*) c=$(code "${k#hold:}") || exit 1; key "$c" 1; sleep "${MUOS_PRESS_HOLD:-2}"; key "$c" 0; sleep 0.5 ;;
         *+*) # chord: press left to right, release right to left (M5: any keys)
               cs=; for p in $(echo "$k" | tr + ' '); do c=$(code "$p") || exit 1; cs="$c $cs"; key "$c" 1; sleep 0.1; done

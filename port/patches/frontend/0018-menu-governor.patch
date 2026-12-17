@@ -1,0 +1,35 @@
+From: muOS R35S port
+Subject: [PATCH] 0018-menu-governor
+
+SPDX-License-Identifier: GPL-3.0
+---
+--- a/frontend/common/runtime/exec.c
++++ b/frontend/common/runtime/exec.c
+@@ -222,8 +222,26 @@
+     return 0;
+ }
+ 
++/* R35S port (M19, decision 83): the menu's own governor after a turbo
++ * moment: /run/muos/menu-governor (muos-frontend writes it: interactive on
++ * the 5.10 kernel, where schedutil's ramps cost ~38 mA in the idle menu),
++ * else the device default as upstream. */
++static const char *menu_governor(void) {
++    static char gov[32];
++    FILE *fp = fopen("/run/muos/menu-governor", "r");
++
++    if (fp) {
++        const int ok = fgets(gov, sizeof(gov), fp) != NULL;
++        fclose(fp);
++        gov[strcspn(gov, "\r\n")] = '\0';
++        if (ok && gov[0]) return gov;
++    }
++
++    return device.cpu.dflt;
++}
++
+ void turbo_time(const int toggle, const int show_done) {
+-    set_scaling_governor(toggle ? "performance" : device.cpu.dflt, show_done);
++    set_scaling_governor(toggle ? "performance" : menu_governor(), show_done);
+ }
+ 
+ void set_process_name(const char *module) {

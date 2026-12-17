@@ -81,16 +81,19 @@ grep -q "^$img""2 : start= *$p2_start, size= *$p2_sectors," "$work/new.sfdisk" &
 
 cp --reflink=auto "$rootfs" "$work/p2.img"
 cmds=$work/debugfs.cmds; : > "$cmds"
+# the root password, on both variants (M19, round 18 T3 3: the developer
+# image had none, and dropbear refuses an empty password, so the menu's
+# password SSH on port 22 could not be tried on a test card)
+salt=$(od -An -tx1 -N8 /dev/urandom | tr -d ' \n')
+hash=$(openssl passwd -6 -salt "$salt" "${MUOS_PUBLIC_ROOT_PASSWORD:-root}")
+debugfs -R 'cat /etc/shadow' "$work/p2.img" 2>/dev/null |
+    awk -F: -v OFS=: -v h="$hash" '$1 == "root" { $2 = h } { print }' > "$work/shadow"
+grep -q "^root:[\$]6[\$]" "$work/shadow" || { echo 'no root line in /etc/shadow' >&2; exit 1; }
+printf 'cd /etc\nrm shadow\nwrite %s shadow\ncd /\nsif /etc/shadow mode 0100600\nsif /etc/shadow uid 0\nsif /etc/shadow gid 0\n' "$work/shadow" > "$cmds"
+debugfs -w -f "$cmds" "$work/p2.img" >/dev/null 2>&1
+rm -f "$work/shadow"; : > "$cmds"
 if [ "$variant" = public ]; then
     echo "== p2 from $(basename "$rootfs"), public: no identity, root password set"
-    salt=$(od -An -tx1 -N8 /dev/urandom | tr -d ' \n')
-    hash=$(openssl passwd -6 -salt "$salt" "${MUOS_PUBLIC_ROOT_PASSWORD:-root}")
-    debugfs -R 'cat /etc/shadow' "$work/p2.img" 2>/dev/null |
-        awk -F: -v OFS=: -v h="$hash" '$1 == "root" { $2 = h } { print }' > "$work/shadow"
-    grep -q "^root:[\$]6[\$]" "$work/shadow" || { echo 'no root line in /etc/shadow' >&2; exit 1; }
-    printf 'cd /etc\nrm shadow\nwrite %s shadow\ncd /\nsif /etc/shadow mode 0100600\nsif /etc/shadow uid 0\nsif /etc/shadow gid 0\n' "$work/shadow" > "$cmds"
-    debugfs -w -f "$cmds" "$work/p2.img" >/dev/null 2>&1
-    rm -f "$work/shadow"; : > "$cmds"
     for p in "${private[@]}"; do
         ! debugfs -R "stat $p" "$work/p2.img" 2>/dev/null | grep -q '^Inode:' || { echo "rootfs holds $p" >&2; exit 1; }
     done
