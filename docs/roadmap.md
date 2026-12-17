@@ -85,8 +85,9 @@ Left:
    the Vulkan loader in the image. p2 budget (m22k: 1 GiB, 84 MB free):
    4.4-only today are libmali r13p0 (39 MB), its armhf twin (29 MB) and
    the 4.4 modules (33 MB) = ~100 MB, which move to an optional p3 "4.4
-   pack"; 5.10 brings libmali g29p1 (60 MB), modules (15 MB), an armhf
-   g-series libmali for the 32-bit cores (to find in libmali-next) and
+   pack"; 5.10 brings libmali g29p1 (60 MB), modules (15 MB), the armhf
+   `libmali-bifrost-g31-g29p1-gles.so` (16 MB, GLES + GBM, no Vulkan;
+   libmali-next `bf621d15`) for the 32-bit ports (gmloader) and
    the loader; the PPSSPP builds become their Vulkan builds (GLES too)
    in place, a setting that boots 4.4
    instead, the update path's kernel trial with fallback, `muos-ppsspp` picking Vulkan on 5.10 (the level-bar
