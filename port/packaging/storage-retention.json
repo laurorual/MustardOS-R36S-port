@@ -11,15 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m22j": {
-      "reason": "M22 items 12-13: centre LED on every model (muos-led, Power rows), kernel patch 0015; R35S p2 after trial-root T2 (kernel promoted by boot-sync)",
-      "files": [
-        "dist/firmware/test128-m22j.img.zst",
-        "dist/firmware/test128-m22j.img.zst.sha256",
-        "build/m3a/test128-m22j.p2.img",
-        "dist/firmware/test128-m22j.manifest"
-      ]
-    },
     "test128-m22k": {
       "reason": "RECOVERY since 2026-12-01 (round 14 clean). M22 item 13 fix: the Power screen offers only what the LED can show (one-line R35S: blue/red, no sleep row; muos-led writes led.lines); R35S p2 after trial-root T2",
       "files": [
@@ -44,6 +35,15 @@
         "dist/firmware/test128-m19a.img.zst.sha256",
         "build/m3a/test128-m19a.p2.img",
         "dist/firmware/test128-m19a.manifest"
+      ]
+    },
+    "test128-m19b": {
+      "reason": "M19: m19a + muos-boot-slot keeps previous on a same-file promote + fake-sleep power key on 5.10; R35S p2 after trial-root T2 (written 2026-12-17)",
+      "files": [
+        "dist/firmware/test128-m19b.img.zst",
+        "dist/firmware/test128-m19b.img.zst.sha256",
+        "build/m3a/test128-m19b.p2.img",
+        "dist/firmware/test128-m19b.manifest"
       ]
     }
   },

@@ -21,20 +21,19 @@ Current milestone: **M19 (P2)**: DavOS-5.10 with Vulkan (decision 77).
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m19a** (p2
-  `b1ad572b…`, written 2026-12-17): main = 5.10 `Image-81ec4dd51147`,
+  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m19b** (p2
+  `539e7df3…`, written 2026-12-17; m19a in `MUOS/trial/p2-previous.img`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
   and the M24 Panfrost trial (`Image-dc67460efdac`,
   `panel0-00d29e54b11f.dtb`); previous = 4.4 `Image-c00fe5926868`.
   A promote of a trial with main's own files had copied main into
   previous (lost the 4.4 fallback); fixed in `muos-boot-slot` (keeps
-  previous; T2 2026-12-17 via a p3 bind, in the image from the next
-  build).
+  previous; T2 2026-12-17, in m19b).
 - **p3 dev state:** `MUOS/init` (user_init 1): `00-trial-kmods.sh`,
   `50-t2-headphone.sh`, `52-pf-mesa.sh` (acts on `-pf` kernels only),
   `zz-trial-guard.sh` (`51-t3-psp-vk.sh.off`); `MUOS/kernel`: `glmark2/`,
   `mesa/` (Mesa 24.0.9 + libmali.so.1 shim), `lib/modules/5.10.252-DavOS-pf`;
-  `MUOS/trial`: `rootfs.img` (m19a), `p2-previous.img`; `MUOS/t2`:
+  `MUOS/trial`: `rootfs.img` (m19b), `p2-previous.img` (m19a); `MUOS/t2`:
   `gow.ppst` (God of War state for `T2_PSP_STATE`), `panvk.env`. ROMs for
   T2: NES, GBA ROWE, MD Sonic 2, SNES DKC, PSX CTR, N64 SM64, DC Power
   Stone 2, PSP God of War; BIOS in `MUOS/bios`.
@@ -53,14 +52,14 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m19a.img.zst` (raw `e621728a…`, p2 `b1ad572b…`; `build/m3a/test128-m19a.p2.img`) | M19 item 5: 5.10 the default kernel, 4.4 optional (decision 79) | on the R35S (p2 written after trial-root T2); T3 round 18 pending |
+| `dist/firmware/test128-m19b.img.zst` (raw `d40685bb…`, p2 `539e7df3…`; `build/m3a/test128-m19b.p2.img`) | m19a + promote keeps previous + the fake-sleep power key on 5.10 | **on the R35S** (trial-root T2: sleep 2 cycles, PSP Vulkan 13.9 fps); T3 round 18 pending |
+| `dist/firmware/test128-m19a.img.zst` (raw `e621728a…`, p2 `b1ad572b…`; `build/m3a/test128-m19a.p2.img`) | M19 item 5: 5.10 the default kernel, 4.4 optional (decision 79) | the R35S's p2-previous |
 | **`dist/firmware/test128-m22k.img.zst`** (raw `dd8897c1…`, p2 `f44c01c7…`; `build/m3a/test128-m22k.p2.img`) | v1.2.0: m22j + the Power rows per LED hardware | **recovery since 2026-12-01** (round 14 clean; m22i retired); on the R35S |
-| `dist/firmware/test128-m22j.img.zst` (raw `dfc48571…`, p2 `e1c656cf…`) | m22i + the centre LED (muos-led, Power rows, kernel 0015) | the R35S's p2-previous; the user found Off/Both meaningless on the R35S |
 | `dist/firmware/MustardOS-R36S-port-v1.2.1.img.zst` (public build; raw `dff02fba…`, p2 `e870f121…`) | v1.2.0 + the v1.2.1 items below | round 15 T3 clean; **published** (the .img.xz, p2 update assets and source zips are on GitHub only) |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.2.1 public | on GitHub (v1.2.1 = latest, 2026-12-02, 8 assets checked); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 5/5 (M2, m22j, m22k, v1.2.1, m19a). `build/release`: notes
+`storage-retention.json`: 5/5 (M2, m22k, v1.2.1, m19a, m19b; m22j retired 2026-12-17). `build/release`: notes
 and publish script of v1.2.1 (template; Portuguese notes in
 `docs/releases/`).
 
@@ -149,7 +148,19 @@ Round 17 (2026-12-16/17): all OK. 1 (PSP 1.12.3 Vulkan, bar, states),
 suspend, then 89 % and falling; no jump at wake). Decision 79 applies:
 5.10 becomes the default.
 
-No open T3 items.
+Round 18 (m19b, ready 2026-12-17; the R35S on 5.10, menu in pt-BR):
+1. Configuração → Ferramentas de sistema → Trocar kernel → confirm:
+   restarts into 4.4 (the task prompt shows), menu works; run it again:
+   back on 5.10.
+2. On the charger: short Power → screen off (fake sleep); Power again →
+   wakes to the same screen (5.10 used to stay asleep).
+3. Wi-Fi with each dongle you have on 5.10 (8821cu known good; 88x2bu,
+   8812au, rtl8188fu are new on 5.10): connects, SSH/Scrappy reachable.
+4. PSP God of War (default Vulkan): plays, volume bar shows, save state
+   on exit / load on start.
+5. A 32-bit GLES port (PortMaster): starts and plays.
+6. Menu navigation (Explorar Conteúdo, Configuração): as responsive as
+   before (input for the menu-governor decision).
 
 ## Last milestone: M22 — rg351v clones, v1.2.0 (published 2026-12-02)
 
@@ -161,14 +172,12 @@ onto m22k when it is back on SSH (it runs m22i + hand-deployed LED files
 
 Plan and progress: roadmap.md "M19" (items 1–4 done to T2; 5 = 5.10 as
 the default, decision 79: done to T2, image m19a on the bench p2, main =
-5.10, commit affa4ef; 6: the idle +33 mA traced, its fix waits on the
+5.10, commit affa4ef; image m19b on the bench; 6: the idle +33 mA traced, its fix waits on the
 menu-governor decision; 7 = T3 round 17 done). M24 round 1 (Panfrost)
 done to T2 on 2026-12-17 (roadmap M24: libmali stays). Test data:
 `build/logs/m19`, `build/logs/m24`, `build/m19/out` (kernel),
-`build/m24/{out,mesa,glmark2}`. Next: T3 round 18 on m19a (Switch
-Kernel task both ways, a Wi-Fi dongle on 5.10, PSP Vulkan default, the
-menu and a GLES port), the rest of item 6 (charger/gauge over a full
-charge, muhotkey on `rk805 pwrkey`, Flycast/N64/NDS on Vulkan), an
-image with the muos-boot-slot fix and the fake-sleep power key fix
-(`muos-suspend` matched only 4.4's `rk8xx_pwrkey`: sleeping on the
-charger under 5.10 never woke; detection T2 on 5.10), then M21.
+`build/m24/{out,mesa,glmark2}`. Next: T3 round 18 on m19b (T3
+queue), the rest of item 6 (charger/gauge over a full
+charge, muhotkey on `rk805 pwrkey`, Flycast/N64/NDS on Vulkan), then
+M21. (m19b fixed `muos-suspend`'s fake sleep: it matched only 4.4's
+`rk8xx_pwrkey`, so sleeping on the charger under 5.10 never woke.)
