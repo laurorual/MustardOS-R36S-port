@@ -135,3 +135,9 @@ With the headphones unplugged: learn again which way this console's headphone ja
 Headphone jack checked	Mufa de căști verificată
 Not needed on this model	Nu este necesar pe acest model
 Unplug the headphones and run it again	Deconectează căștile și rulează din nou
+Switch Kernel	Schimbă kernelul
+Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.	Comută între kernelul 5.10 (implicit: Vulkan, PSP mai rapid) și kernelul mai vechi 4.4. Dispozitivul repornește cu celălalt kernel; dacă nu pornește, cel actual revine singur.
+The device restarts on the other kernel; if it does not start, the current one comes back by itself.	Dispozitivul repornește cu celălalt kernel; dacă nu pornește, cel actual revine singur.
+Restart	Repornește
+The kernel could not be switched	Kernelul nu a putut fi schimbat
+Restarting on the other kernel	Repornire cu celălalt kernel

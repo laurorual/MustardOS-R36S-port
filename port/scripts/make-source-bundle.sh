@@ -17,6 +17,9 @@
 #                        boot-record U-Boot sources, muxretro/frontend patches)
 #   linux, u-boot        the kernel (also its in-tree modules, rtl8821cu) and
 #                        U-Boot trees at their pinned commits (git archive)
+#   linux-5.10, wifi-*   M19 (decision 79): the default 5.10 kernel (DavOS,
+#                        build-kernel-510.sh; its patches are in this repo)
+#                        and its out-of-tree USB Wi-Fi drivers at their pins
 #   scummvm              v2026.4.0 + backends/platform/libretro/deps
 #   yabasanshiro-sa      the standalone with its submodules (eigen) and
 #                        its ExternalProject deps (yaba-dep-*)
@@ -31,7 +34,7 @@
 #   buildroot-legal-info licence texts and sources of every root-filesystem
 #                        package (build-image.sh legal-info)
 #   model-dts            the source (DTS) of every model DTB (M10)
-# Not included (no source exists): Mali r13p0 userspace, DraStic,
+# Not included (no source exists): Mali r13p0 and g29p1 userspace, DraStic,
 # libadvdrastic.so; see docs/LICENSING.md.
 set -euo pipefail
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
@@ -47,6 +50,11 @@ trees=("linux:$b/phase4/linux-base:d8402159c04b1044106b4f27b7ed7c22ed09228f"
        "frotz:$b/m15/frotz/src:acf205585a9472d27c07c0fe62da4b8bc89d1ec7"
        "retroarch:$b/m18/retroarch-src:69a4f0ea1e8aaf442ae4858f2e7f2b31a1776576"
        "libvpx:$b/m17/libvpx-src:10b9492dcf05b652e2e4b370e205bd605d421972"
+       "linux-5.10:$b/m19/linux-5.10:fec2d9be5a199a98f0297063ebad8041851e083e"
+       "wifi-8821cu:$b/m19/wifi/8821cu:bda65aac150d2cde0df9603206eec23a6f3b77c4"
+       "wifi-88x2bu:$b/m19/wifi/88x2bu:418d71cc00cd18b4a671f8c49ecce9b19cbfd3c9"
+       "wifi-8812au:$b/m19/wifi/8812au:4722250273e4316daf9d8688e9916ea94c36a5ff"
+       "wifi-8188fu:$b/m19/wifi/8188fu:cefa9185df3e56d7208a8c147d0cf57b2440908f"
        "buildroot:$b/phase4/buildroot:")
 # name:dir (plain source trees)
 plain=("frontend-libs:$b/phase4/frontend-libs/source" "muxretro-provider:$b/phase4/muxretro-provider/source"

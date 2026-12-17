@@ -135,3 +135,9 @@ With the headphones unplugged: learn again which way this console's headphone ja
 Headphone jack checked	Soicéad cluasán seiceáilte
 Not needed on this model	Níl gá leis ar an tsamhail seo
 Unplug the headphones and run it again	Bain na cluasáin amach agus rith arís é
+Switch Kernel	Athraigh an eithne
+Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.	Athraíonn sé idir eithne 5.10 (an réamhshocrú: Vulkan, PSP níos tapúla) agus an seaneithne 4.4. Atosaíonn an gléas ar an eithne eile; mura dtosaíonn sé, filleann an ceann reatha uaidh féin.
+The device restarts on the other kernel; if it does not start, the current one comes back by itself.	Atosaíonn an gléas ar an eithne eile; mura dtosaíonn sé, filleann an ceann reatha uaidh féin.
+Restart	Atosaigh
+The kernel could not be switched	Níorbh fhéidir an eithne a athrú
+Restarting on the other kernel	Ag atosú ar an eithne eile

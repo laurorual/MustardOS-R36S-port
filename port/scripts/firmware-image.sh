@@ -20,7 +20,11 @@
 # the trial root) next to build/m3a. M3b: BOOT_DIR (build-boot.sh output)
 # supplies uboot.img (sector 16384) and the kernel + DTB, copied to p1 under
 # content names; boot records: main = them, previous = the M2 Image + DTB
-# already on p1, no trial. Runs rootless on the host (e2fsprogs, mtools,
+# already on p1, no trial. M19 (decision 79): the 5.10 kernel
+# (build-kernel-510.sh, build/m19/out, pinned below) is the default: main =
+# 5.10 + the stock DTB, previous = 4.4 (BOOT_DIR) + the same DTB;
+# kernel-variants.txt (k510=, k44=) tells muos-boot-sync and muos-kernel
+# which Image is which. Runs rootless on the host (e2fsprogs, mtools,
 # dosfstools, zstd). The output is PRIVATE: never commit or share it.
 set -euo pipefail
 export LC_ALL=C
@@ -37,6 +41,7 @@ base_p2_sectors=1048576 base_p3_start=1310720 p3_start=2359296 p3_sectors=209715
 m2_image=780935823cb8c86e4330c8c8157ebb4005fb5580e68e72c4b0c4e480bab42d2f
 m2_dtb=496bbe3591f8619f059ebc384277ecdd17fd41f956aef40de20afb46b92d5b49
 r35s_uboot_dtb=82e2a6156de99493a41dd32186936573283e6dacbc6e1858dbe9b53a49df42fb # base p1's U-Boot control DTB
+k510_image=81ec4dd51147937c3eb0617a374c621107a86bad85a87cd9ee0ad45374cfac59 # 5.10.252-DavOS fec2d9b + kernel-5.10 0001-0006
 private=(/var/lib/muos-network/dropbear_ed25519_host_key /var/lib/muos-network/network.conf
     /etc/muos-network-authorized_key)
 
@@ -160,6 +165,11 @@ kimg=$bootd/Image kdtb=$bootd/rk3326-muos-r35s-panel0.dtb
 kin=Image-$(sha "$kimg" | cut -c1-12) kdn=panel0-$(sha "$kdtb" | cut -c1-12).dtb
 bf=$work/bootfiles; mkdir -p "$bf"
 cp "$kimg" "$bf/$kin"; cp "$kdtb" "$bf/$kdn"
+k510img=$repo/build/m19/out/Image
+[ "$(sha "$k510img")" = "$k510_image" ] || { echo "$k510img is not the pinned 5.10 kernel" >&2; exit 1; }
+k510n=Image-$(printf '%s' "$k510_image" | cut -c1-12)
+cp "$k510img" "$bf/$k510n"
+printf 'default=k510\nk510=%s\nk44=%s\n' "$k510n" "$kin" > "$bf/kernel-variants.txt"
 printf 'stock=%s\n' "$kdn" > "$bf/dtb-variants.txt"
 for c in 25 50 75 100; do for g in 0 25 50 75; do
     "$repo/port/scripts/make-dtb-uv.sh" "$kdtb" "$work/uv.dtb" $c $g > /dev/null
@@ -253,10 +263,10 @@ done
 dd if="$img" of="$work/p1.img" bs=512 skip=$p1_start count=$p1_sectors status=none
 fsck.fat -n "$work/p1.img" > "$work/fsck-p1.txt" 2>&1 || { cat "$work/fsck-p1.txt"; echo 'p1 fsck failed' >&2; exit 1; }
 rm -f "$work/p1.img"
-br=$repo/port/scripts/bootrec.py klabel="m3b $(sha "$kimg" | cut -c1-8)"
-python3 "$br" encode valid "$kimg" "$kdtb" "$klabel" "$work/main.rec" --image-name "$kin" --fdt-name "$kdn"
-python3 "$br" encode valid "$work/m2.Image" "$work/m2.dtb" 'm2 4.4.189' "$work/prev.rec" \
-    --image-name Image --fdt-name rk3326-muos-r35s-panel0.dtb
+br=$repo/port/scripts/bootrec.py klabel="k510 $(printf '%s' "$k510_image" | cut -c1-8)"
+python3 "$br" encode valid "$k510img" "$kdtb" "$klabel" "$work/main.rec" --image-name "$k510n" --fdt-name "$kdn"
+python3 "$br" encode valid "$kimg" "$kdtb" "m3b $(sha "$kimg" | cut -c1-8)" "$work/prev.rec" \
+    --image-name "$kin" --fdt-name "$kdn"
 head -c 512 /dev/zero > "$work/trial.rec"
 cat "$work/main.rec" "$work/prev.rec" "$work/trial.rec" | dd of="$img" bs=512 seek=32 conv=notrunc status=none
 [ "$(stat -c %s "$bootd/uboot.img")" = 4194304 ] || { echo 'uboot.img is not 4 MiB' >&2; exit 1; }
@@ -264,7 +274,7 @@ dd if="$bootd/uboot.img" of="$img" bs=512 seek=16384 conv=notrunc status=none
 cmp -s "$bootd/uboot.img" <(dd if="$img" bs=512 skip=16384 count=8192 status=none)
 cmp -s <(cat "$work/main.rec" "$work/prev.rec" "$work/trial.rec") <(dd if="$img" bs=512 skip=32 count=3 status=none)
 uboot_sum=$(sha "$bootd/uboot.img")
-echo "main: $kin + $kdn ($klabel); previous: Image + rk3326-muos-r35s-panel0.dtb (m2)"
+echo "main: $k510n + $kdn ($klabel); previous: $kin + $kdn (4.4)"
 
 if [ "$variant" = public ] || [ "${MUOS_FIRST_BOOT:-0}" = 1 ]; then
     echo "== p3: fresh MUOSDATA (same features as the base p3), data marker only"
@@ -319,8 +329,8 @@ rootfs_sha256=$(sha256sum "$rootfs" | cut -d' ' -f1)
 base=$(basename "$base") base_raw_sha256=$(sed -n 's/^raw_sha256=//p' "${base%.img.zst}.manifest")
 p2_features=$(tr ' ' ',' <<< "$features")
 uboot_sha256=$uboot_sum
-boot_main=$kin,$kdn,$(sha "$kimg"),$(sha "$kdtb")
-boot_previous=Image,rk3326-muos-r35s-panel0.dtb,$m2_image,$m2_dtb
+boot_main=$k510n,$kdn,$k510_image,$(sha "$kdtb")
+boot_previous=$kin,$kdn,$(sha "$kimg"),$(sha "$kdtb")
 boot_undervolt=$udn,$(sha "$bf/$udn")
 $([ "$variant" = public ] && echo 'private=no  # public variant: check-public-image.sh passed' || echo 'private=yes  # contains Wi-Fi PSK, SSH host key and authorized_keys')
 EOF

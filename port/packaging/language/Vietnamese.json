@@ -138,6 +138,12 @@
     "Not needed on this model": "Không cần trên mẫu máy này",
     "Unplug the headphones and run it again": "Rút tai nghe rồi chạy lại",
     "Install Scrappy": "Cài đặt Scrappy",
-    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Tải Scrappy (khoảng 55 MB, từ các bản phát hành trên GitHub) về thẻ (cần Wi-Fi). Sau đó mở trong Ứng dụng để tải ảnh bìa cho trò chơi của bạn."
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Tải Scrappy (khoảng 55 MB, từ các bản phát hành trên GitHub) về thẻ (cần Wi-Fi). Sau đó mở trong Ứng dụng để tải ảnh bìa cho trò chơi của bạn.",
+    "Switch Kernel": "Đổi kernel",
+    "Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Chuyển giữa kernel 5.10 (mặc định: Vulkan, PSP nhanh hơn) và kernel 4.4 cũ hơn. Máy khởi động lại với kernel kia; nếu nó không khởi động được, kernel hiện tại sẽ tự quay lại.",
+    "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Máy khởi động lại với kernel kia; nếu nó không khởi động được, kernel hiện tại sẽ tự quay lại.",
+    "Restart": "Khởi động lại",
+    "The kernel could not be switched": "Không thể đổi kernel",
+    "Restarting on the other kernel": "Đang khởi động lại với kernel kia"
   }
 }

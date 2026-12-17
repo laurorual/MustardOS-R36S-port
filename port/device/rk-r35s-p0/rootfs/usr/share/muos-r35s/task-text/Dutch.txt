@@ -135,3 +135,9 @@ With the headphones unplugged: learn again which way this console's headphone ja
 Headphone jack checked	Koptelefoonaansluiting gecontroleerd
 Not needed on this model	Niet nodig op dit model
 Unplug the headphones and run it again	Koppel de koptelefoon los en voer het opnieuw uit
+Switch Kernel	Kernel wisselen
+Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.	Wisselt tussen kernel 5.10 (standaard: Vulkan, snellere PSP) en de oudere kernel 4.4. Het apparaat herstart met de andere kernel; start die niet, dan komt de huidige vanzelf terug.
+The device restarts on the other kernel; if it does not start, the current one comes back by itself.	Het apparaat herstart met de andere kernel; start die niet, dan komt de huidige vanzelf terug.
+Restart	Herstarten
+The kernel could not be switched	De kernel kon niet worden gewisseld
+Restarting on the other kernel	Herstarten met de andere kernel

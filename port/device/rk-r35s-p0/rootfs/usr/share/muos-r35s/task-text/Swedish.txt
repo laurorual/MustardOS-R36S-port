@@ -135,3 +135,9 @@ With the headphones unplugged: learn again which way this console's headphone ja
 Headphone jack checked	Hörlursuttaget kontrollerat
 Not needed on this model	Behövs inte på den här modellen
 Unplug the headphones and run it again	Koppla ur hörlurarna och kör igen
+Switch Kernel	Byt kärna
+Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.	Byter mellan kärnan 5.10 (standard: Vulkan, snabbare PSP) och den äldre kärnan 4.4. Enheten startar om med den andra kärnan; startar den inte kommer den nuvarande tillbaka av sig själv.
+The device restarts on the other kernel; if it does not start, the current one comes back by itself.	Enheten startar om med den andra kärnan; startar den inte kommer den nuvarande tillbaka av sig själv.
+Restart	Starta om
+The kernel could not be switched	Kärnan kunde inte bytas
+Restarting on the other kernel	Startar om med den andra kärnan

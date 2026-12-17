@@ -138,6 +138,12 @@
     "Not needed on this model": "U tohoto modelu není potřeba",
     "Unplug the headphones and run it again": "Odpojte sluchátka a spusťte znovu",
     "Install Scrappy": "Nainstalovat Scrappy",
-    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Stáhne Scrappy (asi 55 MB, z jeho vydání na GitHubu) na kartu (potřebuje Wi-Fi). Pak se otevírá z Aplikací a stahuje obaly vašich her."
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Stáhne Scrappy (asi 55 MB, z jeho vydání na GitHubu) na kartu (potřebuje Wi-Fi). Pak se otevírá z Aplikací a stahuje obaly vašich her.",
+    "Switch Kernel": "Přepnout jádro",
+    "Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Přepíná mezi jádrem 5.10 (výchozí: Vulkan, rychlejší PSP) a starším jádrem 4.4. Zařízení se restartuje s druhým jádrem; pokud se nespustí, současné se vrátí samo.",
+    "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Zařízení se restartuje s druhým jádrem; pokud se nespustí, současné se vrátí samo.",
+    "Restart": "Restartovat",
+    "The kernel could not be switched": "Jádro se nepodařilo přepnout",
+    "Restarting on the other kernel": "Restart s druhým jádrem"
   }
 }

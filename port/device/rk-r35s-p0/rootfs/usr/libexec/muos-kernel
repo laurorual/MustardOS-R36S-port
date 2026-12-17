@@ -1,0 +1,44 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# M19 (decision 79): the firmware ships two kernels (kernel-variants.txt in
+# the boot files: default=k510, k510=Image-..., k44=Image-...). 5.10 is the
+# default (Vulkan, libmali g29p1); 4.4 the optional one (its stack comes
+# from kernel44.sqfs, S05muos-kernel-stack). The choice is the Image the
+# main boot record names; muos-boot-sync keeps it across updates.
+#
+#   muos-kernel status       running=KEY main=KEY other=KEY
+#   muos-kernel switch [KEY] arm KEY (default: the other one) as a one-shot
+#                            trial with main's DTB, label kernel-switch:
+#                            the next start tries it; muos-boot-sync
+#                            promotes it once the menu has been up for 20 s,
+#                            and a trial that never reaches the menu falls
+#                            back to the current kernel by itself
+set -eu
+src=/usr/share/muos-r35s/boot kv=/usr/share/muos-r35s/boot/kernel-variants.txt
+tmp=/run/muos-kernel; mkdir -p "$tmp"
+die() { echo "muos-kernel: $*" >&2; exit 1; }
+[ -f $kv ] || die 'this firmware ships one kernel'
+file_of() { sed -n "s/^$1=//p" $kv | head -n 1; }
+record() { # SLOT FIELD
+    case $1 in main) sec=32 ;; previous) sec=33 ;; trial) sec=34 ;; *) return 1 ;; esac
+    dd if="$(/usr/libexec/muos-boot-disk)" of="$tmp/rec" bs=512 skip=$sec count=1 2>/dev/null
+    /usr/libexec/muos-bootrec decode "$tmp/rec" 2>/dev/null | sed -n "s/^$2=//p"
+}
+key_of() { # IMAGE: its key in the shipped or p1 list, else "unknown"
+    k=$(sed -n "s/^\(k[0-9a-z]*\)=$1\$/\1/p" $kv /boot/kernel-variants.txt 2>/dev/null | head -n 1)
+    echo "${k:-unknown}"
+}
+running() { case $(uname -r) in 4.4.*) echo k44 ;; 5.10.*) echo k510 ;; *) echo unknown ;; esac; }
+other() { [ "$(running)" = k44 ] && echo k510 || echo k44; }
+case ${1:-status} in
+status) echo "running=$(running) main=$(key_of "$(record main image)") other=$(other)" ;;
+switch)
+    k=${2:-$(other)}
+    img=$(file_of "$k"); [ -n "$img" ] || die "no kernel $k"
+    [ -f "$src/$img" ] || die "missing $src/$img"
+    fdt=$(record main fdt); [ -n "$fdt" ] && [ -f "/boot/$fdt" ] || die 'main boot record unreadable'
+    [ "$(record main image)" != "$img" ] || [ "$(running)" != "$k" ] || die "already on $k"
+    /usr/libexec/muos-boot-slot install-trial "$src/$img" "/boot/$fdt" kernel-switch > /dev/null
+    echo "armed $k: $img + $fdt; restart to try it" ;;
+*) sed -n '9,15p' "$0"; exit 2 ;;
+esac

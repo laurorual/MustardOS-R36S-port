@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# M19 (decision 79): the firmware inputs that make 5.10 the default kernel,
+# staged under build/m19/stage (reflinks) with their image paths, then
+# pinned in port/packaging/firmware-inputs.json:
+#   /lib/modules/<krel>                  build-kernel-510.sh build (modules
+#                                        + out-of-tree Wi-Fi)
+#   /usr/lib/libmali-bifrost-g31-g29p1.so        libmali-next bf621d15,
+#   /usr/lib32/libmali-bifrost-g31-g29p1-gles.so unmodified (Arm EULA)
+#   /usr/share/licenses/libmali-g29p1/END_USER_LICENCE_AGREEMENT.txt
+#   /opt/muos/share/emulator/ppsspp      the Vulkan builds (build-ppsspp-sa.sh
+#   /opt/muos/share/emulator/ppsspp-2021 build vk | 2021vk), GLES too
+#   /usr/lib/muos-levelbar.so            with the Vulkan layer (build-levelbar.sh)
+# The 4.4 stack (its modules, the r13p0 libmali pair) stays pinned as it
+# was; firmware-post-build.sh packs it into kernel44.sqfs. The 5.10 Image
+# itself goes to p1 and the boot files through firmware-image.sh.
+#
+#   stage-k510.sh check   stage and compare with the pins (no change)
+#   stage-k510.sh pin     stage and (re)pin; then build-image.sh inputs
+set -euo pipefail
+export LC_ALL=C
+repo=$(cd "$(dirname "$0")/../.." && pwd)
+st=$repo/build/m19/stage man=$repo/port/packaging/firmware-inputs.json
+fi=$repo/port/scripts/firmware-inputs.py
+mali=$repo/build/m19/libmali-next
+mali_sha=9a931238 mali32_sha=fa144693 eula_sha=a78acc73 # sha256 prefixes
+cmd=${1:-}; case $cmd in check|pin) ;; *) sed -n '3,20p' "$0" >&2; exit 2 ;; esac
+(cd "$repo/build/m19/out" && sha256sum -c --quiet SHA256SUMS)
+krel=$(cat "$repo/build/m19/out/krel")
+pre() { [ "$(sha256sum < "$1" | cut -c1-8)" = "$2" ] || { echo "$1: sha256 is not $2..." >&2; exit 1; }; }
+pre "$mali/libmali-bifrost-g31-g29p1.so" $mali_sha
+pre "$mali/armhf/libmali-bifrost-g31-g29p1-gles.so" $mali32_sha
+pre "$mali/END_USER_LICENCE_AGREEMENT.txt" $eula_sha
+rm -rf "$st"; mkdir -p "$st/usr/lib" "$st/usr/lib32" "$st/usr/share/licenses/libmali-g29p1" \
+    "$st/opt/muos/share/emulator"
+tar -C "$st" -xzf "$repo/build/m19/out/modules-$krel.tar.gz"
+c() { cp --reflink=auto "$1" "$2"; }
+c "$mali/libmali-bifrost-g31-g29p1.so" "$st/usr/lib/"
+c "$mali/armhf/libmali-bifrost-g31-g29p1-gles.so" "$st/usr/lib32/"
+chmod 755 "$st/usr/lib/libmali-bifrost-g31-g29p1.so" "$st/usr/lib32/libmali-bifrost-g31-g29p1-gles.so"
+c "$mali/END_USER_LICENCE_AGREEMENT.txt" "$st/usr/share/licenses/libmali-g29p1/"
+cp -a --reflink=auto "$repo/build/m8/ppsspp-vk/tree/opt/muos/share/emulator/ppsspp-vk" "$st/opt/muos/share/emulator/ppsspp"
+cp -a --reflink=auto "$repo/build/m8/ppsspp-2021-vk/tree/opt/muos/share/emulator/ppsspp-2021-vk" "$st/opt/muos/share/emulator/ppsspp-2021"
+c "$repo/build/m12/levelbar/tree/usr/lib/muos-levelbar.so" "$st/usr/lib/"
+if [ "$cmd" = check ]; then
+    python3 - "$man" "$st" <<'EOF'
+import hashlib, json, os, sys
+man, st = sys.argv[1:]
+pins = {e['path']: e for e in json.load(open(man))['entries'] if e['type'] == 'file'}
+bad = 0
+for d, _, names in os.walk(st):
+    for n in names:
+        p = os.path.join(d, n); dest = '/' + os.path.relpath(p, st)
+        if os.path.islink(p):
+            continue
+        h = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+        if pins.get(dest, {}).get('sha256') != h:
+            bad += 1; print('differs:', dest)
+print('stage-k510: %s' % ('all pinned' if not bad else '%d differ' % bad))
+sys.exit(1 if bad else 0)
+EOF
+    exit
+fi
+for t in "lib/modules/$krel" opt/muos/share/emulator/ppsspp opt/muos/share/emulator/ppsspp-2021; do
+    python3 "$fi" pin-tree "$man" "$st" "$t"
+done
+python3 "$fi" pin-tree "$man" "$st" usr/share/licenses/libmali-g29p1
+for f in usr/lib/libmali-bifrost-g31-g29p1.so usr/lib32/libmali-bifrost-g31-g29p1-gles.so usr/lib/muos-levelbar.so; do
+    python3 "$fi" pin-file "$man" "/$f" "$st/$f"
+done

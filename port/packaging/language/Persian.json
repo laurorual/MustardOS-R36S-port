@@ -138,6 +138,12 @@
     "Not needed on this model": "در این مدل لازم نیست",
     "Unplug the headphones and run it again": "هدفون را جدا کنید و دوباره اجرا کنید",
     "Install Scrappy": "نصب Scrappy",
-    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Scrappy را (حدود ۵۵ مگابایت، از نسخه‌های آن در GitHub) روی کارت دانلود می‌کند (به Wi-Fi نیاز دارد). سپس از برنامه‌ها باز می‌شود و جلدهای بازی‌های شما را دانلود می‌کند."
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Scrappy را (حدود ۵۵ مگابایت، از نسخه‌های آن در GitHub) روی کارت دانلود می‌کند (به Wi-Fi نیاز دارد). سپس از برنامه‌ها باز می‌شود و جلدهای بازی‌های شما را دانلود می‌کند.",
+    "Switch Kernel": "تغییر هسته",
+    "Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "بین هسته 5.10 (پیش‌فرض: Vulkan، PSP سریع‌تر) و هسته قدیمی‌تر 4.4 جابه‌جا می‌کند. دستگاه با هسته دیگر دوباره راه‌اندازی می‌شود؛ اگر بالا نیاید، هسته فعلی خودبه‌خود برمی‌گردد.",
+    "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "دستگاه با هسته دیگر دوباره راه‌اندازی می‌شود؛ اگر بالا نیاید، هسته فعلی خودبه‌خود برمی‌گردد.",
+    "Restart": "راه‌اندازی دوباره",
+    "The kernel could not be switched": "تغییر هسته ممکن نشد",
+    "Restarting on the other kernel": "راه‌اندازی دوباره با هسته دیگر"
   }
 }

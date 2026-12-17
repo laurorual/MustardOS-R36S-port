@@ -13,7 +13,11 @@
 # MUOS/port/ppsspp (PSP/SAVEDATA, PSP/PPSSPP_STATE, PSP/SYSTEM).
 # Settings and controls: dArkOS's RG351MP files (/usr/share/muos-r35s/
 # ppsspp), copied once; later changes in PPSSPP's own menu stay. As
-# dArkOSen's ppsspp.sh, the OpenGL backend is forced on every start.
+# dArkOSen's ppsspp.sh, the backend is forced on every start: M19
+# (decision 79) Vulkan on the 5.10 kernel (libmali g29p1; God of War +15 %
+# on 1.12.3, +14 % on 1.20.4), OpenGL on 4.4 (r13p0 has no Vulkan). Both
+# builds have both backends; the volume bar over Vulkan is the implicit
+# layer VK_LAYER_MUOS_levelbar (muos-levelbar.so).
 # Controls: muOS's label mapping of the muOS-Keys pad (gamecontrollerdb
 # retro.txt, the one dArkOSen's controls.ini expects: Cross = B, Circle =
 # A, Square = Y, Triangle = X). Fn = PPSSPP's pause menu (save/load state,
@@ -43,8 +47,9 @@ if [ "$name" = ppsspp-2021 ]; then # both versions share the saves (a link, or a
     /usr/libexec/muos-link-or-bind /userdata/MUOS/port/ppsspp/PSP/SAVEDATA "$cfg/ppsspp/PSP/SAVEDATA" || say "SAVEDATA not shared"
 fi
 backend='0 (OPENGL)'
-# T2 hook (M19, 5.10 trial): another backend ("3 (VULKAN)") and the trial's
-# libraries (an env file: LD_LIBRARY_PATH, VK_ICD_FILENAMES)
+[ "$(cat /run/muos/kernel-stack 2>/dev/null)" != k510 ] || backend='3 (VULKAN)'
+# T2 hook (M19): another backend ("0 (OPENGL)" to compare) and libraries
+# (an env file: LD_LIBRARY_PATH, VK_ICD_FILENAMES)
 [ -s /run/muos/ppsspp-backend ] && backend=$(cat /run/muos/ppsspp-backend)
 # shellcheck disable=SC1091
 [ -s /run/muos/ppsspp-env ] && . /run/muos/ppsspp-env

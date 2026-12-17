@@ -53,13 +53,19 @@ System
   Bitter Bizarro (boot logo LMarcoMiranda, icon glyphs Line Icons 5, overlay indicators AntiKk, navigation
   sounds Aedilic Inc.); C64, Dracula and Orange by antiKk; GB Dark by inteLLiAim (original: Alukim);
   mubiOS by RazamaBazakart.
-- Linux kernel 4.4 (rk351 BSP), GPL-2.0: https://github.com/christianhaitian/linux $(git -C "$repo/build/phase4/linux-base" rev-parse HEAD 2>/dev/null || echo see-build-boot.sh)
+- Linux kernel 5.10 (the default; DavOS, dArkOSen BSP kernel), GPL-2.0: https://github.com/djparentx/dArkOSen-BSP-kernel
+  fec2d9be5a199a98f0297063ebad8041851e083e + the port's patches; USB Wi-Fi drivers (GPL-2.0): morrownr 8821cu,
+  88x2bu, 8812au and kelebek333 rtl8188fu at the commits in the source bundle
+- Linux kernel 4.4 (rk351 BSP, the optional kernel), GPL-2.0: https://github.com/christianhaitian/linux $(git -C "$repo/build/phase4/linux-base" rev-parse HEAD 2>/dev/null || echo see-build-boot.sh)
 - U-Boot, GPL-2.0+: https://github.com/christianhaitian/RG351MP-u-boot 5606e804ffe8f9e5427d55c8da04c638f01a9391 + the port's patches
 - Rockchip rkbin boot payloads (DDR init, miniloader, BL31, BL32), rkbin LICENSE: https://github.com/rockchip-linux/rkbin
 - Buildroot 2025.02 root filesystem packages: licences and sources per package (Buildroot legal-info in the source bundle)
+- Mali-G31 g29p1 userspace driver (c) Arm Limited, as published by Rockchip (libmali-next), unmodified (aarch64 with
+  Vulkan, arm32 GLES), for the 5.10 kernel; Arm Mali userspace driver EULA in /usr/share/licenses/libmali-g29p1
 - Mali-G31 r13p0 userspace driver (c) Arm Limited, as published by Hardkernel for the ODROID-GO Advance
-  (rk3326_r13p0_gbm_with_vulkan_and_cl.zip), unmodified (the aarch64 and the arm32 member); proprietary, no terms
-  were supplied with it
+  (rk3326_r13p0_gbm_with_vulkan_and_cl.zip), unmodified (the aarch64 and the arm32 member), for the 4.4 kernel;
+  proprietary, no terms were supplied with it
+- Khronos Vulkan loader 1.3.262, Apache-2.0: Buildroot package, source in the bundle
 - armhf (32-bit) libraries in /usr/lib32 for PortMaster ports: a second Buildroot 2025.02 build (glibc, SDL2, PipeWire
   client, codecs...); licences and sources per package in the source bundle (legal-info)
 - Bluetooth: BlueZ 5.79 (GPL-2.0+, LGPL-2.1+), SBC (LGPL-2.1+); USB function: android-tools adbd (Apache-2.0, BSD),

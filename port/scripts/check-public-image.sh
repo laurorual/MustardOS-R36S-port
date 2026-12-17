@@ -63,8 +63,23 @@ p2_grep() { debugfs -R "cat $1" "$work/p2.img" 2>/dev/null | grep -qF -- "$2"; }
 # Realtek files LICENSING.md marks permitted (pinned in wifi-firmware.txt)
 check "Bluetooth firmware rtl_bt/rtl8821c_fw.bin is the pinned 2020 file" \
     p2_sha /lib/firmware/rtl_bt/rtl8821c_fw.bin d42b2164b09650e9f5dac980a925e11790ff94a5e51c173c6932f47e1415d16c
-check "libmali is the unmodified Hardkernel r13p0 binary" \
-    p2_sha /usr/lib/libmali-bifrost-g31-rxp0-gbm.so 2a067ea38256c3de139b2a5396d3101f7c7777b1e19d59017b2c02172500d0ea
+# M19 (decision 79): 5.10 is the default kernel; its Mali userspace is
+# libmali g29p1 (Arm EULA: unmodified, with the licence text); r13p0 (4.4)
+# ships unmodified inside kernel44.sqfs
+check "libmali g29p1 is the unmodified Rockchip binary" \
+    p2_sha /usr/lib/libmali-bifrost-g31-g29p1.so 9a931238bf5dd65d58e30bc92d6ab4e8417f858b5778dc2fb7fb6430dc7d3b83
+check "libmali g29p1 arm32 GLES is the unmodified Rockchip binary" \
+    p2_sha /usr/lib32/libmali-bifrost-g31-g29p1-gles.so fa1446933d78dea600effdd8bc9a7ad30767ab41d323a15c74541a691a4193c5
+check "the Arm Mali EULA ships with g29p1" \
+    p2_sha /usr/share/licenses/libmali-g29p1/END_USER_LICENCE_AGREEMENT.txt a78acc73de9909efb879800d4daa4640c4aaa55cd751238a133954aba15e4285
+# shellcheck disable=SC2329
+k44_mali() {
+    debugfs -R 'dump /usr/share/muos-r35s/kernel44.sqfs '"$work/k44.sqfs" "$work/p2.img" > /dev/null 2>&1 &&
+        [ "$(unsquashfs -cat "$work/k44.sqfs" usr/lib/libmali-bifrost-g31-rxp0-gbm.so 2>/dev/null | sha256sum | cut -d' ' -f1)" = \
+            2a067ea38256c3de139b2a5396d3101f7c7777b1e19d59017b2c02172500d0ea ]
+    r=$?; rm -f "$work/k44.sqfs"; return $r
+}
+check "kernel44.sqfs holds the unmodified Hardkernel r13p0 binary" k44_mali
 check "DraStic r2.5.2.2 is included" \
     p2_sha /opt/muos/share/emulator/drastic/drastic dab3275ef772451b9235b78e64b2d0d041a28ac22937668231088c76b709e218
 # shellcheck disable=SC2329

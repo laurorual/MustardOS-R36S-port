@@ -138,6 +138,12 @@
     "Not needed on this model": "Nu este necesar pe acest model",
     "Unplug the headphones and run it again": "Deconectează căștile și rulează din nou",
     "Install Scrappy": "Instalează Scrappy",
-    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Descarcă Scrappy (aproximativ 55 MB, din versiunile sale de pe GitHub) pe card (necesită Wi-Fi). Apoi se deschide din Aplicații, unde descarcă copertele jocurilor tale."
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Descarcă Scrappy (aproximativ 55 MB, din versiunile sale de pe GitHub) pe card (necesită Wi-Fi). Apoi se deschide din Aplicații, unde descarcă copertele jocurilor tale.",
+    "Switch Kernel": "Schimbă kernelul",
+    "Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Comută între kernelul 5.10 (implicit: Vulkan, PSP mai rapid) și kernelul mai vechi 4.4. Dispozitivul repornește cu celălalt kernel; dacă nu pornește, cel actual revine singur.",
+    "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Dispozitivul repornește cu celălalt kernel; dacă nu pornește, cel actual revine singur.",
+    "Restart": "Repornește",
+    "The kernel could not be switched": "Kernelul nu a putut fi schimbat",
+    "Restarting on the other kernel": "Repornire cu celălalt kernel"
   }
 }

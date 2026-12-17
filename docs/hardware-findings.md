@@ -1097,6 +1097,18 @@ The open problems behind each "partial" are in STATUS.
   (`t2-gbm-gles`: GLES 3.2, readback OK) but only through
   `eglGetPlatformDisplay(EGL_PLATFORM_GBM_KHR)`: `eglGetDisplay(gbm)`
   gives EGL_BAD_DISPLAY (SDL2 takes the platform call).
+- **5.10 as the default kernel (M19 item 5, 2026-12-17):** one DTB set
+  serves both kernels (the port's Panel 0 DTB, undervolt copies and model
+  DTBs). 4.4's userland stack lives in `kernel44.sqfs` (4.4's squashfs
+  reads zlib only), mounted by `S05muos-kernel-stack` before udev: modules
+  and both r13p0 libmali bound over the g29p1 paths, the Vulkan ICD folder
+  hidden. Wi-Fi on 5.10: 8821cu, 88x2bu, 8812au, rtl8188fu out of tree
+  (load T2 OK without hardware), r8188eu, rtl8192cu, rtl8xxxu, mt7601u,
+  rt2800usb, rt73usb, rtl8187 in tree; no r8712u or r8723au (rtl8xxxu
+  covers 8723AU). Clone models with `rockchip,key` (4.4 rk_keys, SAR-ADC
+  values over 10 bits / 1.8 V) get the same keys as an `adc-keys` node.
+  PSP God of War beach state on the image builds: 4.4 GLES 12.3, 5.10
+  Vulkan 13.8 frames/s (Vulkan frames need `T2_FLIPS=1`).
 - **Battery effective resistance (2026-11-14):** ~197 mΩ from 1-min load
   steps, ~217 mΩ at charge start (DT `bat_res` says 100).
 - **RTC wake from power-off:** an alarm in `/sys/class/rtc/rtc0/wakealarm`

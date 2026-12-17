@@ -80,19 +80,25 @@ Done (2026-11-29, 2026-12-16):
    fight CPU-bound (Vulkan +10–15 %); idle +8 %.
 
 Left:
-5. Delivery (decision 79): 5.10 the default kernel once its T3 is OK,
-   4.4 an option. The 5.10 Image on p1, its modules, libmali g29p1 and
-   the Vulkan loader in the image. p2 budget (m22k: 1 GiB, 84 MB free):
-   4.4-only today are libmali r13p0 (39 MB), its armhf twin (29 MB) and
-   the 4.4 modules (33 MB) = ~100 MB, which move to an optional p3 "4.4
-   pack"; 5.10 brings libmali g29p1 (60 MB), modules (15 MB), the armhf
-   `libmali-bifrost-g31-g29p1-gles.so` (16 MB, GLES + GBM, no Vulkan;
-   libmali-next `bf621d15`) for the 32-bit ports (gmloader) and
-   the loader; the PPSSPP builds become their Vulkan builds (GLES too)
-   in place, a setting that boots 4.4
-   instead, the update path's kernel trial with fallback, `muos-ppsspp` picking Vulkan on 5.10 (the level-bar
-   layer manifest as an implicit layer); every model's
-   DTB checked on 5.10 at DTB level (decision 78).
+5. Delivery (decision 79), done to T2 2026-12-17 (image m19a, written to
+   the bench p2): main = 5.10, previous = 4.4 on p1;
+   `kernel-variants.txt` (default=k510, k44) in the boot files. p2 holds
+   the 5.10 stack (modules incl. the out-of-tree USB Wi-Fi 8821cu, 88x2bu,
+   8812au, rtl8188fu; libmali g29p1 aarch64 + arm32 GLES with the EULA;
+   Buildroot's Vulkan loader; SDL2 with Vulkan; the PPSSPP Vulkan builds;
+   the level bar as an implicit Vulkan layer); the 4.4 stack (its modules,
+   both r13p0) is `/usr/share/muos-r35s/kernel44.sqfs` (gzip, 42 MB) that
+   `S05muos-kernel-stack` mounts when 4.4 boots. p2 free: 28 MB.
+   `muos-ppsspp` picks Vulkan on 5.10, OpenGL on 4.4. Task Toolkit ->
+   Switch Kernel (`muos-kernel`) arms the other kernel as a trial;
+   `muos-boot-sync` keeps a chosen 4.4 across updates and moves a pre-M19
+   4.4 main to 5.10 through the usual kernel-update trial. Model DTBs:
+   every driver the 36 models use exists on 5.10 except `rockchip,key`
+   (13 clone models' ADC volume keys: a `/muos-adc-keys` node for 5.10's
+   adc-keys, untested on hardware) and the VPU (unused). T2: trial root on
+   4.4 and 5.10 (menu, 32-bit GLES, PSP 12.3 GLES on 4.4 / 13.8 Vulkan on
+   5.10, the bar over Vulkan, Flycast, N64, sleep 2/2), write-p2, the
+   update path's arming and promotion, Switch Kernel both ways.
 6. 5.10-only items: the idle +33 mA (schedutil at 1296 MHz, system
    time), the charger and gauge over a full charge, muhotkey on
    `rk805 pwrkey`, the heavy systems on Vulkan (Flycast, DC/N64/NDS
@@ -100,13 +106,26 @@ Left:
 7. T3 on the R35S under 5.10 (STATUS).
 
 The ROCKNIX/Panfrost mainline measurement is no longer a precondition
-(decision 77); it stays an option in "Kernel base".
+(decision 77); the GPU driver evaluation is M24 (decision 80).
 
 ### M21 — Switch to the winner
 
 Full requalification of the chosen kernel (panel, input, audio, charger
 and battery, sleep, Wi-Fi drivers, every model), delivered through the
 update path's kernel trial.
+
+### M24 — GPU driver evaluation (decision 80)
+
+After M19/M21: is there a GPU driver that gets more out of the Mali-G31
+than libmali g29p1? Candidates: Panfrost + Mesa (the DavOS 5.10 tree has
+`drivers/gpu/drm/panfrost`; Bifrost G31 maturity on 5.10 vs a 6.x
+mainline such as ROCKNIX's is the first question), Mesa's Vulkan
+driver for Bifrost (PanVK) if usable, newer libmali builds. Tests: the
+same scenes as M19 (PSP God of War beach fight on 1.12.3/1.20.4, GLES
+and Vulkan; Flycast, N64 standalone, the menu, a GLES port), frame rate
+and CPU/GPU clocks at fixed governor, power draw, correctness (no
+rendering errors in those scenes). Decision by the numbers: switch, keep
+the blob, or ship both.
 
 ## P3 — standalone emulators beyond upstream
 

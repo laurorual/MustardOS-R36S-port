@@ -138,6 +138,12 @@
     "Not needed on this model": "Ikke nødvendigt på denne model",
     "Unplug the headphones and run it again": "Tag hovedtelefonerne ud og kør det igen",
     "Install Scrappy": "Installer Scrappy",
-    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Henter Scrappy (ca. 55 MB, fra dets GitHub-udgivelser) til kortet (kræver Wi-Fi). Derefter åbnes det fra Programmer, hvor det henter coverbilleder til dine spil."
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Henter Scrappy (ca. 55 MB, fra dets GitHub-udgivelser) til kortet (kræver Wi-Fi). Derefter åbnes det fra Programmer, hvor det henter coverbilleder til dine spil.",
+    "Switch Kernel": "Skift kerne",
+    "Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Skifter mellem kerne 5.10 (standard: Vulkan, hurtigere PSP) og den ældre kerne 4.4. Enheden genstarter med den anden kerne; starter den ikke, kommer den nuværende selv tilbage.",
+    "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Enheden genstarter med den anden kerne; starter den ikke, kommer den nuværende selv tilbage.",
+    "Restart": "Genstart",
+    "The kernel could not be switched": "Kernen kunne ikke skiftes",
+    "Restarting on the other kernel": "Genstarter med den anden kerne"
   }
 }

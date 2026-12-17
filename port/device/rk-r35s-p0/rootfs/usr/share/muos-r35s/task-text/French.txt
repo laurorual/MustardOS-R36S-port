@@ -135,3 +135,9 @@ With the headphones unplugged: learn again which way this console's headphone ja
 Headphone jack checked	Prise casque vérifiée
 Not needed on this model	Inutile sur ce modèle
 Unplug the headphones and run it again	Débranchez le casque et relancez
+Switch Kernel	Changer de noyau
+Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.	Bascule entre le noyau 5.10 (par défaut : Vulkan, PSP plus rapide) et l'ancien noyau 4.4. L'appareil redémarre sur l'autre noyau ; s'il ne démarre pas, l'actuel revient tout seul.
+The device restarts on the other kernel; if it does not start, the current one comes back by itself.	L'appareil redémarre sur l'autre noyau ; s'il ne démarre pas, l'actuel revient tout seul.
+Restart	Redémarrer
+The kernel could not be switched	Impossible de changer de noyau
+Restarting on the other kernel	Redémarrage sur l'autre noyau

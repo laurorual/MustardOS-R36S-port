@@ -146,3 +146,9 @@ BR2_PACKAGE_LINUXCONSOLETOOLS_JOYSTICK=y
 BR2_PACKAGE_ANDROID_TOOLS=y
 BR2_PACKAGE_ANDROID_TOOLS_ADBD=y
 BR2_PACKAGE_UMTPRD=y
+# M19 (decision 79): 5.10 is the default kernel. The Khronos Vulkan loader
+# for libmali g29p1 (SDL2 gets --enable-video-vulkan in port/buildroot
+# external.mk); host squashfs-tools for firmware-post-build.sh's
+# kernel44.sqfs (the 4.4 kernel's modules and Mali userspace).
+BR2_PACKAGE_VULKAN_LOADER=y
+BR2_PACKAGE_HOST_SQUASHFS=y

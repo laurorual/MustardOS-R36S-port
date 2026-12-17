@@ -2,7 +2,12 @@
 # rt73usb, rtl8192cu, r8712u, r8723au) from linux-firmware, installed by
 # port/scripts/fetch-wifi-firmware.sh into /lib/firmware. The vendor
 # Realtek drivers (8821cu, 88x2bu, rtl8812au, 8188eu, 8188fu, 8192cu,
-# 8723bu) carry their firmware inside. Redistributable binaries, unmodified,
+# 8723bu) carry their firmware inside on 4.4. M19: the 5.10 kernel's
+# out-of-tree rtl8188fu loads rtlwifi/rtl8188fufw.bin (the same bytes as
+# its repository's copy), and its in-tree r8188eu, rtl8xxxu load theirs
+# from here too (rtl8188eufw, rtl8192eu_nic, rtl8723bu_nic; linux-firmware
+# has no rtl8723bu_bt, only the Bluetooth variant asks for it).
+# Redistributable binaries, unmodified,
 # with their licence files (LICENSES/, shipped in
 # /usr/share/licenses/linux-firmware).
 #   tag TAG
@@ -15,6 +20,10 @@ a57745fa55b7700ff410bc69f3630c889e46d771ac17f6c48bda1c02908116bc rt73.bin
 32846065b017c8b1d2d448e8c0ea2f5e741424809be49f2c6a6261339cd0b0cf rtlwifi/rtl8192cufw_A.bin
 479e5e6732b0e07cfcab4cc190b8c30465c0b7f8c0ed22d742bedd4412cbcf2a rtlwifi/rtl8192cufw_B.bin
 c083f2db36ef33d0ffffc979aba1d40f55fa9dc38dce50f26e0108a21c080286 rtlwifi/rtl8192cufw_TMSC.bin
+e6189d6d7032b83f0ed4284629c43db66262449a866f33fd329e611239f62e1f rtlwifi/rtl8188fufw.bin
+2ff74315287529dec2e50eb57d6e0c97d2116f28ae166773ccdf93b6360000c4 rtlwifi/rtl8188eufw.bin
+b15bc955fba2fc3abc093affe62c9f7284a0b84d4f13f8ce55366488dc9aad8b rtlwifi/rtl8192eu_nic.bin
+a52b5a7be4841b4b2839eddf5122b3300a3610866abe4bb3c3c9e444c8ab7969 rtlwifi/rtl8723bu_nic.bin
 6e84ec69c300b0182c9bc8fa41e88281eeb04013c4a34c341748052c3c6a9d3d rtlwifi/rtl8712u.bin
 d63e39f41dd726b3a833e64fea44696c7b74ad595d31dcaae509b17d247f125c rtlwifi/rtl8723aufw_A.bin
 850374b96076ab4b854ee9dc42ef57f9bd6b24493b74ba6b609c690d17f1c552 rtlwifi/rtl8723aufw_B.bin

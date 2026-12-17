@@ -135,3 +135,9 @@ With the headphones unplugged: learn again which way this console's headphone ja
 Headphone jack checked	Conector de auriculares revisado
 Not needed on this model	No hace falta en este modelo
 Unplug the headphones and run it again	Desconecta los auriculares y vuelve a ejecutarlo
+Switch Kernel	Cambiar kernel
+Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.	Cambia entre el kernel 5.10 (el predeterminado: Vulkan, PSP más rápida) y el kernel 4.4, más antiguo. El dispositivo se reinicia con el otro kernel; si no arranca, vuelve solo el actual.
+The device restarts on the other kernel; if it does not start, the current one comes back by itself.	El dispositivo se reinicia con el otro kernel; si no arranca, vuelve solo el actual.
+Restart	Reiniciar
+The kernel could not be switched	No se pudo cambiar el kernel
+Restarting on the other kernel	Reiniciando con el otro kernel

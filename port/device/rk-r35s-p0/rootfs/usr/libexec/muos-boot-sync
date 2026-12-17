@@ -13,6 +13,14 @@
 # trial that never reaches the menu falls back to the old main by itself;
 # after two such tries the target is given up (MUOS/update/boot-failed) and
 # the old dtb-variants.txt restored. Nothing reboots on its own.
+# M19 (decision 79): the firmware ships two kernels, kernel-variants.txt
+# (default=k510, k510=Image-..., k44=Image-...). Main keeps its kernel's
+# key, the Image main boots looked up in p1's copy (an M19 firmware put it
+# there; its .previous while an update is armed): k44 (chosen with
+# muos-kernel) follows the shipped 4.4 Image, anything else (5.10, or the
+# single 4.4 kernel of a firmware from before M19, which has no p1 copy)
+# moves to the default. muos-kernel's switch trials (label kernel-switch)
+# are promoted here too.
 #
 #   muos-boot-sync status     what the shipped files and the records say
 #   muos-boot-sync arm        frontend start / after an update's write-p2
@@ -48,7 +56,7 @@ gc() { # p1 Image-*/panel0-*.dtb that no record and no dtb-variants.txt names
     # never delete what a record names (each record must name both files)
     case $keep in *" Image"*" panel0-"*|*" panel0-"*" Image"*) ;; *) log 'gc: records unreadable, nothing removed'; return 0 ;; esac
     [ "$(echo "$keep" | wc -w)" -ge 4 ] || { log 'gc: records unreadable, nothing removed'; return 0; }
-    keep="$keep $(sed -n 's/^[a-z0-9-]*=//p' "$boot/dtb-variants.txt" 2>/dev/null | tr '\n' ' ') "
+    keep="$keep $(sed -n 's/^[a-z0-9-]*=//p' "$boot/dtb-variants.txt" "$boot/kernel-variants.txt" 2>/dev/null | tr '\n' ' ') "
     for f in "$boot"/Image-* "$boot"/panel0-*.dtb; do
         [ -f "$f" ] || continue
         case $keep in *" ${f##*/} "*) ;; *) rm -f "$f" && log "removed unused ${f##*/}" ;; esac
@@ -60,6 +68,14 @@ target() { # "IMAGE FDT" the shipped files that main should boot
     # while an armed update has already replaced dtb-variants.txt
     cur=$boot/dtb-variants.txt; [ ! -f "$cur.previous" ] || cur=$cur.previous
     img=$(cd "$src" && ls Image-* 2>/dev/null | head -n 1)
+    kv=$src/kernel-variants.txt
+    if [ -f "$kv" ]; then # M19: main's kernel key, else the default
+        mimg=$(record main image)
+        kp=$boot/kernel-variants.txt; [ ! -f "$kp.previous" ] || kp=$kp.previous
+        kk=$(sed -n "s/^\(k[0-9a-z]*\)=$mimg\$/\1/p" "$kp" 2>/dev/null | head -n 1)
+        [ -n "$kk" ] && [ -n "$(file_of "$kk" "$kv")" ] || kk=$(file_of default "$kv")
+        img=$(file_of "$kk" "$kv")
+    fi
     # M22: main may boot a model's undervolted copy (muos-undervolt: p1
     # dtb-uv-models.txt "FILE=BASE CPU GPU"): follow its model, and make
     # the same undervolt of the shipped model DTB ($tmp/uv.dtb, not in $src)
@@ -116,6 +132,9 @@ arm)
             p1_rw; for f in "$src"/panel0-*.dtb; do put "$f" "${f##*/}"; done
             put "$src/dtb-variants.txt" dtb-variants.txt; p1_ro; log 'dtb-variants.txt updated'
         fi
+        if [ -f "$src/kernel-variants.txt" ] && ! cmp -s "$src/kernel-variants.txt" "$boot/kernel-variants.txt"; then
+            p1_rw; put "$src/kernel-variants.txt" kernel-variants.txt; p1_ro; log 'kernel-variants.txt updated'
+        fi
         rm -f "$st/boot-armed"; exit 0
     fi
     ! grep -qxF "$want" "$st/boot-failed" 2>/dev/null || exit 0
@@ -127,9 +146,10 @@ arm)
         fi
         if [ "${n:-0}" -ge 2 ]; then
             echo "$want" >> "$st/boot-failed"; rm -f "$st/boot-armed"
-            if [ -f "$boot/dtb-variants.txt.previous" ]; then
-                p1_rw; mv -f "$boot/dtb-variants.txt.previous" "$boot/dtb-variants.txt"; p1_ro
-            fi
+            for v in dtb-variants.txt kernel-variants.txt; do
+                [ -f "$boot/$v.previous" ] || continue
+                p1_rw; mv -f "$boot/$v.previous" "$boot/$v"; p1_ro
+            done
             log "kernel update $want did not reach the menu twice: kept the old kernel"; exit 0
         fi
     fi
@@ -142,6 +162,13 @@ arm)
     for f in "$src"/panel0-*.dtb; do put "$f" "${f##*/}"; done
     [ -f "$boot/dtb-variants.txt.previous" ] || cp "$boot/dtb-variants.txt" "$boot/dtb-variants.txt.previous" 2>/dev/null || :
     put "$src/dtb-variants.txt" dtb-variants.txt
+    # the old copy stays readable for target() until this trial is promoted
+    if [ -f "$src/kernel-variants.txt" ]; then
+        # (empty when p1 had none: main's kernel then maps to the default)
+        [ -f "$boot/kernel-variants.txt.previous" ] || cp "$boot/kernel-variants.txt" "$boot/kernel-variants.txt.previous" 2>/dev/null ||
+            : > "$boot/kernel-variants.txt.previous"
+        put "$src/kernel-variants.txt" kernel-variants.txt
+    fi
     dsrc=$src/$2
     if [ ! -f "$dsrc" ] && [ -f "$tmp/uv.base" ]; then # M22: a model's undervolted copy
         dsrc=$tmp/uv.dtb u=$boot/dtb-uv-models.txt
@@ -153,11 +180,11 @@ arm)
     log "kernel update armed (try $((n + 1))): $want, tried on the next start" ;;
 promote)
     [ "$(booted)" = trial ] || exit 0
-    [ "$(record trial label)" = $label ] || exit 0
+    case $(record trial label) in "$label"|kernel-switch) ;; *) exit 0 ;; esac
     [ "$(record trial state)" = trial-consumed ] || exit 0
     $slot promote > /dev/null
     rm -f "$st/boot-armed"
-    p1_rw; rm -f "$boot/dtb-variants.txt.previous"; gc; p1_ro
+    p1_rw; rm -f "$boot/dtb-variants.txt.previous" "$boot/kernel-variants.txt.previous"; gc; p1_ro
     log "kernel update promoted: main = $(record main image) $(record main fdt)" ;;
 gc) p1_rw; gc; p1_ro ;;
 *) sed -n '15,19p' "$0"; exit 2 ;;

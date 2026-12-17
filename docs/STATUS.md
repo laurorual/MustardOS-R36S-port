@@ -122,7 +122,8 @@ and publish script of v1.2.1 (template; Portuguese notes in
   (decision 53, after P2).
 - Answered recently: 77 (P2 = DavOS-5.10 with Vulkan), 78 (bench = the
   R35S only), 79 (5.10 becomes the default once its T3 is OK, 4.4 an
-  option).
+  option), 80 (after 5.10: measure Panfrost or another GPU driver
+  against g29p1, roadmap M24).
 
 ## T3 queue
 
@@ -145,7 +146,8 @@ onto m22k when it is back on SSH (it runs m22i + hand-deployed LED files
 ## Current milestone: M19 (P2): DavOS-5.10 with Vulkan (decision 77)
 
 Plan and progress: roadmap.md "M19" (items 1–4 done to T2; 5 = 5.10 as
-the default, decision 79; 6 open; 7 = T3 round 17). Commits e024304, 236eeba,
+the default, decision 79: done to T2, image m19a on the bench p2, main =
+5.10; 6 open; 7 = T3 round 17 done). Commits e024304, 236eeba,
 0325288, 9ca246f, d40f7dc and the round 16 fixes. Test data: `build/logs/m19`, `build/m19/out`
 (kernel), `build/m19/libmali-next`, `build/m19/vulkan`, `build/m19/sdl2-vk`,
 `build/m8/ppsspp-vk`, `build/m8/ppsspp-2021-vk`. Next without the decision: item 6 (idle +33 mA,

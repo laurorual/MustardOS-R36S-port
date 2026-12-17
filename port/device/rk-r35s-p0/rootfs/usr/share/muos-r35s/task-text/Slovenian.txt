@@ -135,3 +135,9 @@ With the headphones unplugged: learn again which way this console's headphone ja
 Headphone jack checked	Vtičnica za slušalke preverjena
 Not needed on this model	Pri tem modelu ni potrebno
 Unplug the headphones and run it again	Izključite slušalke in zaženite znova
+Switch Kernel	Zamenjaj jedro
+Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.	Preklaplja med jedrom 5.10 (privzeto: Vulkan, hitrejši PSP) in starejšim jedrom 4.4. Naprava se znova zažene z drugim jedrom; če se ne zažene, se trenutno vrne samo.
+The device restarts on the other kernel; if it does not start, the current one comes back by itself.	Naprava se znova zažene z drugim jedrom; če se ne zažene, se trenutno vrne samo.
+Restart	Znova zaženi
+The kernel could not be switched	Jedra ni bilo mogoče zamenjati
+Restarting on the other kernel	Ponovni zagon z drugim jedrom

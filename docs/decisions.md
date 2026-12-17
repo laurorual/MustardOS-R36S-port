@@ -255,5 +255,10 @@ overrides an earlier one where they conflict (noted inline).
     becomes the default kernel of the port and 4.4 an option (not an
     opt-in 5.10 beside 4.4). M19 item 5 and M21 follow this.
 
+80. (2026-12-17) After 5.10 (M19/M21): evaluate Panfrost, or any other GPU
+    driver with potential for more GPU performance, against the current
+    Mali blob (g29p1) by measurement; switch only if the tests show an
+    advantage (M24 in the roadmap).
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

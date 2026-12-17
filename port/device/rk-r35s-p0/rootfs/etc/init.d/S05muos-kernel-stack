@@ -1,0 +1,41 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# M19 (decision 79): p2 carries the 5.10 kernel's stack (modules, libmali
+# g29p1). When the 4.4 kernel boots (the optional kernel, or the boot
+# records' fallback), its own stack comes from kernel44.sqfs, mounted
+# before udev loads any module: its modules on /lib/modules/<4.4 release>
+# (an empty folder on p2) and the r13p0 libmali pair over the g29p1 files
+# (4.4's kbase runs r13p0 only; the links keep their names). The Vulkan
+# ICD folder is hidden there (r13p0 has no Vulkan). Nothing on 5.10.
+# State: /run/muos/kernel-stack (k510, k44, or k44-failed).
+case "${1:-}" in
+ start) ;;
+ stop|status) exit 0 ;;
+ *) exit 2 ;;
+esac
+mkdir -p /run/muos
+r=$(uname -r) pack=/usr/share/muos-r35s/kernel44.sqfs mnt=/run/muos/kernel44
+log() { echo "kernel-stack: $*"; echo "kernel-stack: $*" > /dev/kmsg 2>/dev/null || :; }
+case $r in
+ 4.4.*) ;;
+ *) echo k510 > /run/muos/kernel-stack; exit 0 ;;
+esac
+if [ -n "$(ls -A "/lib/modules/$r" 2>/dev/null)" ] || [ ! -f $pack ]; then
+    # an image from before M19 (the 4.4 stack in place): nothing to do
+    echo k44 > /run/muos/kernel-stack; exit 0
+fi
+mkdir -p $mnt
+ok=1
+mount -t squashfs -o loop,ro $pack $mnt || ok=0
+[ $ok = 0 ] || mount --bind "$mnt/lib/modules/$r" "/lib/modules/$r" || ok=0
+[ $ok = 0 ] || mount --bind $mnt/usr/lib/libmali-bifrost-g31-rxp0-gbm.so /usr/lib/libmali-bifrost-g31-g29p1.so || ok=0
+if [ $ok = 1 ] && [ -f /usr/lib32/libmali-bifrost-g31-g29p1-gles.so ]; then
+    mount --bind $mnt/usr/lib32/libmali.so.1 /usr/lib32/libmali-bifrost-g31-g29p1-gles.so || ok=0
+fi
+[ ! -d /usr/share/vulkan/icd.d ] || mount -t tmpfs -o ro,size=4k,mode=0755 none /usr/share/vulkan/icd.d || :
+if [ $ok = 1 ]; then
+    echo k44 > /run/muos/kernel-stack; log "4.4: modules and Mali r13p0 from $pack"
+else
+    echo k44-failed > /run/muos/kernel-stack; log "4.4: mounting $pack failed"
+fi
+exit 0

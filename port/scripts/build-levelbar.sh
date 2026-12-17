@@ -14,7 +14,9 @@
 # M19: the aarch64 build also holds the Vulkan layer (muos-levelbar-vk.c,
 # -DLEVELBAR_VULKAN) with the Khronos headers 1.3.262 that
 # build-vulkan-trial.sh fetch checks (build/m19/vulkan/src); its manifest
-# is port/utils/muos_levelbar.json.
+# is the image's /usr/share/vulkan/implicit_layer.d/muos_levelbar.json
+# (port/device/rk-r35s-p0/rootfs), an implicit layer since 5.10 is the
+# default kernel (decision 79).
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/../.." && pwd)
 gfx=$repo/build/phase4/graphics-config

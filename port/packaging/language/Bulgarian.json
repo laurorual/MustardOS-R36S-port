@@ -138,6 +138,12 @@
     "Not needed on this model": "Не е нужно за този модел",
     "Unplug the headphones and run it again": "Извадете слушалките и стартирайте отново",
     "Install Scrappy": "Инсталиране на Scrappy",
-    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Изтегля Scrappy (около 55 MB, от изданията му в GitHub) на картата (нужен е Wi-Fi). След това се отваря от Приложения и изтегля обложки за игрите ви."
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Изтегля Scrappy (около 55 MB, от изданията му в GitHub) на картата (нужен е Wi-Fi). След това се отваря от Приложения и изтегля обложки за игрите ви.",
+    "Switch Kernel": "Смяна на ядрото",
+    "Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Превключва между ядро 5.10 (по подразбиране: Vulkan, по-бърз PSP) и по-старото ядро 4.4. Устройството се рестартира с другото ядро; ако то не стартира, текущото се връща само.",
+    "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Устройството се рестартира с другото ядро; ако то не стартира, текущото се връща само.",
+    "Restart": "Рестартиране",
+    "The kernel could not be switched": "Ядрото не можа да бъде сменено",
+    "Restarting on the other kernel": "Рестартиране с другото ядро"
   }
 }

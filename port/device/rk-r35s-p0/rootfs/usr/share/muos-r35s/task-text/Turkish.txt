@@ -135,3 +135,9 @@ With the headphones unplugged: learn again which way this console's headphone ja
 Headphone jack checked	Kulaklık girişi denetlendi
 Not needed on this model	Bu modelde gerekmez
 Unplug the headphones and run it again	Kulaklığı çıkarın ve yeniden çalıştırın
+Switch Kernel	Çekirdeği değiştir
+Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.	5.10 çekirdeği (varsayılan: Vulkan, daha hızlı PSP) ile eski 4.4 çekirdeği arasında geçiş yapar. Cihaz diğer çekirdekle yeniden başlar; başlamazsa mevcut çekirdek kendiliğinden geri gelir.
+The device restarts on the other kernel; if it does not start, the current one comes back by itself.	Cihaz diğer çekirdekle yeniden başlar; başlamazsa mevcut çekirdek kendiliğinden geri gelir.
+Restart	Yeniden başlat
+The kernel could not be switched	Çekirdek değiştirilemedi
+Restarting on the other kernel	Diğer çekirdekle yeniden başlatılıyor

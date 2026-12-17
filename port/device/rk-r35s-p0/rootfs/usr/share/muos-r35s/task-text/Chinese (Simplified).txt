@@ -135,3 +135,9 @@ With the headphones unplugged: learn again which way this console's headphone ja
 Headphone jack checked	耳机插孔已检查
 Not needed on this model	此型号无需此操作
 Unplug the headphones and run it again	请拔出耳机后再运行
+Switch Kernel	切换内核
+Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.	在 5.10 内核(默认:Vulkan,PSP 更快)和较旧的 4.4 内核之间切换。设备会用另一个内核重启;如果无法启动,会自动回到当前内核。
+The device restarts on the other kernel; if it does not start, the current one comes back by itself.	设备会用另一个内核重启;如果无法启动,会自动回到当前内核。
+Restart	重启
+The kernel could not be switched	无法切换内核
+Restarting on the other kernel	正在用另一个内核重启

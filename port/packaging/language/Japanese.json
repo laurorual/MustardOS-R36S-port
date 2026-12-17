@@ -2009,7 +2009,13 @@
     "Not needed on this model": "このモデルでは不要です",
     "Unplug the headphones and run it again": "ヘッドホンを抜いてもう一度実行してください",
     "Install Scrappy": "Scrappy をインストール",
-    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Scrappy（約 55 MB、GitHub のリリースから）をカードにダウンロードします（Wi-Fi が必要）。その後アプリケーションから開き、ゲームのカバー画像を取得します。"
+    "Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.": "Scrappy（約 55 MB、GitHub のリリースから）をカードにダウンロードします（Wi-Fi が必要）。その後アプリケーションから開き、ゲームのカバー画像を取得します。",
+    "Switch Kernel": "カーネルを切り替え",
+    "Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "5.10 カーネル(既定: Vulkan、PSP が高速)と旧 4.4 カーネルを切り替えます。本体はもう一方のカーネルで再起動し、起動しない場合は現在のカーネルに自動で戻ります。",
+    "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "本体はもう一方のカーネルで再起動し、起動しない場合は現在のカーネルに自動で戻ります。",
+    "Restart": "再起動",
+    "The kernel could not be switched": "カーネルを切り替えられませんでした",
+    "Restarting on the other kernel": "もう一方のカーネルで再起動中"
   },
   "muxterm": {
     "Black": "黒",

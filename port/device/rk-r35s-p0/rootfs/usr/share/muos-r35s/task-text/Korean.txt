@@ -135,3 +135,9 @@ With the headphones unplugged: learn again which way this console's headphone ja
 Headphone jack checked	헤드폰 잭 확인됨
 Not needed on this model	이 모델에서는 필요 없음
 Unplug the headphones and run it again	헤드폰을 빼고 다시 실행하세요
+Switch Kernel	커널 전환
+Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.	5.10 커널(기본값: Vulkan, 더 빠른 PSP)과 이전 4.4 커널 사이를 전환합니다. 기기가 다른 커널로 다시 시작되며, 시작되지 않으면 현재 커널로 자동으로 돌아옵니다.
+The device restarts on the other kernel; if it does not start, the current one comes back by itself.	기기가 다른 커널로 다시 시작되며, 시작되지 않으면 현재 커널로 자동으로 돌아옵니다.
+Restart	다시 시작
+The kernel could not be switched	커널을 전환할 수 없습니다
+Restarting on the other kernel	다른 커널로 다시 시작하는 중

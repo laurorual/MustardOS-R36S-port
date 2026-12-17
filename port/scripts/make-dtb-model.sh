@@ -17,6 +17,10 @@
 # the port's SPK_HP path then drives the class-D speaker output and the
 # HP/line output that an external amp takes, so both wirings play (a
 # Variant 1 Panel 3 A whose stock DTB has no such flag was silent with it).
+# M19 (decision 79): 13 models read their volume keys through 4.4's
+# rk_keys ("rockchip,key": SAR-ADC values); 5.10 has no such driver, so the
+# same keys go into a /muos-adc-keys node for 5.10's adc-keys (10-bit ADC
+# over 1.8 V; idle reads 1.8 V). 4.4 has no adc-keys driver: no double keys.
 #   make-dtb-model.sh OUTDIR   writes OUTDIR/ID.dtb, its source OUTDIR/ID.dts
 #                              and OUTDIR/ID.dts.diff (dts-delta.py lines),
 #                              OUTDIR/ID.uboot.dtb for a clone model,
@@ -80,6 +84,25 @@ for in in *.in.dtb; do
     if [ -f "$id.uboot" ] && fdtget "$o" $c use-ext-amplifier > /dev/null 2>&1; then
         fdtput -d "$o" $c use-ext-amplifier
     fi
+    for n in $(fdtget -l "$o" /); do
+        [ "$(fdtget "$o" "/$n" compatible 2>/dev/null)" = rockchip,key ] || continue
+        [ "$(fdtget "$o" "/$n" status 2>/dev/null || echo okay)" = okay ] || continue
+        k=/muos-adc-keys
+        fdtput -c "$o" $k
+        fdtput -t s "$o" $k compatible adc-keys
+        fdtput -t u "$o" $k io-channels $(fdtget -t u "$o" "/$n" io-channels)
+        fdtput -t s "$o" $k io-channel-names buttons
+        fdtput -t u "$o" $k keyup-threshold-microvolt 1800000
+        fdtput -t u "$o" $k poll-interval "$(fdtget -t u "$o" "/$n" poll-interval 2>/dev/null || echo 50)"
+        ! fdtget "$o" "/$n" autorepeat > /dev/null 2>&1 || fdtput -t s "$o" $k autorepeat ""
+        for c in $(fdtget -l "$o" "/$n"); do
+            v=$(fdtget -t u "$o" "/$n/$c" rockchip,adc_value 2>/dev/null) || continue
+            fdtput -c "$o" $k/$c
+            fdtput -t s "$o" $k/$c label "$(fdtget "$o" "/$n/$c" label)"
+            fdtput -t u "$o" $k/$c linux,code "$(fdtget -t u "$o" "/$n/$c" linux,code)"
+            fdtput -t u "$o" $k/$c press-threshold-microvolt $((v * 1800000 / 1024))
+        done
+    done
     dtc -q -I dtb -O dts -o "$id.in.dts" "$in"; dtc -q -I dtb -O dts -o "$id.dts" "$o"
 done'
 # Only the aliases and the removed OPP (its node and a __symbols__ entry
@@ -93,7 +116,7 @@ while IFS=$'\t' read -r id name; do
         extra="^prop ${np%:*} ${np##*:}: <0x[0-9a-f]+> => <$(printf '0x%x' "${dl#*=}")>\$"
         grep -qE "$extra" "$d" || { echo "make-dtb-model: $id: delta $dl not applied" >&2; exit 1; }
     fi
-    bad=$(grep -vE -e "$extra" -e '^prop /i2c@ff180000/pmic@20/codec use-ext-amplifier: .* => <none>$' -e '^prop /aliases mmc0: <none> => "/dwmmc@ff370000"$|^prop /aliases mmc1: <none> => "/dwmmc@ff380000"$|^-node /gpu-opp-table/opp-600000000$|^prop /__symbols__ [a-z0-9_]+: "/gpu-opp-table/opp-600000000" => <none>$' "$d" || :)
+    bad=$(grep -vE -e "$extra" -e '^\+node /muos-adc-keys(/[a-z0-9-]+)?$' -e '^prop /muos-adc-keys(/[a-z0-9-]+)? [a-z,-]+: <none> => ' -e '^prop /i2c@ff180000/pmic@20/codec use-ext-amplifier: .* => <none>$' -e '^prop /aliases mmc0: <none> => "/dwmmc@ff370000"$|^prop /aliases mmc1: <none> => "/dwmmc@ff380000"$|^-node /gpu-opp-table/opp-600000000$|^prop /__symbols__ [a-z0-9_]+: "/gpu-opp-table/opp-600000000" => <none>$' "$d" || :)
     [ -z "$bad" ] || { echo "make-dtb-model: $id: unexpected DTB diff:" >&2; echo "$bad" | head >&2; exit 1; }
     # added, or already the same (the clone DTBs carry them)
     [ "$(grep -c '^prop /aliases mmc[01]: ' "$d")" = 2 ] || {

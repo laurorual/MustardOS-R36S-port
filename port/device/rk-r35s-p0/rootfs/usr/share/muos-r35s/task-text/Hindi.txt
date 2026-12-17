@@ -135,3 +135,9 @@ With the headphones unplugged: learn again which way this console's headphone ja
 Headphone jack checked	हेडफ़ोन जैक जाँचा गया
 Not needed on this model	इस मॉडल पर ज़रूरी नहीं
 Unplug the headphones and run it again	हेडफ़ोन निकालें और फिर से चलाएँ
+Switch Kernel	कर्नेल बदलें
+Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.	5.10 कर्नेल (डिफ़ॉल्ट: Vulkan, तेज़ PSP) और पुराने 4.4 कर्नेल के बीच बदलता है। डिवाइस दूसरे कर्नेल पर फिर से शुरू होता है; अगर वह शुरू न हो, तो मौजूदा कर्नेल अपने आप लौट आता है।
+The device restarts on the other kernel; if it does not start, the current one comes back by itself.	डिवाइस दूसरे कर्नेल पर फिर से शुरू होता है; अगर वह शुरू न हो, तो मौजूदा कर्नेल अपने आप लौट आता है।
+Restart	फिर से शुरू करें
+The kernel could not be switched	कर्नेल बदला नहीं जा सका
+Restarting on the other kernel	दूसरे कर्नेल पर फिर से शुरू हो रहा है

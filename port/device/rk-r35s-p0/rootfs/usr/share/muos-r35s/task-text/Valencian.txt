@@ -135,3 +135,9 @@ With the headphones unplugged: learn again which way this console's headphone ja
 Headphone jack checked	Connector d'auriculars revisat
 Not needed on this model	No cal en este model
 Unplug the headphones and run it again	Desconnecta els auriculars i torna a executar-ho
+Switch Kernel	Canvia el kernel
+Switch between the 5.10 kernel (the default: Vulkan, faster PSP) and the older 4.4 kernel. The device restarts on the other kernel; if it does not start, the current one comes back by itself.	Canvia entre el kernel 5.10 (el predeterminat: Vulkan, PSP més ràpida) i el kernel 4.4, més antic. El dispositiu es reinicia amb l'altre kernel; si no arranca, torna a soles l'actual.
+The device restarts on the other kernel; if it does not start, the current one comes back by itself.	El dispositiu es reinicia amb l'altre kernel; si no arranca, torna a soles l'actual.
+Restart	Reinicia
+The kernel could not be switched	No s'ha pogut canviar el kernel
+Restarting on the other kernel	S'està reiniciant amb l'altre kernel
