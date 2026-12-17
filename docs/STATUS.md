@@ -54,7 +54,7 @@ card, bootloader included (procedures.md).
 |---|---|---|
 | `dist/firmware/test128-m19b.img.zst` (raw `d40685bb…`, p2 `539e7df3…`; `build/m3a/test128-m19b.p2.img`) | m19a + promote keeps previous + the fake-sleep power key on 5.10 | **on the R35S** (trial-root T2: sleep 2 cycles, PSP Vulkan 13.9 fps); T3 round 18 pending |
 | `dist/firmware/test128-m19a.img.zst` (raw `e621728a…`, p2 `b1ad572b…`; `build/m3a/test128-m19a.p2.img`) | M19 item 5: 5.10 the default kernel, 4.4 optional (decision 79) | the R35S's p2-previous |
-| **`dist/firmware/test128-m22k.img.zst`** (raw `dd8897c1…`, p2 `f44c01c7…`; `build/m3a/test128-m22k.p2.img`) | v1.2.0: m22j + the Power rows per LED hardware | **recovery since 2026-12-01** (round 14 clean; m22i retired); on the R35S |
+| **`dist/firmware/test128-m22k.img.zst`** (raw `dd8897c1…`, p2 `f44c01c7…`; `build/m3a/test128-m22k.p2.img`) | v1.2.0: m22j + the Power rows per LED hardware | **recovery since 2026-12-01** (round 14 clean; m22i retired) |
 | `dist/firmware/MustardOS-R36S-port-v1.2.1.img.zst` (public build; raw `dff02fba…`, p2 `e870f121…`) | v1.2.0 + the v1.2.1 items below | round 15 T3 clean; **published** (the .img.xz, p2 update assets and source zips are on GitHub only) |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.2.1 public | on GitHub (v1.2.1 = latest, 2026-12-02, 8 assets checked); local files and source zips deleted | T3 ok |
