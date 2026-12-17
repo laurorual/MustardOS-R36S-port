@@ -13,16 +13,16 @@ in [archive/](archive/milestones-m1-m7.md)); hardware facts:
 Phase 5 (own-card firmware). M1–M22 done; **v1.2.1 published**
 2026-12-02 (Scrappy, threaded core run, audio fixes; round 15 T3 clean;
 the R35S's public card updated online from v1.2.0 and verified over SSH).
-**m22k is the recovery image** (v1.2.1 is a public build: no developer
-SSH, so it is not a recovery image).
+**m19c is the recovery image** since 2026-12-17 (round 19 clean; v1.2.1
+is a public build: no developer SSH, so it is not a recovery image).
 Current milestone: **M19 (P2)**: DavOS-5.10 with Vulkan (decision 77).
 
 ## Device and bench
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m19c** (p2
-  `d5e8010b…`, written 2026-12-17; m19b with hand-deployed round-18 fixes
+  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m19d** (p2
+  `025f313c…`, written 2026-12-17; m19c with hand-deployed round-19 fixes
   in `MUOS/trial/p2-previous.img`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
   and the M24 Panfrost trial (`Image-dc67460efdac`,
@@ -34,11 +34,14 @@ Current milestone: **M19 (P2)**: DavOS-5.10 with Vulkan (decision 77).
   `50-t2-headphone.sh`, `52-pf-mesa.sh` (acts on `-pf` kernels only),
   `zz-trial-guard.sh` (`51-t3-psp-vk.sh.off`); `MUOS/kernel`: `glmark2/`,
   `mesa/` (Mesa 24.0.9 + libmali.so.1 shim), `lib/modules/5.10.252-DavOS-pf`;
-  `MUOS/trial`: `rootfs.img` (m19c), `p2-previous.img` (m19b); PortMaster
+  `MUOS/trial`: `rootfs.img` (m19d), `p2-previous.img` (m19c); PortMaster
   and Hoopervania (32-bit GLES, `ROMS/Ports`) installed; `MUOS/t2`:
   `gow.ppst` (God of War state for `T2_PSP_STATE`), `panvk.env`. ROMs for
   T2: NES, GBA ROWE, MD Sonic 2, SNES DKC, PSX CTR, N64 SM64, DC Power
   Stone 2, PSP God of War; BIOS in `MUOS/bios`.
+- Battery log running: `t2-discharge.sh log-start` (T2_CHARGING=1,
+  `MUOS/init/zz-discharge-log.sh`, every minute, across reboots) for the
+  full discharge-charge cycle of M19 item 6; `report`, then `log-stop`.
 - Wi-Fi dongle 0bda:c820 in the only USB-C port (a hub or an LED
   keyboard browns it out). `user_init` = 1 on the dev cards (trial
   guard `MUOS/init/zz-trial-guard.sh`), time zone −03.
@@ -54,14 +57,13 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m19c.img.zst` (raw `659d26ce…`, p2 `d5e8010b…`; `build/m3a/test128-m19c.p2.img`) | m19b + round 18 fixes: PSP save on quit/auto-load, menu governor interactive (decision 83), arm32 libmali g24p0 (`mali32.sqfs`), "->" in Switch Kernel, root password on developer images | **on the R35S** (trial-root T2: Hoopervania, NES governor, PSP save on quit, sleep 2/2); T3 round 19 pending |
-| `dist/firmware/test128-m19b.img.zst` (raw `d40685bb…`, p2 `539e7df3…`; `build/m3a/test128-m19b.p2.img`) | m19a + promote keeps previous + the fake-sleep power key on 5.10 | round 18 T3 (findings fixed in m19c); the R35S's p2-previous |
-| **`dist/firmware/test128-m22k.img.zst`** (raw `dd8897c1…`, p2 `f44c01c7…`; `build/m3a/test128-m22k.p2.img`) | v1.2.0: m22j + the Power rows per LED hardware | **recovery since 2026-12-01** (round 14 clean; m22i retired) |
+| `dist/firmware/test128-m19d.img.zst` (raw `b1f29528…`, p2 `025f313c…`; `build/m3a/test128-m19d.p2.img`) | m19c + round 19 fixes: PSP quick quit, no states on quit (decision 85), Cave Story entry once per card, cores and emulators in gzip squashfs packs (decision 86: p2 336 MB free) | **on the R35S** (trial-root T2: NES, PSP quit 0.9 s, Hoopervania, Flycast, sleep 2/2; on p2: 4.4 NES and PSP); T3 round 20 pending |
+| **`dist/firmware/test128-m19c.img.zst`** (raw `659d26ce…`, p2 `d5e8010b…`; `build/m3a/test128-m19c.p2.img`) | m19b + round 18 fixes: PSP save on quit/auto-load, menu governor interactive (decision 83), arm32 libmali g24p0 (`mali32.sqfs`), "->" in Switch Kernel, root password on developer images | **recovery since 2026-12-17** (round 19 clean; m22k and m19b retired); the R35S's p2-previous |
 | `dist/firmware/MustardOS-R36S-port-v1.2.1.img.zst` (public build; raw `dff02fba…`, p2 `e870f121…`) | v1.2.0 + the v1.2.1 items below | round 15 T3 clean; **published** (the .img.xz, p2 update assets and source zips are on GitHub only) |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.2.1 public | on GitHub (v1.2.1 = latest, 2026-12-02, 8 assets checked); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 5/5 (M2, m22k, v1.2.1, m19b, m19c; m19a retired 2026-12-17). `build/release`: notes
+`storage-retention.json`: 4/5 (M2, v1.2.1, m19c, m19d; m22k and m19b retired 2026-12-17). `build/release`: notes
 and publish script of v1.2.1 (template; Portuguese notes in
 `docs/releases/`).
 
@@ -84,11 +86,8 @@ and publish script of v1.2.1 (template; Portuguese notes in
 - **Hardware:** the R35S headphone jack contact (deprioritized); DDR
   devfreq not synced to the VOP.
 - **Trial root:** p3 can't be unmounted at shutdown while it runs.
-- **p2 space:** 1 GiB; m19c has 26.5 MB free, inside ext4's 51 MB root
-  reserve (`df` shows 0 available; root still writes). The 5.10 stack
-  filled it (g29p1 60 MB, kernel44.sqfs 42 MB, modules 25 MB,
-  mali32.sqfs 18 MB, both kernels in /usr/share/muos-r35s/boot). Anything
-  new on p2 needs room first (more into squashfs, or a smaller reserve).
+- **p2 space:** solved in m19d (decision 86): the cores and standalone
+  emulators are gzip squashfs packs, 336 MB free (m19c: 26.5 MB).
 - **Root rw at runtime (confirmed on m22i, 2026-12-01):** S85 logs
   "root: stays rw (busy)" every boot, so p2 is rw all along (it let
   PPSSPP 2021 fill p2). A later `mount -o remount,ro /` also fails
@@ -124,7 +123,8 @@ and publish script of v1.2.1 (template; Portuguese notes in
 ## Decisions for the user
 
 - None open.
-- Answered recently: 82 (P3: keep the current emulators; DavOS's R36S
+- Answered recently: 85 (PSP: manual states only, quick quit), 86 (p2
+  space: cores and emulators packed), 82 (P3: keep the current emulators; DavOS's R36S
   emulators first when released), 83 (menu governor: the menu alone on
   interactive, done in m19c), 84 (libmali stays; Mesa 25.x not tested),
   81 (4.4 stays switchable, no new 4.4 work), 77 (P2 = DavOS-5.10 with
@@ -138,23 +138,27 @@ showed as a box; 3 (how to try SSH), 4 (no PSP save on quit /
 auto-load), 5 (no 32-bit port to try): all fixed in m19c (milestones.md
 M19), with the menu governor (decision 83).
 
-Round 19 (m19c, ready 2026-12-17; the R35S on 5.10, menu in pt-BR):
-1. Configuração → Ferramentas de sistema → Trocar kernel → A: the
-   title reads "Trocar kernel: 5.10 -> 4.4" (Cancelar is enough).
-2. Explorar Conteúdo → PSP → God of War: play a little, Fn+Start: the
-   screen fades and stays dark ~6 s, then the menu. Open the game again:
-   it resumes at the same spot (no title screen). Fn alone still opens
-   PPSSPP's menu in game.
-3. SSH: Configuração → Conectividade → Serviços web → Shell seguro (SSH)
-   = Ligado. IP: Configuração → Conectividade → Rede Wi-Fi (Endereço IP).
-   On the PC: `ssh root@IP`, password `root`: a shell opens (`exit`
-   leaves). Repeat with each Wi-Fi dongle you have (8821cu known good;
-   88x2bu, 8812au, rtl8188fu new on 5.10): connects, SSH answers.
-4. Explorar Conteúdo → Ports → Hoopervania (32-bit GameMaker): starts,
-   the title and the first level play with the buttons, Fn+Start back to
-   the menu.
-5. Menu navigation (Explorar Conteúdo, Configuração, long lists): as
-   responsive as before now that the menu runs interactive.
+Round 19 (m19c, 2026-12-17): 1, 3, 4, 5 OK; 2 (PSP quit too slow with
+the state) and Cave Story coming back after deletion: fixed in m19d
+(milestones.md M19), with p2 space (decision 86).
+
+Round 20 (m19d, ready 2026-12-17; the R35S on 5.10, menu in pt-BR):
+1. Explorar Conteúdo → PSP → God of War: Fn+Start goes back to the
+   menu in ~1–2 s, like the other emulators (no long dark screen). Open
+   the game again: it starts from the title (no auto-load). L3/R3 (or
+   Fn → PPSSPP's menu) still save and load states by hand.
+2. Explorar Conteúdo → CAVESTORY → "Cave Story" → delete it (the
+   content options, as you did before), restart the console: it stays
+   deleted.
+3. Games from several systems (e.g. NES, SNES, PSX, N64, DC, NDS, PSP,
+   Ports → Hoopervania): each starts and quits normally; the first start
+   of each may take a fraction of a second longer (cores and emulators
+   are now read from compressed packs).
+4. Configuração → Núcleos (Core Management): the list opens and the
+   bundled cores show as installed, as before.
+5. Battery (no action needed beyond normal use): use it on battery until
+   ~15–20 %, then charge to 100 % with the console on or asleep, then
+   tell me; a logger records the whole cycle every minute.
 
 ## Last milestone: M22 — rg351v clones, v1.2.0 (published 2026-12-02)
 
@@ -169,7 +173,7 @@ default since m19a; 6: the idle +33 mA fixed by the menu governor
 (decision 83) and 32-bit GLES fixed (arm32 libmali g24p0), both in m19c;
 7 = T3 rounds 17 and 18 done). M24 round 1 (Panfrost) done: libmali
 stays (decision 84). Test data: `build/logs/m19`, `build/logs/m24`,
-`build/m19/out` (kernel), `build/m24/{out,mesa,glmark2}`. Next: T3 round
-19 on m19c (T3 queue), the rest of item 6 (charger/gauge over a full
-charge, muhotkey on `rk805 pwrkey`, Flycast/N64/NDS on Vulkan), then
-M21.
+`build/m19/out` (kernel), `build/m24/{out,mesa,glmark2}`. Round 19 fixes in m19d (p2
+space solved, decision 86). Next: T3 round 20 on m19d (T3 queue), the
+rest of item 6 (charger/gauge over the logged cycle now running,
+muhotkey on `rk805 pwrkey`, Flycast/N64/NDS on Vulkan), then M21.

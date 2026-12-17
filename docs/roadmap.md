@@ -37,8 +37,9 @@ is not a target.
 may cover two milestones when the first has no blocking item (AGENTS.md:
 ≤ 12 items, grouped by screen).
 
-**p2 budget:** the root partition is 1 GiB (~84 MB free) and updates
-can't resize it. System pieces and small assets go to p2; large optional
+**p2 budget:** the root partition is 1 GiB and updates can't resize it.
+Since m19d the image's cores and standalone emulators are gzip squashfs
+packs (`core.sqfs`, `emulator.sqfs`, decision 86): ~336 MB free. System pieces and small assets go to p2; large optional
 content (cores, game data, soundfonts, big applications) goes to p3
 through Core Management and Task Toolkit → Extras (decisions 55–56).
 
@@ -89,7 +90,8 @@ Left:
    Buildroot's Vulkan loader; SDL2 with Vulkan; the PPSSPP Vulkan builds;
    the level bar as an implicit Vulkan layer); the 4.4 stack (its modules,
    both r13p0) is `/usr/share/muos-r35s/kernel44.sqfs` (gzip, 42 MB) that
-   `S05muos-kernel-stack` mounts when 4.4 boots. p2 free: 28 MB.
+   `S05muos-kernel-stack` mounts when 4.4 boots. p2 free: 28 MB in m19c,
+   ~336 MB from m19d (the cores and emulators packed, decision 86).
    `muos-ppsspp` picks Vulkan on 5.10, OpenGL on 4.4. Task Toolkit ->
    Switch Kernel (`muos-kernel`) arms the other kernel as a trial;
    `muos-boot-sync` keeps a chosen 4.4 across updates and moves a pre-M19

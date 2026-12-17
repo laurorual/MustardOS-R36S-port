@@ -14,7 +14,6 @@
 #                             up:KEY releases KEY only (a key held on the
 #                             pad: the input core drops a second press of
 #                             a key that is already down).
-# Also used outside tests: muos-standalone-quit (PPSSPP's save on quit).
 # Private char nodes in /dev (/run is nodev) for the hidden physical nodes.
 node_for() { # NODE INPUT_NAME
     [ -c "$1" ] && return 0

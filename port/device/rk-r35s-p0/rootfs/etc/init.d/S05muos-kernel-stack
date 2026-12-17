@@ -22,6 +22,16 @@ mkdir -p /run/muos
 r=$(uname -r) pack=/usr/share/muos-r35s/kernel44.sqfs mnt=/run/muos/kernel44
 mali32=/usr/lib32/libmali-bifrost-g31-g24p0-gbm.so
 log() { echo "kernel-stack: $*"; echo "kernel-stack: $*" > /dev/kmsg 2>/dev/null || :; }
+# Round 19 (p2 space): the image's libretro cores and standalone emulators
+# are read-only (Core Management and muos-extra install to p3), so they
+# ship as gzip squashfs packs (both kernels read gzip; ~320 MB less on p2),
+# mounted over their empty folders here, on either kernel, before
+# muos-cores (S91) binds them under its link folders.
+for p in core emulator; do
+    s=/usr/share/muos-r35s/$p.sqfs d=/opt/muos/share/$p
+    [ -f $s ] && [ -d $d ] && [ -z "$(ls -A $d 2>/dev/null)" ] || continue
+    mount -t squashfs -o loop,ro $s $d || log "mounting $s failed"
+done
 case $r in
  4.4.*) ;;
  *)

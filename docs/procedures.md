@@ -110,6 +110,13 @@ incrementally; rootfs in `build/m3a/output`, boot chain in `build/m3b`):
      `/usr/libexec/muos-sdl-audio-probe --require pipewire` under qemu);
      on a clean tree it isn't (pipewire depends on sdl2), so it runs
      `sdl2-dirclean` + `all` and checks again (+~2 min).
+   - `firmware-post-fakeroot.sh` (round 19) packs `/opt/muos/share/core`
+     and `/opt/muos/share/emulator` into `core.sqfs` / `emulator.sqfs`
+     (gzip) on Buildroot's filesystem copy only: the target keeps the
+     files, so incremental builds and pins are unaffected. On the device
+     the image's files are under `/run/muos/core-image` and
+     `/run/muos/emulator-image` (the packs); `check-public-image.sh` reads
+     them with `unsquashfs`.
 2. `port/scripts/build-image.sh image <name>` → `dist/firmware/<name>.img.zst`
    plus `build/m3a/<name>.p2.img` (raw p2 for the trial root). It refuses
    an image whose SDL2 lacks the pipewire driver (qemu check, then

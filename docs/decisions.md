@@ -280,5 +280,14 @@ overrides an earlier one where they conflict (noted inline).
     the G31, and its LLVM/libclc build costs several GB); revisit if DavOS
     or another RK3326 system shows better numbers with it.
 
+85. (2026-12-17, round 19 T3) PSP: no save state on Fn+Start and no
+    auto-load at start (m19c's ~6 s dark quit was too slow next to the
+    other emulators); states are manual (L3/R3, PPSSPP's pause menu).
+    Fn+Start quits in ~1 s from m19d.
+
+86. (2026-12-17) p2 space: the agent's choice. m19d packs the image's
+    libretro cores and standalone emulators into gzip squashfs files
+    (`core.sqfs`, `emulator.sqfs`) mounted at boot on both kernels.
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

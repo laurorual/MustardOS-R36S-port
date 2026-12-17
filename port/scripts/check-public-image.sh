@@ -87,10 +87,34 @@ k44_mali() {
     r=$?; rm -f "$work/k44.sqfs"; return $r
 }
 check "kernel44.sqfs holds the unmodified Hardkernel r13p0 binary" k44_mali
-check "DraStic r2.5.2.2 is included" \
-    p2_sha /opt/muos/share/emulator/drastic/drastic dab3275ef772451b9235b78e64b2d0d041a28ac22937668231088c76b709e218
+# round 19: /opt/muos/share/core and /opt/muos/share/emulator ship as the
+# squashfs packs core.sqfs and emulator.sqfs (S05muos-kernel-stack mounts
+# them); sq_* read PACK's files, or p2's folder on an image without packs
+for k in core emulator; do
+    debugfs -R "dump /usr/share/muos-r35s/$k.sqfs $work/$k.sqfs" "$work/p2.img" > /dev/null 2>&1 || :
+    [ -s "$work/$k.sqfs" ] || rm -f "$work/$k.sqfs"
+done
 # shellcheck disable=SC2329
-only_640() { [ "$(p2_ls /opt/muos/share/emulator/drastic/resources/bg)" = '640x480 ' ]; }
+sq_sha() { # PACK PATH SHA256
+    if [ -f "$work/$1.sqfs" ]; then
+        [ "$(unsquashfs -cat "$work/$1.sqfs" "$2" 2>/dev/null | sha256sum | cut -d' ' -f1)" = "$3" ]
+    else p2_sha "/opt/muos/share/$1/$2" "$3"; fi
+}
+# shellcheck disable=SC2329
+sq_ls() { # PACK DIR: its entries, one level
+    if [ -f "$work/$1.sqfs" ]; then
+        unsquashfs -d '' -l "$work/$1.sqfs" "$2" 2>/dev/null | sed -n "s#^/$2/\([^/]*\)\$#\1#p" | sort | tr '\n' ' '
+    else p2_ls "/opt/muos/share/$1/$2"; fi
+}
+# shellcheck disable=SC2329
+sq_absent() { # PACK PATH
+    if [ -f "$work/$1.sqfs" ]; then ! unsquashfs -d '' -l "$work/$1.sqfs" "$2" 2>/dev/null | grep -qxF "/$2"
+    else absent "/opt/muos/share/$1/$2"; fi
+}
+check "DraStic r2.5.2.2 is included" \
+    sq_sha emulator drastic/drastic dab3275ef772451b9235b78e64b2d0d041a28ac22937668231088c76b709e218
+# shellcheck disable=SC2329
+only_640() { [ "$(sq_ls emulator drastic/resources/bg)" = '640x480 ' ]; }
 check "DraStic layouts: only steward-fu's 640x480" only_640
 check "THIRD-PARTY.txt states the unofficial port and support" \
     p2_grep /usr/share/muos-r35s/THIRD-PARTY.txt 'not made, approved or supported by the MustardOS team'
@@ -141,8 +165,8 @@ check "PortMaster launcher, app folder and Python 3 ship" p2_grep /opt/muos/shar
 check "Python 3 runtime ships" p2_grep /usr/lib/python3.12/os.pyc 'posix'
 check "THIRD-PARTY says PortMaster is not included" p2_grep /usr/share/muos-r35s/THIRD-PARTY.txt 'PortMaster is NOT included'
 # M12: the free PICO-8 cores ship; the official PICO-8 (the user's) never
-check "PICO-8 cores Picante8 and FAKE-08 ship" eval '! absent /opt/muos/share/core/picante8_libretro.so && ! absent /opt/muos/share/core/fake08_libretro.so'
-check "no official PICO-8 binary in the image" eval 'absent /opt/muos/share/emulator/pico8/pico8_64 && absent /usr/share/muos-r35s/pico8/pico8_64'
+check "PICO-8 cores Picante8 and FAKE-08 ship" eval '! sq_absent core picante8_libretro.so && ! sq_absent core fake08_libretro.so'
+check "no official PICO-8 binary in the image" eval 'sq_absent emulator pico8/pico8_64 && absent /usr/share/muos-r35s/pico8/pico8_64'
 if [ -n "$base_p2" ]; then
     # Secrets of the developer image: values of ssid/psk lines and the key blob.
     debugfs -R 'cat /var/lib/muos-network/network.conf' "$base_p2" 2>/dev/null |

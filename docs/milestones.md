@@ -585,6 +585,27 @@ Core Management with upstream's signed cores. One T3 round for all
     through the frontend on 5.10 and 4.4 (Switch Kernel both ways).
   - Decisions 82 (P3: DavOS emulators first), 83 (menu governor B: done,
     frontend patch 0018), 84 (libmali stays; Mesa 25.x not tested).
+- T3 round 19 (2026-12-17, m19c): 1, 3, 4, 5 OK (3: SSH with the 8821cu
+  and both TP-Link dongles, 2357:0115 RTL8822BU and the new 2357:0101
+  RTL8812AU Archer T4U; hardware-findings "Network and USB"); 4:
+  Hoopervania maybe smoother than before. Findings, fixed in m19d:
+  - 2: the ~6 s dark quit with the PSP state is too slow (decision 85):
+    save on quit and auto-load removed (m19c's configs reset to
+    AutoLoadSaveState 0 once); quit ~1 s (T2 1.12.3 0.9 s, 1.20.4 1.5 s).
+  - Cave Story came back after deletion: S91 recreated "Cave Story.exe"
+    whenever the folder was empty; now once per card (migration
+    `m19-cavestory`; T2: removed, two reboots, stays removed).
+  - p2 space (decision 86): `core.sqfs` (gzip, 88 MB from 340) and
+    `emulator.sqfs` (76 MB from 176), made by the new post-fakeroot
+    script on Buildroot's filesystem copy (the incremental target keeps
+    its files), mounted by S05 on both kernels before `muos-cores`
+    (which now tests its image bind, not the folder). p2 free 26.5 → 336
+    MB. Cold reads from the packs: PPSSPP's binary 0.45 s vs 0.25 s on
+    ext4, cores +0–0.06 s.
+  - The charge: the gauge went 83 % → 100 % with nothing logged;
+    `t2-discharge.sh log-start` now runs on 5.10 (its gauge columns read
+    5.10's "rsoc: N" lines; the logger's sleeps no longer hold its lock)
+    for a full discharge-charge cycle.
 
 ## M13 — First Boot and the games card format (done 2026-11-28, v1.1.2)
 

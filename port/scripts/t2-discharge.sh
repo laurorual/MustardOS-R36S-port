@@ -55,14 +55,15 @@ flock -n 9 || exit 0
 B=/sys/class/power_supply/battery csv='"$csv"' D=/sys/module/rk817_battery/parameters/dbg_level
 [ -s $csv ] || echo "epoch,uptime,cap,muos_cap,status,mv,ma,soc_c,cpu_mhz,backlight,game,boot,cc_mah,rsoc,dsoc,fcc" > $csv
 boot=$(cut -c1-8 /proc/sys/kernel/random/boot_id)
-g() { dmesg | sed -n "s/.*rk817-bat: info: $1 = \\(-*[0-9]*\\).*/\\1/p" | tail -n 1; }
+# 4.4 prints "info: rsoc = N"; 5.10 "info: FCC N" and "DEBUG: ... rsoc: N, ..."
+g() { dmesg | sed -n "s/.*rk817-bat: .*[ ,]$1 *[:=]\\{0,1\\} *\\(-\\{0,1\\}[0-9][0-9]*\\).*/\\1/p" | tail -n 1; }
 while :; do
-    echo 1 > $D; sleep 6; echo 0 > $D
+    echo 1 > $D; sleep 6 9>&-; echo 0 > $D
     cc=$(g remain_cap); [ -z "$cc" ] || cc=$((cc / 1000))
     gm=0; for p in /proc/[0-9]*; do [ "$(readlink $p/exe)" = /opt/muos/frontend/muxretro ] && gm=1 && break; done
     echo "$(date +%s),$(cut -d" " -f1 /proc/uptime),$(cat $B/capacity),$(cat /run/muos/battery/capacity 2>/dev/null),$(cat $B/status),$(( $(cat $B/voltage_now) / 1000 )),$(( $(cat $B/current_now) / 1000 )),$(( $(cat /sys/class/thermal/thermal_zone0/temp) / 1000 )),$(( $(cat /sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq) / 1000 )),$(cat /sys/class/backlight/*/brightness | head -n1),$gm,$boot,$cc,$(g rsoc),$(g dsoc),$(g FCC)" >> $csv
     sync
-    sleep 54
+    sleep 54 9>&- # the lock stays with this shell: log-stop kills only it
 done'
 init=/userdata/MUOS/init/zz-discharge-log.sh
 ui=/opt/muos/config/settings/advanced/user_init

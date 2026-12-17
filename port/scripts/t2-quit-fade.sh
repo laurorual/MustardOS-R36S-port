@@ -8,7 +8,8 @@
 # end) and samples, every ~40 ms, the backlight and the VOP's win1 scanout
 # address (debugfs; 0 = the emulator's picture is gone): PASS when the
 # backlight reaches 0 while the game's buffer is still scanned out, and
-# comes back after the emulator is gone. Timeline in build/logs/m12/.
+# comes back after the emulator is gone (blank scanouts before the game's
+# first picture, while it loads, don't count). Timeline in build/logs/m12/.
 #   t2-quit-fade.sh [NAME CORE DIR FILE PROCESS]
 #   default: n64 ext-mupen64plus-rice N64 "Mario Kart 64 (USA).z64" mupen64plus
 set -uo pipefail
@@ -34,7 +35,8 @@ wait "$t" || { echo "FAIL t2-standalone: $(tail -n 1 "${out%.txt}.log")"; exit 1
 awk -v name="$n" '
     NR == 1 { level = $2 }
     !dark && $2 == 0 && $3 == "M" { dark = 1; shown = ($4 !~ /^0x0+$/) }
-    !blank && $3 == "M" && $4 ~ /^0x0+$/ { blank = 1; if (!dark) early = 1 }
+    $3 == "M" && $4 !~ /^0x0+$/ { seen = 1 }
+    seen && !blank && $3 == "M" && $4 ~ /^0x0+$/ { blank = 1; if (!dark) early = 1 }
     $3 == "-" { gone = 1 }
     gone && $2 == level { back = 1 }
     END {

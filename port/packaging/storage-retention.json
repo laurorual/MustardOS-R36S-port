@@ -11,15 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m22k": {
-      "reason": "RECOVERY since 2026-12-01 (round 14 clean). M22 item 13 fix: the Power screen offers only what the LED can show (one-line R35S: blue/red, no sleep row; muos-led writes led.lines); R35S p2 after trial-root T2",
-      "files": [
-        "dist/firmware/test128-m22k.img.zst",
-        "dist/firmware/test128-m22k.img.zst.sha256",
-        "build/m3a/test128-m22k.p2.img",
-        "dist/firmware/test128-m22k.manifest"
-      ]
-    },
     "MustardOS-R36S-port-v1.2.1": {
       "reason": "v1.2.1 public release (Scrappy, libgomp, adaptive threaded run, shader floors, PipeWire one rate, installs back to Applications, box art defaults); round 15 T3 on the v1.2.0.1-named build; published 2026-12-02: public .img.xz, .p2.img.gz, raw p2 and source zips deleted (on the GitHub release)",
       "files": [
@@ -28,22 +19,22 @@
         "dist/firmware/MustardOS-R36S-port-v1.2.1.manifest"
       ]
     },
-    "test128-m19b": {
-      "reason": "M19: m19a + muos-boot-slot keeps previous on a same-file promote + fake-sleep power key on 5.10; R35S p2 after trial-root T2 (written 2026-12-17)",
-      "files": [
-        "dist/firmware/test128-m19b.img.zst",
-        "dist/firmware/test128-m19b.img.zst.sha256",
-        "build/m3a/test128-m19b.p2.img",
-        "dist/firmware/test128-m19b.manifest"
-      ]
-    },
     "test128-m19c": {
-      "reason": "M19: m19b + round 18 fixes: PSP save on quit/auto-load, menu governor interactive (decision 83), arm32 libmali g24p0 in mali32.sqfs, root password on dev images; on the R35S",
+      "reason": "RECOVERY since 2026-12-17 (round 19 T3: no bugs, only the PSP quit and Cave Story requests, fixed in m19d; m22k retired). M19: m19b + round 18 fixes: PSP save on quit/auto-load, menu governor interactive (decision 83), arm32 libmali g24p0 in mali32.sqfs, root password on dev images",
       "files": [
         "dist/firmware/test128-m19c.img.zst",
         "dist/firmware/test128-m19c.img.zst.sha256",
         "dist/firmware/test128-m19c.manifest",
         "build/m3a/test128-m19c.p2.img"
+      ]
+    },
+    "test128-m19d": {
+      "reason": "m19c + round 19 fixes: PSP quick quit without states (decision 85), Cave Story entry once per card, cores and emulators in gzip squashfs packs (decision 86, p2 336 MB free); R35S p2 after trial-root T2 (NES, PSP, Hoopervania, Flycast, sleep 2/2; 4.4 NES/PSP)",
+      "files": [
+        "dist/firmware/test128-m19d.img.zst",
+        "dist/firmware/test128-m19d.img.zst.sha256",
+        "build/m3a/test128-m19d.p2.img",
+        "dist/firmware/test128-m19d.manifest"
       ]
     }
   },

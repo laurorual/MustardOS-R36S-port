@@ -44,50 +44,11 @@ restore() {
     echo "$level" > "$bl" 2>/dev/null
 }
 trap 'restore; exit 0' INT TERM HUP
-# one at a time (M19 T2: Fn+Start held for 3 s fired the hotkey twice; two
-# runs pressed PPSSPP's keys over each other)
+# one at a time (M19 T2: Fn+Start held for 3 s fired the hotkey twice)
 lock=/run/muos/standalone-quit.pid
 if [ -s "$lock" ] && kill -0 "$(cat "$lock")" 2>/dev/null; then say "already running"; exit 0; fi
 echo $$ > "$lock"
 trap 'rm -f "$lock"' EXIT
-# M19 (round 18 T3 4): PPSSPP has no save-on-quit of its own. With a game
-# running (a ROM on its command line), press its Save State key (R3 in the
-# dArkOSen controls.ini, the current slot), wait until the new .ppst is
-# written and closed, then quit; muos-ppsspp sets AutoLoadSaveState to the
-# newest state, so the next start resumes here. Fn toggles PPSSPP's pause
-# menu on press, and R3 does nothing while it is open: Fn+Start usually
-# leaves it open. So: release Fn (still held: a second press would be
-# dropped), tap it to close the menu, R3; no save started within ~1.5 s
-# (the menu was closed and the tap opened it): Fn and R3 again.
-# T2 (2026-12-17, God of War on v1.12.3): a 13 MB state takes ~3 s.
-ppsspp_autosave() { # PID
-    tr '\0' '\n' < "/proc/$1/cmdline" 2>/dev/null | grep -q -i '\.\(iso\|cso\|chd\|pbp\|elf\|prx\)$' || return 0
-    home=$(tr '\0' '\n' < "/proc/$1/environ" 2>/dev/null | sed -n 's/^HOME=//p')
-    dir=$home/ppsspp/PSP/PPSSPP_STATE
-    [ -n "$home" ] && [ -d "$dir" ] || { say "ppsspp: no state dir"; return 0; }
-    # a mark 1 s back: find's -newer compares whole seconds
-    mark=/run/muos/ppsspp-quit.mark; touch -d "@$(( $(date +%s) - 1 ))" "$mark" 2>/dev/null || : > "$mark"
-    t0=$(cut -d' ' -f1 /proc/uptime)
-    newest() { find "$dir" -maxdepth 1 \( -name "*.$1" ! -name '*undo*' \) -newer "$mark" 2>/dev/null | head -n1; }
-    started() { # TENTHS: a new screenshot or state
-        n=0; while [ "$n" -lt "$1" ] && ! gone "$pid"; do
-            [ -n "$(newest jpg)$(newest ppst)" ] && return 0; sleep 0.1; n=$((n+1)); done; return 1; }
-    pid=$1
-    /usr/libexec/muos-press up:fn fn r3 >/dev/null 2>&1
-    started 15 || { /usr/libexec/muos-press fn r3 >/dev/null 2>&1; started 15; } || {
-        rm -f "$mark"; say "ppsspp: no state written"; return 0; }
-    n=0 st=
-    while [ "$n" -lt 100 ] && ! gone "$1"; do
-        [ -n "$st" ] || st=$(newest ppst)
-        if [ -n "$st" ]; then
-            open=0; for fd in /proc/"$1"/fd/*; do case $(readlink "$fd" 2>/dev/null) in *.ppst*) open=1; break ;; esac; done
-            if [ "$open" = 0 ]; then s1=$(wc -c < "$st"); sleep 0.1; [ "$s1" = "$(wc -c < "$st")" ] && break; fi
-        fi
-        sleep 0.1; n=$((n+1))
-    done
-    rm -f "$mark"
-    say "ppsspp: state ${st:-not} written ($t0 -> $(cut -d' ' -f1 /proc/uptime))"
-}
 # M11: a port or application session (muos-session): SIGTERM to its whole
 # process group (the port, gptokeyb, its runtime), SIGKILL to what is left
 # after 3 s. The group, not its leader: the port's bash script dies at once
@@ -108,7 +69,6 @@ for e in PPSSPPSDL drastic mupen64plus yabasanshiro scummvm flycast pico8_64; do
     # the fade over the game picture first (PPSSPP and YabaSanshiro clear
     # the screen as soon as they get the signal), then the signal
     dim
-    [ "$e" = PPSSPPSDL ] && ppsspp_autosave "$pid"
     case $e in PPSSPPSDL|yabasanshiro|scummvm|flycast|pico8_64|mupen64plus) kill -TERM "$pid" ;; esac
     case $e in
         PPSSPPSDL) wait_gone "$pid" 50 ;;
