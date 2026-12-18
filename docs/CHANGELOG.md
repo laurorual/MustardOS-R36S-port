@@ -3,7 +3,40 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
-## v1.2.1
+## v1.3.0
+
+A new kernel with Vulkan, faster PSP, and fixes for Wi-Fi chips and
+32-bit ports.
+
+- **New kernel: Linux 5.10** (dArkOSen's DavOS-5.10) is now the default,
+  with the newer Mali GPU driver (GLES and Vulkan 1.3). The old 4.4
+  kernel stays on the card: Applications → Task Toolkit → Switch Kernel
+  moves between them, and an update keeps the kernel you chose. If the
+  new kernel ever fails to start, the device starts the previous one on
+  its own. An update from v1.2.1 or older moves to 5.10 the same way.
+- **Faster PSP:** on 5.10 PPSSPP runs on Vulkan (God of War's title
+  screen at full speed instead of about 80 %; heavy fights still limited
+  by the CPU). The volume and brightness bar shows over Vulkan too.
+- **PSP quit:** Fn+Start closes PPSSPP in about a second; save states
+  stay manual (Fn opens PPSSPP's menu; L3 loads, R3 saves).
+- **32-bit ports** (GameMaker ports from PortMaster, such as
+  Hoopervania) run on both kernels.
+- **Battery:** on 5.10 the device powers off cleanly at the end of the
+  battery, with the "battery empty" screen, instead of a sudden cut;
+  the battery percentage stays right while charging and after sleep.
+  The menu uses a calmer CPU governor (lower idle draw on 5.10).
+- **More free space on the system partition** (about 336 MB): the cores
+  and standalone emulators are stored compressed. A first start of a
+  game can take a moment longer.
+- **Wi-Fi:** RTL8188FTV dongles (LB-Link BL-WN151 and others) showed no
+  IP and "no internet" in the menu although the connection worked: the
+  port used the chip's second (Wi-Fi Direct) interface. RTL8188EU and
+  RTL8188FTV chips now load on the 5.10 kernel. The R36S-V30's built-in
+  Wi-Fi (RTL8188EUS) is turned on (experimental, untested by the port).
+  The TP-Link Archer T4U (RTL8812AU) was tested.
+- **Fixed:** Cave Story no longer comes back after you delete it; the
+  navigation sounds are MustardOS's own again; SSH can be tried on any
+  card (root password `root`).
 
 Fixes after v1.2.0, Scrappy and smoother games with a shader.
 

@@ -7,9 +7,14 @@ MustardOS team.
 ## Hardware support
 
 - Tested: the R35S/R36S **Panel 0**, one clone (R36S-V12 2023-08-18
-  Variant 1 Panel 3 A) and the Realtek **RTL8821CU** and **RTL8822BU**
-  Wi-Fi adapters. The other models and Wi-Fi chips in the README are
-  experimental. On another model the boot logo before the menu may look
+  Variant 1 Panel 3 A, on the 4.4 kernel only) and the Realtek
+  **RTL8821CU**, **RTL8822BU** and **RTL8812AU** Wi-Fi adapters. The
+  other models and Wi-Fi chips in the README are experimental.
+- **The 5.10 kernel (the default since v1.3.0)** was tested on the
+  R35S only. On a clone or another model, if something stops working
+  (the volume keys of the 13 clone models are the least tested), run
+  Applications → Task Toolkit → Switch Kernel to go back to 4.4, and
+  please open an issue. On another model the boot logo before the menu may look
   wrong, and the battery figures come from dArkOSen's device tree for
   that model.
 - **Headphone jack on the clones and other models:** the

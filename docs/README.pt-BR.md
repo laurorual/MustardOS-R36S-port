@@ -46,19 +46,20 @@ Testado nos aparelhos do próprio port:
 
 | | |
 |---|---|
-| Consoles | R35S/R36S **Panel 0** (padrão); clone do R36S **R36S-V12 2023-08-18 Variant 1 Panel 3 A** |
-| Sistema | Menu do MustardOS, temas, idiomas, sleep, bateria, carregamento, fone, volume e brilho, temperatura de cor, ajustes do LED central, undervolt, atualização online |
+| Consoles | R35S/R36S **Panel 0** (padrão); clone do R36S **R36S-V12 2023-08-18 Variant 1 Panel 3 A** (no kernel 4.4) |
+| Sistema | Kernel Linux 5.10 com Vulkan (o 4.4 a uma opção do menu); menu do MustardOS, temas, idiomas, sleep, bateria, carregamento, fone, volume e brilho, temperatura de cor, ajustes do LED central, undervolt, atualização online |
 | Jogos | Cerca de 30 cores libretro (do NES ao PlayStation, arcade, DOS, ScummVM) e emuladores standalone para PSP, NDS, N64, Dreamcast e Saturn; PortMaster; Scrappy (busca de capas); PICO-8 (Picante8, ou o seu PICO-8 oficial) |
 | Armazenamento | Cartão no slot 1 (sistema e jogos); um segundo cartão no slot 2 para jogos |
-| Wi-Fi | Adaptadores USB com **Realtek RTL8821CU** ou **RTL8822BU** (o R36S não tem Wi-Fi interno) |
+| Wi-Fi | Adaptadores USB com **Realtek RTL8821CU**, **RTL8822BU** ou **RTL8812AU** (a maioria dos R36S não tem Wi-Fi interno) |
 | Bluetooth | Pelo adaptador RTL8821CU: fones, caixas de som, controles |
 
 Experimental (não testado, retorno bem-vindo):
 
 - **Outros modelos** do seletor: mais 22 placas do R36S e mais 12 clones
-  (com "(clone)" no nome).
+  (com "(clone)" no nome). Os clones no kernel 5.10.
+- **Wi-Fi interno** do R36S-V30 (RTL8188EUS).
 - **Outros chips de Wi-Fi USB:** Realtek RTL8188EU/FTV, RTL8192CU,
-  RTL8723BU, RTL8812AU/8821AU, RTL8192SU, RTL8723AU, RTL8187; MediaTek
+  RTL8723BU, RTL8821AU, RTL8192SU, RTL8723AU, RTL8187; MediaTek
   MT7601U; famílias Ralink RT5370 e RT73. Bluetooth de outros adaptadores
   Realtek.
 - Função USB (MTP, ADB) e Direct Link.
