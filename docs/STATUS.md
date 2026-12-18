@@ -68,7 +68,8 @@ and publish script of v1.2.1 (template; Portuguese notes in
 - **Licences:** Exophase (DraStic) never answered; Hardkernel answered
   without a position (decision 47). LICENSING.md request log.
 - **Wi-Fi:** warm-reboot H2C error (1 in 7); a real zombie dongle is
-  unverified (watchdog tested with injected errors only).
+  unverified (watchdog tested with injected errors only; since M21 it
+  asks the gateway every check, so broadcasts no longer hide a stall).
 - **Heavy systems:** held by heat, not the clock cap; best on battery.
   Saturn too heavy for Sonic R.
 - **Audio:** occasional PipeWire sink stall (self-healed before each

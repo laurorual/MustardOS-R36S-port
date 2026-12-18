@@ -11,7 +11,10 @@
 #     Fn+Start (autosave), the user's N64 state restored;
 #  4. t2-sleep-cycle.sh --game CYCLES (sleep/resume in a game);
 #  5. t2-sleep-cycle.sh CYCLES (menu).
-#   t2-soak.sh [--minutes N] [--cycles N]   (defaults 10 and 5)
+#   t2-soak.sh [--minutes N] [--cycles N] [--only STEP,...]
+#   (defaults 10 and 5; steps games psx n64 sleep-game sleep-menu)
+# M21: without the CTR test state on p3 (lost with a card reflash) the PSX
+# step plays CTR from boot (attract mode) and says so.
 # Volume 10 for the run (the scripts restore the user's level). Summary on
 # stdout and in build/logs/m7/soak/summary.txt; each step's log beside it.
 # M21: the summary also counts the kernel's Mali/kbase warnings and errors
@@ -22,12 +25,13 @@ cd "$(dirname "$0")/../.."
 export dev=port/scripts/device.sh # read by t2-game.lib.sh
 # shellcheck source=port/scripts/t2-game.lib.sh
 . port/scripts/t2-game.lib.sh
-minutes=10 cycles=5
+minutes=10 cycles=5 only=
 while [ $# -gt 0 ]; do
     case $1 in
     --minutes) minutes=$2; shift 2 ;;
     --cycles) cycles=$2; shift 2 ;;
-    *) sed -n '3,15p' "$0"; exit 2 ;;
+    --only) only=,$2,; shift 2 ;;
+    *) sed -n '3,22p' "$0"; exit 2 ;;
     esac
 done
 out=build/logs/m7/soak; mkdir -p "$out"; sum=$out/summary.txt; : > "$sum"
@@ -49,6 +53,7 @@ r "$env_pw; /opt/muos/script/device/audio.sh 10 >/dev/null 2>&1"
 trap 'r "$env_pw; /opt/muos/script/device/audio.sh $vol0 >/dev/null 2>&1" || :' EXIT
 step() { # NAME CMD...: run, keep the last lines, count failures
     local name=$1; shift
+    [ -z "$only" ] || [[ $only == *",$name,"* ]] || return 0
     if ( "$@" ) > "$out/$name.txt" 2>&1; then say "PASS $name: $(tail -n 3 "$out/$name.txt" | tr '\n' ' ')"
     else bad=$((bad + 1)); say "FAIL $name: $(tail -n 3 "$out/$name.txt" | tr '\n' ' ')"; fi
 }
@@ -63,7 +68,9 @@ for d in SNES GBA MD:megadrive 32X PCE; do # MD: the first non-empty folder
     [ -n "$rom" ] || say "SKIP ${d%%:*}: no ROM"
 done
 step games port/scripts/t2-long-play.sh --minutes "$minutes" --log m7/soak/games-long-play "${games[@]}"
-step psx port/scripts/t2-long-play.sh --minutes "$minutes" --state /userdata/MUOS/port/t2/ctr-race \
+ctr=(--state /userdata/MUOS/port/t2/ctr-race)
+r 'test -d /userdata/MUOS/port/t2/ctr-race' || { ctr=(); say "NOTE psx: no CTR test state, from boot"; }
+step psx port/scripts/t2-long-play.sh --minutes "$minutes" "${ctr[@]}" \
     --log m7/soak/psx-long-play 'PSX=CTR - Crash Team Racing (USA).cue'
 
 n64() { # runs in step's subshell: fail and the EXIT trap stay inside it
