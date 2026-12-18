@@ -164,8 +164,15 @@ Vulkan + bar, sleep, battery, online update check): **all 10 OK**
 (battery 36 % → 33 % shown over the test, boots again normally). SSH
 check after: v1.3.0 on 5.10, exFAT p3 clean, Wi-Fi on wlan0, no crash
 lines; 14 "mali: Failed to map memory on GPU" in one burst at 95 s, no
-visible effect (same p2 tree as m19f: check whether every 5.10 boot
-shows it once m19f is back). m19f promoted to recovery, m19d retired.
+visible effect. Traced: the user's first game after boot, in the ~4 s
+before the kernel's suspend entry (muxretro had saved; the game resumed
+and ran on). The warning is kbase's `kbase_gpu_mmap` failure on a
+non-SAME_VA allocation (`mali_kbase_mem_linux.c`): one allocation
+returned to libmali as out of memory, no kernel fault. Not reproduced:
+3 in-game sleeps on the running card, then a reboot + first game at
+35 s + volume bar + sleep: 0 warnings (`build/logs/m19/gpu-map-repro*`).
+Not a v1.3.0 change (same p2 tree as m19f and the 5.10 images of rounds
+16–20). Next milestone: grep dmesg for it in the T2 suites. m19f promoted to recovery, m19d retired.
 The user runs `build/release/publish-v1.3.0.sh`.
 
 ## Last milestone: M22 — rg351v clones, v1.2.0 (published 2026-12-02)
