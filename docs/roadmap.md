@@ -171,9 +171,9 @@ rule (AGENTS.md): performance first.
 
 ## Other tracks (unscheduled)
 
-- Fixes found in M22, before or with P2: the root filesystem stays rw at
-  runtime (S85 "busy" on every model); menu stalls during an SFTP copy
-  (smaller dirty limits to measure); the first boot's clock.
+- Fixes found in M22: the root staying rw (fixed in M21: the Bluetooth
+  store); menu stalls during an SFTP copy (M21: measured on ext4, under
+  1 s; exFAT open); the first boot's clock.
 - Game Link / Netplay between two consoles over Wi-Fi.
 - **OTG VBUS source and Direct Link by cable** (waits for the user's
   meter; user present: PMIC write). With a meter on the OTG port, the

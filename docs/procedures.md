@@ -218,7 +218,8 @@ snapshots.
   the menu's Wi-Fi toggle backend: `t2-wifi-radio.sh` (M4c); repeated
   off/on: `t2-wifi-toggle-loop.sh [--inject-c2h] [N]` (M6).
   Liveness while connected (M7, `muos-usb-watchdog`):
-  `t2-wifi-liveness.sh c2h|silent`.
+  `t2-wifi-liveness.sh c2h|silent|rxmoving`. Small file ops on p3 under
+  a network copy, per dirty ratio pair: `t2-io-stall.sh` (M21).
   Connectivity rows without an adapter (button injection, software
   unplug): `t2-wifi-network-row.sh` (M4d).
   Menu SFTP (M4g, jailed as upstream: port 2022, user `muos`, password
@@ -432,7 +433,7 @@ init, which runs `/usr/libexec/muos-rc start`:
 |---|---|---|
 | 1 | stock `seedrng`, syslog, sysctl, `udev`, D-Bus | standard Buildroot services; the TRNG has the RNG ready at 2.6 s |
 | 2 | S41muos-network | Wi-Fi and SSH in the background (waits for p3's profiles); up at about 20 s |
-| 3 | S85 | root ro (stays rw if busy: "root: stays rw (busy)"; seen rw on the clone with m22f, to check) |
+| 3 | S85 | root ro ("root: stays rw (busy)" if p2 is open for write; until M21 the Bluetooth store loop on p2 caused it) |
 | 4 | S89 | p3 checked by type (`e2fsck -p`, M13: `fsck.exfat -p`, `fsck.fat -a`; ≤ 100 s; log p3 `MUOS/log/fsck-p3.log`), p3 rw at `/userdata`, p1 ro at `/boot`; M13: a first-boot Install request formats p3 here (`muos-install-storage apply`) |
 | 4b | (frontend) | M13: with `boot/factory_reset` 1 the menu opens MustardOS's first boot (muxinstall); its Install notes the format (`muos-install-task.sh`) and restarts |
 | 5 | S90 | muOS storage binds |
