@@ -85,17 +85,12 @@ and publish script of v1.2.1 (template; Portuguese notes in
 - **Trial root:** p3 can't be unmounted at shutdown while it runs.
 - **p2 space:** solved in m19d (decision 86): the cores and standalone
   emulators are gzip squashfs packs, 336 MB free (m19c: 26.5 MB).
-- **Root rw at runtime (confirmed on m22i, 2026-12-01):** S85 logs
-  "root: stays rw (busy)" every boot, so p2 is rw all along (it let
-  PPSSPP 2021 fill p2). A later `mount -o remount,ro /` also fails
-  (EBUSY) with no process holding a root file for write, no shared
-  writable mapping, no deleted-open file, no loop/swap on p2 (checked:
-  fds, maps, losetup); the two `muos-cores` bind mounts of `/` are rw.
-  Also on the R35S (m22j). Still busy with S99 (UI), S98, S97, S95 and the
-  `muos-cores` binds stopped/undone (2026-12-01). Left: S91, S90, S89,
-  S77 gadget, S76/S40 Bluetooth (bluetoothd writes /var/lib/bluetooth on
-  p2 before S76 mounts the loop over it), S50 crond, S41 network (cuts
-  SSH: test from a user-init script or at S85 with a boot log).
+- **Root rw at runtime: 4.4 only.** On 4.4 (m22i/j, 2026-12-01) S85's
+  remount ro fails (EBUSY, no writer found; services ruled out up to S91,
+  S90, S89, S77, S76/S40, S50, S41). On 5.10 (m19f, M21 check
+  2026-12-18) S85 logs "root: ro" and `/` stays ro (the three sqfs loops
+  are ro). 5.10 is the default since v1.3.0; 4.4 is the fallback: left
+  as known.
 - **Bluetooth controllers:** Player 2 until chosen for Port 1 (Pickles);
   turning Wi-Fi back on reconnects them (the combo dongle's USB reset).
 - **Menu stalls during an SFTP copy** (round 14, the public image on the
@@ -160,7 +155,7 @@ model and adapter the port lists. Items:
    trial promotes 5.10, games/saves/settings stay (T3; SSH read-only
    checks if its SSH is on).
 7. Leftovers from the M19 findings: the menu stall during SFTP copies
-   (dirty limits), Root rw at runtime (S41/S76 left), docs.
+   (dirty limits), Root rw at runtime (5.10: ro, done), docs.
 8. Issues #1–#3 as answers arrive (#3's V30 log first).
 Tests: T0 shellcheck; T1 scripts (drivers, DTBs); T2 bulk transfer,
 soak, sleep; expected T3: item 6 and any fix that touches the menu.
