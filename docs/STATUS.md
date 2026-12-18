@@ -10,9 +10,10 @@ in [archive/](archive/milestones-m1-m7.md)); hardware facts:
 
 ## Current phase
 
-Phase 5 (own-card firmware). M1–M22 done; **v1.2.1 published**
-2026-12-02 (Scrappy, threaded core run, audio fixes; round 15 T3 clean;
-the R35S's public card updated online from v1.2.0 and verified over SSH).
+Phase 5 (own-card firmware). M1–M22 done; **v1.3.0 published**
+2026-12-18 (5.10 kernel with Vulkan as default, 4.4 switchable; Wi-Fi
+fixes for issues #2/#3; round 21 T3 10/10 on the public card; local
+release files deleted, on GitHub).
 **m19f is the recovery image** since 2026-12-18 (round 21: the public
 v1.3.0 from the same tree passed T3; m19d retired).
 Current milestone: **M19 (P2)**: DavOS-5.10 with Vulkan (decision 77).
@@ -33,7 +34,7 @@ Current milestone: **M19 (P2)**: DavOS-5.10 with Vulkan (decision 77).
   `50-t2-headphone.sh`, `52-pf-mesa.sh` (acts on `-pf` kernels only),
   `zz-trial-guard.sh` (`51-t3-psp-vk.sh.off`); `MUOS/kernel`: `glmark2/`,
   `mesa/` (Mesa 24.0.9 + libmali.so.1 shim), `lib/modules/5.10.252-DavOS-pf`;
-  `MUOS/trial`: `rootfs.img` (m19f), `p2-previous.img` (m19e); PortMaster
+  `MUOS/trial`: empty since the m19f reflash (the p2 images are in `build/m3a`); PortMaster
   and Hoopervania (32-bit GLES, `ROMS/Ports`) installed; `MUOS/t2`:
   `gow.ppst` (God of War state for `T2_PSP_STATE`), `panvk.env`. ROMs for
   T2: NES, GBA ROWE, MD Sonic 2, SNES DKC, PSX CTR, N64 SM64, DC Power
@@ -156,9 +157,10 @@ logged nothing after "ready" (no loss seen) and the USB watchdog did
 not act. To reproduce with a bulk-upload T2 in the next milestone.
 
 Round 21 (v1.3.0 public on test128, 2026-12-18, user present): the
-public image flashed on test128 (p3 `MUOS`, `ports` and the data marker
-in `build/t3-backup/muos.tar`, 472 MB, plus `ROMS/Ports/Hoopervania.sh`;
-the ROMs come from `port/roms`; restored after with m19f); checklist in the
+public image flashed on test128; after the publish test128 was reflashed
+with m19f and its p3 test data restored over SSH (MUOS + ports from a
+temporary backup, ROMs from `port/roms`; sha256-checked; backup deleted;
+T2 after: NES 59.98 fps, sleep 2/2, no kbase warnings); checklist in the
 release report (first boot, Wi-Fi IP in the menu, kernel, NES, PSP
 Vulkan + bar, sleep, battery, online update check): **all 10 OK**
 (battery 36 % → 33 % shown over the test, boots again normally). SSH
