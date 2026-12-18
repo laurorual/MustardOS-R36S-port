@@ -7,13 +7,14 @@ the current state is in [STATUS.md](STATUS.md), finished milestones in
 
 ## Where we are
 
-**v1.2.0 published 2026-12-02** (GitHub's latest). It matches **MustardOS
-2606.0 Andromeda**, the current stable release (pinned in
+**v1.3.0 published 2026-12-18** (GitHub's latest): the 5.10 kernel
+with Vulkan as the default (4.4 one menu option away). It matches
+**MustardOS 2606.0 Andromeda**, the current stable release (pinned in
 `upstream-revisions.txt`; what remains: [upstream-gap.md](upstream-gap.md)),
-and adds dArkOSen's 13 rg351v clone models, colour temperature, the
-centre LED settings and the PSP fixes. Tested units: an R35S (Panel 0)
-and one clone (Variant 1 Panel 3 A); 22 other R36S models and 12 clones
-are experimental. Current: P2 (M19), the 5.10 kernel with Vulkan.
+with dArkOSen's 13 rg351v clone models, colour temperature, the centre
+LED settings and the PSP fixes. Tested units: an R35S (Panel 0) and one
+clone (Variant 1 Panel 3 A, on 4.4 only); 22 other R36S models and 12
+clones are experimental. Current: P2 (M21), the 5.10 requalification.
 
 ## Priorities (decision 54)
 
@@ -59,7 +60,7 @@ Details per item: milestones.md.
 
 ## P2 — GPU and kernel base
 
-### M19 — DavOS-5.10 with Vulkan (current; decision 77)
+### M19 — DavOS-5.10 with Vulkan (done, v1.3.0 2026-12-18; decision 77)
 
 The 5.10 kernel runs as a one-shot trial (`muos-boot-slot`, fallback to
 4.4) until it is delivered beside 4.4. Bench: the R35S only (decision 78).
@@ -123,11 +124,13 @@ Left:
 The ROCKNIX/Panfrost mainline measurement is no longer a precondition
 (decision 77); the GPU driver evaluation is M24 (decision 80).
 
-### M21 — Switch to the winner
+### M21 — 5.10 requalification (current)
 
-Full requalification of the chosen kernel (panel, input, audio, charger
-and battery, sleep, Wi-Fi drivers, every model), delivered through the
-update path's kernel trial.
+5.10 is already the default (M19, v1.3.0, delivered through the update
+path's kernel trial). M21 closes what that left open: the Wi-Fi stall on
+long uploads, the kbase GPU-map warning, the USB Wi-Fi driver matrix and
+the 49 model DTBs on 5.10, long sleeps, the field update from v1.2.1,
+issues #1–#3. Items and tests: STATUS.
 
 ### M24 — GPU driver evaluation (decision 80)
 

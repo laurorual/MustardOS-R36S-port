@@ -513,7 +513,7 @@ Core Management with upstream's signed cores. One T3 round for all
   (the user's request): kernel 0012, `muos-battery-capacity`, Power →
   Battery Capacity (hardware-findings "Battery capacity per unit").
 
-## M19 — DavOS-5.10 with Vulkan (started 2026-11-29, resumed 2026-12-16; plan in roadmap.md)
+## M19 — DavOS-5.10 with Vulkan (2026-11-29 / 12-18, v1.3.0)
 
 - dArkOSen 5.10 (djparentx DavOS-5.10 `5f929b8`, 5.10.252, its CI
   config) cross-built in the rootfs container (`build-kernel-510.sh`,
@@ -628,6 +628,22 @@ Core Management with upstream's signed cores. One T3 round for all
   2 (start, frames, Fn+Start quit, no crash lines), Hoopervania (process
   `gmloader`; quit to the menu, no leftover), sleep 2/2, muhotkey on
   event0 with the release libmuxcom.
+- Issues #2/#3 (2026-12-18): the worker skips `p2p*` (8188fu's second
+  interface took the lease), names 5.10's `r8188eu`/`rtl8188fu` (outside
+  `drivers/net/wireless`), the V30 DTB turns EHCI/OHCI on, `builtin_wifi`
+  (old USB scheme + dwc2 rebind on vcc_wifi boards). Image m19f (p2
+  `bc762da9…`): trial-root T2 (NES 59.97 fps, PSP 15.0 flips/s, sleep 2/2,
+  Wi-Fi on wlan0), written to the bench p2.
+- **v1.3.0 (published 2026-12-18):** the public build of the m19f tree
+  (p2 diff vs m19f: identity, release name, factory_reset, build only).
+  Round 21 on test128 with the user: first boot exFAT, Wi-Fi IP in the
+  menu, SSH, Switch Kernel prompt, online update check, NES, PSP Vulkan +
+  bar, sleep, battery, shutdown: 10/10 OK. One burst of 14 kbase "Failed
+  to map memory on GPU" (the first game after boot, ~4 s before a
+  suspend; the game ran on) not reproduced in 4 in-game sleeps
+  (`build/logs/m19/gpu-map-repro*`). m19f promoted to recovery, m19d
+  retired; test128 back on m19f with its test data. A 3 GB SSH upload
+  from the device stalled Wi-Fi twice (open, M21).
 
 ## M13 — First Boot and the games card format (done 2026-11-28, v1.1.2)
 

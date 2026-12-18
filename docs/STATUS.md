@@ -16,7 +16,7 @@ fixes for issues #2/#3; round 21 T3 10/10 on the public card; local
 release files deleted, on GitHub).
 **m19f is the recovery image** since 2026-12-18 (round 21: the public
 v1.3.0 from the same tree passed T3; m19d retired).
-Current milestone: **M19 (P2)**: DavOS-5.10 with Vulkan (decision 77).
+Current milestone: **M21 (P2)**: 5.10 requalification.
 
 ## Device and bench
 
@@ -95,8 +95,6 @@ and publish script of v1.2.1 (template; Portuguese notes in
   S77 gadget, S76/S40 Bluetooth (bluetoothd writes /var/lib/bluetooth on
   p2 before S76 mounts the loop over it), S50 crond, S41 network (cuts
   SSH: test from a user-init script or at S85 with a boot log).
-- **THIRD-PARTY generator:** `third-party.sh` lags the hand-edited M20
-  lines of THIRD-PARTY.txt; bring it up to date before regenerating.
 - **Bluetooth controllers:** Player 2 until chosen for Port 1 (Pickles);
   turning Wi-Fi back on reconnects them (the combo dongle's USB reset).
 - **Menu stalls during an SFTP copy** (round 14, the public image on the
@@ -128,85 +126,40 @@ and publish script of v1.2.1 (template; Portuguese notes in
 
 ## T3 queue
 
-Rounds 16 and 17 (2026-12-16/17): done (milestones.md M19).
-Round 18 (m19b, 2026-12-17): 2 and 6 OK; 1 OK but the title's arrow
-showed as a box; 3 (how to try SSH), 4 (no PSP save on quit /
-auto-load), 5 (no 32-bit port to try): all fixed in m19c (milestones.md
-M19), with the menu governor (decision 83).
+Rounds 16–21 (M19, v1.3.0): done (milestones.md M19). Nothing queued.
 
-Round 19 (m19c, 2026-12-17): 1, 3, 4, 5 OK; 2 (PSP quit too slow with
-the state) and Cave Story coming back after deletion: fixed in m19d
-(milestones.md M19), with p2 space (decision 86).
+## Last milestone: M19 — DavOS-5.10 with Vulkan, v1.3.0 (published 2026-12-18)
 
-Round 20 (m19d, 2026-12-17): 1 (PSP quick quit), 2 (Cave Story stays
-deleted), 3 (games from the packs: first start a little slower than
-estimated, acceptable), 4 (Núcleos) OK; 5 (battery cycle) done
-2026-12-17: charge 9 → 100 % "Full" in 3 h 57 on 5.10, no jump, no fix
-needed (milestones.md M19; logger stopped). The discharge ended at 10% shown:
-the 5.10 kernel's own cut-off at 3.3 V under the Flycast load (user: no
-button pressed); fixed for m19e by a voltage guard in muos-lowbattery
-and the "battery empty" splash on a kernel cut-off (hardware-findings
-"5.10 cut-off"). The m19e discharge (2026-12-18, menu at ~0.5 A):
-muos-lowbattery powered off cleanly at 4 % shown, 3296 mV, after the
-splash (user saw it); m19e promoted to recovery, m19c retired.
+Plan and items: roadmap.md "M19"; steps, T3 rounds 16–21: milestones.md
+M19. Test data: `build/logs/m19`, `build/logs/m24`, `build/m19/out`
+(kernel), `build/m24/{out,mesa,glmark2}`. GitHub issues #1–#3 wait for
+the reporters (local triage: `docs/issues.md`).
 
-Open (2026-12-18, m19f on 5.10): a 3 GB SSH upload from the device
-(tar of p3) stalled Wi-Fi twice: once for ~1 min, then the device
-stayed off the network for ~10 min until a menu shutdown; the worker
-logged nothing after "ready" (no loss seen) and the USB watchdog did
-not act. To reproduce with a bulk-upload T2 in the next milestone.
+## Current milestone: M21 — 5.10 requalification (started 2026-12-18)
 
-Round 21 (v1.3.0 public on test128, 2026-12-18, user present): the
-public image flashed on test128; after the publish test128 was reflashed
-with m19f and its p3 test data restored over SSH (MUOS + ports from a
-temporary backup, ROMs from `port/roms`; sha256-checked; backup deleted;
-T2 after: NES 59.98 fps, sleep 2/2, no kbase warnings); checklist in the
-release report (first boot, Wi-Fi IP in the menu, kernel, NES, PSP
-Vulkan + bar, sleep, battery, online update check): **all 10 OK**
-(battery 36 % → 33 % shown over the test, boots again normally). SSH
-check after: v1.3.0 on 5.10, exFAT p3 clean, Wi-Fi on wlan0, no crash
-lines; 14 "mali: Failed to map memory on GPU" in one burst at 95 s, no
-visible effect. Traced: the user's first game after boot, in the ~4 s
-before the kernel's suspend entry (muxretro had saved; the game resumed
-and ran on). The warning is kbase's `kbase_gpu_mmap` failure on a
-non-SAME_VA allocation (`mali_kbase_mem_linux.c`): one allocation
-returned to libmali as out of memory, no kernel fault. Not reproduced:
-3 in-game sleeps on the running card, then a reboot + first game at
-35 s + volume bar + sleep: 0 warnings (`build/logs/m19/gpu-map-repro*`).
-Not a v1.3.0 change (same p2 tree as m19f and the 5.10 images of rounds
-16–20). Next milestone: grep dmesg for it in the T2 suites. m19f promoted to recovery, m19d retired.
-The user runs `build/release/publish-v1.3.0.sh`.
-
-## Last milestone: M22 — rg351v clones, v1.2.0 (published 2026-12-02)
-
-Plan, items and T3 rounds 10–14: milestones.md M22. Left over: the clone
-onto m22k when it is back on SSH (it runs m22i + hand-deployed LED files
-+ kernel 0015).
-
-## Current milestone: M19 (P2): DavOS-5.10 with Vulkan (decision 77)
-
-Plan and progress: roadmap.md "M19" (items 1–5 done to T2; 5.10 the
-default since m19a; 6: the idle +33 mA fixed by the menu governor
-(decision 83) and 32-bit GLES fixed (arm32 libmali g24p0), both in m19c;
-7 = T3 rounds 17 and 18 done). M24 round 1 (Panfrost) done: libmali
-stays (decision 84). Test data: `build/logs/m19`, `build/logs/m24`,
-`build/m19/out` (kernel), `build/m24/{out,mesa,glmark2}`. Round 19 fixes in m19d (p2
-space solved, decision 86). Battery cycle on 5.10 done
-(round 20 item 5: charge clean, the cut-off fixed for m19e). muhotkey on
-`rk805 pwrkey` done (frontend 0019: the power key found by name; T2
-sleep 2/2 short press + 1 long press, pinned for m19e). m19e: the discharge
-splash T3 OK, recovery since 2026-12-18. Next: M21. Vulkan for Flycast standalone
-measured (+3–4 %, CPU-bound, not worth switching); YabaSanshiro/N64/NDS
-have no Linux Vulkan backend (emulator-survey).
-GitHub issue #3 (R36S-V30 built-in Wi-Fi, 2026-12-18): model DTB with
-EHCI/OHCI on, the worker's old-scheme step, a wider `network-last.log`
-(T0/T1 done; hardware-findings "Built-in Wi-Fi"); T2 2026-12-18 on
-the R35S (new worker bind-mounted: Wi-Fi back in 5 s, no built-in step,
-old_scheme_first N; the log's new sections); in the next image; the V30
-owner's test decides (local triage: `docs/issues.md`).
-GitHub issue #2 (8188fu dongle, no IP in the menu): the reporter's log
-shows the lease on `p2p0`; worker fix (`wlan*` first, never `p2p*`),
-T0/T1/T2 done (R35S, 8821CU: regression only). On 5.10 the worker never
-loaded r8188eu (#3's chip) or rtl8188fu (#2's dongle): they sit outside
-`drivers/net/wireless`; now named in `wifi_pref` (T2: aliases picked).
-Both in the next image.
+Goal: close what v1.3.0's move to 5.10 left open, so 5.10 holds on every
+model and adapter the port lists. Items:
+1. Wi-Fi stall on a long upload from the device (3 GB over SSH,
+   2026-12-18): reproduce with a bulk-transfer T2 both ways, find the
+   cause (8821cu on 5.10, power save, USB, the worker's liveness check),
+   fix, T2.
+2. kbase "Failed to map memory on GPU": count dmesg warnings and errors
+   in the T2 game/sleep suites; a soak (menu, games, sleeps) to measure
+   how often it happens; trace the caller if it comes back.
+3. USB Wi-Fi driver matrix on 5.10: every module the worker can pick
+   loads and unloads, its firmware files ship (`modinfo -F firmware`), the
+   README's chips map to a module by USB ID.
+4. Model DTBs on 5.10: re-check all 49 against 5.10's drivers (compatible
+   strings, regulators, the `/muos-adc-keys` node vs 4.4's key map) with a
+   T1 script kept in the repo.
+5. Sleep on 5.10: suspend draw over a long sleep (vs 4.4), wake by the
+   power key and RTC; the charger path in sleep.
+6. The field update path: the user's original32 (v1.2.1 public, 4.4) takes
+   Check for Online Update to v1.3.0 (the user's own action): the kernel
+   trial promotes 5.10, games/saves/settings stay (T3; SSH read-only
+   checks if its SSH is on).
+7. Leftovers from the M19 findings: the menu stall during SFTP copies
+   (dirty limits), Root rw at runtime (S41/S76 left), docs.
+8. Issues #1–#3 as answers arrive (#3's V30 log first).
+Tests: T0 shellcheck; T1 scripts (drivers, DTBs); T2 bulk transfer,
+soak, sleep; expected T3: item 6 and any fix that touches the menu.
