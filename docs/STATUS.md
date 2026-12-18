@@ -13,8 +13,8 @@ in [archive/](archive/milestones-m1-m7.md)); hardware facts:
 Phase 5 (own-card firmware). M1–M22 done; **v1.2.1 published**
 2026-12-02 (Scrappy, threaded core run, audio fixes; round 15 T3 clean;
 the R35S's public card updated online from v1.2.0 and verified over SSH).
-**m19e is the recovery image** since 2026-12-18 (its discharge splash
-T3 OK; the public v1.2.1 is on GitHub only).
+**m19f is the recovery image** since 2026-12-18 (round 21: the public
+v1.3.0 from the same tree passed T3; m19d retired).
 Current milestone: **M19 (P2)**: DavOS-5.10 with Vulkan (decision 77).
 
 ## Device and bench
@@ -160,8 +160,13 @@ public image flashed on test128 (p3 `MUOS`, `ports` and the data marker
 in `build/t3-backup/muos.tar`, 472 MB, plus `ROMS/Ports/Hoopervania.sh`;
 the ROMs come from `port/roms`; restored after with m19f); checklist in the
 release report (first boot, Wi-Fi IP in the menu, kernel, NES, PSP
-Vulkan + bar, sleep, battery, online update check). Then the user runs
-`build/release/publish-v1.3.0.sh`.
+Vulkan + bar, sleep, battery, online update check): **all 10 OK**
+(battery 36 % → 33 % shown over the test, boots again normally). SSH
+check after: v1.3.0 on 5.10, exFAT p3 clean, Wi-Fi on wlan0, no crash
+lines; 14 "mali: Failed to map memory on GPU" in one burst at 95 s, no
+visible effect (same p2 tree as m19f: check whether every 5.10 boot
+shows it once m19f is back). m19f promoted to recovery, m19d retired.
+The user runs `build/release/publish-v1.3.0.sh`.
 
 ## Last milestone: M22 — rg351v clones, v1.2.0 (published 2026-12-02)
 
