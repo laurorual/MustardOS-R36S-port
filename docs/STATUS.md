@@ -21,9 +21,8 @@ Current milestone: **M19 (P2)**: DavOS-5.10 with Vulkan (decision 77).
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m19d** + hand-deployed m19e files (voltage guard, empty splash, libmuxcom 0019) (p2
-  `025f313c…`, written 2026-12-17; m19c with hand-deployed round-19 fixes
-  in `MUOS/trial/p2-previous.img`): main = 5.10 `Image-81ec4dd51147`,
+  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m19e** (p2
+  `1999e7cb…`, written 2026-12-17; m19d in `MUOS/trial/p2-previous.img`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
   and the M24 Panfrost trial (`Image-dc67460efdac`,
   `panel0-00d29e54b11f.dtb`); previous = 4.4 `Image-c00fe5926868`.
@@ -34,7 +33,7 @@ Current milestone: **M19 (P2)**: DavOS-5.10 with Vulkan (decision 77).
   `50-t2-headphone.sh`, `52-pf-mesa.sh` (acts on `-pf` kernels only),
   `zz-trial-guard.sh` (`51-t3-psp-vk.sh.off`); `MUOS/kernel`: `glmark2/`,
   `mesa/` (Mesa 24.0.9 + libmali.so.1 shim), `lib/modules/5.10.252-DavOS-pf`;
-  `MUOS/trial`: `rootfs.img` (m19e), `p2-previous.img` (m19c); PortMaster
+  `MUOS/trial`: `rootfs.img` (m19e), `p2-previous.img` (m19d); PortMaster
   and Hoopervania (32-bit GLES, `ROMS/Ports`) installed; `MUOS/t2`:
   `gow.ppst` (God of War state for `T2_PSP_STATE`), `panvk.env`. ROMs for
   T2: NES, GBA ROWE, MD Sonic 2, SNES DKC, PSX CTR, N64 SM64, DC Power
@@ -54,9 +53,9 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m19e.img.zst` (raw `cc609468…`, p2 `1999e7cb…`; `build/m3a/test128-m19e.p2.img`) | m19d + the 5.10 cut-off guard (muos-lowbattery below 3300 mV, empty splash at a kernel cut-off), the power key found by name (frontend 0019) | trial-root T2 2026-12-17 on the R35S (5.10: NES 60 fps, PSP, Flycast, Hoopervania, sleep 2/2); in `MUOS/trial/rootfs.img`, **write-p2 waiting for the user** |
+| `dist/firmware/test128-m19e.img.zst` (raw `cc609468…`, p2 `1999e7cb…`; `build/m3a/test128-m19e.p2.img`) | m19d + the 5.10 cut-off guard (muos-lowbattery below 3300 mV, empty splash at a kernel cut-off), the power key found by name (frontend 0019) | trial-root T2 2026-12-17 on the R35S (5.10: NES 60 fps, PSP, Flycast, Hoopervania, sleep 2/2); written to the R35S p2 2026-12-17 (write-p2 verified, sleep 1/1 on p2) |
 | `dist/firmware/test128-m19d.img.zst` (raw `b1f29528…`, p2 `025f313c…`; `build/m3a/test128-m19d.p2.img`) | m19c + round 19 fixes: PSP quick quit, no states on quit (decision 85), Cave Story entry once per card, cores and emulators in gzip squashfs packs (decision 86: p2 336 MB free) | **recovery since 2026-12-17**, on the R35S (trial-root T2: NES, PSP quit 0.9 s, Hoopervania, Flycast, sleep 2/2; on p2: 4.4 NES and PSP); round 20 items 1–4 OK |
-| **`dist/firmware/test128-m19c.img.zst`** (raw `659d26ce…`, p2 `d5e8010b…`; `build/m3a/test128-m19c.p2.img`) | m19b + round 18 fixes: PSP save on quit/auto-load, menu governor interactive (decision 83), arm32 libmali g24p0 (`mali32.sqfs`), "->" in Switch Kernel, root password on developer images | round 19 clean (recovery until m19d); the R35S's p2-previous |
+| **`dist/firmware/test128-m19c.img.zst`** (raw `659d26ce…`, p2 `d5e8010b…`; `build/m3a/test128-m19c.p2.img`) | m19b + round 18 fixes: PSP save on quit/auto-load, menu governor interactive (decision 83), arm32 libmali g24p0 (`mali32.sqfs`), "->" in Switch Kernel, root password on developer images | round 19 clean (recovery until m19d) |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.2.1 public | on GitHub (v1.2.1 = latest, 2026-12-02, 8 assets checked); local files and source zips deleted | T3 ok |
 
@@ -167,7 +166,8 @@ stays (decision 84). Test data: `build/logs/m19`, `build/logs/m24`,
 space solved, decision 86). Battery cycle on 5.10 done
 (round 20 item 5: charge clean, the cut-off fixed for m19e). muhotkey on
 `rk805 pwrkey` done (frontend 0019: the power key found by name; T2
-sleep 2/2 short press + 1 long press, pinned for m19e). Next: m19e built
-and passed trial-root T2 (write-p2 waits for the user); then M21. Vulkan for Flycast standalone
+sleep 2/2 short press + 1 long press, pinned for m19e). Next: m19e built,
+trial-root T2 passed, written to the bench p2; T3: the empty splash at
+the end of a discharge; then M21. Vulkan for Flycast standalone
 measured (+3–4 %, CPU-bound, not worth switching); YabaSanshiro/N64/NDS
 have no Linux Vulkan backend (emulator-survey).
