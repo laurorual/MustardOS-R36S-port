@@ -13,8 +13,8 @@ in [archive/](archive/milestones-m1-m7.md)); hardware facts:
 Phase 5 (own-card firmware). M1–M22 done; **v1.2.1 published**
 2026-12-02 (Scrappy, threaded core run, audio fixes; round 15 T3 clean;
 the R35S's public card updated online from v1.2.0 and verified over SSH).
-**m19d is the recovery image** since 2026-12-17 (round 20 items 1–4
-OK; the public v1.2.1 is on GitHub only).
+**m19e is the recovery image** since 2026-12-18 (its discharge splash
+T3 OK; the public v1.2.1 is on GitHub only).
 Current milestone: **M19 (P2)**: DavOS-5.10 with Vulkan (decision 77).
 
 ## Device and bench
@@ -53,9 +53,8 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m19e.img.zst` (raw `cc609468…`, p2 `1999e7cb…`; `build/m3a/test128-m19e.p2.img`) | m19d + the 5.10 cut-off guard (muos-lowbattery below 3300 mV, empty splash at a kernel cut-off), the power key found by name (frontend 0019) | trial-root T2 2026-12-17 on the R35S (5.10: NES 60 fps, PSP, Flycast, Hoopervania, sleep 2/2); written to the R35S p2 2026-12-17 (write-p2 verified, sleep 1/1 on p2) |
-| `dist/firmware/test128-m19d.img.zst` (raw `b1f29528…`, p2 `025f313c…`; `build/m3a/test128-m19d.p2.img`) | m19c + round 19 fixes: PSP quick quit, no states on quit (decision 85), Cave Story entry once per card, cores and emulators in gzip squashfs packs (decision 86: p2 336 MB free) | **recovery since 2026-12-17**, on the R35S (trial-root T2: NES, PSP quit 0.9 s, Hoopervania, Flycast, sleep 2/2; on p2: 4.4 NES and PSP); round 20 items 1–4 OK |
-| **`dist/firmware/test128-m19c.img.zst`** (raw `659d26ce…`, p2 `d5e8010b…`; `build/m3a/test128-m19c.p2.img`) | m19b + round 18 fixes: PSP save on quit/auto-load, menu governor interactive (decision 83), arm32 libmali g24p0 (`mali32.sqfs`), "->" in Switch Kernel, root password on developer images | round 19 clean (recovery until m19d) |
+| `dist/firmware/test128-m19e.img.zst` (raw `cc609468…`, p2 `1999e7cb…`; `build/m3a/test128-m19e.p2.img`) | m19d + the 5.10 cut-off guard (muos-lowbattery below 3300 mV, empty splash at a kernel cut-off), the power key found by name (frontend 0019) | **recovery since 2026-12-18**, on the R35S (trial-root T2 2026-12-17, 5.10: NES 60 fps, PSP, Flycast, Hoopervania, sleep 2/2; write-p2 verified, sleep 1/1 on p2); discharge T3 OK |
+| `dist/firmware/test128-m19d.img.zst` (raw `b1f29528…`, p2 `025f313c…`; `build/m3a/test128-m19d.p2.img`) | m19c + round 19 fixes: PSP quick quit, no states on quit (decision 85), Cave Story entry once per card, cores and emulators in gzip squashfs packs (decision 86: p2 336 MB free) | recovery 2026-12-17 until m19e (trial-root T2: NES, PSP quit 0.9 s, Hoopervania, Flycast, sleep 2/2; on p2: 4.4 NES and PSP); round 20 items 1–4 OK |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.2.1 public | on GitHub (v1.2.1 = latest, 2026-12-02, 8 assets checked); local files and source zips deleted | T3 ok |
 
@@ -146,8 +145,9 @@ needed (milestones.md M19; logger stopped). The discharge ended at 10% shown:
 the 5.10 kernel's own cut-off at 3.3 V under the Flycast load (user: no
 button pressed); fixed for m19e by a voltage guard in muos-lowbattery
 and the "battery empty" splash on a kernel cut-off (hardware-findings
-"5.10 cut-off"; deployed by hand on the bench, T1 PASS). Next T3: the
-splash at the end of a discharge.
+"5.10 cut-off"). The m19e discharge (2026-12-18, menu at ~0.5 A):
+muos-lowbattery powered off cleanly at 4 % shown, 3296 mV, after the
+splash (user saw it); m19e promoted to recovery, m19c retired.
 
 ## Last milestone: M22 — rg351v clones, v1.2.0 (published 2026-12-02)
 
@@ -166,13 +166,13 @@ stays (decision 84). Test data: `build/logs/m19`, `build/logs/m24`,
 space solved, decision 86). Battery cycle on 5.10 done
 (round 20 item 5: charge clean, the cut-off fixed for m19e). muhotkey on
 `rk805 pwrkey` done (frontend 0019: the power key found by name; T2
-sleep 2/2 short press + 1 long press, pinned for m19e). Next: m19e built,
-trial-root T2 passed, written to the bench p2; T3: the empty splash at
-the end of a discharge; then M21. Vulkan for Flycast standalone
+sleep 2/2 short press + 1 long press, pinned for m19e). m19e: the discharge
+splash T3 OK, recovery since 2026-12-18. Next: M21. Vulkan for Flycast standalone
 measured (+3–4 %, CPU-bound, not worth switching); YabaSanshiro/N64/NDS
 have no Linux Vulkan backend (emulator-survey).
 GitHub issue #3 (R36S-V30 built-in Wi-Fi, 2026-12-18): model DTB with
 EHCI/OHCI on, the worker's old-scheme step, a wider `network-last.log`
-(T0/T1 done; hardware-findings "Built-in Wi-Fi"); goes into the next
-image. T2 there: R35S Wi-Fi unchanged, the log's new sections; the V30
+(T0/T1 done; hardware-findings "Built-in Wi-Fi"); T2 2026-12-18 on
+the R35S (new worker bind-mounted: Wi-Fi back in 5 s, no built-in step,
+old_scheme_first N; the log's new sections); in the next image; the V30
 owner's test decides (local triage: `docs/issues.md`).

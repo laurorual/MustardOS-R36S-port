@@ -11,17 +11,8 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m19c": {
-      "reason": "Recovery 2026-12-17 until m19d (round 19 T3: no bugs, only the PSP quit and Cave Story requests, fixed in m19d; m22k retired). M19: m19b + round 18 fixes: PSP save on quit/auto-load, menu governor interactive (decision 83), arm32 libmali g24p0 in mali32.sqfs, root password on dev images",
-      "files": [
-        "dist/firmware/test128-m19c.img.zst",
-        "dist/firmware/test128-m19c.img.zst.sha256",
-        "dist/firmware/test128-m19c.manifest",
-        "build/m3a/test128-m19c.p2.img"
-      ]
-    },
     "test128-m19d": {
-      "reason": "RECOVERY since 2026-12-17 (round 20 T3: items 1-4 OK; battery cycle running; v1.2.1 local image retired, on GitHub). m19c + round 19 fixes: PSP quick quit without states (decision 85), Cave Story entry once per card, cores and emulators in gzip squashfs packs (decision 86, p2 336 MB free); R35S p2 after trial-root T2 (NES, PSP, Hoopervania, Flycast, sleep 2/2; 4.4 NES/PSP)",
+      "reason": "Recovery 2026-12-17 until m19e (round 20 T3: items 1-4 OK; battery cycle running; v1.2.1 local image retired, on GitHub). m19c + round 19 fixes: PSP quick quit without states (decision 85), Cave Story entry once per card, cores and emulators in gzip squashfs packs (decision 86, p2 336 MB free); R35S p2 after trial-root T2 (NES, PSP, Hoopervania, Flycast, sleep 2/2; 4.4 NES/PSP)",
       "files": [
         "dist/firmware/test128-m19d.img.zst",
         "dist/firmware/test128-m19d.img.zst.sha256",
@@ -30,10 +21,12 @@
       ]
     },
     "test128-m19e": {
-      "reason": "M19: m19d + 5.10 cut-off guard and empty splash, power key by name (frontend 0019)",
+      "reason": "RECOVERY since 2026-12-18 (the discharge splash T3: muos-lowbattery cut-off at 4 %, 3296 mV, splash and clean poweroff; m19c retired). M19: m19d + 5.10 cut-off guard and empty splash, power key by name (frontend 0019); trial-root T2 and R35S p2 2026-12-17",
       "files": [
         "dist/firmware/test128-m19e.img.zst",
-        "build/m3a/test128-m19e.p2.img"
+        "build/m3a/test128-m19e.p2.img",
+        "dist/firmware/test128-m19e.img.zst.sha256",
+        "dist/firmware/test128-m19e.manifest"
       ]
     }
   },

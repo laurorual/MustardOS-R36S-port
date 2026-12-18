@@ -821,7 +821,10 @@ The open problems behind each "partial" are in STATUS.
   empty" splash. Since m19e `muos-lowbattery` also powers off cleanly
   (splash, LED) after three checks below 3300 mV while discharging,
   whatever the %, and `muos-rc stop` shows the splash when a stop finds
-  the battery discharging below 3330 mV (the kernel's own cut-off).
+  the battery discharging below 3330 mV (the kernel's own cut-off). m19e
+  discharge on the menu (~0.5 A, 2026-12-18): the guard fired at 4 %
+  shown, 3296 mV (2 h 33 min from 70 %), splash, clean `rc stop`; the
+  first boot on the charger read 3688 mV, 4 %.
 - **5.10 charge (M19, round 20 cycle, 2026-12-17):** 9 → 100 % "Full" in
   3 h 57 min on the menu (backlight 85, then 0 from 87 %): CC 1.1–1.55 A
   (1.1–1.3 A in the first 18 min while the SoC ran at 70–86 °C, then
