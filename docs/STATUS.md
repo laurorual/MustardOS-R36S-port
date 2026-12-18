@@ -21,8 +21,8 @@ Current milestone: **M19 (P2)**: DavOS-5.10 with Vulkan (decision 77).
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m19e** (p2
-  `1999e7cb…`, written 2026-12-17; m19d in `MUOS/trial/p2-previous.img`): main = 5.10 `Image-81ec4dd51147`,
+  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m19f** (p2
+  `bc762da9…`, written 2026-12-18; m19e in `MUOS/trial/p2-previous.img`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
   and the M24 Panfrost trial (`Image-dc67460efdac`,
   `panel0-00d29e54b11f.dtb`); previous = 4.4 `Image-c00fe5926868`.
@@ -33,7 +33,7 @@ Current milestone: **M19 (P2)**: DavOS-5.10 with Vulkan (decision 77).
   `50-t2-headphone.sh`, `52-pf-mesa.sh` (acts on `-pf` kernels only),
   `zz-trial-guard.sh` (`51-t3-psp-vk.sh.off`); `MUOS/kernel`: `glmark2/`,
   `mesa/` (Mesa 24.0.9 + libmali.so.1 shim), `lib/modules/5.10.252-DavOS-pf`;
-  `MUOS/trial`: `rootfs.img` (m19e), `p2-previous.img` (m19d); PortMaster
+  `MUOS/trial`: `rootfs.img` (m19f), `p2-previous.img` (m19e); PortMaster
   and Hoopervania (32-bit GLES, `ROMS/Ports`) installed; `MUOS/t2`:
   `gow.ppst` (God of War state for `T2_PSP_STATE`), `panvk.env`. ROMs for
   T2: NES, GBA ROWE, MD Sonic 2, SNES DKC, PSX CTR, N64 SM64, DC Power
@@ -148,6 +148,13 @@ and the "battery empty" splash on a kernel cut-off (hardware-findings
 "5.10 cut-off"). The m19e discharge (2026-12-18, menu at ~0.5 A):
 muos-lowbattery powered off cleanly at 4 % shown, 3296 mV, after the
 splash (user saw it); m19e promoted to recovery, m19c retired.
+
+Round 21 (v1.3.0 public on test128, 2026-12-18, user present): the
+public image flashed on test128 (p3 test data backed up in
+`build/t3-backup/`, restored after with m19f); checklist in the
+release report (first boot, Wi-Fi IP in the menu, kernel, NES, PSP
+Vulkan + bar, sleep, battery, online update check). Then the user runs
+`build/release/publish-v1.3.0.sh`.
 
 ## Last milestone: M22 — rg351v clones, v1.2.0 (published 2026-12-02)
 
