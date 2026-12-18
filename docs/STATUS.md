@@ -176,3 +176,7 @@ EHCI/OHCI on, the worker's old-scheme step, a wider `network-last.log`
 the R35S (new worker bind-mounted: Wi-Fi back in 5 s, no built-in step,
 old_scheme_first N; the log's new sections); in the next image; the V30
 owner's test decides (local triage: `docs/issues.md`).
+GitHub issue #2 (8188fu dongle, no IP in the menu): the reporter's log
+shows the lease on `p2p0`; worker fix (`wlan*` first, never `p2p*`),
+T0/T1 done, T2 on the R35S pending (its 8821CU has no `p2p0`: regression
+check only); in the next image.

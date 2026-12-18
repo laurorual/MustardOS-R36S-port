@@ -668,6 +668,12 @@ The open problems behind each "partial" are in STATUS.
   built in) and the mainline rtl8192cu, mt7601u, rt2800usb, rt73usb,
   r8712u, r8723au, rtl8187, rt2500usb (firmware from linux-firmware,
   `wifi-firmware.txt`). No ath9k_htc.
+- **8188fu on 4.4 (GitHub issue #2, 2026-12-18):** the built-in driver
+  creates `wlan0` and a Wi-Fi Direct `p2p0` (both with `phy80211`; dmesg
+  "port switch - port0(p2p0), port1(wlan0)"). `p2p0` sorts first, so the
+  worker picked it until the fix: the lease landed there and the menu
+  (reads `wlan0`) showed no IP. The worker now takes `wlan*` first and
+  never `p2p*`.
 - **Built-in Wi-Fi (GitHub issue #3, 2026-12-18, untested):** 1 of the
   35 model DTBs (R36S-V30 2025-11-18 2603; also dArkOSen's R50S-V30, not
   a port model) has a `vcc_wifi` PMIC regulator (LDO_REG9, 3.3 V, always
