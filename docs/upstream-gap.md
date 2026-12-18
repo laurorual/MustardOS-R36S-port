@@ -10,9 +10,10 @@ M14–M20 (v1.1.3), is in
 
 - **Never tested on the port** (compiled in, no T2/T3): Pickles Netplay,
   RetroAchievements, cheats, run-ahead, macros/turbo, text manuals;
-  screensavers, launch splashes, passcode, kiosk, theme downloader,
-  Community News; Proxy Settings and static IP; Direct Link with a
-  second console; USB Function (MTP/ADB) on a PC.
+  screensavers, launch splashes, passcode, kiosk, Community News; Proxy
+  Settings and static IP; Direct Link with a second console; USB
+  Function (MTP/ADB) on a PC. (Theme downloader: the user downloaded and
+  applied themes, 2026-12-18.)
 - **Not taken:** `fixdisk.sh` (the port's S89 checks the card);
   Connect on Wake off (the port's sleep unbinds the Wi-Fi dongle and
   always reconnects; changing it needs the sleep path reworked); Hebrew
