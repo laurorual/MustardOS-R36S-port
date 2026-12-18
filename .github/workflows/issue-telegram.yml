@@ -1,0 +1,72 @@
+# Sends a Telegram message when someone else opens or reopens an issue or
+# comments on an issue or pull request. The owner's own actions and bots
+# are skipped. "Run workflow" (workflow_dispatch) sends a test message.
+# Secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (repository secrets).
+# Event data is read from the event file with jq, never expanded into the
+# script, so issue titles and bodies cannot inject shell code.
+name: Issue notifications (Telegram)
+
+on:
+  issues:
+    types: [opened, reopened]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  notify:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.sender.login != github.repository_owner &&
+       github.event.sender.type != 'Bot')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Send to Telegram
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          export LC_ALL=C.UTF-8
+          if [ -z "${BOT_TOKEN:-}" ] || [ -z "${CHAT_ID:-}" ]; then
+            echo "::error::Set the TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID secrets"
+            exit 1
+          fi
+          ev=$GITHUB_EVENT_PATH
+          repo=$GITHUB_REPOSITORY
+          case $GITHUB_EVENT_NAME in
+            workflow_dispatch)
+              text="Test message from $repo: GitHub issue notifications work."
+              ;;
+            *)
+              num=$(jq -r '.issue.number' "$ev")
+              title=$(jq -r '.issue.title' "$ev")
+              who=$(jq -r '.sender.login' "$ev")
+              kind=issue
+              [ "$(jq -r '.issue.pull_request != null' "$ev")" = true ] && kind="pull request"
+              if [ "$GITHUB_EVENT_NAME" = issue_comment ]; then
+                head="New comment on $kind #$num by $who"
+                body=$(jq -r '.comment.body // ""' "$ev")
+                url=$(jq -r '.comment.html_url' "$ev")
+              else
+                head="Issue #$num $(jq -r '.action' "$ev") by $who"
+                body=$(jq -r '.issue.body // ""' "$ev")
+                url=$(jq -r '.issue.html_url' "$ev")
+              fi
+              # Keep the message short; the link has the rest.
+              [ "${#body}" -le 700 ] || body="${body:0:700}…"
+              text=$(printf '%s\n%s\n%s\n\n%s\n\n%s' "$repo" "$head" "$title" "$body" "$url")
+              ;;
+          esac
+          resp=$(curl -sS --fail-with-body --max-time 30 \
+            "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT_ID}" \
+            --data-urlencode "text=${text}" \
+            --data-urlencode "disable_web_page_preview=true") || {
+            echo "::error::Telegram refused the message: $resp"
+            exit 1
+          }
+          echo "Sent."
