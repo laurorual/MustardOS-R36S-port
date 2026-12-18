@@ -39,9 +39,6 @@ Current milestone: **M19 (P2)**: DavOS-5.10 with Vulkan (decision 77).
   `gow.ppst` (God of War state for `T2_PSP_STATE`), `panvk.env`. ROMs for
   T2: NES, GBA ROWE, MD Sonic 2, SNES DKC, PSX CTR, N64 SM64, DC Power
   Stone 2, PSP God of War; BIOS in `MUOS/bios`.
-- Battery log running: `t2-discharge.sh log-start` (T2_CHARGING=1,
-  `MUOS/init/zz-discharge-log.sh`, every minute, across reboots) for the
-  full discharge-charge cycle of M19 item 6; `report`, then `log-stop`.
 - Wi-Fi dongle 0bda:c820 in the only USB-C port (a hub or an LED
   keyboard browns it out). `user_init` = 1 on the dev cards (trial
   guard `MUOS/init/zz-trial-guard.sh`), time zone −03.
@@ -143,9 +140,9 @@ the state) and Cave Story coming back after deletion: fixed in m19d
 
 Round 20 (m19d, 2026-12-17): 1 (PSP quick quit), 2 (Cave Story stays
 deleted), 3 (games from the packs: first start a little slower than
-estimated, acceptable), 4 (Núcleos) OK; 5 (battery cycle) in progress:
-the logger runs (Device and bench); `t2-discharge.sh report` when the
-user says the charge reached 100 %. The discharge ended at 10% shown:
+estimated, acceptable), 4 (Núcleos) OK; 5 (battery cycle) done
+2026-12-17: charge 9 → 100 % "Full" in 3 h 57 on 5.10, no jump, no fix
+needed (milestones.md M19; logger stopped). The discharge ended at 10% shown:
 the 5.10 kernel's own cut-off at 3.3 V under the Flycast load (user: no
 button pressed); fixed for m19e by a voltage guard in muos-lowbattery
 and the "battery empty" splash on a kernel cut-off (hardware-findings
@@ -166,8 +163,8 @@ default since m19a; 6: the idle +33 mA fixed by the menu governor
 7 = T3 rounds 17 and 18 done). M24 round 1 (Panfrost) done: libmali
 stays (decision 84). Test data: `build/logs/m19`, `build/logs/m24`,
 `build/m19/out` (kernel), `build/m24/{out,mesa,glmark2}`. Round 19 fixes in m19d (p2
-space solved, decision 86). Next: the battery cycle report (round 20
-item 5), the rest of item 6 (charger/gauge over the logged cycle now running,
-muhotkey on `rk805 pwrkey`), then M21. Vulkan for Flycast standalone
+space solved, decision 86). Battery cycle on 5.10 done
+(round 20 item 5: charge clean, the cut-off fixed for m19e). Next: the
+rest of item 6 (muhotkey on `rk805 pwrkey`), then M21. Vulkan for Flycast standalone
 measured (+3–4 %, CPU-bound, not worth switching); YabaSanshiro/N64/NDS
 have no Linux Vulkan backend (emulator-survey).

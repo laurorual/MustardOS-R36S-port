@@ -810,6 +810,14 @@ The open problems behind each "partial" are in STATUS.
   (splash, LED) after three checks below 3300 mV while discharging,
   whatever the %, and `muos-rc stop` shows the splash when a stop finds
   the battery discharging below 3330 mV (the kernel's own cut-off).
+- **5.10 charge (M19, round 20 cycle, 2026-12-17):** 9 → 100 % "Full" in
+  3 h 57 min on the menu (backlight 85, then 0 from 87 %): CC 1.1–1.55 A
+  (1.1–1.3 A in the first 18 min while the SoC ran at 70–86 °C, then
+  1.5 A at 60 °C), CV at 4.16 V from ~32 % shown; the counter reached
+  the FCC (rsoc 100 %) at 98 % shown, the taper went 118 → 90 mA, and
+  patch 0001's fake finish (rsoc ≥ 99 %, |I| ≤ 100 mA) gave 100 % at
+  minute 233 and "Full" 4 min later. No % jump; muOS's capacity equals
+  the kernel's. FCC stayed 2500 (the BSP never learns it).
 - **Rumble (M4e):** the R35S has no motor (user, 2026-11-17); some R36S
   do, and every R36S-family DT (dArkOSen, ROCKNIX) declares the joypad's
   PWM anyway. FF_RUMBLE through the gamepad's evdev node reaches the PWM

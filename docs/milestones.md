@@ -608,7 +608,13 @@ Core Management with upstream's signed cores. One T3 round for all
     for a full discharge-charge cycle.
 - T3 round 20 (2026-12-17, m19d): 1–4 OK (first starts from the packs a
   little slower than estimated, acceptable); m19d promoted to recovery,
-  the local v1.2.1 image retired (on GitHub); 5 (battery cycle) running.
+  the local v1.2.1 image retired (on GitHub); 5 (battery cycle) done on
+  5.10 (`build/logs/m19/battery-cycle-report.txt`, csv in
+  `build/logs/discharge/`): discharge 93 % → kernel cut-off at 10 % shown
+  (3256 mV under Flycast, fixed for m19e: hardware-findings "5.10
+  cut-off"), ~2000 mAh drawn; charge 9 % → 100 % "Full" in 3 h 57 min,
+  no % jump, shown % within 2–3 points of rsoc, end of charge as on 4.4
+  (patch 0001's fake finish). No fix needed.
 
 ## M13 — First Boot and the games card format (done 2026-11-28, v1.1.2)
 
