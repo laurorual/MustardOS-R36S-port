@@ -85,12 +85,15 @@ and publish script of v1.2.1 (template; Portuguese notes in
 - **Trial root:** p3 can't be unmounted at shutdown while it runs.
 - **p2 space:** solved in m19d (decision 86): the cores and standalone
   emulators are gzip squashfs packs, 336 MB free (m19c: 26.5 MB).
-- **Root rw at runtime: 4.4 only.** On 4.4 (m22i/j, 2026-12-01) S85's
-  remount ro fails (EBUSY, no writer found; services ruled out up to S91,
-  S90, S89, S77, S76/S40, S50, S41). On 5.10 (m19f, M21 check
-  2026-12-18) S85 logs "root: ro" and `/` stays ro (the three sqfs loops
-  are ro). 5.10 is the default since v1.3.0; 4.4 is the fallback: left
-  as known.
+- **Root rw at runtime: fixed in M21 (m21a + S75bluetooth fix).** Cause:
+  S76 starts S75bluetooth.sh in the background before S89 mounts p3, so
+  its pairing store (`MUOS/port/bluetooth.img`) was made in p2's empty
+  `/userdata` and loop-mounted rw: the loop driver held p2 open for write
+  and S85's remount ro failed (EBUSY, no process fd; it raced, so a boot
+  could still go ro). The store now waits for p3 on /userdata. Device
+  T2 (m21a p2, fix installed by hand, the stale p2 file removed): 3/3
+  boots "root: ro", Bluetooth ready, store bound from p3. In the image
+  from m21b.
 - **Bluetooth controllers:** Player 2 until chosen for Port 1 (Pickles);
   turning Wi-Fi back on reconnects them (the combo dongle's USB reset).
 - **Menu stalls during an SFTP copy** (round 14, the public image on the
@@ -159,8 +162,8 @@ model and adapter the port lists. Items:
    trial promotes 5.10, games/saves/settings stay (T3; SSH read-only
    checks if its SSH is on).
 7. Leftovers from the M19 findings: the menu stall during SFTP copies
-   (dirty limits: measured, default kept), Root rw at runtime (5.10: ro,
-   done), docs.
+   (dirty limits: measured, default kept), Root rw at runtime (found:
+   the Bluetooth store; fixed), docs.
 8. Issues #1–#3 as answers arrive (#3's V30 log first).
 Tests: T0 shellcheck; T1 scripts (drivers, DTBs); T2 bulk transfer,
 soak, sleep; expected T3: item 6 and any fix that touches the menu.

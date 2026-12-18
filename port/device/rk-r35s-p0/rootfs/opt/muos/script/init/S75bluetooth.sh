@@ -30,8 +30,14 @@ WAIT_FOR() { # FN TENTHS
 	return 1
 }
 
+# M21: S76 starts this in the background before S89 mounts the games card
+# on /userdata; the store made then (MUOS/port/bluetooth.img in the root's
+# empty /userdata, loop-mounted rw) kept p2 open for write, so S85 could not
+# make the root read-only. Wait for the card (the boot does not wait).
+USERDATA_UP() { awk '$2 == "/userdata" { f = 1 } END { exit !f }' /proc/mounts; }
 STORE_MOUNT() {
 	grep -q " $LIB " /proc/mounts && return 0
+	WAIT_FOR USERDATA_UP 900 || return 1
 	mkdir -p "$STORE" "$LIB" 2>/dev/null || return 1
 	if [ "$(awk '$2 == "/userdata" {print $3; exit}' /proc/mounts)" = ext4 ]; then
 		mkdir -p "$STORE/bluetooth" && mount --bind "$STORE/bluetooth" "$LIB"
