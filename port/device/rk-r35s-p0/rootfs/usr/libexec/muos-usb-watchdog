@@ -23,6 +23,12 @@
 # packet and without an ARP answer from the gateway, rebind dwc2 like a
 # missed replug (the dongle is reset and re-enumerated; the hotplug rule
 # brings Wi-Fi back). At most one such rebind per 10 min.
+# M21: a moving receive counter no longer counts as alive by itself: it
+# includes the LAN's broadcasts and multicasts (the 8821cu keeps no
+# separate multicast count), which still arrive when only the send path is
+# stuck, so a stall during a long upload (2026-12-18, ~9 min) never
+# tripped. Every check now asks the gateway (an ARP answer needs both
+# directions); two silent checks in a row -> rebind.
 #   muos-usb-watchdog            run (S97)
 #   MUOS_USB_WATCH_DEV=PATH      test hook: the kernel device path to check
 #                                (a missing path simulates a missed plug)
@@ -30,6 +36,8 @@
 #   MUOS_WIFI_LIVE_PERIOD=N      test hook: liveness check every N loops (30)
 #   MUOS_WIFI_LIVE_RX=FILE MUOS_WIFI_LIVE_GW=IP   test hooks: the received
 #                                packet counter and the gateway to ask
+#   MUOS_WIFI_LIVE_DRY=1         test hook: log every liveness check and
+#                                only log the rebind it would do
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 dwc=ff300000.usb
 drv=/sys/bus/platform/drivers/dwc2
@@ -50,15 +58,18 @@ wifi_dead() {
         why='driver firmware errors (C2H) while connected'; return 0
     fi
     rxf=${MUOS_WIFI_LIVE_RX:-/sys/class/net/$ifc/statistics/rx_packets}
-    rx=$(cat "$rxf" 2>/dev/null) || return 1
-    if [ "$rx" != "$rx_last" ]; then rx_last=$rx quiet=0; return 1; fi
+    rx=$(cat "$rxf" 2>/dev/null) || rx=''
+    rxd=$(( ${rx:-0} - ${rx_last:-${rx:-0}} )); rx_last=$rx
     gw=${MUOS_WIFI_LIVE_GW:-$(route -n | awk -v i="$ifc" '$1 == "0.0.0.0" && $NF == i { print $2; exit }')}
-    [ -n "$gw" ] || return 1
-    if arping -f -q -c 3 -w 4 -I "$ifc" "$gw" > /dev/null 2>&1; then quiet=0; return 1; fi
-    rx_last=$(cat "$rxf" 2>/dev/null)
+    [ -n "$gw" ] || { quiet=0; return 1; }
+    if arping -f -q -c 3 -w 4 -I "$ifc" "$gw" > /dev/null 2>&1; then
+        [ -z "${MUOS_WIFI_LIVE_DRY:-}" ] || say "check: gateway $gw answered (rx +$rxd)"
+        quiet=0; return 1
+    fi
     quiet=$((quiet + 1))
+    [ -z "${MUOS_WIFI_LIVE_DRY:-}" ] || say "check: gateway $gw silent $quiet (rx +$rxd)"
     [ "$quiet" -ge 2 ] || return 1
-    why="nothing received for $((quiet * period * 2)) s, gateway $gw silent"; return 0
+    why="gateway $gw silent for $quiet checks (rx +$rxd in the last $((period * 2)) s)"; return 0
 }
 rebind() {
     rebinding=1
@@ -85,6 +96,9 @@ while sleep 2; do
         tick=0
         now=$(cut -d. -f1 /proc/uptime)
         if [ "$now" -ge "$live_next" ] && wifi_dead; then
+            if [ -n "${MUOS_WIFI_LIVE_DRY:-}" ]; then
+                say "dry: Wi-Fi dead: $why: would rebind dwc2"; quiet=0; continue
+            fi
             say "Wi-Fi dead: $why: rebind dwc2"
             rebind; quiet=0 rx_last='' live_next=$((now + 600))
             [ -z "${MUOS_USB_WATCH_ONCE:-}" ] || { say 'once: done'; exit 0; }

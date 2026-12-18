@@ -163,3 +163,20 @@ model and adapter the port lists. Items:
 8. Issues #1–#3 as answers arrive (#3's V30 log first).
 Tests: T0 shellcheck; T1 scripts (drivers, DTBs); T2 bulk transfer,
 soak, sleep; expected T3: item 6 and any fix that touches the menu.
+
+Progress (logs: `build/logs/m21`):
+- Item 1: the stall did not come back: `t2-bulk-transfer.sh` up 4×1 GB
+  (11–15 MB/s) and down, 3 p3 tars of 3.8 GB (charger, and on battery
+  with the screen on, 90→84 %) all finished. The real gap was that
+  nothing reacted for ~9 min: `muos-usb-watchdog` took any rise of
+  `rx_packets` as alive, and that counter includes the LAN's broadcasts
+  (the 8821cu's `multicast` count stays 0), which still arrive with a
+  stuck send path. Fixed: every check now needs an ARP answer from the
+  gateway, two silent checks → rebind. T2 `t2-wifi-liveness.sh` rxmoving
+  (new; counter rising, gateway silent) and silent PASS; a dry-run
+  watchdog checking every 4 s through 2 GB up + 2 GB down: 133/133
+  answered, no false alarm. In the image from m21a.
+- Item 3: 8821au and 8723bu (patched) built for 5.10, load/unload on the
+  device; 8812au/8821au/r8188eu/rtl8188fu in the worker's list; AR9271/
+  AR7010 open firmware ships (experimental). Left: the m21a image T2,
+  the Archer T4U (8812AU) in the T3 list.

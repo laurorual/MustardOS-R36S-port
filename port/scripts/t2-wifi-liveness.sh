@@ -11,26 +11,30 @@
 #                                answers, checks every 4 s, exit after the
 #                                first rebind): it must rebind after two
 #                                silent checks, Wi-Fi come back.
+#   t2-wifi-liveness.sh rxmoving as silent, but the packet counter keeps
+#                                rising (broadcasts still arriving while the
+#                                send path is stuck, M21): it must rebind too.
 # SSH drops during the rebind: the device side runs detached and logs to
 # /run; this waits for SSH and prints the timeline. PASS/FAIL at the end.
 set -euo pipefail
 dev=$(dirname "$0")/device.sh
-mode=${1:?c2h|silent}
+mode=${1:?c2h|silent|rxmoving}
 t0=$(date +%s)
 case "$mode" in
 c2h)
     "$dev" run 'n=$(grep -c "Wi-Fi dead" /opt/muos/log/usb-watchdog.log 2>/dev/null || :); echo "${n:-0}" > /run/t2-live.before
         (sleep 2; echo "RTW: ERROR c2h_handler_rtl8821c: [ERROR] C2H_ID(01) t2-injected" > /dev/kmsg) > /dev/null 2>&1 &
         echo injected' ;;
-silent)
+silent|rxmoving)
     "$dev" run 'n=$(grep -c "Wi-Fi dead" /opt/muos/log/usb-watchdog.log 2>/dev/null || :); echo "${n:-0}" > /run/t2-live.before
         echo 1 > /run/t2-live.rx
+        [ "'"$mode"'" = silent ] || setsid sh -c "i=1; while [ -e /run/t2-live.rx ] && [ \$i -lt 600 ]; do i=\$((i + 7)); echo \$i > /run/t2-live.rx; sleep 1; done" > /dev/null 2>&1 < /dev/null &
         MUOS_USB_WATCH_ONCE=1 MUOS_WIFI_LIVE_PERIOD=2 MUOS_WIFI_LIVE_RX=/run/t2-live.rx MUOS_WIFI_LIVE_GW=192.0.2.1 \
             setsid /usr/libexec/muos-usb-watchdog > /run/t2-live.log 2>&1 < /dev/null &
         echo started' ;;
-*) sed -n '4,15p' "$0"; exit 2 ;;
+*) sed -n '4,18p' "$0"; exit 2 ;;
 esac
-# The check runs every 60 s (c2h) or 4 s (silent): wait until SSH drops
+# The check runs every 60 s (c2h) or 4 s (silent, rxmoving): wait until SSH drops
 # (the rebind), at most 100 s, then until it is back.
 n=0
 while [ "$n" -lt 20 ] && timeout 8 "$dev" run true > /dev/null 2>&1; do sleep 5; n=$((n + 1)); done

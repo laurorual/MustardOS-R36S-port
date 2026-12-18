@@ -706,7 +706,10 @@ The open problems behind each "partial" are in STATUS.
   without a received packet and without an ARP answer from the gateway →
   dwc2 rebind (at most once per 10 min). T2 (`t2-wifi-liveness.sh`):
   injected C2H line detected after 50 s, Wi-Fi back 16 s after the rebind;
-  the silent-gateway path with test hooks passed too.
+  the silent-gateway path with test hooks passed too. M21: a rising
+  `rx_packets` no longer counts as alive (it includes broadcasts, which
+  keep arriving when only the send path is stuck; the 8821cu leaves the
+  `multicast` counter at 0): every check asks the gateway by ARP.
 - **Wake timeline (M7 T2, 2 cycles, menu):** address 9.3/10.2 s after the
   wake: USB enumeration 1 s (CD-ROM mode), the 4 s settle, switch 0.8 s,
   8821cu load + firmware 2.1 s, association 0.75 s, DHCP 0.5 s. Only the
