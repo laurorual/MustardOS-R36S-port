@@ -55,6 +55,8 @@ trees=("linux:$b/phase4/linux-base:d8402159c04b1044106b4f27b7ed7c22ed09228f"
        "wifi-88x2bu:$b/m19/wifi/88x2bu:418d71cc00cd18b4a671f8c49ecce9b19cbfd3c9"
        "wifi-8812au:$b/m19/wifi/8812au:4722250273e4316daf9d8688e9916ea94c36a5ff"
        "wifi-8188fu:$b/m19/wifi/8188fu:cefa9185df3e56d7208a8c147d0cf57b2440908f"
+       "wifi-8821au:$b/m19/wifi/8821au:1a819991f5b75e64dfcf922b96a6681f367cbba0"
+       "wifi-8723bu:$b/m19/wifi/8723bu:af3a408d6399655b0db23c2c8720436ca725ca47"
        "buildroot:$b/phase4/buildroot:")
 # name:dir (plain source trees)
 plain=("frontend-libs:$b/phase4/frontend-libs/source" "muxretro-provider:$b/phase4/muxretro-provider/source"

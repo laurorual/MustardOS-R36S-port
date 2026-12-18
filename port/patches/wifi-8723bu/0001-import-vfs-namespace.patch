@@ -1,0 +1,11 @@
+--- a/os_dep/usb_intf.c	2026-12-18 16:33:57.225004570 -0300
++++ b/os_dep/usb_intf.c	2026-12-18 16:33:57.226372622 -0300
+@@ -1411,7 +1411,7 @@
+ 	rtw_mstat_dump(RTW_DBGDUMP);
+ }
+ 
+-#if 0
++#if 1 /* muOS R35S port: DavOS-5.10 exports filp_open in this namespace */
+ /* If you are building for Android, you will need to change the 0 in the line above to a 1 */
+ MODULE_IMPORT_NS(VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver);
+ #endif

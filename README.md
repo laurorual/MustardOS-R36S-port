@@ -58,7 +58,7 @@ Experimental (not tested, feedback welcome):
   clones ("(clone)" in their names). The clones on the 5.10 kernel.
 - **Built-in Wi-Fi** of the R36S-V30 (RTL8188EUS).
 - **Other USB Wi-Fi chips:** Realtek RTL8188EU/FTV, RTL8192CU, RTL8723BU,
-  RTL8821AU, RTL8192SU, RTL8723AU, RTL8187; MediaTek MT7601U;
+  RTL8821AU, RTL8192SU (4.4 kernel only), RTL8723AU, RTL8187; MediaTek MT7601U;
   Ralink RT5370 and RT73 families. Bluetooth of other Realtek adapters.
 - USB Function (MTP, ADB) and Direct Link.
 

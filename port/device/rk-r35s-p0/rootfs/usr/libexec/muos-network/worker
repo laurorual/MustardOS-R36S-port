@@ -87,9 +87,10 @@ radio_on() { [ "$(get settings/network/radio)" != 0 ]; }
 # the driver-probe kick below stay specific to the RTL8821CU (0bda:1a2b,
 # 0bda:c820). Udev doesn't autoload these modules (modprobe.d
 # usb-wifi-no-autoload.conf): this worker loads the one it picked.
-# 5.10's r8188eu (staging) and rtl8188fu (extra/) sit outside
-# drivers/net/wireless: only this list names them (issues #2, #3).
-wifi_pref='8821cu 88x2bu rtl8812au 8188eu r8188eu rtl8188fu 8192cu 8723bu rtl8192cu mt7601u rt2800usb rt73usb r8712u r8723au rtl8187 rt2500usb'
+# 5.10's r8188eu (staging) and its out-of-tree 8812au, 8821au, rtl8188fu
+# (extra/) sit outside drivers/net/wireless: only this list names them
+# (issues #2, #3; M21: 8812au loaded only by udev before).
+wifi_pref='8821cu 88x2bu rtl8812au 8812au 8821au 8188eu r8188eu rtl8188fu 8192cu 8723bu rtl8192cu mt7601u rt2800usb rt73usb r8712u r8723au rtl8187 rt2500usb'
 wifi_mods() { # module names (with underscores) under drivers/net/wireless, cached
     [ -s "$state/wifi-mods" ] ||
         sed -n 's|^[^:]*/drivers/net/wireless/[^:]*/\([^/:]*\)\.ko[^:]*:.*|\1|p' "/lib/modules/$(uname -r)/modules.dep" |

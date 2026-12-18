@@ -36,12 +36,16 @@ kernel_pin=fec2d9be5a199a98f0297063ebad8041851e083e # DavOS-5.10, 2026-12-05
 # image builds in its tree (hardware-findings "USB Wi-Fi drivers"):
 # folder, repository, pin, module. 8821cu is the bench dongle (SSH) and
 # DavOS CI's; 88x2bu (RTL8822BU, user-tested on 4.4), 8812au and 8188fu
-# (built in on 4.4) for parity. 8188eu, 8192cu, 8723bu are in-tree here
-# (r8188eu, rtl8192cu, rtl8xxxu).
+# (built in on 4.4) for parity. 8188eu and 8192cu are in-tree here
+# (r8188eu, rtl8192cu). M21: 8821au (RTL8821AU, which 8812au doesn't
+# claim) and 8723bu (RTL8723BU: this tree's rtl8xxxu has no 0bda:b720)
+# for the chips the README lists; RTL8192SU has no 5.10 driver (4.4 only).
 wifi_drivers='8821cu morrownr/8821cu-20210916 bda65aac150d2cde0df9603206eec23a6f3b77c4 8821cu
 88x2bu morrownr/88x2bu-20210702 418d71cc00cd18b4a671f8c49ecce9b19cbfd3c9 88x2bu
 8812au morrownr/8812au-20210820 4722250273e4316daf9d8688e9916ea94c36a5ff 8812au
-8188fu kelebek333/rtl8188fu cefa9185df3e56d7208a8c147d0cf57b2440908f rtl8188fu'
+8188fu kelebek333/rtl8188fu cefa9185df3e56d7208a8c147d0cf57b2440908f rtl8188fu
+8821au morrownr/8821au-20210708 1a819991f5b75e64dfcf922b96a6681f367cbba0 8821au
+8723bu lwfinger/rtl8723bu af3a408d6399655b0db23c2c8720436ca725ca47 8723bu'
 iid=$(cat "$repo/build/phase4/rootfs-container.iid")
 sdk=$repo/build/phase4/graphics-config/output/host
 mkdir -p "$area" "$out" "$repo/build/logs"
@@ -86,7 +90,7 @@ build)
     podman run --rm --network=none --cap-drop=all --security-opt=no-new-privileges \
         --userns=keep-id --memory=8g --pids-limit=4096 --tmpfs /tmp:rw,nosuid,nodev,size=2g \
         -v "$sdk:/sdk:ro,z" -v "$area/linux-5.10:/src:ro,z" -v "$kb:/kbuild:rw,z" \
-        -v "$area/wifi:/wifi-src:ro,z" -v "$area/wbuild:/wbuild:rw,z" -v "$out:/out:rw,z" \
+        -v "$area/wifi:/wifi-src:ro,z" -v "$repo/port/patches:/patches:ro,z" -v "$area/wbuild:/wbuild:rw,z" -v "$out:/out:rw,z" \
         -e VARIANT="$variant" -e WIFI="$(echo "$wifi_drivers" | awk '{print $1 ":" $4}')" \
         "$iid" bash -euc '
         export ARCH=arm64 CROSS_COMPILE=/sdk/bin/aarch64-buildroot-linux-gnu- KBUILD_BUILD_USER=muos KBUILD_BUILD_HOST=r35s-port
@@ -109,6 +113,10 @@ build)
         for w in $WIFI; do
             d=${w%%:*} ko=${w#*:}
             rm -rf /wbuild/$d && cp -a /wifi-src/$d /wbuild/$d
+            for p in /patches/wifi-$d/*.patch; do # M21: per-driver fixes
+                [ -e "$p" ] || continue
+                patch -s -d /wbuild/$d -p1 < "$p" || { echo "$d: patch failed: $p"; exit 1; }
+            done
             make -C /wbuild/$d KSRC=/kbuild KVER="$krel" CC=${CROSS_COMPILE}gcc -j"$(nproc)" modules > /wbuild/$d.log 2>&1 || { echo "$d failed"; tail -40 /wbuild/$d.log; exit 1; }
             ${CROSS_COMPILE}strip --strip-debug -o $stage/lib/modules/$krel/extra/$ko.ko /wbuild/$d/$ko.ko
         done
