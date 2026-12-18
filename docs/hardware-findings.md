@@ -1205,8 +1205,12 @@ The open problems behind each "partial" are in STATUS.
   pause menu) and Fn+Start quits in ~1 s (1.20.4: 1.5 s).
 - **LEDs and rumble:** GPIO77 is the battery LED. LEDs and rumble are
   untested. (compatibility-matrix.md)
-- **Power key:** `rk8xx_pwrkey`, event0, `KEY_POWER`. The port board entry
-  gives muhotkey ev0 for power (ev3 for volume). muhotkey emits
+- **Power key:** `rk8xx_pwrkey` on 4.4, `rk805 pwrkey` on 5.10 (the
+  RK817's, in all 49 model DTBs), event0 on the R35S with both kernels,
+  `KEY_POWER`. The port board entry gives muhotkey ev0 for power; since
+  frontend patch 0019 (m19e) `board_power_event_index()` finds the node by
+  those names and KEY_POWER (table ev0 as fallback), so a probe order
+  that moves it (clone adc-keys/rk_keys on 5.10) still works. muhotkey emits
   `POWER_SHORT`/`POWER_LONG` (400 ms) combos; `share/hotkey/sleep.json` maps
   both to sleep, as upstream. Evdev writes to a private `/dev` node inject
   real presses (`/run` is `nodev`). A long press also powers off from the

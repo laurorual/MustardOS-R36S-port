@@ -615,6 +615,13 @@ Core Management with upstream's signed cores. One T3 round for all
   cut-off"), ~2000 mAh drawn; charge 9 % → 100 % "Full" in 3 h 57 min,
   no % jump, shown % within 2–3 points of rsoc, end of charge as on 4.4
   (patch 0001's fake finish). No fix needed.
+- Item 6, muhotkey on 5.10 (2026-12-17): the power key is event0 as on
+  4.4 and muhotkey had it; frontend patch 0019 makes
+  `board_power_event_index()` find `rk8xx_pwrkey`/`rk805 pwrkey` with
+  KEY_POWER (all 49 model DTBs: RK817), table ev0 as fallback; only
+  libmuxcom.so changes (release pinned). T2 on the R35S (5.10, release
+  lib): `t2-sleep-cycle.sh` 2/2 (short press) and a long press
+  (SLEEP_LONG) suspended and resumed to the menu.
 
 ## M13 — First Boot and the games card format (done 2026-11-28, v1.1.2)
 

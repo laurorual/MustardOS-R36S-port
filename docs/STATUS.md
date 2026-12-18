@@ -21,7 +21,7 @@ Current milestone: **M19 (P2)**: DavOS-5.10 with Vulkan (decision 77).
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m19d** (p2
+  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m19d** + hand-deployed m19e files (voltage guard, empty splash, libmuxcom 0019) (p2
   `025f313c…`, written 2026-12-17; m19c with hand-deployed round-19 fixes
   in `MUOS/trial/p2-previous.img`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
@@ -164,7 +164,9 @@ default since m19a; 6: the idle +33 mA fixed by the menu governor
 stays (decision 84). Test data: `build/logs/m19`, `build/logs/m24`,
 `build/m19/out` (kernel), `build/m24/{out,mesa,glmark2}`. Round 19 fixes in m19d (p2
 space solved, decision 86). Battery cycle on 5.10 done
-(round 20 item 5: charge clean, the cut-off fixed for m19e). Next: the
-rest of item 6 (muhotkey on `rk805 pwrkey`), then M21. Vulkan for Flycast standalone
+(round 20 item 5: charge clean, the cut-off fixed for m19e). muhotkey on
+`rk805 pwrkey` done (frontend 0019: the power key found by name; T2
+sleep 2/2 short press + 1 long press, pinned for m19e). Next: build
+m19e (voltage guard, empty splash, 0019), then M21. Vulkan for Flycast standalone
 measured (+3–4 %, CPU-bound, not worth switching); YabaSanshiro/N64/NDS
 have no Linux Vulkan backend (emulator-survey).

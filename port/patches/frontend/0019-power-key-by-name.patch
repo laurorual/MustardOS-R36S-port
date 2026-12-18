@@ -1,0 +1,62 @@
+From: muOS R35S port
+Subject: [PATCH] 0019-power-key-by-name
+
+SPDX-License-Identifier: GPL-3.0
+---
+--- a/frontend/common/platform/board.c
++++ b/frontend/common/platform/board.c
+@@ -202,8 +202,53 @@
+     return volume_event_cached != nop ? volume_event_cached : table_index;
+ }
+ 
++/*
++ * R35S port (M19): the RK817's power key is event0 on the R35S with both
++ * kernels, but its node follows the probe order, and the clone models add
++ * adc-keys or rk_keys on 5.10. Find it by its names (4.4 "rk8xx_pwrkey",
++ * 5.10 "rk805 pwrkey") and KEY_POWER; anything else keeps the table.
++ */
++static int board_probe_power_event_index(void) {
++    for (int idx = 0; idx < VOLUME_KEY_EVENT_SCAN; idx++) {
++        char path[32];
++        snprintf(path, sizeof(path), "/dev/input/event%d", idx);
++
++        const int fd = open(path, O_RDONLY | O_NONBLOCK);
++        if (fd < 0) continue;
++
++        char name[128] = {0};
++        unsigned long keys[(KEY_MAX / (8 * sizeof(unsigned long))) + 1] = {0};
++        int match = 0;
++
++        if (ioctl(fd, EVIOCGNAME(sizeof(name)), name) >= 0
++            && (strcmp(name, "rk8xx_pwrkey") == 0 || strcmp(name, "rk805 pwrkey") == 0)
++            && ioctl(fd, EVIOCGBIT(EV_KEY, sizeof(keys)), keys) >= 0 && board_key_bit_set(keys, KEY_POWER)) {
++            match = 1;
++        }
++
++        close(fd);
++
++        if (match) return idx;
++    }
++
++    return nop;
++}
++
+ int board_power_event_index(void) {
+-    return current_board ? board_adjust_event_index(current_board->pwr_event) : nop;
++    const int table_index = current_board ? board_adjust_event_index(current_board->pwr_event) : nop;
++    static int probed = 0, cached = nop;
++
++    if (table_index == nop) return table_index;
++
++    if (!probed) {
++        probed = 1;
++        cached = board_probe_power_event_index();
++        if (cached != nop && cached != table_index) {
++            LOG_INFO("board", "Power key found on event%d, board table said event%d", cached, table_index);
++        }
++    }
++
++    return cached != nop ? cached : table_index;
+ }
+ 
+ int board_lid_event_index(void) {

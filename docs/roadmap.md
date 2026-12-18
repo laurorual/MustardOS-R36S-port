@@ -111,7 +111,7 @@ Left:
    ships arm32 g24p0 in mali32.sqfs), the charger and gauge over a full
    cycle (done 2026-12-17, round 20: charge 9 → 100 % "Full" in 3 h 57,
    no fix needed; the 3.3 V kernel cut-off fixed for m19e), muhotkey on
-   `rk805 pwrkey`, the heavy systems on Vulkan (Flycast standalone
+   `rk805 pwrkey` (done 2026-12-17: found by name, frontend 0019), the heavy systems on Vulkan (Flycast standalone
    measured 2026-12-17: +3–4 %, CPU-bound, stays GLES; YabaSanshiro,
    N64 and NDS have no Linux Vulkan path: emulator-survey), what DavOS
    adds as it is released.

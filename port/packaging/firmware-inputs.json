@@ -5272,7 +5272,7 @@
    "path": "/opt/muos/frontend/lib/libmuxcom.so",
    "type": "file",
    "mode": "755",
-   "sha256": "ee6f9aed4148946030daa928a33c80f3143bfdf0ac62c2e0bdabdbbb8626ceb1",
+   "sha256": "a73c992066b4f85ef648d3bf9e87cfef641b138e24bf93e5d2ea9ffabbafd4db",
    "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/lib/libmuxcom.so"
   },
   {
