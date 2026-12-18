@@ -37,6 +37,13 @@ fetch)
         curl -fsS -o "$src/$path.tmp" "$url/$path?h=$t"
         mv "$src/$path.tmp" "$src/$path"
     done < <(entries)
+    # M21: the source of the GPL-2.0 parts of the open ath9k_htc firmware
+    fw=$repo/build/m21/open-ath9k-htc-firmware fwpin=146bff1075a9f62c5d64c984bf6db502f8cd2671 # tag 1.4.0
+    if [ "$(git -C "$fw" rev-parse HEAD 2>/dev/null)" != "$fwpin" ]; then
+        rm -rf "$fw"; git init -q "$fw"
+        git -C "$fw" fetch -q --depth 1 https://github.com/qca/open-ath9k-htc-firmware.git "$fwpin"
+        git -C "$fw" checkout -q FETCH_HEAD
+    fi
     verify && echo "wifi firmware $tag: $(entries | wc -l) files ok" ;;
 verify) verify && echo "wifi firmware $tag: ok" ;;
 stage)

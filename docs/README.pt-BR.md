@@ -60,8 +60,8 @@ Experimental (não testado, retorno bem-vindo):
 - **Wi-Fi interno** do R36S-V30 (RTL8188EUS).
 - **Outros chips de Wi-Fi USB:** Realtek RTL8188EU/FTV, RTL8192CU,
   RTL8723BU, RTL8821AU, RTL8192SU (só no kernel 4.4), RTL8723AU, RTL8187; MediaTek
-  MT7601U; famílias Ralink RT5370 e RT73. Bluetooth de outros adaptadores
-  Realtek.
+  MT7601U; famílias Ralink RT5370 e RT73; Atheros AR9271 (só no kernel
+  5.10). Bluetooth de outros adaptadores Realtek.
 - Função USB (MTP, ADB) e Direct Link.
 
 > **Cuidado com a porta USB-C (OTG):** ela sempre fornece 5 V (o hardware

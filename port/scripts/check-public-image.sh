@@ -144,6 +144,7 @@ check "/etc/issue names the unofficial port" p2_grep /etc/issue 'MustardOS for R
 check "Wi-Fi firmware: mt7601u with its MediaTek licence" p2_grep \
     /usr/share/licenses/linux-firmware/LICENCE.ralink_a_mediatek_company_firmware 'MediaTek'
 check "Wi-Fi firmware: the rtlwifi licence" p2_grep /usr/share/licenses/linux-firmware/LICENCE.rtlwifi_firmware.txt 'Realtek'
+check "Wi-Fi firmware: the open ath9k_htc licence" p2_grep /usr/share/licenses/linux-firmware/LICENCE.open-ath9k-htc-firmware 'Atheros'
 # shellcheck disable=SC2329
 models_ok() {
     local n

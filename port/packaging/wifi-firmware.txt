@@ -52,3 +52,10 @@ c9c8a9f6ebd90b7449a7e4d38ee39952dc7cc47d6c1d054e42cfbb5e4d818853 rtl_bt/rtl8723b
 eecef2c3b2ff03c3a41292a93a25eca6f4ec38eb4a7491a3651b530be89a04fc rtl_bt/rtl8822b_fw.bin@20200122
 ea082136d5285655372e3805cd50d961bd7d42085c6fc1058a115a7e844df9c1 rtl_bt/rtl8822b_config.bin@20200122
 581e5e81f5b51a29f475f8a276be95ad3210b3e3065987541c508e7f7a83a462 rtl_bt/rtl8761a_fw.bin@20200122
+# M21 (user OK 2026-12-18, experimental): Atheros AR9271/AR7010 for the 5.10
+# ath9k_htc (the 4.4 kernel has no ath9k_htc). The open firmware 1.4.0:
+# ClearBSD/ISC plus eCos files under GPL-2.0 with an exception, so its source
+# (qca/open-ath9k-htc-firmware at tag 1.4.0) goes into the source bundle.
+78f7d592a95b419a02fde7440f30c606fc31a871cf0ce150ced40d4857173eb0 ath9k_htc/htc_9271-1.4.0.fw
+737850aaf66ca13f82e0f5ca5e758f606f840c2f23c291350ab916bbf88e6f75 ath9k_htc/htc_7010-1.4.0.fw
+83870e84c54aa76be973a78387b342c80ef0908b8cb82edde6d54c511b18c16c LICENSES/LICENCE.open-ath9k-htc-firmware
