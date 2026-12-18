@@ -188,3 +188,13 @@ Progress (logs: `build/logs/m21`):
   models carry both volume keys in /muos-adc-keys; the V30's
   `rockchip,uboot-charge` is U-Boot's. Negative checks (an M10-era DTB
   without adc-keys, an empty kernel) fail as they should. Done.
+- Item 2: `t2-soak.sh` on m19f (5.10), 2 runs (the second with
+  `--only games,psx,n64` after restoring test ROMs; the CTR race state was
+  lost with the reflash, so PSX ran from boot): NES, SNES, GBA, MD, 32X,
+  PCE, PSX 10 min each at 59.89–59.95 min fps; MK64 (Rice) 10 min, 61.8
+  VI/s, autosave on Fn+Start; sleep 5/5 in a game and 5/5 in the menu;
+  **0 kbase/Mali warning lines** in either run. 32X touched 85 °C (the
+  test's limit = the 85 °C passive trip) in one sample, 81.9 °C the next
+  minute, fps unchanged (M7 on 4.4: 83 °C max). Battery 76 → 20 % over
+  the two runs (~2 h 50 of play and sleeps). The field warning stays a
+  one-off; closed unless it comes back.
