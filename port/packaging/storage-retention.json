@@ -28,19 +28,6 @@
         "build/m3a/test128-m19f.p2.img",
         "dist/firmware/test128-m19f.manifest"
       ]
-    },
-    "MustardOS-R36S-port-v1.3.0": {
-      "reason": "Public v1.3.0 (built 2026-12-18, the m19f tree + public identity; p2 diff vs m19f: identity, release name, factory_reset, build only). Waiting for the user's T3 and publish; delete after a confirmed publish (on GitHub)",
-      "files": [
-        "dist/firmware/MustardOS-R36S-port-v1.3.0.img.xz",
-        "dist/firmware/MustardOS-R36S-port-v1.3.0.img.xz.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.3.0.img.zst",
-        "dist/firmware/MustardOS-R36S-port-v1.3.0.img.zst.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.3.0.manifest",
-        "dist/firmware/MustardOS-R36S-port-v1.3.0.p2.img.gz",
-        "dist/firmware/MustardOS-R36S-port-v1.3.0.p2.img.sha256",
-        "build/m3a/MustardOS-R36S-port-v1.3.0.p2.img"
-      ]
     }
   },
   "keep": {
