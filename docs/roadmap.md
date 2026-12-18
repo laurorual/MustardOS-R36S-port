@@ -31,7 +31,10 @@ are experimental. Current: P2 (M19), the 5.10 kernel with Vulkan.
 2612 Supernova), porting it becomes the next milestone (frontend and
 internal re-pinned, the port's patches rebased, its new features as P1
 items); then the plan resumes. Upstream's main branch between releases
-is not a target.
+is not a target. Checked 2026-12-18: 2606.0 is still the latest release;
+2612 Supernova is "in progress" on mustardos.github.io (internal's
+version file already says 2612_SUPERNOVA; frontend ported to SDL3 with
+an SDL2 fallback on 2026-12-17, which the port will have to absorb).
 
 **T3 cadence:** as many features as possible per T3 round; a checklist
 may cover two milestones when the first has no blocking item (AGENTS.md:
