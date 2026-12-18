@@ -14,8 +14,12 @@
 #   t2-soak.sh [--minutes N] [--cycles N]   (defaults 10 and 5)
 # Volume 10 for the run (the scripts restore the user's level). Summary on
 # stdout and in build/logs/m7/soak/summary.txt; each step's log beside it.
+# M21: the summary also counts the kernel's Mali/kbase warnings and errors
+# during the run (kbase.txt: the lines; "Failed to map memory on GPU" was
+# seen once in the field, 2026-12-18) and the battery before and after.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+export dev=port/scripts/device.sh # read by t2-game.lib.sh
 # shellcheck source=port/scripts/t2-game.lib.sh
 . port/scripts/t2-game.lib.sh
 minutes=10 cycles=5
@@ -27,6 +31,16 @@ while [ $# -gt 0 ]; do
     esac
 done
 out=build/logs/m7/soak; mkdir -p "$out"; sum=$out/summary.txt; : > "$sum"
+# kernel lines after this uptime only (dmesg survives the sleeps; a reboot
+# or a wrapped ring buffer shows as a smaller line count than expected)
+kpat='kbase|mali|Failed to map memory'
+k0=$(r 'cut -d" " -f1 /proc/uptime; cat /sys/class/power_supply/battery/capacity')
+kernel_report() {
+    local t0 bat0
+    read -r t0 bat0 <<< "$(echo $k0)"
+    r "dmesg | awk -v t=$t0 '{ s = \$0; sub(/^\\[ */, \"\", s); if (s + 0 > t + 0) print }' | grep -i -E '$kpat' | grep -v -i -E 'probe|init|version|found|clock|regulator|devfreq|opp|registered'" > "$out/kbase.txt" || :
+    say "kbase: $(wc -l < "$out/kbase.txt") warning/error line(s) since uptime $t0 (kbase.txt); battery $bat0 -> $(r 'cat /sys/class/power_supply/battery/capacity') %"
+}
 say() { echo "$*" | tee -a "$sum"; }
 bad=0
 env_pw='export PIPEWIRE_RUNTIME_DIR=/run XDG_RUNTIME_DIR=/run'
@@ -81,4 +95,5 @@ n64() { # runs in step's subshell: fail and the EXIT trap stay inside it
 step n64 n64
 step sleep-game port/scripts/t2-sleep-cycle.sh --game "$cycles"
 step sleep-menu port/scripts/t2-sleep-cycle.sh "$cycles"
+kernel_report
 if [ "$bad" = 0 ]; then say "PASS soak"; else say "FAIL soak: $bad step(s)"; exit 1; fi
