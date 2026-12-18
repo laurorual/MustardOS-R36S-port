@@ -180,3 +180,10 @@ Progress (logs: `build/logs/m21`):
   device; 8812au/8821au/r8188eu/rtl8188fu in the worker's list; AR9271/
   AR7010 open firmware ships (experimental). Left: the m21a image T2,
   the Archer T4U (8812AU) in the T3 list.
+- Item 4: `t1-dtb-510.py` (baseline: Panel 0's live DT from
+  `/sys/firmware/fdt`; the 5.10 Image and shipped modules): 36/36 model
+  DTBs (the 13 others are U-Boot control DTBs) have no unbound compatible,
+  no supply on a disabled/unserved node, beyond Panel 0's; the 13 rk_keys
+  models carry both volume keys in /muos-adc-keys; the V30's
+  `rockchip,uboot-charge` is U-Boot's. Negative checks (an M10-era DTB
+  without adc-keys, an empty kernel) fail as they should. Done.
