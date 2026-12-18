@@ -129,7 +129,10 @@ and publish script of v1.2.1 (template; Portuguese notes in
 
 ## T3 queue
 
-Rounds 16–21 (M19, v1.3.0): done (milestones.md M19). Nothing queued.
+Rounds 16–21 (M19, v1.3.0): done (milestones.md M19). M21 (round 22,
+on m21b when built): Archer T4U (RTL8812AU) on 5.10 incl. Wi-Fi off/on;
+a Bluetooth controller paired, still paired after a reboot (the store
+fix); item 6 (original32 field update to v1.3.0).
 
 ## Last milestone: M19 — DavOS-5.10 with Vulkan, v1.3.0 (published 2026-12-18)
 
@@ -201,3 +204,10 @@ Progress (logs: `build/logs/m21`):
   minute, fps unchanged (M7 on 4.4: 83 °C max). Battery 76 → 20 % over
   the two runs (~2 h 50 of play and sleeps). The field warning stays a
   one-off; closed unless it comes back.
+- Image **test128-m21a** (`92ac776`, p2 `c7826a91…`): trial-root T2
+  (NES 59.95, PSP 15.0 swaps/s, sleep 2/2, liveness c2h + rxmoving with
+  the S97 watchdog, 8723bu/8821au/8812au/rtl8188fu/r8188eu/ath9k_htc
+  load+unload, ath9k_htc firmware present, `t1-wifi-matrix.sh` clean);
+  written to p2 2026-12-18 (previous p2 `c5d1a00f…` = m19f in
+  MUOS/trial/p2-previous.img). The S75bluetooth fix is on the device by
+  hand; m21b will carry it.
