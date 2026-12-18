@@ -674,6 +674,9 @@ The open problems behind each "partial" are in STATUS.
   worker picked it until the fix: the lease landed there and the menu
   (reads `wlan0`) showed no IP. The worker now takes `wlan*` first and
   never `p2p*`.
+- **8188 drivers on 5.10:** `r8188eu` (`drivers/staging`, 0bda:8179) and
+  `rtl8188fu` (`extra/`, 0bda:f179) are outside `drivers/net/wireless`,
+  so the worker finds them only through `wifi_pref`.
 - **Built-in Wi-Fi (GitHub issue #3, 2026-12-18, untested):** 1 of the
   35 model DTBs (R36S-V30 2025-11-18 2603; also dArkOSen's R50S-V30, not
   a port model) has a `vcc_wifi` PMIC regulator (LDO_REG9, 3.3 V, always
