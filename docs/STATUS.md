@@ -95,8 +95,12 @@ and publish script of v1.2.1 (template; Portuguese notes in
   turning Wi-Fi back on reconnects them (the combo dongle's USB reset).
 - **Menu stalls during an SFTP copy** (round 14, the public image on the
   R35S): ~3 MB/s to exFAT, CPU 60–89 % idle, iowait ~25 %; dirty 16 % /
-  background 4 % (upstream's Danger defaults). Known issue; smaller
-  dirty limits could shorten the stalls (to measure after v1.2.0).
+  background 4 % (upstream's Danger defaults). Known issue. M21
+  `t2-io-stall.sh` (test128, ext4 p3, 512 MB over Wi-Fi at 4.5–5 MB/s): a
+  small write waits at most 750 ms at 16/4, 250 at 5/2, 130 at 2/1 (p95
+  20–30 ms, O_DIRECT reads ≤ 40 ms in all); not the multi-second stalls
+  seen on exFAT, which test128 can't show. Default kept (upstream's);
+  re-measure on an exFAT card if users report it.
 - **First-boot clock:** the public card's first boot ran at 2026-01-01
   until NTP stepped it 335 days at 22:30 (RTC written then); check
   whether muxinstall's date screen sets the RTC from its default.
@@ -155,7 +159,8 @@ model and adapter the port lists. Items:
    trial promotes 5.10, games/saves/settings stay (T3; SSH read-only
    checks if its SSH is on).
 7. Leftovers from the M19 findings: the menu stall during SFTP copies
-   (dirty limits), Root rw at runtime (5.10: ro, done), docs.
+   (dirty limits: measured, default kept), Root rw at runtime (5.10: ro,
+   done), docs.
 8. Issues #1–#3 as answers arrive (#3's V30 log first).
 Tests: T0 shellcheck; T1 scripts (drivers, DTBs); T2 bulk transfer,
 soak, sleep; expected T3: item 6 and any fix that touches the menu.
