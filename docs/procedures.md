@@ -385,7 +385,11 @@ By hand (development):
   → `model.txt.failed`. `t2-model.sh TEST.DTB` (a model DTB with the
   port battery node: never boot a model's battery table on the bench)
   runs it both ways and restores the undervolt. `dtb-survey.sh` classifies
-  dArkOSen's models (input names, key codes, board type).
+  dArkOSen's models (input names, key codes, board type). T1 against a
+  kernel (M21): `t1-dtb-510.py BASE.dtb Image MODDIR OUT/*.dtb` (BASE:
+  the device's `/sys/firmware/fdt`; skip the `.uboot.dtb` files) lists
+  unbound compatibles, bad supplies and rk_keys without adc-keys beyond
+  the base.
 - Clone models (M22): `ID@uboot SHA256 PATH` lines in `models.txt` pin
   each clone model's U-Boot control DTB; the image ships every one on p1
   as `uboot-<sha12>.dtb` (the R35S one too) and p1 `models.txt` names it
