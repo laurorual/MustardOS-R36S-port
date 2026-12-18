@@ -130,7 +130,33 @@ dongle() {
     done
     return 1
 }
-# The wireless network interface (the board has no internal Wi-Fi).
+# Issue #3 (2026-12-18): a board with built-in Wi-Fi (a "vcc_wifi" regulator
+# in its DT: the R36S-V30's RTL8188EUS) may have the chip on the OTG bus,
+# where dArkOSen's Wi-Fi manager enumerates it with the old USB scheme
+# (usbcore old_scheme_first) and a dwc2 rebind. Once per boot, before the
+# first dongle search, on such boards only: the R35S and every model
+# without vcc_wifi are untouched. A chip on the host port needs only the
+# model DTB (make-dtb-model.sh turns EHCI/OHCI on there).
+builtin_wifi() {
+    [ ! -e "$state/builtin-wifi-done" ] || return 0
+    : > "$state/builtin-wifi-done"
+    _bw=
+    for _br in /proc/device-tree/i2c@ff180000/pmic@20/regulators/*/regulator-name; do
+        [ "$(tr -d '\0' < "$_br" 2>/dev/null)" = vcc_wifi ] && { _bw=1; break; }
+    done
+    [ -n "$_bw" ] || return 0
+    say 'built-in Wi-Fi board (vcc_wifi): old USB enumeration scheme'
+    echo 1 > /sys/module/usbcore/parameters/old_scheme_first 2>/dev/null || say 'old_scheme_first not writable'
+    dongle > /dev/null && return 0
+    sleep 2; dongle > /dev/null && return 0
+    _bd=/sys/bus/platform/drivers/dwc2
+    [ -e "$_bd/ff300000.usb" ] || return 0
+    say 'no Wi-Fi device yet: rebind dwc2'
+    echo ff300000.usb > "$_bd/unbind" 2>/dev/null || :
+    sleep 0.5
+    echo ff300000.usb > "$_bd/bind" 2>/dev/null || say 'dwc2 bind failed'
+}
+# The wireless network interface (a USB dongle or a built-in USB chip).
 wifi_iface() {
     for _wn in /sys/class/net/*; do
         [ -e "$_wn/phy80211" ] || continue
@@ -561,6 +587,7 @@ case "${1:-}" in
     # wpa_supplicant, udhcpc, dropbear) runs on CPU3, and so does the
     # 8821cu's own thread (below): its association busy-waits in the kernel.
     /usr/libexec/muos-cpu-pin 8 $$
+    builtin_wifi
     attempt=1
     while [ "$attempt" -le 3 ]; do
         say "attempt $attempt"

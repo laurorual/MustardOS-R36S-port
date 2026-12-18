@@ -668,6 +668,18 @@ The open problems behind each "partial" are in STATUS.
   built in) and the mainline rtl8192cu, mt7601u, rt2800usb, rt73usb,
   r8712u, r8723au, rtl8187, rt2500usb (firmware from linux-firmware,
   `wifi-firmware.txt`). No ath9k_htc.
+- **Built-in Wi-Fi (GitHub issue #3, 2026-12-18, untested):** 1 of the
+  35 model DTBs (R36S-V30 2025-11-18 2603; also dArkOSen's R50S-V30, not
+  a port model) has a `vcc_wifi` PMIC regulator (LDO_REG9, 3.3 V, always
+  on); a user's V30 has an RTL8188EUS on the board and v1.2.1 found no
+  Wi-Fi. Every dArkOSen DTB (119) keeps EHCI `usb@ff340000` and OHCI
+  `usb@ff350000` disabled while the PHY's host-port is okay. dArkOSen's
+  Wi-Fi manager (`wifi_enable.sh`: 8188eu first, `1-1`) sets
+  `usbcore.old_scheme_first=1` and rebinds dwc2, so its built-in chips
+  sit on the OTG bus. The port covers both wirings on vcc_wifi boards
+  only: the model DTB turns EHCI/OHCI on (make-dtb-model.sh), the worker
+  sets old_scheme_first and rebinds dwc2 once when no Wi-Fi device is
+  there; `network-last.log` lists the USB devices of every bus.
 - **Dongles tested by the user** (Wi-Fi connects, SSH answers):
 
   | USB ID | Chip, driver | Product | Radios | Tested |

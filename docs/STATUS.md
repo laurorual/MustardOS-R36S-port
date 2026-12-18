@@ -171,3 +171,8 @@ trial-root T2 passed, written to the bench p2; T3: the empty splash at
 the end of a discharge; then M21. Vulkan for Flycast standalone
 measured (+3–4 %, CPU-bound, not worth switching); YabaSanshiro/N64/NDS
 have no Linux Vulkan backend (emulator-survey).
+GitHub issue #3 (R36S-V30 built-in Wi-Fi, 2026-12-18): model DTB with
+EHCI/OHCI on, the worker's old-scheme step, a wider `network-last.log`
+(T0/T1 done; hardware-findings "Built-in Wi-Fi"); goes into the next
+image. T2 there: R35S Wi-Fi unchanged, the log's new sections; the V30
+owner's test decides (local triage: `docs/issues.md`).

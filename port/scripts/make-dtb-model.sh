@@ -21,6 +21,13 @@
 # rk_keys ("rockchip,key": SAR-ADC values); 5.10 has no such driver, so the
 # same keys go into a /muos-adc-keys node for 5.10's adc-keys (10-bit ADC
 # over 1.8 V; idle reads 1.8 V). 4.4 has no adc-keys driver: no double keys.
+# Issue #3 (2026-12-18): a board whose PMIC has a "vcc_wifi" regulator has a
+# built-in Wi-Fi chip (the R36S-V30: RTL8188EUS, 1 of 35 models). dArkOSen
+# keeps the host controllers (usb@ff340000 EHCI, usb@ff350000 OHCI) off on
+# every model; there they are turned on, so a chip wired to the PHY's
+# host-port (okay on every model) enumerates. A chip on the OTG bus instead
+# is handled at run time (muos-network worker: old_scheme_first, as
+# dArkOSen's Wi-Fi manager does).
 #   make-dtb-model.sh OUTDIR   writes OUTDIR/ID.dtb, its source OUTDIR/ID.dts
 #                              and OUTDIR/ID.dts.diff (dts-delta.py lines),
 #                              OUTDIR/ID.uboot.dtb for a clone model,
@@ -84,6 +91,15 @@ for in in *.in.dtb; do
     if [ -f "$id.uboot" ] && fdtget "$o" $c use-ext-amplifier > /dev/null 2>&1; then
         fdtput -d "$o" $c use-ext-amplifier
     fi
+    # issue #3: built-in Wi-Fi (a vcc_wifi regulator) -> host controllers on
+    r=/i2c@ff180000/pmic@20/regulators
+    for n in $(fdtget -l "$o" $r 2>/dev/null); do
+        [ "$(fdtget "$o" "$r/$n" regulator-name 2>/dev/null)" = vcc_wifi ] || continue
+        for u in /usb@ff340000 /usb@ff350000; do
+            [ "$(fdtget "$o" $u status)" = okay ] || fdtput -t s "$o" $u status okay
+        done
+        : > "$id.wifi"; break
+    done
     for n in $(fdtget -l "$o" /); do
         [ "$(fdtget "$o" "/$n" compatible 2>/dev/null)" = rockchip,key ] || continue
         [ "$(fdtget "$o" "/$n" status 2>/dev/null || echo okay)" = okay ] || continue
@@ -116,7 +132,12 @@ while IFS=$'\t' read -r id name; do
         extra="^prop ${np%:*} ${np##*:}: <0x[0-9a-f]+> => <$(printf '0x%x' "${dl#*=}")>\$"
         grep -qE "$extra" "$d" || { echo "make-dtb-model: $id: delta $dl not applied" >&2; exit 1; }
     fi
-    bad=$(grep -vE -e "$extra" -e '^\+node /muos-adc-keys(/[a-z0-9-]+)?$' -e '^prop /muos-adc-keys(/[a-z0-9-]+)? [a-z,-]+: <none> => ' -e '^prop /i2c@ff180000/pmic@20/codec use-ext-amplifier: .* => <none>$' -e '^prop /aliases mmc0: <none> => "/dwmmc@ff370000"$|^prop /aliases mmc1: <none> => "/dwmmc@ff380000"$|^-node /gpu-opp-table/opp-600000000$|^prop /__symbols__ [a-z0-9_]+: "/gpu-opp-table/opp-600000000" => <none>$' "$d" || :)
+    usb='^$' # issue #3: the two host controllers, only on a vcc_wifi board
+    if [ -f "$work/$id.wifi" ]; then
+        usb='^prop /usb@ff3[45]0000 status: "disabled" => "okay"$'
+        [ "$(grep -cE "$usb" "$d")" = 2 ] || { echo "make-dtb-model: $id: host controllers not enabled" >&2; exit 1; }
+    fi
+    bad=$(grep -vE -e "$extra" -e "$usb" -e '^\+node /muos-adc-keys(/[a-z0-9-]+)?$' -e '^prop /muos-adc-keys(/[a-z0-9-]+)? [a-z,-]+: <none> => ' -e '^prop /i2c@ff180000/pmic@20/codec use-ext-amplifier: .* => <none>$' -e '^prop /aliases mmc0: <none> => "/dwmmc@ff370000"$|^prop /aliases mmc1: <none> => "/dwmmc@ff380000"$|^-node /gpu-opp-table/opp-600000000$|^prop /__symbols__ [a-z0-9_]+: "/gpu-opp-table/opp-600000000" => <none>$' "$d" || :)
     [ -z "$bad" ] || { echo "make-dtb-model: $id: unexpected DTB diff:" >&2; echo "$bad" | head >&2; exit 1; }
     # added, or already the same (the clone DTBs carry them)
     [ "$(grep -c '^prop /aliases mmc[01]: ' "$d")" = 2 ] || {
