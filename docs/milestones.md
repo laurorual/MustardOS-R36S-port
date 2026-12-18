@@ -622,6 +622,12 @@ Core Management with upstream's signed cores. One T3 round for all
   libmuxcom.so changes (release pinned). T2 on the R35S (5.10, release
   lib): `t2-sleep-cycle.sh` 2/2 (short press) and a long press
   (SLEEP_LONG) suspended and resumed to the menu.
+- Image m19e (2026-12-17; raw `cc609468…`, p2 `1999e7cb…`): m19d + the
+  5.10 cut-off guard and empty splash + frontend 0019. Trial-root T2 on
+  the R35S (5.10): NES 60.02 fps, PSP God of War and Flycast Power Stone
+  2 (start, frames, Fn+Start quit, no crash lines), Hoopervania (process
+  `gmloader`; quit to the menu, no leftover), sleep 2/2, muhotkey on
+  event0 with the release libmuxcom.
 
 ## M13 — First Boot and the games card format (done 2026-11-28, v1.1.2)
 

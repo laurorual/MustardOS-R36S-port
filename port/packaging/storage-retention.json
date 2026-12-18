@@ -28,6 +28,13 @@
         "build/m3a/test128-m19d.p2.img",
         "dist/firmware/test128-m19d.manifest"
       ]
+    },
+    "test128-m19e": {
+      "reason": "M19: m19d + 5.10 cut-off guard and empty splash, power key by name (frontend 0019)",
+      "files": [
+        "dist/firmware/test128-m19e.img.zst",
+        "build/m3a/test128-m19e.p2.img"
+      ]
     }
   },
   "keep": {
