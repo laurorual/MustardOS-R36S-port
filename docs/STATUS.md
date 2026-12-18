@@ -149,9 +149,16 @@ and the "battery empty" splash on a kernel cut-off (hardware-findings
 muos-lowbattery powered off cleanly at 4 % shown, 3296 mV, after the
 splash (user saw it); m19e promoted to recovery, m19c retired.
 
+Open (2026-12-18, m19f on 5.10): a 3 GB SSH upload from the device
+(tar of p3) stalled Wi-Fi twice: once for ~1 min, then the device
+stayed off the network for ~10 min until a menu shutdown; the worker
+logged nothing after "ready" (no loss seen) and the USB watchdog did
+not act. To reproduce with a bulk-upload T2 in the next milestone.
+
 Round 21 (v1.3.0 public on test128, 2026-12-18, user present): the
-public image flashed on test128 (p3 test data backed up in
-`build/t3-backup/`, restored after with m19f); checklist in the
+public image flashed on test128 (p3 `MUOS`, `ports` and the data marker
+in `build/t3-backup/muos.tar`, 472 MB, plus `ROMS/Ports/Hoopervania.sh`;
+the ROMs come from `port/roms`; restored after with m19f); checklist in the
 release report (first boot, Wi-Fi IP in the menu, kernel, NES, PSP
 Vulkan + bar, sleep, battery, online update check). Then the user runs
 `build/release/publish-v1.3.0.sh`.
