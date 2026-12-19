@@ -55,7 +55,8 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21c.img.zst` (raw `bd5384f7…`, p2 `a109a7a6…`; `build/m3a/test128-m21c.p2.img`) | M21: m19f + Wi-Fi liveness asks the gateway, 8821au/8723bu and AR9271/AR7010 firmware, the Bluetooth store waits for p3 (root ro), the first boot keeps a valid clock (frontend 0020) | on the R35S since 2026-12-19 (trial-root T2: NES 59.95, PSP 15.0, sleep 2/2, liveness rxmoving, modules, root ro, Bluetooth ready); round 22 T3 pending |
+| `dist/firmware/test128-m21d.img.zst` (raw `d3b47903…`, p2 `02b40a3f…`; `build/m3a/test128-m21d.p2.img`) | m21c + Fn Button Substitute (muinput 0017, frontend 0009), Connectivity → Wired Network (frontend 0001/0022, ether static/apply), phone tethering (ether PATH, frontend 0021), wext-only Wi-Fi (r8188eu, issue #3) | on the R35S since 2026-12-19 (trial-root T2: NES 59.99, PSP 14.7, sleep 2/2, liveness rxmoving, Fn modes, both new rows; then write-p2); round 23 T3 pending |
+| `dist/firmware/test128-m21c.img.zst` (raw `bd5384f7…`, p2 `a109a7a6…`; `build/m3a/test128-m21c.p2.img`) | M21: m19f + Wi-Fi liveness asks the gateway, 8821au/8723bu and AR9271/AR7010 firmware, the Bluetooth store waits for p3 (root ro), the first boot keeps a valid clock (frontend 0020) | on the R35S 2026-12-19 until m21d (trial-root T2: NES 59.95, PSP 15.0, sleep 2/2, liveness rxmoving, modules, root ro, Bluetooth ready); round 22 T3: items 1–4 OK |
 | `dist/firmware/test128-m19f.img.zst` (raw `dc101708…`, p2 `bc762da9…`; `build/m3a/test128-m19f.p2.img`) | m19e + issues #2/#3 Wi-Fi fixes (= v1.3.0's tree) | **recovery since 2026-12-18** (round 21: the public v1.3.0 from the same tree passed all 10 T3 items) |
 | `dist/firmware/test128-m19e.img.zst` (raw `cc609468…`, p2 `1999e7cb…`; `build/m3a/test128-m19e.p2.img`) | m19d + the 5.10 cut-off guard, the power key found by name (frontend 0019) | recovery 2026-12-17 until m19f |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
@@ -122,7 +123,15 @@ and publish scripts of v1.2.1 and v1.3.0 (templates; Portuguese notes in
 
 ## Decisions for the user
 
-- None open.
+- Issue #4 + PR #5 (BrunoNRS, 2026-12-19): an RTL8821CU that comes up
+  as 0bda:c811 drops off USB after ~1 min with the 8821cu power save on
+  (rtw_power_mgnt=1 rtw_ips_mode=1, M3e: menu idle 546 → 454 mA); off
+  fixed it on his R36S (4.4 and 5.10), as in dArkOSen. The PR turns it
+  off for everyone and adds c811 to the worker's warm-reboot reset.
+  Recommendation: take the c811 reset; power save off only for c811
+  (the worker loads 8821cu with both at 0 for that ID), the bench's c820
+  keeps it. Also: our own commit crediting him (agent can't push) or the
+  user merges the PR. Asked on Telegram 2026-12-19.
 - Answered recently: 85 (PSP: manual states only, quick quit), 86 (p2
   space: cores and emulators packed), 82 (P3: keep the current emulators; DavOS's R36S
   emulators first when released), 83 (menu governor: the menu alone on
@@ -138,9 +147,27 @@ on 5.10, Archer T4U included, connect and answer SSH; Bluetooth pairing
 kept after a reboot; sleep/wake). Items 5–6 (original32 field update)
 deferred by the user to the next release (it will carry the tethering
 and Fn stand-in work), done then on that release.
-Next round (M21 image m21d): the Fn stand-in (item 9) in Settings, phone
-tethering from a clean boot (item 10), Wired Network screen with the
-phone (item 11), the field update.
+Round 23 (M21, on m21d; the phone over the OTG adapter, the Wi-Fi
+dongle elsewhere or unplugged):
+1. Configurações → Geral → Substituto do botão Fn = Segurar Select. In a
+   menu list, hold Select ~0.5 s: acts as Fn (the row's help opens);
+   a quick Select tap still does Select's job.
+2. In a game (any core): hold Select alone → the in-game menu as with
+   Fn; Select+Start and other Select combos still work as before.
+3. The same row = L3, then R3: that stick click acts as Fn (menu and
+   game); back to Desativado: Fn and L3/R3 are normal again.
+4. Phone tethering from a clean boot: power on with the phone plugged
+   in, USB tethering on → status-bar network icon within ~30 s;
+   Conectividade → Rede cabeada shows the IP.
+5. Conectividade → Rede cabeada → Estático with the same IP, subnet,
+   gateway and DNS the phone gave (Network info or the row's value) →
+   Salvar: still online (theme list in Personalização opens); back to
+   DHCP → Salvar: online again.
+6. Unplug the phone: Rede cabeada = Não conectado; plug the Wi-Fi dongle
+   back: Wi-Fi connects, status icon on.
+7. The row icons: Rede cabeada shows a cable/port icon, not Wi-Fi.
+8–9. The original32 field update (round 22 items 5–6) on the release
+   build.
 
 ## Last milestone: M19 — DavOS-5.10 with Vulkan, v1.3.0 (published 2026-12-18)
 
@@ -176,7 +203,7 @@ model and adapter the port lists. Items:
 7. Leftovers from the M19 findings: the menu stall during SFTP copies
    (dirty limits: measured, default kept), Root rw at runtime (found:
    the Bluetooth store; fixed), docs.
-8. Issues #1–#3 as answers arrive. #3: the V30's r8188eu is wext-only
+8. Issues #1–#4 as answers arrive (#4: decision above). #3: the V30's r8188eu is wext-only
    (fix 404c775; T2 on the R35S: 8821CU still ready in 5 s); in this
    release.
 9. Menu without a Fn button (decision 87, issue #1): Settings → General
@@ -241,7 +268,11 @@ Progress (logs: `build/logs/m21`):
   test's limit = the 85 °C passive trip) in one sample, 81.9 °C the next
   minute, fps unchanged (M7 on 4.4: 83 °C max). Battery 76 → 20 % over
   the two runs (~2 h 50 of play and sleeps). The field warning stays a
-  one-off; closed unless it comes back.
+  one-off; closed unless it comes back. 2026-12-19, m21d trial root: one
+  burst of 14 "Failed to map memory on GPU" within 70 ms at the first
+  NES launch after boot (t2-nes-fps.sh, 59.99 fps, no visible effect); a
+  second launch and the PSP run added none. Reopened: count at the first
+  game launch after each boot in the next soak.
 - Item 5: a 1-h sleep on battery (m21b, 5.10, deep, RTC wake): ~21 mA
   asleep (`charge_now` −25.1 mAh over 3630 s, ~4 of it awake); resumed,
   Wi-Fi/SSH back (the test's backlight check failed only because the
