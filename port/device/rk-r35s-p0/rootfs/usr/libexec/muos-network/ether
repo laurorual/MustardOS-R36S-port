@@ -26,9 +26,9 @@ say() { echo "$(cut -d' ' -f1 /proc/uptime) ether: $*"; }
 devcfg=/opt/muos/device/config/network
 ostate=$state/ether-operstate
 report() { # IFACE STATEFILE
-    # read-only until S91's tmpfs copy at boot: S91 runs `apply` then
-    { [ -w "$devcfg/iface" ] || [ -w "$devcfg" ]; } || return 0
-    printf '%s\n' "$1" > "$devcfg/iface"; printf '%s\n' "$2" > "$devcfg/state"
+    [ -d "$devcfg" ] || return 0
+    { printf '%s\n' "$1" > "$devcfg/iface" && printf '%s\n' "$2" > "$devcfg/state"; } 2>/dev/null ||
+        say "report $1: device config not writable"
 }
 cfg=/opt/muos/config/network
 wired() { head -n1 "$cfg/wired_$1" 2>/dev/null; }
@@ -57,6 +57,14 @@ esac
 i=${2:-}
 case "$i" in ''|*[!A-Za-z0-9_.-]*) exit 2 ;; esac
 mkdir -p "$state/private"
+# Round 23: udev coldplugs a phone plugged in at power-on at ~3 s, before
+# S91 has made the device config's tmpfs copy (the report failed:
+# read-only, so the menu kept wlan0) and bound the user's settings on p3
+# (Wired Network's static address): wait for S91 first.
+if [ "$1" = add ] && [ ! -e /run/muos/runtime/ready ]; then
+    say "$i: waiting for the runtime (boot)"
+    n=0; while [ ! -e /run/muos/runtime/ready ] && [ "$n" -lt 240 ]; do sleep 0.5; n=$((n + 1)); done
+fi
 exec 9> "$state/ether.lock"; flock -w 30 9 || exit 1
 pidf=$state/ether-dhcp.pid
 stop_dhcp() { [ -s "$pidf" ] && kill "$(cat "$pidf")" 2>/dev/null; rm -f "$pidf"; }
@@ -88,10 +96,11 @@ add)
         # No Wi-Fi connection: the menu and the theme downloader follow the
         # wire (Toggle Ethernet switches by hand when both are up).
         report "$i" "$ostate"; say "$i: reported as the network interface"
-        /usr/libexec/muos-network/worker service all
-        /usr/libexec/muos-network/worker service dev
+        # (9>&-: daemons started here must not keep ether's lock)
+        /usr/libexec/muos-network/worker service all 9>&-
+        /usr/libexec/muos-network/worker service dev 9>&-
     fi
-    /opt/muos/script/web/service.sh extra ;;
+    /opt/muos/script/web/service.sh extra 9>&- ;;
 remove)
     [ "$(cat "$state/ether-interface" 2>/dev/null)" = "$i" ] || exit 0
     stop_dhcp
@@ -103,5 +112,5 @@ remove)
     say "$i: removed"
     # the resolver and route go back to Wi-Fi with its next lease renewal;
     # refresh the web services' addresses now
-    [ ! -s "$state/address" ] || /opt/muos/script/web/service.sh extra ;;
+    [ ! -s "$state/address" ] || /opt/muos/script/web/service.sh extra 9>&- ;;
 esac

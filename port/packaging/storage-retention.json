@@ -20,15 +20,6 @@
         "dist/firmware/test128-m19f.manifest"
       ]
     },
-    "test128-m21c": {
-      "reason": "M21: m21b + first boot keeps a valid RTC clock (frontend 0020)",
-      "files": [
-        "dist/firmware/test128-m21c.img.zst",
-        "build/m3a/test128-m21c.p2.img",
-        "dist/firmware/test128-m21c.img.zst.sha256",
-        "dist/firmware/test128-m21c.manifest"
-      ]
-    },
     "test128-m21d": {
       "reason": "M21: m21c + Fn Button Substitute (muinput 0017, frontend 0009), Connectivity -> Wired Network (frontend 0001/0022, ether static/apply), tethering fixes (ether PATH, frontend 0021), wext-only Wi-Fi (r8188eu)",
       "files": [
@@ -45,6 +36,15 @@
         "build/m3a/test128-m21e.p2.img",
         "dist/firmware/test128-m21e.img.zst.sha256",
         "dist/firmware/test128-m21e.manifest"
+      ]
+    },
+    "test128-m21f": {
+      "reason": "M21: m21e + round 23 fixes: wired interface at power-on (S91 ether apply), static save with empty gateway/DNS, lease prefill (frontend 0022)",
+      "files": [
+        "dist/firmware/test128-m21f.img.zst",
+        "build/m3a/test128-m21f.p2.img",
+        "dist/firmware/test128-m21f.img.zst.sha256",
+        "dist/firmware/test128-m21f.manifest"
       ]
     }
   },
