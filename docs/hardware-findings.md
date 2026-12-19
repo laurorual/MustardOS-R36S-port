@@ -694,6 +694,15 @@ The open problems behind each "partial" are in STATUS.
   The reporter's V30 (board print "2552") on 5.10 with that step: the
   chip is `1-1 0bda:8179` on the OTG bus, EHCI/OHCI stay empty
   (2026-12-19 log).
+- **Phone USB tethering (issue #2, 2026-12-19, POCO X7 Pro):** on the
+  OTG port in host mode (OTG adapter; the console powers the phone) the
+  phone enumerates as `2717:ff40`, then `2717:ff80` RNDIS when tethering
+  is switched on; `rndis_host` makes `usb0` (operstate stays `unknown`:
+  no carrier events) and the phone's DHCP gives 172.22.95.x, gateway and
+  DNS `.122`. The phone forwards to the internet only ~20 s after the
+  lease, and in one run of five not at all (phone side; it worked again
+  with the phone's screen on). Swapping the 8821CU back in once left it
+  in CD-ROM mode for two worker attempts (~100 s); a replug fixed it.
 - **Dongles tested by the user** (Wi-Fi connects, SSH answers):
 
   | USB ID | Chip, driver | Product | Radios | Tested |

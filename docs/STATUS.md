@@ -132,11 +132,14 @@ and publish scripts of v1.2.1 and v1.3.0 (templates; Portuguese notes in
 
 ## T3 queue
 
-Rounds 16–21 (M19, v1.3.0): done (milestones.md M19). M21 (round 22,
-on m21c): Archer T4U (RTL8812AU) on 5.10 incl. Wi-Fi off/on;
-a Bluetooth controller paired, still paired after a reboot (the store
-fix); wake from sleep by the power key, and a sleep on the charger
-(item 5); item 6 (original32 field update to v1.3.0).
+Rounds 16–21 (M19, v1.3.0): done (milestones.md M19). Round 22 (M21,
+on m21c, 2026-12-19): items 1–4 OK (both of the user's TP-Link dongles
+on 5.10, Archer T4U included, connect and answer SSH; Bluetooth pairing
+kept after a reboot; sleep/wake). Items 5–6 (original32 field update)
+deferred by the user to the next release (it will carry the tethering
+and Fn stand-in work), done then on that release.
+Next round (M21 image m21d): the Fn stand-in (item 9) in Settings, phone
+tethering from a clean boot (item 10), the field update.
 
 ## Last milestone: M19 — DavOS-5.10 with Vulkan, v1.3.0 (published 2026-12-18)
 
@@ -173,12 +176,18 @@ model and adapter the port lists. Items:
    (dirty limits: measured, default kept), Root rw at runtime (found:
    the Bluetooth store; fixed), docs.
 8. Issues #1–#3 as answers arrive. #3: the V30's r8188eu is wext-only
-   (fix 404c775, T2 pending); in this release.
+   (fix 404c775; T2 on the R35S: 8821CU still ready in 5 s); in this
+   release.
 9. Menu without a Fn button (decision 87, issue #1): Settings options
    that stand in for Fn, hold Select first, other combinations; promised
    for this release.
-10. Phone USB tethering (issue #2): test it (promised 2026-12-19), report
-   on the issue.
+10. Phone USB tethering (issue #2): done 2026-12-19 by T2 with the
+   user's hands (POCO X7 Pro, RNDIS, phone on Wi-Fi): three fixes,
+   8cb9c1f (udev ran `ether` without PATH: no udhcpc; usb0 reported
+   through `ether-operstate`, the device config follows the wire when
+   Wi-Fi is down) and b20694e (frontend 0021: the menu re-reads
+   iface/state). Final run: status icon on, theme list, a theme
+   downloaded and applied. Left: the issue reply; m21d image T2.
 Tests: T0 shellcheck; T1 scripts (drivers, DTBs); T2 bulk transfer,
 soak, sleep; expected T3: item 6 and any fix that touches the menu.
 
