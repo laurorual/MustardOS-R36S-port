@@ -30,7 +30,13 @@ else
 fi
 TASK_STATUS "$(printf "Switching to '%s'" "$IFACE")"
 SET_VAR "device" "network/iface" "$IFACE"
-SET_VAR "device" "network/state" "/sys/class/net/$IFACE/operstate"
+# A wired interface reports through the port's state file: a phone's USB
+# tethering keeps its operstate at "unknown" (GitHub issue #2).
+if [ "$IFACE" = wlan0 ]; then
+	SET_VAR "device" "network/state" "/sys/class/net/wlan0/operstate"
+else
+	SET_VAR "device" "network/state" "/run/muos/network/ether-operstate"
+fi
 
 TASK_STATUS "Sync Filesystem"
 sync

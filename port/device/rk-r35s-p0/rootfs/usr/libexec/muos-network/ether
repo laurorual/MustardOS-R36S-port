@@ -11,7 +11,21 @@
 # Wi-Fi keeps working next to it.
 #   ether add|remove IFACE   (udev, detached)   ether status
 state=/run/muos/network lib=/usr/libexec/muos-network
+# udev runs this without PATH: busybox setsid then searched /bin:/usr/bin
+# only and never found /sbin/udhcpc (issue #2, phone tethering: usb0, no
+# lease)
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 say() { echo "$(cut -d' ' -f1 /proc/uptime) ether: $*"; }
+# The interface the frontend reports (network/iface, network/state; the
+# boot's tmpfs copy). A phone's RNDIS/NCM tethering never raises its
+# operstate past "unknown" (no carrier events) while muOS wants "up", so a
+# wired interface is reported through its own state file (issue #2).
+devcfg=/opt/muos/device/config/network
+ostate=$state/ether-operstate
+report() { # IFACE STATEFILE
+    [ -d "$devcfg" ] || return 0
+    printf '%s\n' "$1" > "$devcfg/iface"; printf '%s\n' "$2" > "$devcfg/state"
+}
 case "${1:-}" in
 add|remove)
     if [ -z "${MUOS_ETHER_DETACHED:-}" ]; then
@@ -38,7 +52,11 @@ add)
     n=0; while [ "$n" -lt 40 ] && [ ! -s "$state/ether-address" ]; do sleep 0.5; n=$((n + 1)); done
     [ -s "$state/ether-address" ] || { say "$i: no DHCP lease yet (udhcpc keeps trying)"; exit 0; }
     say "$i: $(cat "$state/ether-address")"
+    printf 'up\n' > "$ostate"
     if [ ! -s "$state/address" ]; then
+        # No Wi-Fi connection: the menu and the theme downloader follow the
+        # wire (Toggle Ethernet switches by hand when both are up).
+        report "$i" "$ostate"; say "$i: reported as the network interface"
         /usr/libexec/muos-network/worker service all
         /usr/libexec/muos-network/worker service dev
     fi
@@ -47,6 +65,10 @@ remove)
     [ "$(cat "$state/ether-interface" 2>/dev/null)" = "$i" ] || exit 0
     stop_dhcp
     rm -f "$state/ether-address" "$state/ether-interface"
+    printf 'down\n' > "$ostate"
+    if [ "$(head -n1 "$devcfg/iface" 2>/dev/null)" = "$i" ]; then
+        report wlan0 /sys/class/net/wlan0/operstate; say "$i: network interface back to wlan0"
+    fi
     say "$i: removed"
     # the resolver and route go back to Wi-Fi with its next lease renewal;
     # refresh the web services' addresses now
