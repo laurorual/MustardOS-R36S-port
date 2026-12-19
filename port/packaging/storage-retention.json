@@ -36,6 +36,19 @@
         "dist/firmware/test128-m21h-firstboot.img.zst.sha256",
         "dist/firmware/test128-m21h-firstboot.manifest"
       ]
+    },
+    "MustardOS-R36S-port-v1.3.1": {
+      "reason": "v1.3.1 public release (= m21g tree + S75bluetooth install-loop fix a36cb4b + public settings)",
+      "files": [
+        "dist/firmware/MustardOS-R36S-port-v1.3.1.img.xz",
+        "dist/firmware/MustardOS-R36S-port-v1.3.1.img.xz.sha256",
+        "dist/firmware/MustardOS-R36S-port-v1.3.1.img.zst",
+        "dist/firmware/MustardOS-R36S-port-v1.3.1.img.zst.sha256",
+        "dist/firmware/MustardOS-R36S-port-v1.3.1.manifest",
+        "dist/firmware/MustardOS-R36S-port-v1.3.1.p2.img.gz",
+        "dist/firmware/MustardOS-R36S-port-v1.3.1.p2.img.sha256",
+        "build/m3a/MustardOS-R36S-port-v1.3.1.p2.img"
+      ]
     }
   },
   "keep": {
