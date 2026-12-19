@@ -157,7 +157,14 @@ pt-BR `docs/releases/v1.3.1.pt-BR.md`, `build/release/publish-v1.3.1.sh`
 (the user runs it after the T3). Release T3 (sent on Telegram, 9 items):
 first boot, Wi-Fi and row order, Power Saving row, Fn stand-in, online
 update check, NES/PSP, sleep, tethering at power-on, shutdown. Then the
-field update on original32 (round 22 items 5–6).
+field update on original32 (round 22 items 5–6). test128's test data
+backed up first (one tar per folder, 82 folders, 4.1 GB,
+`build/m21/backup/test128-p3-20261219/`, restore onto m21g after the T3).
+Item 1 came back during that backup: a single 4 GB tar over SSH stalled
+at 1.5 GB for minutes and recovered alone (no reboot, no watchdog
+rebind); per folder, ROMS/PSP (the largest) stalled twice and passed on
+the third try. Investigate after the release (the watchdog's gateway
+ARP check apparently still passes during such a stall).
 Round 23 (M21, now on m21g; the phone over the OTG adapter, the Wi-Fi
 dongle elsewhere or unplugged):
 1. Configurações → Geral → Substituto do botão Fn = Segurar Select. In a
