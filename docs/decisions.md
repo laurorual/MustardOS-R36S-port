@@ -291,5 +291,10 @@ overrides an earlier one where they conflict (noted inline).
     libretro cores and standalone emulators into gzip squashfs files
     (`core.sqfs`, `emulator.sqfs`) mounted at boot on both kernels.
 
+87. (2026-12-19, issue #1) Consoles without a Menu/Fn button get options
+    in Settings that stand in for Fn: holding Select first (preferred
+    over L3, which games use), possibly other combinations. In the next
+    release. Same day: phone USB tethering gets tested (issue #2).
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

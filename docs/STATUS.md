@@ -172,7 +172,13 @@ model and adapter the port lists. Items:
 7. Leftovers from the M19 findings: the menu stall during SFTP copies
    (dirty limits: measured, default kept), Root rw at runtime (found:
    the Bluetooth store; fixed), docs.
-8. Issues #1–#3 as answers arrive (#3's V30 log first).
+8. Issues #1–#3 as answers arrive. #3: the V30's r8188eu is wext-only
+   (fix 404c775, T2 pending); in this release.
+9. Menu without a Fn button (decision 87, issue #1): Settings options
+   that stand in for Fn, hold Select first, other combinations; promised
+   for this release.
+10. Phone USB tethering (issue #2): test it (promised 2026-12-19), report
+   on the issue.
 Tests: T0 shellcheck; T1 scripts (drivers, DTBs); T2 bulk transfer,
 soak, sleep; expected T3: item 6 and any fix that touches the menu.
 
