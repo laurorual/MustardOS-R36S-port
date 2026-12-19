@@ -5,7 +5,79 @@ SPDX-License-Identifier: GPL-3.0
 ---
 --- a/frontend/module/muxtweakgen.c
 +++ b/frontend/module/muxtweakgen.c
-@@ -399,6 +399,40 @@
+@@ -11,12 +11,24 @@
+     pending_submenu[0] = '\0';
+ }
+ 
++/* R35S port (M21, decision 87, GitHub issue #1): "Fn Button Substitute"
++   after the hotkey rows, for consoles without a Fn button (the R36H):
++   muinput (port patch 0017) turns held Select, L3 or R3 into Fn (BTN_MODE)
++   for every consumer and re-reads the setting every second. */
++#define FN_SUB_FILE  CONF_CONFIG_PATH "settings/hotkey/fn_substitute"
++#define FN_SUB_LABEL "Fn Button Substitute"
++#define FN_SUB_HELP                                                                                                    \
++    "For consoles without a Fn (Menu) button. Hold Select: Select held alone for a moment acts as Fn while held; a "  \
++    "short press is still Select. L3 or R3: that stick press acts as Fn (and is no longer L3/R3)."
++#define FN_SUB_COUNT 4
++static int fn_sub_original;
++
+ #define TWEAKGEN(NAME, UDATA) 1,
+-enum { ui_count_dynamic = E_SIZE(TWEAKGEN_ELEMENTS) };
++enum { ui_count_dynamic = E_SIZE(TWEAKGEN_ELEMENTS) + 1 }; /* + Fn Button Substitute */
+ 
+ enum {
+     tweakgen_off_options = 0,
+-    tweakgen_len_options = E_SIZE(TWEAKGEN_OPTIONS_ELEMENTS),
++    tweakgen_len_options = E_SIZE(TWEAKGEN_OPTIONS_ELEMENTS) + 1,
+     tweakgen_off_submenu = tweakgen_off_options + tweakgen_len_options,
+     tweakgen_len_submenu = E_SIZE(TWEAKGEN_SUBMENU_ELEMENTS),
+ };
+@@ -31,6 +43,7 @@
+     if (lv_dropdown_get_selected(ui_dro_##NAME##_tweakgen) != NAME##_original) return 1;
+     TWEAKGEN_ELEMENTS
+ #undef TWEAKGEN
++    if (lv_dropdown_get_selected(ui_dro_fn_sub_tweakgen) != fn_sub_original) return 1;
+     return 0;
+ }
+ 
+@@ -57,6 +70,7 @@
+     }
+ 
+     const struct help_msg help_messages[] = {
++        {"fnsub", translate_specific(FN_SUB_HELP)},
+ #define TWEAKGEN(NAME, UDATA) {UDATA, lang.muxtweakgen.help.NAME},
+         TWEAKGEN_ELEMENTS
+ #undef TWEAKGEN
+@@ -257,6 +271,7 @@
+ #define TWEAKGEN(NAME, UDATA) NAME##_original = lv_dropdown_get_selected(ui_dro_##NAME##_tweakgen);
+     TWEAKGEN_ELEMENTS
+ #undef TWEAKGEN
++    fn_sub_original = lv_dropdown_get_selected(ui_dro_fn_sub_tweakgen);
+ }
+ 
+ static void restore_tweak_options(void) {
+@@ -269,6 +284,7 @@
+     );
+     lv_dropdown_set_selected(ui_dro_hk_dpad_tweakgen, device.board.has_stick > 0 ? 0 : config.settings.general.hkdpad);
+     lv_dropdown_set_selected(ui_dro_hk_shot_tweakgen, config.settings.general.hkshot);
++    lv_dropdown_set_selected(ui_dro_fn_sub_tweakgen, clamp_range(cfg_file_read_int(FN_SUB_FILE, 0), 0, FN_SUB_COUNT - 1));
+ 
+     if (audio_sink_count > 0) {
+         audio_sink_volume_seed(audio_sink_active_index(), current_volume);
+@@ -303,6 +319,12 @@
+     CHECK_AND_SAVE_STD(tweakgen, hk_dpad, "settings/hotkey/dpad_toggle", INT, 0);
+     CHECK_AND_SAVE_STD(tweakgen, hk_shot, "settings/hotkey/screenshot", INT, 0);
+ 
++    const int fn_sub_mod = lv_dropdown_get_selected(ui_dro_fn_sub_tweakgen);
++    if (fn_sub_mod != fn_sub_original) {
++        if (!write_text_to_file_atomic(FN_SUB_FILE, INT, fn_sub_mod)) save_failed++;
++        fn_sub_original = fn_sub_mod;
++    }
++
+     if (audio_sink_count > 0) {
+         const int sink_mod = lv_dropdown_get_selected(ui_dro_audio_sink_tweakgen);
+ 
+@@ -399,6 +421,40 @@
      return hk_lines;
  }
  
@@ -46,7 +118,16 @@ SPDX-License-Identifier: GPL-3.0
  static void init_navigation_group(void) {
      static lv_obj_t *ui_objects[ui_count_dynamic];
      static lv_obj_t *ui_objects_value[ui_count_dynamic];
-@@ -454,8 +488,8 @@
+@@ -433,6 +489,8 @@
+     INIT_OPTION_ITEM(-1, tweakgen, audio_sink, lang.muxtweakgen.audiosink, "audiosink", audio_sinks, audio_sink_count);
+     INIT_OPTION_ITEM(-1, tweakgen, hk_dpad, lang.muxtweakgen.hkdpad, "hkdpad", hk_combos, hk_combo_count);
+     INIT_OPTION_ITEM(-1, tweakgen, hk_shot, lang.muxtweakgen.hkshot, "hkshot", hk_combos, hk_combo_count);
++    char *fn_sub_options[FN_SUB_COUNT] = {lang.generic.disabled, translate_specific("Hold Select"), "L3", "R3"};
++    INIT_OPTION_ITEM(-1, tweakgen, fn_sub, translate_specific(FN_SUB_LABEL), "hkdpad", fn_sub_options, FN_SUB_COUNT);
+     INIT_OPTION_ITEM(-1, tweakgen, startup, lang.muxtweakgen.startup.title, "startup", startup_options, 6);
+     INIT_OPTION_ITEM(-1, tweakgen, rtc, lang.muxtweakgen.rtc, "clock", NULL, 0);
+     INIT_OPTION_ITEM(-1, tweakgen, language, lang.muxtweakgen.language, "language", NULL, 0);
+@@ -454,8 +512,8 @@
      reset_ui_groups();
      add_ui_groups(ui_objects, ui_objects_value, ui_objects_glyph, ui_objects_panel, 0);
  
@@ -57,7 +138,7 @@ SPDX-License-Identifier: GPL-3.0
      if (device.board.has_stick > 0) HIDE_OPTION_ITEM(tweakgen, hk_dpad);
      if (!audio_sink_count) HIDE_OPTION_ITEM(tweakgen, audio_sink);
  
-@@ -464,6 +498,11 @@
+@@ -464,6 +522,11 @@
          HIDE_OPTION_ITEM(tweakgen, hk_shot);
      }
  
@@ -69,7 +150,7 @@ SPDX-License-Identifier: GPL-3.0
      if (hdmi_mode) {
          HIDE_OPTION_ITEM(tweakgen, display_temp);
          HIDE_OPTION_ITEM(tweakgen, brightness);
-@@ -697,6 +736,12 @@
+@@ -697,6 +760,12 @@
      const menu_entry *entry = &tweakgen_menu_entries[row];
      if (entry->visible && !entry->visible()) return;
  
@@ -82,3 +163,41 @@ SPDX-License-Identifier: GPL-3.0
      switch (entry->action) {
          case menu_clock:
          case menu_hdmi:
+@@ -844,6 +913,7 @@
+ #define TWEAKGEN(NAME, UDATA) lv_obj_set_user_data(ui_lbl_##NAME##_tweakgen, UDATA);
+     TWEAKGEN_ELEMENTS
+ #undef TWEAKGEN
++    lv_obj_set_user_data(ui_lbl_fn_sub_tweakgen, "fnsub");
+ 
+     overlay_display();
+ }
+--- a/frontend/module/ui/ui_muxtweakgen.c
++++ b/frontend/module/ui/ui_muxtweakgen.c
+@@ -10,8 +10,16 @@
+ TWEAKGEN_ELEMENTS
+ #undef TWEAKGEN
+ 
++/* R35S port (M21): Fn Button Substitute, right after the screenshot hotkey. */
++lv_obj_t *ui_pnl_fn_sub_tweakgen;
++lv_obj_t *ui_lbl_fn_sub_tweakgen;
++lv_obj_t *ui_ico_fn_sub_tweakgen;
++lv_obj_t *ui_dro_fn_sub_tweakgen;
++
+ void init_muxtweakgen(lv_obj_t *ui_pnl_content) {
+ #define TWEAKGEN(NAME, UDATA) CREATE_OPTION_ITEM(tweakgen, NAME);
+     TWEAKGEN_ELEMENTS
+ #undef TWEAKGEN
++    CREATE_OPTION_ITEM(tweakgen, fn_sub);
++    lv_obj_move_to_index(ui_pnl_fn_sub_tweakgen, (int32_t) lv_obj_get_index(ui_pnl_hk_shot_tweakgen) + 1);
+ }
+--- a/frontend/module/ui/ui_muxtweakgen.h
++++ b/frontend/module/ui/ui_muxtweakgen.h
+@@ -13,3 +13,8 @@
+ 
+ TWEAKGEN_ELEMENTS
+ #undef TWEAKGEN
++
++extern lv_obj_t *ui_pnl_fn_sub_tweakgen;
++extern lv_obj_t *ui_lbl_fn_sub_tweakgen;
++extern lv_obj_t *ui_ico_fn_sub_tweakgen;
++extern lv_obj_t *ui_dro_fn_sub_tweakgen;

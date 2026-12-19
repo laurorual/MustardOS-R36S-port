@@ -1,0 +1,198 @@
+--- a/input/devices/evdev/portable.c
++++ b/input/devices/evdev/portable.c
+@@ -13,6 +13,7 @@
+ #include <string.h>
+ #include <sys/stat.h>
+ #include <sys/sysmacros.h>
++#include <time.h>
+ #include <unistd.h>
+ 
+ #include "../device_rumble.h"
+@@ -23,6 +24,12 @@
+ 
+ #define PRIVATE_DEVICE_DIR "/dev/muinput"
+ #define PIXEL_SWAP_PATH    "/run/muinput/input_dpad_to_joystick"
++/* R35S port (M21, decision 87, GitHub issue #1): a stand-in for the Fn
++ * button (BTN_MODE) on consoles without one (the R36H), chosen in Settings
++ * → General: 0 off, 1 hold Select, 2 L3, 3 R3. Re-read every second. */
++#define FN_SUBSTITUTE_PATH "/opt/muos/config/settings/hotkey/fn_substitute"
++#define FN_HOLD_MS         400
++#define FN_TAP_MS          60
+ #define SOURCE_WAIT_TRIES  150
+ #define SOURCE_WAIT_US     100000
+ 
+@@ -72,8 +79,16 @@
+     int dpad_up;
+     int dpad_down;
+     int dpad_to_stick;
++    int fn_substitute;
++    int select_state;
++    uint64_t select_ms;
+ };
+ 
++enum { fn_sub_off, fn_sub_hold_select, fn_sub_l3, fn_sub_r3 };
++enum { select_idle, select_pending, select_passed, select_fn, select_tap };
++
++static void fn_refresh(struct portable_state *state);
++
+ static const unsigned short portable_keys[] = {
+     KEY_VOLUMEDOWN, KEY_VOLUMEUP, BTN_SOUTH,  BTN_EAST,  BTN_NORTH, BTN_WEST,   BTN_TL,     BTN_TR,
+     BTN_TL2,        BTN_TR2,      BTN_SELECT, BTN_START, BTN_MODE,  BTN_THUMBL, BTN_THUMBR,
+@@ -574,10 +589,127 @@
+         fprintf(stderr, "Rumble is unavailable for %s\n", profile->id);
+     }
+     if (profile->dpad_switch) state->dpad_to_stick = access(PIXEL_SWAP_PATH, F_OK) == 0;
++    fn_refresh(state);
+     *context = state;
+     return 0;
+ }
+ 
++static uint64_t fn_now_ms(void) {
++    struct timespec ts;
++    if (clock_gettime(CLOCK_MONOTONIC, &ts) < 0) return 0;
++    return (uint64_t) ts.tv_sec * 1000u + (uint64_t) ts.tv_nsec / 1000000u;
++}
++
++static int fn_layout(const struct portable_state *state) {
++    return state->profile->layout == layout_r35s || state->profile->layout == layout_r35s_clone;
++}
++
++static int read_fn_substitute(void) {
++    FILE *file = fopen(FN_SUBSTITUTE_PATH, "r");
++    if (!file) return fn_sub_off;
++    int value = fn_sub_off;
++    if (fscanf(file, "%d", &value) != 1 || value < fn_sub_off || value > fn_sub_r3) value = fn_sub_off;
++    fclose(file);
++    return value;
++}
++
++/* Release whatever the Select state machine holds (a setting change). */
++static void fn_select_reset(struct portable_state *state) {
++    switch (state->select_state) {
++        case select_passed:
++        case select_tap:
++            gamepad_emit_key(state->gamepad, BTN_SELECT, 0);
++            gamepad_sync(state->gamepad);
++            break;
++        case select_fn:
++            gamepad_emit_key(state->gamepad, BTN_MODE, 0);
++            gamepad_sync(state->gamepad);
++            break;
++        default:
++            break;
++    }
++    state->select_state = select_idle;
++}
++
++/* Hold Select: Select alone for FN_HOLD_MS becomes BTN_MODE while held; a
++ * shorter press is a Select tap (sent on release, FN_TAP_MS long, so a
++ * consumer sampling the state still sees it); another button while Select
++ * is pending sends Select at once (Select combos stay Select). */
++static void emit_mapped_key(struct portable_state *state, unsigned short code, int value) {
++    if (!fn_layout(state) || state->fn_substitute == fn_sub_off) {
++        gamepad_emit_key(state->gamepad, code, value);
++        return;
++    }
++    if (state->fn_substitute == fn_sub_l3 && code == BTN_THUMBL) code = BTN_MODE;
++    if (state->fn_substitute == fn_sub_r3 && code == BTN_THUMBR) code = BTN_MODE;
++    if (state->fn_substitute == fn_sub_hold_select) {
++        if (code == BTN_SELECT) {
++            if (value == 1) {
++                if (state->select_state == select_tap) {
++                    gamepad_emit_key(state->gamepad, BTN_SELECT, 0);
++                    gamepad_sync(state->gamepad);
++                }
++                state->select_state = select_pending;
++                state->select_ms = fn_now_ms();
++            } else if (value == 0) {
++                switch (state->select_state) {
++                    case select_pending:
++                        gamepad_emit_key(state->gamepad, BTN_SELECT, 1);
++                        state->select_state = select_tap;
++                        state->select_ms = fn_now_ms();
++                        break;
++                    case select_passed:
++                        gamepad_emit_key(state->gamepad, BTN_SELECT, 0);
++                        state->select_state = select_idle;
++                        break;
++                    case select_fn:
++                        gamepad_emit_key(state->gamepad, BTN_MODE, 0);
++                        state->select_state = select_idle;
++                        break;
++                    default:
++                        break;
++                }
++            }
++            return;
++        }
++        if (value == 1 && state->select_state == select_pending) {
++            gamepad_emit_key(state->gamepad, BTN_SELECT, 1);
++            state->select_state = select_passed;
++        }
++    }
++    gamepad_emit_key(state->gamepad, code, value);
++}
++
++/* A d-pad press while Select is pending also makes it a Select combo. */
++static void fn_pass_pending(struct portable_state *state) {
++    if (state->select_state != select_pending) return;
++    gamepad_emit_key(state->gamepad, BTN_SELECT, 1);
++    state->select_state = select_passed;
++}
++
++/* Every poll (16 ms): Select held long enough turns into Fn; a tap ends. */
++static void fn_tick(struct portable_state *state) {
++    if (state->select_state != select_pending && state->select_state != select_tap) return;
++    const uint64_t elapsed = fn_now_ms() - state->select_ms;
++    if (state->select_state == select_pending && elapsed >= FN_HOLD_MS) {
++        gamepad_emit_key(state->gamepad, BTN_MODE, 1);
++        gamepad_sync(state->gamepad);
++        state->select_state = select_fn;
++    } else if (state->select_state == select_tap && elapsed >= FN_TAP_MS) {
++        gamepad_emit_key(state->gamepad, BTN_SELECT, 0);
++        gamepad_sync(state->gamepad);
++        state->select_state = select_idle;
++    }
++}
++
++static void fn_refresh(struct portable_state *state) {
++    if (!fn_layout(state)) return;
++    const int value = read_fn_substitute();
++    if (value == state->fn_substitute) return;
++    fn_select_reset(state);
++    state->fn_substitute = value;
++}
++
+ static int poll_source(struct portable_state *state) {
+     struct input_event events[64];
+     int dirty = 0;
+@@ -593,12 +725,13 @@
+             const struct input_event *event = &events[i];
+             if (event->type == EV_KEY) {
+                 if (map_dpad_key(event->code) < ABS_CNT) {
++                    if (event->value == 1) fn_pass_pending(state);
+                     emit_dpad(state, event->code, event->value != 0);
+                     dirty = 1;
+                 } else {
+                     unsigned short code = map_key(state->profile, event->code);
+                     if (code != KEY_RESERVED) {
+-                        gamepad_emit_key(state->gamepad, code, event->value);
++                        emit_mapped_key(state, code, event->value);
+                         dirty = 1;
+                     }
+                 }
+@@ -665,12 +798,14 @@
+     struct portable_state *state = context;
+     if (!device_rumble_poll(&state->rumble, state->gamepad)) return 0;
+     if (!poll_source(state)) return 0;
++    if (fn_layout(state)) fn_tick(state);
+     poll_auxiliary(state);
+     return 1;
+ }
+ 
+ static void portable_refresh(void *context) {
+     struct portable_state *state = context;
++    if (state) fn_refresh(state);
+     if (!state || !state->profile->dpad_switch) return;
+     int enabled = access(PIXEL_SWAP_PATH, F_OK) == 0;
+     if (enabled == state->dpad_to_stick) return;
