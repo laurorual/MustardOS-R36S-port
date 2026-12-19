@@ -1,0 +1,43 @@
+From: muOS R35S port
+Subject: [PATCH] 0021-network-device-runtime-reload
+
+SPDX-License-Identifier: GPL-3.0
+---
+--- a/frontend/common/platform/sysinfo.c
++++ b/frontend/common/platform/sysinfo.c
+@@ -19,7 +19,27 @@
+ 
+ static int scan_ipv4_address(const char *wanted, char *output, size_t output_size);
+ 
++/* R35S port (M21, GitHub issue #2): the device config's network/iface and
++   network/state change at runtime (the port's ether script points them at a
++   phone's USB tethering or a USB Ethernet adapter when Wi-Fi is not
++   connected, Toggle Ethernet switches them by hand), but load_device()
++   reads them only at start or on a reload: the status bar and the theme
++   downloader kept checking wlan0. Re-read both tiny tmpfs files here. */
++static void port_refresh_network_device(void) {
++    const char *files[2] = {CONF_DEVICE_PATH "network/iface", CONF_DEVICE_PATH "network/state"};
++    char *fields[2] = {device.network.interface, device.network.state};
++
++    for (int i = 0; i < 2; i++) {
++        char *value = read_all_char_from(files[i]);
++        if (!value) continue;
++        if (value[0] && strcmp(value, fields[i]) != 0)
++            snprintf(fields[i], sizeof(device.network.interface), "%s", value);
++        free(value);
++    }
++}
++
+ int is_network_connected(void) {
++    port_refresh_network_device();
+     if (file_exist(device.network.state)) {
+         char *state = read_all_char_from(device.network.state);
+         const int up = strcasecmp("up", state) == 0;
+@@ -333,6 +353,7 @@
+ int get_any_ipv4_address(char *output, const size_t output_size) {
+     if (!output || output_size == 0) return 0;
+ 
++    port_refresh_network_device();
+     if (device.network.interface[0] && scan_ipv4_address(device.network.interface, output, output_size)) return 1;
+     if (scan_ipv4_address(NULL, output, output_size)) return 1;
+ 
