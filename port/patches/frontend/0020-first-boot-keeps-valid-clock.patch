@@ -1,0 +1,30 @@
+From: muOS R35S port
+Subject: [PATCH] 0020-first-boot-keeps-valid-clock
+
+SPDX-License-Identifier: GPL-3.0
+---
+--- a/frontend/module/muxtimezone.c
++++ b/frontend/module/muxtimezone.c
+@@ -7,6 +7,7 @@
+    it at boot (UTC on a new card). */
+ #define PORT_LOCAL_TIME CONF_CONFIG_PATH "localtime"
+ #define PORT_RUN_TIME "/run/muos/localtime"
++#define PORT_CLOCK_FLOOR ((time_t) 1796083200)
+ #include <common/ui/orientation.h>
+ 
+ #define ZONE_REGION_OTHER "Other"
+@@ -295,7 +296,13 @@
+     }
+ 
+     // Because weirdos live in different timezones...
+-    if (config.boot.factory_reset) {
++    /* R35S port (M21): the RK817 RTC keeps time while the device is off (the
++       stock firmware, an earlier card or NTP set it), and upstream's reset
++       made a first boot run at 2026-01-01 until NTP stepped it. Keep a clock
++       that is already past PORT_CLOCK_FLOOR (2026-12-01 UTC, before this
++       port's first public release with this fix); reset only one that is
++       older (unset, or an RTC that lost power). muxrtc comes next to change it. */
++    if (config.boot.factory_reset && time(NULL) < PORT_CLOCK_FLOOR) {
+         const char *args_date[] = {"date", "010100002026", NULL};
+         run_exec(args_date, A_SIZE(args_date), 0, 1, NULL, NULL);
+ 
