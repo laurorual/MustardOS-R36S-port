@@ -104,7 +104,7 @@ wifi_module() {
     for _wi in "$1/${1##*/}":*; do
         [ -r "$_wi/modalias" ] || continue
         for _wn in "$_wi"/net/*; do
-            [ -e "$_wn/phy80211" ] || continue
+            is_wifi "$_wn" || continue
             _wm=$(readlink -f "$_wi/driver/module" 2>/dev/null) || _wm=
             [ -n "$_wm" ] || _wm=$(readlink -f "$_wi/driver" 2>/dev/null)
             echo "${_wm##*/}"; return 0
@@ -159,13 +159,17 @@ builtin_wifi() {
     sleep 0.5
     echo ff300000.usb > "$_bd/bind" 2>/dev/null || say 'dwc2 bind failed'
 }
+# NETDIR is a Wi-Fi interface: cfg80211 (phy80211) or wireless extensions
+# only (wireless/: 5.10's staging r8188eu has no cfg80211, GitHub issue #3:
+# its wlan0 was never picked and the scan stayed empty).
+is_wifi() { [ -e "$1/phy80211" ] || [ -d "$1/wireless" ]; }
 # The wireless network interface (a USB dongle or a built-in USB chip).
 # wlan* first, Wi-Fi Direct (p2p*) never: the built-in 8188fu also creates
 # p2p0, which sorts before wlan0 (GitHub issue #2: the lease landed on p2p0
 # and the menu, which reads wlan0, showed no IP and no internet).
 wifi_iface() {
     for _wn in /sys/class/net/wlan* /sys/class/net/*; do
-        [ -e "$_wn/phy80211" ] || continue
+        is_wifi "$_wn" || continue
         case "${_wn##*/}" in p2p*) continue ;; esac
         echo "${_wn##*/}"; return 0
     done

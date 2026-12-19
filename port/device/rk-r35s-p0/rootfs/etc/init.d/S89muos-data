@@ -104,7 +104,12 @@ case "${1:-}" in
               echo "${u##*/} $(cat "$u/idVendor"):$(cat "$u/idProduct") $(cat "$u/product" 2>/dev/null)"
           done
           echo "old_scheme_first $(cat /sys/module/usbcore/parameters/old_scheme_first 2>/dev/null)"
-          echo "== dmesg"; dmesg | grep -E 'usb [0-9]+-|RTW|8821|8188|wlan|dwc2|ehci|ohci'
+          echo "== net"   # issue #3: cfg80211 (phy80211) or wext only (wireless)
+          for n in /sys/class/net/*; do
+              t=; [ ! -e "$n/phy80211" ] || t=phy80211; [ -n "$t" ] || [ ! -d "$n/wireless" ] || t=wext
+              echo "${n##*/} ${t:--} $(cat "$n/operstate" 2>/dev/null) $(basename "$(readlink -f "$n/device/driver" 2>/dev/null)" 2>/dev/null)"
+          done
+          echo "== dmesg"; dmesg | grep -E 'usb [0-9]+-|RTW|8821|8188|wlan|dwc2|ehci|ohci|[Ff]irmware'
         } > "$data/MUOS/log/network-last.log" 2>/dev/null || :
         # T3 round 2: also with the boot's other logs (system.prev* keep
         # three boots; network-last.log is gone after the next reboot)

@@ -676,7 +676,9 @@ The open problems behind each "partial" are in STATUS.
   never `p2p*`.
 - **8188 drivers on 5.10:** `r8188eu` (`drivers/staging`, 0bda:8179) and
   `rtl8188fu` (`extra/`, 0bda:f179) are outside `drivers/net/wireless`,
-  so the worker finds them only through `wifi_pref`.
+  so the worker finds them only through `wifi_pref`. `r8188eu` has no
+  cfg80211 (wireless extensions only): its `wlan0` has `wireless/` but
+  no `phy80211`; the worker accepts either (issue #3, 2026-12-19).
 - **Built-in Wi-Fi (GitHub issue #3, 2026-12-18, untested):** 1 of the
   35 model DTBs (R36S-V30 2025-11-18 2603; also dArkOSen's R50S-V30, not
   a port model) has a `vcc_wifi` PMIC regulator (LDO_REG9, 3.3 V, always
@@ -689,6 +691,9 @@ The open problems behind each "partial" are in STATUS.
   only: the model DTB turns EHCI/OHCI on (make-dtb-model.sh), the worker
   sets old_scheme_first and rebinds dwc2 once when no Wi-Fi device is
   there; `network-last.log` lists the USB devices of every bus.
+  The reporter's V30 (board print "2552") on 5.10 with that step: the
+  chip is `1-1 0bda:8179` on the OTG bus, EHCI/OHCI stay empty
+  (2026-12-19 log).
 - **Dongles tested by the user** (Wi-Fi connects, SSH answers):
 
   | USB ID | Chip, driver | Product | Radios | Tested |
