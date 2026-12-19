@@ -26,7 +26,8 @@ say() { echo "$(cut -d' ' -f1 /proc/uptime) ether: $*"; }
 devcfg=/opt/muos/device/config/network
 ostate=$state/ether-operstate
 report() { # IFACE STATEFILE
-    [ -d "$devcfg" ] || return 0
+    # read-only until S91's tmpfs copy at boot: S91 runs `apply` then
+    { [ -w "$devcfg/iface" ] || [ -w "$devcfg" ]; } || return 0
     printf '%s\n' "$1" > "$devcfg/iface"; printf '%s\n' "$2" > "$devcfg/state"
 }
 cfg=/opt/muos/config/network
@@ -62,7 +63,7 @@ stop_dhcp() { [ -s "$pidf" ] && kill "$(cat "$pidf")" 2>/dev/null; rm -f "$pidf"
 case $1 in
 add)
     stop_dhcp
-    rm -f "$state/ether-address"
+    rm -f "$state/ether-address" "$state/ether-lease"
     ifconfig "$i" up || { say "$i: no such interface"; exit 1; }
     printf '%s\n' "$i" > "$state/ether-interface"
     a=$(wired address) m=$(wired subnet)
@@ -94,7 +95,7 @@ add)
 remove)
     [ "$(cat "$state/ether-interface" 2>/dev/null)" = "$i" ] || exit 0
     stop_dhcp
-    rm -f "$state/ether-address" "$state/ether-interface"
+    rm -f "$state/ether-address" "$state/ether-interface" "$state/ether-lease"
     printf 'down\n' > "$ostate"
     if [ "$(head -n1 "$devcfg/iface" 2>/dev/null)" = "$i" ]; then
         report wlan0 /sys/class/net/wlan0/operstate; say "$i: network interface back to wlan0"

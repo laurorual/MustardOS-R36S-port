@@ -402,6 +402,11 @@ case "${1:-}" in
     [ ! -d "$logs/system.prev" ] || mv "$logs/system.prev" "$logs/system.prev2"
     [ ! -d "$logs/system" ] || mv "$logs/system" "$logs/system.prev"
     bind "$logs/system" /opt/muos/log
+    # M21 round 23: a wired interface already plugged in at power-on (a
+    # phone's USB tethering) came up at ~5 s, before the device config's
+    # tmpfs copy (its report to the menu failed: read-only) and before the
+    # user's Wired Network settings on p3: set it up again now (detached).
+    [ ! -s /run/muos/network/ether-interface ] || /usr/libexec/muos-network/ether apply
     touch "$state/ready"
     ;;
  stop)
