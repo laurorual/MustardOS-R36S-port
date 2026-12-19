@@ -262,8 +262,11 @@ usb_mode_once() {
     [ -n "$candidate" ] || { say 'USB dongle absent'; return 1; }
     bus=$(cat "$candidate/busnum"); device=$(cat "$candidate/devnum")
     reset_done=0
-    if [ "$(cat "$candidate/idVendor"):$(cat "$candidate/idProduct")" = 0bda:c820 ] && [ ! -e "$state/usb-done" ]; then
-        usb_modeswitch -R -v 0bda -p c820 -b "$bus" -g "$device" > "$state/private/usb-reset.log" 2>&1 || :
+    # Some RTL8821CU dongles come up in Wi-Fi mode as 0bda:c811, not c820.
+    _vp=$(cat "$candidate/idVendor"):$(cat "$candidate/idProduct")
+    case "$_vp" in 0bda:c820|0bda:c811) ;; *) _vp= ;; esac
+    if [ -n "$_vp" ] && [ ! -e "$state/usb-done" ]; then
+        usb_modeswitch -R -v "${_vp%%:*}" -p "${_vp#*:}" -b "$bus" -g "$device" > "$state/private/usb-reset.log" 2>&1 || :
         grep -q 'Device was reset' "$state/private/usb-reset.log" && reset_done=1
         sleep 1
     fi
