@@ -20,15 +20,6 @@
         "dist/firmware/test128-m19f.manifest"
       ]
     },
-    "test128-m21d": {
-      "reason": "M21: m21c + Fn Button Substitute (muinput 0017, frontend 0009), Connectivity -> Wired Network (frontend 0001/0022, ether static/apply), tethering fixes (ether PATH, frontend 0021), wext-only Wi-Fi (r8188eu)",
-      "files": [
-        "dist/firmware/test128-m21d.img.zst",
-        "build/m3a/test128-m21d.p2.img",
-        "dist/firmware/test128-m21d.img.zst.sha256",
-        "dist/firmware/test128-m21d.manifest"
-      ]
-    },
     "test128-m21e": {
       "reason": "M21: m21d + Wi-Fi Power Saving row (frontend 0023, worker power_save_args, c811 off by default + warm reset; issue #4 BrunoNRS), Connectivity order and dimmed Wired/Bluetooth rows (frontend 0001)",
       "files": [
@@ -45,6 +36,15 @@
         "build/m3a/test128-m21f.p2.img",
         "dist/firmware/test128-m21f.img.zst.sha256",
         "dist/firmware/test128-m21f.manifest"
+      ]
+    },
+    "test128-m21g": {
+      "reason": "M21: m21f + ether waits for S91 at boot (tethering at power-on), wired Save row without value (frontend 0022)",
+      "files": [
+        "dist/firmware/test128-m21g.img.zst",
+        "build/m3a/test128-m21g.p2.img",
+        "dist/firmware/test128-m21g.img.zst.sha256",
+        "dist/firmware/test128-m21g.manifest"
       ]
     }
   },

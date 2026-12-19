@@ -55,8 +55,8 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21e.img.zst` (raw `ec29e1b7…`, p2 `e459b122…`; `build/m3a/test128-m21e.p2.img`) | m21d + Power Saving row (frontend 0023; c811 off by default, issue #4), Connectivity order and dimmed Wired/Bluetooth rows (frontend 0001) | on the R35S since 2026-12-19 (trial-root T2: NES 59.98, PSP 15.3, sleep 2/2, liveness rxmoving; then write-p2); round 23 T3 pending |
-| `dist/firmware/test128-m21d.img.zst` (raw `d3b47903…`, p2 `02b40a3f…`; `build/m3a/test128-m21d.p2.img`) | m21c + Fn Button Substitute (muinput 0017, frontend 0009), Connectivity → Wired Network (frontend 0001/0022, ether static/apply), phone tethering (ether PATH, frontend 0021), wext-only Wi-Fi (r8188eu, issue #3) | on the R35S since 2026-12-19 (trial-root T2: NES 59.99, PSP 14.7, sleep 2/2, liveness rxmoving, Fn modes, both new rows; then write-p2) until m21e |
+| `dist/firmware/test128-m21g.img.zst` (raw `c5509fa2…`, p2 `f31cb053…`; `build/m3a/test128-m21g.p2.img`) | m21e + round 23 fixes: ether waits for S91 at boot (tethering at power-on), static save with empty gateway/DNS and lease prefill, Save row without value (frontend 0022) | on the R35S since 2026-12-19 (trial-root T2: NES 59.99, PSP 15.3, sleep 2/2, liveness rxmoving; the user's power-on tethering test OK on the same boot; then write-p2); round 23 rest pending |
+| `dist/firmware/test128-m21e.img.zst` (raw `ec29e1b7…`, p2 `e459b122…`; `build/m3a/test128-m21e.p2.img`) | m21d + Power Saving row (frontend 0023; c811 off by default, issue #4), Connectivity order and dimmed Wired/Bluetooth rows (frontend 0001) | on the R35S since 2026-12-19 (trial-root T2: NES 59.98, PSP 15.3, sleep 2/2, liveness rxmoving; then write-p2) until m21g; round 23 items 1–3, 6–8 OK |
 | `dist/firmware/test128-m21c.img.zst` (raw `bd5384f7…`, p2 `a109a7a6…`; `build/m3a/test128-m21c.p2.img`) | M21: m19f + Wi-Fi liveness asks the gateway, 8821au/8723bu and AR9271/AR7010 firmware, the Bluetooth store waits for p3 (root ro), the first boot keeps a valid clock (frontend 0020) | on the R35S 2026-12-19 until m21d (trial-root T2: NES 59.95, PSP 15.0, sleep 2/2, liveness rxmoving, modules, root ro, Bluetooth ready); round 22 T3: items 1–4 OK |
 | `dist/firmware/test128-m19f.img.zst` (raw `dc101708…`, p2 `bc762da9…`; `build/m3a/test128-m19f.p2.img`) | m19e + issues #2/#3 Wi-Fi fixes (= v1.3.0's tree) | **recovery since 2026-12-18** (round 21: the public v1.3.0 from the same tree passed all 10 T3 items) |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
@@ -139,7 +139,18 @@ on 5.10, Archer T4U included, connect and answer SSH; Bluetooth pairing
 kept after a reboot; sleep/wake). Items 5–6 (original32 field update)
 deferred by the user to the next release (it will carry the tethering
 and Fn stand-in work), done then on that release.
-Round 23 (M21, on m21e; the phone over the OTG adapter, the Wi-Fi
+Round 23 results (m21e, 2026-12-19): 1–3 OK (Fn stand-in: hold Select,
+L3, R3 in menu and game), 6–8 OK (unplug, row order/icon/dimming, Power
+Saving off/on). 4 failed (phone plugged in at power-on: ether ran at
+~3 s, before S91, the menu kept wlan0); fixed in m21g (ether waits for
+S91), the user's retest on m21g OK (connected when the menu loaded).
+5 failed (static save "storage full or read only" = upstream's
+all-four-fields check with DNS empty); fixed in m21g (address + subnet
+required, the right toast, fields prefilled from the lease, the type
+alone counts as a change; Save row without the IP the user took for
+its name), retest pending. Battery note: the phone charges from the
+console over OTG (~0.9 A at boot, 24 → 9 % in ~12 min).
+Round 23 (M21, now on m21g; the phone over the OTG adapter, the Wi-Fi
 dongle elsewhere or unplugged):
 1. Configurações → Geral → Substituto do botão Fn = Segurar Select. In a
    menu list, hold Select ~0.5 s: acts as Fn (the row's help opens);
