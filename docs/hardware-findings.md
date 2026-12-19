@@ -781,6 +781,16 @@ The open problems behind each "partial" are in STATUS.
 
 ### Bluetooth on the RTL8821CU dongle (M20, 2026-11-29)
 
+- **0bda:c811 (issue #4, BrunoNRS, R36S panel 4):** another RTL8821CU
+  (CD-ROM mode 0bda:1a2b like the c820). With the 8821cu power save on
+  (rtw_power_mgnt=1 rtw_ips_mode=1, the port's default since M3e) it drops
+  off USB after ~1 min and comes back as the CD-ROM, then AUTH_TIMEOUT,
+  on 4.4 and 5.10; both at 0 (dArkOSen's setting) kept it up 7+ min (4.4)
+  and 11+ min (5.10). Since M21 the worker passes both at 0 for c811 by
+  default (Network Settings → Power Saving; off = the same for every
+  Realtek driver with these parameters, others unchanged; no `iw` on the
+  image) and resets a c811 kept across a warm reboot as it does c820.
+  The bench c820 is stable with power save on (546 → 454 mA menu idle).
 - 0bda:c820 has two BT interfaces (class e0/01/01, 1-1:1.0 and 1.1) next
   to the Wi-Fi one (rtl8821cu). Mainline btusb + btrtl (4.4 BSP backport)
   match it: "lmp_subver=8821 hci_rev=000c", firmware

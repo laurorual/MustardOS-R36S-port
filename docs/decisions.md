@@ -295,6 +295,14 @@ overrides an earlier one where they conflict (noted inline).
     in Settings that stand in for Fn: holding Select first (preferred
     over L3, which games use), possibly other combinations. In the next
     release. Same day: phone USB tethering gets tested (issue #2).
+88. (2026-12-19, issue #4 / PR #5 by BrunoNRS) Wi-Fi power save stays on
+    by default but is off by default for the RTL8821CU that comes up as
+    0bda:c811 (it drops off USB with it on); Connectivity → Network
+    Settings gets a Power Saving row to change it. The c811 joins the
+    warm-reboot reset. The port's commits credit him (Co-authored-by).
+    Same day: Wired Network is dimmed and closed while no wired interface
+    is plugged in, Bluetooth likewise while its stack is not ready, and
+    Bluetooth moves right below Wi-Fi Network.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

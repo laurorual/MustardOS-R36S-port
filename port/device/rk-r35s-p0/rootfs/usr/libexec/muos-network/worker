@@ -234,8 +234,10 @@ gen_conf() {
 }
 
 # ---- radio
-# Find the dongle; switch CD-ROM mode 1a2b to Wi-Fi c820, or reset a c820
-# kept across a warm reboot so the new kernel probes it again.
+# Find the dongle; switch CD-ROM mode 1a2b to Wi-Fi c820 (or c811), or
+# reset a c820/c811 kept across a warm reboot so the new kernel probes it
+# again (c811: issue #4, BrunoNRS; a kernel switch handed it over as the
+# old kernel left it).
 # M4b: a dongle that has just been powered (plugged in, or after a "mem"
 # sleep, which cuts its power) must stay in CD-ROM mode for a while: ejected
 # 0.27 s after power-up its firmware failed the BT-coex H2C and the radio
@@ -256,6 +258,28 @@ usb_mode() {
         tries=$((tries+1)); rm -f "$state/usb-done"
     done
 }
+# M21 (issue #4, BrunoNRS): Wi-Fi power save, Network Settings' first row
+# (settings/network/power_save: 0/1 once the user changed it). Missing =
+# on, but off for the RTL8821CU that comes up as 0bda:c811: with power
+# save on it drops off USB after a minute or so and comes back as the
+# CD-ROM (his R36S, 4.4 and 5.10; dArkOSen runs 8821cu with both at 0).
+# On = as before (8821cu: modprobe.d's 1/1; other drivers their default);
+# off = rtw_power_mgnt=0 rtw_ips_mode=0 for the Realtek drivers that have
+# them. The menu shows the default from power-save-default; the effective
+# value goes to power-save. Prints the modprobe arguments.
+power_save_args() { # MODULE USB-ID
+    case "$2" in 0bda:c811) _d=0 ;; *) _d=1 ;; esac
+    printf '%s\n' "$_d" > "$state/power-save-default"
+    _ps=$(get settings/network/power_save)
+    case "$_ps" in 0|1) ;; *) _ps=$_d ;; esac
+    printf '%s\n' "$_ps" > "$state/power-save"
+    [ "$_ps" = 0 ] || return 0
+    _p=$(modinfo -p "$1" 2>/dev/null) _a=
+    case "$_p" in *rtw_power_mgnt:*) _a=rtw_power_mgnt=0 ;; esac
+    case "$_p" in *rtw_ips_mode:*) _a="$_a rtw_ips_mode=0" ;; esac
+    [ -z "$_a" ] || say "power save off ($2): $_a" >&2 # stdout = the arguments
+    echo "$_a"
+}
 usb_mode_once() {
     candidate=; n=0
     # M4e: 30 s, not 10: a dongle whose firmware hung resets itself and
@@ -267,8 +291,9 @@ usb_mode_once() {
     [ -n "$candidate" ] || { say 'USB dongle absent'; return 1; }
     bus=$(cat "$candidate/busnum"); device=$(cat "$candidate/devnum")
     reset_done=0
-    if [ "$(cat "$candidate/idVendor"):$(cat "$candidate/idProduct")" = 0bda:c820 ] && [ ! -e "$state/usb-done" ]; then
-        usb_modeswitch -R -v 0bda -p c820 -b "$bus" -g "$device" > "$state/private/usb-reset.log" 2>&1 || :
+    id=$(cat "$candidate/idVendor"):$(cat "$candidate/idProduct")
+    if { [ "$id" = 0bda:c820 ] || [ "$id" = 0bda:c811 ]; } && [ ! -e "$state/usb-done" ]; then
+        usb_modeswitch -R -v 0bda -p "${id#*:}" -b "$bus" -g "$device" > "$state/private/usb-reset.log" 2>&1 || :
         grep -q 'Device was reset' "$state/private/usb-reset.log" && reset_done=1
         sleep 1
     fi
@@ -299,7 +324,8 @@ usb_mode_once() {
     [ "$module" = "$(cat "$state/module" 2>/dev/null)" ] || say "dongle $id: driver $module"
     printf '%s\n' "$module" > "$state/module"
     # A built-in driver or one already bound needs no modprobe.
-    modprobe "$module" 2>/dev/null || wifi_iface > /dev/null || { say "modprobe $module failed"; return 1; }
+    # shellcheck disable=SC2046  # the power save arguments split on purpose
+    modprobe "$module" $(power_save_args "$module" "$id") 2>/dev/null || wifi_iface > /dev/null || { say "modprobe $module failed"; return 1; }
     if [ "$reset_done" = 1 ]; then
         for interface in "$candidate":*; do
             [ -r "$interface/bInterfaceClass" ] || continue
@@ -627,6 +653,11 @@ case "${1:-}" in
         *) exit 2 ;;
     esac ;;
  adapter) adapter ;;
+ power-save)
+    # the menu changed settings/network/power_save: load the driver again
+    # with it (radio off/on) while the radio is on; else at the next on
+    radio_on || exit 0
+    "$0" radio off; exec "$0" radio on ;;
  restart|start)
     lock || exit 1
     [ "$(gen_conf)" != 0 ] || { say 'no Wi-Fi network configured'; exit 1; }
@@ -657,6 +688,6 @@ case "${1:-}" in
     case "${2:-}" in
         CONNECTED) on_connected >> "$state/private/action.log" 2>&1 ;;
         DISCONNECTED) addr_clear; put network/active '' ;;
-        *) echo 'Usage: worker up|down|load|connect NAME|restart|disconnect|scan|service [KEY]|radio on|off|adapter|status' >&2; exit 2 ;;
+        *) echo 'Usage: worker up|down|load|connect NAME|restart|disconnect|scan|service [KEY]|radio on|off|adapter|power-save|status' >&2; exit 2 ;;
     esac ;;
 esac

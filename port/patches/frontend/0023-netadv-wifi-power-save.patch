@@ -1,0 +1,151 @@
+From: muOS R35S port
+Subject: [PATCH] 0023-netadv-wifi-power-save
+
+SPDX-License-Identifier: GPL-3.0
+---
+--- a/frontend/module/muxnetadv.c
++++ b/frontend/module/muxnetadv.c
+@@ -3,7 +3,7 @@
+ #include "ui/ui_muxnetadv.h"
+ 
+ #define NETADV(NAME, UDATA) 1,
+-enum { ui_count_dynamic = E_SIZE(NETADV_ELEMENTS) };
++enum { ui_count_dynamic = E_SIZE(NETADV_ELEMENTS) + 1 }; /* + Wi-Fi power save */
+ #undef NETADV
+ 
+ #define NETADV(NAME, UDATA) static int NAME##_original;
+@@ -12,7 +12,37 @@
+ 
+ static mux_dialogue save_dlg;
+ 
++/* R35S port (M21, issue #4 by BrunoNRS): Wi-Fi power save, first row.
++   The setting file holds 0/1 once the user changed it; missing = the
++   default for the plugged-in dongle, which the network worker writes
++   (on, off for the RTL8821CU that comes up as 0bda:c811: it drops off
++   USB with power save on). A change re-loads the driver (radio off/on). */
++#define POWER_SAVE_FILE CONF_CONFIG_PATH "settings/network/power_save"
++#define POWER_SAVE_DEFAULT RUN_PATH "network/power-save-default"
++#define POWER_SAVE_LABEL "Power Saving"
++#define POWER_SAVE_HELP                                                                                               \
++    "Lets the Wi-Fi adapter sleep between transfers to save battery (Realtek USB adapters). Turn it off if the "      \
++    "adapter drops off or the connection is unstable. Changing it reconnects Wi-Fi. Off by default for RTL8821CU "    \
++    "adapters that show up as 0bda:c811."
++
++static int power_save_original;
++
++static int power_save_current(void) {
++    if (file_exist(POWER_SAVE_FILE)) return read_line_int_from(POWER_SAVE_FILE, 1) != 0;
++    if (file_exist(POWER_SAVE_DEFAULT)) return read_line_int_from(POWER_SAVE_DEFAULT, 1) != 0;
++    return 1;
++}
++
++/* its icon: a theme's own muxnetadv/powersave, else the governor
++   screen's power-save glyph */
++static void power_save_glyph(void) {
++    char embed[MAX_BUFFER_SIZE];
++    if (get_glyph_path(mux_module, "powersave", embed, sizeof(embed))) return;
++    apply_theme_list_glyph(&theme, ui_ico_power_save_netadv, "muxgov", "powersave");
++}
++
+ static int any_netadv_modified(void) {
++    if ((int) lv_dropdown_get_selected(ui_dro_power_save_netadv) != power_save_original) return 1;
+ #define NETADV(NAME, UDATA)                                                                                            \
+     if ((int) lv_dropdown_get_selected(ui_dro_##NAME##_netadv) != NAME##_original) return 1;
+     NETADV_ELEMENTS
+@@ -25,12 +55,14 @@
+ #define NETADV(NAME, UDATA) {UDATA, lang.muxnetadv.help.NAME},
+         NETADV_ELEMENTS
+ #undef NETADV
++        {"powersave", translate_specific(POWER_SAVE_HELP)},
+     };
+ 
+     gen_help(current_item_index, help_messages, A_SIZE(help_messages), ui_group, items);
+ }
+ 
+ static void init_dropdown_settings(void) {
++    power_save_original = lv_dropdown_get_selected(ui_dro_power_save_netadv);
+ #define NETADV(NAME, UDATA) NAME##_original = lv_dropdown_get_selected(ui_dro_##NAME##_netadv);
+     NETADV_ELEMENTS
+ #undef NETADV
+@@ -44,6 +76,8 @@
+     map_drop_down_to_index(ui_dro_con_retry_netadv, config.settings.network.con_retry, wait_retry_int, 9, 0);
+     map_drop_down_to_index(ui_dro_wait_netadv, config.settings.network.wait, wait_retry_int, 9, 0);
+     map_drop_down_to_index(ui_dro_mod_retry_netadv, config.settings.network.mod_retry, wait_retry_int, 9, 0);
++
++    lv_dropdown_set_selected(ui_dro_power_save_netadv, power_save_current());
+ }
+ 
+ static void save_netadv_options(void) {
+@@ -61,6 +95,17 @@
+     CHECK_AND_SAVE_MAP(netadv, wait, "settings/network/wait_timer", wait_retry_int, 9, 0);
+     CHECK_AND_SAVE_MAP(netadv, mod_retry, "settings/network/mod_retry", wait_retry_int, 9, 0);
+ 
++    const int power_save = (int) lv_dropdown_get_selected(ui_dro_power_save_netadv);
++    if (power_save != power_save_original) {
++        is_modified++;
++        if (write_text_to_file_atomic(POWER_SAVE_FILE, INT, power_save)) {
++            const char *args[] = {"/usr/libexec/muos-network/worker", "power-save", NULL};
++            run_exec(args, A_SIZE(args), 1, 0, NULL, NULL);
++        } else {
++            save_failed++;
++        }
++    }
++
+     if (is_modified > 0) {
+         toast_message(lang.generic.saving, tst_wait_f);
+         refresh_config = 1;
+@@ -80,6 +125,7 @@
+         lang.muxnetadv.dns_name.quad9
+     };
+ 
++    INIT_OPTION_ITEM(-1, netadv, power_save, translate_specific(POWER_SAVE_LABEL), "powersave", disabled_enabled, 2);
+     INIT_OPTION_ITEM(-1, netadv, system_dns, lang.muxnetadv.system_dns, "systemdns", dns_options, 4);
+     INIT_OPTION_ITEM(-1, netadv, monitor, lang.muxnetadv.monitor, "monitor", disabled_enabled, 2);
+     INIT_OPTION_ITEM(-1, netadv, boot, lang.muxnetadv.boot, "boot", disabled_enabled, 2);
+@@ -89,6 +135,7 @@
+     INIT_OPTION_ITEM(-1, netadv, con_retry, lang.muxnetadv.conretry, "conretry", wait_retry_str, 9);
+     INIT_OPTION_ITEM(-1, netadv, wait, lang.muxnetadv.wait, "wait", wait_retry_str, 9);
+     INIT_OPTION_ITEM(-1, netadv, mod_retry, lang.muxnetadv.modretry, "modretry", wait_retry_str, 9);
++    power_save_glyph();
+ 
+     reset_ui_groups();
+     add_ui_groups(ui_objects, ui_objects_value, ui_objects_glyph, ui_objects_panel, 0);
+@@ -214,6 +261,7 @@
+                                   {ui_lbl_nav_b, lang.generic.back, 0},
+                                   {NULL, NULL, 0}});
+ 
++    lv_obj_set_user_data(ui_lbl_power_save_netadv, "powersave");
+ #define NETADV(NAME, UDATA) lv_obj_set_user_data(ui_lbl_##NAME##_netadv, UDATA);
+     NETADV_ELEMENTS
+ #undef NETADV
+--- a/frontend/module/ui/ui_muxnetadv.c
++++ b/frontend/module/ui/ui_muxnetadv.c
+@@ -10,7 +10,14 @@
+ NETADV_ELEMENTS
+ #undef NETADV
+ 
++/* R35S port (M21): Wi-Fi power save row, first in the list. */
++lv_obj_t *ui_pnl_power_save_netadv;
++lv_obj_t *ui_lbl_power_save_netadv;
++lv_obj_t *ui_ico_power_save_netadv;
++lv_obj_t *ui_dro_power_save_netadv;
++
+ void init_muxnetadv(lv_obj_t *ui_pnl_content) {
++    CREATE_OPTION_ITEM(netadv, power_save);
+ #define NETADV(NAME, UDATA) CREATE_OPTION_ITEM(netadv, NAME);
+     NETADV_ELEMENTS
+ #undef NETADV
+--- a/frontend/module/ui/ui_muxnetadv.h
++++ b/frontend/module/ui/ui_muxnetadv.h
+@@ -14,6 +14,11 @@
+ NETADV_ELEMENTS
+ #undef NETADV
+ 
++extern lv_obj_t *ui_pnl_power_save_netadv;
++extern lv_obj_t *ui_lbl_power_save_netadv;
++extern lv_obj_t *ui_ico_power_save_netadv;
++extern lv_obj_t *ui_dro_power_save_netadv;
++
+ extern int wait_retry_int[];
+ 
+ extern char *wait_retry_str[];

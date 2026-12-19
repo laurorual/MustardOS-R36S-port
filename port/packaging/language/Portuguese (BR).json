@@ -250,5 +250,9 @@
     "Fn Button Substitute": "Substituto do botão Fn",
     "Hold Select": "Segurar Select",
     "For consoles without a Fn (Menu) button. Hold Select: Select held alone for a moment acts as Fn while held; a short press is still Select. L3 or R3: that stick press acts as Fn (and is no longer L3/R3).": "Para consoles sem o botão Fn (Menu). Segurar Select: o Select segurado sozinho por um instante funciona como Fn enquanto estiver pressionado; um toque curto continua sendo Select. L3 ou R3: apertar esse analógico funciona como Fn (e deixa de ser L3/R3)."
+  },
+  "muxnetadv": {
+    "Power Saving": "Economia de energia",
+    "Lets the Wi-Fi adapter sleep between transfers to save battery (Realtek USB adapters). Turn it off if the adapter drops off or the connection is unstable. Changing it reconnects Wi-Fi. Off by default for RTL8821CU adapters that show up as 0bda:c811.": "Deixa o adaptador Wi-Fi dormir entre as transferências para economizar bateria (adaptadores USB Realtek). Desative se o adaptador cair ou a conexão ficar instável. Mudar esta opção reconecta o Wi-Fi. Desativado por padrão nos adaptadores RTL8821CU que aparecem como 0bda:c811."
   }
 }
