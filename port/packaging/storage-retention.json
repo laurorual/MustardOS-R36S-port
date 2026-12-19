@@ -37,6 +37,15 @@
         "dist/firmware/test128-m21a.manifest",
         "build/m3a/test128-m21a.p2.img"
       ]
+    },
+    "test128-m21b": {
+      "reason": "M21: m21a + Bluetooth store waits for p3 (root ro again)",
+      "files": [
+        "dist/firmware/test128-m21b.img.zst",
+        "dist/firmware/test128-m21b.img.zst.sha256",
+        "dist/firmware/test128-m21b.manifest",
+        "build/m3a/test128-m21b.p2.img"
+      ]
     }
   },
   "keep": {
