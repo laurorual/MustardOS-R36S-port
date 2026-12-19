@@ -208,6 +208,15 @@ Progress (logs: `build/logs/m21`):
   minute, fps unchanged (M7 on 4.4: 83 °C max). Battery 76 → 20 % over
   the two runs (~2 h 50 of play and sleeps). The field warning stays a
   one-off; closed unless it comes back.
+- Item 5: a 1-h sleep on battery (m21b, 5.10, deep, RTC wake): ~21 mA
+  asleep (`charge_now` −25.1 mAh over 3630 s, ~4 of it awake); resumed,
+  Wi-Fi/SSH back (the test's backlight check failed only because the
+  backlight had been set to 0 by hand; the resume restores the configured
+  value). Wake by RTC: T2 every cycle; by the power key and the charger
+  path in sleep: T3 (round 22).
+- First-boot clock (an M22 leftover): upstream's Timezone screen reset the
+  RTC to 2026-01-01 on a factory-reset boot; frontend 0020 keeps a clock
+  past 2026-12-01. In m21c.
 - Image **test128-m21a** (`92ac776`, p2 `c7826a91…`): trial-root T2
   (NES 59.95, PSP 15.0 swaps/s, sleep 2/2, liveness c2h + rxmoving with
   the S97 watchdog, 8723bu/8821au/8812au/rtl8188fu/r8188eu/ath9k_htc

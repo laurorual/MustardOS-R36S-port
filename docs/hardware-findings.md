@@ -1253,6 +1253,14 @@ The open problems behind each "partial" are in STATUS.
   - `pm_test=devices` alone does not reproduce the failure.
   - Each fd a sleep script holds is inherited by the daemons it restarts.
     Close lock fds (`9>&-`), or the next sleep finds the lock taken.
+  - **Sleep draw on 5.10 (M21, 2026-12-18, m21b, battery, `mem_sleep`
+    deep, Wi-Fi dongle unbound as above):** one 1-h sleep woken by the RTC
+    (`t2-sleep-cycle.sh 1 3600`): the RK817 coulomb counter (`charge_now`,
+    µAh) fell 25.1 mAh over 3630 s, ~4 mAh of it in the 30 s awake around
+    the sleep (450–530 mA, screen off, Wi-Fi up): **~21 mA asleep**, about
+    5 days of sleep from a full 2500 mAh cell (upstream's default powers off
+    after 600 s asleep on battery anyway). The resume restores the
+    configured brightness, not a sysfs value set by hand.
 - **CPU:**
   - The port caps the CPU at 1296 MHz (stock allows 1512).
   - Under load the governor read performance at 1296000 kHz.
