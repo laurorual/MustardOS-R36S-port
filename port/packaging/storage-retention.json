@@ -11,15 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m19e": {
-      "reason": "Recovery until 2026-12-18 (m19f promoted after round 21). M19: m19d + 5.10 cut-off guard and empty splash, power key by name (frontend 0019); trial-root T2 and R35S p2 2026-12-17",
-      "files": [
-        "dist/firmware/test128-m19e.img.zst",
-        "build/m3a/test128-m19e.p2.img",
-        "dist/firmware/test128-m19e.img.zst.sha256",
-        "dist/firmware/test128-m19e.manifest"
-      ]
-    },
     "test128-m19f": {
       "reason": "RECOVERY since 2026-12-18 (round 21: the public v1.3.0 from the same tree passed all 10 T3 items; m19d retired). m19e + issues #2/#3 Wi-Fi fixes (p2p0 skipped, r8188eu/rtl8188fu on 5.10, V30 EHCI/OHCI DTB, builtin_wifi step); trial-root T2 (NES 59.97 fps, PSP 15.0 flips/s, sleep 2/2, Wi-Fi on wlan0)",
       "files": [
@@ -45,6 +36,15 @@
         "build/m3a/test128-m21d.p2.img",
         "dist/firmware/test128-m21d.img.zst.sha256",
         "dist/firmware/test128-m21d.manifest"
+      ]
+    },
+    "test128-m21e": {
+      "reason": "M21: m21d + Wi-Fi Power Saving row (frontend 0023, worker power_save_args, c811 off by default + warm reset; issue #4 BrunoNRS), Connectivity order and dimmed Wired/Bluetooth rows (frontend 0001)",
+      "files": [
+        "dist/firmware/test128-m21e.img.zst",
+        "build/m3a/test128-m21e.p2.img",
+        "dist/firmware/test128-m21e.img.zst.sha256",
+        "dist/firmware/test128-m21e.manifest"
       ]
     }
   },

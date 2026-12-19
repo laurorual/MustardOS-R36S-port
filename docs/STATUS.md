@@ -55,10 +55,10 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21d.img.zst` (raw `d3b47903…`, p2 `02b40a3f…`; `build/m3a/test128-m21d.p2.img`) | m21c + Fn Button Substitute (muinput 0017, frontend 0009), Connectivity → Wired Network (frontend 0001/0022, ether static/apply), phone tethering (ether PATH, frontend 0021), wext-only Wi-Fi (r8188eu, issue #3) | on the R35S since 2026-12-19 (trial-root T2: NES 59.99, PSP 14.7, sleep 2/2, liveness rxmoving, Fn modes, both new rows; then write-p2); round 23 T3 pending |
+| `dist/firmware/test128-m21e.img.zst` (raw `ec29e1b7…`, p2 `e459b122…`; `build/m3a/test128-m21e.p2.img`) | m21d + Power Saving row (frontend 0023; c811 off by default, issue #4), Connectivity order and dimmed Wired/Bluetooth rows (frontend 0001) | on the R35S since 2026-12-19 (trial-root T2: NES 59.98, PSP 15.3, sleep 2/2, liveness rxmoving; then write-p2); round 23 T3 pending |
+| `dist/firmware/test128-m21d.img.zst` (raw `d3b47903…`, p2 `02b40a3f…`; `build/m3a/test128-m21d.p2.img`) | m21c + Fn Button Substitute (muinput 0017, frontend 0009), Connectivity → Wired Network (frontend 0001/0022, ether static/apply), phone tethering (ether PATH, frontend 0021), wext-only Wi-Fi (r8188eu, issue #3) | on the R35S since 2026-12-19 (trial-root T2: NES 59.99, PSP 14.7, sleep 2/2, liveness rxmoving, Fn modes, both new rows; then write-p2) until m21e |
 | `dist/firmware/test128-m21c.img.zst` (raw `bd5384f7…`, p2 `a109a7a6…`; `build/m3a/test128-m21c.p2.img`) | M21: m19f + Wi-Fi liveness asks the gateway, 8821au/8723bu and AR9271/AR7010 firmware, the Bluetooth store waits for p3 (root ro), the first boot keeps a valid clock (frontend 0020) | on the R35S 2026-12-19 until m21d (trial-root T2: NES 59.95, PSP 15.0, sleep 2/2, liveness rxmoving, modules, root ro, Bluetooth ready); round 22 T3: items 1–4 OK |
 | `dist/firmware/test128-m19f.img.zst` (raw `dc101708…`, p2 `bc762da9…`; `build/m3a/test128-m19f.p2.img`) | m19e + issues #2/#3 Wi-Fi fixes (= v1.3.0's tree) | **recovery since 2026-12-18** (round 21: the public v1.3.0 from the same tree passed all 10 T3 items) |
-| `dist/firmware/test128-m19e.img.zst` (raw `cc609468…`, p2 `1999e7cb…`; `build/m3a/test128-m19e.p2.img`) | m19d + the 5.10 cut-off guard, the power key found by name (frontend 0019) | recovery 2026-12-17 until m19f |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.0 public | on GitHub (v1.3.0 = latest, 2026-12-18); local files and source zips deleted | T3 ok |
 
@@ -139,7 +139,7 @@ on 5.10, Archer T4U included, connect and answer SSH; Bluetooth pairing
 kept after a reboot; sleep/wake). Items 5–6 (original32 field update)
 deferred by the user to the next release (it will carry the tethering
 and Fn stand-in work), done then on that release.
-Round 23 (M21, on m21d; the phone over the OTG adapter, the Wi-Fi
+Round 23 (M21, on m21e; the phone over the OTG adapter, the Wi-Fi
 dongle elsewhere or unplugged):
 1. Configurações → Geral → Substituto do botão Fn = Segurar Select. In a
    menu list, hold Select ~0.5 s: acts as Fn (the row's help opens);
@@ -279,8 +279,9 @@ Progress (logs: `build/logs/m21`):
   one-off; closed unless it comes back. 2026-12-19, m21d trial root: one
   burst of 14 "Failed to map memory on GPU" within 70 ms at the first
   NES launch after boot (t2-nes-fps.sh, 59.99 fps, no visible effect); a
-  second launch and the PSP run added none. Reopened: count at the first
-  game launch after each boot in the next soak.
+  second launch and the PSP run added none. m21e: the same 14 lines at
+  the first launch after boot (134 s): reproducible, once per boot.
+  Next: trace which allocation (first GLES context of muxretro?).
 - Item 5: a 1-h sleep on battery (m21b, 5.10, deep, RTC wake): ~21 mA
   asleep (`charge_now` −25.1 mAh over 3630 s, ~4 of it awake); resumed,
   Wi-Fi/SSH back (the test's backlight check failed only because the
