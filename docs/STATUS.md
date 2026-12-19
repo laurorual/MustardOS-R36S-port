@@ -152,7 +152,7 @@ its name), retest on m21g OK (2026-12-19, also the Save row). Items 9–10 (fiel
 console over OTG (~0.9 A at boot, 24 → 9 % in ~12 min).
 Release v1.3.1 (2026-12-19): public image built from the m21g tree
 (7d9322a after the install-loop fix; public checks pass; p2 vs m21g: identity, release name,
-shadow, factory_reset, build only), notes `build/release/v1.3.1-notes.md`,
+shadow, factory_reset, build, S75bluetooth.sh), notes `build/release/v1.3.1-notes.md`,
 pt-BR `docs/releases/v1.3.1.pt-BR.md`, `build/release/publish-v1.3.1.sh`
 (the user runs it after the T3). First release T3 failed at item 1: the
 first boot's Install looped (p3 busy: S76 Bluetooth mounted its store on
