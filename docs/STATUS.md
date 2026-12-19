@@ -22,9 +22,9 @@ Current milestone: **M21 (P2)**: 5.10 requalification.
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21b** (p2
-  `35adc62d…`, written 2026-12-18 from the trial root; the old p2, m21a +
-  the hand-installed Bluetooth fix, in `MUOS/trial/p2-previous.img`): main = 5.10 `Image-81ec4dd51147`,
+  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21c** (p2
+  `a109a7a6…`, written 2026-12-19 from the trial root; the old p2, m21b,
+  in `MUOS/trial/p2-previous.img`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
   and the M24 Panfrost trial (`Image-dc67460efdac`,
   `panel0-00d29e54b11f.dtb`); previous = 4.4 `Image-c00fe5926868`.
@@ -55,13 +55,13 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21b.img.zst` (raw `610583c4…`, p2 `35adc62d…`; `build/m3a/test128-m21b.p2.img`) | M21: m19f + Wi-Fi liveness asks the gateway, 8821au/8723bu and AR9271/AR7010 firmware, the Bluetooth store waits for p3 (root ro) | on the R35S since 2026-12-18 (trial-root T2: NES, PSP 15.0, sleep 2/2, modules, liveness rxmoving); round 22 T3 pending |
+| `dist/firmware/test128-m21c.img.zst` (raw `bd5384f7…`, p2 `a109a7a6…`; `build/m3a/test128-m21c.p2.img`) | M21: m19f + Wi-Fi liveness asks the gateway, 8821au/8723bu and AR9271/AR7010 firmware, the Bluetooth store waits for p3 (root ro), the first boot keeps a valid clock (frontend 0020) | on the R35S since 2026-12-19 (trial-root T2: NES 59.95, PSP 15.0, sleep 2/2, liveness rxmoving, modules, root ro, Bluetooth ready); round 22 T3 pending |
 | `dist/firmware/test128-m19f.img.zst` (raw `dc101708…`, p2 `bc762da9…`; `build/m3a/test128-m19f.p2.img`) | m19e + issues #2/#3 Wi-Fi fixes (= v1.3.0's tree) | **recovery since 2026-12-18** (round 21: the public v1.3.0 from the same tree passed all 10 T3 items) |
 | `dist/firmware/test128-m19e.img.zst` (raw `cc609468…`, p2 `1999e7cb…`; `build/m3a/test128-m19e.p2.img`) | m19d + the 5.10 cut-off guard, the power key found by name (frontend 0019) | recovery 2026-12-17 until m19f |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.0 public | on GitHub (v1.3.0 = latest, 2026-12-18); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 4/5 (M2, m19e, m19f, m21b; m21a retired 2026-12-18). `build/release`: notes
+`storage-retention.json`: 4/5 (M2, m19e, m19f, m21c; m21a and m21b retired 2026-12-18/19). `build/release`: notes
 and publish scripts of v1.2.1 and v1.3.0 (templates; Portuguese notes in
 `docs/releases/`).
 
@@ -133,9 +133,10 @@ and publish scripts of v1.2.1 and v1.3.0 (templates; Portuguese notes in
 ## T3 queue
 
 Rounds 16–21 (M19, v1.3.0): done (milestones.md M19). M21 (round 22,
-on m21b): Archer T4U (RTL8812AU) on 5.10 incl. Wi-Fi off/on;
+on m21c): Archer T4U (RTL8812AU) on 5.10 incl. Wi-Fi off/on;
 a Bluetooth controller paired, still paired after a reboot (the store
-fix); item 6 (original32 field update to v1.3.0).
+fix); wake from sleep by the power key, and a sleep on the charger
+(item 5); item 6 (original32 field update to v1.3.0).
 
 ## Last milestone: M19 — DavOS-5.10 with Vulkan, v1.3.0 (published 2026-12-18)
 
@@ -229,5 +230,10 @@ Progress (logs: `build/logs/m21`):
   root ro, Bluetooth ready with the store on p3; liveness rxmoving PASS
   after the trial guard fell back once: its single 6-min check hit the
   test's rebind, now it retries 120 s); written to p2 2026-12-18, first
-  boot "root: ro". m21a retired (m21b supersedes it). Round 22 runs on
-  m21b.
+  boot "root: ro". m21a retired (m21b supersedes it).
+- Image **test128-m21c** (`c897c06`, p2 `a109a7a6…`; m21b + frontend
+  0020): trial-root T2 (NES 59.95, PSP 15.0 swaps/s, sleep 2/2, liveness
+  rxmoving PASS, 8723bu/8821au/8812au/ath9k_htc load+unload, root ro,
+  Bluetooth ready, store on p3, the menu up); written to p2 2026-12-19
+  (old p2 = m21b in p2-previous), boots "root: ro", Wi-Fi up. m21b
+  retired. Round 22 runs on m21c.
