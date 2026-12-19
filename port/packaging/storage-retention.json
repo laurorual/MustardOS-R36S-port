@@ -20,15 +20,6 @@
         "dist/firmware/test128-m19f.manifest"
       ]
     },
-    "test128-m21e": {
-      "reason": "M21: m21d + Wi-Fi Power Saving row (frontend 0023, worker power_save_args, c811 off by default + warm reset; issue #4 BrunoNRS), Connectivity order and dimmed Wired/Bluetooth rows (frontend 0001)",
-      "files": [
-        "dist/firmware/test128-m21e.img.zst",
-        "build/m3a/test128-m21e.p2.img",
-        "dist/firmware/test128-m21e.img.zst.sha256",
-        "dist/firmware/test128-m21e.manifest"
-      ]
-    },
     "test128-m21g": {
       "reason": "RECOVERY since 2026-12-19 (round 23 passed: Fn stand-in, wired network, power save, tethering at power-on). M21: m21f + ether waits for S91 at boot (tethering at power-on), wired Save row without value (frontend 0022)",
       "files": [
@@ -49,6 +40,14 @@
         "dist/firmware/MustardOS-R36S-port-v1.3.1.p2.img.gz",
         "dist/firmware/MustardOS-R36S-port-v1.3.1.p2.img.sha256",
         "build/m3a/MustardOS-R36S-port-v1.3.1.p2.img"
+      ]
+    },
+    "test128-m21h-firstboot": {
+      "reason": "temporary: first-boot developer image to verify the v1.3.1 install-loop fix (S75bluetooth waits for S91); retire after the public v1.3.1 rebuild passes",
+      "files": [
+        "dist/firmware/test128-m21h-firstboot.img.zst",
+        "dist/firmware/test128-m21h-firstboot.img.zst.sha256",
+        "dist/firmware/test128-m21h-firstboot.manifest"
       ]
     }
   },
