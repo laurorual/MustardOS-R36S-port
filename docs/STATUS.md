@@ -151,7 +151,7 @@ alone counts as a change; Save row without the IP the user took for
 its name), retest on m21g OK (2026-12-19, also the Save row). Items 9–10 (field update on original32): on the v1.3.1 release. Battery note: the phone charges from the
 console over OTG (~0.9 A at boot, 24 → 9 % in ~12 min).
 Release v1.3.1 (2026-12-19): public image built from the m21g tree
-(edeb35a; 52/52 public checks; p2 vs m21g: identity, release name,
+(7d9322a after the install-loop fix; public checks pass; p2 vs m21g: identity, release name,
 shadow, factory_reset, build only), notes `build/release/v1.3.1-notes.md`,
 pt-BR `docs/releases/v1.3.1.pt-BR.md`, `build/release/publish-v1.3.1.sh`
 (the user runs it after the T3). First release T3 failed at item 1: the
