@@ -158,7 +158,8 @@ model and adapter the port lists. Items:
 4. Model DTBs on 5.10: re-check all 49 against 5.10's drivers (compatible
    strings, regulators, the `/muos-adc-keys` node vs 4.4's key map) with a
    T1 script kept in the repo.
-5. Sleep on 5.10: suspend draw over a long sleep (vs 4.4), wake by the
+5. Sleep on 5.10: suspend draw over a long sleep (5.10 only, decision
+   81), wake by the
    power key and RTC; the charger path in sleep.
 6. The field update path: the user's original32 (v1.2.1 public, 4.4) takes
    Check for Online Update to v1.3.0 (the user's own action): the kernel

@@ -263,6 +263,8 @@ overrides an earlier one where they conflict (noted inline).
 81. (2026-12-17) Kernel 4.4 stays as a switchable option (Switch Kernel
     task) but its support is discontinued: no new work or GPU-driver tests
     on 4.4; all optimisation targets 5.10 (M24 tests run on 5.10 only).
+    2026-12-18: confirmed; 4.4 will be dropped in favour of 5.10, so no
+    4.4 comparisons either (M21's sleep draw is measured on 5.10 only).
 
 82. (2026-12-17) P3: keep the standalone emulators the port already has;
     no new survey items for now. DavOS (formerly dArkOSen) will soon
