@@ -123,15 +123,7 @@ and publish scripts of v1.2.1 and v1.3.0 (templates; Portuguese notes in
 
 ## Decisions for the user
 
-- Issue #4 + PR #5 (BrunoNRS, 2026-12-19): an RTL8821CU that comes up
-  as 0bda:c811 drops off USB after ~1 min with the 8821cu power save on
-  (rtw_power_mgnt=1 rtw_ips_mode=1, M3e: menu idle 546 → 454 mA); off
-  fixed it on his R36S (4.4 and 5.10), as in dArkOSen. The PR turns it
-  off for everyone and adds c811 to the worker's warm-reboot reset.
-  Recommendation: take the c811 reset; power save off only for c811
-  (the worker loads 8821cu with both at 0 for that ID), the bench's c820
-  keeps it. Also: our own commit crediting him (agent can't push) or the
-  user merges the PR. Asked on Telegram 2026-12-19.
+- None open (issue #4: decision 88).
 - Answered recently: 85 (PSP: manual states only, quick quit), 86 (p2
   space: cores and emulators packed), 82 (P3: keep the current emulators; DavOS's R36S
   emulators first when released), 83 (menu governor: the menu alone on
@@ -165,8 +157,13 @@ dongle elsewhere or unplugged):
    DHCP → Salvar: online again.
 6. Unplug the phone: Rede cabeada = Não conectado; plug the Wi-Fi dongle
    back: Wi-Fi connects, status icon on.
-7. The row icons: Rede cabeada shows a cable/port icon, not Wi-Fi.
-8–9. The original32 field update (round 22 items 5–6) on the release
+7. Conectividade: order Wi-Fi, Rede Wi-Fi, Bluetooth, Rede cabeada…;
+   Rede cabeada shows a cable/port icon, is dimmed and does nothing on A
+   without the phone/adapter, and opens with it plugged in.
+8. Conectividade → Configurações de rede → Economia de energia (first
+   row): Desativado → B → Salvar: Wi-Fi reconnects within ~30 s; reopen
+   shows Desativado; back to Ativado the same way.
+9–10. The original32 field update (round 22 items 5–6) on the release
    build.
 
 ## Last milestone: M19 — DavOS-5.10 with Vulkan, v1.3.0 (published 2026-12-18)
@@ -203,7 +200,7 @@ model and adapter the port lists. Items:
 7. Leftovers from the M19 findings: the menu stall during SFTP copies
    (dirty limits: measured, default kept), Root rw at runtime (found:
    the Bluetooth store; fixed), docs.
-8. Issues #1–#4 as answers arrive (#4: decision above). #3: the V30's r8188eu is wext-only
+8. Issues #1–#4 as answers arrive (#4: item 12). #3: the V30's r8188eu is wext-only
    (fix 404c775; T2 on the R35S: 8821CU still ready in 5 s); in this
    release.
 9. Menu without a Fn button (decision 87, issue #1): Settings → General
@@ -226,6 +223,17 @@ model and adapter the port lists. Items:
    back focus, static 10.77.0.5/24 on a bridge stand-in then DHCP again,
    apply without a wire refused, Wi-Fi untouched: PASS. Wire + static is
    T3.
+12. Issue #4 / PR #5 (decision 88): power save off by default for the
+   RTL8821CU 0bda:c811, a Power Saving row first in Connectivity →
+   Network Settings (frontend 0023; settings/network/power_save, missing
+   = the dongle's default from the worker; a change runs `worker
+   power-save` = radio off/on), c811 in the warm-reboot reset. Also:
+   Wired Network dimmed and closed without a wired interface, Bluetooth
+   dimmed while not ready and moved below Wi-Fi Network (frontend 0001).
+   T2 (R35S, bind mounts): order, dimming with a bridge stand-in and a
+   faked Bluetooth state, A refused on dim rows; power save off → 8821cu
+   0/0, Wi-Fi back; on → 1/1; c811 default shown as Desativado, nothing
+   written without a change; power_save_args for c811/c820/88x2bu/mt7601u.
 10. Phone USB tethering (issue #2): done 2026-12-19 by T2 with the
    user's hands (POCO X7 Pro, RNDIS, phone on Wi-Fi): three fixes,
    8cb9c1f (udev ran `ether` without PATH: no udhcpc; usb0 reported

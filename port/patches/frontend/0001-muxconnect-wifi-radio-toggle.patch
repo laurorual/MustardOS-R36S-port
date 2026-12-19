@@ -5,7 +5,7 @@ SPDX-License-Identifier: GPL-3.0
 ---
 --- a/frontend/module/muxconnect.c
 +++ b/frontend/module/muxconnect.c
-@@ -3,15 +3,137 @@
+@@ -3,15 +3,173 @@
  #include "ui/ui_muxconnect.h"
  
  #define CONNECT(NAME, UDATA) 1,
@@ -79,7 +79,7 @@ SPDX-License-Identifier: GPL-3.0
 +    radio_refresh();
 +}
 +
-+/* R35S port (M21): Wired Network row under Wi-Fi Network, for a USB
++/* R35S port (M21): Wired Network row under Bluetooth, for a USB
 +   Ethernet adapter or a phone's USB tethering (the port's ether script).
 +   Its value is the wired address, or "not connected"; A opens upstream's
 +   wired editor (muxnetprofile in wired mode, settings in network/wired_*). */
@@ -89,10 +89,26 @@ SPDX-License-Identifier: GPL-3.0
 +    "Settings for a USB Ethernet adapter or a phone's USB tethering on the USB port: DHCP or a static address.\n\n" \
 +    "The menu uses the wired connection while Wi-Fi is not connected."
 +
++#define WIRED_INTERFACE RUN_PATH "network/ether-interface"
++
 +static char wired_value[64];
 +static char *wired_options[] = {wired_value};
++static int wired_shown_available = -1;
 +
++/* a wired interface is plugged in (the ether script's state) */
++static int wired_available(void) {
++    return file_exist(WIRED_INTERFACE);
++}
++
++/* Dimmed and closed, as Wi-Fi Network without an adapter, while no
++   wired interface is plugged in. */
 +static void wired_refresh(void) {
++    const int available = wired_available();
++    if (available != wired_shown_available) {
++        dim_row(ui_lbl_wired_connect, ui_dro_wired_connect, ui_ico_wired_connect, !available);
++        wired_shown_available = available;
++    }
++
 +    char value[sizeof(wired_value)] = "";
 +    char *address = file_exist(WIRED_ADDRESS) ? read_line_char_from(WIRED_ADDRESS, 1) : NULL;
 +    snprintf(value, sizeof(value), "%.63s", address && *address ? address : lang.generic.not_connected);
@@ -118,6 +134,25 @@ SPDX-License-Identifier: GPL-3.0
 +    }
 +}
 +
++/* Bluetooth: dimmed while the stack is not ready (no adapter, or still
++   starting); A on it still explains why (bluetooth_ready). */
++static int bluetooth_shown_ready = -1;
++
++static int bluetooth_state_ready(void) {
++    char *state = read_line_char_from(RUN_PATH "bluetooth_state", 1);
++    const int ready = state && strcmp(state, "ready") == 0;
++    free(state);
++    return ready;
++}
++
++static void bluetooth_refresh(void) {
++    if (!device.board.has_bluetooth) return;
++    const int ready = bluetooth_state_ready();
++    if (ready == bluetooth_shown_ready) return;
++    dim_row(ui_lbl_bluetooth_connect, ui_dro_bluetooth_connect, ui_ico_bluetooth_connect, !ready);
++    bluetooth_shown_ready = ready;
++}
++
 +static int radio_focused(void) {
 +    return lv_group_get_focused(ui_group) == ui_lbl_radio_connect;
 +}
@@ -130,6 +165,7 @@ SPDX-License-Identifier: GPL-3.0
 +    radio_polled_ms = now;
 +    radio_refresh();
 +    wired_refresh();
++    bluetooth_refresh();
 +}
 +
  #define CONNECT(NAME, UDATA) static int NAME##_original;
@@ -144,12 +180,13 @@ SPDX-License-Identifier: GPL-3.0
  #define CONNECT(NAME, UDATA) {UDATA, lang.muxconnect.help.NAME},
          CONNECT_ELEMENTS
  #undef CONNECT
-@@ -57,10 +179,13 @@
+@@ -57,19 +215,24 @@
      static lv_obj_t *ui_objects_glyph[ui_count_dynamic];
      static lv_obj_t *ui_objects_panel[ui_count_dynamic];
  
 +    INIT_OPTION_ITEM(-1, connect, radio, lang.muxnetprofile.wifi, "network", disabled_enabled, 2);
      INIT_OPTION_ITEM(-1, connect, network, lang.muxconnect.network, "network", NULL, 0);
++    INIT_OPTION_ITEM(-1, connect, bluetooth, lang.muxconnect.bluetooth, "bluetooth", NULL, 0);
 +    INIT_OPTION_ITEM(-1, connect, wired, translate_specific(WIRED_LABEL), "wired", wired_options, 1);
      INIT_OPTION_ITEM(-1, connect, net_adv, lang.muxconnect.net_adv, "netadv", NULL, 0);
      INIT_OPTION_ITEM(-1, connect, proxy, lang.muxconnect.proxy, "net_proxy", NULL, 0);
@@ -157,8 +194,9 @@ SPDX-License-Identifier: GPL-3.0
 +    wired_glyph();
      INIT_OPTION_ITEM(-1, connect, services, lang.muxconnect.services, "service", NULL, 0);
      INIT_OPTION_ITEM(-1, connect, webcode, lang.muxconnect.webcode, "webcode", NULL, 0);
-     INIT_OPTION_ITEM(-1, connect, bluetooth, lang.muxconnect.bluetooth, "bluetooth", NULL, 0);
-@@ -69,7 +194,9 @@
+-    INIT_OPTION_ITEM(-1, connect, bluetooth, lang.muxconnect.bluetooth, "bluetooth", NULL, 0);
+ 
+     reset_ui_groups();
      add_ui_groups(ui_objects, ui_objects_value, ui_objects_glyph, ui_objects_panel, 1);
  
      if (!visible_network_opt()) {
@@ -168,7 +206,7 @@ SPDX-License-Identifier: GPL-3.0
          HIDE_OPTION_ITEM(connect, net_adv);
          HIDE_OPTION_ITEM(connect, proxy);
          HIDE_OPTION_ITEM(connect, link);
-@@ -89,15 +216,31 @@
+@@ -89,15 +252,31 @@
  static void handle_option_prev(void) {
      if (msgbox_active) return;
  
@@ -200,21 +238,25 @@ SPDX-License-Identifier: GPL-3.0
  static void handle_a(void) {
      if (msgbox_active || hold_call) return;
  
-@@ -116,10 +259,12 @@
+@@ -116,19 +295,41 @@
      } menu_entry;
  
      static const menu_entry entries[ui_count_dynamic] = {
 +        {"radio", &kiosk.config.network, menu_option, visible_network_opt},
          {"net_profile", &kiosk.config.network, menu_general, visible_network_opt},
++        {"btall", &kiosk.config.bluetooth, menu_general, visible_bluetooth_opt},
 +        {"net_wired", &kiosk.config.network, menu_general, visible_network_opt},
          {"netadv", &kiosk.config.net_settings, menu_general, visible_network_opt},
          {"net_proxy", &kiosk.config.proxy, menu_general, visible_network_opt},
 -        {"link", &kiosk.config.network, menu_general, visible_network_opt},
 +        {"link", &kiosk.config.network, menu_general, link_available},
          {"webserv", &kiosk.config.web_services, menu_general, visible_network_opt},
-         {"webcode", &kiosk.config.web_services, menu_general, visible_webcode_opt},
-         {"btall", &kiosk.config.bluetooth, menu_general, visible_bluetooth_opt}
-@@ -129,6 +274,22 @@
+-        {"webcode", &kiosk.config.web_services, menu_general, visible_webcode_opt},
+-        {"btall", &kiosk.config.bluetooth, menu_general, visible_bluetooth_opt}
++        {"webcode", &kiosk.config.web_services, menu_general, visible_webcode_opt}
+     };
+ 
+     SELECT_VISIBLE_ENTRY(entries, entry);
  
      if (strcmp(entry->mux_name, "btall") == 0 && !bluetooth_ready()) return;
  
@@ -233,11 +275,15 @@ SPDX-License-Identifier: GPL-3.0
 +        play_sound(snd_error);
 +        return;
 +    }
++    if (strcmp(entry->mux_name, "net_wired") == 0 && !wired_available()) {
++        play_sound(snd_error);
++        return;
++    }
 +
      switch (entry->action) {
          case menu_general:
              if (is_ksk(*entry->kiosk_flag)) {
-@@ -136,6 +297,10 @@
+@@ -136,6 +337,10 @@
                  return;
              }
  
@@ -248,7 +294,7 @@ SPDX-License-Identifier: GPL-3.0
              play_sound(snd_confirm);
              load_mux(entry->mux_name);
  
-@@ -184,6 +349,8 @@
+@@ -184,6 +389,8 @@
                                    {ui_lbl_nav_b, lang.generic.back, 0},
                                    {NULL, NULL, 0}});
  
@@ -257,7 +303,7 @@ SPDX-License-Identifier: GPL-3.0
  #define CONNECT(NAME, UDATA) lv_obj_set_user_data(ui_lbl_##NAME##_connect, UDATA);
      CONNECT_ELEMENTS
  #undef CONNECT
-@@ -209,7 +376,12 @@
+@@ -209,7 +416,14 @@
  
      init_dropdown_settings();
  
@@ -265,7 +311,9 @@ SPDX-License-Identifier: GPL-3.0
 +    radio_shown_available = radio_shown_enabled = -1;
 +    radio_refresh();
 +    wired_value[0] = '\0';
++    wired_shown_available = bluetooth_shown_ready = -1;
 +    wired_refresh();
++    bluetooth_refresh();
 +    radio_polled_ms = lv_tick_get();
 +    init_timer(connect_refresh_task, NULL);
  
@@ -273,7 +321,7 @@ SPDX-License-Identifier: GPL-3.0
          .swap_axis = theme.misc.navigation_type == 1,
 --- a/frontend/module/ui/ui_muxconnect.c
 +++ b/frontend/module/ui/ui_muxconnect.c
-@@ -10,8 +10,23 @@
+@@ -10,8 +10,25 @@
  CONNECT_ELEMENTS
  #undef CONNECT
  
@@ -283,7 +331,7 @@ SPDX-License-Identifier: GPL-3.0
 +lv_obj_t *ui_ico_radio_connect;
 +lv_obj_t *ui_dro_radio_connect;
 +
-+/* R35S port (M21): Wired Network row, right below Wi-Fi Network. */
++/* R35S port (M21): Wired Network row, right below Bluetooth. */
 +lv_obj_t *ui_pnl_wired_connect;
 +lv_obj_t *ui_lbl_wired_connect;
 +lv_obj_t *ui_ico_wired_connect;
@@ -295,7 +343,9 @@ SPDX-License-Identifier: GPL-3.0
      CONNECT_ELEMENTS
  #undef CONNECT
 +    CREATE_OPTION_ITEM(connect, wired);
-+    lv_obj_move_to_index(ui_pnl_wired_connect, (int32_t) lv_obj_get_index(ui_pnl_network_connect) + 1);
++    /* port order: Wi-Fi, Wi-Fi Network, Bluetooth, Wired Network, ... */
++    lv_obj_move_to_index(ui_pnl_bluetooth_connect, (int32_t) lv_obj_get_index(ui_pnl_network_connect) + 1);
++    lv_obj_move_to_index(ui_pnl_wired_connect, (int32_t) lv_obj_get_index(ui_pnl_bluetooth_connect) + 1);
  }
 --- a/frontend/module/ui/ui_muxconnect.h
 +++ b/frontend/module/ui/ui_muxconnect.h
