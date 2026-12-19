@@ -173,7 +173,8 @@ rule (AGENTS.md): performance first.
 
 - Fixes found in M22: the root staying rw (fixed in M21: the Bluetooth
   store); menu stalls during an SFTP copy (M21: measured on ext4, under
-  1 s; exFAT open); the first boot's clock.
+  1 s; exFAT open); the first boot's clock (fixed in M21: frontend
+  0020).
 - Game Link / Netplay between two consoles over Wi-Fi.
 - **OTG VBUS source and Direct Link by cable** (waits for the user's
   meter; user present: PMIC write). With a meter on the OTG port, the

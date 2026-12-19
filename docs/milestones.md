@@ -4,6 +4,30 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
+## M21 — 5.10 requalification (2026-12-18/19; round 22 T3 pending)
+
+Items and data: STATUS "Current milestone" (until the hand-over), logs
+`build/logs/m21`.
+- Wi-Fi stall on a long upload: not reproduced (`t2-bulk-transfer.sh`
+  4×1 GB up, down, 3 tars of 3.8 GB). Found instead: `muos-usb-watchdog`
+  took rising `rx_packets` (broadcasts included) as alive; every check now
+  needs an ARP answer from the gateway, two silent checks → rebind.
+  `t2-wifi-liveness.sh rxmoving|silent` PASS; dry run through 4 GB: no
+  false alarm.
+- kbase "Failed to map memory on GPU": `t2-soak.sh` (menu, 7 systems
+  10 min each, N64, 10 sleeps) twice on 5.10: 0 lines. Closed.
+- USB Wi-Fi on 5.10: 8821au and 8723bu built out of tree; every module
+  of the worker's list loads/unloads; AR9271/AR7010 firmware ships
+  (experimental). The Archer T4U waits for round 22.
+- Model DTBs: `t1-dtb-510.py` 36/36 clean against Panel 0's live DT.
+- Sleep: ~21 mA asleep on 5.10 (1-h RTC sleep, battery).
+- Dirty limits (`t2-io-stall.sh`, ext4): worst small write 750 ms at
+  16/4, 130 ms at 2/1; upstream default kept.
+- Root rw at runtime: the Bluetooth store was made on p2 before p3 was
+  mounted (S75bluetooth waits for p3 now). First-boot clock: frontend
+  0020 keeps an RTC past 2026-12-01. Trial guard retries 120 s.
+- Images m21a → m21b → m21c (trial-root T2 each; m21c on p2 2026-12-19).
+
 ## v1.2.1 — Scrappy, threaded core run, audio fixes (2026-12-02, between M22 and M19)
 
 User requests after v1.2.0, first planned as the hotfix v1.2.0.1 (decision
