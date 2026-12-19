@@ -8,8 +8,11 @@
 # default route follow the wire), then the web services: SSH/SFTP when
 # Wi-Fi is not up already (the worker's Dropbear listens on every
 # interface), the Dashboard, Local DNS, ttyd and Syncthing refreshed.
-# Wi-Fi keeps working next to it.
-#   ether add|remove IFACE   (udev, detached)   ether status
+# Wi-Fi keeps working next to it. M21: also a phone's USB tethering
+# (rndis_host, cdc_ncm: usb0), and Connectivity → Wired Network's static
+# address (config/network/wired_*: type 0 DHCP / 1 static, address,
+# subnet as a prefix length, gateway, dns; the editor's Save runs apply).
+#   ether add|remove IFACE   (udev, detached)   ether apply   ether status
 state=/run/muos/network lib=/usr/libexec/muos-network
 # udev runs this without PATH: busybox setsid then searched /bin:/usr/bin
 # only and never found /sbin/udhcpc (issue #2, phone tethering: usb0, no
@@ -26,14 +29,29 @@ report() { # IFACE STATEFILE
     [ -d "$devcfg" ] || return 0
     printf '%s\n' "$1" > "$devcfg/iface"; printf '%s\n' "$2" > "$devcfg/state"
 }
+cfg=/opt/muos/config/network
+wired() { head -n1 "$cfg/wired_$1" 2>/dev/null; }
+cidr() { # prefix length -> dotted mask (the worker's)
+    b=$1 o='' n=0
+    while [ "$n" -lt 4 ]; do
+        if [ "$b" -ge 8 ]; then v=255; b=$((b - 8)); else v=$(( (256 - (1 << (8 - b))) & 255 )); b=0; fi
+        o=$o${o:+.}$v; n=$((n + 1))
+    done
+    echo "$o"
+}
 case "${1:-}" in
-add|remove)
+add|remove|apply)
+    if [ "$1" = apply ]; then
+        # Save in the Wired Network editor: the plugged-in interface again
+        set -- add "$(cat "$state/ether-interface" 2>/dev/null)"
+        [ -n "$2" ] || { echo "no wired interface" >&2; exit 1; }
+    fi
     if [ -z "${MUOS_ETHER_DETACHED:-}" ]; then
         MUOS_ETHER_DETACHED=1 setsid "$0" "$1" "${2:-}" < /dev/null >> /run/muos/ether.log 2>&1 &
         exit 0
     fi ;;
 status) [ -s "$state/ether-address" ] && cat "$state/ether-address" || { echo down; exit 1; }; exit 0 ;;
-*) echo "usage: $0 add|remove IFACE | status" >&2; exit 2 ;;
+*) echo "usage: $0 add|remove IFACE | apply | status" >&2; exit 2 ;;
 esac
 i=${2:-}
 case "$i" in ''|*[!A-Za-z0-9_.-]*) exit 2 ;; esac
@@ -44,13 +62,25 @@ stop_dhcp() { [ -s "$pidf" ] && kill "$(cat "$pidf")" 2>/dev/null; rm -f "$pidf"
 case $1 in
 add)
     stop_dhcp
+    rm -f "$state/ether-address"
     ifconfig "$i" up || { say "$i: no such interface"; exit 1; }
     printf '%s\n' "$i" > "$state/ether-interface"
-    MUOS_DHCP_ADDRESS=$state/ether-address setsid udhcpc -f -i "$i" -s "$lib/dhcp" -t 10 -T 3 -A 5 \
-        > "$state/private/ether-dhcp.log" 2>&1 9>&- &
-    echo $! > "$pidf"
-    n=0; while [ "$n" -lt 40 ] && [ ! -s "$state/ether-address" ]; do sleep 0.5; n=$((n + 1)); done
-    [ -s "$state/ether-address" ] || { say "$i: no DHCP lease yet (udhcpc keeps trying)"; exit 0; }
+    a=$(wired address) m=$(wired subnet)
+    if [ "$(wired type)" = 1 ] && [ -n "$a" ]; then
+        # The dhcp hook's "bound" with the editor's values: address, the
+        # default route and the resolver as a lease would set them.
+        case "$m" in *.*) ;; ''|*[!0-9]*) m=255.255.255.0 ;; *) m=$(cidr "$m") ;; esac
+        MUOS_DHCP_ADDRESS=$state/ether-address interface=$i ip=$a subnet=$m \
+            router=$(wired gateway) dns=$(wired dns) "$lib/dhcp" bound
+        say "$i: static address"
+    else
+        ifconfig "$i" 0.0.0.0 2>/dev/null || :
+        MUOS_DHCP_ADDRESS=$state/ether-address setsid udhcpc -f -i "$i" -s "$lib/dhcp" -t 10 -T 3 -A 5 \
+            > "$state/private/ether-dhcp.log" 2>&1 9>&- &
+        echo $! > "$pidf"
+        n=0; while [ "$n" -lt 40 ] && [ ! -s "$state/ether-address" ]; do sleep 0.5; n=$((n + 1)); done
+        [ -s "$state/ether-address" ] || { say "$i: no DHCP lease yet (udhcpc keeps trying)"; exit 0; }
+    fi
     say "$i: $(cat "$state/ether-address")"
     printf 'up\n' > "$ostate"
     if [ ! -s "$state/address" ]; then

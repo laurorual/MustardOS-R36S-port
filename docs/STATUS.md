@@ -139,7 +139,8 @@ kept after a reboot; sleep/wake). Items 5–6 (original32 field update)
 deferred by the user to the next release (it will carry the tethering
 and Fn stand-in work), done then on that release.
 Next round (M21 image m21d): the Fn stand-in (item 9) in Settings, phone
-tethering from a clean boot (item 10), the field update.
+tethering from a clean boot (item 10), Wired Network screen with the
+phone (item 11), the field update.
 
 ## Last milestone: M19 — DavOS-5.10 with Vulkan, v1.3.0 (published 2026-12-18)
 
@@ -178,9 +179,26 @@ model and adapter the port lists. Items:
 8. Issues #1–#3 as answers arrive. #3: the V30's r8188eu is wext-only
    (fix 404c775; T2 on the R35S: 8821CU still ready in 5 s); in this
    release.
-9. Menu without a Fn button (decision 87, issue #1): Settings options
-   that stand in for Fn, hold Select first, other combinations; promised
-   for this release.
+9. Menu without a Fn button (decision 87, issue #1): Settings → General
+   gets "Fn Button Substitute" (frontend 0009): Off / Hold Select / L3 /
+   R3. Done in muinput (patch 0017 on the core source, built with the
+   image's muos-core: `GOAL=muos-core-dirclean`): Select held 0.4 s alone
+   becomes BTN_MODE while held (a tap or a Select combo stays Select);
+   L3/R3 = that button is BTN_MODE. Every consumer (menu, muhotkey,
+   RetroArch, standalones) reads the virtual pad, so all see Fn. Setting
+   file config/settings/hotkey/fn_substitute, re-read every second. T2
+   (injected presses, `t2-fn-substitute.log`; the row saved from the menu;
+   held Select opened a row's help): PASS.
+11. Wired network settings (user request 2026-12-19): Connectivity gets a
+   "Wired Network" row under Wi-Fi Network (frontend 0001; value: the
+   wired IP or not connected; the ethernet glyph) that opens upstream's
+   wired editor (frontend 0022: muxnetprofile's wired_mode, until now
+   only for ethernet devices): DHCP/Static, address, subnet, gateway,
+   DNS, Save. Stored apart from Wi-Fi (config/network/wired_*); `ether`
+   honours it, `ether apply` re-applies on Save. T2: editor screens,
+   back focus, static 10.77.0.5/24 on a bridge stand-in then DHCP again,
+   apply without a wire refused, Wi-Fi untouched: PASS. Wire + static is
+   T3.
 10. Phone USB tethering (issue #2): done 2026-12-19 by T2 with the
    user's hands (POCO X7 Pro, RNDIS, phone on Wi-Fi): three fixes,
    8cb9c1f (udev ran `ether` without PATH: no udhcpc; usb0 reported

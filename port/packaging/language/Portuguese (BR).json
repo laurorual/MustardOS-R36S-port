@@ -29,7 +29,9 @@
     "This application did not come with MustardOS, so we cannot vouch for how it behaves or help when it misbehaves.\n\nPlease take any problems with it to whoever wrote it.\n\nThis is only mentioned once!": "Este aplicativo não veio com o MustardOS, então não podemos garantir como ele se comporta nem ajudar quando ele apresentar problemas.\n\nLeve qualquer problema a quem o criou.\n\nEste aviso aparece só uma vez!"
   },
   "muxconnect": {
-    "Turns the Wi-Fi radio on or off.\n\nOff saves battery and keeps the adapter idle until turned back on. Unavailable while no Wi-Fi adapter is plugged in.": "Liga ou desliga o rádio Wi-Fi.\n\nDesligado economiza bateria e deixa o adaptador inativo até ser ligado de novo. Indisponível enquanto nenhum adaptador Wi-Fi estiver conectado."
+    "Turns the Wi-Fi radio on or off.\n\nOff saves battery and keeps the adapter idle until turned back on. Unavailable while no Wi-Fi adapter is plugged in.": "Liga ou desliga o rádio Wi-Fi.\n\nDesligado economiza bateria e deixa o adaptador inativo até ser ligado de novo. Indisponível enquanto nenhum adaptador Wi-Fi estiver conectado.",
+    "Wired Network": "Rede cabeada",
+    "Settings for a USB Ethernet adapter or a phone's USB tethering on the USB port: DHCP or a static address.\n\nThe menu uses the wired connection while Wi-Fi is not connected.": "Configurações de um adaptador Ethernet USB ou do tethering USB de um celular na porta USB: DHCP ou endereço fixo.\n\nO menu usa a conexão cabeada enquanto o Wi-Fi não estiver conectado."
   },
   "muxcustom": {
     "Power Off Effect": "Efeito ao desligar"
@@ -243,5 +245,10 @@
     "Off": "Desligado",
     "Red, Blinking": "Vermelho piscando",
     "As Before": "Como antes"
+  },
+  "muxtweakgen": {
+    "Fn Button Substitute": "Substituto do botão Fn",
+    "Hold Select": "Segurar Select",
+    "For consoles without a Fn (Menu) button. Hold Select: Select held alone for a moment acts as Fn while held; a short press is still Select. L3 or R3: that stick press acts as Fn (and is no longer L3/R3).": "Para consoles sem o botão Fn (Menu). Segurar Select: o Select segurado sozinho por um instante funciona como Fn enquanto estiver pressionado; um toque curto continua sendo Select. L3 ou R3: apertar esse analógico funciona como Fn (e deixa de ser L3/R3)."
   }
 }

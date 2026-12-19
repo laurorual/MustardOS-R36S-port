@@ -5272,14 +5272,14 @@
    "path": "/opt/muos/frontend/lib/libmuxcom.so",
    "type": "file",
    "mode": "755",
-   "sha256": "d11268339e208fef6faf0cf0f6cc1011db08fd404e64dde4501b99e07fecc521",
+   "sha256": "28ab4244b0d16c65dbaf9dbd5e4cd223d6d1bfc865a410cce6aa7eb57b409dfc",
    "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/lib/libmuxcom.so"
   },
   {
    "path": "/opt/muos/frontend/lib/libmuxmod.so",
    "type": "file",
    "mode": "755",
-   "sha256": "885a2608cdd45e63151cbe7c0cb78abee1429a26506a19ca0a96e23ce8fc27b7",
+   "sha256": "2d6d67066c7efb14bcdf27d148a3999b0de9a098c2ccb0c2b0ea0ea09ea1063b",
    "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/lib/libmuxmod.so"
   },
   {
@@ -5321,7 +5321,7 @@
    "path": "/opt/muos/frontend/muxfrontend",
    "type": "file",
    "mode": "755",
-   "sha256": "dd1f4b5aa59372f25cfd7aa20462b0cd97bd9c44f209cf1b17c02300a6ed3f5c",
+   "sha256": "661578728b9e4c197bea07ec54f60fe1013fcc6eb9dbd82318028713b4c54332",
    "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/muxfrontend"
   },
   {

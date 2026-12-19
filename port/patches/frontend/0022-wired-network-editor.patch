@@ -1,0 +1,236 @@
+From: muOS R35S port
+Subject: [PATCH] 0022-wired-network-editor
+
+SPDX-License-Identifier: GPL-3.0
+---
+--- a/frontend/module/muxnetprofile.c
++++ b/frontend/module/muxnetprofile.c
+@@ -13,6 +13,28 @@
+ static const char *net_d_args[] = {OPT_PATH NET_SCRIPT, "disconnect", NULL};
+ static const char *net_r_args[] = {OPT_PATH NET_SCRIPT, "restart", NULL};
+ 
++/* R35S port (M21): Connectivity → Wired Network opens this screen in
++   upstream's wired mode on a Wi-Fi device (profile_name "__wired__"; the
++   Wi-Fi paths always write a real name or ""). Its settings live apart
++   from the Wi-Fi ones (network/wired_*: a Wi-Fi profile saved later must
++   not change them), and Save re-applies them through the port's ether
++   script (a USB Ethernet adapter or a phone's USB tethering) instead of
++   restarting Wi-Fi. Back returns to the Wired Network row. */
++static int port_wired = 0;
++#define NET_KEY(KEY) (port_wired ? CONF_CONFIG_PATH "network/wired_" KEY : CONF_CONFIG_PATH "network/" KEY)
++static const char *ether_apply_args[] = {"/usr/libexec/muos-network/ether", "apply", NULL};
++
++static int port_wired_requested(void) {
++    char *name = read_line_char_from(CONF_CONFIG_PATH "network/profile_name", 1);
++    const int wired = name && strcmp(name, "__wired__") == 0;
++    free(name);
++    return wired;
++}
++
++static const char *back_target(void) {
++    return port_wired ? "wired" : "net_profile";
++}
++
+ #define PASS_ENCODE "********"
+ 
+ #define CONNECT_SETTLE_TICKS 120
+@@ -127,12 +149,21 @@
+ }
+ 
+ static int read_ip(char *buf) {
++    /* R35S port: the wired editor shows the wired address (the ether
++       script's), not the menu interface's (Wi-Fi while it is connected) */
++    if (port_wired) {
++        char *address = read_line_char_from(NET_STATUS_DIR "/ether-address", 1);
++        const int found = address && *address;
++        snprintf(buf, IP_OCTET, "%s", found ? address : "");
++        free(address);
++        return found;
++    }
+     return get_network_ipv4_address(buf, IP_OCTET);
+ }
+ 
+ static int live_network_connected(void) {
+     char ssid[MAX_BUFFER_SIZE];
+-    if (read_connected_ssid(ssid)) return 1;
++    if (!port_wired && read_connected_ssid(ssid)) return 1;
+ 
+     char ip[IP_OCTET];
+     return read_ip(ip) && *ip && strcasecmp(ip, "0.0.0.0") != 0;
+@@ -328,7 +359,7 @@
+ 
+     lv_label_set_text(ui_lbl_connect_network, wired_mode ? lang.generic.save : lang.muxnetprofile.connect);
+     nav_scan_hide(wired_mode);
+-    update_network_status(ui_sta_network, &theme, 2);
++    if (!port_wired) update_network_status(ui_sta_network, &theme, 2);
+ }
+ 
+ static void can_scan_check(const int forced_disconnect) {
+@@ -339,11 +370,11 @@
+         char ip[IP_OCTET];
+         if (read_ip(ip) && *ip && strcasecmp(ip, "0.0.0.0") != 0) {
+             set_active_connection_value(1);
+-            update_network_status(ui_sta_network, &theme, 1);
++            if (!port_wired) update_network_status(ui_sta_network, &theme, 1);
+         } else {
+             set_connect_value(lang.generic.not_connected);
+             set_status_value(lang.generic.not_connected);
+-            update_network_status(ui_sta_network, &theme, 2);
++            if (!port_wired) update_network_status(ui_sta_network, &theme, 2);
+         }
+         return;
+     }
+@@ -385,13 +416,14 @@
+             connecting_phase = 0;
+             viewing_active_profile = 1;
+             set_active_connection_value(1);
+-            update_network_status(ui_sta_network, &theme, 1);
++            /* R35S port: the status bar keeps showing the menu's interface */
++            if (!port_wired) update_network_status(ui_sta_network, &theme, 1);
+             return 1;
+         }
+ 
+         set_connect_value(connecting_phase ? lang.muxnetprofile.status.waiting_ip : lang.generic.not_connected);
+         set_status_value(connecting_phase ? lang.muxnetprofile.status.internet_checking : lang.generic.not_connected);
+-        update_network_status(ui_sta_network, &theme, connecting_phase ? 0 : 2);
++        if (!port_wired) update_network_status(ui_sta_network, &theme, connecting_phase ? 0 : 2);
+         return 0;
+     }
+ 
+@@ -522,12 +554,12 @@
+     char *profile_name_raw = read_line_char_from(CONF_CONFIG_PATH "network/profile_name", 1);
+ 
+     if (wired_mode) {
+-        const int is_static = read_line_int_from(CONF_CONFIG_PATH "network/type", 1) != 0;
++        const int is_static = read_line_int_from(NET_KEY("type"), 1) != 0;
+ 
+-        char *address = read_line_char_from(CONF_CONFIG_PATH "network/address", 1);
+-        char *subnet = read_line_char_from(CONF_CONFIG_PATH "network/subnet", 1);
+-        char *gateway = read_line_char_from(CONF_CONFIG_PATH "network/gateway", 1);
+-        char *dns = read_line_char_from(CONF_CONFIG_PATH "network/dns", 1);
++        char *address = read_line_char_from(NET_KEY("address"), 1);
++        char *subnet = read_line_char_from(NET_KEY("subnet"), 1);
++        char *gateway = read_line_char_from(NET_KEY("gateway"), 1);
++        char *dns = read_line_char_from(NET_KEY("dns"), 1);
+ 
+         snprintf(current_profile, sizeof(current_profile), "%s", "__wired__");
+         viewing_existing_profile = 1;
+@@ -639,7 +671,7 @@
+     escape_wpa_string(ssid ? ssid : "", esc_ssid);
+     snprintf(pass_buf, sizeof(pass_buf), "%s", pending_password);
+ 
+-    if (!write_text_to_file_atomic(CONF_CONFIG_PATH "network/type", INT, idx_type)) save_failed++;
++    if (!write_text_to_file_atomic(NET_KEY("type"), INT, idx_type)) save_failed++;
+     if (!wired_mode) {
+         if (!write_text_to_file_atomic(CONF_CONFIG_PATH "network/ssid", CHAR, ssid ? ssid : "")) save_failed++;
+         if (!write_text_to_file_atomic(CONF_CONFIG_PATH "network/ssid_wpa", CHAR, esc_ssid)) save_failed++;
+@@ -648,23 +680,23 @@
+ 
+     if (idx_type) {
+         if (!write_text_to_file_atomic(
+-                CONF_CONFIG_PATH "network/address", CHAR, lv_label_get_text(ui_val_address_network)
++                NET_KEY("address"), CHAR, lv_label_get_text(ui_val_address_network)
+             ))
+             save_failed++;
+         if (!write_text_to_file_atomic(
+-                CONF_CONFIG_PATH "network/subnet", CHAR, lv_label_get_text(ui_val_subnet_network)
++                NET_KEY("subnet"), CHAR, lv_label_get_text(ui_val_subnet_network)
+             ))
+             save_failed++;
+         if (!write_text_to_file_atomic(
+-                CONF_CONFIG_PATH "network/gateway", CHAR, lv_label_get_text(ui_val_gateway_network)
++                NET_KEY("gateway"), CHAR, lv_label_get_text(ui_val_gateway_network)
+             ))
+             save_failed++;
+-        if (!write_text_to_file_atomic(CONF_CONFIG_PATH "network/dns", CHAR, lv_label_get_text(ui_val_dns_network)))
++        if (!write_text_to_file_atomic(NET_KEY("dns"), CHAR, lv_label_get_text(ui_val_dns_network)))
+             save_failed++;
+     } else {
+-        if (!write_text_to_file_atomic(CONF_CONFIG_PATH "network/address", CHAR, "")) save_failed++;
+-        if (!write_text_to_file_atomic(CONF_CONFIG_PATH "network/subnet", CHAR, "")) save_failed++;
+-        if (!write_text_to_file_atomic(CONF_CONFIG_PATH "network/gateway", CHAR, "")) save_failed++;
++        if (!write_text_to_file_atomic(NET_KEY("address"), CHAR, "")) save_failed++;
++        if (!write_text_to_file_atomic(NET_KEY("subnet"), CHAR, "")) save_failed++;
++        if (!write_text_to_file_atomic(NET_KEY("gateway"), CHAR, "")) save_failed++;
+     }
+ 
+     refresh_config = 1;
+@@ -908,7 +940,8 @@
+         connect_settle_ticks = 0;
+         set_connect_value(lang.muxnetprofile.status.waiting_ip);
+         set_status_value(lang.muxnetprofile.status.internet_checking);
+-        run_exec(net_r_args, A_SIZE(net_r_args), 1, 0, NULL, net_connect_check);
++        if (port_wired) run_exec(ether_apply_args, A_SIZE(ether_apply_args), 1, 0, NULL, net_connect_check);
++        else run_exec(net_r_args, A_SIZE(net_r_args), 1, 0, NULL, net_connect_check);
+         return;
+     }
+ 
+@@ -1061,7 +1094,7 @@
+     }
+ 
+     play_sound(snd_back);
+-    write_text_to_file(MUOS_PDI_LOAD, "w", CHAR, "net_profile");
++    write_text_to_file(MUOS_PDI_LOAD, "w", CHAR, back_target());
+ 
+     mux_input_stop();
+ }
+@@ -1276,7 +1309,7 @@
+         if (opt == mux_confirm_yep) {
+             do_forget_profile();
+ 
+-            write_text_to_file(MUOS_PDI_LOAD, "w", CHAR, "net_profile");
++            write_text_to_file(MUOS_PDI_LOAD, "w", CHAR, back_target());
+ 
+             mux_input_stop();
+         }
+@@ -1292,7 +1325,10 @@
+             int saved;
+             if (wired_mode) {
+                 saved = wired_config_valid() && save_network_config();
+-                if (saved) run_exec(net_r_args, A_SIZE(net_r_args), 1, 0, NULL, NULL);
++                if (saved) {
++                    if (port_wired) run_exec(ether_apply_args, A_SIZE(ether_apply_args), 1, 0, NULL, NULL);
++                    else run_exec(net_r_args, A_SIZE(net_r_args), 1, 0, NULL, NULL);
++                }
+             } else {
+                 const int profile_saved = save_profile_ini();
+                 saved = profile_saved && (!viewing_active_profile || save_network_config());
+@@ -1306,7 +1342,7 @@
+             network_saved = 1;
+         }
+ 
+-        write_text_to_file(MUOS_PDI_LOAD, "w", CHAR, "net_profile");
++        write_text_to_file(MUOS_PDI_LOAD, "w", CHAR, back_target());
+ 
+         mux_input_stop();
+ 
+@@ -1610,7 +1646,7 @@
+         lv_obj_add_flag(ui_lbl_nav_y_glyph, MU_OBJ_FLAG_HIDE_FLOAT);
+     }
+ 
+-    toggle_static_panels(!config.network.type);
++    toggle_static_panels(!(port_wired ? read_line_int_from(NET_KEY("type"), 1) : config.network.type));
+ 
+ #define NETWORK(NAME, UDATA) lv_obj_set_user_data(ui_lbl_##NAME##_network, UDATA);
+     NETWORK_ELEMENTS
+@@ -1655,7 +1691,8 @@
+     last_status[0] = '\0';
+ 
+     init_module(__func__);
+-    wired_mode = strcasecmp(device.network.type, "ethernet") == 0;
++    port_wired = strcasecmp(device.network.type, "ethernet") != 0 && port_wired_requested();
++    wired_mode = strcasecmp(device.network.type, "ethernet") == 0 || port_wired;
+     init_theme(1, 0);
+ 
+     init_ui_common_screen(&theme, &device, &lang, wired_mode ? lang.muxnetwork.wired : lang.muxnetprofile.title);
+--- a/frontend/module/muxfrontend.c
++++ b/frontend/module/muxfrontend.c
+@@ -610,6 +610,8 @@
+     {"soundfont", "tweakgen", "muxsoundfont", muxsoundfont_main, NULL},
+     {"net_profile", "connect", "muxnetwork", muxnetwork_main, NULL},
+     {"network", "net_profile", "muxnetprofile", muxnetprofile_main, NULL},
++    /* R35S port (M21): Connectivity → Wired Network, muxnetprofile's wired mode */
++    {"net_wired", "connect", "muxnetprofile", muxnetprofile_main, NULL},
+     {"netadv", "connect", "muxnetadv", muxnetadv_main, NULL},
+     {"net_proxy", "connect", "muxnetproxy", muxnetproxy_main, NULL},
+     {"link", "connect", "muxlink", muxlink_main, NULL},
