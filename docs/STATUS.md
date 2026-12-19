@@ -150,6 +150,14 @@ required, the right toast, fields prefilled from the lease, the type
 alone counts as a change; Save row without the IP the user took for
 its name), retest on m21g OK (2026-12-19, also the Save row). Items 9–10 (field update on original32): on the v1.3.1 release. Battery note: the phone charges from the
 console over OTG (~0.9 A at boot, 24 → 9 % in ~12 min).
+Release v1.3.1 (2026-12-19): public image built from the m21g tree
+(edeb35a; 52/52 public checks; p2 vs m21g: identity, release name,
+shadow, factory_reset, build only), notes `build/release/v1.3.1-notes.md`,
+pt-BR `docs/releases/v1.3.1.pt-BR.md`, `build/release/publish-v1.3.1.sh`
+(the user runs it after the T3). Release T3 (sent on Telegram, 9 items):
+first boot, Wi-Fi and row order, Power Saving row, Fn stand-in, online
+update check, NES/PSP, sleep, tethering at power-on, shutdown. Then the
+field update on original32 (round 22 items 5–6).
 Round 23 (M21, now on m21g; the phone over the OTG adapter, the Wi-Fi
 dongle elsewhere or unplugged):
 1. Configurações → Geral → Substituto do botão Fn = Segurar Select. In a
