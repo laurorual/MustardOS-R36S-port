@@ -50,6 +50,7 @@ Tested on the port's own devices:
 | Games | About 30 libretro cores (NES to PlayStation, arcade, DOS, ScummVM) and standalone emulators for PSP, NDS, N64, Dreamcast and Saturn; PortMaster; Scrappy (artwork scraper); PICO-8 (Picante8, or your own official PICO-8) |
 | Storage | Card in slot 1 (system and games); a second card in slot 2 for games |
 | Wi-Fi | USB adapters with **Realtek RTL8821CU**, **RTL8822BU** or **RTL8812AU** (most R36S have no internal Wi-Fi) |
+| Wired | An Android phone's USB tethering on the USB-C port (Connectivity → Wired Network: DHCP or static) |
 | Bluetooth | Through the RTL8821CU adapter: headsets, speakers, controllers |
 
 Experimental (not tested, feedback welcome):
@@ -60,7 +61,8 @@ Experimental (not tested, feedback welcome):
 - **Other USB Wi-Fi chips:** Realtek RTL8188EU/FTV, RTL8192CU, RTL8723BU,
   RTL8821AU, RTL8192SU (4.4 kernel only), RTL8723AU, RTL8187; MediaTek MT7601U;
   Ralink RT5370 and RT73 families; Atheros AR9271 (5.10 kernel only). Bluetooth of other Realtek adapters.
-- USB Function (MTP, ADB) and Direct Link.
+- USB Ethernet adapters (Connectivity → Wired Network), USB Function
+  (MTP, ADB) and Direct Link.
 
 > **USB-C (OTG) port caution:** this port always puts out 5 V (the
 > hardware gives software no switch for it). With USB Function (MTP, ADB)

@@ -8,8 +8,9 @@ MustardOS team.
 
 - Tested: the R35S/R36S **Panel 0**, one clone (R36S-V12 2023-08-18
   Variant 1 Panel 3 A, on the 4.4 kernel only) and the Realtek
-  **RTL8821CU**, **RTL8822BU** and **RTL8812AU** Wi-Fi adapters. The
-  other models and Wi-Fi chips in the README are experimental.
+  **RTL8821CU**, **RTL8822BU** and **RTL8812AU** Wi-Fi adapters, and an
+  Android phone's USB tethering. The other models and Wi-Fi chips in the
+  README are experimental.
 - **The 5.10 kernel (the default since v1.3.0)** was tested on the
   R35S only. On a clone or another model, if something stops working
   (the volume keys of the 13 clone models are the least tested), run
@@ -45,7 +46,9 @@ MustardOS team.
 - The single USB-C (OTG) port gives little power: a USB hub or a keyboard
   with lights may not work, and can leave the port dead until a power-off
   (a restart is not enough). One device at a time: Wi-Fi adapter, USB
-  drive, USB-C headphones or a USB Ethernet adapter. With USB Function
+  drive, USB-C headphones, a USB Ethernet adapter or a phone (USB
+  tethering). A tethered phone charges from the console's battery (about
+  0.5–0.9 A): the battery runs down much faster. With USB Function
   (MTP or ADB) on, the port works as a device for a PC: the Wi-Fi
   adapter does not work there until USB Function is Disabled again. The
   port's 5 V output stays on in that mode too (its ID pin is wired to
@@ -121,7 +124,8 @@ MustardOS team.
   the copy ends. Copy big games on a PC, or don't play during a copy.
 - Menus not yet tested on this port: Direct Link (cable only: two
   USB-Ethernet adapters; never connect two R36S USB-C ports directly),
-  Proxy Settings, static IP addresses.
+  Proxy Settings, a static IP address on Wi-Fi (Wired Network's was
+  tested).
 - **Web Dashboard:** `http://muos.local` needs a computer or phone that
   resolves `.local` names (mDNS: Linux, macOS, recent Windows; most
   Android browsers do not). Otherwise open `http://` plus the console's

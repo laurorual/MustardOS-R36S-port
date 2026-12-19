@@ -51,6 +51,7 @@ Testado nos aparelhos do próprio port:
 | Jogos | Cerca de 30 cores libretro (do NES ao PlayStation, arcade, DOS, ScummVM) e emuladores standalone para PSP, NDS, N64, Dreamcast e Saturn; PortMaster; Scrappy (busca de capas); PICO-8 (Picante8, ou o seu PICO-8 oficial) |
 | Armazenamento | Cartão no slot 1 (sistema e jogos); um segundo cartão no slot 2 para jogos |
 | Wi-Fi | Adaptadores USB com **Realtek RTL8821CU**, **RTL8822BU** ou **RTL8812AU** (a maioria dos R36S não tem Wi-Fi interno) |
+| Cabo | Tethering USB de um celular Android na porta USB-C (Conectividade → Rede cabeada: DHCP ou estático) |
 | Bluetooth | Pelo adaptador RTL8821CU: fones, caixas de som, controles |
 
 Experimental (não testado, retorno bem-vindo):
@@ -62,7 +63,8 @@ Experimental (não testado, retorno bem-vindo):
   RTL8723BU, RTL8821AU, RTL8192SU (só no kernel 4.4), RTL8723AU, RTL8187; MediaTek
   MT7601U; famílias Ralink RT5370 e RT73; Atheros AR9271 (só no kernel
   5.10). Bluetooth de outros adaptadores Realtek.
-- Função USB (MTP, ADB) e Direct Link.
+- Adaptadores USB Ethernet (Conectividade → Rede cabeada), Função USB
+  (MTP, ADB) e Direct Link.
 
 > **Cuidado com a porta USB-C (OTG):** ela sempre fornece 5 V (o hardware
 > não deixa o software desligar). Com a Função USB (MTP, ADB) ligada a um

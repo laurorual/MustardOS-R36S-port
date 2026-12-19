@@ -3,6 +3,40 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
+## v1.3.1
+
+Menu access without an Fn button, wired network settings and phone USB
+tethering, and Wi-Fi fixes from user reports.
+
+- **Fn Button Substitute** (Configuration → General) for consoles without an
+  Fn/Menu button (such as the R36H): Hold Select (Select held about half
+  a second on its own acts as Fn; a quick tap and Select combinations
+  stay Select), L3 or R3. Works in the menu and in games (issue #1).
+- **Phone USB tethering:** an Android phone on the USB-C port with USB
+  tethering on now gets an address and the menu uses it while Wi-Fi is
+  not connected: status icon, theme downloads, Device Details. Also when
+  the phone is already plugged in at power-on (issue #2). The phone
+  charges from the console's battery meanwhile.
+- **Connectivity → Wired Network:** the address of a USB Ethernet
+  adapter or a phone's tethering, and its settings: DHCP or a static
+  address (the fields start from the current one).
+- **Wi-Fi Power Saving** (Connectivity → Network Settings): on by default;
+  off by default for RTL8821CU adapters that show up as 0bda:c811, which
+  dropped off USB after a minute with it on (issue #4, found and fixed
+  by BrunoNRS). Such an adapter is also reset after a warm restart.
+- **R36S-V30 built-in Wi-Fi** on the 5.10 kernel: its driver only speaks
+  the older wireless interface, which the network service now accepts
+  (issue #3).
+- **Wi-Fi recovery:** a connection whose sending side hangs (seen on a
+  long upload) is now detected by asking the router, and the adapter is
+  reset within about a minute instead of staying stuck.
+- More USB Wi-Fi on the 5.10 kernel: RTL8821AU and RTL8723BU drivers,
+  Atheros AR9271/AR7010 firmware (untested).
+- Connectivity lists Bluetooth right below Wi-Fi Network; Wired Network
+  and Bluetooth are dimmed while there is nothing to set up.
+- The first start of a new card keeps the clock (it went back to
+  1 January 2026).
+
 ## v1.3.0
 
 A new kernel with Vulkan, faster PSP, and fixes for Wi-Fi chips and
