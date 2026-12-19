@@ -22,8 +22,9 @@ Current milestone: **M21 (P2)**: 5.10 requalification.
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m19f** (p2
-  `bc762da9…`, written 2026-12-18; m19e in `MUOS/trial/p2-previous.img`): main = 5.10 `Image-81ec4dd51147`,
+  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21b** (p2
+  `35adc62d…`, written 2026-12-18 from the trial root; the old p2, m21a +
+  the hand-installed Bluetooth fix, in `MUOS/trial/p2-previous.img`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
   and the M24 Panfrost trial (`Image-dc67460efdac`,
   `panel0-00d29e54b11f.dtb`); previous = 4.4 `Image-c00fe5926868`.
@@ -34,7 +35,7 @@ Current milestone: **M21 (P2)**: 5.10 requalification.
   `50-t2-headphone.sh`, `52-pf-mesa.sh` (acts on `-pf` kernels only),
   `zz-trial-guard.sh` (`51-t3-psp-vk.sh.off`); `MUOS/kernel`: `glmark2/`,
   `mesa/` (Mesa 24.0.9 + libmali.so.1 shim), `lib/modules/5.10.252-DavOS-pf`;
-  `MUOS/trial`: empty since the m19f reflash (the p2 images are in `build/m3a`); PortMaster
+  `MUOS/trial`: `p2-previous.img` (above); PortMaster
   and Hoopervania (32-bit GLES, `ROMS/Ports`) installed; `MUOS/t2`:
   `gow.ppst` (God of War state for `T2_PSP_STATE`), `panvk.env`. ROMs for
   T2: NES, GBA ROWE, MD Sonic 2, SNES DKC, PSX CTR, N64 SM64, DC Power
@@ -54,13 +55,14 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m19e.img.zst` (raw `cc609468…`, p2 `1999e7cb…`; `build/m3a/test128-m19e.p2.img`) | m19d + the 5.10 cut-off guard (muos-lowbattery below 3300 mV, empty splash at a kernel cut-off), the power key found by name (frontend 0019) | **recovery since 2026-12-18**, on the R35S (trial-root T2 2026-12-17, 5.10: NES 60 fps, PSP, Flycast, Hoopervania, sleep 2/2; write-p2 verified, sleep 1/1 on p2); discharge T3 OK |
-| `dist/firmware/test128-m19d.img.zst` (raw `b1f29528…`, p2 `025f313c…`; `build/m3a/test128-m19d.p2.img`) | m19c + round 19 fixes: PSP quick quit, no states on quit (decision 85), Cave Story entry once per card, cores and emulators in gzip squashfs packs (decision 86: p2 336 MB free) | recovery 2026-12-17 until m19e (trial-root T2: NES, PSP quit 0.9 s, Hoopervania, Flycast, sleep 2/2; on p2: 4.4 NES and PSP); round 20 items 1–4 OK |
+| `dist/firmware/test128-m21b.img.zst` (raw `610583c4…`, p2 `35adc62d…`; `build/m3a/test128-m21b.p2.img`) | M21: m19f + Wi-Fi liveness asks the gateway, 8821au/8723bu and AR9271/AR7010 firmware, the Bluetooth store waits for p3 (root ro) | on the R35S since 2026-12-18 (trial-root T2: NES, PSP 15.0, sleep 2/2, modules, liveness rxmoving); round 22 T3 pending |
+| `dist/firmware/test128-m19f.img.zst` (raw `dc101708…`, p2 `bc762da9…`; `build/m3a/test128-m19f.p2.img`) | m19e + issues #2/#3 Wi-Fi fixes (= v1.3.0's tree) | **recovery since 2026-12-18** (round 21: the public v1.3.0 from the same tree passed all 10 T3 items) |
+| `dist/firmware/test128-m19e.img.zst` (raw `cc609468…`, p2 `1999e7cb…`; `build/m3a/test128-m19e.p2.img`) | m19d + the 5.10 cut-off guard, the power key found by name (frontend 0019) | recovery 2026-12-17 until m19f |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
-| v1.0.0-rc2 … v1.2.1 public | on GitHub (v1.2.1 = latest, 2026-12-02, 8 assets checked); local files and source zips deleted | T3 ok |
+| v1.0.0-rc2 … v1.3.0 public | on GitHub (v1.3.0 = latest, 2026-12-18); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 4/5 (M2, m19c, m19d, m19e; m22k, m19b and the local v1.2.1 image retired 2026-12-17). `build/release`: notes
-and publish script of v1.2.1 (template; Portuguese notes in
+`storage-retention.json`: 4/5 (M2, m19e, m19f, m21b; m21a retired 2026-12-18). `build/release`: notes
+and publish scripts of v1.2.1 and v1.3.0 (templates; Portuguese notes in
 `docs/releases/`).
 
 ## Open problems
@@ -104,9 +106,10 @@ and publish script of v1.2.1 (template; Portuguese notes in
   20–30 ms, O_DIRECT reads ≤ 40 ms in all); not the multi-second stalls
   seen on exFAT, which test128 can't show. Default kept (upstream's);
   re-measure on an exFAT card if users report it.
-- **First-boot clock:** the public card's first boot ran at 2026-01-01
-  until NTP stepped it 335 days at 22:30 (RTC written then); check
-  whether muxinstall's date screen sets the RTC from its default.
+- **First-boot clock: fixed in M21 (frontend 0020, in the image from
+  m21c).** Upstream's Timezone screen sets 2026-01-01 and writes the RTC
+  on a factory-reset boot; the port keeps a clock already past
+  2026-12-01 (the RK817 RTC holds time while off). T3: a first boot.
 - One unexplained clean reboot during the m22g trial-root T2 (at a God
   of War quit; not repeated).
 
