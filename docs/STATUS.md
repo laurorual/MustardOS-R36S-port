@@ -14,9 +14,10 @@ Phase 5 (own-card firmware). M1–M22 done; **v1.3.0 published**
 2026-12-18 (5.10 kernel with Vulkan as default, 4.4 switchable; Wi-Fi
 fixes for issues #2/#3; round 21 T3 10/10 on the public card; local
 release files deleted, on GitHub).
-**m19f is the recovery image** since 2026-12-18 (round 21: the public
-v1.3.0 from the same tree passed T3; m19d retired).
-Current milestone: **M21 (P2)**: 5.10 requalification.
+**m21g is the recovery image** since 2026-12-19 (round 23 passed).
+Current milestone: **M21 (P2)**: 5.10 requalification; its release
+v1.3.1 (Fn stand-in, wired network settings, phone tethering, Wi-Fi
+power save, issues #1–#4) in preparation.
 
 ## Device and bench
 
