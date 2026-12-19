@@ -130,7 +130,7 @@ and publish script of v1.2.1 (template; Portuguese notes in
 ## T3 queue
 
 Rounds 16–21 (M19, v1.3.0): done (milestones.md M19). M21 (round 22,
-on m21b when built): Archer T4U (RTL8812AU) on 5.10 incl. Wi-Fi off/on;
+on m21b): Archer T4U (RTL8812AU) on 5.10 incl. Wi-Fi off/on;
 a Bluetooth controller paired, still paired after a reboot (the store
 fix); item 6 (original32 field update to v1.3.0).
 
@@ -211,3 +211,10 @@ Progress (logs: `build/logs/m21`):
   written to p2 2026-12-18 (previous p2 `c5d1a00f…` = m19f in
   MUOS/trial/p2-previous.img). The S75bluetooth fix is on the device by
   hand; m21b will carry it.
+- Image **test128-m21b** (`19599a8`, p2 `35adc62d…`; m21a + the
+  Bluetooth store fix): trial-root T2 (NES, PSP 15.0, sleep 2/2, modules,
+  root ro, Bluetooth ready with the store on p3; liveness rxmoving PASS
+  after the trial guard fell back once: its single 6-min check hit the
+  test's rebind, now it retries 120 s); written to p2 2026-12-18, first
+  boot "root: ro". m21a retired (m21b supersedes it). Round 22 runs on
+  m21b.
