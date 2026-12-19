@@ -527,7 +527,18 @@ rebuilt it), `libmuxcom.so` too once a patch touches
 its structs), and the upstream tool `musftpjail` (M4g). Pin a new
 build in `firmware-inputs.json` (sha256 + origin) and run
 `firmware-inputs.py store port/packaging/firmware-inputs.json
-build/m3a/inputs` before `build-image.sh build`.
+build/m3a/inputs` before `build-image.sh build`. `mkpatch` takes the
+file name with `.patch`. A full rebuild relinks libmuxcom.so with a
+different hash for the same code (object order): pin the build that
+matches the committed patches.
+
+**muinput (M21):** the input daemon is Buildroot's `muos-core`, built
+from `build/phase4/core/source` that `prepare-phase4-core.py` patches
+(port/patches/0002, 0004, 0016, 0017). After a patch change:
+`GOAL=muos-core-dirclean build-image.sh build`. Quick test:
+cross-build `frontend/input` in the rootfs container with
+`/m3a/output/host/bin/aarch64-linux-gcc`, bind-mount it over
+`/opt/muos/frontend/muinput` and restart it.
 
 **Release frontend (M6):** the image ships the `TEST_IMAGE=0` build:
 `build-frontend-libs.sh release` (libraries + muxfrontend, muhotkey,
