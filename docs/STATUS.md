@@ -154,7 +154,13 @@ Release v1.3.1 (2026-12-19): public image built from the m21g tree
 (edeb35a; 52/52 public checks; p2 vs m21g: identity, release name,
 shadow, factory_reset, build only), notes `build/release/v1.3.1-notes.md`,
 pt-BR `docs/releases/v1.3.1.pt-BR.md`, `build/release/publish-v1.3.1.sh`
-(the user runs it after the T3). Release T3 (sent on Telegram, 9 items):
+(the user runs it after the T3). First release T3 failed at item 1: the
+first boot's Install looped (p3 busy: S76 Bluetooth mounted its store on
+p3 during S89's apply when a Bluetooth adapter was present). Fixed in
+a36cb4b (S75bluetooth waits for S91's ready file); T2 on the first-boot
+image test128-m21h-firstboot with the c820 dongle: pre PASS, install
+exfat PASS, Bluetooth ready after. Public image rebuilt from that tree.
+Release T3 (sent on Telegram, 9 items):
 first boot, Wi-Fi and row order, Power Saving row, Fn stand-in, online
 update check, NES/PSP, sleep, tethering at power-on, shutdown. Then the
 field update on original32 (round 22 items 5–6). test128's test data

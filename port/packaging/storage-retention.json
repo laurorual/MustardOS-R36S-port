@@ -29,19 +29,6 @@
         "dist/firmware/test128-m21g.manifest"
       ]
     },
-    "MustardOS-R36S-port-v1.3.1": {
-      "reason": "v1.3.1 public release (= m21g tree + public settings)",
-      "files": [
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.img.xz",
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.img.xz.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.img.zst",
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.img.zst.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.manifest",
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.p2.img.gz",
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.p2.img.sha256",
-        "build/m3a/MustardOS-R36S-port-v1.3.1.p2.img"
-      ]
-    },
     "test128-m21h-firstboot": {
       "reason": "temporary: first-boot developer image to verify the v1.3.1 install-loop fix (S75bluetooth waits for S91); retire after the public v1.3.1 rebuild passes",
       "files": [
