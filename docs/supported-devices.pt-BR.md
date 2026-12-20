@@ -91,7 +91,8 @@ A maioria dos R36S não tem Wi-Fi interno: use um adaptador USB na porta USB-C. 
 | Segundo cartão (slot 2) para jogos | ✅ Testado |  |
 | Tethering USB de celular Android (porta USB-C) | ✅ Testado | Conectividade → Rede cabeada: DHCP ou estático. |
 | Adaptadores Ethernet USB | ⚪ Não testado |  |
-| Função USB (MTP, ADB) e Direct Link | ⚪ Não testado | Com um PC: tire antes o carregador da porta DC. |
+| Função USB (MTP, ADB) com um PC | ✅ Testado | Estável no kernel 4.4; ainda não testada no 5.10. Tire antes o carregador da porta DC. |
+| Direct Link (dois adaptadores Ethernet USB) | ⚪ Não testado | Nunca ligue a USB-C de dois consoles diretamente. |
 
 ## Testou outro modelo ou adaptador?
 

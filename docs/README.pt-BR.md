@@ -63,8 +63,8 @@ Experimental (não testado, retorno bem-vindo):
   RTL8723BU, RTL8821AU, RTL8192SU (só no kernel 4.4), RTL8723AU, RTL8187; MediaTek
   MT7601U; famílias Ralink RT5370 e RT73; Atheros AR9271 (só no kernel
   5.10). Bluetooth de outros adaptadores Realtek.
-- Adaptadores USB Ethernet (Conectividade → Rede cabeada), Função USB
-  (MTP, ADB) e Direct Link.
+- Adaptadores USB Ethernet (Conectividade → Rede cabeada) e Direct Link;
+  Função USB (MTP, ADB) no kernel 5.10 (estável no 4.4).
 
 > **Cuidado com a porta USB-C (OTG):** ela sempre fornece 5 V (o hardware
 > não deixa o software desligar). Com a Função USB (MTP, ADB) ligada a um

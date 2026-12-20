@@ -66,6 +66,7 @@
     {"en": "Second card (slot 2) for games", "pt": "Segundo cartão (slot 2) para jogos", "status": "tested", "note_en": "", "note_pt": ""},
     {"en": "Android phone's USB tethering (USB-C port)", "pt": "Tethering USB de celular Android (porta USB-C)", "status": "tested", "note_en": "Connectivity → Wired Network: DHCP or static.", "note_pt": "Conectividade → Rede cabeada: DHCP ou estático."},
     {"en": "USB Ethernet adapters", "pt": "Adaptadores Ethernet USB", "status": "untested", "note_en": "", "note_pt": ""},
-    {"en": "USB Function (MTP, ADB) and Direct Link", "pt": "Função USB (MTP, ADB) e Direct Link", "status": "untested", "note_en": "With a PC: unplug the charger from the DC port first.", "note_pt": "Com um PC: tire antes o carregador da porta DC."}
+    {"en": "USB Function (MTP, ADB) with a PC", "pt": "Função USB (MTP, ADB) com um PC", "status": "tested", "note_en": "Stable on the 4.4 kernel; not yet tested on 5.10. Unplug the charger from the DC port first.", "note_pt": "Estável no kernel 4.4; ainda não testada no 5.10. Tire antes o carregador da porta DC."},
+    {"en": "Direct Link (two USB Ethernet adapters)", "pt": "Direct Link (dois adaptadores Ethernet USB)", "status": "untested", "note_en": "Never connect two consoles' USB-C ports directly.", "note_pt": "Nunca ligue a USB-C de dois consoles diretamente."}
   ]
 }

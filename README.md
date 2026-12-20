@@ -61,8 +61,8 @@ Experimental (not tested, feedback welcome):
 - **Other USB Wi-Fi chips:** Realtek RTL8188EU/FTV, RTL8192CU, RTL8723BU,
   RTL8821AU, RTL8192SU (4.4 kernel only), RTL8723AU, RTL8187; MediaTek MT7601U;
   Ralink RT5370 and RT73 families; Atheros AR9271 (5.10 kernel only). Bluetooth of other Realtek adapters.
-- USB Ethernet adapters (Connectivity → Wired Network), USB Function
-  (MTP, ADB) and Direct Link.
+- USB Ethernet adapters (Connectivity → Wired Network) and Direct Link;
+  USB Function (MTP, ADB) on the 5.10 kernel (stable on 4.4).
 
 > **USB-C (OTG) port caution:** this port always puts out 5 V (the
 > hardware gives software no switch for it). With USB Function (MTP, ADB)

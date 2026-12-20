@@ -80,8 +80,8 @@ publish script of v1.3.1 (templates; Portuguese notes in
   volume on his console; the vfp-16 test build showed no picture; what he
   selected is unknown (hardware-findings "Panel 4 timing variants").
 - **Untested in the menu:** Direct Link, Proxy Settings, static
-  addresses; ADB on a PC (MTP works: the user copied a game from a PC,
-  reported 2026-12-05).
+  addresses. USB Function: MTP and ADB stable on 4.4 (the user,
+  2026-12-05 and later; confirmed 2026-12-20), not yet tested on 5.10.
 - **Hardware:** the R35S headphone jack contact (deprioritized); DDR
   devfreq not synced to the VOP.
 - **Trial root:** p3 can't be unmounted at shutdown while it runs.

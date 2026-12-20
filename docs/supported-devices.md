@@ -91,7 +91,8 @@ Most R36S have no built-in Wi-Fi: use a USB adapter on the USB-C port. The chip 
 | Second card (slot 2) for games | ✅ Tested |  |
 | Android phone's USB tethering (USB-C port) | ✅ Tested | Connectivity → Wired Network: DHCP or static. |
 | USB Ethernet adapters | ⚪ Untested |  |
-| USB Function (MTP, ADB) and Direct Link | ⚪ Untested | With a PC: unplug the charger from the DC port first. |
+| USB Function (MTP, ADB) with a PC | ✅ Tested | Stable on the 4.4 kernel; not yet tested on 5.10. Unplug the charger from the DC port first. |
+| Direct Link (two USB Ethernet adapters) | ⚪ Untested | Never connect two consoles' USB-C ports directly. |
 
 ## Tried another model or adapter?
 
