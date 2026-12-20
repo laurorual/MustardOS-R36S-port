@@ -162,7 +162,16 @@ image test128-m21h-firstboot with the c820 dongle: pre PASS, install
 exfat PASS, Bluetooth ready after. Public image rebuilt from that tree.
 Release T3 (sent on Telegram, 9 items):
 first boot, Wi-Fi and row order, Power Saving row, Fn stand-in, online
-update check, NES/PSP, sleep, tethering at power-on, shutdown. Then the
+update check, NES/PSP, sleep, tethering at power-on, shutdown. Result
+2026-12-19: 9/9 OK; item 2 noted the c820's Bluetooth appeared only
+after a Wi-Fi network was saved (the dongle stays in CD-ROM mode 1a2b
+until the radio's switch). Fixed in 5c6b713 (the worker's idle paths and
+hotplug with Wi-Fi off do the switch without the Wi-Fi driver); T2 on the
+user's public card (bind mounts, Wi-Fi off, RTC-woken sleep): Bluetooth
+ready 6 s after the wake, also by the worker path alone; Wi-Fi back on
+without a USB reset. Public image rebuilt at 141f758 (raw `ef07b468…`, p2 `daabf44e…`; worker and hotplug checked in its p2); the user's T3 of
+that fix (a new card without a saved network: Bluetooth row usable) and
+then publish. Then the
 field update on original32 (round 22 items 5–6). test128's test data
 backed up first (one tar per folder, 82 folders, 4.1 GB,
 `build/m21/backup/test128-p3-20261219/`, restore onto m21g after the T3).

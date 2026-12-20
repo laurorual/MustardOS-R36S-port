@@ -38,7 +38,7 @@
       ]
     },
     "MustardOS-R36S-port-v1.3.1": {
-      "reason": "v1.3.1 public release (= m21g tree + S75bluetooth install-loop fix a36cb4b + public settings)",
+      "reason": "v1.3.1 public release (= m21g tree + S75bluetooth install-loop fix a36cb4b + combo-dongle Bluetooth switch 5c6b713 + public settings)",
       "files": [
         "dist/firmware/MustardOS-R36S-port-v1.3.1.img.xz",
         "dist/firmware/MustardOS-R36S-port-v1.3.1.img.xz.sha256",
