@@ -6,13 +6,15 @@ MustardOS team.
 
 ## Hardware support
 
-- Tested: the R35S/R36S **Panel 0**, one clone (R36S-V12 2023-08-18
+- Tested by us: the R35S/R36S **Panel 0**, one clone (R36S-V12 2023-08-18
   Variant 1 Panel 3 A, on the 4.4 kernel only) and the Realtek
   **RTL8821CU**, **RTL8822BU** and **RTL8812AU** Wi-Fi adapters, and an
-  Android phone's USB tethering. The other models and Wi-Fi chips in the
-  README are experimental.
-- **The 5.10 kernel (the default since v1.3.0)** was tested on the
-  R35S only. On a clone or another model, if something stops working
+  Android phone's USB tethering. Users report more models and adapters
+  working; every model and adapter with its status is in
+  [supported-devices.md](supported-devices.md). The rest are experimental.
+- **The 5.10 kernel (the default since v1.3.0)** was tested by us on the
+  R35S only; users run it on the R36S Panel 4 and the R36S-V30. On a
+  clone or another model, if something stops working
   (the volume keys of the 13 clone models are the least tested), run
   Applications → Task Toolkit → Switch Kernel to go back to 4.4, and
   please open an issue. On another model the boot logo before the menu may look
@@ -37,6 +39,12 @@ MustardOS team.
   console's volume range.
 - After a warm reboot the RTL8821CU occasionally fails to start (about 1
   in 7): unplug and plug it again.
+- **R36S-V30 built-in Wi-Fi** (RTL8188EUS, since v1.3.1): it finds
+  networks and connects to a phone hotspot, but one user's home router
+  refuses it at once ("invalid password"), probably that router's
+  security mode. Under investigation
+  ([#3](https://github.com/laurorual/MustardOS-R36S-port/issues/3)); a
+  router set to WPA2-PSK (AES) only may help.
 - At power-on the first Wi-Fi scan sometimes hangs; the system resets the
   adapter after 20 s, so Wi-Fi can take up to ~40 s to connect.
 - No HDMI output, no rumble (the R35S has no motor). The original
@@ -122,6 +130,8 @@ MustardOS team.
   seconds at a time: the card writes at about 3 MB/s and the menu waits
   for it whenever it reads or saves something. It is back to normal when
   the copy ends. Copy big games on a PC, or don't play during a copy.
+  A very large transfer over Wi-Fi (several GB) can also pause for a few
+  minutes and then go on by itself; under investigation.
 - Menus not yet tested on this port: Direct Link (cable only: two
   USB-Ethernet adapters; never connect two R36S USB-C ports directly),
   Proxy Settings, a static IP address on Wi-Fi (Wired Network's was
@@ -132,6 +142,12 @@ MustardOS team.
   address (Connectivity → Wi-Fi shows it).
 - Updating through Wi-Fi or the Task Toolkit replaces the system
   partition and the kernel; a new boot loader (rare) needs a full reflash.
+- **An update needs free space on the card:** about 2.8 GB for Check
+  for Online Update, 2.3 GB for Install Firmware Update (the old system
+  is kept until the new one starts). Up to v1.3.1 a full card shows
+  "Download failed: … need 2.8 GB free on the card", which looks like a
+  network problem: delete or move some games and try again. Later
+  versions say how much to free.
 - **On v1.1.0 only:** its automatic updater runs in the background with
   Wi-Fi on. Don't start Install Firmware Update while it is downloading
   (the first minutes after a start with Wi-Fi, when a new release is out):
