@@ -144,6 +144,7 @@
     "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Atosaíonn an gléas ar an eithne eile; mura dtosaíonn sé, filleann an ceann reatha uaidh féin.",
     "Restart": "Atosaigh",
     "The kernel could not be switched": "Níorbh fhéidir an eithne a athrú",
-    "Restarting on the other kernel": "Ag atosú ar an eithne eile"
+    "Restarting on the other kernel": "Ag atosú ar an eithne eile",
+    "Not enough free space on the card. Free up at least:": "Níl go leor spáis saor ar an gcárta. Saor ar a laghad:"
   }
 }

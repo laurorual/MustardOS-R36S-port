@@ -15,6 +15,11 @@ T() {
 # progress (muos-update stage), then restart into it; on failure the task
 # ends with the reason.
 stage_and_restart() {
+	short=$(/usr/libexec/muos-update short stage 2>/dev/null) || short=0
+	if [ "${short:-0}" -gt 0 ]; then
+		TASK_ERROR "no_space" "$(T 'Not enough free space on the card. Free up at least:') $short MB"
+		exit 1
+	fi
 	TASK_STATUS "$(T 'Checking and unpacking the update')"
 	TASK_DETAIL "$(T 'Keep the device on until the menu returns')"
 	size=$(blockdev --getsize64 "$(/usr/libexec/muos-boot-disk)p2" 2>/dev/null || echo 1073741824)

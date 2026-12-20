@@ -141,3 +141,4 @@ The device restarts on the other kernel; if it does not start, the current one c
 Restart	Yeniden başlat
 The kernel could not be switched	Çekirdek değiştirilemedi
 Restarting on the other kernel	Diğer çekirdekle yeniden başlatılıyor
+Not enough free space on the card. Free up at least:	Kartta yeterli boş alan yok. En az şu kadar yer açın:

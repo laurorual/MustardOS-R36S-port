@@ -141,3 +141,4 @@ The device restarts on the other kernel; if it does not start, the current one c
 Restart	Khởi động lại
 The kernel could not be switched	Không thể đổi kernel
 Restarting on the other kernel	Đang khởi động lại với kernel kia
+Not enough free space on the card. Free up at least:	Thẻ nhớ không đủ dung lượng trống. Hãy giải phóng ít nhất:

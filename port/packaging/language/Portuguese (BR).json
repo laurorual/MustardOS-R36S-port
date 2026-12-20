@@ -227,7 +227,8 @@
     "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "O aparelho reinicia no outro kernel; se ele não iniciar, o atual volta sozinho.",
     "Restart": "Reiniciar",
     "The kernel could not be switched": "Não foi possível trocar o kernel",
-    "Restarting on the other kernel": "Reiniciando no outro kernel"
+    "Restarting on the other kernel": "Reiniciando no outro kernel",
+    "Not enough free space on the card. Free up at least:": "Espaço livre insuficiente no cartão. Libere pelo menos:"
   },
   "muxpower": {
     "Battery Capacity": "Capacidade da bateria",

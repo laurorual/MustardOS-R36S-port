@@ -144,6 +144,7 @@
     "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Enheden genstarter med den anden kerne; starter den ikke, kommer den nuværende selv tilbage.",
     "Restart": "Genstart",
     "The kernel could not be switched": "Kernen kunne ikke skiftes",
-    "Restarting on the other kernel": "Genstarter med den anden kerne"
+    "Restarting on the other kernel": "Genstarter med den anden kerne",
+    "Not enough free space on the card. Free up at least:": "Der er ikke nok ledig plads på kortet. Frigør mindst:"
   }
 }

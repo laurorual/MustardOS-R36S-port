@@ -144,6 +144,7 @@
     "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Zařízení se restartuje s druhým jádrem; pokud se nespustí, současné se vrátí samo.",
     "Restart": "Restartovat",
     "The kernel could not be switched": "Jádro se nepodařilo přepnout",
-    "Restarting on the other kernel": "Restart s druhým jádrem"
+    "Restarting on the other kernel": "Restart s druhým jádrem",
+    "Not enough free space on the card. Free up at least:": "Na kartě není dost volného místa. Uvolněte alespoň:"
   }
 }

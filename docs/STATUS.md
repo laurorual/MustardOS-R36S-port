@@ -178,7 +178,15 @@ Install's copy-back logged `cp: can't create directory
 MUOS/port/bluetooth/<MAC>` (a ':' on exFAT; the pre-install adapter dir,
 no pairings lost; bluetoothd recreates it): cosmetic, fix later. FAQ
 added (`FAQ.md`, `docs/FAQ.pt-BR.md`, linked from both READMEs).
-Published 2026-12-20 by the user's script; issues #1–#4 answered (PR #5 open: the user's call). Then the
+Published 2026-12-20 by the user's script; issues #1–#4 answered (PR #5 open: the user's call). Field update
+on original32 (v1.2.1, 2026-12-20): Check for Online Update failed with
+"Download failed: update …: need 2.8 GB free on the card (have 2767 MB)"
+(33 MB short; the user read it as no network). For the next release:
+`muos-update short fetch|stage` (thresholds in one place, a partial
+download counted) and both tasks stop first with a translated "Not
+enough free space on the card. Free up at least: N MB" (T0 shellcheck,
+T1 fake df and stubbed task). The user freed space; the download ran.
+Then the
 field update on original32 (round 22 items 5–6). test128's test data
 backed up first (one tar per folder, 82 folders, 4.1 GB,
 `build/m21/backup/test128-p3-20261219/`, restore onto m21g after the T3).

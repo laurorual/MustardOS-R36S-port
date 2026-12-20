@@ -2093,7 +2093,8 @@
     "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "裝置會以另一個核心重新啟動;若無法啟動,會自動回到目前的核心。",
     "Restart": "重新啟動",
     "The kernel could not be switched": "無法切換核心",
-    "Restarting on the other kernel": "正在以另一個核心重新啟動"
+    "Restarting on the other kernel": "正在以另一個核心重新啟動",
+    "Not enough free space on the card. Free up at least:": "記憶卡可用空間不足。請至少釋放："
   },
   "muxterm": {
     "Mustard Terminal": "Mustard 終端"

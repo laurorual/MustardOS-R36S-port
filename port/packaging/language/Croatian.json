@@ -144,6 +144,7 @@
     "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Uređaj se ponovno pokreće s drugom jezgrom; ako se ne pokrene, trenutna se sama vraća.",
     "Restart": "Ponovno pokreni",
     "The kernel could not be switched": "Jezgru nije moguće promijeniti",
-    "Restarting on the other kernel": "Ponovno pokretanje s drugom jezgrom"
+    "Restarting on the other kernel": "Ponovno pokretanje s drugom jezgrom",
+    "Not enough free space on the card. Free up at least:": "Na kartici nema dovoljno slobodnog prostora. Oslobodite barem:"
   }
 }

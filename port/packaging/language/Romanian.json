@@ -144,6 +144,7 @@
     "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Dispozitivul repornește cu celălalt kernel; dacă nu pornește, cel actual revine singur.",
     "Restart": "Repornește",
     "The kernel could not be switched": "Kernelul nu a putut fi schimbat",
-    "Restarting on the other kernel": "Repornire cu celălalt kernel"
+    "Restarting on the other kernel": "Repornire cu celălalt kernel",
+    "Not enough free space on the card. Free up at least:": "Nu există suficient spațiu liber pe card. Eliberați cel puțin:"
   }
 }

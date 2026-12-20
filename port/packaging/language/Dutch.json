@@ -144,6 +144,7 @@
     "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Het apparaat herstart met de andere kernel; start die niet, dan komt de huidige vanzelf terug.",
     "Restart": "Herstarten",
     "The kernel could not be switched": "De kernel kon niet worden gewisseld",
-    "Restarting on the other kernel": "Herstarten met de andere kernel"
+    "Restarting on the other kernel": "Herstarten met de andere kernel",
+    "Not enough free space on the card. Free up at least:": "Niet genoeg vrije ruimte op de kaart. Maak minstens vrij:"
   }
 }

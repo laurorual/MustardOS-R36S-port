@@ -141,3 +141,4 @@ The device restarts on the other kernel; if it does not start, the current one c
 Restart	Znova zaženi
 The kernel could not be switched	Jedra ni bilo mogoče zamenjati
 Restarting on the other kernel	Ponovni zagon z drugim jedrom
+Not enough free space on the card. Free up at least:	Na kartici ni dovolj prostega prostora. Sprostite vsaj:

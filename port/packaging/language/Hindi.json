@@ -144,6 +144,7 @@
     "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "डिवाइस दूसरे कर्नेल पर फिर से शुरू होता है; अगर वह शुरू न हो, तो मौजूदा कर्नेल अपने आप लौट आता है।",
     "Restart": "फिर से शुरू करें",
     "The kernel could not be switched": "कर्नेल बदला नहीं जा सका",
-    "Restarting on the other kernel": "दूसरे कर्नेल पर फिर से शुरू हो रहा है"
+    "Restarting on the other kernel": "दूसरे कर्नेल पर फिर से शुरू हो रहा है",
+    "Not enough free space on the card. Free up at least:": "कार्ड पर पर्याप्त खाली जगह नहीं है। कम से कम इतनी जगह खाली करें:"
   }
 }

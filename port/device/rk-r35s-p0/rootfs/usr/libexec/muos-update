@@ -27,7 +27,10 @@
 # The kernel and DTBs ride in the new p2 (/usr/share/muos-r35s/boot):
 # after write-p2, muos-boot-sync arms them as a trial for the next start
 # (promoted once it reaches the menu). U-Boot is not updated this way.
-#   muos-update stage | finish | resume | status | check | fetch | version NAME
+# v1.3.2 (field update on original32: a card 33 MB short read as a network
+# error): `short fetch|stage` prints the MB the card still has to free (0
+# when there is room), so both tasks say so, translated, before starting.
+#   muos-update stage | finish | resume | status | check | fetch | short STEP | version NAME
 set -eu
 upd=/userdata/MUOS/update trial=/userdata/MUOS/trial rt=/usr/libexec/muos-root-trial
 repo='' api=https://api.github.com
@@ -39,6 +42,19 @@ repo='' api=https://api.github.com
 [ ! -r /run/muos/update-test ] || . /run/muos/update-test
 api=${MUOS_UPDATE_API:-$api/repos/$repo/releases/latest}
 release=${MUOS_UPDATE_RELEASE:-$(sed -n 's/^release=//p' /etc/muos-port-release 2>/dev/null)}
+# free MB on the card that fetch (the download, the unpacked p2 and the old
+# p2 kept by write-p2) and stage need
+need_fetch=2800 need_stage=2300
+free_mb() { df -m /userdata | awk 'NR == 2 {print $4}'; }
+# short fetch|stage: MB still to free (0 when there is room); a partial
+# download counts as space already taken by the update
+short() {
+    n=$need_stage; [ "$1" = stage ] || n=$need_fetch
+    part=0
+    for f in "$upd"/*.p2.img.gz.part; do [ ! -f "$f" ] || part=$((part + $(du -m "$f" | cut -f1))); done
+    m=$((n - part - $(free_mb))); [ "$m" -gt 0 ] || m=0
+    echo "$m"
+}
 log() { echo "muos-update: $*"; echo "$(date '+%F %T') $*" >> "$upd/update.log"; }
 on_trial() { $rt status 2>/dev/null | grep -q '^trial-root yes'; }
 power_ok() { # charger in, or >= 30 % battery
@@ -93,8 +109,7 @@ fetch() {
     lock
     name=$1 gz=$upd/$1.p2.img.gz
     [ ! -f "$gz" ] || [ ! -f "${gz%.gz}.sha256" ] || { echo "$name already downloaded"; return 0; }
-    free=$(df -m /userdata | awk 'NR == 2 {print $4}')
-    [ "$free" -ge 2800 ] || { log "update $name: need 2.8 GB free on the card (have ${free} MB)"; return 1; }
+    [ "$(short fetch)" = 0 ] || { log "update $name: free $(short fetch) MB more on the card (needs $need_fetch MB free; has $(free_mb) MB)"; return 1; }
     for f in "$upd"/*.p2.img.gz.part; do [ ! -f "$f" ] || [ "$f" = "$gz.part" ] || rm -f "$f"; done
     log "downloading $name"
     curl -fsSL --max-time 30 -o "${gz%.gz}.sha256" "$3" || { log "download of $name failed (no sha256)"; return 1; }
@@ -108,6 +123,7 @@ status)
     ls "$upd"/*.p2.img.gz 2>/dev/null || : ;;
 check) check ;;
 fetch) fetch ;;
+short) case ${2:-} in fetch | stage) short "$2" ;; *) echo 'short fetch|stage' >&2; exit 2 ;; esac ;;
 version) version "${2:-$release}" ;;
 stage)
     lock
@@ -118,8 +134,7 @@ stage)
     [ -n "$img" ] || { echo "no NAME.p2.img.gz in $upd" >&2; exit 1; }
     want=$(cut -d' ' -f1 "${img%.gz}.sha256" 2>/dev/null) || :
     [ ${#want} = 64 ] || { echo "missing ${img##*/} sha256 (${img%.gz}.sha256)" >&2; exit 1; }
-    free=$(df -m /userdata | awk 'NR == 2 {print $4}')
-    [ "$free" -ge 2300 ] || { echo "need 2.3 GB free on the card (have ${free} MB)" >&2; exit 1; }
+    [ "$(short stage)" = 0 ] || { echo "free $(short stage) MB more on the card (needs $need_stage MB free; has $(free_mb) MB)" >&2; exit 1; }
     power_ok || { echo 'battery below 30 %: connect the charger first' >&2; exit 1; }
     mkdir -p "$trial"; rm -f "$trial/rootfs.img"
     log "unpacking ${img##*/}"

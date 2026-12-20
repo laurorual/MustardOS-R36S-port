@@ -141,3 +141,4 @@ The device restarts on the other kernel; if it does not start, the current one c
 Restart	راه‌اندازی دوباره
 The kernel could not be switched	تغییر هسته ممکن نشد
 Restarting on the other kernel	راه‌اندازی دوباره با هسته دیگر
+Not enough free space on the card. Free up at least:	فضای خالی کافی روی کارت نیست. دست‌کم این مقدار را آزاد کنید:

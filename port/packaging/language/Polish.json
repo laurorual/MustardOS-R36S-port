@@ -144,6 +144,7 @@
     "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Urządzenie uruchomi się ponownie z drugim jądrem; jeśli się nie uruchomi, obecne wróci samo.",
     "Restart": "Uruchom ponownie",
     "The kernel could not be switched": "Nie udało się przełączyć jądra",
-    "Restarting on the other kernel": "Ponowne uruchamianie z drugim jądrem"
+    "Restarting on the other kernel": "Ponowne uruchamianie z drugim jądrem",
+    "Not enough free space on the card. Free up at least:": "Za mało wolnego miejsca na karcie. Zwolnij co najmniej:"
   }
 }

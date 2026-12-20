@@ -144,6 +144,7 @@
     "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "L'appareil redémarre sur l'autre noyau ; s'il ne démarre pas, l'actuel revient tout seul.",
     "Restart": "Redémarrer",
     "The kernel could not be switched": "Impossible de changer de noyau",
-    "Restarting on the other kernel": "Redémarrage sur l'autre noyau"
+    "Restarting on the other kernel": "Redémarrage sur l'autre noyau",
+    "Not enough free space on the card. Free up at least:": "Pas assez d'espace libre sur la carte. Libérez au moins :"
   }
 }

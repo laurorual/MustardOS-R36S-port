@@ -2015,7 +2015,8 @@
     "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "本体はもう一方のカーネルで再起動し、起動しない場合は現在のカーネルに自動で戻ります。",
     "Restart": "再起動",
     "The kernel could not be switched": "カーネルを切り替えられませんでした",
-    "Restarting on the other kernel": "もう一方のカーネルで再起動中"
+    "Restarting on the other kernel": "もう一方のカーネルで再起動中",
+    "Not enough free space on the card. Free up at least:": "カードの空き容量が足りません。少なくとも次の容量を空けてください："
   },
   "muxterm": {
     "Black": "黒",

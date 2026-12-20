@@ -141,3 +141,4 @@ The device restarts on the other kernel; if it does not start, the current one c
 Restart	Starta om
 The kernel could not be switched	Kärnan kunde inte bytas
 Restarting on the other kernel	Startar om med den andra kärnan
+Not enough free space on the card. Free up at least:	Inte tillräckligt med ledigt utrymme på kortet. Frigör minst:

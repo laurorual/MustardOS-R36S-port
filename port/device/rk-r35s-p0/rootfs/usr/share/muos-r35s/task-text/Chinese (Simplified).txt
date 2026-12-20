@@ -141,3 +141,4 @@ The device restarts on the other kernel; if it does not start, the current one c
 Restart	重启
 The kernel could not be switched	无法切换内核
 Restarting on the other kernel	正在用另一个内核重启
+Not enough free space on the card. Free up at least:	存储卡可用空间不足。请至少释放：

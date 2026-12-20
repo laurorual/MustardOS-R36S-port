@@ -144,6 +144,7 @@
     "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Máy khởi động lại với kernel kia; nếu nó không khởi động được, kernel hiện tại sẽ tự quay lại.",
     "Restart": "Khởi động lại",
     "The kernel could not be switched": "Không thể đổi kernel",
-    "Restarting on the other kernel": "Đang khởi động lại với kernel kia"
+    "Restarting on the other kernel": "Đang khởi động lại với kernel kia",
+    "Not enough free space on the card. Free up at least:": "Thẻ nhớ không đủ dung lượng trống. Hãy giải phóng ít nhất:"
   }
 }

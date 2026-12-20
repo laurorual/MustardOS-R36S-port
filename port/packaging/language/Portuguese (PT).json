@@ -144,6 +144,7 @@
     "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "O dispositivo reinicia no outro kernel; se este não arrancar, o atual volta sozinho.",
     "Restart": "Reiniciar",
     "The kernel could not be switched": "Não foi possível mudar de kernel",
-    "Restarting on the other kernel": "A reiniciar no outro kernel"
+    "Restarting on the other kernel": "A reiniciar no outro kernel",
+    "Not enough free space on the card. Free up at least:": "Espaço livre insuficiente no cartão. Liberte pelo menos:"
   }
 }

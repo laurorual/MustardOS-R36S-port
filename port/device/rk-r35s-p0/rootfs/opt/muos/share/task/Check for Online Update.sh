@@ -38,6 +38,16 @@ name=$1 bytes=${4:-0}
 ver=${name#MustardOS-R36S-port-}
 mb=$((bytes / 1048576)) sz=
 [ "$mb" -le 0 ] || sz=" ($mb MB)"
+gz=$upd/$name.p2.img.gz
+# v1.3.2: say up front when the card lacks room (fetch would only log it)
+if [ ! -f "$gz" ]; then
+	short=$(/usr/libexec/muos-update short fetch 2>/dev/null) || short=0
+	if [ "${short:-0}" -gt 0 ]; then
+		TASK_STATUS "$(T 'Update available'): $ver"
+		TASK_ERROR "no_space" "$(T 'Not enough free space on the card. Free up at least:') $short MB"
+		exit 1
+	fi
+fi
 yes=$(T 'Download') no=$(T 'Cancel')
 answer=$(TASK_PROMPT update_available confirm "$(T 'Update available'): $ver" \
 	"$(T 'Download it now?')${cur:+ ($(T 'installed'): $cur)}$sz" "$yes|$no" "$no") || answer=$no
@@ -48,7 +58,6 @@ fi
 
 TASK_STATUS "$(T 'Downloading') $ver"
 TASK_DETAIL "$(T 'Keep Wi-Fi on; a cancelled download resumes next time')"
-gz=$upd/$name.p2.img.gz
 /usr/libexec/muos-update fetch > /run/muos/update-fetch.out 2>&1 &
 pid=$!
 while kill -0 "$pid" 2>/dev/null; do

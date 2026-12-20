@@ -144,6 +144,7 @@
     "The device restarts on the other kernel; if it does not start, the current one comes back by itself.": "Пристрій перезапуститься з іншим ядром; якщо воно не запуститься, поточне повернеться саме.",
     "Restart": "Перезапустити",
     "The kernel could not be switched": "Не вдалося змінити ядро",
-    "Restarting on the other kernel": "Перезапуск з іншим ядром"
+    "Restarting on the other kernel": "Перезапуск з іншим ядром",
+    "Not enough free space on the card. Free up at least:": "Недостатньо вільного місця на картці. Звільніть щонайменше:"
   }
 }
