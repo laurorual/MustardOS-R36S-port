@@ -34,6 +34,9 @@ tethering, and Wi-Fi fixes from user reports.
   Atheros AR9271/AR7010 firmware (untested).
 - Connectivity lists Bluetooth right below Wi-Fi Network; Wired Network
   and Bluetooth are dimmed while there is nothing to set up.
+- Bluetooth on a Wi-Fi + Bluetooth adapter (such as the RTL8821CU) is
+  available without a saved Wi-Fi network or with Wi-Fi off (it showed
+  up only after a network was saved).
 - The first start of a new card keeps the clock (it went back to
   1 January 2026).
 
