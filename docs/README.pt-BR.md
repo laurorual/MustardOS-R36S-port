@@ -73,6 +73,7 @@ Experimental (não testado, retorno bem-vindo):
 
 Não suportado: placas Y3506 ("soysauce"), R50S, telas 720p e 1024x768.
 
+Dúvidas (Wi-Fi caindo, sem botão Fn, Bluetooth…): [FAQ.pt-BR.md](FAQ.pt-BR.md).
 Problemas conhecidos: [known-issues.md](known-issues.md) (em inglês).
 Testou outro modelo ou adaptador? Abra uma
 [issue](https://github.com/laurorual/MustardOS-R36S-port/issues) com o

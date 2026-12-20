@@ -171,7 +171,15 @@ user's public card (bind mounts, Wi-Fi off, RTC-woken sleep): Bluetooth
 ready 6 s after the wake, also by the worker path alone; Wi-Fi back on
 without a USB reset. Public image rebuilt at 141f758 (raw `ef07b468…`, p2 `daabf44e…`; worker and hotplug checked in its p2); the user's T3 of
 that fix (a new card without a saved network: Bluetooth row usable) and
-then publish. Then the
+then publish. **Result 2026-12-20: OK** (the user reflashed the public
+image on test128: Bluetooth available from the first boot). Logs by
+password SSH (port 22): v1.3.1, 5.10, root ro, p3 exFAT, hci0 up, the
+store loop-mounted from p3, no new dmesg errors, watchdog quiet. Minor:
+Install's copy-back logged `cp: can't create directory
+MUOS/port/bluetooth/<MAC>` (a ':' on exFAT; the pre-install adapter dir,
+no pairings lost; bluetoothd recreates it): cosmetic, fix later. FAQ
+added (`FAQ.md`, `docs/FAQ.pt-BR.md`, linked from both READMEs).
+Publish script: the user runs it (agent push blocked). Then the
 field update on original32 (round 22 items 5–6). test128's test data
 backed up first (one tar per folder, 82 folders, 4.1 GB,
 `build/m21/backup/test128-p3-20261219/`, restore onto m21g after the T3).

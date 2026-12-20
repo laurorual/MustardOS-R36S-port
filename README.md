@@ -72,6 +72,7 @@ Experimental (not tested, feedback welcome):
 Not supported: Y3506 ("soysauce") boards, R50S, 720p and 1024x768
 screens.
 
+Questions (Wi-Fi drops, no Fn button, Bluetooth…): [FAQ.md](FAQ.md).
 Known issues: [docs/known-issues.md](docs/known-issues.md). Tried
 another model or adapter? Open an
 [issue](https://github.com/laurorual/MustardOS-R36S-port/issues) with

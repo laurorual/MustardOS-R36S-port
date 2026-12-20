@@ -1,0 +1,113 @@
+# Perguntas frequentes
+
+Para o MustardOS para R36S/R35S (port não oficial). English:
+[FAQ.md](../FAQ.md).
+
+Os nomes de menu abaixo são os do idioma Português (BR); a lista completa
+de problemas conhecidos (em inglês) está em
+[known-issues.md](known-issues.md).
+
+## Instalação e modelos
+
+**A tela fica preta (ou estranha) depois de gravar o cartão.**
+O cartão começa com o modelo R35S/R36S **Panel 0**. Qualquer outro
+modelo ou clone precisa ser escolhido: abra a partição de boot do cartão
+no PC e rode o `select-model` (veja
+[Outro modelo ou um clone](install.pt-BR.md#outro-modelo-ou-um-clone)). Não sabe qual é o seu? As
+[R36S DTB tools](https://r36s.dpdns.org/dtbTools.html) ajudam a
+identificar.
+
+**Dá para abrir o cartão no Windows e copiar jogos?**
+Sim, se você escolheu **exFAT** (ou FAT32) na primeira inicialização.
+Cartões EXT4 precisam de programa extra no Windows. Jogos vão em
+`ROMS/<sistema>` e BIOS em `MUOS/bios` ([Jogos e BIOS](install.pt-BR.md#jogos-e-bios)).
+
+**Como atualizo sem perder jogos e saves?**
+Com Wi-Fi: Aplicativos → Ferramentas de sistema → Buscar atualização
+online. Sem Wi-Fi: copie o `.p2.img.gz` e o `.p2.img.sha256` da release
+para `MUOS/update` no cartão e rode Aplicativos → Ferramentas de sistema
+→ Instalar atualização do sistema. Deixe o console no carregador ou com
+mais de 30 % de bateria.
+
+## Botões
+
+**Meu console não tem botão Fn/Menu (R36H e outros).**
+Configuração → Geral → **Substituto do botão Fn**: escolha Segurar Select
+(Select segurado cerca de meio segundo sozinho age como Fn; um toque
+rápido e as combinações com Select continuam sendo Select), L3 ou R3.
+Funciona no menu e nos jogos (Fn+Start, o menu do jogo etc.).
+
+**As teclas de volume ou outro botão não funcionam no meu modelo.**
+Teste o kernel 4.4: Aplicativos → Ferramentas de sistema → **Trocar
+kernel** (rode de novo para voltar ao 5.10). Depois abra uma issue com o
+nome do modelo e o que acontece em cada kernel.
+
+## Wi-Fi
+
+**Quais adaptadores Wi-Fi funcionam?**
+Testados: adaptadores USB Realtek **RTL8821CU**, **RTL8822BU** e
+**RTL8812AU**. Os outros chips do [README](README.pt-BR.md) são
+experimentais. A maioria dos R36S não tem Wi-Fi interno.
+
+**O Wi-Fi conecta e cai depois de um tempo (ou fica reconectando).**
+Desative a economia de energia do adaptador: Conectividade →
+Configurações de rede → **Economia de energia** → Desativado e salve.
+Alguns RTL8821CU se desconectam da porta USB com ela ativa (ela já vem
+desativada nos que aparecem como `0bda:c811`). Se resolver, conte numa
+issue o nome do seu adaptador.
+
+**O Wi-Fi não encontra nenhuma rede.**
+Ligue o adaptador direto na porta USB-C (sem hub: a porta tem pouca
+energia), espere um minuto depois de ligar e procure de novo. Depois de
+um reinício (não um desligar) o RTL8821CU às vezes não inicia: tire e
+coloque de novo. Se continuar sem redes, abra uma issue e anexe o
+`MUOS/log/network-last.log` do cartão (veja abaixo).
+
+**Dá para usar a internet do celular em vez do Wi-Fi?**
+Sim, com um celular Android: ligue-o na porta USB-C e ative o
+**tethering USB** (ancoragem USB) no celular. Conectividade → Rede
+cabeada mostra o endereço. O celular carrega pela bateria do console
+nesse tempo, então a bateria acaba mais rápido.
+
+## Bluetooth
+
+**Não aparece Bluetooth, ou ele está apagado.**
+O Bluetooth vem de um adaptador USB Wi-Fi + Bluetooth (testado: o
+RTL8821CU). Fica apagado até esse adaptador estar ligado e pronto; não
+precisa de rede Wi-Fi salva.
+
+**O controle Bluetooth conecta mas não controla o jogo.**
+No jogo ele é o Jogador 2. Escolha-o para o Jogador 1 no menu de pausa
+do jogo: Settings → Input → Port 1 → Controller.
+
+## Som
+
+**Sem som no alto-falante num clone ou outro modelo.**
+Tire o fone e rode Aplicativos → Ferramentas de sistema → Diagnósticos →
+**Verificar entrada de fone**.
+
+## Jogos
+
+**Jogos de PSP, Dreamcast ou Saturn estão lentos.**
+O limite é o calor do chip. Jogue na bateria (carregar enquanto joga
+esquenta o chip e o deixa mais lento); alguns jogos pesados continuam
+lentos. Detalhes em [known-issues](known-issues.md#systems).
+
+## Relatar um problema
+
+**Onde peço ajuda?**
+Só nas [issues](https://github.com/laurorual/MustardOS-R36S-port/issues)
+deste repositório, nunca à equipe do MustardOS (Discord, fórum ou
+GitHub): este port não é deles.
+
+**O que colocar numa issue?**
+O modelo do console (o que você escolheu no `select-model`), a versão do
+port, o kernel (5.10 ou 4.4), o que você fez e o que aconteceu. Logs
+ajudam muito: Aplicativos → Ferramentas de sistema → Diagnósticos, a
+tarefa que gera um ZIP de diagnóstico no cartão para anexar. Ou desligue
+pelo menu, coloque o cartão no PC e anexe o arquivo de `MUOS/log` que
+couber (`network-last.log` para Wi-Fi e rede, `system/port.log` para
+ports do PortMaster).
+
+**Posso vender consoles ou cartões com este firmware?**
+Não. Alguns emuladores têm licença só para uso não comercial.
