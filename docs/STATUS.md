@@ -10,14 +10,14 @@ in [archive/](archive/milestones-m1-m7.md)); hardware facts:
 
 ## Current phase
 
-Phase 5 (own-card firmware). M1–M22 done; **v1.3.0 published**
-2026-12-18 (5.10 kernel with Vulkan as default, 4.4 switchable; Wi-Fi
-fixes for issues #2/#3; round 21 T3 10/10 on the public card; local
-release files deleted, on GitHub).
+Phase 5 (own-card firmware). M1–M22 done; **v1.3.1 published**
+2026-12-20 (Fn stand-in, wired network settings, phone tethering, Wi-Fi
+power save, combo-dongle Bluetooth without Wi-Fi; issues #1–#4 answered
+the same day; local release files deleted, on GitHub).
 **m21g is the recovery image** since 2026-12-19 (round 23 passed).
 Current milestone: **M21 (P2)**: 5.10 requalification; its release
-v1.3.1 (Fn stand-in, wired network settings, phone tethering, Wi-Fi
-power save, issues #1–#4) in preparation.
+v1.3.1 is out; left: the field update on original32 (round 22 items
+5–6), the backup stall, the exFAT Bluetooth copy-back nit.
 
 ## Device and bench
 
@@ -57,13 +57,12 @@ card, bootloader included (procedures.md).
 | Image | Content | State |
 |---|---|---|
 | `dist/firmware/test128-m21g.img.zst` (raw `c5509fa2…`, p2 `f31cb053…`; `build/m3a/test128-m21g.p2.img`) | m21e + round 23 fixes: ether waits for S91 at boot (tethering at power-on), static save with empty gateway/DNS and lease prefill, Save row without value (frontend 0022) | on the R35S since 2026-12-19 (trial-root T2: NES 59.99, PSP 15.3, sleep 2/2, liveness rxmoving; the user's power-on tethering test OK on the same boot; then write-p2); **recovery since 2026-12-19** (round 23 passed) |
-| `dist/firmware/test128-m21e.img.zst` (raw `ec29e1b7…`, p2 `e459b122…`; `build/m3a/test128-m21e.p2.img`) | m21d + Power Saving row (frontend 0023; c811 off by default, issue #4), Connectivity order and dimmed Wired/Bluetooth rows (frontend 0001) | on the R35S since 2026-12-19 (trial-root T2: NES 59.98, PSP 15.3, sleep 2/2, liveness rxmoving; then write-p2) until m21g; round 23 items 1–3, 6–8 OK |
-| `dist/firmware/test128-m19f.img.zst` (raw `dc101708…`, p2 `bc762da9…`; `build/m3a/test128-m19f.p2.img`) | m19e + issues #2/#3 Wi-Fi fixes (= v1.3.0's tree) | recovery 2026-12-18 until m21g; the public v1.3.0's tree |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
-| v1.0.0-rc2 … v1.3.0 public | on GitHub (v1.3.0 = latest, 2026-12-18); local files and source zips deleted | T3 ok |
+| v1.0.0-rc2 … v1.3.1 public | on GitHub (v1.3.1 = latest, 2026-12-20); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 4/5 (M2, m19e, m19f, m21c; m21a and m21b retired 2026-12-18/19). `build/release`: notes
-and publish scripts of v1.2.1 and v1.3.0 (templates; Portuguese notes in
+`storage-retention.json`: 2/5 (M2, m21g; m19f, m21h-firstboot and the
+v1.3.1 public files retired 2026-12-20). `build/release`: notes and
+publish script of v1.3.1 (templates; Portuguese notes in
 `docs/releases/`).
 
 ## Open problems
@@ -179,7 +178,7 @@ Install's copy-back logged `cp: can't create directory
 MUOS/port/bluetooth/<MAC>` (a ':' on exFAT; the pre-install adapter dir,
 no pairings lost; bluetoothd recreates it): cosmetic, fix later. FAQ
 added (`FAQ.md`, `docs/FAQ.pt-BR.md`, linked from both READMEs).
-Publish script: the user runs it (agent push blocked). Then the
+Published 2026-12-20 by the user's script; issues #1–#4 answered (PR #5 open: the user's call). Then the
 field update on original32 (round 22 items 5–6). test128's test data
 backed up first (one tar per folder, 82 folders, 4.1 GB,
 `build/m21/backup/test128-p3-20261219/`, restore onto m21g after the T3).

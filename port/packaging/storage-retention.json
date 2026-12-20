@@ -11,15 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m19f": {
-      "reason": "Recovery 2026-12-18 until 2026-12-19 (m21g promoted after round 23); the tree of the public v1.3.0: kept while v1.3.0 is the latest release. (round 21: the public v1.3.0 from the same tree passed all 10 T3 items; m19d retired). m19e + issues #2/#3 Wi-Fi fixes (p2p0 skipped, r8188eu/rtl8188fu on 5.10, V30 EHCI/OHCI DTB, builtin_wifi step); trial-root T2 (NES 59.97 fps, PSP 15.0 flips/s, sleep 2/2, Wi-Fi on wlan0)",
-      "files": [
-        "dist/firmware/test128-m19f.img.zst",
-        "dist/firmware/test128-m19f.img.zst.sha256",
-        "build/m3a/test128-m19f.p2.img",
-        "dist/firmware/test128-m19f.manifest"
-      ]
-    },
     "test128-m21g": {
       "reason": "RECOVERY since 2026-12-19 (round 23 passed: Fn stand-in, wired network, power save, tethering at power-on). M21: m21f + ether waits for S91 at boot (tethering at power-on), wired Save row without value (frontend 0022)",
       "files": [
@@ -27,27 +18,6 @@
         "build/m3a/test128-m21g.p2.img",
         "dist/firmware/test128-m21g.img.zst.sha256",
         "dist/firmware/test128-m21g.manifest"
-      ]
-    },
-    "test128-m21h-firstboot": {
-      "reason": "temporary: first-boot developer image to verify the v1.3.1 install-loop fix (S75bluetooth waits for S91); retire after the public v1.3.1 rebuild passes",
-      "files": [
-        "dist/firmware/test128-m21h-firstboot.img.zst",
-        "dist/firmware/test128-m21h-firstboot.img.zst.sha256",
-        "dist/firmware/test128-m21h-firstboot.manifest"
-      ]
-    },
-    "MustardOS-R36S-port-v1.3.1": {
-      "reason": "v1.3.1 public release (= m21g tree + S75bluetooth install-loop fix a36cb4b + combo-dongle Bluetooth switch 5c6b713 + public settings)",
-      "files": [
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.img.xz",
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.img.xz.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.img.zst",
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.img.zst.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.manifest",
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.p2.img.gz",
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.p2.img.sha256",
-        "build/m3a/MustardOS-R36S-port-v1.3.1.p2.img"
       ]
     }
   },
