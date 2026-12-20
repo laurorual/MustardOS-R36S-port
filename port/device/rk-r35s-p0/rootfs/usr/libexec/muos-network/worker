@@ -337,6 +337,35 @@ usb_mode_once() {
     touch "$state/usb-done"
 }
 
+# v1.3.1 T3: the RTL8821CU is a Wi-Fi + Bluetooth combo and in CD-ROM mode
+# neither shows. Only radio (usb_mode) switched it, so with the menu's
+# Wi-Fi off or no network saved Bluetooth stayed unavailable until a
+# network was saved. Switch it here too, without the Wi-Fi driver (btusb
+# takes hci0); usb-done: it is fresh, the radio's later bring-up needs no
+# warm-reboot reset (which would drop Bluetooth for a moment).
+# Waits up to 5 s for a dongle: at boot and after a wake the worker gets
+# here before the dongle has (re-)enumerated (T2: the wake's run found no
+# device), and hotplug ignores an add while the worker runs.
+bt_switch() {
+    _bc='' n=0
+    while [ "$n" -lt 50 ]; do
+        _bc=$(dongle) && break
+        sleep 0.1; n=$((n + 1))
+    done
+    [ "$(cat "$_bc/idVendor" 2>/dev/null):$(cat "$_bc/idProduct" 2>/dev/null)" = 0bda:1a2b ] || return 0
+    _bon=$(cat "$_bc/power/connected_duration" 2>/dev/null || echo 0)
+    case "$_bon" in ''|*[!0-9]*) _bon=0 ;; esac
+    [ "$_bon" -ge "$settle_ms" ] || sleep $(( (settle_ms - _bon + 999) / 1000 ))
+    [ "$(cat "$_bc/idProduct" 2>/dev/null)" = 1a2b ] || return 0
+    usb_modeswitch -K -v 0bda -p 1a2b -b "$(cat "$_bc/busnum")" -g "$(cat "$_bc/devnum")" > "$state/private/usb-switch.log" 2>&1 || :
+    n=0; while [ "$n" -lt 100 ] && [ "$(cat "$_bc/idProduct" 2>/dev/null)" != c820 ] && [ "$(cat "$_bc/idProduct" 2>/dev/null)" != c811 ]; do sleep 0.1; n=$((n + 1)); done
+    case "$(cat "$_bc/idProduct" 2>/dev/null)" in
+        c820|c811) udevadm settle --timeout=10 || :; touch "$state/usb-done"
+            say "dongle switched from CD-ROM mode for Bluetooth (Wi-Fi idle)" ;;
+        *) say 'dongle not out of CD-ROM mode after 10 s (Bluetooth unavailable)' ;;
+    esac
+}
+
 # Daemons started here close fds 7/8 (the dhcp and command locks).
 # Radio, wpa_supplicant (with the current config) and the wpa_cli action
 # hook that runs DHCP or the static address on every association.
@@ -561,14 +590,14 @@ up_once() {
     adapter || :
     if ! radio_on; then
         touch "$state/idle"; say 'Wi-Fi radio off (menu)'
-        return 0
+        bt_switch; return 0
     fi
     rm -f "$state/freq-hint"
     nets=$(gen_conf)
     [ "$(get settings/network/boot)" != 0 ] || [ -s "$private/network.conf" ] || nets=0
     if [ "$nets" = 0 ]; then
         touch "$state/idle"; say 'no Wi-Fi network configured: radio off'
-        return 0
+        bt_switch; return 0
     fi
     # After a sleep: scan the last channel first (see the header).
     if [ -s "$state/freq" ] && [ "${hint:-1}" != 0 ]; then
@@ -653,6 +682,7 @@ case "${1:-}" in
         *) exit 2 ;;
     esac ;;
  adapter) adapter ;;
+ bt-switch) bt_switch ;; # hotplug: a dongle plugged in with Wi-Fi off
  power-save)
     # the menu changed settings/network/power_save: load the driver again
     # with it (radio off/on) while the radio is on; else at the next on
@@ -688,6 +718,6 @@ case "${1:-}" in
     case "${2:-}" in
         CONNECTED) on_connected >> "$state/private/action.log" 2>&1 ;;
         DISCONNECTED) addr_clear; put network/active '' ;;
-        *) echo 'Usage: worker up|down|load|connect NAME|restart|disconnect|scan|service [KEY]|radio on|off|adapter|power-save|status' >&2; exit 2 ;;
+        *) echo 'Usage: worker up|down|load|connect NAME|restart|disconnect|scan|service [KEY]|radio on|off|adapter|bt-switch|power-save|status' >&2; exit 2 ;;
     esac ;;
 esac

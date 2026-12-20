@@ -43,7 +43,9 @@ case "$1" in
  run-add)
     sleep 1
     dongle || exit 0 # not a Wi-Fi dongle
-    [ "$(head -n1 /opt/muos/config/settings/network/radio 2>/dev/null)" != 0 ] || { say "$1" 'ignored (Wi-Fi off in the menu)'; exit 0; }
+    [ "$(head -n1 /opt/muos/config/settings/network/radio 2>/dev/null)" != 0 ] || {
+        # the combo dongle's Bluetooth still needs the CD-ROM switch
+        say "$1" 'Wi-Fi off in the menu: CD-ROM switch only'; /usr/libexec/muos-network/worker bt-switch; exit 0; }
     if why=$(busy); then say "$1" "ignored ($why)"; exit 0; fi
     # Our own switch or USB reset: the radio is already being brought up.
     [ ! -e "$state/radio" ] || [ ! -e "/sys/class/net/$(cat "$state/interface" 2>/dev/null)" ] || { say "$1" 'ignored (radio up)'; exit 0; }
