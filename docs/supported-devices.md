@@ -1,0 +1,98 @@
+# Supported devices
+
+Português (Brasil): [supported-devices.pt-BR.md](supported-devices.pt-BR.md).
+
+What to expect on each console and adapter: what we tested, what users reported, and what should work but nobody has tried yet. Choose your model as the [install guide](install.md#another-model-or-a-clone) shows.
+
+| Status | Meaning |
+|---|---|
+| ✅ Tested | tested by us on our own devices |
+| 🟢 Works | a user reported it working (see the issue) |
+| 🟡 Partial | works, with a catch (see the note) |
+| ⚪ Untested | should work (the system has its DTB or driver), nobody reported yet |
+| ❌ Not supported | does not run this system |
+
+## Consoles and models
+
+### R36S and related boards
+
+| Model (as in the selector) | Status | Notes |
+|---|---|---|
+| **R36S-V12 2023-08-18 Panel 0** | ✅ Tested | The default (no selection needed). Our R35S, both kernels. |
+| HL-R36H-V20 2024-05-18 | 🟢 Works | An R36H runs it (V20 or V21 not reported). No Menu button: use Configuration → General → Fn Button Substitute. (issue [#1](https://github.com/laurorual/MustardOS-R36S-port/issues/1), [#2](https://github.com/laurorual/MustardOS-R36S-port/issues/2)) |
+| HL-R36H-V21 2024-11-18 | 🟢 Works | An R36H runs it (V20 or V21 not reported). No Menu button: use Configuration → General → Fn Button Substitute. (issue [#1](https://github.com/laurorual/MustardOS-R36S-port/issues/1), [#2](https://github.com/laurorual/MustardOS-R36S-port/issues/2)) |
+| R36S-V12 2023-08-18 Panel 4 | 🟢 Works | v1.3.0, 4.4 and 5.10 kernels, with an RTL8821CU adapter. (issue [#4](https://github.com/laurorual/MustardOS-R36S-port/issues/4)) |
+| R36S-V30 2025-18-11 2603 | 🟡 Partial | Screen and controls work (also on boards marked 2552). Built-in Wi-Fi: found since v1.3.1, connects to a phone hotspot, not yet to the reporter's router. (issue [#3](https://github.com/laurorual/MustardOS-R36S-port/issues/3)) |
+| HL-R46H-V22 2026-03-12 | ⚪ Untested |  |
+| R36S-V12 2023-08-18 Panel 4 (vfp 16, test) | ⚪ Untested | A test timing of Panel 4; pick it only if Panel 4 shows a glitch. |
+| R36S-V21 2024-12-18 2503 | ⚪ Untested |  |
+| R36S-V21 2024-12-18 2529 | ⚪ Untested |  |
+| R36S-V21 2024-12-18 2537 | ⚪ Untested |  |
+| R36S-V21 2024-12-18 2544 | ⚪ Untested |  |
+| R36S-V21 2024-12-18 2547 | ⚪ Untested |  |
+| R36S-V21 2024-12-18 2550 | ⚪ Untested |  |
+| R36S-V21 2024-12-18 2551 | ⚪ Untested |  |
+| R36S-V21 2024-12-18 2552 | ⚪ Untested |  |
+| R36S-V21 2024-12-18 2604 | ⚪ Untested |  |
+| R36S-V22 2024-12-18 | ⚪ Untested |  |
+| R36S-V22 2024-12-18 2534 | ⚪ Untested |  |
+| R36S-V22 2024-12-18 2535 | ⚪ Untested |  |
+| R36S-V22 2024-12-18 2545 | ⚪ Untested |  |
+| R36S-V22 2024-12-18 2548 | ⚪ Untested |  |
+| R36S-Y02 2024-12-18 | ⚪ Untested |  |
+| R36XX-V21 2024-12-18 | ⚪ Untested |  |
+| RK3326-D3 | ⚪ Untested |  |
+
+### Clones
+
+Clone names end in "(clone)" in the model selector. Clones were tested only on the 4.4 kernel; on 5.10 (the default) they are untested.
+
+| Model (as in the selector) | Status | Notes |
+|---|---|---|
+| R36S-V12 2023-08-18 Variant 1 Panel 3 A (clone) | ✅ Tested | Our clone unit, 4.4 kernel (the unit is gone: later versions are not tested on it). |
+| G80C-MB V1.1-20250319 Panel 8 (clone) | ⚪ Untested |  |
+| G80C-MB V1.1-20250319 Panel 9 (clone) | ⚪ Untested |  |
+| G80CA-MB V1.2-20250422 Panel 8 (clone) | ⚪ Untested |  |
+| G80CA-MB V1.2-20250422 Panel 9 (clone) | ⚪ Untested |  |
+| G80CA-MB V1.2-20250423 Panel 8 (clone) | ⚪ Untested |  |
+| G80CA-MB V1.2-20250423 Panel 9 (clone) | ⚪ Untested |  |
+| G80CA-MB V1.3-20251212 Panel 8 (clone) | ⚪ Untested |  |
+| R36S-V12 2023-08-18 Variant 1 Panel 8 A (clone) | ⚪ Untested |  |
+| R36S-V12 2023-08-18 Variant 2 Panel 1 (clone) | ⚪ Untested |  |
+| R36S-V12 2023-08-18 Variant 2 Panel 1 A (clone) | ⚪ Untested |  |
+| R36S-V12 2023-08-18 Variant 3 Panel 3 (clone) | ⚪ Untested |  |
+| R36S-V12 2023-08-18 Variant 3 Panel A (clone) | ⚪ Untested |  |
+
+### Not supported
+
+- Y3506 ("soysauce") boards
+- R50S
+- 720p and 1024x768 screens
+
+## Wi-Fi and Bluetooth adapters
+
+Most R36S have no built-in Wi-Fi: use a USB adapter on the USB-C port. The chip matters, not the brand; the USB ID (`lsusb` on a PC) tells the chip.
+
+| Chip | USB ID | Product | Radios | Kernels | Status | Notes |
+|---|---|---|---|---|---|---|
+| RTL8821CU | `0bda:c820` | generic "802.11ac NIC" | Wi-Fi + Bluetooth | 4.4, 5.10 | ✅ Tested | Our bench adapter. Bluetooth: headsets, speakers, controllers. |
+| RTL8821CU | `0bda:c811` | generic | Wi-Fi + Bluetooth | 4.4, 5.10 | 🟢 Works | Dropped off USB with power save on; off by default since v1.3.1. (issue [#4](https://github.com/laurorual/MustardOS-R36S-port/issues/4)) |
+| RTL8822BU | `2357:0115` | TP-Link "802.11ac NIC" | Wi-Fi | 4.4, 5.10 | ✅ Tested | 5 GHz works. |
+| RTL8812AU | `2357:0101` | TP-Link Archer T4U AC1200 | Wi-Fi | 5.10 | ✅ Tested |  |
+| RTL8188FTV | `0bda:f179` | LB-Link BL-WN151 | Wi-Fi | 4.4 | 🟢 Works | On an R36H, v1.3.0. (issue [#2](https://github.com/laurorual/MustardOS-R36S-port/issues/2)) |
+| RTL8188EUS | `0bda:8179` | built into the R36S-V30 | Wi-Fi | 5.10 | 🟡 Partial | Connects to a phone hotspot; not yet to the reporter's router (under investigation). (issue [#3](https://github.com/laurorual/MustardOS-R36S-port/issues/3)) |
+| Other Realtek: RTL8188EU/FTV, RTL8192CU, RTL8723BU, RTL8821AU, RTL8723AU, RTL8187; RTL8192SU (4.4 only) |  |  | Wi-Fi |  | ⚪ Untested | Bluetooth of Realtek adapters other than the RTL8821CU: untested. |
+| MediaTek MT7601U; Ralink RT5370 and RT73 families; Atheros AR9271 (5.10 only) |  |  | Wi-Fi |  | ⚪ Untested |  |
+
+## Other connections
+
+| Connection | Status | Notes |
+|---|---|---|
+| Second card (slot 2) for games | ✅ Tested |  |
+| Android phone's USB tethering (USB-C port) | ✅ Tested | Connectivity → Wired Network: DHCP or static. |
+| USB Ethernet adapters | ⚪ Untested |  |
+| USB Function (MTP, ADB) and Direct Link | ⚪ Untested | With a PC: unplug the charger from the DC port first. |
+
+## Tried another model or adapter?
+
+Open an [issue](https://github.com/laurorual/MustardOS-R36S-port/issues) with the model (or the adapter's chip and USB ID), the port version and the kernel, and what worked. Your report moves it up this list.

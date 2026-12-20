@@ -1,0 +1,71 @@
+{
+  "note": "Source of docs/supported-devices.md and docs/supported-devices.pt-BR.md (port/scripts/supported-devices.py write | check). The model list comes from port/packaging/models.txt; this file holds the default model, the status of each tested or reported model, adapters and connections. Status: tested (by us), works (a user report, with the issue), partial (works with a catch), untested (should work, nobody reported), unsupported. Only confirmed reports become works: model, version and what worked.",
+  "repo": "https://github.com/laurorual/MustardOS-R36S-port",
+  "default_model": {
+    "name": "R36S-V12 2023-08-18 Panel 0",
+    "status": "tested",
+    "en": "The default (no selection needed). Our R35S, both kernels.",
+    "pt": "O padrão (não precisa escolher). Nosso R35S, os dois kernels."
+  },
+  "models": {
+    "hl-r36h-v20-2024-05-18": {
+      "status": "works", "issues": [1, 2],
+      "en": "An R36H runs it (V20 or V21 not reported). No Menu button: use Configuration → General → Fn Button Substitute.",
+      "pt": "Um R36H roda o sistema (V20 ou V21 não informado). Sem botão Menu: use Configurações → Geral → Substituto do botão Fn."
+    },
+    "hl-r36h-v21-2024-11-18": {
+      "status": "works", "issues": [1, 2],
+      "en": "An R36H runs it (V20 or V21 not reported). No Menu button: use Configuration → General → Fn Button Substitute.",
+      "pt": "Um R36H roda o sistema (V20 ou V21 não informado). Sem botão Menu: use Configurações → Geral → Substituto do botão Fn."
+    },
+    "r36s-v12-2023-08-18-panel-4": {
+      "status": "works", "issues": [4],
+      "en": "v1.3.0, 4.4 and 5.10 kernels, with an RTL8821CU adapter.",
+      "pt": "v1.3.0, kernels 4.4 e 5.10, com um adaptador RTL8821CU."
+    },
+    "r36s-v12-2023-08-18-panel-4-vfp16": {
+      "status": "untested",
+      "en": "A test timing of Panel 4; pick it only if Panel 4 shows a glitch.",
+      "pt": "Um timing de teste do Panel 4; escolha só se o Panel 4 mostrar falhas na tela."
+    },
+    "r36s-v30-2025-18-11-2603": {
+      "status": "partial", "issues": [3],
+      "en": "Screen and controls work (also on boards marked 2552). Built-in Wi-Fi: found since v1.3.1, connects to a phone hotspot, not yet to the reporter's router.",
+      "pt": "Tela e controles funcionam (também em placas marcadas 2552). Wi-Fi interno: detectado desde a v1.3.1, conecta no hotspot do celular, ainda não no roteador de quem relatou."
+    },
+    "r36s-v12-2023-08-18-variant-1-panel-3-a": {
+      "status": "tested",
+      "en": "Our clone unit, 4.4 kernel (the unit is gone: later versions are not tested on it).",
+      "pt": "Nosso clone, kernel 4.4 (não temos mais o aparelho: versões novas não foram testadas nele)."
+    }
+  },
+  "unsupported": [
+    {"en": "Y3506 (\"soysauce\") boards", "pt": "Placas Y3506 (\"soysauce\")"},
+    {"en": "R50S", "pt": "R50S"},
+    {"en": "720p and 1024x768 screens", "pt": "Telas 720p e 1024x768"}
+  ],
+  "wifi": [
+    {"chip": "RTL8821CU", "id": "0bda:c820", "product": {"en": "generic \"802.11ac NIC\"", "pt": "genérico \"802.11ac NIC\""}, "radios": "wifi+bt", "kernels": "4.4, 5.10", "status": "tested",
+     "en": "Our bench adapter. Bluetooth: headsets, speakers, controllers.", "pt": "O adaptador da nossa bancada. Bluetooth: fones, caixas de som, controles."},
+    {"chip": "RTL8821CU", "id": "0bda:c811", "product": {"en": "generic", "pt": "genérico"}, "radios": "wifi+bt", "kernels": "4.4, 5.10", "status": "works", "issues": [4],
+     "en": "Dropped off USB with power save on; off by default since v1.3.1.", "pt": "Caía do USB com a economia de energia ligada; desligada por padrão desde a v1.3.1."},
+    {"chip": "RTL8822BU", "id": "2357:0115", "product": {"en": "TP-Link \"802.11ac NIC\"", "pt": "TP-Link \"802.11ac NIC\""}, "radios": "wifi", "kernels": "4.4, 5.10", "status": "tested",
+     "en": "5 GHz works.", "pt": "5 GHz funciona."},
+    {"chip": "RTL8812AU", "id": "2357:0101", "product": {"en": "TP-Link Archer T4U AC1200", "pt": "TP-Link Archer T4U AC1200"}, "radios": "wifi", "kernels": "5.10", "status": "tested",
+     "en": "", "pt": ""},
+    {"chip": "RTL8188FTV", "id": "0bda:f179", "product": {"en": "LB-Link BL-WN151", "pt": "LB-Link BL-WN151"}, "radios": "wifi", "kernels": "4.4", "status": "works", "issues": [2],
+     "en": "On an R36H, v1.3.0.", "pt": "Num R36H, v1.3.0."},
+    {"chip": "RTL8188EUS", "id": "0bda:8179", "product": {"en": "built into the R36S-V30", "pt": "interno do R36S-V30"}, "radios": "wifi", "kernels": "5.10", "status": "partial", "issues": [3],
+     "en": "Connects to a phone hotspot; not yet to the reporter's router (under investigation).", "pt": "Conecta no hotspot do celular; ainda não no roteador de quem relatou (em investigação)."},
+    {"chip": {"en": "Other Realtek: RTL8188EU/FTV, RTL8192CU, RTL8723BU, RTL8821AU, RTL8723AU, RTL8187; RTL8192SU (4.4 only)", "pt": "Outros Realtek: RTL8188EU/FTV, RTL8192CU, RTL8723BU, RTL8821AU, RTL8723AU, RTL8187; RTL8192SU (só 4.4)"}, "id": "", "product": {"en": "", "pt": ""}, "radios": "wifi", "kernels": "", "status": "untested",
+     "en": "Bluetooth of Realtek adapters other than the RTL8821CU: untested.", "pt": "Bluetooth de adaptadores Realtek além do RTL8821CU: não testado."},
+    {"chip": {"en": "MediaTek MT7601U; Ralink RT5370 and RT73 families; Atheros AR9271 (5.10 only)", "pt": "MediaTek MT7601U; famílias Ralink RT5370 e RT73; Atheros AR9271 (só 5.10)"}, "id": "", "product": {"en": "", "pt": ""}, "radios": "wifi", "kernels": "", "status": "untested",
+     "en": "", "pt": ""}
+  ],
+  "connections": [
+    {"en": "Second card (slot 2) for games", "pt": "Segundo cartão (slot 2) para jogos", "status": "tested", "note_en": "", "note_pt": ""},
+    {"en": "Android phone's USB tethering (USB-C port)", "pt": "Tethering USB de celular Android (porta USB-C)", "status": "tested", "note_en": "Connectivity → Wired Network: DHCP or static.", "note_pt": "Conectividade → Rede cabeada: DHCP ou estático."},
+    {"en": "USB Ethernet adapters", "pt": "Adaptadores Ethernet USB", "status": "untested", "note_en": "", "note_pt": ""},
+    {"en": "USB Function (MTP, ADB) and Direct Link", "pt": "Função USB (MTP, ADB) e Direct Link", "status": "untested", "note_en": "With a PC: unplug the charger from the DC port first.", "note_pt": "Com um PC: tire antes o carregador da porta DC."}
+  ]
+}

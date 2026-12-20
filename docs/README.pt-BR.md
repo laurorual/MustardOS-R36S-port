@@ -73,6 +73,9 @@ Experimental (não testado, retorno bem-vindo):
 
 Não suportado: placas Y3506 ("soysauce"), R50S, telas 720p e 1024x768.
 
+Todos os modelos e adaptadores com o estado de cada um (testado,
+relatado por usuários, não testado): [supported-devices.pt-BR.md](supported-devices.pt-BR.md).
+
 Dúvidas (Wi-Fi caindo, sem botão Fn, Bluetooth…): [FAQ.pt-BR.md](FAQ.pt-BR.md).
 Problemas conhecidos: [known-issues.md](known-issues.md) (em inglês).
 Testou outro modelo ou adaptador? Abra uma

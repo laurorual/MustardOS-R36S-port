@@ -72,6 +72,9 @@ Experimental (not tested, feedback welcome):
 Not supported: Y3506 ("soysauce") boards, R50S, 720p and 1024x768
 screens.
 
+Every model and adapter with its status (tested, reported by users,
+untested): [docs/supported-devices.md](docs/supported-devices.md).
+
 Questions (Wi-Fi drops, no Fn button, Bluetooth…): [FAQ.md](FAQ.md).
 Known issues: [docs/known-issues.md](docs/known-issues.md). Tried
 another model or adapter? Open an

@@ -137,7 +137,9 @@ incrementally; rootfs in `build/m3a/output`, boot chain in `build/m3b`):
 1. Licences: [LICENSING.md](LICENSING.md), `pending-licenses.json` and
    `port/scripts/third-party.sh` (rewrites THIRD-PARTY.txt; commit it)
    agree; `make-source-bundle.sh check` passes (`build-image.sh
-   legal-info` first if `build/m3a/output/legal-info` is gone).
+   legal-info` first if `build/m3a/output/legal-info` is gone);
+   `supported-devices.py check` passes (models.txt and the reports in
+   `supported-devices.json` match `docs/supported-devices*.md`).
 2. `build-image.sh image MustardOS-R36S-port-<version> --public`: also
    writes `<name>.img.xz` (+ `.sha256`, what users flash) and the update
    assets `<name>.p2.img.gz` + `<name>.p2.img.sha256`;
