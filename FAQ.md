@@ -26,6 +26,15 @@ Without Wi-Fi: copy the release's `.p2.img.gz` and `.p2.img.sha256` to
 `MUOS/update` on the card, then Applications → Task Toolkit → Install
 Firmware Update. Keep the console on the charger or above 30 % battery.
 
+**The online update says "Download failed", but Wi-Fi works.**
+Look at the rest of the message: if it says `need 2.8 GB free on the
+card`, the card is too full, not offline. An update needs about 2.8 GB
+free on the card for the download (2.3 GB for Install Firmware Update),
+because the old system is kept until the new one starts. Delete or move
+some games (big PSX, Dreamcast or PSP files free space fastest), then run
+Check for Online Update again. Your games, saves and settings are not
+touched by a failed attempt.
+
 ## Buttons
 
 **My console has no Fn/Menu button (R36H and others).**

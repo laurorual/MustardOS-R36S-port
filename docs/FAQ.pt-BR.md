@@ -29,6 +29,15 @@ para `MUOS/update` no cartão e rode Aplicativos → Ferramentas de sistema
 → Instalar atualização do sistema. Deixe o console no carregador ou com
 mais de 30 % de bateria.
 
+**A atualização online diz "Falha no download", mas o Wi-Fi funciona.**
+Veja o resto da mensagem: se ela diz `need 2.8 GB free on the card`, o
+cartão está cheio, não sem rede. A atualização precisa de cerca de
+2,8 GB livres no cartão para o download (2,3 GB para Instalar
+atualização do sistema), porque o sistema antigo fica guardado até o novo
+iniciar. Apague ou mova alguns jogos (arquivos grandes de PSX, Dreamcast
+ou PSP liberam espaço mais rápido) e rode Buscar atualização online de
+novo. Uma tentativa que falhou não mexe em jogos, saves e configurações.
+
 ## Botões
 
 **Meu console não tem botão Fn/Menu (R36H e outros).**
