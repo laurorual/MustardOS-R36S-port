@@ -39,11 +39,8 @@ MustardOS team.
   console's volume range.
 - After a warm reboot the RTL8821CU occasionally fails to start (about 1
   in 7): unplug and plug it again.
-- **R36S-V30 built-in Wi-Fi** (RTL8188EUS, since v1.3.1): it finds
-  networks and connects to a phone hotspot, but drops at once ("invalid
-  password") with one user's WPA2/WPA3 home router. A fix is being tested
-  ([#3](https://github.com/laurorual/MustardOS-R36S-port/issues/3)); a
-  router set to WPA2-PSK (AES) only may help.
+- **R36S-V30 built-in Wi-Fi** (RTL8188EUS): in v1.3.1 it can't connect to
+  routers with WPA2/WPA3 and is slow; fixed in v1.3.2.
 - At power-on the first Wi-Fi scan sometimes hangs; the system resets the
   adapter after 20 s, so Wi-Fi can take up to ~40 s to connect.
 - No HDMI output, no rumble (the R35S has no motor). The original

@@ -45,13 +45,16 @@ kernel_pin=fec2d9be5a199a98f0297063ebad8041851e083e # DavOS-5.10, 2026-12-05
 # only: it hides the RSNXE of a WPA2/WPA3 router from wpa_supplicant, which
 # then dropped it 0.1 s after every association; also patched there);
 # the worker's wifi_pref already names 8188eu first.
+# Issue #7 (2026-12-21): 8723du (RTL8723DU 0bda:d723, a Wi-Fi + Bluetooth
+# combo; this tree's rtw88 has the 8723D only as PCI).
 wifi_drivers='8821cu morrownr/8821cu-20210916 bda65aac150d2cde0df9603206eec23a6f3b77c4 8821cu
 88x2bu morrownr/88x2bu-20210702 418d71cc00cd18b4a671f8c49ecce9b19cbfd3c9 88x2bu
 8812au morrownr/8812au-20210820 4722250273e4316daf9d8688e9916ea94c36a5ff 8812au
 8188fu kelebek333/rtl8188fu cefa9185df3e56d7208a8c147d0cf57b2440908f rtl8188fu
 8821au morrownr/8821au-20210708 1a819991f5b75e64dfcf922b96a6681f367cbba0 8821au
 8723bu lwfinger/rtl8723bu af3a408d6399655b0db23c2c8720436ca725ca47 8723bu
-8188eu aircrack-ng/rtl8188eus af3bf004458f76b7aec33e9ba552cd382ed1f5c3 8188eu'
+8188eu aircrack-ng/rtl8188eus af3bf004458f76b7aec33e9ba552cd382ed1f5c3 8188eu
+8723du lwfinger/rtl8723du ae03b0861351f72808405ddda80e8aab105bcfce 8723du'
 iid=$(cat "$repo/build/phase4/rootfs-container.iid")
 sdk=$repo/build/phase4/graphics-config/output/host
 mkdir -p "$area" "$out" "$repo/build/logs"

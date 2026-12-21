@@ -19149,14 +19149,14 @@
    "path": "/lib/modules/5.10.252-DavOS/modules.alias",
    "type": "file",
    "mode": "644",
-   "sha256": "1eec718e791db0ea5d7334a4abce1c829844e1bde50c82a6aabed974edac8f79",
+   "sha256": "5ea1f213a089e86c74575e583721788ecf05bc31830df1a89e39e45416e2d66d",
    "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/modules.alias"
   },
   {
    "path": "/lib/modules/5.10.252-DavOS/modules.alias.bin",
    "type": "file",
    "mode": "644",
-   "sha256": "aff0811763d4781cc485ff89d7a8d9d7ba5a93795a56e77705c91b1b4bc16212",
+   "sha256": "2d1ed2a8cb093b1bc5817a06c49edd10060df266d2a45b1e228b3c25e25d7c89",
    "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/modules.alias.bin"
   },
   {
@@ -19191,14 +19191,14 @@
    "path": "/lib/modules/5.10.252-DavOS/modules.dep",
    "type": "file",
    "mode": "644",
-   "sha256": "74721ce044407c7a9a17e2c53fc40fa3144ad1e00715385de1e6151abed7064c",
+   "sha256": "3f636a830fed621205585e40f61690fc176ffdaed54daf216524046162107f19",
    "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/modules.dep"
   },
   {
    "path": "/lib/modules/5.10.252-DavOS/modules.dep.bin",
    "type": "file",
    "mode": "644",
-   "sha256": "64c7a2bbdd2d409469776d2a6f8d46187819bc67e0541034a802d349ab0abb9d",
+   "sha256": "794bf1bd37408da7b2e22e4db6812bb2f96582225ffb5bf5365985b59729bc21",
    "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/modules.dep.bin"
   },
   {
@@ -19249,11 +19249,25 @@
    "mode": "755"
   },
   {
+   "path": "/lib/modules/5.10.252-DavOS/extra/8188eu.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "684f2d8eb6a198e5df7db25524119ea014e5cbbc3b0711c6cf01bb2f6eb3ab4b",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/extra/8188eu.ko"
+  },
+  {
    "path": "/lib/modules/5.10.252-DavOS/extra/8723bu.ko",
    "type": "file",
    "mode": "644",
    "sha256": "e78aa06e1cbdec3a3bd0da65540f23cdb0b677380f1c671cc5f75bd211d720db",
    "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/extra/8723bu.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS/extra/8723du.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "df7a4ebe9b4a321c4ae17144aef9d59d43e5b3f335f7a44c443d77aa4ba54a23",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/extra/8723du.ko"
   },
   {
    "path": "/lib/modules/5.10.252-DavOS/extra/8812au.ko",

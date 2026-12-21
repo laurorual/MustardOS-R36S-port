@@ -55,7 +55,7 @@ System
   mubiOS by RazamaBazakart.
 - Linux kernel 5.10 (the default; DavOS, dArkOSen BSP kernel), GPL-2.0: https://github.com/djparentx/dArkOSen-BSP-kernel
   fec2d9be5a199a98f0297063ebad8041851e083e + the port's patches; USB Wi-Fi drivers (GPL-2.0): morrownr 8821cu,
-  88x2bu, 8812au, 8821au, kelebek333 rtl8188fu, lwfinger rtl8723bu and aircrack-ng rtl8188eus at the commits in the source bundle
+  88x2bu, 8812au, 8821au, kelebek333 rtl8188fu, lwfinger rtl8723bu and rtl8723du, and aircrack-ng rtl8188eus at the commits in the source bundle
 - Linux kernel 4.4 (rk351 BSP, the optional kernel), GPL-2.0: https://github.com/christianhaitian/linux $(git -C "$repo/build/phase4/linux-base" rev-parse HEAD 2>/dev/null || echo see-build-boot.sh)
 - U-Boot, GPL-2.0+: https://github.com/christianhaitian/RG351MP-u-boot 5606e804ffe8f9e5427d55c8da04c638f01a9391 + the port's patches
 - Rockchip rkbin boot payloads (DDR init, miniloader, BL31, BL32), rkbin LICENSE: https://github.com/rockchip-linux/rkbin

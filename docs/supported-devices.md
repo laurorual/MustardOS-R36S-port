@@ -80,7 +80,8 @@ Most R36S have no built-in Wi-Fi: use a USB adapter on the USB-C port. The chip 
 | RTL8822BU | `2357:0115` | TP-Link "802.11ac NIC" | Wi-Fi | 4.4, 5.10 | ✅ Tested | 5 GHz works. |
 | RTL8812AU | `2357:0101` | TP-Link Archer T4U AC1200 | Wi-Fi | 5.10 | ✅ Tested |  |
 | RTL8188FTV | `0bda:f179` | LB-Link BL-WN151 | Wi-Fi | 4.4 | 🟢 Works | On an R36H, v1.3.0. (issue [#2](https://github.com/laurorual/MustardOS-R36S-port/issues/2)) |
-| RTL8188EUS | `0bda:8179` | built into the R36S-V30 | Wi-Fi | 5.10 | 🟡 Partial | Connects to a phone hotspot; not yet to the reporter's router (under investigation). (issue [#3](https://github.com/laurorual/MustardOS-R36S-port/issues/3)) |
+| RTL8188EUS | `0bda:8179` | built into the R36S-V30 | Wi-Fi | 5.10 | 🟢 Works | Since v1.3.2 (WPA2/WPA3 routers, full speed). (issue [#3](https://github.com/laurorual/MustardOS-R36S-port/issues/3)) |
+| RTL8723DU | `0bda:d723` | generic "WiFi+Bluetooth 4.2" | Wi-Fi + Bluetooth | 5.10 | 🟡 Partial | Bluetooth audio works (R36H); Wi-Fi driver since v1.3.2, not confirmed yet. (issue [#7](https://github.com/laurorual/MustardOS-R36S-port/issues/7)) |
 | Other Realtek: RTL8188EU/FTV, RTL8192CU, RTL8723BU, RTL8821AU, RTL8723AU, RTL8187; RTL8192SU (4.4 only) |  |  | Wi-Fi |  | ⚪ Untested | Bluetooth of Realtek adapters other than the RTL8821CU: untested. |
 | MediaTek MT7601U; Ralink RT5370 and RT73 families; Atheros AR9271 (5.10 only) |  |  | Wi-Fi |  | ⚪ Untested |  |
 

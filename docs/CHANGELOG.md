@@ -3,6 +3,23 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
+## v1.3.2
+
+Wi-Fi and menu fixes from user reports.
+
+- **R36S-V30 built-in Wi-Fi** (RTL8188EUS) on the 5.10 kernel: it now
+  connects to routers with WPA2/WPA3 and is much faster (Realtek's own
+  driver). Tested by the user who reported it (issue #3).
+- **Configuration → General:** the rows below Fn Button Substitute opened
+  the next row's screen (issue #6).
+- **RTL8723DU** Wi-Fi + Bluetooth adapters: Wi-Fi driver added for the
+  5.10 kernel (issue #7; not confirmed yet).
+- **Updates** say how much space to free when the card is too full, before
+  downloading or installing.
+- 4.4 kernel on the R36S-V30: the USB port was reset every ~40 seconds.
+- `MUOS/log/network-last.log` records the Wi-Fi connection steps, without
+  passwords or network names.
+
 ## v1.3.1
 
 Menu access without an Fn button, wired network settings and phone USB
