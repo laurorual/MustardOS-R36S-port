@@ -19,6 +19,28 @@
         "dist/firmware/test128-m21g.img.zst.sha256",
         "dist/firmware/test128-m21g.manifest"
       ]
+    },
+    "test128-m21i": {
+      "reason": "v1.3.2 candidate: 8188eu and 8723du drivers, RSNXE wpa_supplicant patch, General menu fix (issues #3, #6, #7); on the R35S since 2026-12-21",
+      "files": [
+        "dist/firmware/test128-m21i.img.zst",
+        "build/m3a/test128-m21i.p2.img",
+        "dist/firmware/test128-m21i.img.zst.sha256",
+        "dist/firmware/test128-m21i.manifest"
+      ]
+    },
+    "v1.3.2-public": {
+      "reason": "v1.3.2 public release, waiting for the T3",
+      "files": [
+        "dist/firmware/MustardOS-R36S-port-v1.3.2.img.xz",
+        "dist/firmware/MustardOS-R36S-port-v1.3.2.img.xz.sha256",
+        "dist/firmware/MustardOS-R36S-port-v1.3.2.img.zst",
+        "dist/firmware/MustardOS-R36S-port-v1.3.2.img.zst.sha256",
+        "dist/firmware/MustardOS-R36S-port-v1.3.2.manifest",
+        "dist/firmware/MustardOS-R36S-port-v1.3.2.p2.img.gz",
+        "dist/firmware/MustardOS-R36S-port-v1.3.2.p2.img.sha256",
+        "build/m3a/MustardOS-R36S-port-v1.3.2.p2.img"
+      ]
     }
   },
   "keep": {

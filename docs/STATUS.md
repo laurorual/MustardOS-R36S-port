@@ -15,6 +15,8 @@ Phase 5 (own-card firmware). M1–M22 done; **v1.3.1 published**
 power save, combo-dongle Bluetooth without Wi-Fi; issues #1–#4 answered
 the same day; local release files deleted, on GitHub).
 **m21g is the recovery image** since 2026-12-19 (round 23 passed).
+**v1.3.2 candidate built 2026-12-21** (issues #3, #6, #7): m21i on the
+R35S, public image in `dist/firmware`; waits for the user's T3 (round 24).
 Current milestone: **M21 (P2)**: 5.10 requalification; its release
 v1.3.1 is out; left: the field update on original32 (round 22 items
 5–6), the backup stall, the exFAT Bluetooth copy-back nit.
@@ -23,10 +25,10 @@ v1.3.1 is out; left: the field update on original32 (round 22 items
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21g**
-  (reflashed by the user 2026-12-20 from the recovery image; p3 restored
-  from `build/m21/backup/test128-p3-20261219`, existing files kept; no
-  `MUOS/trial/p2-previous.img`): main = 5.10 `Image-81ec4dd51147`,
+  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21i** since
+  2026-12-21 (write-p2 over m21g, kept in `MUOS/trial/p2-previous.img`;
+  the card was reflashed 2026-12-20, p3 restored from
+  `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
   (the M24 Panfrost trial kernel is gone with the reflash; its
   `MUOS/kernel` files are back from the backup); previous = 4.4
@@ -62,7 +64,7 @@ card, bootloader included (procedures.md).
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.1 public | on GitHub (v1.3.1 = latest, 2026-12-20); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 2/5 (M2, m21g; m19f, m21h-firstboot and the
+`storage-retention.json`: 4/5 (M2, m21g, m21i, v1.3.2 public; m19f, m21h-firstboot and the
 v1.3.1 public files retired 2026-12-20). `build/release`: notes and
 publish script of v1.3.1 (templates; Portuguese notes in
 `docs/releases/`).
@@ -133,6 +135,20 @@ publish script of v1.3.1 (templates; Portuguese notes in
   Vulkan), 79 (5.10 the default, 4.4 an option).
 
 ## T3 queue
+
+**Round 24 (v1.3.2, m21i on the R35S):**
+1. Configuração → Geral, second page: every row below Substituto do botão
+   Fn opens its own screen (Data e hora, Idioma, Remapeamento de entradas).
+2. Conectividade → Rede Wi-Fi: forget and join again, connects.
+3. Conectividade → Configurações de rede → Economia de energia off, on.
+4. Bluetooth audio, a game, sleep and wake.
+5. original32 (v1.2.1): the two update files in `MUOS/update`, Instalar
+   atualização do sistema; games and settings stay (round 22 items 5-6).
+Then: `make-source-bundle.sh bundle/pack`, the commit in
+`build/release/publish-v1.3.2.sh`, and the user runs it.
+T2 of m21i (trial root, 2026-12-21): NES 60.0, PSP 14.3 (Vulkan, frame
+skip 1), sleep 2/2, liveness rxmoving, 8723du/8188eu/r8188eu/8723bu/8821au/
+8812au load+unload, detection (4 misses are the 4.4 names), root ro.
 
 Rounds 16–21 (M19, v1.3.0): done (milestones.md M19). Round 22 (M21,
 on m21c, 2026-12-19): items 1–4 OK (both of the user's TP-Link dongles
@@ -305,8 +321,9 @@ model and adapter the port lists. Items:
    0 % loss, 3-6 MB/s. Both fixes are in the tree for the next image.
    Issue #7 (Dipen425, RTL8723DU 0bda:d723): Bluetooth works, no Wi-Fi
    driver. Next version (user's OK 2026-12-21): lwfinger/rtl8723du
-   `ae03b086` in `build-kernel-510.sh`, `wifi_pref`, the udev blacklist,
-   LICENSING and the supported list; not compiled yet; the reporter tests.
+   `ae03b086` as `extra/8723du.ko` (in the v1.3.2 candidate). Test package
+   `dist/issue7-wifi-test.zip` for v1.3.1 (`build-issue7-package.sh`, T2 passed
+   without the chip); the reporter tests.
 9. Menu without a Fn button (decision 87, issue #1): Settings → General
    gets "Fn Button Substitute" (frontend 0009): Off / Hold Select / L3 /
    R3. Done in muinput (patch 0017 on the core source, built with the
