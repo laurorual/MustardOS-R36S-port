@@ -28,6 +28,28 @@
         "dist/firmware/test128-m21i.img.zst.sha256",
         "dist/firmware/test128-m21i.manifest"
       ]
+    },
+    "test128-m21j": {
+      "reason": "v1.3.1.1 developer image: m21i + Wi-Fi and Bluetooth back during the game after a sleep, headset called back; on the R35S since 2026-12-21",
+      "files": [
+        "dist/firmware/test128-m21j.img.zst",
+        "build/m3a/test128-m21j.p2.img",
+        "dist/firmware/test128-m21j.img.zst.sha256",
+        "dist/firmware/test128-m21j.manifest"
+      ]
+    },
+    "v1.3.1.1-public": {
+      "reason": "v1.3.1.1 public release files; retire after the publish is confirmed",
+      "files": [
+        "dist/firmware/MustardOS-R36S-port-v1.3.1.1.img.xz",
+        "dist/firmware/MustardOS-R36S-port-v1.3.1.1.img.xz.sha256",
+        "dist/firmware/MustardOS-R36S-port-v1.3.1.1.img.zst",
+        "dist/firmware/MustardOS-R36S-port-v1.3.1.1.img.zst.sha256",
+        "dist/firmware/MustardOS-R36S-port-v1.3.1.1.manifest",
+        "dist/firmware/MustardOS-R36S-port-v1.3.1.1.p2.img.gz",
+        "dist/firmware/MustardOS-R36S-port-v1.3.1.1.p2.img.sha256",
+        "build/m3a/MustardOS-R36S-port-v1.3.1.1.p2.img"
+      ]
     }
   },
   "keep": {

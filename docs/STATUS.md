@@ -15,9 +15,10 @@ Phase 5 (own-card firmware). M1–M22 done; **v1.3.1 published**
 power save, combo-dongle Bluetooth without Wi-Fi; issues #1–#4 answered
 the same day; local release files deleted, on GitHub).
 **m21g is the recovery image** since 2026-12-19 (round 23 passed).
-**v1.3.1.1 (hotfix) in preparation** (issues #3, #6, #7): m21i on the R35S
-plus the Bluetooth/in-game wake fixes installed live; the new dev and
-public images come next.
+**v1.3.1.1 (hotfix, issues #3, #6, #7) built 2026-12-21:** developer image
+m21j, public image and source zips; publishing approved by the user
+(`build/release/publish-v1.3.1.1.sh`, the user runs it). Then: tell #3,
+#6 and #7, retire the local release files.
 Current milestone: **M21 (P2)**: 5.10 requalification; its release
 v1.3.1 is out; left: the field update on original32 (round 22 items
 5–6), the backup stall, the exFAT Bluetooth copy-back nit.
@@ -150,9 +151,8 @@ user's request the dongle now comes back **during the game**
 services on CPU3; NES 0-4 slow frames per wake). 5: original32 already runs v1.3.1; it
 takes the hotfix when the rest is OK.
 Released as a **hotfix, v1.3.1.1** (user, 2026-12-21; v1.3.1's updater
-orders it). Next: new dev image, public image.
-Then: `make-source-bundle.sh bundle/pack`, the commit in
-`build/release/publish-v1.3.1.1.sh`, and the user runs it.
+orders it); the user approved it 2026-12-21, with original32's update
+(item 5) and the forget/join test (item 2) on the published version.
 T2 of m21i (trial root, 2026-12-21): NES 60.0, PSP 14.3 (Vulkan, frame
 skip 1), sleep 2/2, liveness rxmoving, 8723du/8188eu/r8188eu/8723bu/8821au/
 8812au load+unload, detection (4 misses are the 4.4 names), root ro.
