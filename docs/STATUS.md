@@ -296,6 +296,14 @@ model and adapter the port lists. Items:
    reproduced with the v1.3.1 library, then Date and Time, Device
    Lights (unavailable notice) and Input Remap open the right screens;
    release libmuxmod pinned, `c914b288…`).
+   Issue #3 (2026-12-21, their package test): the RSNXE fix is confirmed
+   on the V30; left: DHCP took ~90 s and downloads are slow, with power
+   save on. They were asked to repeat with Power Saving off; if it helps,
+   default off for 0bda:8179.
+   Issue #7 (Dipen425, RTL8723DU 0bda:d723): Bluetooth works, no Wi-Fi
+   driver. Next version (user's OK 2026-12-21): lwfinger/rtl8723du
+   `ae03b086` in `build-kernel-510.sh`, `wifi_pref`, the udev blacklist,
+   LICENSING and the supported list; not compiled yet; the reporter tests.
 9. Menu without a Fn button (decision 87, issue #1): Settings → General
    gets "Fn Button Substitute" (frontend 0009): Off / Hold Select / L3 /
    R3. Done in muinput (patch 0017 on the core source, built with the

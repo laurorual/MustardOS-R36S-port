@@ -716,8 +716,8 @@ The open problems behind each "partial" are in STATUS.
   deauth reason code" line = the console dropped it, not the router.
   Reproduced at T1 with hostap's own authenticator and supplicant; the
   patch in `port/patches/phase4-graphics/wpa_supplicant` accepts it for
-  non-SAE networks (a wrong password is still refused). Not yet
-  confirmed on the reporter's V30.
+  non-SAE networks (a wrong password is still refused). Confirmed
+  on the reporter's V30 (2026-12-21).
 - **Phone USB tethering (issue #2, 2026-12-19, POCO X7 Pro):** on the
   OTG port in host mode (OTG adapter; the console powers the phone) the
   phone enumerates as `2717:ff40`, then `2717:ff80` RNDIS when tethering
