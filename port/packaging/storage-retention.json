@@ -11,15 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m21g": {
-      "reason": "RECOVERY since 2026-12-19 (round 23 passed: Fn stand-in, wired network, power save, tethering at power-on). M21: m21f + ether waits for S91 at boot (tethering at power-on), wired Save row without value (frontend 0022)",
-      "files": [
-        "dist/firmware/test128-m21g.img.zst",
-        "build/m3a/test128-m21g.p2.img",
-        "dist/firmware/test128-m21g.img.zst.sha256",
-        "dist/firmware/test128-m21g.manifest"
-      ]
-    },
     "test128-m21i": {
       "reason": "v1.3.1.1 candidate: 8188eu and 8723du drivers, RSNXE wpa_supplicant patch, General menu fix (issues #3, #6, #7); on the R35S since 2026-12-21",
       "files": [
@@ -30,25 +21,12 @@
       ]
     },
     "test128-m21j": {
-      "reason": "v1.3.1.1 developer image: m21i + Wi-Fi and Bluetooth back during the game after a sleep, headset called back; on the R35S since 2026-12-21",
+      "reason": "RECOVERY since 2026-12-21 (v1.3.1.1 published; round 24 passed). v1.3.1.1 developer image: m21i + Wi-Fi and Bluetooth back during the game after a sleep, headset called back; on the R35S since 2026-12-21",
       "files": [
         "dist/firmware/test128-m21j.img.zst",
         "build/m3a/test128-m21j.p2.img",
         "dist/firmware/test128-m21j.img.zst.sha256",
         "dist/firmware/test128-m21j.manifest"
-      ]
-    },
-    "v1.3.1.1-public": {
-      "reason": "v1.3.1.1 public release files; retire after the publish is confirmed",
-      "files": [
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.1.img.xz",
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.1.img.xz.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.1.img.zst",
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.1.img.zst.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.1.manifest",
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.1.p2.img.gz",
-        "dist/firmware/MustardOS-R36S-port-v1.3.1.1.p2.img.sha256",
-        "build/m3a/MustardOS-R36S-port-v1.3.1.1.p2.img"
       ]
     }
   },

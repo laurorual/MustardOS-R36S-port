@@ -14,11 +14,9 @@ Phase 5 (own-card firmware). M1–M22 done; **v1.3.1 published**
 2026-12-20 (Fn stand-in, wired network settings, phone tethering, Wi-Fi
 power save, combo-dongle Bluetooth without Wi-Fi; issues #1–#4 answered
 the same day; local release files deleted, on GitHub).
-**m21g is the recovery image** since 2026-12-19 (round 23 passed).
-**v1.3.1.1 (hotfix, issues #3, #6, #7) built 2026-12-21:** developer image
-m21j, public image and source zips; publishing approved by the user
-(`build/release/publish-v1.3.1.1.sh`, the user runs it). Then: tell #3,
-#6 and #7, retire the local release files.
+**v1.3.1.1 (hotfix) published 2026-12-21** (issues #3 and #6 answered and
+closed, #7 asked to test the built-in RTL8723DU driver); local release
+files deleted. **m21j is the recovery image** since 2026-12-21.
 Current milestone: **M21 (P2)**: 5.10 requalification; its release
 v1.3.1 is out; left: the field update on original32 (round 22 items
 5–6), the backup stall, the exFAT Bluetooth copy-back nit.
@@ -27,8 +25,8 @@ v1.3.1 is out; left: the field update on original32 (round 22 items
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21i** since
-  2026-12-21 (write-p2 over m21g, kept in `MUOS/trial/p2-previous.img`;
+  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21j** since
+  2026-12-21 (write-p2 over m21i, kept in `MUOS/trial/p2-previous.img`;
   the card was reflashed 2026-12-20, p3 restored from
   `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
@@ -62,13 +60,14 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21g.img.zst` (raw `c5509fa2…`, p2 `f31cb053…`; `build/m3a/test128-m21g.p2.img`) | m21e + round 23 fixes: ether waits for S91 at boot (tethering at power-on), static save with empty gateway/DNS and lease prefill, Save row without value (frontend 0022) | on the R35S since 2026-12-19 (trial-root T2: NES 59.99, PSP 15.3, sleep 2/2, liveness rxmoving; the user's power-on tethering test OK on the same boot; then write-p2); **recovery since 2026-12-19** (round 23 passed) |
+| `dist/firmware/test128-m21j.img.zst` (raw `f1dbee23…`, p2 `e9bfa201…`; `build/m3a/test128-m21j.p2.img`) | v1.3.1.1 tree (m21i + Wi-Fi/Bluetooth back in the game after a sleep, headset called back) | on the R35S since 2026-12-21 (trial-root T2: NES 59.98, PSP 14.2, wake frames 2, liveness PASS; then write-p2); **recovery since 2026-12-21** (round 24 passed) |
+| `dist/firmware/test128-m21i.img.zst` | v1.3.1.1 candidate before the in-game wake work | kept (superseded by m21j) |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
-| v1.0.0-rc2 … v1.3.1 public | on GitHub (v1.3.1 = latest, 2026-12-20); local files and source zips deleted | T3 ok |
+| v1.0.0-rc2 … v1.3.1.1 public | on GitHub (v1.3.1.1 = latest, 2026-12-21); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 3/5 (M2, m21g, m21i; m19f, m21h-firstboot and the
+`storage-retention.json`: 3/5 (M2, m21i, m21j; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
 v1.3.1 public files retired 2026-12-20). `build/release`: notes and
-publish script of v1.3.1 (templates; Portuguese notes in
+publish script of v1.3.1.1 (templates; Portuguese notes in
 `docs/releases/`).
 
 ## Open problems
