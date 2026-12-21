@@ -304,5 +304,11 @@ overrides an earlier one where they conflict (noted inline).
     is plugged in, Bluetooth likewise while its stack is not ready, and
     Bluetooth moves right below Wi-Fi Network.
 
+89. (2026-12-21, issue #3) Fixes for a single reporter's test go out as a
+    test package, not a release: a zip with a `MUOS/init/*.sh` that
+    bind-mounts the fixed files (User Init Scripts, Advanced), attached to
+    the issue after T2; deleting the script reverts it. For #3 it follows
+    the reporter's Power Saving result.
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.
