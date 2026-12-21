@@ -23,12 +23,14 @@ v1.3.1 is out; left: the field update on original32 (round 22 items
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21c** (p2
-  `a109a7a6…`, written 2026-12-19 from the trial root; the old p2, m21b,
-  in `MUOS/trial/p2-previous.img`): main = 5.10 `Image-81ec4dd51147`,
+  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21g**
+  (reflashed by the user 2026-12-20 from the recovery image; p3 restored
+  from `build/m21/backup/test128-p3-20261219`, existing files kept; no
+  `MUOS/trial/p2-previous.img`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
-  and the M24 Panfrost trial (`Image-dc67460efdac`,
-  `panel0-00d29e54b11f.dtb`); previous = 4.4 `Image-c00fe5926868`.
+  (the M24 Panfrost trial kernel is gone with the reflash; its
+  `MUOS/kernel` files are back from the backup); previous = 4.4
+  `Image-c00fe5926868`.
   A promote of a trial with main's own files had copied main into
   previous (lost the 4.4 fallback); fixed in `muos-boot-slot` (keeps
   previous; T2 2026-12-17, in m19b).
@@ -263,10 +265,16 @@ model and adapter the port lists. Items:
    association (works on dArkOSen: vendor 8188eu, cfg80211). 5.10 now
    builds the vendor driver too (`extra/8188eu.ko`, aircrack-ng
    rtl8188eus; wifi_pref prefers it) and `network-last.log` gets a
-   masked `== wpa` section; T0/T1 done. **T2 pending** (device was
-   offline): modprobe 8188eu loads with no unknown symbols, 8821CU still
-   ready, the `== wpa` section; then the next image. #4 confirmed by the
-   reporter (closed).
+   masked `== wpa` section; T0/T1 done. T2 (2026-12-20, test128
+   reflashed with m21g, p3 data restored from the 12-19 backup with
+   `tar -k`): `8188eu.ko` loads from /tmp with no unknown symbols and
+   unloads cleanly, the 8821CU stays up; on the device the chip's alias
+   resolves to r8188eu and 8188eu, and wifi_pref picks 8188eu; the
+   `== wpa` section written by a real shutdown (new S89muos-data
+   bind-mounted, reverted by the reboot) with BSSID/SSID/profile masked;
+   8821CU ready 19 s after the reboot. p3 restore: 82/82 folders. Next image carries both. The reporter was asked to
+   test 4.4 (has the vendor 8188eu) to confirm the driver as the cause.
+   #4 confirmed by the reporter (closed).
 9. Menu without a Fn button (decision 87, issue #1): Settings → General
    gets "Fn Button Substitute" (frontend 0009): Off / Hold Select / L3 /
    R3. Done in muinput (patch 0017 on the core source, built with the
