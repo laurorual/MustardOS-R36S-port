@@ -1,0 +1,11 @@
+--- a/os_dep/linux/os_intfs.c
++++ b/os_dep/linux/os_intfs.c
+@@ -27,6 +27,8 @@
+ MODULE_DESCRIPTION("Realtek Wireless Lan Driver");
+ MODULE_AUTHOR("Realtek Semiconductor Corp.");
+ MODULE_VERSION(DRIVERVERSION);
++/* muOS R35S port: DavOS-5.10 exports filp_open and kernel_read in this namespace */
++MODULE_IMPORT_NS(VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver);
+ 
+ /* module param defaults */
+ int rtw_chip_version = 0x00;

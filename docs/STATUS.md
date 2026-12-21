@@ -258,7 +258,15 @@ model and adapter the port lists. Items:
    the Bluetooth store; fixed), docs.
 8. Issues #1–#4 as answers arrive (#4: item 12). #3: the V30's r8188eu is wext-only
    (fix 404c775; T2 on the R35S: 8821CU still ready in 5 s); in this
-   release.
+   release. 2026-12-20 (v1.3.1): it scans and joins a phone hotspot, but
+   the reporter's WPA3/WPA2 router drops it 0.1 s after each
+   association (works on dArkOSen: vendor 8188eu, cfg80211). 5.10 now
+   builds the vendor driver too (`extra/8188eu.ko`, aircrack-ng
+   rtl8188eus; wifi_pref prefers it) and `network-last.log` gets a
+   masked `== wpa` section; T0/T1 done. **T2 pending** (device was
+   offline): modprobe 8188eu loads with no unknown symbols, 8821CU still
+   ready, the `== wpa` section; then the next image. #4 confirmed by the
+   reporter (closed).
 9. Menu without a Fn button (decision 87, issue #1): Settings → General
    gets "Fn Button Substitute" (frontend 0009): Off / Hold Select / L3 /
    R3. Done in muinput (patch 0017 on the core source, built with the

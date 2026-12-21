@@ -109,6 +109,13 @@ case "${1:-}" in
               t=; [ ! -e "$n/phy80211" ] || t=phy80211; [ -n "$t" ] || [ ! -d "$n/wireless" ] || t=wext
               echo "${n##*/} ${t:--} $(cat "$n/operstate" 2>/dev/null) $(basename "$(readlink -f "$n/device/driver" 2>/dev/null)" 2>/dev/null)"
           done
+          # Issue #3 (2026-12-20): wpa_supplicant's own events (reason and
+          # status codes, handshake results), last 40; BSSIDs, SSIDs and
+          # profile names masked (no -d: no keys in this file).
+          echo "== wpa"
+          grep -E 'Trying to|Associated|CTRL-EVENT-(CONNECTED|DISCONNECTED|ASSOC-REJECT|AUTH-REJECT|SSID-TEMP-DISABLED)|WPA:|RSN:|SAE|PMF' \
+              /run/muos/network/private/wpa.log | tail -n 40 |
+              sed -E 's/([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}/xx:xx/g; s/([ (][Ss][Ss][Ii][Dd]=)("[^"]*"|'"'"'[^'"'"']*'"'"'|[^ ]*)/\1-/g; s/(SSID '"'"')[^'"'"']*/\1-/; s/id_str=[^]]*/id_str=-/g'
           echo "== dmesg"; dmesg | grep -E 'usb [0-9]+-|RTW|8821|8188|wlan|dwc2|ehci|ohci|[Ff]irmware'
         } > "$data/MUOS/log/network-last.log" 2>/dev/null || :
         # T3 round 2: also with the boot's other logs (system.prev* keep

@@ -679,6 +679,14 @@ The open problems behind each "partial" are in STATUS.
   so the worker finds them only through `wifi_pref`. `r8188eu` has no
   cfg80211 (wireless extensions only): its `wlan0` has `wireless/` but
   no `phy80211`; the worker accepts either (issue #3, 2026-12-19).
+  With it the V30's chip scans and joins a phone hotspot, but a router
+  in WPA2/WPA3 mode (the phone shows WPA3-Personal) drops 0.1 s after
+  every association; dArkOSen (vendor `8188eu`, cfg80211) connects to
+  the same router. Since 2026-12-20 5.10 also builds Realtek's vendor
+  driver (aircrack-ng rtl8188eus v5.3.9, `extra/8188eu.ko`, firmware
+  inside, 12 of r8188eu's 15 IDs); `wifi_pref` already prefers `8188eu`,
+  so r8188eu remains only for its 3 other IDs. Untested on a chip
+  (none on the bench).
 - **Built-in Wi-Fi (GitHub issue #3, 2026-12-18, untested):** 1 of the
   35 model DTBs (R36S-V30 2025-11-18 2603; also dArkOSen's R50S-V30, not
   a port model) has a `vcc_wifi` PMIC regulator (LDO_REG9, 3.3 V, always
