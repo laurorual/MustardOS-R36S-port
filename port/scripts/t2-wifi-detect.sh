@@ -15,6 +15,7 @@ cases='0bda c820 ff 8821cu
 0bda b812 ff 88x2bu
 0bda 8812 ff rtl8812au
 0bda b720 ff 8723bu
+0bda d723 ff 8723du
 148f 7601 ff mt7601u
 148f 5370 ff rt2800usb
 148f 2573 ff rt73usb
