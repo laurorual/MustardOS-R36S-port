@@ -78,34 +78,52 @@ BT_RETURN="$MUOS_RUN_DIR/bt_return" BT_BACK_PID="$MUOS_RUN_DIR/bt_back.pid"
 AUDIO_ON_BT() { timeout 3 pw-metadata 0 default.configured.audio.sink 2>/dev/null | grep -q 'bluez_output'; }
 AUDIO_LEAVE() { ! AUDIO_ON_BT || /opt/muos/script/mux/audio_sink.sh set-builtin; }
 CONNECTED() { timeout 5 bluetoothctl devices Connected 2>/dev/null | awk '{ print $2 }'; }
-BACK_STOP() {
-	[ -s "$BT_BACK_PID" ] && kill "$(cat "$BT_BACK_PID")" 2>/dev/null
+BACK_STOP() { # with its group: the calls in progress too
+	[ -s "$BT_BACK_PID" ] && kill -- "-$(cat "$BT_BACK_PID")" 2>/dev/null
 	rm -f "$BT_BACK_PID"
 }
-DEVICES_BACK() { # the `back` command, detached
-	sleep 3
-	for _ in 1 2 3; do
-		[ -s "$BT_RETURN" ] && HCI_UP || break
-		missing=
-		while read -r mac; do
-			CONNECTED | grep -qxF "$mac" && continue
-			missing=1
-			LOG_INFO "$0" 0 "BLUETOOTH" "$(printf "Calling '%s' back" "$mac")"
-			timeout 15 bluetoothctl connect "$mac" </dev/null >/dev/null 2>&1
-		done <"$BT_RETURN"
-		[ -n "$missing" ] || break
-		sleep 3
-	done
-	HCI_UP || return 0
-	sleep 4
-	AUDIO_ON_BT || for mac in $(CONNECTED); do
+AUDIO_BACK() { # CONNECTED_MACS: the sound to a connected headset; 1 = none there
+	for mac in $1; do
 		case "$(timeout 5 bluetoothctl info "$mac" 2>/dev/null | awk -F': ' '/^\tIcon:/ { print $2; exit }')" in
 			audio-*)
-				LOG_INFO "$0" 0 "BLUETOOTH" "$(printf "Audio to '%s' (connected before the monitor)" "$mac")"
-				/opt/muos/script/mux/audio_sink.sh set-bt "$mac"
-				break
+				AUDIO_ON_BT && return 0
+				LOG_INFO "$0" 0 "BLUETOOTH" "$(printf "Audio to '%s'" "$mac")"
+				/opt/muos/script/mux/audio_sink.sh set-bt "$mac" # waits for its sink
+				return 0
 				;;
 		esac
+	done
+	return 1
+}
+CALL() { # MACS
+	for mac in $1; do
+		LOG_INFO "$0" 0 "BLUETOOTH" "$(printf "Calling '%s' back" "$mac")"
+		timeout 15 bluetoothctl connect "$mac" </dev/null >/dev/null 2>&1
+	done
+	sleep 3
+}
+# The `back` command, detached. Polls instead of fixed waits (user: 23 s from
+# the wake to the sound). Ends when every device is back, after 3 calls, or,
+# with nothing to call (boot), after ~8 s.
+DEVICES_BACK() {
+	n=0 calls=0 caller='' routed=0
+	while HCI_UP; do
+		on=$(CONNECTED)
+		[ "$routed" = 1 ] || { AUDIO_BACK "$on" && routed=1; }
+		if [ -s "$BT_RETURN" ]; then
+			missing=$(printf '%s\n' "$on" | grep -vxF -f - "$BT_RETURN")
+			[ -n "$missing" ] || break
+			if [ -z "$caller" ] || ! kill -0 "$caller" 2>/dev/null; then
+				[ "$calls" -lt 3 ] || break
+				calls=$((calls + 1))
+				CALL "$missing" &
+				caller=$!
+			fi
+		elif [ "$routed" = 1 ] || [ "$n" -ge 16 ]; then
+			break
+		fi
+		sleep 0.5
+		n=$((n + 1))
 	done
 	rm -f "$BT_RETURN" "$BT_BACK_PID"
 }
@@ -121,13 +139,13 @@ READY_ONCE() { # an adapter is there: power it, refresh the device list, monitor
 		SET_STATE unavailable
 		return 1
 	fi
+	BACK_STOP
+	setsid "$0" back </dev/null >/dev/null 2>&1 &
+	printf "%s" "$!" >"$BT_BACK_PID"
 	/opt/muos/script/mux/bt_device.sh list
 	/opt/muos/script/mux/bt_monitor.sh start
 	WAIT_FOR MONITOR_UP 20 || :
 	SET_STATE ready
-	BACK_STOP
-	setsid "$0" back </dev/null >/dev/null 2>&1 &
-	printf "%s" "$!" >"$BT_BACK_PID"
 	LOG_SUCCESS "$0" 0 "BLUETOOTH" "Bluetooth is ready"
 }
 

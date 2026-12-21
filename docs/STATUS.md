@@ -17,7 +17,7 @@ the same day; local release files deleted, on GitHub).
 **m21g is the recovery image** since 2026-12-19 (round 23 passed).
 **v1.3.1.1 (hotfix) in preparation** (issues #3, #6, #7): m21i on the R35S
 plus the Bluetooth/in-game wake fixes installed live; the new dev and
-public images wait for the user's headset retest (round 24, item 4).
+public images come next.
 Current milestone: **M21 (P2)**: 5.10 requalification; its release
 v1.3.1 is out; left: the field update on original32 (round 22 items
 5–6), the backup stall, the exFAT Bluetooth copy-back nit.
@@ -145,14 +145,12 @@ that reconnected after the wake (at the game's exit, by design) had no
 sound until reconnected by hand; in a longer sleep it did not reconnect at
 all. Causes and fix: hardware-findings "Bluetooth after a sleep". On the
 user's request the dongle now comes back **during the game**
-(`muos-game-wake`: Wi-Fi and Bluetooth, 6 s after the wake). T2: NES and
-PS1 (CTR) add 1-3 slow frames of up to 46 ms, Wi-Fi ready 17-20 s after
-the wake; asleep again or game quit in the middle OK
-(`t2-wake-interrupt.sh`). **Pending: the user's headset retest** (the
-callback never ran with a headset in range). 5: original32 already runs v1.3.1; it
+(`muos-game-wake`, Wi-Fi and Bluetooth). User retest OK 2026-12-21, but
+23 s to the sound; now 8-11 s (fixed waits gone, settle 2.5 s, Bluetooth
+services on CPU3; NES 0-4 slow frames per wake). 5: original32 already runs v1.3.1; it
 takes the hotfix when the rest is OK.
 Released as a **hotfix, v1.3.1.1** (user, 2026-12-21; v1.3.1's updater
-orders it). Next, after the retest: new dev image, public image.
+orders it). Next: new dev image, public image.
 Then: `make-source-bundle.sh bundle/pack`, the commit in
 `build/release/publish-v1.3.1.1.sh`, and the user runs it.
 T2 of m21i (trial root, 2026-12-21): NES 60.0, PSP 14.3 (Vulkan, frame

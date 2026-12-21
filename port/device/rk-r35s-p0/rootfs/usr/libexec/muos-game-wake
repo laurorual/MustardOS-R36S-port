@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: MIT
 # The dongle back during a game after a sleep (v1.3.1.1 T3). M8 kept it off
 # until the game ended: brought up together with the wake, its USB scan,
-# firmware load and association stalled frames. Here it comes back late (the
-# resume's own work first) and on CPU3, with the game on CPU0-2 meanwhile.
+# firmware load and association stalled frames. Here all of it runs on CPU3,
+# with the game on CPU0-2 meanwhile, and starts after the resume's own work.
 # Then S75bluetooth.sh calls the headset back (/run/muos/bt_return).
-# t2-wake-frames.sh, NES, 45 s after the wake: 3-4 slow frames of up to
-# 46 ms (dongle off: 1-2 of up to 47 ms); Wi-Fi ready 17-20 s after the wake.
+# Measured with t2-wake-frames.sh: hardware-findings "Dongle back during
+# the game".
 # muos-suspend starts this and kills its process group at the next sleep or
 # when the game ends.
 #   muos-game-wake GAME_PID MODE
@@ -30,10 +30,19 @@ wait_for() { # SECONDS CONDITION...: also over 10 s after the bind without a don
 net_settled() { [ -e "$net/ready" ] || [ -e "$net/idle" ]; }
 bt_settled() { [ ! -e "$run/bt_return" ]; }
 command -v taskset > /dev/null && taskset -p 8 $$ > /dev/null 2>&1
-sleep 6
+delay=$(cat "$run/game-wake-delay" 2>/dev/null || echo 1) # T2 hook, whole seconds
+sleep "$delay"
 here && [ -e "$net/deferred" ] || exit 0
 : > "$run/game-wake" # S75bluetooth.sh: on CPU3 too
-/usr/libexec/muos-cpu-pin 7 "$game"
+# The dongle only enumerates and settles (2.5 s) at first; the heavy part
+# (mode switch, firmware) starts ~4.5 s after the wake. Until 3.5 s the game
+# stays on CPU1-3 (muos-suspend: CPU0 has the slot-2 rescan), then CPU0-2:
+# with the change at 5.5 s, 8 frames of 20-35 ms came in one second.
+( [ "$delay" -ge 3 ] || sleep "$((3 - delay)).5"; exec /usr/libexec/muos-cpu-pin 7 "$game" ) &
+# The headset's return runs in these (0.4 s of CPU, measured); not pipewire,
+# which plays the game's sound.
+bt_pin() { for p in $(pidof dbus-daemon bluetoothd wireplumber); do /usr/libexec/muos-cpu-pin "$1" "$p"; done; }
+bt_pin 8
 say "dongle back ($mode)"
 [ "$mode" != wifi ] || rm -f "$net/deferred" "$net/radio" "$net/idle"
 t=0
@@ -48,5 +57,6 @@ fi
 wait_for 60 bt_settled
 say "Wi-Fi $([ -e "$net/ready" ] && echo ready || echo off), Bluetooth $(cat "$run/bluetooth_state" 2>/dev/null), $(timeout 3 bluetoothctl devices Connected 2>/dev/null | grep -c .) device(s)"
 rm -f "$run/game-wake"
+bt_pin f
 ! here || /usr/libexec/muos-cpu-pin f "$game"
 exit 0

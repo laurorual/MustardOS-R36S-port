@@ -753,7 +753,8 @@ The open problems behind each "partial" are in STATUS.
 - **Wake timeline (M7 T2, 2 cycles, menu):** address 9.3/10.2 s after the
   wake: USB enumeration 1 s (CD-ROM mode), the 4 s settle, switch 0.8 s,
   8821cu load + firmware 2.1 s, association 0.75 s, DHCP 0.5 s. Only the
-  settle could shrink (2 s passed 3/3 in M4c, 0.27 s failed): not changed.
+  settle could shrink (2 s passed 3/3 in M4c, 0.27 s failed): 2.5 s
+  since v1.3.1.1.
 - **Dongle:**
   - Realtek, starts in storage mode `0bda:1a2b`.
   - `usb_modeswitch -K -v 0bda -p 1a2b` (StandardEject) switches it to
@@ -1652,14 +1653,17 @@ The open problems behind each "partial" are in STATUS.
   set_ios clock updates sleep (kworker ~0.4 s); muos-suspend resumes the
   game on CPU1-3 while Wi-Fi is deferred (all four after 5 s): 2–4 frames
   of 21–27 ms per wake, no hold (the 3 s hold of m8b is gone, default 0).
-- **Dongle back during the game (v1.3.1.1, `muos-game-wake`):** bound 6 s
-  after the wake, its work and the network start on CPU3, the game on
-  CPU0-2 until it is done. Slow frames in 45 s after the wake, 2 wakes
-  each: NES 3 and 4 (max 46 ms; dongle off, 30 s: 2 and 1, max 47 ms);
-  Bluetooth alone is no cheaper (3 and 3, max 40 ms). CTR (PS1): 11 and 3
-  (max 44 ms; dongle off, 28 s: 4 and 1, max 39 ms); the cluster at
-  ~12-13 s is in both, the game's own. Wi-Fi ready 17-20 s after the wake.
-  Heavy systems (PSP, N64, DC) not measured.
+- **Dongle back during the game (v1.3.1.1, `muos-game-wake`):** bound 1 s
+  after the wake (it only enumerates and settles at first), the game on
+  CPU0-2 from 3.5 s on, the network start and the Bluetooth services
+  (dbus-daemon, bluetoothd, wireplumber) on CPU3. With a headset, NES,
+  10 s asleep: sound on it ~8 s after the wake (~11 s after 100 s asleep),
+  Wi-Fi ready at 10-14 s, 4/4/0 slow frames in 32 s (max 42 ms; dongle
+  off: 2 and 1, max 47 ms). What did not work: the services left on every
+  CPU (8-12 slow frames, clustered at 5-7 s: dbus-daemon 0.36 s of CPU);
+  the game off CPU3 only at 5.5 s (10-15). First version (bound at 6 s,
+  4 s settle, fixed waits): sound after ~20 s. PS1 (CTR) measured with
+  that one only, heavy systems (PSP, N64, DC) not at all.
 - **Bluetooth after a sleep (v1.3.1.1):** the dongle loses power, so a
   headset disconnects and soon stops looking for the console: the console
   must call it (`/run/muos/bt_return`, S75bluetooth.sh). WirePlumber saves

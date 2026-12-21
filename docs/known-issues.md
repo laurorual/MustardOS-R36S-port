@@ -121,7 +121,7 @@ MustardOS team.
   (the system repairs it before each game). 200 % volume (overdrive)
   distorts, as in MustardOS.
 - After waking from sleep inside a game, Wi-Fi and Bluetooth come back
-  about 20 seconds later (a headset may take a little longer).
+  about 10 to 15 seconds later.
 - While a game is copied over Wi-Fi (SFTP), the menu can stall for
   seconds at a time: the card writes at about 3 MB/s and the menu waits
   for it whenever it reads or saves something. It is back to normal when

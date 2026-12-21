@@ -15,8 +15,8 @@
 # settle, mode switch and 8821cu firmware load land 4-8 s after the wake,
 # in the middle of play). network/deferred keeps the USB watchdog from
 # binding dwc2 meanwhile. T2 hook: /run/muos/wifi-wake-in-game (the old
-# behaviour). v1.3.1.1: muos-game-wake brings Wi-Fi and Bluetooth back 6 s
-# after the wake, during the game, on CPU3; a watcher does it at once when
+# behaviour). v1.3.1.1: muos-game-wake brings Wi-Fi and Bluetooth back
+# during the game, on CPU3; a watcher does it at once when
 # the game exits before that.
 # settings/power/shutdown (upstream default 600): seconds asleep before a
 # clean poweroff through init (RTC alarm); -1 sleep until woken; 2 power

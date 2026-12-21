@@ -13,7 +13,7 @@ Hotfix: Wi-Fi, Bluetooth and menu fixes.
 - **Configuration → General:** the rows below Fn Button Substitute opened
   the next row's screen (issue #6).
 - **Wi-Fi and Bluetooth after sleep in a game:** they now come back during
-  the game, about 20 seconds after waking (before: only when the game
+  the game, about 10 to 15 seconds after waking (before: only when the game
   ended), so RetroAchievements can go online again.
 - **Bluetooth headphones after sleep:** the console calls them back, and
   they no longer return without sound.

@@ -243,10 +243,11 @@ gen_conf() {
 # 0.27 s after power-up its firmware failed the BT-coex H2C and the radio
 # stayed deaf until a power cycle; 10 s worked every time (M4a T3). M4c
 # (t2-wake-wifi.sh, 2026-11-14): 5, 3 and 2 s passed 3/3 wakes each with no
-# H2C error, so 4 s (twice the shortest passing value) is the default.
+# H2C error; 4 s then, 2.5 s since v1.3.1.1 (a headset back sooner in a
+# game; every wake of its T2 passed).
 # T2 hook: /run/muos/network-settle-ms overrides it (settle experiments).
 settle_ms=$(cat /run/muos/network-settle-ms 2>/dev/null)
-case "$settle_ms" in ''|*[!0-9]*) settle_ms=4000 ;; esac
+case "$settle_ms" in ''|*[!0-9]*) settle_ms=2500 ;; esac
 # M4e.1: a dongle that comes back in CD-ROM mode while we wait for the
 # Wi-Fi mode (re-plugged after an unplug the kernel missed, or its own
 # reset) is switched again instead of waiting out the 30 s (M4e T3).
@@ -303,7 +304,7 @@ usb_mode_once() {
         case "$on" in ''|*[!0-9]*) on=0 ;; esac
         if [ "$on" -lt "$settle_ms" ]; then
             say "dongle powered $((on / 1000)) s ago: settle before the switch"
-            sleep $(( (settle_ms - on + 999) / 1000 ))
+            _s=$((settle_ms - on)); sleep "$((_s / 1000)).$(printf %03d $((_s % 1000)))"
         fi
         usb_modeswitch -K -v 0bda -p 1a2b -b "$bus" -g "$device" > "$state/private/usb-switch.log" 2>&1 || :
     fi
@@ -355,7 +356,7 @@ bt_switch() {
     [ "$(cat "$_bc/idVendor" 2>/dev/null):$(cat "$_bc/idProduct" 2>/dev/null)" = 0bda:1a2b ] || return 0
     _bon=$(cat "$_bc/power/connected_duration" 2>/dev/null || echo 0)
     case "$_bon" in ''|*[!0-9]*) _bon=0 ;; esac
-    [ "$_bon" -ge "$settle_ms" ] || sleep $(( (settle_ms - _bon + 999) / 1000 ))
+    [ "$_bon" -ge "$settle_ms" ] || { _s=$((settle_ms - _bon)); sleep "$((_s / 1000)).$(printf %03d $((_s % 1000)))"; }
     [ "$(cat "$_bc/idProduct" 2>/dev/null)" = 1a2b ] || return 0
     usb_modeswitch -K -v 0bda -p 1a2b -b "$(cat "$_bc/busnum")" -g "$(cat "$_bc/devnum")" > "$state/private/usb-switch.log" 2>&1 || :
     n=0; while [ "$n" -lt 100 ] && [ "$(cat "$_bc/idProduct" 2>/dev/null)" != c820 ] && [ "$(cat "$_bc/idProduct" 2>/dev/null)" != c811 ]; do sleep 0.1; n=$((n + 1)); done
