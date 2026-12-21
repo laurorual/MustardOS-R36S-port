@@ -280,8 +280,15 @@ model and adapter the port lists. Items:
    and the USB watchdog (fixed `1-1`) rebound it every ~38 s. Fixed in
    `muos-usb-watchdog` and `muos-usb-role` (dwc2's own bus; T0, T1 fake
    sysfs for bus 3, T2 on the R35S: finds 1-1, no rebinds). Next lead:
-   Power Saving off (dArkOSen's only Wi-Fi setting), then PMF/key_mgmt
-   as NetworkManager sets them; the `== wpa` log section will tell.
+   Power Saving off: no change (2026-12-21 log). Cause found (T1): both
+   kernels' 8188eu drivers are wext-only and hide the router's RSNXE, so
+   wpa_supplicant drops the handshake itself (hardware-findings "WPA2/WPA3
+   routers"). Test package `dist/issue3-wifi-test.zip` (decision 89,
+   `build-issue3-package.sh`): T2 on the R35S (normal boot, Wi-Fi already
+   up, truncated copy, other firmware version, log, removal); the V30
+   result decides. Next image: the same patch is in
+   `port/patches/phase4-graphics/wpa_supplicant`, build it with
+   `GOAL="wpa_supplicant-dirclean"`.
    Issue #6 (Dipen425, R36H, v1.3.1): Fn substitute, tethering and the
    online update confirmed; bug: on Configuration → General page 2 every
    row opened the next row's screen (the Fn row had no entry in the

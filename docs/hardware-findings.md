@@ -705,10 +705,19 @@ The open problems behind each "partial" are in STATUS.
   (buses 1, 2), so dwc2 is bus 3 and the chip `3-1` (2026-12-21 log):
   the USB watchdog and `muos-usb-role` used a fixed `1-1` and rebound
   dwc2 every ~38 s; both now take dwc2's own bus number
-  (`ff300000.usb/usbN/busnum`). On both kernels the vendor driver (4.4
-  `8188eu`) and the staging one show the same "assoc success" then
-  "indicate disassoc" ~0.13 s later with the reporter's WPA2/WPA3
-  router: the driver alone is not the cause.
+  (`ff300000.usb/usbN/busnum`).
+- **WPA2/WPA3 routers and wext-only drivers (issue #3, 2026-12-21):**
+  4.4's `8188eu` is wext-only too (Rockchip's tree, no cfg80211), like
+  5.10's staging `r8188eu`: both pass only the WPA, RSN and WPS elements
+  of a scan result. A WPA3-capable router also sends an RSNXE (`f4 01 20`,
+  SAE H2E) in EAPOL-Key message 3/4; wpa_supplicant 2.12 finds none in
+  its scan entry and drops the connection itself (reason 17), ~0.13 s
+  after "assoc success". The kernel log tells the side: no "sta recv
+  deauth reason code" line = the console dropped it, not the router.
+  Reproduced at T1 with hostap's own authenticator and supplicant; the
+  patch in `port/patches/phase4-graphics/wpa_supplicant` accepts it for
+  non-SAE networks (a wrong password is still refused). Not yet
+  confirmed on the reporter's V30.
 - **Phone USB tethering (issue #2, 2026-12-19, POCO X7 Pro):** on the
   OTG port in host mode (OTG adapter; the console powers the phone) the
   phone enumerates as `2717:ff40`, then `2717:ff80` RNDIS when tethering

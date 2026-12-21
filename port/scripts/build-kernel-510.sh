@@ -41,8 +41,9 @@ kernel_pin=fec2d9be5a199a98f0297063ebad8041851e083e # DavOS-5.10, 2026-12-05
 # claim) and 8723bu (RTL8723BU: this tree's rtl8xxxu has no 0bda:b720)
 # for the chips the README lists; RTL8192SU has no 5.10 driver (4.4 only).
 # Issue #3 (2026-12-20): 8188eu, Realtek's vendor RTL8188EUS driver
-# (cfg80211, as on 4.4 and dArkOSen) beside the staging r8188eu (wext
-# only), which drops a WPA2/WPA3 router 0.1 s after every association;
+# (cfg80211; 4.4's 8188eu is wext-only) beside the staging r8188eu (wext
+# only: it hides the RSNXE of a WPA2/WPA3 router from wpa_supplicant, which
+# then dropped it 0.1 s after every association; also patched there);
 # the worker's wifi_pref already names 8188eu first.
 wifi_drivers='8821cu morrownr/8821cu-20210916 bda65aac150d2cde0df9603206eec23a6f3b77c4 8821cu
 88x2bu morrownr/88x2bu-20210702 418d71cc00cd18b4a671f8c49ecce9b19cbfd3c9 88x2bu

@@ -1,0 +1,31 @@
+WPA2: accept an RSNXE the driver's scan results don't report
+
+wpa_supplicant drops the connection in EAPOL-Key message 3/4 (reason 17)
+when the access point sends an RSNXE that its scan entry lacks. The
+wext-only Realtek RTL8188EU drivers (r8188eu on 5.10, 8188eu on 4.4) pass
+only the WPA, RSN and WPS elements, so every WPA2/WPA3 (transition mode)
+router that sends one failed ~0.13 s after the association (GitHub issue
+#3). The RSNXE describes extensions a plain WPA2 association doesn't use;
+networks joined with SAE keep the strict check.
+
+SPDX-License-Identifier: BSD-3-Clause
+--- a/src/rsn_supp/wpa.c
++++ b/src/rsn_supp/wpa.c
+@@ -2267,7 +2267,16 @@
+ 		return -1;
+ 	}
+ 
+-	if (sm->proto == WPA_PROTO_RSN &&
++	/* muOS R35S port (issue #3): the wext-only Realtek drivers (r8188eu,
++	 * 8188eu) report just the WPA, RSN and WPS elements of a scan result,
++	 * so the RSNXE of a WPA2/WPA3 access point first shows up here. It
++	 * describes extensions (SAE H2E, PASN...) a plain WPA2 association
++	 * doesn't use: accept it instead of dropping the connection. */
++	if (sm->proto == WPA_PROTO_RSN && !sm->ap_rsnxe && ie->rsnxe &&
++	    !wpa_key_mgmt_sae(sm->key_mgmt)) {
++		wpa_msg(sm->ctx->msg_ctx, MSG_INFO,
++			"WPA: RSNXE only in EAPOL-Key msg 3/4 (not in the driver's scan results): accepted");
++	} else if (sm->proto == WPA_PROTO_RSN &&
+ 	    ((sm->ap_rsnxe && !ie->rsnxe) ||
+ 	     (!sm->ap_rsnxe && ie->rsnxe) ||
+ 	     (sm->ap_rsnxe && ie->rsnxe &&
