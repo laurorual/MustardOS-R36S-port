@@ -15,8 +15,9 @@ Phase 5 (own-card firmware). M1–M22 done; **v1.3.1 published**
 power save, combo-dongle Bluetooth without Wi-Fi; issues #1–#4 answered
 the same day; local release files deleted, on GitHub).
 **m21g is the recovery image** since 2026-12-19 (round 23 passed).
-**v1.3.2 candidate built 2026-12-21** (issues #3, #6, #7): m21i on the
-R35S, public image in `dist/firmware`; waits for the user's T3 (round 24).
+**v1.3.1.1 (hotfix) in preparation** (issues #3, #6, #7): m21i on the R35S
+plus the Bluetooth/in-game wake fixes installed live; the new dev and
+public images wait for the user's headset retest (round 24, item 4).
 Current milestone: **M21 (P2)**: 5.10 requalification; its release
 v1.3.1 is out; left: the field update on original32 (round 22 items
 5–6), the backup stall, the exFAT Bluetooth copy-back nit.
@@ -64,7 +65,7 @@ card, bootloader included (procedures.md).
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.1 public | on GitHub (v1.3.1 = latest, 2026-12-20); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 4/5 (M2, m21g, m21i, v1.3.2 public; m19f, m21h-firstboot and the
+`storage-retention.json`: 3/5 (M2, m21g, m21i; m19f, m21h-firstboot and the
 v1.3.1 public files retired 2026-12-20). `build/release`: notes and
 publish script of v1.3.1 (templates; Portuguese notes in
 `docs/releases/`).
@@ -136,16 +137,24 @@ publish script of v1.3.1 (templates; Portuguese notes in
 
 ## T3 queue
 
-**Round 24 (v1.3.2, m21i on the R35S):**
-1. Configuração → Geral, second page: every row below Substituto do botão
-   Fn opens its own screen (Data e hora, Idioma, Remapeamento de entradas).
-2. Conectividade → Rede Wi-Fi: forget and join again, connects.
-3. Conectividade → Configurações de rede → Economia de energia off, on.
-4. Bluetooth audio, a game, sleep and wake.
-5. original32 (v1.2.1): the two update files in `MUOS/update`, Instalar
-   atualização do sistema; games and settings stay (round 22 items 5-6).
+**Round 24 (v1.3.1.1, m21i on the R35S):**
+Results 2026-12-21: 1 and 3 OK. 2 (forget and join a network) can't be
+tested on a developer image (its private Wi-Fi config is not in the menu):
+on the public image. 4: Bluetooth audio, game and sleep OK, but a headset
+that reconnected after the wake (at the game's exit, by design) had no
+sound until reconnected by hand; in a longer sleep it did not reconnect at
+all. Causes and fix: hardware-findings "Bluetooth after a sleep". On the
+user's request the dongle now comes back **during the game**
+(`muos-game-wake`: Wi-Fi and Bluetooth, 6 s after the wake). T2: NES and
+PS1 (CTR) add 1-3 slow frames of up to 46 ms, Wi-Fi ready 17-20 s after
+the wake; asleep again or game quit in the middle OK
+(`t2-wake-interrupt.sh`). **Pending: the user's headset retest** (the
+callback never ran with a headset in range). 5: original32 already runs v1.3.1; it
+takes the hotfix when the rest is OK.
+Released as a **hotfix, v1.3.1.1** (user, 2026-12-21; v1.3.1's updater
+orders it). Next, after the retest: new dev image, public image.
 Then: `make-source-bundle.sh bundle/pack`, the commit in
-`build/release/publish-v1.3.2.sh`, and the user runs it.
+`build/release/publish-v1.3.1.1.sh`, and the user runs it.
 T2 of m21i (trial root, 2026-12-21): NES 60.0, PSP 14.3 (Vulkan, frame
 skip 1), sleep 2/2, liveness rxmoving, 8723du/8188eu/r8188eu/8723bu/8821au/
 8812au load+unload, detection (4 misses are the 4.4 names), root ro.
@@ -321,7 +330,7 @@ model and adapter the port lists. Items:
    0 % loss, 3-6 MB/s. Both fixes are in the tree for the next image.
    Issue #7 (Dipen425, RTL8723DU 0bda:d723): Bluetooth works, no Wi-Fi
    driver. Next version (user's OK 2026-12-21): lwfinger/rtl8723du
-   `ae03b086` as `extra/8723du.ko` (in the v1.3.2 candidate). Test package
+   `ae03b086` as `extra/8723du.ko` (in the v1.3.1.1 candidate). Test package
    `dist/issue7-wifi-test.zip` for v1.3.1 (`build-issue7-package.sh`, T2 passed
    without the chip); the reporter tests.
 9. Menu without a Fn button (decision 87, issue #1): Settings → General

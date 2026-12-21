@@ -40,7 +40,7 @@ MustardOS team.
 - After a warm reboot the RTL8821CU occasionally fails to start (about 1
   in 7): unplug and plug it again.
 - **R36S-V30 built-in Wi-Fi** (RTL8188EUS): in v1.3.1 it can't connect to
-  routers with WPA2/WPA3 and is slow; fixed in v1.3.2.
+  routers with WPA2/WPA3 and is slow; fixed in v1.3.1.1.
 - At power-on the first Wi-Fi scan sometimes hangs; the system resets the
   adapter after 20 s, so Wi-Fi can take up to ~40 s to connect.
 - No HDMI output, no rumble (the R35S has no motor). The original
@@ -120,8 +120,8 @@ MustardOS team.
 - **Sound:** rarely, sound stops in the menu until the next game starts
   (the system repairs it before each game). 200 % volume (overdrive)
   distorts, as in MustardOS.
-- After waking from sleep inside a game, Wi-Fi returns when the game
-  ends.
+- After waking from sleep inside a game, Wi-Fi and Bluetooth come back
+  about 20 seconds later (a headset may take a little longer).
 - While a game is copied over Wi-Fi (SFTP), the menu can stall for
   seconds at a time: the card writes at about 3 MB/s and the menu waits
   for it whenever it reads or saves something. It is back to normal when

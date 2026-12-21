@@ -1,0 +1,52 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# The dongle back during a game after a sleep (v1.3.1.1 T3). M8 kept it off
+# until the game ended: brought up together with the wake, its USB scan,
+# firmware load and association stalled frames. Here it comes back late (the
+# resume's own work first) and on CPU3, with the game on CPU0-2 meanwhile.
+# Then S75bluetooth.sh calls the headset back (/run/muos/bt_return).
+# t2-wake-frames.sh, NES, 45 s after the wake: 3-4 slow frames of up to
+# 46 ms (dongle off: 1-2 of up to 47 ms); Wi-Fi ready 17-20 s after the wake.
+# muos-suspend starts this and kills its process group at the next sleep or
+# when the game ends.
+#   muos-game-wake GAME_PID MODE
+#   MODE wifi: the whole network service, Bluetooth with it (the default)
+#        bt:   USB, the CD-ROM switch and btusb only; Wi-Fi still waits for
+#              the game's end (network/deferred)
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+run=/run/muos
+net=$run/network
+game=$1 mode=$2
+say() { printf '%s game-wake: %s\n' "$(cut -d' ' -f1 /proc/uptime)" "$*" >> /opt/muos/log/suspend.log; }
+here() { kill -0 "$game" 2>/dev/null; }
+plugged() { for d in /sys/bus/usb/devices/[0-9]*-*; do case "$d" in *:*) ;; *) [ ! -e "$d" ] || return 0 ;; esac; done; return 1; }
+wait_for() { # SECONDS CONDITION...: also over 10 s after the bind without a dongle
+    n=$1; shift
+    while [ "$n" -gt 0 ] && ! "$@"; do
+        sleep 1; n=$((n - 1)); t=$((t + 1))
+        [ "$t" -lt 10 ] || plugged || return 0
+    done
+}
+net_settled() { [ -e "$net/ready" ] || [ -e "$net/idle" ]; }
+bt_settled() { [ ! -e "$run/bt_return" ]; }
+command -v taskset > /dev/null && taskset -p 8 $$ > /dev/null 2>&1
+sleep 6
+here && [ -e "$net/deferred" ] || exit 0
+: > "$run/game-wake" # S75bluetooth.sh: on CPU3 too
+/usr/libexec/muos-cpu-pin 7 "$game"
+say "dongle back ($mode)"
+[ "$mode" != wifi ] || rm -f "$net/deferred" "$net/radio" "$net/idle"
+t=0
+dwc2=/sys/bus/platform/drivers/dwc2
+[ -e "$dwc2/ff300000.usb" ] || echo ff300000.usb > "$dwc2/bind"
+if [ "$mode" = wifi ]; then
+    /etc/init.d/S41muos-network start > /dev/null 2>&1
+    wait_for 60 net_settled
+else
+    /usr/libexec/muos-network/worker bt-switch >> "$net/worker.log" 2>&1
+fi
+wait_for 60 bt_settled
+say "Wi-Fi $([ -e "$net/ready" ] && echo ready || echo off), Bluetooth $(cat "$run/bluetooth_state" 2>/dev/null), $(timeout 3 bluetoothctl devices Connected 2>/dev/null | grep -c .) device(s)"
+rm -f "$run/game-wake"
+! here || /usr/libexec/muos-cpu-pin f "$game"
+exit 0

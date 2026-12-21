@@ -66,6 +66,50 @@ READY() {
 }
 MONITOR_UP() { [ -s "$MUOS_RUN_DIR/bt_monitor.pid" ]; }
 
+# v1.3.1.1 T3: a headset after a sleep. The adapter leaves with the dongle;
+# back, the headset either reconnected by itself within ~2 s, before
+# bt_monitor.sh listens (nobody routed the sound to it), or had given up
+# waiting (sleeps over about a minute). So: the built-in output when the
+# adapter leaves; when it is back, the devices that were connected before
+# the sleep (bt_return, muos-suspend) are called, and a headset the
+# monitor missed gets the sound.
+export PIPEWIRE_RUNTIME_DIR="${PIPEWIRE_RUNTIME_DIR:-/run}" XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run}"
+BT_RETURN="$MUOS_RUN_DIR/bt_return" BT_BACK_PID="$MUOS_RUN_DIR/bt_back.pid"
+AUDIO_ON_BT() { timeout 3 pw-metadata 0 default.configured.audio.sink 2>/dev/null | grep -q 'bluez_output'; }
+AUDIO_LEAVE() { ! AUDIO_ON_BT || /opt/muos/script/mux/audio_sink.sh set-builtin; }
+CONNECTED() { timeout 5 bluetoothctl devices Connected 2>/dev/null | awk '{ print $2 }'; }
+BACK_STOP() {
+	[ -s "$BT_BACK_PID" ] && kill "$(cat "$BT_BACK_PID")" 2>/dev/null
+	rm -f "$BT_BACK_PID"
+}
+DEVICES_BACK() { # the `back` command, detached
+	sleep 3
+	for _ in 1 2 3; do
+		[ -s "$BT_RETURN" ] && HCI_UP || break
+		missing=
+		while read -r mac; do
+			CONNECTED | grep -qxF "$mac" && continue
+			missing=1
+			LOG_INFO "$0" 0 "BLUETOOTH" "$(printf "Calling '%s' back" "$mac")"
+			timeout 15 bluetoothctl connect "$mac" </dev/null >/dev/null 2>&1
+		done <"$BT_RETURN"
+		[ -n "$missing" ] || break
+		sleep 3
+	done
+	HCI_UP || return 0
+	sleep 4
+	AUDIO_ON_BT || for mac in $(CONNECTED); do
+		case "$(timeout 5 bluetoothctl info "$mac" 2>/dev/null | awk -F': ' '/^\tIcon:/ { print $2; exit }')" in
+			audio-*)
+				LOG_INFO "$0" 0 "BLUETOOTH" "$(printf "Audio to '%s' (connected before the monitor)" "$mac")"
+				/opt/muos/script/mux/audio_sink.sh set-bt "$mac"
+				break
+				;;
+		esac
+	done
+	rm -f "$BT_RETURN" "$BT_BACK_PID"
+}
+
 READY_ONCE() { # an adapter is there: power it, refresh the device list, monitor
 	if ! WAIT_FOR BLUETOOTHD_READY 50; then
 		LOG_WARN "$0" 0 "BLUETOOTH" "bluetoothd did not respond within timeout"
@@ -81,6 +125,9 @@ READY_ONCE() { # an adapter is there: power it, refresh the device list, monitor
 	/opt/muos/script/mux/bt_monitor.sh start
 	WAIT_FOR MONITOR_UP 20 || :
 	SET_STATE ready
+	BACK_STOP
+	setsid "$0" back </dev/null >/dev/null 2>&1 &
+	printf "%s" "$!" >"$BT_BACK_PID"
 	LOG_SUCCESS "$0" 0 "BLUETOOTH" "Bluetooth is ready"
 }
 
@@ -123,12 +170,17 @@ case "${1:-}" in
 		DO_STOP
 		DO_START
 		;;
+	back) DEVICES_BACK ;;
 	hotplug) # udev: hci0 added (ACTION=add) or removed
 		pidof bluetoothd >/dev/null 2>&1 || exit 0
+		# in a game after a sleep: away from the game's CPUs (muos-game-wake)
+		[ ! -e "$MUOS_RUN_DIR/game-wake" ] || taskset -p 8 $$ >/dev/null 2>&1
 		if [ "${ACTION:-add}" = remove ]; then
 			LOG_INFO "$0" 0 "BLUETOOTH" "Adapter removed"
 			/opt/muos/script/mux/bt_monitor.sh stop
 			SET_STATE unavailable
+			BACK_STOP
+			AUDIO_LEAVE
 		else
 			LOG_INFO "$0" 0 "BLUETOOTH" "Adapter added"
 			SET_STATE starting

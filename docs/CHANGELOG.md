@@ -3,15 +3,20 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
-## v1.3.2
+## v1.3.1.1
 
-Wi-Fi and menu fixes from user reports.
+Hotfix: Wi-Fi, Bluetooth and menu fixes.
 
 - **R36S-V30 built-in Wi-Fi** (RTL8188EUS) on the 5.10 kernel: it now
   connects to routers with WPA2/WPA3 and is much faster (Realtek's own
   driver). Tested by the user who reported it (issue #3).
 - **Configuration → General:** the rows below Fn Button Substitute opened
   the next row's screen (issue #6).
+- **Wi-Fi and Bluetooth after sleep in a game:** they now come back during
+  the game, about 20 seconds after waking (before: only when the game
+  ended), so RetroAchievements can go online again.
+- **Bluetooth headphones after sleep:** the console calls them back, and
+  they no longer return without sound.
 - **RTL8723DU** Wi-Fi + Bluetooth adapters: Wi-Fi driver added for the
   5.10 kernel (issue #7; not confirmed yet).
 - **Updates** say how much space to free when the card is too full, before

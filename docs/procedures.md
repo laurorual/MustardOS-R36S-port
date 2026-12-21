@@ -601,6 +601,9 @@ frontend log); `build-yabasanshiro-sa.sh` keeps an unstripped
 (`addr2line` from the SDK). Wake
 diagnosis: `t2-wake-frames.sh` with `T2_WAKE_SAMPLE` / `T2_WAKE_STACKS`
 (sysrq-l backtraces, symbols from `build/m3b/kernel-output/System.map`).
+The dongle's return in a game: `t2-wake-interrupt.sh` (asleep again, game
+quit meanwhile); hooks `/run/muos/game-wake-mode` (`bt`, or `off` for the
+baseline) and `/run/muos/bt-return-test` (a MAC to call after the wake).
 
 **Safe mode:** create `/boot/muos-noui` on the FAT partition; the UI is
 skipped, SSH still comes up.

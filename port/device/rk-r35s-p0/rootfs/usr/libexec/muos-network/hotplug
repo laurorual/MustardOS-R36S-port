@@ -47,6 +47,8 @@ case "$1" in
         # the combo dongle's Bluetooth still needs the CD-ROM switch
         say "$1" 'Wi-Fi off in the menu: CD-ROM switch only'; /usr/libexec/muos-network/worker bt-switch; exit 0; }
     if why=$(busy); then say "$1" "ignored ($why)"; exit 0; fi
+    # v1.3.1.1: after a sleep in a game only Bluetooth is back (muos-game-wake)
+    [ ! -e "$state/deferred" ] || { say "$1" 'ignored (Wi-Fi comes back later in the game)'; exit 0; }
     # Our own switch or USB reset: the radio is already being brought up.
     [ ! -e "$state/radio" ] || [ ! -e "/sys/class/net/$(cat "$state/interface" 2>/dev/null)" ] || { say "$1" 'ignored (radio up)'; exit 0; }
     say "$1" 'restart the network service'

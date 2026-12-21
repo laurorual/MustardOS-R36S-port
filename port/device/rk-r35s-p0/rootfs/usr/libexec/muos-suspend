@@ -11,12 +11,13 @@
 #   not at all while the dongle settles in CD-ROM mode (M4b); association
 #   and DHCP continue in the background.
 # M8 (M7 T3: a libretro game stuttered for a while after the wake): woken
-# in a game, Wi-Fi stays down until the game ends (the dongle's CD-ROM
+# in a game, Wi-Fi stays down at first (the dongle's CD-ROM
 # settle, mode switch and 8821cu firmware load land 4-8 s after the wake,
-# in the middle of play); nothing in a game needs the network. A watcher
-# brings it up when the game process exits; network/deferred keeps the USB
-# watchdog from binding dwc2 meanwhile. T2 hook: /run/muos/wifi-wake-in-game
-# (the old behaviour, SSH back during the game).
+# in the middle of play). network/deferred keeps the USB watchdog from
+# binding dwc2 meanwhile. T2 hook: /run/muos/wifi-wake-in-game (the old
+# behaviour). v1.3.1.1: muos-game-wake brings Wi-Fi and Bluetooth back 6 s
+# after the wake, during the game, on CPU3; a watcher does it at once when
+# the game exits before that.
 # settings/power/shutdown (upstream default 600): seconds asleep before a
 # clean poweroff through init (RTC alarm); -1 sleep until woken; 2 power
 # off instead of sleeping. Charger connected: "fake sleep" (screen off,
@@ -99,9 +100,26 @@ track_event() { # suspend|resume|stop [END]
 }
 
 deferred=/run/muos/network/deferred
+stop_game_wake() {
+    [ -s "$run/game-wake.pid" ] && kill -- "-$(cat "$run/game-wake.pid")" 2>/dev/null
+    rm -f "$run/game-wake.pid" "$run/game-wake"
+}
 stop_watcher() {
     [ -s "$run/net-deferred.pid" ] && kill "$(cat "$run/net-deferred.pid")" 2>/dev/null
     rm -f "$run/net-deferred.pid"
+    stop_game_wake
+}
+# v1.3.1.1 T3: the Bluetooth devices in use, called back after the wake
+# (S75bluetooth.sh); without an adapter (asleep again before it was back)
+# the last list stays. And the headset's own mute off again before the
+# adapter goes (the game is paused by now): WirePlumber keeps a mute per
+# device, so the headset came back silent.
+bt_note() {
+    [ -d /sys/class/bluetooth/hci0 ] || return 0
+    timeout 3 bluetoothctl devices Connected 2>/dev/null | awk '{ print $2 }' > "$run/bt_return"
+    [ ! -s "$run/bt-return-test" ] || cp "$run/bt-return-test" "$run/bt_return" # T2 hook
+    [ -s "$run/bt_return" ] || { rm -f "$run/bt_return"; return 0; }
+    wpctl inspect @DEFAULT_AUDIO_SINK@ 2>/dev/null | grep -q bluez_output && wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 2>/dev/null
 }
 
 if [ "$shutdown" = 2 ]; then
@@ -164,6 +182,7 @@ if [ "$fake" = 1 ]; then
     # shellcheck disable=SC2086
     [ -z "${pids% }" ] || kill -CONT $pids
 else
+    bt_note
     net_down
     deadline=0
     echo 0 > "$rtc/wakealarm"
@@ -195,7 +214,7 @@ if [ "$fake" != 1 ]; then
     if [ -n "$retro$sa" ] && [ ! -e "$run/wifi-wake-in-game" ]; then
         defer=1
         mkdir -p "${deferred%/*}"; : > "$deferred"
-        say "Wi-Fi deferred until the game ends"
+        say "Wi-Fi deferred (muos-game-wake)"
     else
         rm -f "$deferred"
         net_up
@@ -234,6 +253,7 @@ if [ "$defer" = 1 ]; then
         while kill -0 "$game" 2>/dev/null; do sleep 1; done
         exec 9>"$run/suspend.lock"; flock 9 # after any sleep in progress
         if [ -e "$deferred" ]; then
+            stop_game_wake
             rm -f "$deferred"
             say "game ended: Wi-Fi up"
             net_up
@@ -241,6 +261,13 @@ if [ "$defer" = 1 ]; then
         rm -f "$run/net-deferred.pid"
     ) 9>&- &
     echo $! > "$run/net-deferred.pid"
+    # muos-game-wake: the dongle back in the game (T2 hook: game-wake-mode
+    # = bt, or off: M8's behaviour)
+    mode=$(cat "$run/game-wake-mode" 2>/dev/null || echo wifi)
+    if [ "$mode" != off ]; then
+        setsid /usr/libexec/muos-game-wake "$game" "$mode" < /dev/null 9>&- &
+        echo $! > "$run/game-wake.pid"
+    fi
 fi
 cut -d' ' -f1 /proc/uptime > "$run/input_resume"
 say "resumed"

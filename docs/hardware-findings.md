@@ -1652,6 +1652,21 @@ The open problems behind each "partial" are in STATUS.
   set_ios clock updates sleep (kworker ~0.4 s); muos-suspend resumes the
   game on CPU1-3 while Wi-Fi is deferred (all four after 5 s): 2–4 frames
   of 21–27 ms per wake, no hold (the 3 s hold of m8b is gone, default 0).
+- **Dongle back during the game (v1.3.1.1, `muos-game-wake`):** bound 6 s
+  after the wake, its work and the network start on CPU3, the game on
+  CPU0-2 until it is done. Slow frames in 45 s after the wake, 2 wakes
+  each: NES 3 and 4 (max 46 ms; dongle off, 30 s: 2 and 1, max 47 ms);
+  Bluetooth alone is no cheaper (3 and 3, max 40 ms). CTR (PS1): 11 and 3
+  (max 44 ms; dongle off, 28 s: 4 and 1, max 39 ms); the cluster at
+  ~12-13 s is in both, the game's own. Wi-Fi ready 17-20 s after the wake.
+  Heavy systems (PSP, N64, DC) not measured.
+- **Bluetooth after a sleep (v1.3.1.1):** the dongle loses power, so a
+  headset disconnects and soon stops looking for the console: the console
+  must call it (`/run/muos/bt_return`, S75bluetooth.sh). WirePlumber saves
+  mute per device (`default-routes`): the sleep's mute, saved as the
+  adapter left, brought the headset back silent; muos-suspend unmutes it
+  before the unbind. A headset that returns before bt_monitor.sh listens
+  is routed by S75bluetooth.sh.
 
 ## PortMaster and ports (M11)
 
