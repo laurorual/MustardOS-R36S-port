@@ -2,7 +2,8 @@ Test fix for GitHub issue #3 - MustardOS R36S port v1.3.1 only
 ==============================================================
 
 For consoles with built-in RTL8188EU Wi-Fi (R36S-V30) that find the
-network but can't connect to a WPA2/WPA3 router.
+network but can't connect to a WPA2/WPA3 router, or are slow on it.
+Test 2: replaces the first test package (copy over it).
 
 INSTALL
  1. Shut the console down, put the SD card in a computer.
@@ -26,5 +27,10 @@ CONTENTS
                              with wpa_supplicant.patch
  issue3-wifi/S89muos-data    adds the Wi-Fi connection events, without
                              passwords or names, to network-last.log (MIT)
+ issue3-wifi/8188eu.ko       Realtek's RTL8188EU driver (GPL-2.0, see
+                             GPL-2.0.txt) with 8188eu.patch
 Source: https://github.com/laurorual/MustardOS-R36S-port
         https://w1.fi/releases/wpa_supplicant-2.12.tar.gz
+        https://github.com/aircrack-ng/rtl8188eus
+        (commit af3bf004458f76b7aec33e9ba552cd382ed1f5c3), built by
+        port/scripts/build-kernel-510.sh in the first repository

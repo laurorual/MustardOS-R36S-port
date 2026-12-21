@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# Issue #3 test package (decision 89): dist/issue3-wifi-test.zip, a User Init
-# Script that puts a patched wpa_supplicant over v1.3.1's, in memory only.
+# Issue #3 test package (decision 89): dist/issue3-wifi-test2.zip, a User Init
+# Script that puts a patched wpa_supplicant and Realtek's 8188eu driver
+# (build-kernel-510.sh's, from build/m19/out) over v1.3.1's, in memory only.
 #
 #   build-issue3-package.sh   offline; build/m3a's Buildroot SDK and sources
 #
@@ -16,6 +17,8 @@ patch=$repo/port/patches/phase4-graphics/wpa_supplicant/0001-wpa2-accept-rsnxe-n
 tarball=$repo/build/phase4/rootfs-downloads/wpa_supplicant/wpa_supplicant-2.12.tar.gz
 wpa_old=4eced81cdf8fb24f711a85c7e399e740d746d9660d0affaff4a17dcb357c8baf # v1.3.1
 s89_old=f0ac410f7bfd013701ac7b80b80a11566f2c5d162c1af0cb6db16d0cc2dc3f92 # v1.3.1
+ko_old=64e7d8021b55a633846b87dc640a9a56ea16f414286836843ced34d6e3a846af # v1.3.1's r8188eu.ko
+mods=$repo/build/m19/out/modules-5.10.252-DavOS.tar.gz
 s89=$repo/port/device/rk-r35s-p0/rootfs/etc/init.d/S89muos-data
 sum() { sha256sum "$1" | cut -d' ' -f1; }
 
@@ -48,13 +51,17 @@ rm -rf "$z"; mkdir -p "$i/issue3-wifi"
 cp "$work/new.bin" "$i/issue3-wifi/wpa_supplicant"
 cp "$s89" "$i/issue3-wifi/S89muos-data"
 cp "$patch" "$i/issue3-wifi/wpa_supplicant.patch"
+tar -xzOf "$mods" lib/modules/5.10.252-DavOS/extra/8188eu.ko > "$i/issue3-wifi/8188eu.ko"
+cat "$repo"/port/patches/wifi-8188eu/*.patch > "$i/issue3-wifi/8188eu.patch"
+cp "$repo/build/m19/linux-5.10/LICENSES/preferred/GPL-2.0" "$i/issue3-wifi/GPL-2.0.txt"
 cat "$work/new/COPYING" "$work/new/README" > "$i/issue3-wifi/COPYING.txt" # the licence text is in README
 sed 's/$/\r/' "$pkg/README.txt" > "$z/README.txt"
 sed -e "s/@WPA_OLD@/$wpa_old/; s/@S89_OLD@/$s89_old/" \
-    -e "s/@WPA_NEW@/$(sum "$work/new.bin")/; s/@S89_NEW@/$(sum "$s89")/" "$pkg/issue3-wifi.sh" > "$i/issue3-wifi.sh"
+    -e "s/@WPA_NEW@/$(sum "$work/new.bin")/; s/@S89_NEW@/$(sum "$s89")/" \
+    -e "s/@KO_OLD@/$ko_old/; s/@KO_NEW@/$(sum "$i/issue3-wifi/8188eu.ko")/" "$pkg/issue3-wifi.sh" > "$i/issue3-wifi.sh"
 ! grep -q '@[A-Z]*_' "$i/issue3-wifi.sh"
 find "$z" -exec touch -d 2026-12-21T00:00:00Z {} +
-python3 -I - "$z" "$repo/dist/issue3-wifi-test.zip" <<'P'
+python3 -I - "$z" "$repo/dist/issue3-wifi-test2.zip" <<'P'
 import os, sys, zipfile
 root, out = sys.argv[1:]
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
@@ -63,4 +70,4 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
             p = os.path.join(d, f); z.write(p, os.path.relpath(p, root))
 P
 rm -rf "$work/old" "$work/new"
-sha256sum "$repo/dist/issue3-wifi-test.zip"
+sha256sum "$repo/dist/issue3-wifi-test2.zip"

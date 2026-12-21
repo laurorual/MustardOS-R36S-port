@@ -298,8 +298,10 @@ model and adapter the port lists. Items:
    release libmuxmod pinned, `c914b288…`).
    Issue #3 (2026-12-21, their package test): the RSNXE fix is confirmed
    on the V30; left: DHCP took ~90 s and downloads are slow, with power
-   save on. They were asked to repeat with Power Saving off; if it helps,
-   default off for 0bda:8179.
+   save on. Power Saving off: the same (ruled out). Test package 2
+   (`dist/issue3-wifi-test2.zip`, T2 passed on the R35S) swaps the staging
+   r8188eu for Realtek's 8188eu, which the next image already prefers, and
+   logs signal, loss and speed; the V30's result decides.
    Issue #7 (Dipen425, RTL8723DU 0bda:d723): Bluetooth works, no Wi-Fi
    driver. Next version (user's OK 2026-12-21): lwfinger/rtl8723du
    `ae03b086` in `build-kernel-510.sh`, `wifi_pref`, the udev blacklist,
