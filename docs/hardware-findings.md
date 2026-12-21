@@ -717,7 +717,9 @@ The open problems behind each "partial" are in STATUS.
   Reproduced at T1 with hostap's own authenticator and supplicant; the
   patch in `port/patches/phase4-graphics/wpa_supplicant` accepts it for
   non-SAE networks (a wrong password is still refused). Confirmed
-  on the reporter's V30 (2026-12-21).
+  on the reporter's V30 (2026-12-21). There the staging r8188eu also took
+  40-90 s to get an address and was slow, power save on or off; Realtek's
+  8188eu (cfg80211): 3 s, 0 % loss, 3-6 MB/s.
 - **Phone USB tethering (issue #2, 2026-12-19, POCO X7 Pro):** on the
   OTG port in host mode (OTG adapter; the console powers the phone) the
   phone enumerates as `2717:ff40`, then `2717:ff80` RNDIS when tethering

@@ -301,7 +301,8 @@ model and adapter the port lists. Items:
    save on. Power Saving off: the same (ruled out). Test package 2
    (`dist/issue3-wifi-test2.zip`, T2 passed on the R35S) swaps the staging
    r8188eu for Realtek's 8188eu, which the next image already prefers, and
-   logs signal, loss and speed; the V30's result decides.
+   logs signal, loss and speed. **Confirmed on the V30**: address in 3 s,
+   0 % loss, 3-6 MB/s. Both fixes are in the tree for the next image.
    Issue #7 (Dipen425, RTL8723DU 0bda:d723): Bluetooth works, no Wi-Fi
    driver. Next version (user's OK 2026-12-21): lwfinger/rtl8723du
    `ae03b086` in `build-kernel-510.sh`, `wifi_pref`, the udev blacklist,
