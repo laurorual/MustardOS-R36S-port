@@ -19,7 +19,13 @@
 #                          out, or none at boot); host again when it is
 #                          set back to Disabled (tweak.sh starts it)
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
-phy=0xff2c0100 port=/sys/bus/usb/devices/1-1
+phy=0xff2c0100
+# The device on the port: <bus>-1 on dwc2's own bus (issue #3: bus 3 on
+# 4.4 when the model DTB turns EHCI/OHCI on).
+port=/sys/bus/usb/devices/1-1
+for h in /sys/bus/platform/devices/ff300000.usb/usb[0-9]*; do
+    [ -r "$h/busnum" ] && { port=/sys/bus/usb/devices/$(cat "$h/busnum")-1; break; }
+done
 fn=/opt/muos/config/settings/advanced/usb_function
 pid=/run/muos/usb-role.pid
 say() { echo "$(cut -d' ' -f1 /proc/uptime) usb-role: $*"; }

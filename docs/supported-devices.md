@@ -19,8 +19,8 @@ What to expect on each console and adapter: what we tested, what users reported,
 | Model (as in the selector) | Status | Notes |
 |---|---|---|
 | **R36S-V12 2023-08-18 Panel 0** | ✅ Tested | The default (no selection needed). Our R35S, both kernels. |
-| HL-R36H-V20 2024-05-18 | 🟢 Works | An R36H runs it (V20 or V21 not reported). No Menu button: use Configuration → General → Fn Button Substitute. (issue [#1](https://github.com/laurorual/MustardOS-R36S-port/issues/1), [#2](https://github.com/laurorual/MustardOS-R36S-port/issues/2)) |
-| HL-R36H-V21 2024-11-18 | 🟢 Works | An R36H runs it (V20 or V21 not reported). No Menu button: use Configuration → General → Fn Button Substitute. (issue [#1](https://github.com/laurorual/MustardOS-R36S-port/issues/1), [#2](https://github.com/laurorual/MustardOS-R36S-port/issues/2)) |
+| HL-R36H-V20 2024-05-18 | 🟢 Works | An R36H runs it (V20 or V21 not reported). No Menu button: use Configuration → General → Fn Button Substitute (confirmed on v1.3.1, with phone USB tethering and the online update). (issue [#1](https://github.com/laurorual/MustardOS-R36S-port/issues/1), [#2](https://github.com/laurorual/MustardOS-R36S-port/issues/2), [#6](https://github.com/laurorual/MustardOS-R36S-port/issues/6)) |
+| HL-R36H-V21 2024-11-18 | 🟢 Works | An R36H runs it (V20 or V21 not reported). No Menu button: use Configuration → General → Fn Button Substitute (confirmed on v1.3.1, with phone USB tethering and the online update). (issue [#1](https://github.com/laurorual/MustardOS-R36S-port/issues/1), [#2](https://github.com/laurorual/MustardOS-R36S-port/issues/2), [#6](https://github.com/laurorual/MustardOS-R36S-port/issues/6)) |
 | R36S-V12 2023-08-18 Panel 4 | 🟢 Works | v1.3.0, 4.4 and 5.10 kernels, with an RTL8821CU adapter. (issue [#4](https://github.com/laurorual/MustardOS-R36S-port/issues/4)) |
 | R36S-V30 2025-18-11 2603 | 🟡 Partial | Screen and controls work (also on boards marked 2552). Built-in Wi-Fi: found since v1.3.1, connects to a phone hotspot, not yet to the reporter's router. (issue [#3](https://github.com/laurorual/MustardOS-R36S-port/issues/3)) |
 | HL-R46H-V22 2026-03-12 | ⚪ Untested |  |

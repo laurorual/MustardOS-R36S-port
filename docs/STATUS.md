@@ -275,6 +275,20 @@ model and adapter the port lists. Items:
    8821CU ready 19 s after the reboot. p3 restore: 82/82 folders. Next image carries both. The reporter was asked to
    test 4.4 (has the vendor 8188eu) to confirm the driver as the cause.
    #4 confirmed by the reporter (closed).
+   2026-12-21: on 4.4 (vendor 8188eu) the same 0.13 s drop, so not the
+   driver alone; plus our bug: with the V30 DTB on 4.4 dwc2 is USB bus 3
+   and the USB watchdog (fixed `1-1`) rebound it every ~38 s. Fixed in
+   `muos-usb-watchdog` and `muos-usb-role` (dwc2's own bus; T0, T1 fake
+   sysfs for bus 3, T2 on the R35S: finds 1-1, no rebinds). Next lead:
+   Power Saving off (dArkOSen's only Wi-Fi setting), then PMF/key_mgmt
+   as NetworkManager sets them; the `== wpa` log section will tell.
+   Issue #6 (Dipen425, R36H, v1.3.1): Fn substitute, tethering and the
+   online update confirmed; bug: on Configuration → General page 2 every
+   row opened the next row's screen (the Fn row had no entry in the
+   menu table). Fixed: frontend patch 0024 (T0 build; T2 on the R35S:
+   reproduced with the v1.3.1 library, then Date and Time, Device
+   Lights (unavailable notice) and Input Remap open the right screens;
+   release libmuxmod pinned, `c914b288…`).
 9. Menu without a Fn button (decision 87, issue #1): Settings → General
    gets "Fn Button Substitute" (frontend 0009): Off / Hold Select / L3 /
    R3. Done in muinput (patch 0017 on the core source, built with the

@@ -9,14 +9,14 @@
   },
   "models": {
     "hl-r36h-v20-2024-05-18": {
-      "status": "works", "issues": [1, 2],
-      "en": "An R36H runs it (V20 or V21 not reported). No Menu button: use Configuration → General → Fn Button Substitute.",
-      "pt": "Um R36H roda o sistema (V20 ou V21 não informado). Sem botão Menu: use Configurações → Geral → Substituto do botão Fn."
+      "status": "works", "issues": [1, 2, 6],
+      "en": "An R36H runs it (V20 or V21 not reported). No Menu button: use Configuration → General → Fn Button Substitute (confirmed on v1.3.1, with phone USB tethering and the online update).",
+      "pt": "Um R36H roda o sistema (V20 ou V21 não informado). Sem botão Menu: use Configurações → Geral → Substituto do botão Fn (confirmado na v1.3.1, com o tethering USB do celular e a atualização online)."
     },
     "hl-r36h-v21-2024-11-18": {
-      "status": "works", "issues": [1, 2],
-      "en": "An R36H runs it (V20 or V21 not reported). No Menu button: use Configuration → General → Fn Button Substitute.",
-      "pt": "Um R36H roda o sistema (V20 ou V21 não informado). Sem botão Menu: use Configurações → Geral → Substituto do botão Fn."
+      "status": "works", "issues": [1, 2, 6],
+      "en": "An R36H runs it (V20 or V21 not reported). No Menu button: use Configuration → General → Fn Button Substitute (confirmed on v1.3.1, with phone USB tethering and the online update).",
+      "pt": "Um R36H roda o sistema (V20 ou V21 não informado). Sem botão Menu: use Configurações → Geral → Substituto do botão Fn (confirmado na v1.3.1, com o tethering USB do celular e a atualização online)."
     },
     "r36s-v12-2023-08-18-panel-4": {
       "status": "works", "issues": [4],

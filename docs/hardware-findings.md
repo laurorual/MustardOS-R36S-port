@@ -701,7 +701,14 @@ The open problems behind each "partial" are in STATUS.
   there; `network-last.log` lists the USB devices of every bus.
   The reporter's V30 (board print "2552") on 5.10 with that step: the
   chip is `1-1 0bda:8179` on the OTG bus, EHCI/OHCI stay empty
-  (2026-12-19 log).
+  (2026-12-19 log). On 4.4 the same DTB registers EHCI and OHCI first
+  (buses 1, 2), so dwc2 is bus 3 and the chip `3-1` (2026-12-21 log):
+  the USB watchdog and `muos-usb-role` used a fixed `1-1` and rebound
+  dwc2 every ~38 s; both now take dwc2's own bus number
+  (`ff300000.usb/usbN/busnum`). On both kernels the vendor driver (4.4
+  `8188eu`) and the staging one show the same "assoc success" then
+  "indicate disassoc" ~0.13 s later with the reporter's WPA2/WPA3
+  router: the driver alone is not the cause.
 - **Phone USB tethering (issue #2, 2026-12-19, POCO X7 Pro):** on the
   OTG port in host mode (OTG adapter; the console powers the phone) the
   phone enumerates as `2717:ff40`, then `2717:ff80` RNDIS when tethering

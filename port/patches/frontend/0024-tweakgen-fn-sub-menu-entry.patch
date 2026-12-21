@@ -1,0 +1,18 @@
+From: muOS R35S port
+Subject: [PATCH] 0024-tweakgen-fn-sub-menu-entry
+
+SPDX-License-Identifier: GPL-3.0
+---
+--- a/frontend/module/muxtweakgen.c
++++ b/frontend/module/muxtweakgen.c
+@@ -723,6 +723,10 @@
+     {NULL, &kiosk_pass, menu_toggle, visible_audiosink},
+     {NULL, &kiosk_pass, menu_toggle, NULL}, // Hotkey DPAD
+     {NULL, &kiosk_pass, menu_toggle, NULL}, // Hotkey Screenshot
++    /* R35S port (GitHub issue #6): the Fn Button Substitute row (patch
++       0009) sits here in the list; without its entry every row below it
++       opened the next row's screen. */
++    {NULL, &kiosk_pass, menu_toggle, NULL}, // Fn Button Substitute
+     {NULL, &kiosk_pass, menu_toggle, NULL}, // Startup Mode
+     {"rtc", &kiosk.datetime.clock, menu_clock, NULL},
+     {"language", &kiosk.config.language, menu_clock, NULL},
