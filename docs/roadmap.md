@@ -186,6 +186,31 @@ rule (AGENTS.md): performance first.
   device mode and Direct Link between two consoles gets a T3. Must hold
   for every model (R36S-V22's `vcc_host` on GPIO0_B7 is a real switch).
   Details: hardware-findings "VBUS in the DTBs".
+- **Faster boot** (user, 2026-12-22: wanted, not a priority now). The
+  menu appears ~15 s after power-on (procedures "Boot and runtime");
+  PaperPlaneOS reaches its menu in ~1.7 s on an R36S V30 (0.8 s loader,
+  0.9 s Linux to first frame), with a minimal frontend and no udev. A
+  muOS-frontend port won't reach that; the aim is to cut what runs
+  before the first frame.
+  1. Measure first: U-Boot (power-on to kernel), kernel (dmesg to
+     `Run /sbin/init`), each init script (`muos-rc` timestamps), the
+     frontend to its first frame. Decide the items below by the numbers.
+  2. Userspace (T2, no bootloader write): start network, Bluetooth,
+     battery and the other non-UI services after the menu's first frame;
+     skip p3's fsck when it was unmounted cleanly (keep it after a
+     power loss; exFAT/FAT dirty bit); avoid a full udev coldplug before
+     the UI; trim what S91 rebuilds on every boot.
+  3. Kernel: LZ4 image; `quiet loglevel=3`; what the first frame needs
+     built in, the rest as modules loaded after it; an SD tuning cache
+     (the kernel stores the card's tuning phase on p1, the next boot
+     tries it first; PaperPlane's kernel patch 1010, GPL-2.0).
+  4. U-Boot (bootloader write: the user present): silent console, no
+     logo delay, kernel data CRC off; the per-file SHA256 checks cost
+     time but protect the boot records, keep them unless measured large.
+     PaperPlane's mainline U-Boot patches (caches on before relocation,
+     no DT scan before relocation, word-sized LZ4/memmove) only apply
+     to a mainline U-Boot (Kernel base).
+  Every item must hold for all models and the clones.
 - Overclock beyond stock (CPU above 1512 MHz, GPU above 520 MHz) as a
   labelled option.
 - Later model waves: R50S (other input names), the Y3506 boards, the
@@ -222,3 +247,18 @@ rule (AGENTS.md): performance first.
 
 5.10 is the P2 base (decision 77); the Mali licence question still
 counts for Panfrost later.
+
+**PaperPlaneOS** (github.com/PaperPlaneOS/paperplane, seen 2026-12-22)
+is a second mainline reference for the RK3326: Linux 7.2, mainline
+U-Boot 2026.01 with rkbin BL31 and the closed DDR init/miniloader, Mesa
+26.2 Panfrost (GLES 3.1, KMS/GBM), A/B system slots with a fallback
+kernel. Kernel patches cover the generic DSI panel, the odroidgo3
+joypad on 7.2, the rk817 charger, PX30 DMC devfreq, NPLL 1040 MHz for a
+520 MHz GPU, a dw_mmc SD tuning cache and rtl8xxxu fixes for 8188F/EU.
+It supports only Panel 4 boards (V12 Panel 4, V21, V22, R36H) and the
+V30, **not Panel 0 or the clones** (its README warns a clone can be
+damaged): never boot it on the bench R35S or the clone. Licences: the
+kernel and U-Boot patches are GPL-2.0 (reusable with attribution in
+LICENSING.md), the rest is GPL-3.0. It publishes no per-system frame
+rates, so it doesn't reopen M24's round 2 by itself; a 6.x/7.x
+evaluation would compare it with ROCKNIX.

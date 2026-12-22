@@ -310,5 +310,10 @@ overrides an earlier one where they conflict (noted inline).
     the issue after T2; deleting the script reverts it. For #3 it follows
     the reporter's Power Saving result.
 
+90. (2026-12-22) Faster boot goes into the roadmap ("Other tracks",
+    measurement first, then userspace, kernel, U-Boot items), not
+    prioritized now. PaperPlaneOS is recorded as a mainline reference
+    (Kernel base); it doesn't support Panel 0 or the clones.
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.
