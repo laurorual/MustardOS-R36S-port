@@ -97,6 +97,28 @@ Tire o fone e rode Aplicativos → Ferramentas de sistema → Diagnósticos →
 
 ## Jogos
 
+**Como preparo um cartão para o slot 2?**
+O slot 2 é só para jogos; o sistema, as BIOS, os saves e os temas ficam
+no cartão do slot 1. Formate o segundo cartão com uma partição em
+**exFAT** (a escolha comum), FAT32 ou ext4; NTFS não é aceito. Coloque
+os jogos numa pasta `ROMS`, com uma pasta por sistema, com os mesmos
+nomes do cartão do slot 1 (`GBA`, `MD`, `PSX`...):
+
+```
+ROMS/
+  GBA/
+    jogo.gba
+  MD/
+    jogo.md
+  PSX/
+    jogo.chd
+```
+
+O console cria `ROMS`, `ARCHIVE` e `ports` no cartão na primeira vez que
+o lê, e um cartão já organizado assim (vindo de outro aparelho com muOS,
+por exemplo) funciona do jeito que está. Desligue o console antes de
+tirar o cartão.
+
 **Jogos de PSP, Dreamcast ou Saturn estão lentos.**
 O limite é o calor do chip. Jogue na bateria (carregar enquanto joga
 esquenta o chip e o deixa mais lento); alguns jogos pesados continuam

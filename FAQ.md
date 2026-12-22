@@ -94,6 +94,28 @@ Unplug the headphones and run Applications → Task Toolkit → Diagnostics
 
 ## Games
 
+**How do I set up a card for slot 2?**
+Slot 2 is for games only; the system, BIOS files, saves and themes stay
+on the card in slot 1. Format the second card with one partition in
+**exFAT** (the usual choice), FAT32 or ext4; NTFS is not supported. Put
+the games in a `ROMS` folder with one folder per system, named as on the
+slot-1 card (`GBA`, `MD`, `PSX`...):
+
+```
+ROMS/
+  GBA/
+    game.gba
+  MD/
+    game.md
+  PSX/
+    game.chd
+```
+
+The console creates `ROMS`, `ARCHIVE` and `ports` on the card the first
+time it reads it, and a card already laid out this way (from another
+muOS device, for example) works as it is. Power off the console before
+you take the card out.
+
 **PSP, Dreamcast or Saturn games are slow.**
 These are limited by the chip's heat. Play them on battery (charging
 while playing heats the chip and slows it down); some heavy games stay
