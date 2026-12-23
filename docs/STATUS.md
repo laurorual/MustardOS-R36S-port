@@ -16,8 +16,8 @@ power save, combo-dongle Bluetooth without Wi-Fi; issues #1–#4 answered
 the same day; local release files deleted, on GitHub).
 **v1.3.1.1 (hotfix) published 2026-12-21** (issues #3 and #6 answered and
 closed, #7 asked to test the built-in RTL8723DU driver); local release
-files deleted. **m21l is the recovery image** since 2026-12-23
-(m21j before).
+files deleted. **m21n is the recovery image** since 2026-12-23
+(round 26 passed; m21l before).
 Current milestone: **M21 (P2)**: 5.10 requalification; its release
 v1.3.1 is out; left: the field update on original32 (round 22 items
 5–6), the backup stall, the exFAT Bluetooth copy-back nit.
@@ -34,7 +34,9 @@ v1.3.1 is out; left: the field update on original32 (round 22 items
   profile, an option (`ext-davcast`, Vulkan): Crazy Taxi race 58–82 %,
   Power Stone 2 intro 88–97 %; Flycast 2022 (~78 % against ~63 % in Crazy
   Taxi's demo) stays the default. Fixed on the way, in Flycast v2.7 too:
-  digital L2/R2 did nothing; Fn+Start could cut the auto state.
+  digital L2/R2 did nothing; Fn+Start could cut the auto state; the face
+  buttons went by label (A right), now by position (A bottom). The user
+  (T3): 2022 slightly faster but its sound skips, DavCast's slows instead.
 Benches: emulator-survey. DavPSP (decision 91) is the PSP default since
 m21l. Next P3 item: the emulator survey's list (decision 82; DSperate
 first), or DavCast v1.0.0 if its source is published.
@@ -81,14 +83,13 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21n.img.zst` (raw `b28165fb…`, p2 `6154cac6…`; `build/m3a/test128-m21n.p2.img`) | m21m + DavCast (DC option), Flycast v2.7 with working L2/R2 and an uncut auto state | on the R35S since 2026-12-23 (trial-root T2: DavCast race 73–80 % at 1296 MHz, sleep/wake with sound and Wi-Fi back, quit 2.2 s and resume; Flycast v2.7 R2, whole state, clean exit; NES 59.98; root ro; then write-p2); T3 round 26 open |
+| `dist/firmware/test128-m21n.img.zst` (raw `b28165fb…`, p2 `6154cac6…`; `build/m3a/test128-m21n.p2.img`) | m21m + DavCast (DC option), Flycast v2.7 with working L2/R2 and an uncut auto state | on the R35S since 2026-12-23 (trial-root T2: DavCast race 73–80 % at 1296 MHz, sleep/wake with sound and Wi-Fi back, quit 2.2 s and resume; Flycast v2.7 R2, whole state, clean exit; NES 59.98; root ro; then write-p2; `muos-flycast` updated in place after it); round 26 passed; **recovery since 2026-12-23** |
 | `dist/firmware/test128-m21m.img.zst` (raw `b23fcad3…`, p2 `8f4c6e74…`; `build/m3a/test128-m21m.p2.img`) | m21l + yabasanshiro-pirry (Saturn default), DavStation (PS1 option) | on the R35S since 2026-12-23 (trial-root T2: NES 59.95, CTR in DavStation 100 %, sleep in DavStation, Sonic R 43–62/60 throttled, no-BIOS fallback, S91 migration, PSP DavPSP 21.3 flips/s at a throttled 672 MHz, root ro; then write-p2); replaced by m21n the same day; its p2 (with the arming mount, `08063c69…`) in `MUOS/trial/p2-previous.img` |
-| `dist/firmware/test128-m21l.img.zst` (p2 `3047f288…`; `build/m3a/test128-m21l.p2.img`) | m21j + DavPSP the PSP default (decision 91), sleep stops the packed standalones again | on the R35S since 2026-12-22 (trial-root T2: NES 59.97, PSP DavPSP 28.1 flips/s, 88–94 %, wake frames 2, liveness PASS, sleep in DavPSP/N64/Flycast, root ro; then write-p2); **recovery since 2026-12-23** (round 25 passed, item 6 pending) |
-| `dist/firmware/test128-m21j.img.zst` (raw `f1dbee23…`, p2 `e9bfa201…`; `build/m3a/test128-m21j.p2.img`) | v1.3.1.1 tree (m21i + Wi-Fi/Bluetooth back in the game after a sleep, headset called back) | recovery 2026-12-21..23 (round 24 passed) |
+| `dist/firmware/test128-m21l.img.zst` (p2 `3047f288…`; `build/m3a/test128-m21l.p2.img`) | m21j + DavPSP the PSP default (decision 91), sleep stops the packed standalones again | on the R35S since 2026-12-22 (trial-root T2: NES 59.97, PSP DavPSP 28.1 flips/s, 88–94 %, wake frames 2, liveness PASS, sleep in DavPSP/N64/Flycast, root ro; then write-p2); recovery for part of 2026-12-23 (round 25 passed) |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.1.1 public | on GitHub (v1.3.1.1 = latest, 2026-12-21); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 5/5 (M2, m21j, m21l, m21m, m21n; m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
+`storage-retention.json`: 4/5 (M2, m21l, m21m, m21n; m21j and m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
 v1.3.1 public files retired 2026-12-20). `build/release`: notes and
 publish script of v1.3.1.1 (templates; Portuguese notes in
 `docs/releases/`).
@@ -167,10 +168,8 @@ every check.
   are separate (memory cards per game in `MUOS/port/davstation/memcards`).
   Recommendation: keep pcsx_rearmed for v1.3.2, DavStation as the option,
   and switch after the user has played a few games on it.
-- **DavCast v1.0.0:** ask djparentx to publish its source (Flycast is
-  GPL-2.0)? The tuned version may beat Flycast 2022; ours can't yet.
-  Recommendation: a short, friendly request by the user.
-- Answered recently: 85 (PSP: manual states only, quick quit), 86 (p2
+- Answered recently: 94 (djparentx is not asked for sources; Flycast 2022
+  stays the DC default), 85 (PSP: manual states only, quick quit), 86 (p2
   space: cores and emulators packed), 82 (P3: keep the current emulators; DavOS's R36S
   emulators first when released), 83 (menu governor: the menu alone on
   interactive, done in m19c), 84 (libmali stays; Mesa 25.x not tested),
@@ -179,37 +178,13 @@ every check.
 
 ## T3 queue
 
-**Round 26 (m21n on the R35S, new Saturn, PS1 and Dreamcast emulators):**
-1. Explorar → SATURN → Sonic R → A: opens in the new emulator (YabaSanshiro
-   - Pirry); title and menus smooth, a race playable, sound OK.
-2. In the race, volume and brightness keys: the level bar shows; Select:
-   the emulator's menu opens and closes.
-3. Fn+Start in the race: back to the menu in ~2 s; open Sonic R again: it
-   continues where it was (picture after ~4 s).
-4. Power (short) in the game, wait, Power again: continues, with sound.
-5. Explorar → PSX → CTR → X → Opções do conteúdo → Núcleo do conteúdo →
-   DavStation (DavOS); open the game: **colours right (Crash is orange)**,
-   full speed after the first seconds of a new scene, sound OK, buttons
-   right (Cross = B, Circle = A, Square = Y, Triangle = X).
-6. In CTR, Fn: DavStation's menu; Save State and Load State work; Resume
-   Game goes back.
-7. In CTR, Fn+Start and open again: continues (CTR itself may be paused);
-   then Power to sleep and wake.
-8. The same Núcleo do conteúdo: set CTR back to pcsx_rearmed; it opens as
-   before (its own saves).
-9. Still open from round 25: a PPSSPP in-game save loads in DavPSP.
-10. Explorar → DC → Crazy Taxi → X → Opções do conteúdo → Núcleo do
-    conteúdo → DavCast (DavOS); open the game: colours right, no tearing
-    or split picture, R2 accelerates and L2 brakes; slower than full speed
-    in the race (58–82 %) is expected, sound without long gaps.
-11. In the game: the volume bar shows; Select opens and closes DavCast's
-    menu; Power to sleep and wake; Fn+Start and open again: continues
-    (Crazy Taxi may be on its own pause screen).
-12. The same Núcleo do conteúdo: back to Flycast 2022 (dArkOSen); it plays
-    as before. Which of the two feels better?
+**Round 26 (m21n; Saturn, PS1, Dreamcast):** 12/12 OK 2026-12-23
+(milestones "P3"), round 25's item 6 included. m21n promoted, m21j retired.
+Open for the next round: face buttons in DavCast and Flycast v2.7 (A =
+the bottom button, as on a Dreamcast pad; fixed after the round, T2 OK).
 
-**Round 25 (m21l, DavPSP):** done 2026-12-23 (1–5, 7, 8 OK; item 6 moved
-to round 26, item 9). m21l promoted to recovery, m21i retired.
+**Round 25 (m21l, DavPSP):** done 2026-12-23 (all OK, item 6 in
+round 26). m21l promoted to recovery, m21i retired.
 
 **Round 24 (v1.3.1.1, m21i on the R35S):**
 Results 2026-12-21: 1 and 3 OK. 2 (forget and join a network) can't be

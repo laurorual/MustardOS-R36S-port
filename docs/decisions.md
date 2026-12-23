@@ -329,5 +329,11 @@ overrides an earlier one where they conflict (noted inline).
     for it: YabaSanshiro-pirry (Saturn), DavStation (PS1), then the
     Mupen64Plus A/B with dArkOSen's build flags.
 
+94. (2026-12-23, round 26) djparentx is not asked to publish the sources of
+    the private emulators (DavCast v1.0.0); the weekly watch goes on.
+    Flycast 2022 stays the Dreamcast default for now. Dreamcast face
+    buttons follow the real pad's positions in every emulator (A bottom,
+    B right, X left, Y top).
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

@@ -4,6 +4,21 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
+## P3 — new standalone emulators (2026-12-22/23, m21l–m21n; for v1.3.2)
+
+DavPSP (round 25), then yabasanshiro-pirry, DavStation and DavCast (round
+26); benches in emulator-survey.md. **Round 26 on m21n, 2026-12-23: 12/12
+OK:** Sonic R, CTR and Crazy Taxi each play, show the level bar, open the
+emulator's menu, resume after Fn+Start and after a sleep; pcsx_rearmed and
+Flycast 2022 still work after switching back; a PPSSPP in-game save loads
+in DavPSP. Item 12, the user: Flycast 2022 is slightly faster but its sound
+skips constantly, DavCast's slows down instead; A/B differ between the two.
+Cause: DavCast and Flycast v2.7 took the pad by label (a = the right
+button), the libretro core by position. `muos-flycast` now swaps a/b and
+x/y in the SDL line (decision 94). T2 on Crazy Taxi's pause menu: the right
+button does nothing, the bottom one confirms (DavCast); Flycast v2.7's
+bottom button does the same as DavCast's in the race.
+
 ## M21 — 5.10 requalification (2026-12-18/19; round 22 T3 pending)
 
 Items and data: STATUS "Current milestone" (until the hand-over), logs

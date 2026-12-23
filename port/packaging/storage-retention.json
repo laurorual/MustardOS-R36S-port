@@ -11,17 +11,8 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m21j": {
-      "reason": "Recovery 2026-12-21..12-23, superseded by m21l (v1.3.1.1 published; round 24 passed). v1.3.1.1 developer image: m21i + Wi-Fi and Bluetooth back during the game after a sleep, headset called back; on the R35S since 2026-12-21",
-      "files": [
-        "dist/firmware/test128-m21j.img.zst",
-        "build/m3a/test128-m21j.p2.img",
-        "dist/firmware/test128-m21j.img.zst.sha256",
-        "dist/firmware/test128-m21j.manifest"
-      ]
-    },
     "test128-m21l": {
-      "reason": "RECOVERY since 2026-12-23 (round 25 passed; item 6 pending). M21/P3: m21k + sleep stops packed standalones again (Mupen64Plus, Flycast, DavPSP); on the R35S since 2026-12-22",
+      "reason": "Recovery until m21n (2026-12-23; round 25 passed). M21/P3: m21k + sleep stops packed standalones again (Mupen64Plus, Flycast, DavPSP); on the R35S since 2026-12-22",
       "files": [
         "dist/firmware/test128-m21l.img.zst",
         "dist/firmware/test128-m21l.img.zst.sha256",
@@ -29,7 +20,7 @@
       ]
     },
     "test128-m21m": {
-      "reason": "P3: m21l + yabasanshiro-pirry the Saturn default, DavStation the PS1 option; T3 round 26 open",
+      "reason": "P3: m21l + yabasanshiro-pirry the Saturn default, DavStation the PS1 option; superseded by m21n the same day",
       "files": [
         "dist/firmware/test128-m21m.img.zst",
         "dist/firmware/test128-m21m.img.zst.sha256",
@@ -38,7 +29,7 @@
       ]
     },
     "test128-m21n": {
-      "reason": "P3: DavCast (DC option), Flycast v2.7 L2/R2 and auto-state fixes; T3 round 26",
+      "reason": "RECOVERY since 2026-12-23 (round 26 passed). P3: DavCast (DC option), Flycast v2.7 L2/R2 and auto-state fixes",
       "files": [
         "dist/firmware/test128-m21n.img.zst",
         "dist/firmware/test128-m21n.img.zst.sha256",

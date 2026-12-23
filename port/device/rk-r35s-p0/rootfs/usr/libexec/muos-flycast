@@ -51,7 +51,11 @@ done
 map=/userdata/MUOS/port/gamecontrollerdb/retro.txt
 [ -s "$map" ] || map=/opt/muos/share/info/gamecontrollerdb/retro.txt
 . /usr/share/muos-r35s/sdl-env.sh
-SDL_GAMECONTROLLERCONFIG=$(sdl_map_line "$map")
+# Round 26 T3: face buttons by position, as on a Dreamcast pad and in the
+# libretro cores (A bottom, B right, X left, Y top). The muOS line goes by the
+# label (a = the right button), so a/b and x/y trade places.
+SDL_GAMECONTROLLERCONFIG=$(sdl_map_line "$map" |
+    sed 's/,a:/,#b:/; s/,b:/,a:/; s/,#b:/,b:/; s/,x:/,#y:/; s/,y:/,x:/; s/,#y:/,y:/')
 export SDL_GAMECONTROLLERCONFIG
 # v1.1.1: the in-game volume/brightness bar (muos-levelbar.so, as muxretro's)
 bar=/usr/lib/muos-levelbar.so; [ -f "$bar" ] || bar=
