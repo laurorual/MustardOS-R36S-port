@@ -38,8 +38,8 @@ v1.3.1 is out; left: the field update on original32 (round 22 items
   buttons went by label (A right), now by position (A bottom). The user
   (T3): 2022 slightly faster but its sound skips, DavCast's slows instead.
 Benches: emulator-survey. DavPSP (decision 91) is the PSP default since
-m21l. Next P3 item: the emulator survey's list (decision 82; DSperate
-first), or DavCast v1.0.0 if its source is published.
+m21l. **Now (decision 95): DSperate vs DraStic, arqN64 vs Mupen64Plus,
+arqGBA vs gpsp/mGBA**, then the v1.3.2 release.
 
 ## Device and bench
 
@@ -98,9 +98,9 @@ publish script of v1.3.1.1 (templates; Portuguese notes in
 
 - **Licences:** Exophase (DraStic) never answered; Hardkernel answered
   without a position (decision 47). LICENSING.md request log.
-- **Wi-Fi:** warm-reboot H2C error (1 in 7); a real zombie dongle is
-  unverified (watchdog tested with injected errors only; since M21 it
-  asks the gateway every check, so broadcasts no longer hide a stall).
+- **Wi-Fi:** warm-reboot H2C error (1 in 7); the watchdog
+  brought back its first real zombie dongle on 2026-12-23 (gateway silent
+  for 2 checks, dwc2 rebind).
 - **Heavy systems:** held by heat, not the clock cap; best on battery.
   Saturn too heavy for Sonic R.
 - **Audio:** occasional PipeWire sink stall (self-healed before each
@@ -160,6 +160,9 @@ emulator in either (emulator-survey, "N64"). The public Davcast is the
 untuned snapshot (`b4e87573`: upstream Flycast v2.7 plus counters); the
 tuned v1.0.0 (speed fix, PGO) is in a private repository: look for it at
 every check.
+Also seen 2026-12-23: `DavOS_R36` is dArkOSen 11112026 files with
+precompiled emulators (created and last pushed 2026-11-14), no emulator
+source; `DavMP3` (new, 2026-12-22); `dArkOSen-updates` folder 12202026.
 
 ## Decisions for the user
 

@@ -143,6 +143,7 @@ Libretro cores
 - genesis_plus_gx, Genesis Plus GX licence (non-commercial): https://github.com/libretro/Genesis-Plus-GX 51348f65738b0c75f4b8b4488fbc67645e3769af
 - snes9x, Snes9x licence (non-commercial): https://github.com/libretro/snes9x 204ea1c0b851f960cbf223075eb1c25641cb483c
 - swanstation, GPL-3.0: https://github.com/libretro/swanstation 631f0fb31b809e0f889d7c551fe695788e39c1d3
+- arqgba, GPL-2.0 (mGBA parts MPL-2.0, SameBoy parts MIT): https://github.com/Arqulation/arqGBA 17e84e839598033c006921d174bb0e72e33852bc
 - gearboy, GPL-3.0: https://github.com/drhelius/Gearboy d931cc2af9e66bc96c14c06789d129d8cec61367
   (np2kai and prboom with port/patches/cores/NAME). Data in MUOS/bios: prboom.wad and ecwolf.pk3 (GPL-2.0), the
   Cave Story data (freeware, Studio Pixel), blueMSX's Machines and Databases with C-BIOS 0.23 (BSD-2-Clause,
@@ -159,6 +160,7 @@ Standalone emulators
 - YabaSanshiro-pirry 1.6.4, GPL-2.0-or-later: https://github.com/pirrypirrypirry/yabasanshiro-pirry 4b7b7721ad9de6039281390762372f364a1f30a6 (its components: THIRD-PARTY-NOTICES.md next to the binary)
 - DavStation, GPL-3.0 (DuckStation fork by djparentx): https://github.com/pirrypirrypirry/DavStation 624882221a96151a8789a888035d8a3790ad1598; SDL 3.2.0, SoundTouch (LGPL-2.1), shaderc, SPIRV-Cross, cpuinfo, libwebp, libbacktrace and the rest: resources/thirdparty.html next to the binary
 - DavCast, GPL-2.0 (Flycast fork by djparentx): https://github.com/pirrypirrypirry/Davcast b4e87573c8b1b0aa9b1483dd783345d3d0c8959d with its submodules; ALSA patches of djparentx/rk3326_core_builds_dArkOSen 559d7e9b (MIT); SoundTouch b281fda4 (LGPL-2.1)
+- DSperate v4.6.0, GPL-3.0 (without its built-in analog controls database, which has no licence): https://github.com/beebono/DSperate 6e87946d10732cd6d56b6399bdf4d53029086b42; FreeBIOS: LICENSE.freebios next to the binary
 - ScummVM v2026.4.0 (standalone and libretro core), GPL-3.0+: https://github.com/scummvm/scummvm 7d2709da5136866589f7602f5f5a7b17de03420e (libogg, libvorbis, FLAC: BSD-3-Clause)
 - DraStic r2.5.2.2 (c) Exophase, freeware, closed source, unmodified: https://drastic-ds.com
 - advanced_drastic hook libadvdrastic.so (trngaje, based on steward-fu's drastic-steward work), redistributed with the author's permission (no licence yet):

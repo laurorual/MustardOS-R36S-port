@@ -17362,7 +17362,7 @@
    "path": "/usr/lib/muos-levelbar.so",
    "type": "file",
    "mode": "755",
-   "sha256": "ed202824c6a0e0ac37de2b9d454dbdd701af6d3ee2941bfe1b7cbff621c6ec29",
+   "sha256": "84f6194e16ea34007427dea3fb2e493b347e6a1c9c0ea4fc480b597ac86191a5",
    "origin": "build/m19/stage/usr/lib/muos-levelbar.so"
   },
   {
@@ -22690,6 +22690,46 @@
    "mode": "755",
    "sha256": "655d48aa100358acdca26cce5fa88dac16dd236efce095f14a423fe4e2a6d90b",
    "origin": "build/m8f/flycast-sa/tree/opt/muos/share/emulator/flycast/flycast"
+  },
+  {
+   "path": "/opt/muos/share/emulator/dsperate",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/dsperate/LICENSE",
+   "type": "file",
+   "mode": "644",
+   "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+   "origin": "build/m19/stage/opt/muos/share/emulator/dsperate/LICENSE"
+  },
+  {
+   "path": "/opt/muos/share/emulator/dsperate/LICENSE.freebios",
+   "type": "file",
+   "mode": "644",
+   "sha256": "1ca9306006c4a678a9e8fda49de9ef4fb9078ff616df34d964bf6f9afc9a97fe",
+   "origin": "build/m19/stage/opt/muos/share/emulator/dsperate/LICENSE.freebios"
+  },
+  {
+   "path": "/opt/muos/share/emulator/dsperate/dsperate",
+   "type": "file",
+   "mode": "755",
+   "sha256": "5e6dab92795be82bd987017152a8cb5962f1d03878ef50222759edf44fe1eb1c",
+   "origin": "build/m19/stage/opt/muos/share/emulator/dsperate/dsperate"
+  },
+  {
+   "path": "/opt/muos/share/core/arq_gba_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "4d1e677f3bb2f1a969df5c8ba550f4bf48ec3a54a9bcd12e23dc1ee7f0e636ad",
+   "origin": "build/m3c/cores/out/arq_gba_libretro.so"
+  },
+  {
+   "path": "/usr/lib32/muos-levelbar.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "a22dcdc1e775d9c5ab230bd5e3a0c9ca99f789bc19735a2699c8346ec132397c",
+   "origin": "build/m12/levelbar/tree/usr/lib32/muos-levelbar.so"
   }
  ],
  "remove": [

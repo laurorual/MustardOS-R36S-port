@@ -1,0 +1,39 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# muos-dsperate [--fresh] ROM: DSperate, the open Nintendo DS emulator (P3,
+# decision 95; build-dsperate.sh), run by muos-frontend for the
+# "ext-dsperate" assignment.
+# Data p3 MUOS/port/dsperate: dsperate.ini (seeded once from
+# /usr/share/muos-r35s/dsperate), games/ (per-game settings), states/, cache/.
+# Battery saves are DraStic's own files (MUOS/port/drastic/backup/*.dsv), so
+# a game goes on in either emulator. BIOS and firmware: optional
+# (MUOS/bios bios9.bin, bios7.bin, firmware.bin), else its own replacements.
+# Controls: by position as on the DS (the console's labels), keys as in
+# muos-drastic: Fn+X menu, Fn+Left/Right layout, Fn+L2/R2 load/save state,
+# Fn+R1 fast forward, R2 swaps the screens, right stick = stylus, R3 = touch,
+# L3 = microphone. Fn+Start quits (muos-standalone-quit: SIGTERM) and saves
+# the auto state, loaded at the next start; not with --fresh.
+# Sleep: muos-suspend stops and continues the process.
+set -u
+emu=/opt/muos/share/emulator/dsperate
+w=/userdata/MUOS/port/dsperate
+say() { echo "muos-dsperate: $*"; }
+load=--autoload
+if [ "${1:-}" = --fresh ]; then load=--no-autoload; shift; fi
+rom=${1:?rom}
+mkdir -p "$w/states" "$w/cache" /userdata/MUOS/port/drastic/backup || exit 1
+[ -s "$w/dsperate.ini" ] || cp /usr/share/muos-r35s/dsperate/dsperate.ini "$w/dsperate.ini"
+map=/userdata/MUOS/port/gamecontrollerdb/retro.txt
+[ -s "$map" ] || map=/opt/muos/share/info/gamecontrollerdb/retro.txt
+. /usr/share/muos-r35s/sdl-env.sh
+SDL_GAMECONTROLLERCONFIG=$(sdl_map_line "$map")
+export SDL_GAMECONTROLLERCONFIG
+bar=/usr/lib/muos-levelbar.so; [ -f "$bar" ] || bar=
+# T2: "59.8 fps (100%), ..." on stderr and test options, only with a
+# test-pushed /run file
+opt=
+if [ -e /run/muos/perf-capture ]; then export DS_FPS=1; opt=${MUOS_DSPERATE_OPTS:-}; fi
+say "start rom=$rom"
+cd "$w" || exit 1
+# shellcheck disable=SC2086 # test options
+HOME=$w LD_PRELOAD=$bar exec "$emu/dsperate" "$rom" --config "$w/dsperate.ini" --fullscreen $load $opt

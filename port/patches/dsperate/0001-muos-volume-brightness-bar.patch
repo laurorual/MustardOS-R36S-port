@@ -1,0 +1,63 @@
+--- a/src/frontend/sdl/main.cpp	2026-12-23 16:51:01.325066632 -0300
++++ b/src/frontend/sdl/main.cpp	2026-12-23 16:51:01.340032786 -0300
+@@ -80,6 +80,7 @@
+ 
+ #include <SDL2/SDL.h>
+ #include <sched.h>
++#include <dlfcn.h>
+ #include <cctype>
+ #include <cerrno>
+ #include <cstring>
+@@ -1216,6 +1217,20 @@
+ // Slot digit or status ("STATE 3 SAVED") shown after a state hotkey.
+ constexpr int SLOT_OSD_FRAMES = 90;
+ 
++// muOS R35S port: the system's volume/brightness bar (muos-levelbar.so, preloaded by muos-dsperate), drawn on
++// the overlay canvas: this program scans out its own buffers, past the library's swap hooks. Without the
++// library, nothing. Null canvas: is it to be shown (asked once a frame).
++int system_bar(const ds::sdl::Canvas* c, ds::sdl::Rect* r) {
++  using Fn = int (*)(u32*, int, int, int, int*);
++  static const Fn fn = reinterpret_cast<Fn>(dlsym(RTLD_DEFAULT, "muos_levelbar_canvas"));
++  if (!fn) return 0;
++  if (!c) return fn(nullptr, 0, 0, 0, nullptr);
++  int q[4] = {0, 0, 0, 0};
++  if (!fn(c->px, static_cast<int>(c->pitch), c->w, c->h, q)) return 0;
++  *r = {q[0], q[1], q[2], q[3]};
++  return 1;
++}
++
+ // A launcher's SIGTERM (or Ctrl-C) ends the frame loop as the menu's quit
+ // does: the auto state and the battery save are written, then it exits 0.
+ std::atomic<int> g_signalled{0};
+@@ -5791,6 +5806,7 @@
+         if (ratio < 1.0) cursor_size *= std::clamp(static_cast<int>(1.0 / ratio + 0.5), 1, 4);
+       }
+       const bool slot_osd = slot_shown > 0;
++      const bool sys_bar = display.canvas_capable() && system_bar(nullptr, nullptr) != 0;
+       if (slot_shown > 0) --slot_shown;
+       // FPS when on, FF while fast forwarding, both together ("FF 120").
+       std::string fps_text;
+@@ -5815,6 +5831,7 @@
+           const auto note = [&](const ds::sdl::Rect& r) { display.note_canvas_draw(r.x, r.y, r.w, r.h); };
+           if (slot_osd) note(draw_label(c, slot_text.c_str(), false));
+           if (fps_field) note(draw_label(c, fps_text.c_str(), true));
++          if (ds::sdl::Rect br; sys_bar && system_bar(&c, &br)) note(br);
+           if (menu_over_live) { menu.draw(c); display.note_canvas_draw_all(); }
+           // Toast's area must be handed back even the frame it stops drawing.
+           if (toast_on()) {
+@@ -5912,13 +5929,14 @@
+         }
+         // Overlay layer where there is one: labels go on the panel's own pixels.
+         ds::sdl::Display::CanvasView ocv;
+-        const bool want_osd = slot_osd || fps_field || toast_on() || menu_over_live;
++        const bool want_osd = slot_osd || fps_field || sys_bar || toast_on() || menu_over_live;
+         const bool osd_on_canvas = display.canvas_capable() && want_osd && display.canvas(ocv);
+         if (osd_on_canvas) {
+           const ds::sdl::Canvas c{ocv.px, ocv.pitch, ocv.w, ocv.h};
+           const auto note = [&](const ds::sdl::Rect& r) { display.note_canvas_draw(r.x, r.y, r.w, r.h); };
+           if (slot_osd) note(draw_label(c, slot_text.c_str(), false));
+           if (fps_field) note(draw_label(c, fps_text.c_str(), true));
++          if (ds::sdl::Rect br; sys_bar && system_bar(&c, &br)) note(br);
+           if (toast_on()) { draw_toast_on(c); display.note_canvas_draw_all(); }
+           if (menu_over_live) { menu.draw(c); display.note_canvas_draw_all(); }
+         }

@@ -1,0 +1,13 @@
+--- a/libretro/libretro.c	2026-12-23 16:08:22.234927537 -0300
++++ b/libretro/libretro.c	2026-12-23 16:08:22.248843374 -0300
+@@ -993,7 +993,9 @@
+ static bool askHardwareContext(void) {
+ 	unsigned preferred = RETRO_HW_CONTEXT_NONE;
+ 	if (!environment(RETRO_ENVIRONMENT_GET_PREFERRED_HW_RENDER, &preferred)) {
+-		return false;
++		// muOS R35S port: muxretro does not answer this, but takes a GLES request. A context of the
++		// core's own instead reads every picture back and leaves muxretro's drawing broken.
++		preferred = RETRO_HW_CONTEXT_OPENGLES_VERSION;
+ 	}
+ 	bool es = preferred == RETRO_HW_CONTEXT_OPENGLES2 || preferred == RETRO_HW_CONTEXT_OPENGLES3 || preferred == RETRO_HW_CONTEXT_OPENGLES_VERSION;
+ 	if (!es && preferred != RETRO_HW_CONTEXT_OPENGL && preferred != RETRO_HW_CONTEXT_OPENGL_CORE) {

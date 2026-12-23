@@ -60,7 +60,7 @@ echo 0 > "$bl"
 # (that missed Mupen64Plus and Flycast since m19d)
 sa=$(for p in /proc/[0-9]*; do
     case "$(readlink "$p/exe")" in
-        */mupen64plus/mupen64plus|*/PPSSPPSDL|*/davpsp/davpsp|*/davstation/davstation|*/drastic|*/yabasanshiro|*/scummvm|*/flycast/flycast|*/davcast/davcast) echo "${p#/proc/}" ;;
+        */mupen64plus/mupen64plus|*/PPSSPPSDL|*/davpsp/davpsp|*/davstation/davstation|*/drastic|*/dsperate|*/yabasanshiro|*/scummvm|*/flycast/flycast|*/davcast/davcast) echo "${p#/proc/}" ;;
     esac
 done | head -n1)
 [ -z "$sa" ] || { kill -STOP "$sa"; say "standalone $sa stopped ($(cat "/proc/$sa/comm" 2>/dev/null))"; }

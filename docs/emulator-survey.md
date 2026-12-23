@@ -92,7 +92,7 @@ no mailbox), no tearing. Needs a real BIOS (no HLE): without one
 
 | System | Now | Candidate | Evidence | Assessment |
 |---|---|---|---|---|
-| NDS | DraStic (steward-fu's advanced) | **DSperate** (github.com/beebono/DSperate; clean-room DraStic-style JIT + melonDS features, DSi too) | in dArkOSen (`NDS.sh` "dsperate"), arkos4clone, spruceOS; ROCKNIX ships it on aarch64 (DraStic stays its RK3326 default); v3.5.0 notes: NSMB, Spirit Tracks, Phantom Hourglass, Mario Kart DS "well above 30 fps" on an RK3326 (G350) | worth a bench A/B against DraStic (same games, fps and heat); open source would also remove a closed component; needs the DS BIOS/firmware files; licence to check |
+| NDS | DraStic (steward-fu's advanced) | **DSperate** (github.com/beebono/DSperate; clean-room DraStic-style JIT + melonDS features, DSi too) | in dArkOSen (`NDS.sh` "dsperate"), arkos4clone, spruceOS; ROCKNIX ships it on aarch64 (DraStic stays its RK3326 default); v3.5.0 notes: NSMB, Spirit Tracks, Phantom Hourglass, Mario Kart DS "well above 30 fps" on an RK3326 (G350) | measured 2026-12-23 (below); GPL-3.0, needs no BIOS files; an option beside DraStic |
 | N64 | mupen64plus standalone, Rice | the same mupen64plus with **GLideN64** or Glide64mk2 (dArkOSen `n64.sh` offers all three) | community lists: Rice the fastest on RK3326, GLideN64 more accurate and heavier; per-game (the R36S compatibility sheet has entries where only one plugin works) | offer GLideN64 as a per-game choice for games Rice draws wrongly; not a default change |
 | PS1 | pcsx_rearmed (libretro) | **DuckStation standalone** (dArkOSen `standalone-duckstation`, ROCKNIX `duckstation-sa`) | more accurate (fixes games that crash on pcsx_rearmed); heavier; no RK3326 numbers found | optional per game for compatibility; pcsx_rearmed stays the default; DuckStation's licence (CC BY-NC-ND for new versions) to check before shipping |
 | DC | Flycast 2022 libretro (+ `muos-flycast` standalone) | flycast2021 libretro (ROCKNIX's RK3326 default), newer Flycast standalone (`flycastsa` in dArkOSen) | ROCKNIX picks flycast2021-lr by default on RK3326 | A/B flycast2021 vs 2022 on the bench games (Power Stone 2 fight state) |
@@ -121,6 +121,58 @@ pirry's accounts, web). Leads:
 - GoldenEye 007 as a native AArch64 port (alpha, 2026-09): a game port, not
   an emulator; needs dArkOS's Debian Trixie libraries.
 
+### DSperate against DraStic (2026-12-23, decision 95): an option
+
+`t2-nds-ab.sh`, CPU held at 1296 MHz, every step's picture checked, CPU %
+of one core. DSperate v4.6.0, the 3D on the CPU:
+
+| Scene | DSperate, no profile | DSperate, 3D on the GPU | DSperate, our PGO profile | DraStic (auto frame skip) |
+|---|---|---|---|---|
+| Mario Kart DS, first race seconds | 48-58 fps, CPU 207-304 % | 27-56 fps, CPU 156-181 % | 50-60 fps, CPU 203-305 % | 38-40 fps, CPU 110-140 % |
+| Zelda Phantom Hourglass opening | 45-56 fps, CPU 200-254 % | 41-52 fps, CPU 141-153 % | see below | 51-60 fps, CPU 92-122 % |
+
+- DraStic draws fewer frames but keeps the game's speed with half the CPU;
+  DSperate without frame skip slows the game down when it falls short (the
+  Zelda opening reaches its title about 5 s later). DraStic stays the
+  default: cooler, and faster in Zelda; DSperate draws Mario Kart smoother.
+- The profile is worth about 14 %: Zelda opening at 1008 MHz, alternating
+  twice, 40-51 fps with it and 38-41 without, no throttling. (On the
+  charger at 1296 MHz the console throttles: compare with the MHz column.)
+- The Vulkan 3D renderer (`--gpu3d`) is slower on the G31: off.
+- Saves are DraStic's own `.dsv` files: a game goes on in either one.
+
+### arqGBA against gpSP and mGBA (2026-12-23, decision 95): an option
+
+`t2-core-ab.sh`, all three at 60 fps in every step, pictures checked:
+
+| Scene | arqGBA v2.5 | gpSP | mGBA |
+|---|---|---|---|
+| Kirby Nightmare in Dream Land, level 1 | CPU 29-36 % | 30-31 % | 85-101 % |
+| the same, level map | 31-32 % | 31 % | 93-94 % |
+| Metroid Fusion, story text | 31-32 % | 35-36 % | 65-67 % |
+
+It costs what gpSP does, a third to a half of mGBA (governor performance).
+gpSP stays the default: also at full speed, and proven on this port.
+
+### arqN64 against Mupen64Plus (2026-12-23, decision 95): not adopted
+
+`t2-core-ab.sh`, every step's picture checked, CPU % of one core. arqN64
+v1.9.3 with Turbo, fast shaders, fast framebuffer effects, no edge coverage:
+
+| Scene | arqN64 | mupen64plus-next | standalone, Rice |
+|---|---|---|---|
+| Mario Kart 64, Luigi Raceway race | 71-86 % speed (42-52 VI/s), CPU 85-93 % | 79 % in the countdown, then 99-100 %; CPU 123-151 % | 28-30 of 30 frames/s, CPU 65-73 % |
+| Donkey Kong 64 intro | 41-54 VI/s, CPU 79-93 % | 44-48 VI/s, CPU 112-140 % | 30 of 30 frames/s, CPU 45-92 % |
+
+- Below one full core while behind: probably held by the GPU. Its exact CPU renderer gave 19-35
+  VI/s at 160-260 % CPU (screens lost, so only indicative).
+- The first time a scene appears its shaders are compiled: up to 10 s
+  without a frame in the DK64 intro.
+- It asks the frontend for the preferred GL context; muxretro does not
+  answer, and the core then opens a context of its own that leaves
+  muxretro's picture as noise. `port/patches/cores/arqn64/0001` makes it
+  ask for GLES directly. Look again at a much newer release.
+
 ### arkos4clone, checked again 2026-12-23
 
 Its recipes are public: github.com/lcdyk0517/3326_cores_builds (one script
@@ -135,8 +187,7 @@ only). New since November, by interest for the port:
     renderer, Fast): 164-509 fps; the A35 is several times slower. The most
     interesting: N64 has no other new candidate.
   - **arqGBA** v2.5: recompiler, aimed at the A35/A55. RG353M (A55): 232-549
-    fps against mGBA's 148-347. gpsp is already at full speed here, so the
-    gain would be mGBA-like accuracy at a lower load (battery, run-ahead).
+    fps against mGBA's 148-347. Measured here on 2026-12-23: above.
   - **arqPSX** v1.2.1: Mednafen's hardware model, recompiler, built-in open
     BIOS. Compare with pcsx_rearmed and DavStation (CTR).
   - arqSAT: a Mednafen port, for accuracy; no speed claim for the A35. arqDC

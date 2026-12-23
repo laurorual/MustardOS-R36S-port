@@ -4,7 +4,7 @@
 // the framebuffer on the first active CRTC of any card (drmModeGetFB as root), exported
 // as a dma-buf and mapped, written as a binary PPM (XRGB8888/ARGB8888 or
 // RGB565). An AFBC-compressed buffer would come out as noise.
-//   t2-fbgrab OUT.ppm      (built and run by t2-swapstat.sh fbgrab)
+//   t2-fbgrab OUT.ppm [N]  every Nth pixel (default 1: all) (built and run by t2-swapstat.sh fbgrab)
 #include <fcntl.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -16,7 +16,8 @@
 #include <xf86drmMode.h>
 
 int main(int argc, char **argv) {
-    if (argc != 2) { fprintf(stderr, "usage: t2-fbgrab OUT.ppm\n"); return 2; }
+    unsigned step = argc == 3 ? (unsigned) atoi(argv[2]) : 1;
+    if (argc < 2 || argc > 3 || !step) { fprintf(stderr, "usage: t2-fbgrab OUT.ppm [N]\n"); return 2; }
     // M24: the first card with an active CRTC (card0 is the GPU itself
     // when Panfrost probes before rockchip-drm).
     int fd = -1;
@@ -49,9 +50,9 @@ int main(int argc, char **argv) {
     if (p == MAP_FAILED) { perror("mmap"); return 1; }
     FILE *f = fopen(argv[1], "w");
     if (!f) { perror(argv[1]); return 1; }
-    fprintf(f, "P6\n%u %u\n255\n", fb->width, fb->height);
-    for (uint32_t y = 0; y < fb->height; y++)
-        for (uint32_t x = 0; x < fb->width; x++) {
+    fprintf(f, "P6\n%u %u\n255\n", (fb->width + step - 1) / step, (fb->height + step - 1) / step);
+    for (uint32_t y = 0; y < fb->height; y += step)
+        for (uint32_t x = 0; x < fb->width; x += step) {
             uint8_t rgb[3];
             if (fb->bpp == 16) {
                 uint16_t v = ((const uint16_t *) (p + (size_t) y * fb->pitch))[x];

@@ -1,6 +1,8 @@
 # core-pin-dates.py: commit date of each bundled core's pin
 a5200_libretro.so 2026-08-01
 ardens_libretro.so 2026-11-23
+arq_gba_libretro.so 2026-12-18
+arq_n64_libretro.so 2026-12-20
 atari800_libretro.so 2026-11-28
 bluemsx_libretro.so 2026-11-25
 cap32_libretro.so 2026-10-30

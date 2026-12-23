@@ -102,6 +102,61 @@ static void cpu_draw_bar(const region_t *g, const int W, const int H) {
     for (int i = 0; i < n; i++) cpu_fill(g, r[i], c[i], a);
 }
 
+// P3 (decision 95): for a program that scans out its own KMS buffers and
+// composites its own overlay (DSperate, port/patches/dsperate/0001), looked
+// up with dlsym. PX NULL: 1 while the bar is to be shown (call once a
+// frame). Else draws it into the W x H canvas (0xAARRGGBB, straight alpha,
+// PITCH pixels a row) and gives the covered RECT (x, y, w, h).
+int muos_levelbar_canvas(uint32_t *px, const int pitch, const int W, const int H, int rect[4]) {
+    if (!px) {
+        poll_levels();
+        return visible && !nodraw;
+    }
+    static uint32_t *img;
+    static int key[5];
+    static size_t cap;
+    rect_t r;
+    if (!bar_bounds(W, H, &r)) return 0;
+    const size_t n = (size_t) r.w * r.h;
+    const int k[5] = {W, H, shown_kind, shown_pct, (int) (fade_now() * 255.0f + 0.5f)};
+    if (!img || memcmp(key, k, sizeof(k)) != 0 || cap < n) {
+        // over black and over white: the difference is what the bar lets through
+        unsigned char *t = malloc(n * 8);
+        uint32_t *to = realloc(img, n * 4);
+        if (to) img = to, cap = n;
+        if (!t || !to) { free(t); return 0; }
+        memset(t, 0, n * 4);
+        memset(t + n * 4, 255, n * 4);
+        const region_t black = {t, r.x, r.y, r.w, r.h, 1}, white = {t + n * 4, r.x, r.y, r.w, r.h, 1};
+        cpu_draw_bar(&black, W, H);
+        cpu_draw_bar(&white, W, H);
+        for (size_t i = 0; i < n; i++) {
+            const unsigned char *b = t + i * 4, *w = b + n * 4;
+            const int a = 255 - (w[1] - b[1]);
+            uint32_t c = 0;
+            if (a > 0) {
+                for (int j = 2; j >= 0; j--) {
+                    const int v = b[j] * 255 / a;
+                    c = c << 8 | (uint32_t) (v > 255 ? 255 : v);
+                }
+                c |= (uint32_t) a << 24;
+            }
+            img[i] = c;
+        }
+        free(t);
+        memcpy(key, k, sizeof(k));
+    }
+    for (int y = 0; y < r.h; y++) {
+        for (int x = 0; x < r.w; x++) {
+            const uint32_t c = img[(size_t) y * r.w + x];
+            if (c >> 24) px[(size_t) (r.y + y) * pitch + r.x + x] = c;
+        }
+    }
+    rect[0] = r.x, rect[1] = r.y, rect[2] = r.w, rect[3] = r.h;
+    said("canvas");
+    return 1;
+}
+
 // ---- the layer -------------------------------------------------------------
 #define VKFN(n) PFN_vk##n n
 static struct {

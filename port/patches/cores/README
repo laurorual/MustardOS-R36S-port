@@ -17,3 +17,8 @@ prboom/ (T3 round 3): 0001-classic-layout-analog-sticks.patch, own: the
 default "Doom Gamepad Classic (PS1)" layout also reads the sticks (left:
 move/strafe, right: turn, Y runs), as the "Modern" layout does; the
 classic one read the D-pad only, so the R36S sticks did nothing.
+
+arqn64/ (P3, decision 95; built for the bench, not in the image):
+0001-gles-request-without-preferred-context.patch, own: muxretro does not
+answer GET_PREFERRED_HW_RENDER, so the core asks it for a GLES context
+instead of opening its own, which left muxretro's picture as noise.

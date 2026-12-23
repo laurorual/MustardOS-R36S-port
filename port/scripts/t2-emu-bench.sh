@@ -45,8 +45,10 @@ for k in "$@"; do
         s[0-9]*) sleep ${k#s} ;;
         f[0-9]*) a=$(wc -l < $L); sleep ${k#f}; tail -n +$((a + 1)) $L | grep -a "^\(dav\|davc\|yaba\)fps"
             echo "-- $(($(cat /sys/class/thermal/thermal_zone0/temp) / 1000)) C, $(($(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq) / 1000)) MHz" ;;
-        g*) /run/t2-fbgrab /run/muos/bench-${k#g}.ppm >/dev/null ;;
+        # stopped meanwhile: the copy takes longer than a frame, a running one mixes two
+        g*) kill -STOP $pid; sleep 0.05; /run/t2-fbgrab /run/muos/bench-${k#g}.ppm >/dev/null; kill -CONT $pid ;;
         hold:*) $P $k & ;;
+        sh:*) eval "${k#sh:}" ;;
         *) $P $k; sleep 0.6 ;;
     esac
     [ "$(pidof $proc)" = "$pid" ] || { echo "FAIL $proc gone at step $k"; break; }

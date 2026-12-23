@@ -29,11 +29,14 @@ import sys
 # external cores the image ships, per system (others in that system dropped)
 EXTERNAL = {"Nintendo N64": {"ext-mupen64plus-rice", "ext-mupen64plus-gliden64"},
             "Sega Dreamcast": {"ext-flycast", "ext-davcast"}, "Sony PlayStation Portable": {"ext-ppsspp", "ext-ppsspp-2021", "ext-davpsp"},
-            "Nintendo DS": {"ext-drastic"}, "Sega Saturn": {"ext-yabasanshiro", "ext-yabasanshiro-pirry"},
+            "Nintendo DS": {"ext-drastic", "ext-dsperate"}, "Sega Saturn": {"ext-yabasanshiro", "ext-yabasanshiro-pirry"},
             "Sony PlayStation": {"ext-davstation"}}
 # M8 (decision 23): external emulators upstream's coredb has no entry for
 ADD = {"Nintendo DS": {"drastic": {"name": "DraStic (Advanced)", "core": "ext-drastic",
-                                   "launcher": "drastic.sh", "control": "modern"}},
+                                   "launcher": "drastic.sh", "control": "modern"},
+                       # P3 (decision 95): build-dsperate.sh
+                       "dsperate": {"name": "DSperate", "core": "ext-dsperate",
+                                    "launcher": "dsperate.sh", "control": "modern"}},
        "Sony PlayStation Portable": {"ppsspp-2021": {"name": "PPSSPP 2021 (v1.12)", "core": "ext-ppsspp-2021",
                                                      "launcher": "ppsspp.sh", "control": "modern"},
                                      # P3 (decision 82): djparentx's PPSSPP fork (build-ppsspp-sa.sh build dav)
@@ -65,7 +68,10 @@ DROP = {"Nintendo DS": {"drastic - standalone"}, "Sega Dreamcast": {"flycast"}}
 RENAME_EXTERNAL = {"ScummVM": ("scummvm", "scummvm-sa", "ScummVM - Standalone")}
 # M8 T3 8: libretro cores upstream's coredb has no entry for
 ADD_LIBRETRO = {"Sega Dreamcast": {"flycast 2022": {"name": "Flycast 2022 (dArkOSen)",
-                                                    "core": "flycast2022_libretro.so"}}}
+                                                    "core": "flycast2022_libretro.so"}},
+                # P3 (decision 95): mGBA-like accuracy at gpSP's cost
+                "Nintendo Game Boy Advance": {"arqgba": {"name": "arqGBA", "core": "arq_gba_libretro.so",
+                                                         "bios_required": 0}}}
 
 
 def main(table, path, core_dir=None):

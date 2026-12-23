@@ -17,9 +17,10 @@ declare -A lic=([picante8]=GPL-3.0 [fake08]="MIT (z8lua MIT)" [snes9x2005]="Snes
   [potator]=Unlicense [gw]=Zlib [vice_x64]=GPL-2.0 [hatari]=GPL-2.0 [neocd]=LGPL-3.0 [np2kai]=MIT [puae2021]=GPL-2.0
   [tic80]=MIT [ardens]=MIT [vircon32]=BSD-3-Clause [chailove]=MIT [mgba]=MPL-2.0
   [genesis_plus_gx]="Genesis Plus GX licence (non-commercial)" [snes9x]="Snes9x licence (non-commercial)"
-  [swanstation]=GPL-3.0 [gearboy]=GPL-3.0)
-# M16: built by build-cores.sh but not in the image (Nestopia 58 fps, Mesen crashes)
-declare -A unshipped=([nestopia]=1 [mesen]=1)
+  [swanstation]=GPL-3.0 [gearboy]=GPL-3.0 [arqn64]=GPL-2.0 [arqgba]="GPL-2.0 (mGBA parts MPL-2.0, SameBoy parts MIT)")
+# M16: built by build-cores.sh but not in the image (Nestopia 58 fps, Mesen crashes,
+# arqN64 slower than Mupen64Plus: emulator-survey)
+declare -A unshipped=([nestopia]=1 [mesen]=1 [arqn64]=1)
 rev() { awk -v p="$1" '$1 == p {print $2}' "$repo/docs/upstream-revisions.txt"; }
 {
 cat <<EOF
@@ -133,6 +134,7 @@ Standalone emulators
 - YabaSanshiro-pirry 1.6.4, GPL-2.0-or-later: https://github.com/pirrypirrypirry/yabasanshiro-pirry 4b7b7721ad9de6039281390762372f364a1f30a6 (its components: THIRD-PARTY-NOTICES.md next to the binary)
 - DavStation, GPL-3.0 (DuckStation fork by djparentx): https://github.com/pirrypirrypirry/DavStation 624882221a96151a8789a888035d8a3790ad1598; SDL 3.2.0, SoundTouch (LGPL-2.1), shaderc, SPIRV-Cross, cpuinfo, libwebp, libbacktrace and the rest: resources/thirdparty.html next to the binary
 - DavCast, GPL-2.0 (Flycast fork by djparentx): https://github.com/pirrypirrypirry/Davcast b4e87573c8b1b0aa9b1483dd783345d3d0c8959d with its submodules; ALSA patches of djparentx/rk3326_core_builds_dArkOSen 559d7e9b (MIT); SoundTouch b281fda4 (LGPL-2.1)
+- DSperate v4.6.0, GPL-3.0 (without its built-in analog controls database, which has no licence): https://github.com/beebono/DSperate 6e87946d10732cd6d56b6399bdf4d53029086b42; FreeBIOS: LICENSE.freebios next to the binary
 - ScummVM v2026.4.0 (standalone and libretro core), GPL-3.0+: https://github.com/scummvm/scummvm $(git -C "$repo/build/scummvm-src" rev-parse HEAD 2>/dev/null) (libogg, libvorbis, FLAC: BSD-3-Clause)
 - DraStic r2.5.2.2 (c) Exophase, freeware, closed source, unmodified: https://drastic-ds.com
 - advanced_drastic hook libadvdrastic.so (trngaje, based on steward-fu's drastic-steward work), redistributed with the author's permission (no licence yet):

@@ -585,12 +585,19 @@ in the script), then
 `build-yabasanshiro-pirry.sh` and `build-davstation.sh fetch|deps|build`
 (`RESUME=1` goes on after a compile error), pinned by `stage-k510.sh pin`;
 `build-davcast.sh fetch|build` (a new PGO profile: `generate`, play on the
-device with `GCOV_PREFIX` set, `pull`, `profile DIR`).
+device with `GCOV_PREFIX` set, `pull`, `profile DIR`; `build-dsperate.sh fetch|build`
+the same way (`plain` = no profile; `t2-nds-ab.sh` with a variant called
+`generate` collects the counts in p3 `MUOS/t2/dsperate/gcov`).
 A new emulator is tested without a new image: its tree on p3 linked into
 `/opt/muos/share/emulator` (a boot tmpfs), changed `/usr/libexec` scripts
 bind-mounted, then `S99muos-ui stop`/`start`; all gone at a reboot.
 Bench: `t2-emu-bench.sh` (emulators that log their own speed),
-`t2-davcast-ab.sh` (builds and settings on one state). Two traps: an SSH
+`t2-davcast-ab.sh` (builds and settings on one state), `t2-nds-ab.sh`
+(DraStic and DSperate builds) and `t2-core-ab.sh` (libretro cores and
+Mupen64Plus) from power-on with scripted keys, a contact sheet per run: look
+at it, a menu, title or paused game is not a measurement. On N64 the
+console's A is the pad's B (`muos-press b`). A new GL core's first run
+compiles its shaders: measure the second. Two traps: an SSH
 session is bound to CPU3 (`taskset -p f $$` first), and Fn+Start sends Start
 to the game, so the state it saves can be the game's pause screen: look at
 the grabbed picture. Screenshots of a GL emulator

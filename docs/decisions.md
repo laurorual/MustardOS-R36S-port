@@ -335,5 +335,11 @@ overrides an earlier one where they conflict (noted inline).
     buttons follow the real pad's positions in every emulator (A bottom,
     B right, X left, Y top).
 
+95. (2026-12-23) Order for the rest of v1.3.2: DSperate against DraStic,
+    arqN64 against Mupen64Plus, arqGBA against gpsp/mGBA, each measured on
+    the same games; only what is better, or useful as an option, goes in.
+    Then the release. arqPSX waits for the version after. The arq* cores
+    are pinned to a release and enter as options first.
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.
