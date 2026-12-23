@@ -325,5 +325,9 @@ overrides an earlier one where they conflict (noted inline).
     index) for new emulators to port; AGENTS.md "djparentx Watch", last
     check in STATUS.
 
+93. (2026-12-23) v1.3.2 waits until it is more substantial. Order of work
+    for it: YabaSanshiro-pirry (Saturn), DavStation (PS1), then the
+    Mupen64Plus A/B with dArkOSen's build flags.
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

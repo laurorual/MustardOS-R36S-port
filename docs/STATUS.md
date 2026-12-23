@@ -144,7 +144,8 @@ emulator in either (emulator-survey, "N64").
 
 ## Decisions for the user
 
-- None open (91: DavPSP the PSP default, answered 2026-12-22).
+- None open. Next work, in order (93): YabaSanshiro-pirry, DavStation,
+  Mupen64Plus flags A/B; v1.3.2 is released after them.
 - Answered recently: 85 (PSP: manual states only, quick quit), 86 (p2
   space: cores and emulators packed), 82 (P3: keep the current emulators; DavOS's R36S
   emulators first when released), 83 (menu governor: the menu alone on
