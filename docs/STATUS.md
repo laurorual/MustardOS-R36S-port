@@ -37,9 +37,8 @@ m21l. Next P3 item: DavCast (DC).
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21l** since
-  2026-12-22 (write-p2 over m21j, kept in `MUOS/trial/p2-previous.img`;
-  m21j had replaced m21i on 2026-12-21;
+  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21m** since
+  2026-12-23 (write-p2 over m21l, kept in `MUOS/trial/p2-previous.img`;
   the card was reflashed 2026-12-20, p3 restored from
   `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
@@ -55,8 +54,10 @@ m21l. Next P3 item: DavCast (DC).
   `mesa/` (Mesa 24.0.9 + libmali.so.1 shim), `lib/modules/5.10.252-DavOS-pf`;
   `MUOS/trial`: `p2-previous.img` (above); PortMaster
   and Hoopervania (32-bit GLES, `ROMS/Ports`) installed; `MUOS/t2`:
-  `gow.ppst` (God of War state for `T2_PSP_STATE`), `panvk.env`. ROMs for
-  T2: NES, GBA ROWE, MD Sonic 2, SNES DKC, PSX CTR, N64 SM64, DC Power
+  `gow.ppst` (God of War state for `T2_PSP_STATE`), `ctr-race.sav`
+  (DavStation resume state, 8-kart start), `sonicr-race.yss` (pirry auto
+  state), `panvk.env`. ROMs for
+  T2 (more in host `port/roms`): Saturn Sonic R, N64 DK64, NES, GBA ROWE, MD Sonic 2, SNES DKC, PSX CTR, N64 SM64, DC Power
   Stone 2, PSP God of War; BIOS in `MUOS/bios`.
 - Wi-Fi dongle 0bda:c820 in the only USB-C port (a hub or an LED
   keyboard browns it out). `user_init` = 1 on the dev cards (trial
@@ -73,13 +74,13 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21m.img.zst` (raw `b23fcad3…`, p2 `8f4c6e74…`; `build/m3a/test128-m21m.p2.img`) | m21l + yabasanshiro-pirry (Saturn default), DavStation (PS1 option) | trial-root T2 2026-12-23; T3 round 26 open |
+| `dist/firmware/test128-m21m.img.zst` (raw `b23fcad3…`, p2 `8f4c6e74…`; `build/m3a/test128-m21m.p2.img`) | m21l + yabasanshiro-pirry (Saturn default), DavStation (PS1 option) | on the R35S since 2026-12-23 (trial-root T2: NES 59.95, CTR in DavStation 100 %, sleep in DavStation, Sonic R 43–62/60 throttled, no-BIOS fallback, S91 migration, PSP DavPSP 21.3 flips/s at a throttled 672 MHz, root ro; then write-p2); T3 round 26 open |
 | `dist/firmware/test128-m21l.img.zst` (p2 `3047f288…`; `build/m3a/test128-m21l.p2.img`) | m21j + DavPSP the PSP default (decision 91), sleep stops the packed standalones again | on the R35S since 2026-12-22 (trial-root T2: NES 59.97, PSP DavPSP 28.1 flips/s, 88–94 %, wake frames 2, liveness PASS, sleep in DavPSP/N64/Flycast, root ro; then write-p2); **recovery since 2026-12-23** (round 25 passed, item 6 pending) |
 | `dist/firmware/test128-m21j.img.zst` (raw `f1dbee23…`, p2 `e9bfa201…`; `build/m3a/test128-m21j.p2.img`) | v1.3.1.1 tree (m21i + Wi-Fi/Bluetooth back in the game after a sleep, headset called back) | recovery 2026-12-21..23 (round 24 passed); its p2 in `MUOS/trial/p2-previous.img` |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.1.1 public | on GitHub (v1.3.1.1 = latest, 2026-12-21); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 3/5 (M2, m21j, m21l; m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
+`storage-retention.json`: 4/5 (M2, m21j, m21l, m21m; m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
 v1.3.1 public files retired 2026-12-20). `build/release`: notes and
 publish script of v1.3.1.1 (templates; Portuguese notes in
 `docs/releases/`).
