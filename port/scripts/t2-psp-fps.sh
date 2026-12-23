@@ -20,6 +20,11 @@
 #        State) loads it after 30 s
 #        T2_PSP_GRAB=1: a screenshot every 5 s (t2-swapstat.sh grab) into
 #        build/logs/m8/psp-LABEL-N.png (T2_PSP_FBGRAB=1: fbgrab, Vulkan too)
+#        P3: T2_PSP_CORE=ext-davpsp runs DavPSP before it has a launcher
+#        mode: the ext-ppsspp handoff with T2_PSP_EMU (default
+#        /userdata/MUOS/t2/davpsp: davpsp, assets/ and a PPSSPPSDL link to
+#        davpsp, so the process name stays) and DavPSP's own memory stick
+#        (MUOS/port/davpsp: davpsp.ini, DAVPSP_STATE)
 #        M19: T2_PSP_STATE=none (no state: the game's own boot, e.g. the
 #        title screen), T2_PSP_BACKEND ("3 (VULKAN)"), T2_PSP_ENV (a device
 #        file muos-ppsspp sources: the trial's LD_LIBRARY_PATH and
@@ -35,7 +40,13 @@ state=${T2_PSP_STATE:-/userdata/MUOS/port/ppsspp/PSP/PPSSPP_STATE/UCUS98653_1.00
 # shellcheck source=port/scripts/t2-game.lib.sh
 . "$(dirname "$0")/t2-game.lib.sh"
 ini=/userdata/MUOS/port/ppsspp/PSP/SYSTEM/ppsspp.ini
-[ "${T2_PSP_CORE:-ext-ppsspp-2021}" = ext-ppsspp ] || ini=/userdata/MUOS/port/ppsspp-2021/ppsspp/PSP/SYSTEM/ppsspp.ini
+case ${T2_PSP_CORE:-ext-ppsspp-2021} in
+ext-ppsspp) ;;
+ext-davpsp) ini=/userdata/MUOS/port/davpsp/PSP/SYSTEM/davpsp.ini; T2_PSP_EMU=${T2_PSP_EMU:-/userdata/MUOS/t2/davpsp}
+    # a first run has no ini yet: the keys the runs set, in their sections
+    r "[ -s $ini ] || { mkdir -p ${ini%/*} && printf '%s\n' '[Graphics]' 'GraphicsBackend = 3 (VULKAN)' 'FrameSkip = 0' 'AutoFrameSkip = True' > $ini; }" ;;
+*) ini=/userdata/MUOS/port/ppsspp-2021/ppsspp/PSP/SYSTEM/ppsspp.ini ;;
+esac
 [ "$state" = none ] && state=
 r "{ [ -z '$state' ] || test -f '$state'; } && test -f '/userdata/ROMS/PSP/$rom'" || fail "missing state or ROM"
 # volume 10 for the run (T2 rule); T2_CAP: CPU cap in kHz for the run
@@ -46,8 +57,10 @@ r "$env_pw; /opt/muos/script/device/audio.sh 10 >/dev/null 2>&1" || :
 trap 'r "${trap_slot:-} cp -a /run/t2-ppsspp.ini.user $ini 2>/dev/null; rm -f /run/muos/ppsspp-state /run/muos/ppsspp-emu /run/muos/ppsspp-2021-emu /run/muos/ppsspp-backend /run/muos/ppsspp-env /run/swapstat-flips /run/muos/perf-capture; echo $capwas > /opt/muos/config/danger/cpu_max; $env_pw; /opt/muos/script/device/audio.sh $vol >/dev/null 2>&1" || :' EXIT
 for kv in "$@"; do printf 's|^%s = .*|%s = %s|\n' "${kv%%=*}" "${kv%%=*}" "${kv#*=}"; done |
     r "cat > /run/t2-ppsspp.sed; cp -a $ini /run/t2-ppsspp.ini.user; sed -i -f /run/t2-ppsspp.sed $ini"
-stick=/userdata/MUOS/port/ppsspp; [ "${T2_PSP_CORE:-ext-ppsspp-2021}" = ext-ppsspp ] || stick=/userdata/MUOS/port/ppsspp-2021/ppsspp
-slot=$stick/PSP/PPSSPP_STATE/UCUS98653_1.00_0.ppst
+stick=/userdata/MUOS/port/ppsspp sdir=PPSSPP_STATE
+case ${T2_PSP_CORE:-ext-ppsspp-2021} in ext-ppsspp) ;; ext-davpsp) stick=/userdata/MUOS/port/davpsp sdir=DAVPSP_STATE ;;
+*) stick=/userdata/MUOS/port/ppsspp-2021/ppsspp ;; esac
+slot=$stick/PSP/$sdir/UCUS98653_1.00_0.ppst
 if [ -n "${T2_PSP_BYKEY:-}" ]; then
     r "cp -a '$slot' /run/t2-slot0.ppst && cp '$state' '$slot'" || fail "slot 0 swap"
     trap_slot="cp -a /run/t2-slot0.ppst '$slot';"
@@ -57,7 +70,7 @@ fi
 r " rm -f /run/muos/ppsspp-2021-emu; ${T2_PSP_EMU:+echo '$T2_PSP_EMU' > /run/muos/ppsspp-emu;} ${T2_PSP_BACKEND:+echo '$T2_PSP_BACKEND' > /run/muos/ppsspp-backend;} ${T2_PSP_ENV:+cp '$T2_PSP_ENV' /run/muos/ppsspp-env;} rm -f /run/swapstat-flips; ${T2_FLIPS:+touch /run/swapstat-flips;} echo 1 > /dev/null"
 "$(dirname "$0")/t2-swapstat.sh" arm
 wait_module muxlaunch 5 || { for _ in 1 2 3; do r "/usr/libexec/muos-press b"; sleep 2; done; wait_module muxlaunch 10 || fail "not at launcher"; }
-core=${T2_PSP_CORE:-ext-ppsspp-2021}
+core=${T2_PSP_CORE:-ext-ppsspp-2021}; [ "$core" != ext-davpsp ] || core=ext-ppsspp
 r 'printf "%s\n" "t2" '"$core"' "Sony PlayStation Portable" 0 0 '"$core"' /mnt/mmc/ROMS /PSP "'"$rom"'" > /run/muos/content
    echo performance > /run/muos/governor; echo explore > /run/muos/action
    '"$(pids_of muxfrontend)"' | while read -r q; do kill -TERM "$q"; done'

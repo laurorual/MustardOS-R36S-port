@@ -22,6 +22,30 @@ agent's tools); threads the user finds can be added here.
 |---|---|---|---|---|
 | Saturn | YabaSanshiro (dArkOSen's retro_arena port, patched) | **yabasanshiro-pirry** 1.6.4 (github.com/pirrypirrypirry/yabasanshiro-pirry, GPL-2.0) | bench 2026-11-28, Sonic R same scene: 35.5 presented frames/s vs 22.3; its table: 140 games, Sonic R 50.9 emulated fps; **ROCKNIX's RK3326 default** (`yabasanshiro-pirry-sa`) | P3 first (decision 53 planned it for v1.1.3; decision 54 moved it after P2), to build from source with our patches (input map, SIGTERM quit, fps log, state on exit); its binaries: the dArkOS one needs GCC 14 libstdc++, the ArkOS one ignored SIGTERM |
 
+## DavOS's emulators (2026-12-22)
+
+DavOS (djparentx; the Patreon release of dArkOSen's successor) replaces
+dArkOSen's standalones with its own forks. Seen in its public update
+`dArkOSen-updates/12202026` (zip index only; its kernel `Image` is the
+DavOS-5.10 `fec2d9b` build of 2026-12-05, i.e. the port's pin; the update
+also writes a new U-Boot at sector 16384 and drops the uInitrd):
+
+| System | DavOS default | Source | Port state |
+|---|---|---|---|
+| PSP | **DavPSP** (PPSSPP 1.20.4 fork: GE thread, ARM64 JIT, texture cache, SoundTouch) | public, GPL-2.0+: github.com/djparentx/DavPSP v1.0.0 | built (`build-ppsspp-sa.sh build dav`), launcher `muos-ppsspp --dav`, `ext-davpsp` |
+| PS1 | **DavStation** (replaces DuckStation standalone) | not public yet | wait for source (do not take binaries from DavOS) |
+| DC, Naomi, Atomiswave | **DavCast** standalone + a davcast libretro core (replace Flycast) | not public yet | same |
+| Saturn | yabasanshiro-pirry (kept) | public | P3 "Planned" above |
+
+**DavPSP bench (2026-12-22, R35S, 5.10 Vulkan, CPU 1296 / GPU 520 MHz,
+FrameSkip 0, `t2-psp-fps.sh` with KMS flips and the emulator's own speed
+counter):** God of War beach fight on the ship, `MUOS/t2/gow.ppst`:
+DavPSP **27–28/30 (88–93 %)**, 27.8–28.0 flips/s, 85–86 °C; PPSSPP 1.20.4
+15.3 flips/s (~51 %) on the same state. PPSSPP 1.12.3 (the current
+default; its own state of the same fight, `gow-2021.ppst`, loaded by
+key): 16–23/30 (53–74 %) by its counter (its flip count, 40/s, is not
+usable). DavPSP is the fastest PSP emulator the port has measured.
+
 ## Other builds or emulators for systems the port has
 
 | System | Now | Candidate | Evidence | Assessment |
@@ -30,7 +54,7 @@ agent's tools); threads the user finds can be added here.
 | N64 | mupen64plus standalone, Rice | the same mupen64plus with **GLideN64** or Glide64mk2 (dArkOSen `n64.sh` offers all three) | community lists: Rice the fastest on RK3326, GLideN64 more accurate and heavier; per-game (the R36S compatibility sheet has entries where only one plugin works) | offer GLideN64 as a per-game choice for games Rice draws wrongly; not a default change |
 | PS1 | pcsx_rearmed (libretro) | **DuckStation standalone** (dArkOSen `standalone-duckstation`, ROCKNIX `duckstation-sa`) | more accurate (fixes games that crash on pcsx_rearmed); heavier; no RK3326 numbers found | optional per game for compatibility; pcsx_rearmed stays the default; DuckStation's licence (CC BY-NC-ND for new versions) to check before shipping |
 | DC | Flycast 2022 libretro (+ `muos-flycast` standalone) | flycast2021 libretro (ROCKNIX's RK3326 default), newer Flycast standalone (`flycastsa` in dArkOSen) | ROCKNIX picks flycast2021-lr by default on RK3326 | A/B flycast2021 vs 2022 on the bench games (Power Stone 2 fight state) |
-| PSP | PPSSPP 1.12.3 ("2021", frameskip 1) + newer libretro | a newer PPSSPP standalone (ROCKNIX `ppsspp-sa`) | guides: the 2021 build is the most stable on RK3326; no measured comparison found | A/B with God of War states (`MUOS/t2/state-v120`); keep 2021 unless a newer one wins |
+| PSP | PPSSPP 1.12.3 ("2021", frameskip 1) + newer libretro | DavPSP (above) | measured 2026-12-22: DavPSP 88–93 % vs 1.12.3 53–74 % | see "DavOS's emulators" |
 | DOS | DOSBox Pure (libretro) | dosbox-staging / DOSBox-X standalone | none for RK3326 | low priority |
 | Arcade | FBNeo | MAME 2003-Plus, AdvanceMAME | — | per-game alternative; low priority |
 

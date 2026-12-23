@@ -226,6 +226,7 @@ launch_content() {
         port\ *) ;;
         *ext-mupen64plus*) ext=mupen64plus ;;
         *ext-ppsspp*) ext=ppsspp ;; # M8
+        *ext-davpsp*) ext=ppsspp ;; # P3: DavPSP (muos-ppsspp --dav)
         # M17: upstream's external launchers, their emulators from Extras
         *ext-mreader*) ext=upstream up=mreader x=mReader ;;
         *ext-crisp*) ext=upstream up=crisp x="Crisp Game Lib" ;;
@@ -306,6 +307,8 @@ launch_content() {
             run_session /opt/muos/log/port.log bash "$content"
         elif [ "$ext" = ppsspp ] && case "$core $launch" in *ext-ppsspp-2021*) true ;; *) false ;; esac; then
             run_child /usr/libexec/muos-ppsspp --2021 "$content" >> /opt/muos/log/frontend.log 2>&1
+        elif [ "$ext" = ppsspp ] && case "$core $launch" in *ext-davpsp*) true ;; *) false ;; esac; then
+            run_child /usr/libexec/muos-ppsspp --dav "$content" >> /opt/muos/log/frontend.log 2>&1
         else
             run_child "/usr/libexec/muos-$ext" "$content" >> /opt/muos/log/frontend.log 2>&1
         fi

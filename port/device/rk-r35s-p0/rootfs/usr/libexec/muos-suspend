@@ -56,7 +56,7 @@ echo 0 > "$bl"
 [ ! -x /usr/libexec/muos-led ] || /usr/libexec/muos-led sleep 9>&- 2>/dev/null
 sa=$(for p in /proc/[0-9]*; do
     case "$(readlink "$p/exe")" in
-        */emulator/mupen64plus/mupen64plus|*/PPSSPPSDL|*/drastic|*/yabasanshiro|*/scummvm|*/emulator/flycast/flycast) echo "${p#/proc/}" ;;
+        */emulator/mupen64plus/mupen64plus|*/PPSSPPSDL|*/emulator/davpsp/davpsp|*/drastic|*/yabasanshiro|*/scummvm|*/emulator/flycast/flycast) echo "${p#/proc/}" ;;
     esac
 done | head -n1)
 [ -z "$sa" ] || kill -STOP "$sa"

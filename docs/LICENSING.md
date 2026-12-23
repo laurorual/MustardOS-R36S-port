@@ -109,6 +109,7 @@ the bundle), patches in `port/patches/cores`.
 |---|---|---|---|
 | Mupen64Plus core, ui-console, audio-sdl, input-sdl, rsp-hle, video-rice; GLideN64 | pins in `build-mupen64plus-sa.sh` | GPL-2.0 | open |
 | PPSSPP standalone v1.20.4, v1.12.3 | the ppsspp/ppsspp2021 tarballs + `port/patches/ppsspp*` (dArkOS's patches) | GPL-2.0+ | open |
+| DavPSP v1.0.0 (djparentx's PPSSPP 1.20.4 fork, P3) | djparentx/DavPSP `e6e36db7` (tag v1.0.0), built from the ppsspp tarball + its v1.20.4..v1.0.0 diff (`build-ppsspp-sa.sh build dav`); bundles SoundTouch | GPL-2.0+; SoundTouch LGPL-2.1 (`SOUNDTOUCH-COPYING.TXT` beside the binary) | open |
 | Flycast standalone v2.7 | flycast2 tarball + dArkOS patch 003 (rk3326_core_builds, MIT) | GPL-2.0 | open |
 | YabaSanshiro standalone | christianhaitian/yabasanshiro-standalone `c7618d2e` + dArkOS patches + `port/patches/yabasanshiro-sa`; Boost 1.83.0 static | GPL-2.0; Boost BSL-1.0 | open |
 | ScummVM standalone | v2026.4.0 `7d2709da`; libogg 1.3.5, libvorbis 1.3.7, FLAC 1.4.3 static | GPL-3.0+; BSD-3-Clause | open |

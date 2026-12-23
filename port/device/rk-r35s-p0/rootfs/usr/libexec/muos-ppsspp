@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
-# muos-ppsspp [--2021] ROM: standalone PPSSPP (M8, PSP; dArkOSen's default
+# muos-ppsspp [--2021|--dav] ROM: standalone PPSSPP (M8, PSP; dArkOSen's default
 # emulator for PSP, the user's rule 2026-11-20: standalone emulators follow
 # dArkOSen), run by muos-frontend for the PSP "ext-ppsspp" assignment, and
 # with --2021 for "ext-ppsspp-2021": v1.12.3, dArkOSen's standalone-2021,
@@ -25,27 +25,43 @@
 # killer_daemon) without a state of its own (round 19 T3: manual states
 # only, for a quick quit); L3/R3 load/save state (dArkOSen).
 # Sleep: muos-suspend stops and continues the process.
+# --dav (P3, decision 82): DavPSP, djparentx's PPSSPP 1.20.4 fork for the
+# R36S (DavOS's PSP default; build-ppsspp-sa.sh build dav), for
+# "ext-davpsp". Its memory stick is p3 MUOS/port/davpsp (its own name:
+# davpsp.ini, PSP/DAVPSP_STATE), PSP/SAVEDATA shared with the others. Its
+# graphics defaults are the author's for the R36S (Vulkan, 1x, auto frame
+# skip), so only the controls are seeded (the same as the other builds:
+# Fn menu, L3/R3 states). The binary runs through a PPSSPPSDL link, so
+# the quit, sleep and overlay code that looks for PPSSPPSDL finds it too.
 set -u
-name=ppsspp cfg=/userdata/MUOS/port
-[ "${1:-}" = --2021 ] && { name=ppsspp-2021 cfg=/userdata/MUOS/port/ppsspp-2021; shift; }
+name=ppsspp cfg=/userdata/MUOS/port stick=ppsspp ini=ppsspp.ini
+case ${1:-} in
+--2021) name=ppsspp-2021 cfg=/userdata/MUOS/port/ppsspp-2021; shift ;;
+--dav) name=davpsp stick=davpsp ini=davpsp.ini; shift ;;
+esac
 emu=/opt/muos/share/emulator/$name
 # T2 hook (t2-psp-fps.sh T2_PSP_EMU): another PPSSPPSDL build to compare
 [ -s /run/muos/ppsspp-emu ] && emu=$(cat /run/muos/ppsspp-emu)
 # M19: per version (/run/muos/ppsspp-2021-emu: the 2021 core's build)
 [ -s "/run/muos/$name-emu" ] && emu=$(cat "/run/muos/$name-emu")
-sys=$cfg/ppsspp/PSP/SYSTEM
+sys=$cfg/$stick/PSP/SYSTEM
 rom=${1:?rom}
 # M17: Applications -> PPSSPP (upstream's app): "--ui" opens PPSSPP's own
 # menu without a game
 [ "$rom" != --ui ] || rom=
 say() { echo "muos-ppsspp: $*"; }
 mkdir -p "$sys"
-for f in ppsspp.ini controls.ini; do
-    [ -s "$sys/$f" ] || cp "/usr/share/muos-r35s/$name/$f" "$sys/$f"
-done
-if [ "$name" = ppsspp-2021 ]; then # both versions share the saves (a link, or a bind on exFAT/FAT32)
-    mkdir -p /userdata/MUOS/port/ppsspp/PSP/SAVEDATA "$cfg/ppsspp/PSP"
-    /usr/libexec/muos-link-or-bind /userdata/MUOS/port/ppsspp/PSP/SAVEDATA "$cfg/ppsspp/PSP/SAVEDATA" || say "SAVEDATA not shared"
+if [ "$name" = davpsp ]; then
+    [ -s "$sys/controls.ini" ] || cp /usr/share/muos-r35s/ppsspp/controls.ini "$sys/controls.ini"
+    [ -s "$sys/$ini" ] || printf '%s\n' '[Graphics]' 'GraphicsBackend = 3 (VULKAN)' > "$sys/$ini"
+else
+    for f in ppsspp.ini controls.ini; do
+        [ -s "$sys/$f" ] || cp "/usr/share/muos-r35s/$name/$f" "$sys/$f"
+    done
+fi
+if [ "$name" != ppsspp ]; then # all builds share the saves (a link, or a bind on exFAT/FAT32)
+    mkdir -p /userdata/MUOS/port/ppsspp/PSP/SAVEDATA "$cfg/$stick/PSP"
+    /usr/libexec/muos-link-or-bind /userdata/MUOS/port/ppsspp/PSP/SAVEDATA "$cfg/$stick/PSP/SAVEDATA" || say "SAVEDATA not shared"
 fi
 backend='0 (OPENGL)'
 [ "$(cat /run/muos/kernel-stack 2>/dev/null)" != k510 ] || backend='3 (VULKAN)'
@@ -54,7 +70,7 @@ backend='0 (OPENGL)'
 [ -s /run/muos/ppsspp-backend ] && backend=$(cat /run/muos/ppsspp-backend)
 # shellcheck disable=SC1091
 [ -s /run/muos/ppsspp-env ] && . /run/muos/ppsspp-env
-sed -i "/^GraphicsBackend =/c\\GraphicsBackend = $backend" "$sys/ppsspp.ini"
+sed -i "/^GraphicsBackend =/c\\GraphicsBackend = $backend" "$sys/$ini"
 # M8 T3 4 (God of War: black sky, no post-processing): v1.12's
 # RenderingMode 0 is non-buffered rendering (dArkOSen's ini); buffered
 # costs ~8 % at a fixed CPU clock (t2-psp-fps.sh). Once for an ini seeded

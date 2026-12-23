@@ -167,7 +167,9 @@ container with the port's input map, quit and state patches;
 items for now; the emulators DavOS writes for the R36S are ported first
 when released, other survey items (DSperate, Flycast 2021,
 Naomi/Atomiswave, Amiberry, Hatari, VICE, ...) after that. Heavy-system
-rule (AGENTS.md): performance first.
+rule (AGENTS.md): performance first. First item (2026-12-22): DavPSP
+(public, GPL; emulator-survey "DavOS's emulators"); DavStation (PS1) and
+DavCast (DC) follow when their sources are public.
 
 ## Other tracks (unscheduled)
 
@@ -187,14 +189,17 @@ rule (AGENTS.md): performance first.
   for every model (R36S-V22's `vcc_host` on GPIO0_B7 is a real switch).
   Details: hardware-findings "VBUS in the DTBs".
 - **Faster boot** (user, 2026-12-22: wanted, not a priority now). The
-  menu appears ~15 s after power-on (procedures "Boot and runtime");
+  menu appears ~23 s after power-on (measured 2026-12-22, procedures
+  "Boot and runtime": loader ~6.0 s, kernel ~1.7 s, init ~15.7 s with
+  S95 4.3 s and S99 5.2 s the largest);
   PaperPlaneOS reaches its menu in ~1.7 s on an R36S V30 (0.8 s loader,
   0.9 s Linux to first frame), with a minimal frontend and no udev. A
   muOS-frontend port won't reach that; the aim is to cut what runs
   before the first frame.
-  1. Measure first: U-Boot (power-on to kernel), kernel (dmesg to
-     `Run /sbin/init`), each init script (`muos-rc` timestamps), the
-     frontend to its first frame. Decide the items below by the numbers.
+  1. Measure first: done coarsely (above). Still to split: the loader's
+     6 s (boot ROM/DDR init vs U-Boot's logo and SHA256 checks), S95
+     (audio retries?), S99 (frontend start to first paint). Decide the
+     items below by the numbers; the loader is the largest single block.
   2. Userspace (T2, no bootloader write): start network, Bluetooth,
      battery and the other non-UI services after the menu's first frame;
      skip p3's fsck when it was unmounted cleanly (keep it after a

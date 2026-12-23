@@ -20,6 +20,10 @@ files deleted. **m21j is the recovery image** since 2026-12-21.
 Current milestone: **M21 (P2)**: 5.10 requalification; its release
 v1.3.1 is out; left: the field update on original32 (round 22 items
 5–6), the backup stall, the exFAT Bluetooth copy-back nit.
+P3 started 2026-12-22 (user): **DavPSP** built and benched (God of War
+fight 88–93 % vs 53–74 % on the 1.12.3 default; emulator-survey "DavOS's
+emulators"); launcher/frontend/coredb/stage support written, not yet in
+an image (next: a trial root with it, T2 quit/sleep/saves, then T3).
 
 ## Device and bench
 
@@ -127,7 +131,12 @@ publish script of v1.3.1.1 (templates; Portuguese notes in
 
 ## Decisions for the user
 
-- None open (issue #4: decision 88).
+- **PSP default → DavPSP?** (P3). Recommendation: yes (decision 23's
+  rule: the fastest emulator is the default; heavy systems = performance
+  first): `ext-davpsp` the PSP default, the two PPSSPP builds stay as
+  options, folders/games assigned to the old default move (S91
+  migration). DavPSP keeps its own config and states (DAVPSP_STATE);
+  saves are shared.
 - Answered recently: 85 (PSP: manual states only, quick quit), 86 (p2
   space: cores and emulators packed), 82 (P3: keep the current emulators; DavOS's R36S
   emulators first when released), 83 (menu governor: the menu alone on

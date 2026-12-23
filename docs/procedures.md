@@ -446,7 +446,11 @@ init, which runs `/usr/libexec/muos-rc start`:
 | 10 | S98 | user init scripts (p3 `MUOS/init`, only with `user_init=1`) |
 | 11 | S99 | UI frontend loop (+ `muos-hotkey`) |
 
-The menu is on screen about 15 s after power-on.
+The menu is on screen about 23 s after power-on (5.10, m21j, measured
+2026-12-22; the kernel's clock counts from power-on on the RK3326): loader
+to kernel ~6.0 s, kernel to init ~1.7 s, `muos-rc` to the first paint
+~15.7 s (S90 1.4, S91 1.8, S95 4.3, S99 5.2 s). `/run/muos-rc.log` times
+are uptime, which starts with the kernel.
 
 - **Content** runs in muxretro: Explore → `ROMS/<system>` → libretro core
   (gambatte, fceumm). Saves and states go to p3 `MUOS/pickles`.

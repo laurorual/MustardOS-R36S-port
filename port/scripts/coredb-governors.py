@@ -28,13 +28,16 @@ import sys
 
 # external cores the image ships, per system (others in that system dropped)
 EXTERNAL = {"Nintendo N64": {"ext-mupen64plus-rice", "ext-mupen64plus-gliden64"},
-            "Sega Dreamcast": {"ext-flycast"}, "Sony PlayStation Portable": {"ext-ppsspp", "ext-ppsspp-2021"},
+            "Sega Dreamcast": {"ext-flycast"}, "Sony PlayStation Portable": {"ext-ppsspp", "ext-ppsspp-2021", "ext-davpsp"},
             "Nintendo DS": {"ext-drastic"}, "Sega Saturn": {"ext-yabasanshiro"}}
 # M8 (decision 23): external emulators upstream's coredb has no entry for
 ADD = {"Nintendo DS": {"drastic": {"name": "DraStic (Advanced)", "core": "ext-drastic",
                                    "launcher": "drastic.sh", "control": "modern"}},
        "Sony PlayStation Portable": {"ppsspp-2021": {"name": "PPSSPP 2021 (v1.12)", "core": "ext-ppsspp-2021",
-                                                     "launcher": "ppsspp.sh", "control": "modern"}},
+                                                     "launcher": "ppsspp.sh", "control": "modern"},
+                                     # P3 (decision 82): djparentx's PPSSPP fork (build-ppsspp-sa.sh build dav)
+                                     "davpsp": {"name": "DavPSP (DavOS)", "core": "ext-davpsp",
+                                                "launcher": "ppsspp.sh", "control": "modern"}},
        # M8 thermal block T9: dArkOSen's standalone Flycast (build-flycast-sa.sh)
        "Sega Dreamcast": {"flycast-sa": {"name": "Flycast - Standalone (dArkOSen)", "core": "ext-flycast",
                                          "launcher": "flycast.sh", "control": "modern"}},

@@ -16,6 +16,8 @@
 #   /usr/share/licenses/libmali-g29p1/END_USER_LICENCE_AGREEMENT.txt
 #   /opt/muos/share/emulator/ppsspp      the Vulkan builds (build-ppsspp-sa.sh
 #   /opt/muos/share/emulator/ppsspp-2021 build vk | 2021vk), GLES too
+#   /opt/muos/share/emulator/davpsp      DavPSP (build dav, P3) + a
+#                                        PPSSPPSDL link (muos-ppsspp --dav)
 #   /usr/lib/muos-levelbar.so            with the Vulkan layer (build-levelbar.sh)
 # The 4.4 stack (its modules, the r13p0 libmali pair) stays pinned as it
 # was; firmware-post-build.sh packs it into kernel44.sqfs. The 5.10 Image
@@ -48,6 +50,8 @@ chmod 755 "$st/usr/lib/libmali-bifrost-g31-g29p1.so" "$st/usr/lib32/libmali-bifr
 c "$mali/END_USER_LICENCE_AGREEMENT.txt" "$st/usr/share/licenses/libmali-g29p1/"
 cp -a --reflink=auto "$repo/build/m8/ppsspp-vk/tree/opt/muos/share/emulator/ppsspp-vk" "$st/opt/muos/share/emulator/ppsspp"
 cp -a --reflink=auto "$repo/build/m8/ppsspp-2021-vk/tree/opt/muos/share/emulator/ppsspp-2021-vk" "$st/opt/muos/share/emulator/ppsspp-2021"
+cp -a --reflink=auto "$repo/build/m8/davpsp/tree/opt/muos/share/emulator/davpsp" "$st/opt/muos/share/emulator/davpsp"
+ln -s davpsp "$st/opt/muos/share/emulator/davpsp/PPSSPPSDL"
 c "$repo/build/m12/levelbar/tree/usr/lib/muos-levelbar.so" "$st/usr/lib/"
 if [ "$cmd" = check ]; then
     python3 - "$man" "$st" <<'EOF'
@@ -68,7 +72,7 @@ sys.exit(1 if bad else 0)
 EOF
     exit
 fi
-for t in "lib/modules/$krel" opt/muos/share/emulator/ppsspp opt/muos/share/emulator/ppsspp-2021; do
+for t in "lib/modules/$krel" opt/muos/share/emulator/ppsspp opt/muos/share/emulator/ppsspp-2021 opt/muos/share/emulator/davpsp; do
     python3 "$fi" pin-tree "$man" "$st" "$t"
 done
 python3 "$fi" pin-tree "$man" "$st" usr/share/licenses/libmali-g29p1
