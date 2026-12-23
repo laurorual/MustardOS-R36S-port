@@ -33,8 +33,8 @@ also writes a new U-Boot at sector 16384 and drops the uInitrd):
 | System | DavOS default | Source | Port state |
 |---|---|---|---|
 | PSP | **DavPSP** (PPSSPP 1.20.4 fork: GE thread, ARM64 JIT, texture cache, SoundTouch) | public, GPL-2.0+: github.com/djparentx/DavPSP v1.0.0 | built (`build-ppsspp-sa.sh build dav`), launcher `muos-ppsspp --dav`, `ext-davpsp` |
-| PS1 | **DavStation** (replaces DuckStation standalone) | not public yet | wait for source (do not take binaries from DavOS) |
-| DC, Naomi, Atomiswave | **DavCast** standalone + a davcast libretro core (replace Flycast) | not public yet | same |
+| PS1 | **DavStation** (replaces DuckStation standalone) | snapshot of 2026-11-20: github.com/pirrypirrypirry/DavStation, GPL-3.0 (djparentx's commits: batch threading, swap thread, framebuffer fetch, Vulkan swapchain) | not built; may be older than DavOS's binary; check the licence of every newer DuckStation file |
+| DC, Naomi, Atomiswave | **DavCast** standalone + a davcast libretro core (replace Flycast) | snapshot of 2026-11-21: github.com/pirrypirrypirry/Davcast, GPL-2.0: Flycast of August 2026; the listed djparentx commits only add CPU/GPU/speed counters | not built; no speed work seen in its history |
 | Saturn | yabasanshiro-pirry (kept) | public | P3 "Planned" above |
 
 **DavPSP bench (2026-12-22, R35S, 5.10 Vulkan, CPU 1296 / GPU 520 MHz,
@@ -57,6 +57,21 @@ usable). DavPSP is the fastest PSP emulator the port has measured.
 | PSP | PPSSPP 1.12.3 ("2021", frameskip 1) + newer libretro | DavPSP (above) | measured 2026-12-22: DavPSP 88–93 % vs 1.12.3 53–74 % | see "DavOS's emulators" |
 | DOS | DOSBox Pure (libretro) | dosbox-staging / DOSBox-X standalone | none for RK3326 | low priority |
 | Arcade | FBNeo | MAME 2003-Plus, AdvanceMAME | — | per-game alternative; low priority |
+
+### N64 (checked 2026-12-23)
+
+No N64 emulator written for the RK3326 was found (GitHub, djparentx's and
+pirry's accounts, web). Leads:
+
+- dArkOSen's "Mupen64Plus standalone optimized" (djparentx, 2026-11-07,
+  `rk3326_core_builds_dArkOSen`) is upstream source with build flags:
+  `-Ofast -flto -march=armv8-a+crc -mtune=cortex-a35`. The port builds with
+  `-O2 -mcpu=cortex-a35`; cheap A/B, gain unmeasured.
+- [joey64-core](https://github.com/JoeysRetroHandhelds/joey64-core): fork of
+  mupen64plus-next for Android handhelds, active; its work is mostly
+  parallel-RDP on Vulkan (accurate and heavy). Not tried on a G31.
+- GoldenEye 007 as a native AArch64 port (alpha, 2026-09): a game port, not
+  an emulator; needs dArkOS's Debian Trixie libraries.
 
 ## Standalones for systems the port does not have
 

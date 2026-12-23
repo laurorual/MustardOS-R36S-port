@@ -136,8 +136,11 @@ publish script of v1.3.1.1 (templates; Portuguese notes in
 ## djparentx watch
 
 Last check **2026-12-22** (AGENTS.md rule, weekly): DavPSP v1.0.0 public
-(ported); DavStation (PS1) and DavCast (DC) only in DavOS's update
-`12202026`, no source yet; DavOS-5.10 kernel unchanged since `fec2d9b`.
+(ported); DavOS-5.10 kernel unchanged since `fec2d9b`. Corrected
+2026-12-23: DavStation (PS1, GPL-3.0) and Davcast (DC, GPL-2.0) have public
+snapshots of 2026-11-20/21 under **github.com/pirrypirrypirry**, with
+djparentx's commits (none under djparentx): check that account too. No N64
+emulator in either (emulator-survey, "N64").
 
 ## Decisions for the user
 

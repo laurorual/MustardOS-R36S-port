@@ -169,7 +169,8 @@ when released, other survey items (DSperate, Flycast 2021,
 Naomi/Atomiswave, Amiberry, Hatari, VICE, ...) after that. Heavy-system
 rule (AGENTS.md): performance first. First item (2026-12-22): DavPSP
 (public, GPL; emulator-survey "DavOS's emulators"); DavStation (PS1) and
-DavCast (DC) follow when their sources are public.
+DavCast (DC) follow: snapshots of November 2026 are public under
+github.com/pirrypirrypirry (emulator-survey).
 
 ## Other tracks (unscheduled)
 
