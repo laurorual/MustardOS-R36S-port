@@ -21,7 +21,7 @@ files deleted. **m21l is the recovery image** since 2026-12-23
 Current milestone: **M21 (P2)**: 5.10 requalification; its release
 v1.3.1 is out; left: the field update on original32 (round 22 items
 5–6), the backup stall, the exFAT Bluetooth copy-back nit.
-**P3 (v1.3.2), decision 93's order, all three done to T2 2026-12-23:**
+**P3 (v1.3.2), decision 93's order plus DavCast, done to T2 2026-12-23:**
 - **YabaSanshiro-pirry** (Saturn) built from source, the Saturn default
   (S91 `p3-pirry`): Sonic R title 60/60 against 32–39/60, race 36–60/60 on
   a hot console; auto save state; dArkOSen's build stays selectable.
@@ -30,15 +30,21 @@ v1.3.1 is out; left: the field update on original32 (round 22 items
   state, Fn menu, volume bar; without a PS1 BIOS pcsx_rearmed runs.
 - **Mupen64Plus** with dArkOSen's flags: no gain (DK64 55.0 against
   54.5–55.1 VI/s); the shipped build stays.
+- **DavCast** (Dreamcast) built from the public snapshot with our own PGO
+  profile, an option (`ext-davcast`, Vulkan): Crazy Taxi race 58–82 %,
+  Power Stone 2 intro 88–97 %; Flycast 2022 (~78 % against ~63 % in Crazy
+  Taxi's demo) stays the default. Fixed on the way, in Flycast v2.7 too:
+  digital L2/R2 did nothing; Fn+Start could cut the auto state.
 Benches: emulator-survey. DavPSP (decision 91) is the PSP default since
-m21l. Next P3 item: DavCast (DC).
+m21l. Next P3 item: the emulator survey's list (decision 82; DSperate
+first), or DavCast v1.0.0 if its source is published.
 
 ## Device and bench
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21m** since
-  2026-12-23 (write-p2 over m21l, kept in `MUOS/trial/p2-previous.img`;
+  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21n** since
+  2026-12-23 (write-p2 over m21m, kept in `MUOS/trial/p2-previous.img`;
   the card was reflashed 2026-12-20, p3 restored from
   `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
@@ -56,8 +62,9 @@ m21l. Next P3 item: DavCast (DC).
   and Hoopervania (32-bit GLES, `ROMS/Ports`) installed; `MUOS/t2`:
   `gow.ppst` (God of War state for `T2_PSP_STATE`), `ctr-race.sav`
   (DavStation resume state, 8-kart start), `sonicr-race.yss` (pirry auto
-  state), `panvk.env`. ROMs for
-  T2 (more in host `port/roms`): Saturn Sonic R, N64 DK64, NES, GBA ROWE, MD Sonic 2, SNES DKC, PSX CTR, N64 SM64, DC Power
+  state), `davcast/ct-race.state` (Crazy Taxi race start, DavCast and
+  Flycast v2.7), `panvk.env`. ROMs for
+  T2 (more in host `port/roms`): DC Crazy Taxi and Sonic Adventure, Saturn Sonic R, N64 DK64, NES, GBA ROWE, MD Sonic 2, SNES DKC, PSX CTR, N64 SM64, DC Power
   Stone 2, PSP God of War; BIOS in `MUOS/bios`.
 - Wi-Fi dongle 0bda:c820 in the only USB-C port (a hub or an LED
   keyboard browns it out). `user_init` = 1 on the dev cards (trial
@@ -74,13 +81,14 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21m.img.zst` (raw `b23fcad3…`, p2 `8f4c6e74…`; `build/m3a/test128-m21m.p2.img`) | m21l + yabasanshiro-pirry (Saturn default), DavStation (PS1 option) | on the R35S since 2026-12-23 (trial-root T2: NES 59.95, CTR in DavStation 100 %, sleep in DavStation, Sonic R 43–62/60 throttled, no-BIOS fallback, S91 migration, PSP DavPSP 21.3 flips/s at a throttled 672 MHz, root ro; then write-p2); T3 round 26 open |
+| `dist/firmware/test128-m21n.img.zst` (raw `b28165fb…`, p2 `6154cac6…`; `build/m3a/test128-m21n.p2.img`) | m21m + DavCast (DC option), Flycast v2.7 with working L2/R2 and an uncut auto state | on the R35S since 2026-12-23 (trial-root T2: DavCast race 73–80 % at 1296 MHz, sleep/wake with sound and Wi-Fi back, quit 2.2 s and resume; Flycast v2.7 R2, whole state, clean exit; NES 59.98; root ro; then write-p2); T3 round 26 open |
+| `dist/firmware/test128-m21m.img.zst` (raw `b23fcad3…`, p2 `8f4c6e74…`; `build/m3a/test128-m21m.p2.img`) | m21l + yabasanshiro-pirry (Saturn default), DavStation (PS1 option) | on the R35S since 2026-12-23 (trial-root T2: NES 59.95, CTR in DavStation 100 %, sleep in DavStation, Sonic R 43–62/60 throttled, no-BIOS fallback, S91 migration, PSP DavPSP 21.3 flips/s at a throttled 672 MHz, root ro; then write-p2); replaced by m21n the same day; its p2 (with the arming mount, `08063c69…`) in `MUOS/trial/p2-previous.img` |
 | `dist/firmware/test128-m21l.img.zst` (p2 `3047f288…`; `build/m3a/test128-m21l.p2.img`) | m21j + DavPSP the PSP default (decision 91), sleep stops the packed standalones again | on the R35S since 2026-12-22 (trial-root T2: NES 59.97, PSP DavPSP 28.1 flips/s, 88–94 %, wake frames 2, liveness PASS, sleep in DavPSP/N64/Flycast, root ro; then write-p2); **recovery since 2026-12-23** (round 25 passed, item 6 pending) |
-| `dist/firmware/test128-m21j.img.zst` (raw `f1dbee23…`, p2 `e9bfa201…`; `build/m3a/test128-m21j.p2.img`) | v1.3.1.1 tree (m21i + Wi-Fi/Bluetooth back in the game after a sleep, headset called back) | recovery 2026-12-21..23 (round 24 passed); its p2 in `MUOS/trial/p2-previous.img` |
+| `dist/firmware/test128-m21j.img.zst` (raw `f1dbee23…`, p2 `e9bfa201…`; `build/m3a/test128-m21j.p2.img`) | v1.3.1.1 tree (m21i + Wi-Fi/Bluetooth back in the game after a sleep, headset called back) | recovery 2026-12-21..23 (round 24 passed) |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.1.1 public | on GitHub (v1.3.1.1 = latest, 2026-12-21); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 4/5 (M2, m21j, m21l, m21m; m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
+`storage-retention.json`: 5/5 (M2, m21j, m21l, m21m, m21n; m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
 v1.3.1 public files retired 2026-12-20). `build/release`: notes and
 publish script of v1.3.1.1 (templates; Portuguese notes in
 `docs/releases/`).
@@ -147,7 +155,10 @@ Last check **2026-12-22** (AGENTS.md rule, weekly): DavPSP v1.0.0 public
 2026-12-23: DavStation (PS1, GPL-3.0) and Davcast (DC, GPL-2.0) have public
 snapshots of 2026-11-20/21 under **github.com/pirrypirrypirry**, with
 djparentx's commits (none under djparentx): check that account too. No N64
-emulator in either (emulator-survey, "N64").
+emulator in either (emulator-survey, "N64"). The public Davcast is the
+untuned snapshot (`b4e87573`: upstream Flycast v2.7 plus counters); the
+tuned v1.0.0 (speed fix, PGO) is in a private repository: look for it at
+every check.
 
 ## Decisions for the user
 
@@ -156,6 +167,9 @@ emulator in either (emulator-survey, "N64").
   are separate (memory cards per game in `MUOS/port/davstation/memcards`).
   Recommendation: keep pcsx_rearmed for v1.3.2, DavStation as the option,
   and switch after the user has played a few games on it.
+- **DavCast v1.0.0:** ask djparentx to publish its source (Flycast is
+  GPL-2.0)? The tuned version may beat Flycast 2022; ours can't yet.
+  Recommendation: a short, friendly request by the user.
 - Answered recently: 85 (PSP: manual states only, quick quit), 86 (p2
   space: cores and emulators packed), 82 (P3: keep the current emulators; DavOS's R36S
   emulators first when released), 83 (menu governor: the menu alone on
@@ -165,7 +179,7 @@ emulator in either (emulator-survey, "N64").
 
 ## T3 queue
 
-**Round 26 (m21m on the R35S, new Saturn and PS1 emulators):**
+**Round 26 (m21n on the R35S, new Saturn, PS1 and Dreamcast emulators):**
 1. Explorar → SATURN → Sonic R → A: opens in the new emulator (YabaSanshiro
    - Pirry); title and menus smooth, a race playable, sound OK.
 2. In the race, volume and brightness keys: the level bar shows; Select:
@@ -184,6 +198,15 @@ emulator in either (emulator-survey, "N64").
 8. The same Núcleo do conteúdo: set CTR back to pcsx_rearmed; it opens as
    before (its own saves).
 9. Still open from round 25: a PPSSPP in-game save loads in DavPSP.
+10. Explorar → DC → Crazy Taxi → X → Opções do conteúdo → Núcleo do
+    conteúdo → DavCast (DavOS); open the game: colours right, no tearing
+    or split picture, R2 accelerates and L2 brakes; slower than full speed
+    in the race (58–82 %) is expected, sound without long gaps.
+11. In the game: the volume bar shows; Select opens and closes DavCast's
+    menu; Power to sleep and wake; Fn+Start and open again: continues
+    (Crazy Taxi may be on its own pause screen).
+12. The same Núcleo do conteúdo: back to Flycast 2022 (dArkOSen); it plays
+    as before. Which of the two feels better?
 
 **Round 25 (m21l, DavPSP):** done 2026-12-23 (1–5, 7, 8 OK; item 6 moved
 to round 26, item 9). m21l promoted to recovery, m21i retired.
