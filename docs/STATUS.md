@@ -37,16 +37,22 @@ v1.3.1 is out; left: the field update on original32 (round 22 items
   digital L2/R2 did nothing; Fn+Start could cut the auto state; the face
   buttons went by label (A right), now by position (A bottom). The user
   (T3): 2022 slightly faster but its sound skips, DavCast's slows instead.
+- **DSperate** (NDS) built from source with our own PGO profile, an option
+  (`ext-dsperate`): Mario Kart DS race 50-60 fps against DraStic's 38-40,
+  but twice the CPU, and slower in Zelda; DraStic stays the default.
+  Battery saves shared both ways, save states not.
+- **arqGBA** (GBA), an option: 60 fps at the CPU cost of gpSP; gpSP
+  stays the default. **arqN64** measured, not adopted (slower than Rice).
 Benches: emulator-survey. DavPSP (decision 91) is the PSP default since
-m21l. **Now (decision 95): DSperate vs DraStic, arqN64 vs Mupen64Plus,
-arqGBA vs gpsp/mGBA**, then the v1.3.2 release.
+m21l. **Decision 95's list is done to T2; next: round 27, then the
+v1.3.2 release.**
 
 ## Device and bench
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21n** since
-  2026-12-23 (write-p2 over m21m, kept in `MUOS/trial/p2-previous.img`;
+  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21o** since
+  2026-12-23 (write-p2 over m21n, kept in `MUOS/trial/p2-previous.img`;
   the card was reflashed 2026-12-20, p3 restored from
   `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
@@ -83,13 +89,14 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21n.img.zst` (raw `b28165fb…`, p2 `6154cac6…`; `build/m3a/test128-m21n.p2.img`) | m21m + DavCast (DC option), Flycast v2.7 with working L2/R2 and an uncut auto state | on the R35S since 2026-12-23 (trial-root T2: DavCast race 73–80 % at 1296 MHz, sleep/wake with sound and Wi-Fi back, quit 2.2 s and resume; Flycast v2.7 R2, whole state, clean exit; NES 59.98; root ro; then write-p2; `muos-flycast` updated in place after it); round 26 passed; **recovery since 2026-12-23** |
-| `dist/firmware/test128-m21m.img.zst` (raw `b23fcad3…`, p2 `8f4c6e74…`; `build/m3a/test128-m21m.p2.img`) | m21l + yabasanshiro-pirry (Saturn default), DavStation (PS1 option) | on the R35S since 2026-12-23 (trial-root T2: NES 59.95, CTR in DavStation 100 %, sleep in DavStation, Sonic R 43–62/60 throttled, no-BIOS fallback, S91 migration, PSP DavPSP 21.3 flips/s at a throttled 672 MHz, root ro; then write-p2); replaced by m21n the same day; its p2 (with the arming mount, `08063c69…`) in `MUOS/trial/p2-previous.img` |
+| `dist/firmware/test128-m21o.img.zst` (raw `f620bc2c…`, p2 `d7e02f09…`; `build/m3a/test128-m21o.p2.img`) | m21n + DSperate (NDS option), arqGBA (GBA option), Dreamcast face buttons by position | on the R35S since 2026-12-23 (trial-root T2: DSperate sleep/wake with sound and buttons back, quit 0.4 s, auto state resumed; DraStic resume 3/3; arqGBA resume, 60 fps in a level on schedutil; DavPSP with the volume bar; NES 60.00; root ro; then write-p2); T3 round 27 open |
+| `dist/firmware/test128-m21n.img.zst` (raw `b28165fb…`, p2 `6154cac6…`; `build/m3a/test128-m21n.p2.img`) | m21m + DavCast (DC option), Flycast v2.7 with working L2/R2 and an uncut auto state | on the R35S since 2026-12-23 (trial-root T2: DavCast race 73–80 % at 1296 MHz, sleep/wake with sound and Wi-Fi back, quit 2.2 s and resume; Flycast v2.7 R2, whole state, clean exit; NES 59.98; root ro; then write-p2; `muos-flycast` updated in place after it); round 26 passed; **recovery since 2026-12-23**; its p2 in `MUOS/trial/p2-previous.img` |
+| `dist/firmware/test128-m21m.img.zst` (raw `b23fcad3…`, p2 `8f4c6e74…`; `build/m3a/test128-m21m.p2.img`) | m21l + yabasanshiro-pirry (Saturn default), DavStation (PS1 option) | on the R35S since 2026-12-23 (trial-root T2: NES 59.95, CTR in DavStation 100 %, sleep in DavStation, Sonic R 43–62/60 throttled, no-BIOS fallback, S91 migration, PSP DavPSP 21.3 flips/s at a throttled 672 MHz, root ro; then write-p2); replaced by m21n the same day |
 | `dist/firmware/test128-m21l.img.zst` (p2 `3047f288…`; `build/m3a/test128-m21l.p2.img`) | m21j + DavPSP the PSP default (decision 91), sleep stops the packed standalones again | on the R35S since 2026-12-22 (trial-root T2: NES 59.97, PSP DavPSP 28.1 flips/s, 88–94 %, wake frames 2, liveness PASS, sleep in DavPSP/N64/Flycast, root ro; then write-p2); recovery for part of 2026-12-23 (round 25 passed) |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.1.1 public | on GitHub (v1.3.1.1 = latest, 2026-12-21); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 4/5 (M2, m21l, m21m, m21n; m21j and m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
+`storage-retention.json`: 5/5 (M2, m21l, m21m, m21n, m21o; m21j and m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
 v1.3.1 public files retired 2026-12-20). `build/release`: notes and
 publish script of v1.3.1.1 (templates; Portuguese notes in
 `docs/releases/`).
@@ -100,7 +107,13 @@ publish script of v1.3.1.1 (templates; Portuguese notes in
   without a position (decision 47). LICENSING.md request log.
 - **Wi-Fi:** warm-reboot H2C error (1 in 7); the watchdog
   brought back its first real zombie dongle on 2026-12-23 (gateway silent
-  for 2 checks, dwc2 rebind).
+  for 2 checks, dwc2 rebind). The same day 16:53-17:02 the host could not
+  reach the console while its own gateway checks passed (no USB event, no
+  sleep, no watchdog action): not the dongle; cause unknown.
+- **DraStic at start** (2026-12-23, bench script only): the first
+  5 starts that loaded an auto state ended in its 6-s no-picture
+  watchdog; the next 6 were fine, and so were 3 of 3 through the menu's
+  path. Cause open; watch for user reports.
 - **Heavy systems:** held by heat, not the clock cap; best on battery.
   Saturn too heavy for Sonic R.
 - **Audio:** occasional PipeWire sink stall (self-healed before each
@@ -180,6 +193,14 @@ source; `DavMP3` (new, 2026-12-22); `dArkOSen-updates` folder 12202026.
   Vulkan), 79 (5.10 the default, 4.4 an option).
 
 ## T3 queue
+
+**Round 27 (m21o; NDS, GBA, Dreamcast buttons), open, sent 2026-12-23:**
+1. DC: DavCast, 2. Flycast v2.7: bottom button confirms, right one goes
+back, as on Flycast 2022. 3-7. NDS: DSperate chosen as the content's core:
+picture, sound, buttons, touch (right stick, R3), Fn+X menu, level bar,
+Fn+Left/Right layout, Fn+Start and resume, sleep/wake; a battery save made
+in one emulator loads in the other. 8. DraStic as before, resume included.
+9. GBA: arqGBA plays, saves, resumes; back to gpSP.
 
 **Round 26 (m21n; Saturn, PS1, Dreamcast):** 12/12 OK 2026-12-23
 (milestones "P3"), round 25's item 6 included. m21n promoted, m21j retired.

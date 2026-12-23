@@ -36,6 +36,15 @@
         "dist/firmware/test128-m21n.manifest",
         "build/m3a/test128-m21n.p2.img"
       ]
+    },
+    "test128-m21o": {
+      "reason": "P3: DSperate (NDS option), arqGBA (GBA option), Dreamcast face buttons by position; T3 round 27",
+      "files": [
+        "dist/firmware/test128-m21o.img.zst",
+        "dist/firmware/test128-m21o.img.zst.sha256",
+        "dist/firmware/test128-m21o.manifest",
+        "build/m3a/test128-m21o.p2.img"
+      ]
     }
   },
   "keep": {

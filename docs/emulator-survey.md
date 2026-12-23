@@ -139,7 +139,13 @@ of one core. DSperate v4.6.0, the 3D on the CPU:
   twice, 40-51 fps with it and 38-41 without, no throttling. (On the
   charger at 1296 MHz the console throttles: compare with the MHz column.)
 - The Vulkan 3D renderer (`--gpu3d`) is slower on the G31: off.
-- Saves are DraStic's own `.dsv` files: a game goes on in either one.
+- Adaptive frame skip (`frameskip = 2`) stays off: at 1008 MHz the Zelda
+  opening ran a little faster but showed 8 fps instead of 41-50 (the game
+  draws its two 3D screens in turns); DraStic showed 30-42 there and reached
+  the title as early. The pause menu can turn it on.
+- Saves are DraStic's own `.dsv` files, checked both ways with Mario Kart
+  DS (no footer from DSperate: DraStic reads it and adds one); save states
+  are not shared.
 
 ### arqGBA against gpSP and mGBA (2026-12-23, decision 95): an option
 
