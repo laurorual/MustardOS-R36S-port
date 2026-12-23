@@ -121,6 +121,34 @@ pirry's accounts, web). Leads:
 - GoldenEye 007 as a native AArch64 port (alpha, 2026-09): a game port, not
   an emulator; needs dArkOS's Debian Trixie libraries.
 
+### arkos4clone, checked again 2026-12-23
+
+Its recipes are public: github.com/lcdyk0517/3326_cores_builds (one script
+per emulator and the RK3326 patches; no licence stated, so a reference
+only). New since November, by interest for the port:
+
+- **Arqulation's cores** (github.com/Arqulation, GPL-2.0, by Magnominus;
+  first public in Oct/Nov 2026, commits daily; libretro, so menu, states and
+  overlay come for free). All need our own bench, no RK3326 numbers exist:
+  - **arqN64** v1.9.3: own recompilers for the CPU and the RSP, GL, Vulkan
+    and exact CPU renderers, no per-game hacks. Its table (Pi 5, CPU
+    renderer, Fast): 164-509 fps; the A35 is several times slower. The most
+    interesting: N64 has no other new candidate.
+  - **arqGBA** v2.5: recompiler, aimed at the A35/A55. RG353M (A55): 232-549
+    fps against mGBA's 148-347. gpsp is already at full speed here, so the
+    gain would be mGBA-like accuracy at a lower load (battery, run-ahead).
+  - **arqPSX** v1.2.1: Mednafen's hardware model, recompiler, built-in open
+    BIOS. Compare with pcsx_rearmed and DavStation (CTR).
+  - arqSAT: a Mednafen port, for accuracy; no speed claim for the A35. arqDC
+    and arqNDS are work in progress: watch only.
+- **DSperate** 4.6.0 (2026-12-13, GPL-3.0): the new release cuts CPU per
+  frame; already next in the order below.
+- PS2 (ARMSX2 3.0.3), Dolphin, Azahar: still updated there; the assessment
+  below stands (light games at best, 1 GB of RAM).
+- Its Flycast 2022 patch only touches the build; PPSSPP 2.0.1 is upstream
+  with rotation fixes. A MAILBOX present mode for the Vulkan display layer
+  (`vulkan-wsi-layer-0002`) is an idea for our FIFO-only one.
+
 ## Standalones for systems the port does not have
 
 | System | Candidate | Used by | Assessment |
@@ -322,6 +350,8 @@ Mario Galaxy, Minecraft PE (dArkOSen-specific ports, not emulators).
 
 1. Saturn pirry (v1.1.3, decided).
 2. DSperate vs DraStic (bench A/B; also open source).
+   Then arqN64 vs Mupen64Plus, arqGBA vs gpsp/mGBA, arqPSX vs pcsx_rearmed
+   and DavStation (proposed 2026-12-23, after the arkos4clone check).
 3. Flycast 2021 vs 2022 (cheap A/B, two cores already buildable).
 4. Naomi/Atomiswave folders (no new emulator).
 5. Amiberry, Hatari, VICE, OpenBOR (new systems, light, open source).
