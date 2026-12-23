@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
-# muos-yabasanshiro ROM: standalone YabaSanshiro (Saturn; M8 item 17, heavy
+# muos-yabasanshiro [--pirry [--fresh]] ROM: standalone YabaSanshiro (Saturn; M8 item 17, heavy
 # systems = performance first), dArkOSen's Saturn emulator: the retro_arena
 # port with low-res mode and the SH2 cache off (build-yabasanshiro-sa.sh),
 # run by muos-frontend for the SATURN "ext-yabasanshiro" assignment as
@@ -13,16 +13,35 @@
 # save/ (backup RAM, save states). Select opens its menu (save/load state,
 # exit). Fn+Start quits (muos-standalone-quit: SIGTERM).
 # Sleep: muos-suspend stops and continues the process.
+# --pirry (P3, decision 53): yabasanshiro-pirry, the RK3326-optimized fork
+# (build-yabasanshiro-pirry.sh), "ext-yabasanshiro-pirry". Its own data
+# directory MUOS/port/yabasanshiro-pirry (settings, cheats/, save/ states:
+# not compatible with the other's); the backup RAM (in-game saves) is the
+# same file for both. Auto save state on Fn+Start, loaded at the next start
+# (not with --fresh, the menu's fresh start).
 set -u
 emu=/opt/muos/share/emulator/yabasanshiro
 w=/userdata/MUOS/port/yabasanshiro
 bios=/mnt/mmc/MUOS/bios/saturn_bios.bin
+pirry= fresh=
+if [ "${1:-}" = --pirry ]; then
+    pirry=1; shift
+    emu=$emu-pirry w=$w-pirry
+    if [ "${1:-}" = --fresh ]; then fresh=1; shift; fi
+fi
 rom=${1:?rom}
 say() { echo "muos-yabasanshiro: $*"; }
 mkdir -p "$w/save" || exit 1
 [ -s "$w/input.cfg" ] || cp /usr/share/muos-r35s/yabasanshiro/input.cfg "$w/input.cfg"
 say "start rom=$rom"
 cd "$w" || exit 1
+if [ -n "$pirry" ]; then
+    old=/userdata/MUOS/port/yabasanshiro/save
+    mkdir -p "$old" "$w/save/auto" "$w/cheats"
+    n=${rom##*/}
+    export MUOS_YABA_BACKUP="$old/backup.bin" MUOS_YABA_AUTOSTATE="$w/save/auto/${n%.*}.yss"
+    [ -n "$fresh" ] || export MUOS_YABA_AUTOLOAD=1
+fi
 # v1.1.1: the in-game volume/brightness bar (muos-levelbar.so, as muxretro's)
 bar=/usr/lib/muos-levelbar.so; [ -f "$bar" ] || bar=
 pre=$bar

@@ -1,0 +1,49 @@
+--- a/src/davstation/davstation_host.cpp
++++ b/src/davstation/davstation_host.cpp
+@@ -23,6 +23,8 @@
+ #include "common/path.h"
+ #include "common/small_string.h"
+ 
++#include <cstdio>
++#include <cstdlib>
+ #include <SDL3/SDL.h>
+ 
+ #include <atomic>
+@@ -403,6 +405,14 @@
+ 
+ void Host::OnPerformanceCountersUpdated()
+ {
++  // muOS T2: speed once per counter update.
++  static const bool fpslog = (std::getenv("MUOS_DAV_FPSLOG") != nullptr);
++  if (fpslog)
++  {
++    std::fprintf(stderr, "davfps speed=%.0f%% vps=%.1f fps=%.1f frame=%.1fms cpu=%.0f%% gpu=%.0f%%\n",
++                 System::GetEmulationSpeed(), System::GetVPS(), System::GetFPS(), System::GetAverageFrameTime(),
++                 System::GetCPUThreadUsage(), System::GetGPUUsage());
++  }
+ }
+ 
+ void Host::OnGameChanged(const std::string& disc_path, const std::string& game_serial, const std::string& game_name)
+--- a/src/davstation/davstation_main.cpp
++++ b/src/davstation/davstation_main.cpp
+@@ -271,6 +271,20 @@
+     params.override_fullscreen = true;
+     if (System::BootSystem(std::move(params), &error))
+     {
++      // muOS: continue from the state the last quit saved (SaveStateOnExit); MUOS_DAV_RESUME=0 = fresh start.
++      const char* resume = std::getenv("MUOS_DAV_RESUME");
++      const std::string& serial = System::GetGameSerial();
++      if ((!resume || resume[0] != '0') && !serial.empty())
++      {
++        const std::string state = System::GetGameSaveStateFileName(serial, -1);
++        Error state_error;
++        if (FileSystem::FileExists(state.c_str()))
++        {
++          const bool ok = System::LoadState(state.c_str(), &state_error, false);
++          std::fprintf(stderr, "muos-davstation: resume %s: %s\n", state.c_str(),
++                       ok ? "ok" : state_error.GetDescription().c_str());
++        }
++      }
+       RunMainLoop();
+       result = EXIT_SUCCESS;
+     }

@@ -1,0 +1,187 @@
+--- a/yabause/src/retro_arena/InputManager.cpp
++++ b/yabause/src/retro_arena/InputManager.cpp
+@@ -528,22 +528,22 @@
+   }
+ 
+   Input result;
+-  inputconfig->getInputByName("a", &result);
++  inputconfig->getInputByName("y", &result);
+   player[guid]["a"] ={ { "type", input_types[result.type] },{ "id", result.id },{ "value", result.value } };
+ 
+   inputconfig->getInputByName("b", &result);
+   player[guid]["b"] = { { "type", input_types[result.type] },{ "id", result.id },{ "value", result.value } };
+ 
+-  inputconfig->getInputByName("rightshoulder", &result);
++  inputconfig->getInputByName("a", &result);
+   player[guid]["c"] = { { "type", input_types[result.type] },{ "id", result.id },{ "value", result.value } } ;
+ 
+   inputconfig->getInputByName("x", &result);
+   player[guid]["x"] = { { "type", input_types[result.type] },{ "id", result.id },{ "value", result.value } };
+ 
+-  inputconfig->getInputByName("y", &result);
++  inputconfig->getInputByName("leftshoulder", &result);
+   player[guid]["y"] = { { "type", input_types[result.type] },{ "id", result.id },{ "value", result.value } };
+ 
+-  inputconfig->getInputByName("leftshoulder", &result);
++  inputconfig->getInputByName("rightshoulder", &result);
+   player[guid]["z"] = { { "type", input_types[result.type] },{ "id", result.id },{ "value", result.value } };
+ 
+   inputconfig->getInputByName("lefttrigger", &result);
+@@ -1371,7 +1371,7 @@
+ std::string InputManager::getConfigPath()
+ {
+   std::string path = getenv("HOME");
+-  path += "/.emulationstation/es_temporaryinput.cfg";
++  path += "/input.cfg"; /* muOS: the port's muOS-Keys list */
+   return path;
+ }
+ 
+--- a/yabause/src/retro_arena/main.cpp
++++ b/yabause/src/retro_arena/main.cpp
+@@ -26,6 +26,7 @@
+ extern "C" { extern int g_scsp_dsp_off; }       /* scsp.c */
+ extern "C" { extern int g_interlace_half_menu; }   /* vidogl.c */
+ #include <exception>
++#include <fstream>
+ #include <functional>
+ #include <string>
+ #include <algorithm>   /* std::transform */
+@@ -465,8 +466,61 @@
+   return 0;
+ }
+ 
++/* muOS: SIGSEGV/SIGBUS/SIGABRT print the stack (raw addresses and the load
++   base, for addr2line on the unstripped build) */
++#include <execinfo.h>
++#include <signal.h>
++static void muos_crash(int sig){
++  void *pc[48];
++  char line[256];
++  int n = backtrace(pc, 48);
++  int l = snprintf(line, sizeof line, "muos-yabasanshiro: signal %d, stack:\n", sig);
++  if (write(2, line, l) < 0) {}
++  backtrace_symbols_fd(pc, n, 2);
++  FILE *m = fopen("/proc/self/maps", "r");
++  if (m) { while (fgets(line, sizeof line, m)) if (strstr(line, "yabasanshiro")) { if (write(2, line, strlen(line)) < 0) {} break; } fclose(m); }
++  signal(sig, SIG_DFL);
++  raise(sig);
++}
++
++/* muOS: auto save state. MUOS_YABA_AUTOSTATE = the state file of this game:
++   written on a quit (Fn+Start = SIGTERM = SDL_QUIT, the menu's Exit) and,
++   with MUOS_YABA_AUTOLOAD, loaded about a second after the start. The GL
++   context moves to this thread for it, as the menu does. The file is moved to
++   FILE.last for the load, so a state that crashes is not loaded twice; it
++   comes back after 5 s of play or at an earlier normal quit. */
++static unsigned muos_frames = 0;
++static void muos_state_back(){
++  const char *f = getenv("MUOS_YABA_AUTOSTATE");
++  if (f && *f && getenv("MUOS_YABA_AUTOLOAD") && access(f, F_OK) != 0) rename((std::string(f) + ".last").c_str(), f);
++}
++static void muos_gl_take(){ ScspMuteAudio(1); VdpRevoke(); SDL_GL_MakeCurrent(wnd,glc); }
++static void muos_autosave(){
++  const char *f = getenv("MUOS_YABA_AUTOSTATE");
++  if (!f || !*f) return;
++  Uint32 t0 = SDL_GetTicks();
++  std::string tmp = std::string(f) + ".tmp";
++  int r = YabSaveState(tmp.c_str());
++  if (r == 0) r = rename(tmp.c_str(), f); else remove(tmp.c_str());
++  fprintf(stderr, "muos-yabasanshiro: autosave rc=%d %u ms\n", r, SDL_GetTicks() - t0);
++}
++static void muos_autoload(){
++  const char *f = getenv("MUOS_YABA_AUTOSTATE");
++  if (!f || !*f || !getenv("MUOS_YABA_AUTOLOAD") || RA_HardcoreActive()) return;
++  std::string last = std::string(f) + ".last";
++  if (rename(f, last.c_str()) != 0) return;
++  Uint32 t0 = SDL_GetTicks();
++  muos_gl_take();
++  int r = YabLoadState(last.c_str());
++  SDL_GL_MakeCurrent(wnd,nullptr);
++  VdpResume();
++  ScspUnMuteAudio(1);
++  fprintf(stderr, "muos-yabasanshiro: autoload rc=%d %u ms\n", r, SDL_GetTicks() - t0);
++}
++
+ int main(int argc, char** argv)
+ {
++  signal(SIGSEGV, muos_crash); signal(SIGBUS, muos_crash); signal(SIGABRT, muos_crash);
+   /* Let SDL load the Mali EGL/GLES libraries. libEGL.so.1 is the Mesa build on
+      this platform; mixing it with Mali GLES makes the graphics init fail
+      without an error message. overwrite=0 keeps an externally set value.
+@@ -485,9 +539,14 @@
+   if (stat(home_dir.c_str(), &st) == -1) {
+     mkdir(home_dir.c_str(), 0700);
+   }  
+-  std::string bckup_dir = home_dir + "backup.bin";
+-  strcpy( buppath, bckup_dir.c_str() );
+-  strcpy( s_savepath, home_dir.c_str() );
++  /* muOS: states in save/; the backup RAM (in-game saves) where the launcher
++     says, shared with the port's other YabaSanshiro */
++  std::string save_dir = home_dir + "save/";
++  mkdir(save_dir.c_str(), 0700);
++  const char *muos_bup = getenv("MUOS_YABA_BACKUP");
++  std::string bckup_dir = muos_bup ? std::string(muos_bup) : save_dir + "backup.bin";
++  snprintf( buppath, sizeof(buppath), "%s", bckup_dir.c_str() );
++  snprintf( s_savepath, sizeof(s_savepath), "%s", save_dir.c_str() );
+   g_keymap_filename = home_dir + "keymapv2.json";
+ 
+   std::string current_exec_name = argv[0]; // Name of the current exec program
+@@ -672,6 +731,13 @@
+     printf("Fail to SDL_GL_CreateContext Bye! (%s)", SDL_GetError() );
+     return -1;
+   }
++  /* muOS: flip on vblank (the 4.4 kernel refuses SDL KMSDRM's asynchronous
++     flips); the emulator paces itself. MUOS_YABA_VSYNC=0: upstream's 0. */
++  {
++    const char *v = getenv("MUOS_YABA_VSYNC");
++    int iv = v ? atoi(v) : 1;
++    if (SDL_GL_SetSwapInterval(iv) != 0) printf("SDL_GL_SetSwapInterval(%d): %s\n", iv, SDL_GetError());
++  }
+ 
+ 
+   inputmng->init(g_keymap_filename);
+@@ -742,6 +808,10 @@
+     while(SDL_PollEvent(&e)) {
+       event_count++;
+       if(e.type == SDL_QUIT){
++        if (muos_frames >= 300) {
++          if (!menu_show) { muos_gl_take(); menu_show = true; }
++          muos_autosave();
++        } else if (muos_frames >= 60) muos_state_back();
+         /* Only clear and swap when the main thread owns the GL context (menu open).
+            Otherwise the render thread holds it and touching EGL from here can crash on exit. */
+         if (menu_show) {
+@@ -859,7 +929,10 @@
+         if( ret == 0 ){
+           char pngname[256];
+           snprintf(pngname,256,"%s/%s_%d.png", s_savepath, cdip->itemnum, e.user.code);
+-          fs::copy(tmpfilename, pngname, fs::copy_options::overwrite_existing );
++          /* muOS: a plain copy; fs::copy also sets the mode, which exFAT refuses (an uncaught exception) */
++          std::ifstream png_in(tmpfilename, std::ios::binary);
++          std::ofstream png_out(pngname, std::ios::binary | std::ios::trunc);
++          png_out << png_in.rdbuf();
+         }
+         hideMenuScreen();
+       }
+@@ -917,6 +990,8 @@
+       //printf("Frmae = %d \n", 0, 0, frame_cont);
+       //frame_cont++;
+       YabauseExec(); // exec one frame
++      if (++muos_frames == 60) muos_autoload();
++      if (muos_frames == 300) muos_state_back();
+       RA_DoFrame();
+     }
+   }
+--- a/yabause/src/vdp2.cpp
++++ b/yabause/src/vdp2.cpp
+@@ -1676,6 +1676,10 @@
+       /* Latch the values before printing, so that fps, skip and vdp1 belong to the same second. */
+       show_vdp1_frame = vdp1_frame;       vdp1_frame = 0;
+       show_skipped_frame = skipped_frame; skipped_frame = 0;
++      /* muOS T2: emulated frames, skipped and VDP1 frames per second */
++      static int muos_fpslog = -1;
++      if (muos_fpslog < 0) muos_fpslog = getenv("MUOS_YABA_FPSLOG") != NULL;
++      if (muos_fpslog) fprintf(stderr, "yabafps %d/%d skip=%u vdp1=%d\n", fps, yabsys.IsPal ? 50 : 60, show_skipped_frame, show_vdp1_frame);
+       {
+         /* Always needed: idle skips (idle_skips) and emulated fields (d_fields) of the last second drive the
+            FIRSTSLICE adaptation below. The first difference is discarded (the counters run during BIOS and

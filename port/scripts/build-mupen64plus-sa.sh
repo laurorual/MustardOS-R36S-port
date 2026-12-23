@@ -13,6 +13,10 @@
 #                            (mupen64plus, libmupen64plus.so.2.0.0,
 #                            plugins/, configs/ = the core's data files)
 #
+#   build-mupen64plus-sa.sh build fast       the same sources with dArkOSen's
+#                            flags (decision 93: -Ofast, LTO, unsafe math;
+#                            core, RSP and Rice) -> tree-fast/, for the A/B
+#
 # Parts (2.6.0 releases; GLideN64 has no recent release tag): the core
 # with the aarch64 new dynarec, ui-console (SDL2), audio-sdl (no
 # speex/libsamplerate: the SDL resampler), input-sdl, rsp-hle, video-rice
@@ -38,6 +42,7 @@ gliden64 https://github.com/gonetz/GLideN64 a04081ad6a966a9413bea63a55f502e0dc98
 EOF
 }
 mode=${1:-}; shift || :
+fast=; if [ "$mode" = build ] && [ "${1:-}" = fast ]; then fast=1; shift; tree=$area/tree-fast; fi
 names=("$@"); [ ${#names[@]} -gt 0 ] || mapfile -t names < <(table | cut -d' ' -f1)
 row() { table | awk -v n="$1" '$1 == n' | grep . || { echo "unknown part $1" >&2; exit 2; }; }
 tarball() { read -r _ _ commit _ _ < <(row "$1"); echo "$cache/$1-$commit.tar"; }
@@ -62,7 +67,7 @@ fetch)
         else echo "$n SHA256 MISMATCH $got != $want" >&2; exit 1; fi
     done ;;
 build)
-    stage=$area/stage; rm -rf "$stage" "$tree"; mkdir -p "$stage/out"
+    stage=$area/stage${fast:+-fast}; rm -rf "$stage" "$tree"; mkdir -p "$stage/out"
     while read -r n _ commit want _; do
         t=$cache/$n-$commit.tar
         [ -s "$t" ] || { echo "$n: run fetch first" >&2; exit 1; }
@@ -85,8 +90,14 @@ for p in /patches/*.patch; do patch -s -p1 -d /stage < "$p"; done
 opt="-O2 -mcpu=cortex-a35 -fstack-protector-strong -ffile-prefix-map=/stage=."
 mk="CROSS_COMPILE=$t HOST_CPU=aarch64 PKG_CONFIG=$PKG_CONFIG OPTFLAGS=-O2 PIC=1 V=1"
 export CFLAGS="$opt" CXXFLAGS="$opt" LDFLAGS="-Wl,-z,relro,-z,now"
+fopt="$opt" fmk="$mk"
+if [ -n "$FAST" ]; then
+    fopt="-Ofast -march=armv8-a+crc -mtune=cortex-a35 -ftree-vectorize -funsafe-math-optimizations -DNDEBUG -flto=8 -fuse-linker-plugin -fstack-protector-strong -ffile-prefix-map=/stage=."
+    fmk="CROSS_COMPILE=$t HOST_CPU=aarch64 PKG_CONFIG=$PKG_CONFIG OPTFLAGS=-Ofast PIC=1 V=1"
+fi
+fmake() { CFLAGS="$fopt" CXXFLAGS="$fopt" LDFLAGS="$LDFLAGS ${FAST:+$fopt}" make "$@" $fmk; }
 o=/stage/out
-make -C /stage/core/projects/unix -j8 all $mk NEW_DYNAREC=1 USE_GLES=1 OSD=0 NO_ASM=0 VULKAN=0
+fmake -C /stage/core/projects/unix -j8 all NEW_DYNAREC=1 USE_GLES=1 OSD=0 NO_ASM=0 VULKAN=0
 cp /stage/core/projects/unix/libmupen64plus.so.2.0.0 $o/
 mkdir -p $o/configs && cp /stage/core/data/* $o/configs/
 make -C /stage/ui-console/projects/unix -j8 all $mk APIDIR=/stage/core/src/api \
@@ -95,8 +106,8 @@ cp /stage/ui-console/projects/unix/mupen64plus $o/
 mkdir -p $o/plugins
 make -C /stage/audio-sdl/projects/unix -j8 all $mk APIDIR=/stage/core/src/api NO_SRC=1 NO_SPEEX=1 NO_OSS=1
 make -C /stage/input-sdl/projects/unix -j8 all $mk APIDIR=/stage/core/src/api
-make -C /stage/rsp-hle/projects/unix -j8 all $mk APIDIR=/stage/core/src/api
-make -C /stage/video-rice/projects/unix -j8 all $mk APIDIR=/stage/core/src/api USE_GLES=1
+fmake -C /stage/rsp-hle/projects/unix -j8 all APIDIR=/stage/core/src/api
+fmake -C /stage/video-rice/projects/unix -j8 all APIDIR=/stage/core/src/api USE_GLES=1
 cp /stage/audio-sdl/projects/unix/mupen64plus-audio-sdl.so /stage/input-sdl/projects/unix/mupen64plus-input-sdl.so \
    /stage/rsp-hle/projects/unix/mupen64plus-rsp-hle.so /stage/video-rice/projects/unix/mupen64plus-video-rice.so $o/plugins/
 cp /stage/input-sdl/data/InputAutoCfg.ini /stage/video-rice/data/RiceVideoLinux.ini $o/configs/
@@ -110,13 +121,13 @@ cp plugin/Release/mupen64plus-video-GLideN64.so $o/plugins/
 cp /stage/gliden64/ini/GLideN64.custom.ini $o/configs/
 for f in $o/mupen64plus $o/libmupen64plus.so.2.0.0 $o/plugins/*.so; do ${t}strip --strip-unneeded $f; done'
     podman run --rm --network=none --read-only --cap-drop=all --security-opt=no-new-privileges \
-        --userns=keep-id --tmpfs /tmp:rw,nosuid,nodev,exec -v "$work:/work:ro,z" -v "$stage:/stage:rw,z" \
-        -v "$repo/port/patches/mupen64plus:/patches:ro,z" "$(cat "$work/rootfs-container.iid")" sh -c "$code" > "$area/logs/build.log" 2>&1 ||
-        { tail -25 "$area/logs/build.log"; echo "build failed (log $area/logs/build.log)" >&2; exit 1; }
+        --userns=keep-id --tmpfs /tmp:rw,nosuid,nodev,exec -e FAST="$fast" -v "$work:/work:ro,z" -v "$stage:/stage:rw,z" \
+        -v "$repo/port/patches/mupen64plus:/patches:ro,z" "$(cat "$work/rootfs-container.iid")" sh -c "$code" > "$area/logs/build${fast:+-fast}.log" 2>&1 ||
+        { tail -25 "$area/logs/build${fast:+-fast}.log"; echo "build failed (log $area/logs/build${fast:+-fast}.log)" >&2; exit 1; }
     mkdir -p "$tree/$dest"
     cp -a "$stage/out/." "$tree/$dest/"
     rm -rf "$stage"
-    (cd "$tree/$dest" && find . -type f | sort | xargs sha256sum > "$area/SHA256SUMS")
-    du -sh "$tree/$dest"; grep -c . "$area/SHA256SUMS" ;;
+    (cd "$tree/$dest" && find . -type f | sort | xargs sha256sum > "$area/SHA256SUMS${fast:+-fast}")
+    du -sh "$tree/$dest"; grep -c . "$area/SHA256SUMS${fast:+-fast}" ;;
 *) sed -n '3,20p' "$0"; exit 2 ;;
 esac

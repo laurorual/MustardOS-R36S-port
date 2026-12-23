@@ -129,6 +129,7 @@ Standalone emulators
 - PPSSPP standalone v1.20.4 and v1.12.3, GPL-2.0+: https://github.com/hrydgard/ppsspp (built as dArkOS builds it, with its patches)
 - Flycast standalone v2.7, GPL-2.0: https://github.com/flyinghead/flycast (built from source as dArkOS builds it)
 - YabaSanshiro standalone, GPL-2.0: https://github.com/christianhaitian/yabasanshiro-standalone c7618d2ecbf77b1e8188fa8af4fa1cfb34833a72 (Boost 1.83.0 static, BSL-1.0)
+- YabaSanshiro-pirry 1.6.4, GPL-2.0-or-later: https://github.com/pirrypirrypirry/yabasanshiro-pirry 4b7b7721ad9de6039281390762372f364a1f30a6 (its components: THIRD-PARTY-NOTICES.md next to the binary)
 - ScummVM v2026.4.0 (standalone and libretro core), GPL-3.0+: https://github.com/scummvm/scummvm $(git -C "$repo/build/scummvm-src" rev-parse HEAD 2>/dev/null) (libogg, libvorbis, FLAC: BSD-3-Clause)
 - DraStic r2.5.2.2 (c) Exophase, freeware, closed source, unmodified: https://drastic-ds.com
 - advanced_drastic hook libadvdrastic.so (trngaje, based on steward-fu's drastic-steward work), redistributed with the author's permission (no licence yet):

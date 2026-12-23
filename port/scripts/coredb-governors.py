@@ -29,7 +29,8 @@ import sys
 # external cores the image ships, per system (others in that system dropped)
 EXTERNAL = {"Nintendo N64": {"ext-mupen64plus-rice", "ext-mupen64plus-gliden64"},
             "Sega Dreamcast": {"ext-flycast"}, "Sony PlayStation Portable": {"ext-ppsspp", "ext-ppsspp-2021", "ext-davpsp"},
-            "Nintendo DS": {"ext-drastic"}, "Sega Saturn": {"ext-yabasanshiro"}}
+            "Nintendo DS": {"ext-drastic"}, "Sega Saturn": {"ext-yabasanshiro", "ext-yabasanshiro-pirry"},
+            "Sony PlayStation": {"ext-davstation"}}
 # M8 (decision 23): external emulators upstream's coredb has no entry for
 ADD = {"Nintendo DS": {"drastic": {"name": "DraStic (Advanced)", "core": "ext-drastic",
                                    "launcher": "drastic.sh", "control": "modern"}},
@@ -38,11 +39,17 @@ ADD = {"Nintendo DS": {"drastic": {"name": "DraStic (Advanced)", "core": "ext-dr
                                      # P3 (decision 82): djparentx's PPSSPP fork (build-ppsspp-sa.sh build dav)
                                      "davpsp": {"name": "DavPSP (DavOS)", "core": "ext-davpsp",
                                                 "launcher": "ppsspp.sh", "control": "modern"}},
+       # P3 (decision 93): DavOS's DuckStation fork (build-davstation.sh)
+       "Sony PlayStation": {"davstation": {"name": "DavStation (DavOS)", "core": "ext-davstation",
+                                           "launcher": "davstation.sh", "control": "modern"}},
        # M8 thermal block T9: dArkOSen's standalone Flycast (build-flycast-sa.sh)
        "Sega Dreamcast": {"flycast-sa": {"name": "Flycast - Standalone (dArkOSen)", "core": "ext-flycast",
                                          "launcher": "flycast.sh", "control": "modern"}},
        "Sega Saturn": {"yabasanshiro-sa": {"name": "YabaSanshiro - Standalone (dArkOSen)", "core": "ext-yabasanshiro",
-                                        "launcher": "yabasanshiro.sh", "control": "modern"}}}
+                                        "launcher": "yabasanshiro.sh", "control": "modern"},
+                       # P3 (decision 53): the RK3326-optimized fork (build-yabasanshiro-pirry.sh)
+                       "yabasanshiro-pirry": {"name": "YabaSanshiro - Pirry", "core": "ext-yabasanshiro-pirry",
+                                              "launcher": "yabasanshiro.sh", "control": "modern"}}}
 # M8e T3 6: upstream's own entry for the same emulator (two "DraStic" rows
 # that both start the advanced DraStic)
 DROP = {"Nintendo DS": {"drastic - standalone"}, "Sega Dreamcast": {"flycast"}}

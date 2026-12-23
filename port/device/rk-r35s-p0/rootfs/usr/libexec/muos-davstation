@@ -1,0 +1,43 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# muos-davstation [--fresh] ROM: standalone DavStation (PS1; P3, decision
+# 93), DavOS's DuckStation fork for the R36S (build-davstation.sh), run by
+# muos-frontend for the "ext-davstation" assignment.
+# Data p3 MUOS/port/davstation (XDG_DATA_HOME/davstation): settings.ini
+# (seeded once from /usr/share/muos-r35s/davstation), memcards/,
+# savestates/, cache/ (compiled shaders). BIOS: MUOS/bios (scph*.bin; the
+# emulator needs a real one, there is no HLE).
+# Controls: muOS's label mapping of the muOS-Keys pad (Cross = B, Circle =
+# A, Square = Y, Triangle = X). Fn = its pause menu (states, settings).
+# Fn+Start quits (muos-standalone-quit: SIGTERM) and saves the resume
+# state, loaded at the next start; not with --fresh, the menu's fresh start.
+# Vulkan on the 5.10 kernel, OpenGL ES on 4.4 (r13p0 has no Vulkan).
+# Sleep: muos-suspend stops and continues the process.
+set -u
+emu=/opt/muos/share/emulator/davstation
+w=/userdata/MUOS/port/davstation
+say() { echo "muos-davstation: $*"; }
+MUOS_DAV_RESUME=1
+if [ "${1:-}" = --fresh ]; then MUOS_DAV_RESUME=0; shift; fi
+export MUOS_DAV_RESUME
+rom=${1:?rom}
+mkdir -p "$w" || exit 1
+[ -s "$w/settings.ini" ] || cp /usr/share/muos-r35s/davstation/settings.ini "$w/settings.ini"
+renderer=OpenGL
+[ "$(cat /run/muos/kernel-stack 2>/dev/null)" != k510 ] || renderer=Vulkan
+# a renderer the user picked in the menu stays, except Vulkan where there is none
+cur=$(sed -n '/^\[GPU\]/,/^\[/s/^Renderer = //p' "$w/settings.ini" | head -n1)
+case "$cur:$renderer" in
+    :* | Vulkan:OpenGL) sed -i "/^\[GPU\]/,/^\[/{/^Renderer = /d}; s/^\[GPU\]\$/[GPU]\nRenderer = $renderer/" "$w/settings.ini" ;;
+esac
+map=/userdata/MUOS/port/gamecontrollerdb/retro.txt
+[ -s "$map" ] || map=/opt/muos/share/info/gamecontrollerdb/retro.txt
+. /usr/share/muos-r35s/sdl-env.sh
+SDL_GAMECONTROLLERCONFIG=$(sdl_map_line "$map")
+export SDL_GAMECONTROLLERCONFIG
+bar=/usr/lib/muos-levelbar.so; [ -f "$bar" ] || bar=
+# T2: speed on stderr ("davfps speed=100% ..."), only with a test-pushed /run file
+[ -e /run/muos/perf-capture ] && export MUOS_DAV_FPSLOG=1
+say "start rom=$rom"
+cd "$w" || exit 1
+HOME=$w XDG_DATA_HOME=/userdata/MUOS/port LD_PRELOAD=$bar exec "$emu/davstation" -- "$rom"
