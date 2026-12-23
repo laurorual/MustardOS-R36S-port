@@ -51,7 +51,7 @@ ARCADE|fbneo_libretro.so|Arcade|mu-finalburn neo|performance
 # motion; core 6.5 ms per frame vs 11.6 ms on v2.7). DC and Saturn need
 # their BIOS (MUOS/bios).
 DC|flycast2022_libretro.so|Sega Dreamcast|mu-flycast 2022|performance
-PSP|ext-ppsspp-2021|Sony PlayStation Portable|ext-ppsspp-2021|performance
+PSP|ext-davpsp|Sony PlayStation Portable|ext-davpsp|performance
 NDS|ext-drastic|Nintendo DS|ext-drastic|performance
 # M8 item 17: Saturn defaults to dArkOSen's standalone YabaSanshiro
 # (low-res mode, SH2 cache off); the libretro core (Sonic R race ~31 % of

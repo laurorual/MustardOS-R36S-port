@@ -28,6 +28,14 @@
         "dist/firmware/test128-m21j.img.zst.sha256",
         "dist/firmware/test128-m21j.manifest"
       ]
+    },
+    "test128-m21l": {
+      "reason": "M21/P3: m21k + sleep stops packed standalones again (Mupen64Plus, Flycast, DavPSP)",
+      "files": [
+        "dist/firmware/test128-m21l.img.zst",
+        "dist/firmware/test128-m21l.img.zst.sha256",
+        "build/m3a/test128-m21l.p2.img"
+      ]
     }
   },
   "keep": {

@@ -146,6 +146,18 @@ case "${1:-}" in
         done
         echo m8-heavy-defaults >> "$mig"; sync
     fi
+    # p3-davpsp (P3, 2026-12-22, the user): PSP defaults to DavPSP
+    # (ext-davpsp, the fastest: God of War 88-93 % vs 53-74 % on 1.12.3).
+    # Only the folder's own assignment moves, and only if it is still the
+    # old default; per-game choices stay.
+    if ! grep -qx p3-davpsp "$mig"; then
+        f=$port/info-content/PSP/core.cfg
+        if [ -d /opt/muos/share/emulator/davpsp ] && [ -f "$f" ] &&
+           [ "$(sed -n 1p "$f")" = ext-ppsspp-2021 ] && [ "$(sed -n 5p "$f")" = ext-ppsspp-2021 ]; then
+            sed -i '1s/.*/ext-davpsp/;5s/.*/ext-davpsp/' "$f" && echo "runtime: migrated info-content/PSP/core.cfg -> ext-davpsp"
+        fi
+        echo p3-davpsp >> "$mig"; sync
+    fi
     # m8c-dc-2022 (M8 T3 8): DC defaults to dArkOSen's 2022 Flycast; the
     # same rule (only assignments equal to the old default move).
     if ! grep -qx m8c-dc-2022 "$mig"; then

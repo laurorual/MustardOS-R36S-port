@@ -22,15 +22,18 @@ v1.3.1 is out; left: the field update on original32 (round 22 items
 5–6), the backup stall, the exFAT Bluetooth copy-back nit.
 P3 started 2026-12-22 (user): **DavPSP** built and benched (God of War
 fight 88–93 % vs 53–74 % on the 1.12.3 default; emulator-survey "DavOS's
-emulators"); launcher/frontend/coredb/stage support written, not yet in
-an image (next: a trial root with it, T2 quit/sleep/saves, then T3).
+emulators"); the PSP default since decision 91, in m21l on the R35S
+(T2 passed; round 25 T3 open). Found on the way: since m19d the sleep
+path missed Mupen64Plus and Flycast (packed emulators run from
+/run/muos/emulator-image), fixed in m21l.
 
 ## Device and bench
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21j** since
-  2026-12-21 (write-p2 over m21i, kept in `MUOS/trial/p2-previous.img`;
+  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21l** since
+  2026-12-22 (write-p2 over m21j, kept in `MUOS/trial/p2-previous.img`;
+  m21j had replaced m21i on 2026-12-21;
   the card was reflashed 2026-12-20, p3 restored from
   `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
@@ -64,12 +67,13 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
+| `dist/firmware/test128-m21l.img.zst` (p2 `3047f288…`; `build/m3a/test128-m21l.p2.img`) | m21j + DavPSP the PSP default (decision 91), sleep stops the packed standalones again | on the R35S since 2026-12-22 (trial-root T2: NES 59.97, PSP DavPSP 28.1 flips/s, 88–94 %, wake frames 2, liveness PASS, sleep in DavPSP/N64/Flycast, root ro; then write-p2); round 25 T3 open |
 | `dist/firmware/test128-m21j.img.zst` (raw `f1dbee23…`, p2 `e9bfa201…`; `build/m3a/test128-m21j.p2.img`) | v1.3.1.1 tree (m21i + Wi-Fi/Bluetooth back in the game after a sleep, headset called back) | on the R35S since 2026-12-21 (trial-root T2: NES 59.98, PSP 14.2, wake frames 2, liveness PASS; then write-p2); **recovery since 2026-12-21** (round 24 passed) |
 | `dist/firmware/test128-m21i.img.zst` | v1.3.1.1 candidate before the in-game wake work | kept (superseded by m21j) |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.1.1 public | on GitHub (v1.3.1.1 = latest, 2026-12-21); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 3/5 (M2, m21i, m21j; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
+`storage-retention.json`: 4/5 (M2, m21i, m21j, m21l; m21k retired 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
 v1.3.1 public files retired 2026-12-20). `build/release`: notes and
 publish script of v1.3.1.1 (templates; Portuguese notes in
 `docs/releases/`).
@@ -129,14 +133,15 @@ publish script of v1.3.1.1 (templates; Portuguese notes in
   Not a v1.2.1 regression; next: real BIOS on the test card, the core's
   `gpu_thread_rendering` mode, audio queue under a shader.
 
+## djparentx watch
+
+Last check **2026-12-22** (AGENTS.md rule, weekly): DavPSP v1.0.0 public
+(ported); DavStation (PS1) and DavCast (DC) only in DavOS's update
+`12202026`, no source yet; DavOS-5.10 kernel unchanged since `fec2d9b`.
+
 ## Decisions for the user
 
-- **PSP default → DavPSP?** (P3). Recommendation: yes (decision 23's
-  rule: the fastest emulator is the default; heavy systems = performance
-  first): `ext-davpsp` the PSP default, the two PPSSPP builds stay as
-  options, folders/games assigned to the old default move (S91
-  migration). DavPSP keeps its own config and states (DAVPSP_STATE);
-  saves are shared.
+- None open (91: DavPSP the PSP default, answered 2026-12-22).
 - Answered recently: 85 (PSP: manual states only, quick quit), 86 (p2
   space: cores and emulators packed), 82 (P3: keep the current emulators; DavOS's R36S
   emulators first when released), 83 (menu governor: the menu alone on
@@ -145,6 +150,23 @@ publish script of v1.3.1.1 (templates; Portuguese notes in
   Vulkan), 79 (5.10 the default, 4.4 an option).
 
 ## T3 queue
+
+**Round 25 (m21l on the R35S, DavPSP, 2026-12-22):**
+1. Explore → PSP → God of War → A: opens in DavPSP; fights near full
+   speed (smoother than before); sound OK.
+2. In the game, Fn: DavPSP's pause menu; Save State / Load State there
+   work; R3 saves and L3 loads a state.
+3. Volume and brightness keys in the game: the level bar shows.
+4. Power (short) in the game: sleeps; Power again: the game continues
+   where it was, with sound.
+5. Fn+Start: back to the menu in about 1 s.
+6. A game saved earlier with PPSSPP (in-game save, not a state): the
+   save shows in DavPSP's load screen.
+7. Explore → PSP → a game → X → Opções do conteúdo → Núcleo do conteúdo:
+   DavPSP (DavOS), PPSSPP 2021 (v1.12), PPSSPP listed; pick PPSSPP 2021
+   → the game opens in it; set DavPSP back.
+8. Explore → N64 → Super Mario 64 (standalone): Power to sleep and wake
+   in the game: it continues (the sleep fix for packed emulators).
 
 **Round 24 (v1.3.1.1, m21i on the R35S):**
 Results 2026-12-21: 1 and 3 OK. 2 (forget and join a network) can't be

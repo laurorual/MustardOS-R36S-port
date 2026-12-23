@@ -315,5 +315,15 @@ overrides an earlier one where they conflict (noted inline).
     prioritized now. PaperPlaneOS is recorded as a mainline reference
     (Kernel base); it doesn't support Panel 0 or the clones.
 
+91. (2026-12-22) DavPSP becomes the PSP default (ext-davpsp; decision 23's
+    rule: the fastest emulator). Both PPSSPP builds stay as options; S91
+    moves only the PSP folder's own assignment if it is still the old
+    default (per-game choices stay). Its trial-root T2 and the user's T3
+    come first.
+
+92. (2026-12-22) Weekly check of djparentx's GitHub (and the dArkOSen-updates
+    index) for new emulators to port; AGENTS.md "djparentx Watch", last
+    check in STATUS.
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.
