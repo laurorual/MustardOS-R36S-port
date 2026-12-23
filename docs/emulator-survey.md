@@ -89,6 +89,12 @@ pirry's accounts, web). Leads:
   `rk3326_core_builds_dArkOSen`) is upstream source with build flags:
   `-Ofast -flto -march=armv8-a+crc -mtune=cortex-a35`. The port builds with
   `-O2 -mcpu=cortex-a35`; A/B below.
+  **A/B 2026-12-23** (`build-mupen64plus-sa.sh build fast`: core, RSP and
+  Rice with those flags; Rice, CPU capped at 1008 MHz): Donkey Kong 64
+  intro 55.0 VI/s against 54.5 and 55.1 with the shipped build, 14.7 ms of
+  CPU per VI against 14.8; Mario Kart 64 9.0 against 9.1 ms; Super Mario 64
+  within its own spread (8.3-10 ms). No gain: the shipped `-O2
+  -mcpu=cortex-a35` stays, without `-Ofast`'s unsafe floating point.
 - [joey64-core](https://github.com/JoeysRetroHandhelds/joey64-core): fork of
   mupen64plus-next for Android handhelds, active; its work is mostly
   parallel-RDP on Vulkan (accurate and heavy). Not tried on a G31.

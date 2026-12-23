@@ -581,7 +581,13 @@ README). Standalone emulators (M8): `build-ppsspp-sa.sh`,
 `build-yabasanshiro-sa.sh build` (static Boost; its offline inputs:
 `build/m8/dl` tarballs and `build/yabasanshiro-sa-deps` clones, pinned
 in the script), then
-`firmware-inputs.py pin-tree`/`pin-file`. Screenshots of a GL emulator
+`firmware-inputs.py pin-tree`/`pin-file`. P3 (GCC 13 SDK, offline):
+`build-yabasanshiro-pirry.sh` and `build-davstation.sh fetch|deps|build`
+(`RESUME=1` goes on after a compile error), pinned by `stage-k510.sh pin`.
+A new emulator is tested without a new image: its tree on p3 linked into
+`/opt/muos/share/emulator` (a boot tmpfs), changed `/usr/libexec` scripts
+bind-mounted, then `S99muos-ui stop`/`start`; all gone at a reboot.
+Bench: `t2-emu-bench.sh` (emulators that log their own speed). Screenshots of a GL emulator
 for T2 (M8): `t2-swapstat.sh arm`, launch, `t2-swapstat.sh grab FILE.png`
 (the next frame's default framebuffer; PPSSPP, DraStic, Mupen64Plus);
 `t2-psp-fps.sh` takes `T2_PSP_GRAB=1`. Ports, applications and the

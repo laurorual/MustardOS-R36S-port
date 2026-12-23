@@ -21,12 +21,17 @@ files deleted. **m21l is the recovery image** since 2026-12-23
 Current milestone: **M21 (P2)**: 5.10 requalification; its release
 v1.3.1 is out; left: the field update on original32 (round 22 items
 5–6), the backup stall, the exFAT Bluetooth copy-back nit.
-P3 started 2026-12-22 (user): **DavPSP** built and benched (God of War
-fight 88–93 % vs 53–74 % on the 1.12.3 default; emulator-survey "DavOS's
-emulators"); the PSP default since decision 91, in m21l on the R35S
-(T2 passed; round 25 passed 2026-12-23, m21l the recovery image). Found on the way: since m19d the sleep
-path missed Mupen64Plus and Flycast (packed emulators run from
-/run/muos/emulator-image), fixed in m21l.
+**P3 (v1.3.2), decision 93's order, all three done to T2 2026-12-23:**
+- **YabaSanshiro-pirry** (Saturn) built from source, the Saturn default
+  (S91 `p3-pirry`): Sonic R title 60/60 against 32–39/60, race 36–60/60 on
+  a hot console; auto save state; dArkOSen's build stays selectable.
+- **DavStation** (PS1) built from source, an option
+  (`ext-davstation`): CTR 8-kart race 100 % on Vulkan 1x and 2x; resume
+  state, Fn menu, volume bar; without a PS1 BIOS pcsx_rearmed runs.
+- **Mupen64Plus** with dArkOSen's flags: no gain (DK64 55.0 against
+  54.5–55.1 VI/s); the shipped build stays.
+Benches: emulator-survey. DavPSP (decision 91) is the PSP default since
+m21l. Next P3 item: DavCast (DC).
 
 ## Device and bench
 
@@ -68,6 +73,7 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
+| `dist/firmware/test128-m21m.img.zst` (raw `b23fcad3…`, p2 `8f4c6e74…`; `build/m3a/test128-m21m.p2.img`) | m21l + yabasanshiro-pirry (Saturn default), DavStation (PS1 option) | trial-root T2 2026-12-23; T3 round 26 open |
 | `dist/firmware/test128-m21l.img.zst` (p2 `3047f288…`; `build/m3a/test128-m21l.p2.img`) | m21j + DavPSP the PSP default (decision 91), sleep stops the packed standalones again | on the R35S since 2026-12-22 (trial-root T2: NES 59.97, PSP DavPSP 28.1 flips/s, 88–94 %, wake frames 2, liveness PASS, sleep in DavPSP/N64/Flycast, root ro; then write-p2); **recovery since 2026-12-23** (round 25 passed, item 6 pending) |
 | `dist/firmware/test128-m21j.img.zst` (raw `f1dbee23…`, p2 `e9bfa201…`; `build/m3a/test128-m21j.p2.img`) | v1.3.1.1 tree (m21i + Wi-Fi/Bluetooth back in the game after a sleep, headset called back) | recovery 2026-12-21..23 (round 24 passed); its p2 in `MUOS/trial/p2-previous.img` |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
@@ -144,8 +150,11 @@ emulator in either (emulator-survey, "N64").
 
 ## Decisions for the user
 
-- None open. Next work, in order (93): YabaSanshiro-pirry, DavStation,
-  Mupen64Plus flags A/B; v1.3.2 is released after them.
+- **PS1 default: DavStation or pcsx_rearmed?** DavStation holds 100 % in
+  CTR where pcsx_rearmed misses 7–12 % of the vsyncs; its saves and states
+  are separate (memory cards per game in `MUOS/port/davstation/memcards`).
+  Recommendation: keep pcsx_rearmed for v1.3.2, DavStation as the option,
+  and switch after the user has played a few games on it.
 - Answered recently: 85 (PSP: manual states only, quick quit), 86 (p2
   space: cores and emulators packed), 82 (P3: keep the current emulators; DavOS's R36S
   emulators first when released), 83 (menu governor: the menu alone on
@@ -155,25 +164,28 @@ emulator in either (emulator-survey, "N64").
 
 ## T3 queue
 
-**Round 25 (m21l on the R35S, DavPSP, 2026-12-22):** results 2026-12-23:
-1–5, 7, 8 OK; 6 (a PPSSPP in-game save loads in DavPSP) pending: not
-blocking (the user; a hotfix if DavPSP's in-game saves fail). m21l
-promoted to recovery, m21i retired.
-1. Explore → PSP → God of War → A: opens in DavPSP; fights near full
-   speed (smoother than before); sound OK.
-2. In the game, Fn: DavPSP's pause menu; Save State / Load State there
-   work; R3 saves and L3 loads a state.
-3. Volume and brightness keys in the game: the level bar shows.
-4. Power (short) in the game: sleeps; Power again: the game continues
-   where it was, with sound.
-5. Fn+Start: back to the menu in about 1 s.
-6. A game saved earlier with PPSSPP (in-game save, not a state): the
-   save shows in DavPSP's load screen.
-7. Explore → PSP → a game → X → Opções do conteúdo → Núcleo do conteúdo:
-   DavPSP (DavOS), PPSSPP 2021 (v1.12), PPSSPP listed; pick PPSSPP 2021
-   → the game opens in it; set DavPSP back.
-8. Explore → N64 → Super Mario 64 (standalone): Power to sleep and wake
-   in the game: it continues (the sleep fix for packed emulators).
+**Round 26 (m21m on the R35S, new Saturn and PS1 emulators):**
+1. Explorar → SATURN → Sonic R → A: opens in the new emulator (YabaSanshiro
+   - Pirry); title and menus smooth, a race playable, sound OK.
+2. In the race, volume and brightness keys: the level bar shows; Select:
+   the emulator's menu opens and closes.
+3. Fn+Start in the race: back to the menu in ~2 s; open Sonic R again: it
+   continues where it was (picture after ~4 s).
+4. Power (short) in the game, wait, Power again: continues, with sound.
+5. Explorar → PSX → CTR → X → Opções do conteúdo → Núcleo do conteúdo →
+   DavStation (DavOS); open the game: **colours right (Crash is orange)**,
+   full speed after the first seconds of a new scene, sound OK, buttons
+   right (Cross = B, Circle = A, Square = Y, Triangle = X).
+6. In CTR, Fn: DavStation's menu; Save State and Load State work; Resume
+   Game goes back.
+7. In CTR, Fn+Start and open again: continues (CTR itself may be paused);
+   then Power to sleep and wake.
+8. The same Núcleo do conteúdo: set CTR back to pcsx_rearmed; it opens as
+   before (its own saves).
+9. Still open from round 25: a PPSSPP in-game save loads in DavPSP.
+
+**Round 25 (m21l, DavPSP):** done 2026-12-23 (1–5, 7, 8 OK; item 6 moved
+to round 26, item 9). m21l promoted to recovery, m21i retired.
 
 **Round 24 (v1.3.1.1, m21i on the R35S):**
 Results 2026-12-21: 1 and 3 OK. 2 (forget and join a network) can't be

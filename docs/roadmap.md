@@ -161,16 +161,15 @@ another RK3326 system shows better numbers.
 
 ## P3 — standalone emulators beyond upstream
 
-pirry's YabaSanshiro as the Saturn default (decision 53: build in the
-container with the port's input map, quit and state patches;
-`muos-yabasanshiro` picks it; Sonic R T2). Decision 82: no new survey
-items for now; the emulators DavOS writes for the R36S are ported first
-when released, other survey items (DSperate, Flycast 2021,
-Naomi/Atomiswave, Amiberry, Hatari, VICE, ...) after that. Heavy-system
-rule (AGENTS.md): performance first. First item (2026-12-22): DavPSP
-(public, GPL; emulator-survey "DavOS's emulators"); DavStation (PS1) and
-DavCast (DC) follow: snapshots of November 2026 are public under
-github.com/pirrypirrypirry (emulator-survey).
+Done: DavPSP (PSP default, 2026-12-22), yabasanshiro-pirry (Saturn
+default, decision 53, 2026-12-23), DavStation (PS1 option, 2026-12-23).
+Next: DavCast (DC, a snapshot of November 2026 under
+github.com/pirrypirrypirry), after a look at what it adds over Flycast.
+Decision 82: no new survey items for now; the emulators DavOS writes for
+the R36S are ported first when released, other survey items (DSperate,
+Flycast 2021, Naomi/Atomiswave, Amiberry, Hatari, VICE, ...) after that.
+Heavy-system rule (AGENTS.md): performance first. Benches and candidates:
+[emulator-survey.md](emulator-survey.md).
 
 ## Other tracks (unscheduled)
 

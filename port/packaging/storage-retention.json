@@ -27,6 +27,15 @@
         "dist/firmware/test128-m21l.img.zst.sha256",
         "build/m3a/test128-m21l.p2.img"
       ]
+    },
+    "test128-m21m": {
+      "reason": "P3: m21l + yabasanshiro-pirry the Saturn default, DavStation the PS1 option; T3 round 26 open",
+      "files": [
+        "dist/firmware/test128-m21m.img.zst",
+        "dist/firmware/test128-m21m.img.zst.sha256",
+        "dist/firmware/test128-m21m.manifest",
+        "build/m3a/test128-m21m.p2.img"
+      ]
     }
   },
   "keep": {
