@@ -16,14 +16,15 @@ power save, combo-dongle Bluetooth without Wi-Fi; issues #1–#4 answered
 the same day; local release files deleted, on GitHub).
 **v1.3.1.1 (hotfix) published 2026-12-21** (issues #3 and #6 answered and
 closed, #7 asked to test the built-in RTL8723DU driver); local release
-files deleted. **m21j is the recovery image** since 2026-12-21.
+files deleted. **m21l is the recovery image** since 2026-12-23
+(m21j before).
 Current milestone: **M21 (P2)**: 5.10 requalification; its release
 v1.3.1 is out; left: the field update on original32 (round 22 items
 5–6), the backup stall, the exFAT Bluetooth copy-back nit.
 P3 started 2026-12-22 (user): **DavPSP** built and benched (God of War
 fight 88–93 % vs 53–74 % on the 1.12.3 default; emulator-survey "DavOS's
 emulators"); the PSP default since decision 91, in m21l on the R35S
-(T2 passed; round 25 T3 open). Found on the way: since m19d the sleep
+(T2 passed; round 25 passed 2026-12-23, m21l the recovery image). Found on the way: since m19d the sleep
 path missed Mupen64Plus and Flycast (packed emulators run from
 /run/muos/emulator-image), fixed in m21l.
 
@@ -67,13 +68,12 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21l.img.zst` (p2 `3047f288…`; `build/m3a/test128-m21l.p2.img`) | m21j + DavPSP the PSP default (decision 91), sleep stops the packed standalones again | on the R35S since 2026-12-22 (trial-root T2: NES 59.97, PSP DavPSP 28.1 flips/s, 88–94 %, wake frames 2, liveness PASS, sleep in DavPSP/N64/Flycast, root ro; then write-p2); round 25 T3 open |
-| `dist/firmware/test128-m21j.img.zst` (raw `f1dbee23…`, p2 `e9bfa201…`; `build/m3a/test128-m21j.p2.img`) | v1.3.1.1 tree (m21i + Wi-Fi/Bluetooth back in the game after a sleep, headset called back) | on the R35S since 2026-12-21 (trial-root T2: NES 59.98, PSP 14.2, wake frames 2, liveness PASS; then write-p2); **recovery since 2026-12-21** (round 24 passed) |
-| `dist/firmware/test128-m21i.img.zst` | v1.3.1.1 candidate before the in-game wake work | kept (superseded by m21j) |
+| `dist/firmware/test128-m21l.img.zst` (p2 `3047f288…`; `build/m3a/test128-m21l.p2.img`) | m21j + DavPSP the PSP default (decision 91), sleep stops the packed standalones again | on the R35S since 2026-12-22 (trial-root T2: NES 59.97, PSP DavPSP 28.1 flips/s, 88–94 %, wake frames 2, liveness PASS, sleep in DavPSP/N64/Flycast, root ro; then write-p2); **recovery since 2026-12-23** (round 25 passed, item 6 pending) |
+| `dist/firmware/test128-m21j.img.zst` (raw `f1dbee23…`, p2 `e9bfa201…`; `build/m3a/test128-m21j.p2.img`) | v1.3.1.1 tree (m21i + Wi-Fi/Bluetooth back in the game after a sleep, headset called back) | recovery 2026-12-21..23 (round 24 passed); its p2 in `MUOS/trial/p2-previous.img` |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.1.1 public | on GitHub (v1.3.1.1 = latest, 2026-12-21); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 4/5 (M2, m21i, m21j, m21l; m21k retired 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
+`storage-retention.json`: 3/5 (M2, m21j, m21l; m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
 v1.3.1 public files retired 2026-12-20). `build/release`: notes and
 publish script of v1.3.1.1 (templates; Portuguese notes in
 `docs/releases/`).
@@ -151,7 +151,10 @@ Last check **2026-12-22** (AGENTS.md rule, weekly): DavPSP v1.0.0 public
 
 ## T3 queue
 
-**Round 25 (m21l on the R35S, DavPSP, 2026-12-22):**
+**Round 25 (m21l on the R35S, DavPSP, 2026-12-22):** results 2026-12-23:
+1–5, 7, 8 OK; 6 (a PPSSPP in-game save loads in DavPSP) pending: not
+blocking (the user; a hotfix if DavPSP's in-game saves fail). m21l
+promoted to recovery, m21i retired.
 1. Explore → PSP → God of War → A: opens in DavPSP; fights near full
    speed (smoother than before); sound OK.
 2. In the game, Fn: DavPSP's pause menu; Save State / Load State there

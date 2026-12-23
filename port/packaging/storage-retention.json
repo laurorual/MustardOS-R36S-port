@@ -11,17 +11,8 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m21i": {
-      "reason": "v1.3.1.1 candidate: 8188eu and 8723du drivers, RSNXE wpa_supplicant patch, General menu fix (issues #3, #6, #7); on the R35S since 2026-12-21",
-      "files": [
-        "dist/firmware/test128-m21i.img.zst",
-        "build/m3a/test128-m21i.p2.img",
-        "dist/firmware/test128-m21i.img.zst.sha256",
-        "dist/firmware/test128-m21i.manifest"
-      ]
-    },
     "test128-m21j": {
-      "reason": "RECOVERY since 2026-12-21 (v1.3.1.1 published; round 24 passed). v1.3.1.1 developer image: m21i + Wi-Fi and Bluetooth back during the game after a sleep, headset called back; on the R35S since 2026-12-21",
+      "reason": "Recovery 2026-12-21..12-23, superseded by m21l (v1.3.1.1 published; round 24 passed). v1.3.1.1 developer image: m21i + Wi-Fi and Bluetooth back during the game after a sleep, headset called back; on the R35S since 2026-12-21",
       "files": [
         "dist/firmware/test128-m21j.img.zst",
         "build/m3a/test128-m21j.p2.img",
@@ -30,7 +21,7 @@
       ]
     },
     "test128-m21l": {
-      "reason": "M21/P3: m21k + sleep stops packed standalones again (Mupen64Plus, Flycast, DavPSP)",
+      "reason": "RECOVERY since 2026-12-23 (round 25 passed; item 6 pending). M21/P3: m21k + sleep stops packed standalones again (Mupen64Plus, Flycast, DavPSP); on the R35S since 2026-12-22",
       "files": [
         "dist/firmware/test128-m21l.img.zst",
         "dist/firmware/test128-m21l.img.zst.sha256",
