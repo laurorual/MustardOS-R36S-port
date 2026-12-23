@@ -85,6 +85,7 @@ Restore PortMaster	Athchóirigh PortMaster
 Restore PPSSPP Configuration	Athchóirigh cumraíocht PPSSPP
 Restore DraStic Configuration	Athchóirigh cumraíocht DraStic
 Restore YabaSanshiro Configuration	Athchóirigh cumraíocht YabaSanshiro
+Restore DavStation Configuration	Athchóirigh cumraíocht DavStation
 Restore Flycast Configuration	Athchóirigh cumraíocht Flycast
 Restore Mupen64Plus Configuration	Athchóirigh cumraíocht Mupen64Plus
 PortMaster restored	PortMaster athchóirithe

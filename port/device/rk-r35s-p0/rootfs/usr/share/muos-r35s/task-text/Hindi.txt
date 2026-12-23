@@ -85,6 +85,7 @@ Restore PortMaster	PortMaster पुनर्स्थापित करें
 Restore PPSSPP Configuration	PPSSPP कॉन्फ़िगरेशन पुनर्स्थापित करें
 Restore DraStic Configuration	DraStic कॉन्फ़िगरेशन पुनर्स्थापित करें
 Restore YabaSanshiro Configuration	YabaSanshiro कॉन्फ़िगरेशन पुनर्स्थापित करें
+Restore DavStation Configuration	DavStation कॉन्फ़िगरेशन पुनर्स्थापित करें
 Restore Flycast Configuration	Flycast कॉन्फ़िगरेशन पुनर्स्थापित करें
 Restore Mupen64Plus Configuration	Mupen64Plus कॉन्फ़िगरेशन पुनर्स्थापित करें
 PortMaster restored	PortMaster पुनर्स्थापित हुआ

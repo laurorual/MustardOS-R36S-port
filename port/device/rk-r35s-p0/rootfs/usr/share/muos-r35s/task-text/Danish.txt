@@ -85,6 +85,7 @@ Restore PortMaster	Gendan PortMaster
 Restore PPSSPP Configuration	Gendan PPSSPP-konfiguration
 Restore DraStic Configuration	Gendan DraStic-konfiguration
 Restore YabaSanshiro Configuration	Gendan YabaSanshiro-konfiguration
+Restore DavStation Configuration	Gendan DavStation-konfiguration
 Restore Flycast Configuration	Gendan Flycast-konfiguration
 Restore Mupen64Plus Configuration	Gendan Mupen64Plus-konfiguration
 PortMaster restored	PortMaster gendannet

@@ -145,6 +145,7 @@
     "Restart": "Reinicia",
     "The kernel could not be switched": "No s'ha pogut canviar el kernel",
     "Restarting on the other kernel": "S'està reiniciant amb l'altre kernel",
-    "Not enough free space on the card. Free up at least:": "No hi ha prou espai lliure a la targeta. Allibera com a mínim:"
+    "Not enough free space on the card. Free up at least:": "No hi ha prou espai lliure a la targeta. Allibera com a mínim:",
+    "Restore DavStation Configuration": "Restaura la configuració de DavStation"
   }
 }

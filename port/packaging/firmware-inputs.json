@@ -21937,6 +21937,733 @@
    "mode": "644",
    "sha256": "634e81488992fc2a0bfe5eaa3982f8895f7cdbb59595cb1dc6934bddafde86a6",
    "origin": "build/m19/stage/opt/muos/share/emulator/davpsp/assets/vfpu/vfpu_sqrt_lut.dat"
+  },
+  {
+   "path": "/opt/muos/share/emulator/yabasanshiro-pirry",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/yabasanshiro-pirry/LICENSE",
+   "type": "file",
+   "mode": "644",
+   "sha256": "81d2e2140695d3a3c76c1fa48b8fc34abfee067f6197812c3e842612be5c3ff6",
+   "origin": "build/m19/stage/opt/muos/share/emulator/yabasanshiro-pirry/LICENSE"
+  },
+  {
+   "path": "/opt/muos/share/emulator/yabasanshiro-pirry/THIRD-PARTY-NOTICES.md",
+   "type": "file",
+   "mode": "644",
+   "sha256": "07f5ccd483982d243ee0cf65f085433db4cfe49d56420fbd02518ab86b317202",
+   "origin": "build/m19/stage/opt/muos/share/emulator/yabasanshiro-pirry/THIRD-PARTY-NOTICES.md"
+  },
+  {
+   "path": "/opt/muos/share/emulator/yabasanshiro-pirry/yabasanshiro",
+   "type": "file",
+   "mode": "755",
+   "sha256": "e10e51c8c2aebe861a93c5e17eba936e8499f0f95b3623127312ebd450791a0e",
+   "origin": "build/m19/stage/opt/muos/share/emulator/yabasanshiro-pirry/yabasanshiro"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/LICENSE",
+   "type": "file",
+   "mode": "644",
+   "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/LICENSE"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/davstation",
+   "type": "file",
+   "mode": "755",
+   "sha256": "2cdc2110228531c96968d5ddb0ce9d2aca7035a95452e70167ebeb3e95c9b7d4",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/davstation"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/lib",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/lib/libSDL3.so.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "46764c03a619d1558f8450f766cae1a1a1b78c1a8019d98cb75f2c7dc2feba0b",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/lib/libSDL3.so.0"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/lib/libshaderc_shared.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "a41599bc735e9cf5dbabdd0c7f10bb893367ffa435f6bbd160c2092c44dbc575",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/lib/libshaderc_shared.so"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/lib/libsoundtouch.so.2",
+   "type": "file",
+   "mode": "755",
+   "sha256": "6ef2e8ba8280829c561bed157ebea8397350c6fe6fe01cda183ee591c320315d",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/lib/libsoundtouch.so.2"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/lib/libspirv-cross-c-shared.so.0",
+   "type": "file",
+   "mode": "755",
+   "sha256": "2a43ba496cb03fe9916832a616e98b8a90ad84cab8e843020012ec299ffcd89d",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/lib/libspirv-cross-c-shared.so.0"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/chtdb.txt",
+   "type": "file",
+   "mode": "644",
+   "sha256": "627b04782575bf66937cd792f1af3415ad242ce9e36fc5dffd721d06d6eec3d3",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/chtdb.txt"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/discdb.yaml",
+   "type": "file",
+   "mode": "644",
+   "sha256": "c27a46a6b2224c3934e87e62608de24d8e62fc8a2a98d681b1902fd85d6c81be",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/discdb.yaml"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/gamecontrollerdb.txt",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e41caa6e1648912a0722a5efbd617c822df4458d280266e6aa01112e42166a35",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/gamecontrollerdb.txt"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/gamedb.yaml",
+   "type": "file",
+   "mode": "644",
+   "sha256": "4d349983097d97d956ef22033f816f65d6455308d318ade6efef69ecbdf8540d",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/gamedb.yaml"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/no-save.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "01b82644a5170705b6a00cebbd4de69530550b742ee085095e69ac46a4100a5c",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/no-save.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/thirdparty.html",
+   "type": "file",
+   "mode": "644",
+   "sha256": "3e1b5804ea5b837e9f79ae5a896b2117fea55ff5d82c80afcef1b698b791bbb8",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/thirdparty.html"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fonts",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fonts/LICENSE.txt",
+   "type": "file",
+   "mode": "644",
+   "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fonts/LICENSE.txt"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fonts/Roboto-Regular.ttf",
+   "type": "file",
+   "mode": "644",
+   "sha256": "319cff6e7a31f0f2a41c475dca42890aa5d19fe16017e2290f8c1d4e14f76481",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fonts/Roboto-Regular.ttf"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fonts/RobotoMono-Medium.ttf",
+   "type": "file",
+   "mode": "644",
+   "sha256": "4d901b560f20f455b3c82c6616b17b72360956747cb35c3808aa370052fe8e32",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fonts/RobotoMono-Medium.ttf"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fonts/TwitterColorEmoji-SVGinOT.ttf.zst",
+   "type": "file",
+   "mode": "644",
+   "sha256": "0d40f283f744ef1df0048456515ffcf4fe4716cc69b5d2d6565bc116ba09e31f",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fonts/TwitterColorEmoji-SVGinOT.ttf.zst"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fonts/fa-solid-900.ttf",
+   "type": "file",
+   "mode": "644",
+   "sha256": "3f7b50c58c2f9a6e9285e184950cea78ff02498b878392e7b64aae8272809605",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fonts/fa-solid-900.ttf"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fonts/promptfont.otf",
+   "type": "file",
+   "mode": "644",
+   "sha256": "0217a26c993efd69d06b49eb5168ffe48d58be48c11de89de4fed714ac291938",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fonts/promptfont.otf"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/NTSC-J.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "8ef8d3e4b815d1eb2ab5b4a8707e721e951ed2512ee5dfa462e3f04a2cb6f595",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/NTSC-J.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/NTSC-U.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "2629a915fd617c98c86e7490389afcbe40caa7e1003e3952ee035d0ef10d9466",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/NTSC-U.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/PAL.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "073b77c00c596e4e0b9a13e03ecc8ca2f03e9811c1edf4257025e570c033cd39",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/PAL.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/address-book-new.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "6de4285eebb481f4aa3122131fbbaa10c15d1b96b3d399ffb9fedb8973b4ddd5",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/address-book-new.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/applications-system.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d6dbd0a86a62c780cc9f724cd8552cde2432af36f11960a7134f78f629874989",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/applications-system.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/back-icon.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "646decffceabe2f4ed60e305594a92fb22edb8fe17dea74aea89113829f1f2a5",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/back-icon.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/desktop-mode.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e154f521e6c5ae929a374990db5cffebcf8ebeb2151afcaeadd372b163c5c788",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/desktop-mode.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/drive-cdrom.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "9231f449ca3de807ba61a5e1a375c945e7cd5a4ce003e5c2b18cdc6d2e27965a",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/drive-cdrom.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/exit.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "1e59bf87fbf75daf082eefbe5eb6f6623e5f653b5d894072c474dc2e52ea161b",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/exit.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/media-cdrom.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "7aa1e5b15169122bc8c496e95382e51fa577a7abd10e5df9b75b6ecae779159c",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/media-cdrom.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/multimedia-player.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "31fd26f48df32b9002e8b8460f48e92e193b3413340a759cc6d782e7d6929d92",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/multimedia-player.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/star-0.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "818f3c498a111c70ced1d833b3b24bd68726211d5d6766a8b21010f986c34d5b",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/star-0.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/star-1.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "4d681178d0c4f6b27dc3852ce1e42ca524e4d5986ed63b9db797e3ebaffd5945",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/star-1.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/star-2.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "9a90f0c86b967ecf0293ed08b8b5907fa23b018b78dcc9263f81f0c7bea2d235",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/star-2.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/star-3.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "05bfed9de9eb2019063642a786a9f2dbbdf1a2037ae0a6e01fa474e49b5cec90",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/star-3.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/star-4.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "176ed46a9565f9fa2e87db7a5d15dc790671e6c557d7bdb947f15bdd76e59142",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/star-4.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/star-5.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "2721e82b0e54fda082978af7fbba296a255693944c3587f6a4cf79d202b04d60",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/star-5.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/start-bios.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e3077b5f52de4b7bc8f9f0ebea6edcf61e8d70951ff9be95adf1af1714285227",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/start-bios.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/fullscreenui/start-file.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b75b3d6857aa7ae29078020ba1bd6167a940aa97524b57abdf8121c11a5e815b",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/fullscreenui/start-file.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/images",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/images/cover-placeholder.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d70db5aa0dd08a591786462ef6a17b1a62cefe8e63c37fab66e2593e74f356fd",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/images/cover-placeholder.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/images/crosshair.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "3012e6e9f15cac1494cb1ecde419ff4eebc66bd1a2b9cb43047d0c45c16b1b09",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/images/crosshair.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/images/logo.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "c61707b956ee50c117ef83347e213c5678b7d7153c063586b012e992b161d05b",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/images/logo.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/images/placeholder.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "456beffedc8cf1b97664b8b9c55add657b07381d2961d3f663ac823248ed1aa0",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/images/placeholder.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/images/sources.txt",
+   "type": "file",
+   "mode": "644",
+   "sha256": "c753b283225a8be09660b011e13982d79299d6ae1e303408729af45d637ff90b",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/images/sources.txt"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/Cccalibrator.glsl",
+   "type": "file",
+   "mode": "644",
+   "sha256": "dd8c5b4d950ef0eef1454a814461e408cee64d45b62fdbb8bb590ce6784495cd",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/Cccalibrator.glsl"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/crt-lottes.glsl",
+   "type": "file",
+   "mode": "644",
+   "sha256": "2df22111b949c4409b3aa56639da16b0558569b15b75bd32a46acd358914b69b",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/crt-lottes.glsl"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/simple-brightness.glsl",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ab082a27b53851a890cf8f4902e910d1bb2ef2a78d8ff839e1e9c4a78e05da78",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/simple-brightness.glsl"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/simple-flip.glsl",
+   "type": "file",
+   "mode": "644",
+   "sha256": "4790253962a4cebcda0ac01b9f5f8d6cae431c6c6cc1cfc265dc9a28dc40951c",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/simple-flip.glsl"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/simple-gamma.glsl",
+   "type": "file",
+   "mode": "644",
+   "sha256": "3c2488f24cea0e6466c3103fd0c8755770e5de5ddb97b8a1aa26f07b023849bd",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/simple-gamma.glsl"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/simple-sharpen.glsl",
+   "type": "file",
+   "mode": "644",
+   "sha256": "45a8bf0d225e264371938df8227dc9c1fb4001e6b2dc98d2a5b4eb43f28cce48",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/simple-sharpen.glsl"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/dolphinfx",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/dolphinfx/crt",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/dolphinfx/crt/CRT-HYLLIAN.glsl",
+   "type": "file",
+   "mode": "644",
+   "sha256": "22bcb2a5f29014365615fe106498e1eee358442ccffc710c5b9bf9e0a5b3dc36",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/dolphinfx/crt/CRT-HYLLIAN.glsl"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/dolphinfx/edge-smoothing",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/dolphinfx/edge-smoothing/DDT.glsl",
+   "type": "file",
+   "mode": "644",
+   "sha256": "dacbcf33e7bc485edabba3371b709f3720f6b29c0e641dac4e5cadeec4d3eb73",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/dolphinfx/edge-smoothing/DDT.glsl"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/dolphinfx/edge-smoothing/XBR.glsl",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ed69fed93ba8c59331e939f1a8baef32d282147101a5d209332e054ff0e3cc7b",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/dolphinfx/edge-smoothing/XBR.glsl"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/dolphinfx/pixel-art",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/dolphinfx/pixel-art/PIXELLATE.glsl",
+   "type": "file",
+   "mode": "644",
+   "sha256": "8efad185e2dd9519433e91ee0376c9d237e39d0a7d6646aad815b841f77ab955",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/dolphinfx/pixel-art/PIXELLATE.glsl"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/README.md",
+   "type": "file",
+   "mode": "644",
+   "sha256": "bb6aaf14074e4edd73abf730ce0ea11cc97267ab4b219f791e913e5325dfece5",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/README.md"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/REFERENCE.md",
+   "type": "file",
+   "mode": "644",
+   "sha256": "1a3fb3bff7e9ac85ed0bd60635a5e99a876c82cd5a665713e7549469a7622c72",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/REFERENCE.md"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/source.txt",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a95cc927e2fa26380ac1309bf0feabb79c77ffbc2c702b5c21044c53350ddebe",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/source.txt"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/Blending.fxh",
+   "type": "file",
+   "mode": "644",
+   "sha256": "1eab08b853014fd6aaaae6783c5052de2ec2a74792c149635e4ed44a58660ba3",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/Blending.fxh"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/CRT-NewPixie.fx",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ea2b93d658bd31ce3826be6f3a12170b1ac87c74605c5411cfa7109d259de122",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/CRT-NewPixie.fx"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/CRTLottes2.fx",
+   "type": "file",
+   "mode": "644",
+   "sha256": "8b289dd4435dd6c21e5581f1be6549ded9ea674b9be93b1083b4ad85ff770131",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/CRTLottes2.fx"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/Daltonize.fx",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ab6006e886db0f1fdb9845b892debe774eda9ec498182373aa6ade601d258d3f",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/Daltonize.fx"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/Deband.fx",
+   "type": "file",
+   "mode": "644",
+   "sha256": "8959ca995090bc89762cc0bf4ba3bb1ffcffdf143e9e0ddaf84f0e004b53dd29",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/Deband.fx"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/DrawText.fxh",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b79cc4dfb3e98bcf4c06193d00ea7631d74f467f73a4deeeee13e71336d3e680",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/DrawText.fxh"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/FilmGrain2.fx",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d52f8f4326e6bec2ea605a2ce54a702f2bedd27c46fea61da87e7b766abfd20a",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/FilmGrain2.fx"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/LUT.fx",
+   "type": "file",
+   "mode": "644",
+   "sha256": "231724e76560e88a2c13766abd3cbf9e1b39535ba2ce6eca4c5510dcf4e9f06d",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/LUT.fx"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/Macros.fxh",
+   "type": "file",
+   "mode": "644",
+   "sha256": "78d8974469b0e7bb2fdd5c6a98ee6304d03a614ffd2bc2a66985a54ff5f9b3a0",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/Macros.fxh"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/ReShade.fxh",
+   "type": "file",
+   "mode": "644",
+   "sha256": "2fffb6009b9593bc43473861e5b189a6faee1bd7465913fa8799b85d77df066f",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/ReShade.fxh"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/ReShadeUI.fxh",
+   "type": "file",
+   "mode": "644",
+   "sha256": "41ff1e90338eca24ea08ea89e0f32974ab2af594b51b24c9620a0477526ab818",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/ReShadeUI.fxh"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/TriDither.fxh",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d6f780996889c0ea2efebde26b515c4acc1ad4310e06affc3d5d42e2f325c42d",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/TriDither.fxh"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/scanlines-abs.fx",
+   "type": "file",
+   "mode": "644",
+   "sha256": "7901e7ee3cb5d141ab7b7d29a3c504dc5b4aa65b726b2a2d7a6b3d370f402bb6",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/scanlines-abs.fx"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/anti-aliasing",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/anti-aliasing/fxaa.fx",
+   "type": "file",
+   "mode": "644",
+   "sha256": "09250c7273fd289363a2a74879634e8423f16a62818b1b03faac454c56bbdad3",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/anti-aliasing/fxaa.fx"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/crt",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/crt/crt-hyllian-sinc.fx",
+   "type": "file",
+   "mode": "644",
+   "sha256": "957c5805efba63f68fdbe1b106366a5ccba7a86f6d25fa83cc3c2547c44027e5",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/crt/crt-hyllian-sinc.fx"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/edge-smoothing",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/edge-smoothing/super-xbr.fx",
+   "type": "file",
+   "mode": "644",
+   "sha256": "05757fd4087ae08bd5ef272463d82f6e635377d985948f957361fcb665cbf403",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/edge-smoothing/super-xbr.fx"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/interpolation",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/interpolation/bicubic.fx",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d9121c6e7da97c7eddf951da5505bbb83515cb9876b6a5763a34354b93b1f965",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/interpolation/bicubic.fx"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/misc",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/misc/multi-LUT.fx",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f15c9831d83bc34c5e51403fd1be9e3f78634e8d4c17e5b6109cf5f88a779fa2",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/misc/multi-LUT.fx"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/ntsc",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/ntsc/ntsc-adaptive-lite.fx",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f47712eb189efabb0917ca99b01998b333ff7b10a85d85bc2debc27d5c94ad39",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Shaders/ntsc/ntsc-adaptive-lite.fx"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Textures",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Textures/FontAtlas.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "11a711a8167d1c1606892e6fa6f661a477e749d6cbdb1ff700ac381842066ec3",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Textures/FontAtlas.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Textures/lut.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "c81d61b0c7caa5cb8ff77b10183f2a00ffc5b4601ef328f7b9368e625fa9a214",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Textures/lut.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Textures/crt-newpixie",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Textures/crt-newpixie/crtframe.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "91f5c1ba46d19b12663d5620a9dba8a6633eabe74767889dc67e5a2fd4c50822",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Textures/crt-newpixie/crtframe.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Textures/multi-LUT",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Textures/multi-LUT/grade-composite.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b8c2c4c7e8c807ef0b97d4f7e5e1b8cada0a44617fe16523b8b8239d6ef022ae",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Textures/multi-LUT/grade-composite.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/shaders/reshade/Textures/multi-LUT/grade-rgb.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "cc229a1b69b5fb779f70f5da2b32e62bae7b2f9a0e0aaa783f5d0453ad55b3ff",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/shaders/reshade/Textures/multi-LUT/grade-rgb.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/sounds",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/sounds/achievements",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/sounds/achievements/README.txt",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f07441c7998fca4e56a9a4406323ac5cc1e9bcc4491ec0ea3fe0af204c3c3531",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/sounds/achievements/README.txt"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/sounds/achievements/lbsubmit.wav",
+   "type": "file",
+   "mode": "644",
+   "sha256": "08ca1285218bf04048d2064a20f79e6bf72267fc98d555430502c245d75b42ab",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/sounds/achievements/lbsubmit.wav"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/sounds/achievements/message.wav",
+   "type": "file",
+   "mode": "644",
+   "sha256": "dfd8035387a463722ad07af3c91934e0a685f2afa57e31d305f0602656d1edb1",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/sounds/achievements/message.wav"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/sounds/achievements/unlock.wav",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d9641efdb7bf796a7e715be240b1148cb6d25dab23606b999df5dc63cf16e5bc",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/sounds/achievements/unlock.wav"
   }
  ],
  "remove": [

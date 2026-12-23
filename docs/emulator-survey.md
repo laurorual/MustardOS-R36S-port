@@ -20,7 +20,16 @@ agent's tools); threads the user finds can be added here.
 
 | System | Now | Candidate | Evidence | Notes |
 |---|---|---|---|---|
-| Saturn | YabaSanshiro (dArkOSen's retro_arena port, patched) | **yabasanshiro-pirry** 1.6.4 (github.com/pirrypirrypirry/yabasanshiro-pirry, GPL-2.0) | bench 2026-11-28, Sonic R same scene: 35.5 presented frames/s vs 22.3; its table: 140 games, Sonic R 50.9 emulated fps; **ROCKNIX's RK3326 default** (`yabasanshiro-pirry-sa`) | P3 first (decision 53 planned it for v1.1.3; decision 54 moved it after P2), to build from source with our patches (input map, SIGTERM quit, fps log, state on exit); its binaries: the dArkOS one needs GCC 14 libstdc++, the ArkOS one ignored SIGTERM |
+| Saturn | **yabasanshiro-pirry** 1.6.4 (the default since 2026-12-23) | — | built from source with the port's patches (`build-yabasanshiro-pirry.sh`); dArkOSen's YabaSanshiro stays selectable | bench below |
+
+**YabaSanshiro-pirry bench (2026-12-23, R35S, 5.10; the console hot and
+charging, 80–84 °C, clock throttled to 1008 MHz and below in both runs):**
+Sonic R title screen: pirry **60/60 emulated, 58–60 shown**; dArkOSen's
+build 32–39/60 emulated, 16–20 shown, with a black strip at the bottom.
+Resort Island race, 5 characters, running: pirry 36–60/60 emulated, 22–36
+shown. dArkOSen's build was not taken into the race this time (2026-11-28,
+same scene: 22.3 shown against 35.5). Menus 60/60. Auto save state on quit
+54–71 ms, load ~80 ms; the picture comes ~4 s after the start.
 
 ## DavOS's emulators (2026-12-22)
 
@@ -33,9 +42,9 @@ also writes a new U-Boot at sector 16384 and drops the uInitrd):
 | System | DavOS default | Source | Port state |
 |---|---|---|---|
 | PSP | **DavPSP** (PPSSPP 1.20.4 fork: GE thread, ARM64 JIT, texture cache, SoundTouch) | public, GPL-2.0+: github.com/djparentx/DavPSP v1.0.0 | built (`build-ppsspp-sa.sh build dav`), launcher `muos-ppsspp --dav`, `ext-davpsp` |
-| PS1 | **DavStation** (replaces DuckStation standalone) | snapshot of 2026-11-20: github.com/pirrypirrypirry/DavStation, GPL-3.0 (djparentx's commits: batch threading, swap thread, framebuffer fetch, Vulkan swapchain) | not built; may be older than DavOS's binary; check the licence of every newer DuckStation file |
+| PS1 | **DavStation** (replaces DuckStation standalone) | snapshot of 2026-11-20: github.com/pirrypirrypirry/DavStation, GPL-3.0 (djparentx's commits: batch threading, swap thread, framebuffer fetch, Vulkan swapchain) | built from source (`build-davstation.sh`, `ext-davstation`; bench below); the snapshot may be older than DavOS's binary; the "GPL-3.0 OR CC-BY-NC-ND" files are used under GPL-3.0 |
 | DC, Naomi, Atomiswave | **DavCast** standalone + a davcast libretro core (replace Flycast) | snapshot of 2026-11-21: github.com/pirrypirrypirry/Davcast, GPL-2.0: Flycast of August 2026; the listed djparentx commits only add CPU/GPU/speed counters | not built; no speed work seen in its history |
-| Saturn | yabasanshiro-pirry (kept) | public | P3 "Planned" above |
+| Saturn | yabasanshiro-pirry (kept) | public | the port's default too (above) |
 
 **DavPSP bench (2026-12-22, R35S, 5.10 Vulkan, CPU 1296 / GPU 520 MHz,
 FrameSkip 0, `t2-psp-fps.sh` with KMS flips and the emulator's own speed
@@ -45,6 +54,19 @@ DavPSP **27–28/30 (88–93 %)**, 27.8–28.0 flips/s, 85–86 °C; PPSSPP 1.20
 default; its own state of the same fight, `gow-2021.ppst`, loaded by
 key): 16–23/30 (53–74 %) by its counter (its flip count, 40/s, is not
 usable). DavPSP is the fastest PSP emulator the port has measured.
+
+**DavStation bench (2026-12-23, R35S, 5.10, CPU 1296 / GPU 520 MHz):**
+CTR arcade race, 8 karts, fixed start state, accelerating, 14 s windows of
+the emulator's own speed counter: Vulkan 1x **100 % (minimum 100)**, one
+thread at 70 % of a core, GPU 14–20 %, 81 °C; Vulkan 2x (640x480, the
+panel's size) 100 %, same CPU, GPU 46–57 %, 84 °C; OpenGL 1x 100 % (78 %
+of a core); software 100 % (minimum 97, 106 % of a core). Only the first
+sight of a scene stutters (34–88 % in single seconds: Vulkan pipelines
+compile once, then come from its cache). pcsx_rearmed misses 7–12 % of the
+vsyncs in the same game (round 15). Presents FIFO (g29p1's display WSI has
+no mailbox), no tearing. Needs a real BIOS (no HLE): without one
+`muos-frontend` runs pcsx_rearmed instead. Resume state on quit
+(quit 1.9–2.5 s), Fn menu and the volume bar work.
 
 ## Other builds or emulators for systems the port has
 
@@ -66,7 +88,7 @@ pirry's accounts, web). Leads:
 - dArkOSen's "Mupen64Plus standalone optimized" (djparentx, 2026-11-07,
   `rk3326_core_builds_dArkOSen`) is upstream source with build flags:
   `-Ofast -flto -march=armv8-a+crc -mtune=cortex-a35`. The port builds with
-  `-O2 -mcpu=cortex-a35`; cheap A/B, gain unmeasured.
+  `-O2 -mcpu=cortex-a35`; A/B below.
 - [joey64-core](https://github.com/JoeysRetroHandhelds/joey64-core): fork of
   mupen64plus-next for Android handhelds, active; its work is mostly
   parallel-RDP on Vulkan (accurate and heavy). Not tried on a G31.

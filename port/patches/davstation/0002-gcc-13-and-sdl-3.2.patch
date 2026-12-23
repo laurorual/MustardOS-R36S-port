@@ -1,0 +1,130 @@
+--- a/src/common/CMakeLists.txt
++++ b/src/common/CMakeLists.txt
+@@ -118,3 +118,8 @@
+ if(HOST_CACHE_LINE_SIZE)
+ 	target_compile_definitions(common PUBLIC "-DOVERRIDE_HOST_CACHE_LINE_SIZE=${HOST_CACHE_LINE_SIZE}")
+ endif()
++
++# top-level asm: GCC's LTO loses its symbols
++if(COMPILER_GCC)
++  set_source_files_properties(fastjmp.cpp PROPERTIES COMPILE_OPTIONS "-fno-lto")
++endif()
+--- a/src/common/gsvector_neon.h
++++ b/src/common/gsvector_neon.h
+@@ -867,7 +867,7 @@
+ 
+   ALWAYS_INLINE int mask() const
+   {
+-    const uint32x2_t masks = vshr_n_u32(vreinterpret_u32_s32(v2s), 31);
++    const uint32x2_t masks = vshr_n_u32(vreinterpret_u32_f32(v2s), 31);
+     return (vget_lane_u32(masks, 0) | (vget_lane_u32(masks, 1) << 1));
+   }
+ 
+@@ -2882,7 +2882,7 @@
+   ALWAYS_INLINE GSVector4 gt64(const GSVector4& v) const
+   {
+ #ifdef CPU_ARCH_ARM64
+-    return GSVector4(vreinterpretq_f32_f64(vcgtq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
++    return GSVector4(vreinterpretq_f32_u64(vcgtq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
+ #else
+     GSVector4 ret;
+     ret.U64[0] = (F64[0] > v.F64[0]) ? 0xFFFFFFFFFFFFFFFFULL : 0;
+@@ -2894,7 +2894,7 @@
+   ALWAYS_INLINE GSVector4 eq64(const GSVector4& v) const
+   {
+ #ifdef CPU_ARCH_ARM64
+-    return GSVector4(vreinterpretq_f32_f64(vceqq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
++    return GSVector4(vreinterpretq_f32_u64(vceqq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
+ #else
+     GSVector4 ret;
+     ret.U64[0] = (F64[0] == v.F64[0]) ? 0xFFFFFFFFFFFFFFFFULL : 0;
+@@ -2906,7 +2906,7 @@
+   ALWAYS_INLINE GSVector4 lt64(const GSVector4& v) const
+   {
+ #ifdef CPU_ARCH_ARM64
+-    return GSVector4(vreinterpretq_f32_f64(vcgtq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
++    return GSVector4(vreinterpretq_f32_u64(vcgtq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
+ #else
+     GSVector4 ret;
+     ret.U64[0] = (F64[0] < v.F64[0]) ? 0xFFFFFFFFFFFFFFFFULL : 0;
+@@ -2918,7 +2918,7 @@
+   ALWAYS_INLINE GSVector4 ge64(const GSVector4& v) const
+   {
+ #ifdef CPU_ARCH_ARM64
+-    return GSVector4(vreinterpretq_f32_f64(vcgeq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
++    return GSVector4(vreinterpretq_f32_u64(vcgeq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
+ #else
+     GSVector4 ret;
+     ret.U64[0] = (F64[0] >= v.F64[0]) ? 0xFFFFFFFFFFFFFFFFULL : 0;
+@@ -2930,7 +2930,7 @@
+   ALWAYS_INLINE GSVector4 le64(const GSVector4& v) const
+   {
+ #ifdef CPU_ARCH_ARM64
+-    return GSVector4(vreinterpretq_f32_f64(vcleq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
++    return GSVector4(vreinterpretq_f32_u64(vcleq_f64(vreinterpretq_f64_f32(v4s), vreinterpretq_f64_f32(v.v4s))));
+ #else
+     GSVector4 ret;
+     ret.U64[0] = (F64[0] <= v.F64[0]) ? 0xFFFFFFFFFFFFFFFFULL : 0;
+--- a/src/core/cpu_code_cache.cpp
++++ b/src/core/cpu_code_cache.cpp
+@@ -145,6 +145,8 @@
+ #pragma clang section bss = ".jitstorage"
+ __attribute__((aligned(HOST_PAGE_SIZE))) static u8 s_code_buffer_ptr[RECOMPILER_CODE_CACHE_SIZE];
+ #pragma clang section bss = ""
++#else
++__attribute__((aligned(HOST_PAGE_SIZE))) static u8 s_code_buffer_ptr[RECOMPILER_CODE_CACHE_SIZE];
+ #endif
+ #else
+ static u8* s_code_buffer_ptr = nullptr;
+--- a/src/core/cpu_newrec_compiler_aarch64.cpp
++++ b/src/core/cpu_newrec_compiler_aarch64.cpp
+@@ -1546,9 +1546,9 @@
+ void CPU::NewRec::AArch64Compiler::Compile_lxx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
+                                                const std::optional<VirtualMemoryAddress>& address)
+ {
+-  const std::optional<WRegister> addr_reg =
+-    g_settings.gpu_pgxp_enable ? std::optional<WRegister>(WRegister(AllocateTempHostReg(HR_CALLEE_SAVED))) :
+-                                 std::optional<WRegister>();
++  const std::optional<const Register> addr_reg =
++    g_settings.gpu_pgxp_enable ? std::optional<const Register>(WRegister(AllocateTempHostReg(HR_CALLEE_SAVED))) :
++                                 std::optional<const Register>();
+   FlushForLoadStore(address, false, use_fastmem);
+   const Register addr = ComputeLoadStoreAddressArg(cf, address, addr_reg);
+   const Register data = GenerateLoad(addr, size, sign, use_fastmem, [this, cf]() -> Register {
+@@ -1671,9 +1671,9 @@
+ {
+   const u32 index = static_cast<u32>(inst->r.rt.GetValue());
+   const auto [ptr, action] = GetGTERegisterPointer(index, true);
+-  const std::optional<WRegister> addr_reg =
+-    g_settings.gpu_pgxp_enable ? std::optional<WRegister>(WRegister(AllocateTempHostReg(HR_CALLEE_SAVED))) :
+-                                 std::optional<WRegister>();
++  const std::optional<const Register> addr_reg =
++    g_settings.gpu_pgxp_enable ? std::optional<const Register>(WRegister(AllocateTempHostReg(HR_CALLEE_SAVED))) :
++                                 std::optional<const Register>();
+   FlushForLoadStore(address, false, use_fastmem);
+   const Register addr = ComputeLoadStoreAddressArg(cf, address, addr_reg);
+   const Register value = GenerateLoad(addr, MemoryAccessSize::Word, false, use_fastmem, [this, action = action]() {
+@@ -1758,9 +1758,9 @@
+   AssertRegOrConstS(cf);
+   AssertRegOrConstT(cf);
+ 
+-  const std::optional<WRegister> addr_reg =
+-    g_settings.gpu_pgxp_enable ? std::optional<WRegister>(WRegister(AllocateTempHostReg(HR_CALLEE_SAVED))) :
+-                                 std::optional<WRegister>();
++  const std::optional<const Register> addr_reg =
++    g_settings.gpu_pgxp_enable ? std::optional<const Register>(WRegister(AllocateTempHostReg(HR_CALLEE_SAVED))) :
++                                 std::optional<const Register>();
+   FlushForLoadStore(address, true, use_fastmem);
+   const Register addr = ComputeLoadStoreAddressArg(cf, address, addr_reg);
+   const Register data = cf.valid_host_t ? CFGetRegT(cf) : RWARG2;
+--- a/src/util/sdl_input_source.cpp
++++ b/src/util/sdl_input_source.cpp
+@@ -799,7 +799,7 @@
+       ef.leftright.type = SDL_HAPTIC_LEFTRIGHT;
+       ef.leftright.length = 1000;
+ 
+-      const SDL_HapticEffectID ef_id = SDL_CreateHapticEffect(haptic, &ef);
++      const int ef_id = SDL_CreateHapticEffect(haptic, &ef);
+       if (ef_id >= 0)
+       {
+         cd.haptic = haptic;

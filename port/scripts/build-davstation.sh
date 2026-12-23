@@ -34,11 +34,12 @@ opt="-O3 -mcpu=cortex-a35 -ffile-prefix-map=/s=."
 in_container() { # LOG CODE [podman options]
     local log=$1 code=$2; shift 2
     podman run --rm --network=none --read-only --cap-drop=all --security-opt=no-new-privileges \
-        --userns=keep-id --memory=8g --tmpfs /tmp:rw,nosuid,nodev,exec -v "$sdk:$sdk:ro,z" "$@" \
+        --userns=keep-id --memory=12g --tmpfs /tmp:rw,nosuid,nodev,exec -v "$sdk:$sdk:ro,z" "$@" \
         -e H="$sdk" -e OPT="$opt" "$(cat "$repo/build/phase4/rootfs-container.iid")" bash -euc '
 unset PKG_CONFIG_LIBDIR PKG_CONFIG_SYSROOT_DIR PKG_CONFIG_PATH
 export PATH=$H/bin:$PATH CCACHE_DISABLE=1 X=aarch64-buildroot-linux-gnu
-cm() { cmake -G Ninja -DCMAKE_TOOLCHAIN_FILE=$H/share/buildroot/toolchainfile.cmake -DCMAKE_BUILD_TYPE=Release \
+# the SDK says CMAKE_SYSTEM_NAME Buildroot: LINUX unset, cpuinfo and DuckStation refuse it
+cm() { cmake -G Ninja -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_TOOLCHAIN_FILE=$H/share/buildroot/toolchainfile.cmake -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_C_FLAGS="$OPT" -DCMAKE_CXX_FLAGS="$OPT" -DCMAKE_PREFIX_PATH=/deps -DCMAKE_FIND_ROOT_PATH="$H/$X/sysroot;/deps" "$@"; }
 '"$code" > "$log" 2>&1 || { tail -40 "$log"; echo "failed (log $log)" >&2; exit 1; }
 }
@@ -72,6 +73,9 @@ b libwebp -DWEBP_BUILD_ANIM_UTILS=OFF -DWEBP_BUILD_CWEBP=OFF -DWEBP_BUILD_DWEBP=
 b SPIRV-Cross -DSPIRV_CROSS_SHARED=ON -DSPIRV_CROSS_STATIC=ON -DSPIRV_CROSS_CLI=OFF -DSPIRV_CROSS_ENABLE_TESTS=OFF \
     -DSPIRV_CROSS_ENABLE_GLSL=ON -DSPIRV_CROSS_ENABLE_HLSL=OFF -DSPIRV_CROSS_ENABLE_MSL=OFF -DSPIRV_CROSS_ENABLE_CPP=OFF \
     -DSPIRV_CROSS_ENABLE_REFLECT=OFF -DSPIRV_CROSS_ENABLE_C_API=ON -DSPIRV_CROSS_ENABLE_UTIL=ON
+# dlopened GBM: the Mali file name of the SDK is not the one of the firmware
+sed -i "/DYNAMIC_GBM /s/[$][{]GBM_LIB_SONAME[}]/libgbm.so.1/" SDL3/cmake/sdlchecks.cmake
+grep -F libgbm.so.1 SDL3/cmake/sdlchecks.cmake
 # the GBM 10.4 header has no LINEAR flag; CURSOR buffers take gbm_bo_write (sdl2 patch 0003)
 sed -i "s/ | GBM_BO_USE_LINEAR);/);/" SDL3/src/video/kmsdrm/SDL_kmsdrmmouse.c
 b SDL3 -DSDL_UNIX_CONSOLE_BUILD=ON -DSDL_SHARED=ON -DSDL_STATIC=OFF -DSDL_TESTS=OFF -DSDL_X11=OFF -DSDL_WAYLAND=OFF -DSDL_KMSDRM=ON -DSDL_VULKAN=ON \
@@ -84,16 +88,22 @@ b shaderc -DSHADERC_SKIP_TESTS=ON -DSHADERC_SKIP_EXAMPLES=ON -DSHADERC_SKIP_COPY
 build)
     [ "$(git -C "$src" rev-parse HEAD)" = "$src_commit" ] || { echo "davstation-src is not at $src_commit" >&2; exit 1; }
     [ -d "$area/deps/lib" ] || { echo 'run build-davstation.sh deps first' >&2; exit 1; }
-    stage=$area/stage; rm -rf "$stage" "$tree"; mkdir -p "$stage" "$area/logs" "$repo/port/patches/davstation"
-    cp -r --reflink=auto "$src" "$stage/src"
+    stage=$area/stage
+    if [ "${RESUME:-0}" = 1 ] && [ -d "$stage/b" ]; then # go on after an error (stage/src as it is)
+        mkdir -p "$stage/nopatch"; patches=$stage/nopatch
+    else
+        rm -rf "$stage" "$tree"; mkdir -p "$stage" "$area/logs" "$repo/port/patches/davstation"
+        cp -r --reflink=auto "$src" "$stage/src"; patches=$repo/port/patches/davstation
+    fi
     in_container "$area/logs/build.log" '
 cd /s/src
 for p in /patches/*.patch; do [ ! -f "$p" ] || patch -s -Np1 < "$p"; done
+OPT="$OPT -flax-vector-conversions" # clang mixes NEON vector types freely
 cm -B /s/b -S . -DBUILD_DAVSTATION_FRONTEND=ON -DENABLE_X11=OFF -DENABLE_WAYLAND=OFF -DENABLE_OPENGL=ON -DENABLE_VULKAN=ON \
-    -DHOST_PAGE_SIZE=4096 -DHOST_CACHE_LINE_SIZE=64 \
+    -DHOST_PAGE_SIZE=4096 -DHOST_CACHE_LINE_SIZE=64 -DCMAKE_CXX_STANDARD_LIBRARIES="-L/deps/lib -lsharpyuv" \
     -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON -DCMAKE_SKIP_BUILD_RPATH=OFF -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON -DCMAKE_INSTALL_RPATH="\$ORIGIN/lib"
-ninja -C /s/b -j8 davstation
-' -v "$stage:/s:rw,z" -v "$area/deps:/deps:ro,z" -v "$repo/port/patches/davstation:/patches:ro,z"
+ninja -C /s/b -j14 -k 0 davstation
+' -v "$stage:/s:rw,z" -v "$area/deps:/deps:ro,z" -v "$patches:/patches:ro,z"
     d=$tree/$dest; mkdir -p "$d/lib"
     cp "$stage/b/bin/davstation" "$d/"; cp -r "$stage/b/bin/resources" "$d/"
     cp "$src/LICENSE" "$d/"

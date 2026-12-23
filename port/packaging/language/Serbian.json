@@ -145,6 +145,7 @@
     "Restart": "Поново покрени",
     "The kernel could not be switched": "Језгро није могуће променити",
     "Restarting on the other kernel": "Поновно покретање са другим језгром",
-    "Not enough free space on the card. Free up at least:": "Нема довољно слободног простора на картици. Ослободите најмање:"
+    "Not enough free space on the card. Free up at least:": "Нема довољно слободног простора на картици. Ослободите најмање:",
+    "Restore DavStation Configuration": "Врати конфигурацију DavStation-а"
   }
 }

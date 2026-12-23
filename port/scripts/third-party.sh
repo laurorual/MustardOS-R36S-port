@@ -127,9 +127,11 @@ cat <<EOF
 Standalone emulators
 - Mupen64Plus (core, ui-console, audio/input-sdl, rsp-hle, video-rice) and GLideN64, GPL-2.0: https://github.com/mupen64plus, https://github.com/gonetz/GLideN64 (revisions in build-mupen64plus-sa.sh)
 - PPSSPP standalone v1.20.4 and v1.12.3, GPL-2.0+: https://github.com/hrydgard/ppsspp (built as dArkOS builds it, with its patches)
+- DavPSP v1.0.0, GPL-2.0+ (PPSSPP fork by djparentx; bundles SoundTouch, LGPL-2.1): https://github.com/djparentx/DavPSP e6e36db71eff5ea53ecb7310c4fd7f8f4fe8b895
 - Flycast standalone v2.7, GPL-2.0: https://github.com/flyinghead/flycast (built from source as dArkOS builds it)
 - YabaSanshiro standalone, GPL-2.0: https://github.com/christianhaitian/yabasanshiro-standalone c7618d2ecbf77b1e8188fa8af4fa1cfb34833a72 (Boost 1.83.0 static, BSL-1.0)
 - YabaSanshiro-pirry 1.6.4, GPL-2.0-or-later: https://github.com/pirrypirrypirry/yabasanshiro-pirry 4b7b7721ad9de6039281390762372f364a1f30a6 (its components: THIRD-PARTY-NOTICES.md next to the binary)
+- DavStation, GPL-3.0 (DuckStation fork by djparentx): https://github.com/pirrypirrypirry/DavStation 624882221a96151a8789a888035d8a3790ad1598; SDL 3.2.0, SoundTouch (LGPL-2.1), shaderc, SPIRV-Cross, cpuinfo, libwebp, libbacktrace and the rest: resources/thirdparty.html next to the binary
 - ScummVM v2026.4.0 (standalone and libretro core), GPL-3.0+: https://github.com/scummvm/scummvm $(git -C "$repo/build/scummvm-src" rev-parse HEAD 2>/dev/null) (libogg, libvorbis, FLAC: BSD-3-Clause)
 - DraStic r2.5.2.2 (c) Exophase, freeware, closed source, unmodified: https://drastic-ds.com
 - advanced_drastic hook libadvdrastic.so (trngaje, based on steward-fu's drastic-steward work), redistributed with the author's permission (no licence yet):

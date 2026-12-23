@@ -145,6 +145,7 @@
     "Restart": "Herstarten",
     "The kernel could not be switched": "De kernel kon niet worden gewisseld",
     "Restarting on the other kernel": "Herstarten met de andere kernel",
-    "Not enough free space on the card. Free up at least:": "Niet genoeg vrije ruimte op de kaart. Maak minstens vrij:"
+    "Not enough free space on the card. Free up at least:": "Niet genoeg vrije ruimte op de kaart. Maak minstens vrij:",
+    "Restore DavStation Configuration": "DavStation-configuratie herstellen"
   }
 }

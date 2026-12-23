@@ -23,7 +23,7 @@ set -u
 emu=/opt/muos/share/emulator/yabasanshiro
 w=/userdata/MUOS/port/yabasanshiro
 bios=/mnt/mmc/MUOS/bios/saturn_bios.bin
-pirry= fresh=
+pirry='' fresh=''
 if [ "${1:-}" = --pirry ]; then
     pirry=1; shift
     emu=$emu-pirry w=$w-pirry

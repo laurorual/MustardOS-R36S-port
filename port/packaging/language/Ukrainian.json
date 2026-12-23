@@ -145,6 +145,7 @@
     "Restart": "Перезапустити",
     "The kernel could not be switched": "Не вдалося змінити ядро",
     "Restarting on the other kernel": "Перезапуск з іншим ядром",
-    "Not enough free space on the card. Free up at least:": "Недостатньо вільного місця на картці. Звільніть щонайменше:"
+    "Not enough free space on the card. Free up at least:": "Недостатньо вільного місця на картці. Звільніть щонайменше:",
+    "Restore DavStation Configuration": "Відновити налаштування DavStation"
   }
 }

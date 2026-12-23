@@ -85,6 +85,7 @@ Restore PortMaster	恢复 PortMaster
 Restore PPSSPP Configuration	恢复 PPSSPP 配置
 Restore DraStic Configuration	恢复 DraStic 配置
 Restore YabaSanshiro Configuration	恢复 YabaSanshiro 配置
+Restore DavStation Configuration	恢复 DavStation 配置
 Restore Flycast Configuration	恢复 Flycast 配置
 Restore Mupen64Plus Configuration	恢复 Mupen64Plus 配置
 PortMaster restored	PortMaster 已恢复

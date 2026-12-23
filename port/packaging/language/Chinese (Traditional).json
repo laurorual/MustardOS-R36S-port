@@ -2094,7 +2094,8 @@
     "Restart": "重新啟動",
     "The kernel could not be switched": "無法切換核心",
     "Restarting on the other kernel": "正在以另一個核心重新啟動",
-    "Not enough free space on the card. Free up at least:": "記憶卡可用空間不足。請至少釋放："
+    "Not enough free space on the card. Free up at least:": "記憶卡可用空間不足。請至少釋放：",
+    "Restore DavStation Configuration": "還原 DavStation 設定"
   },
   "muxterm": {
     "Mustard Terminal": "Mustard 終端"

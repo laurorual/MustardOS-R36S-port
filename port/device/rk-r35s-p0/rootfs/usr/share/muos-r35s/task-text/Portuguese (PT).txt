@@ -85,6 +85,7 @@ Restore PortMaster	Restaurar PortMaster
 Restore PPSSPP Configuration	Restaurar configuração do PPSSPP
 Restore DraStic Configuration	Restaurar configuração do DraStic
 Restore YabaSanshiro Configuration	Restaurar configuração do YabaSanshiro
+Restore DavStation Configuration	Restaurar configuração do DavStation
 Restore Flycast Configuration	Restaurar configuração do Flycast
 Restore Mupen64Plus Configuration	Restaurar configuração do Mupen64Plus
 PortMaster restored	PortMaster restaurado

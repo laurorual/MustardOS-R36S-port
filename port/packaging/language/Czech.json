@@ -145,6 +145,7 @@
     "Restart": "Restartovat",
     "The kernel could not be switched": "Jádro se nepodařilo přepnout",
     "Restarting on the other kernel": "Restart s druhým jádrem",
-    "Not enough free space on the card. Free up at least:": "Na kartě není dost volného místa. Uvolněte alespoň:"
+    "Not enough free space on the card. Free up at least:": "Na kartě není dost volného místa. Uvolněte alespoň:",
+    "Restore DavStation Configuration": "Obnovit konfiguraci DavStation"
   }
 }

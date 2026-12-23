@@ -145,6 +145,7 @@
     "Restart": "Atosaigh",
     "The kernel could not be switched": "Níorbh fhéidir an eithne a athrú",
     "Restarting on the other kernel": "Ag atosú ar an eithne eile",
-    "Not enough free space on the card. Free up at least:": "Níl go leor spáis saor ar an gcárta. Saor ar a laghad:"
+    "Not enough free space on the card. Free up at least:": "Níl go leor spáis saor ar an gcárta. Saor ar a laghad:",
+    "Restore DavStation Configuration": "Athchóirigh cumraíocht DavStation"
   }
 }

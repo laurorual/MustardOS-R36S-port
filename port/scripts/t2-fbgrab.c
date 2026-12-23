@@ -38,6 +38,10 @@ int main(int argc, char **argv) {
     if (!fb_id) { fprintf(stderr, "no active crtc framebuffer\n"); return 1; }
     drmModeFB *fb = drmModeGetFB(fd, fb_id);
     if (!fb || !fb->handle) { fprintf(stderr, "getfb %u: no handle (root?)\n", fb_id); return 1; }
+    // XB24/AB24 (libmali's Vulkan WSI): red in the low byte, not blue
+    int rgbx = 0;
+    drmModeFB2 *fb2 = drmModeGetFB2(fd, fb_id); // kernel >= 5.7
+    if (fb2) rgbx = fb2->pixel_format == 0x34324241 || fb2->pixel_format == 0x34324258;
     int dmafd = -1;
     if (drmPrimeHandleToFD(fd, fb->handle, O_RDONLY | O_CLOEXEC, &dmafd)) { perror("prime"); return 1; }
     size_t size = (size_t) fb->pitch * fb->height;
@@ -54,7 +58,7 @@ int main(int argc, char **argv) {
                 rgb[0] = (v >> 11) << 3; rgb[1] = ((v >> 5) & 63) << 2; rgb[2] = (v & 31) << 3;
             } else {
                 const uint8_t *q = p + (size_t) y * fb->pitch + x * 4; // B G R X
-                rgb[0] = q[2]; rgb[1] = q[1]; rgb[2] = q[0];
+                rgb[0] = q[rgbx ? 0 : 2]; rgb[1] = q[1]; rgb[2] = q[rgbx ? 2 : 0];
             }
             fwrite(rgb, 1, 3, f);
         }

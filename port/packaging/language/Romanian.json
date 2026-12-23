@@ -145,6 +145,7 @@
     "Restart": "Repornește",
     "The kernel could not be switched": "Kernelul nu a putut fi schimbat",
     "Restarting on the other kernel": "Repornire cu celălalt kernel",
-    "Not enough free space on the card. Free up at least:": "Nu există suficient spațiu liber pe card. Eliberați cel puțin:"
+    "Not enough free space on the card. Free up at least:": "Nu există suficient spațiu liber pe card. Eliberați cel puțin:",
+    "Restore DavStation Configuration": "Restaurează configurația DavStation"
   }
 }

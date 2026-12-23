@@ -185,6 +185,16 @@ case "${1:-}" in
         fi
         echo m8d-saturn-sa >> "$mig"; sync
     fi
+    # p3-pirry (P3, decision 53): Saturn defaults to yabasanshiro-pirry; the
+    # same rule as p3-davpsp.
+    if ! grep -qx p3-pirry "$mig"; then
+        f=$port/info-content/SATURN/core.cfg
+        if [ -d /opt/muos/share/emulator/yabasanshiro-pirry ] && [ -f "$f" ] &&
+           [ "$(sed -n 1p "$f")" = ext-yabasanshiro ]; then
+            sed -i '1s/.*/ext-yabasanshiro-pirry/;5s/.*/ext-yabasanshiro-pirry/' "$f" && echo "runtime: migrated info-content/SATURN/core.cfg -> ext-yabasanshiro-pirry"
+        fi
+        echo p3-pirry >> "$mig"; sync
+    fi
     # m8d-dc-2022-opts (M8c T3 7: text unreadable at the build's 320x240,
     # uneven speed): Flycast 2022 at 640x480 with framerate "normal" (one
     # picture per rendered game frame: full game speed, a steady 30 shown

@@ -145,6 +145,7 @@
     "Restart": "Khởi động lại",
     "The kernel could not be switched": "Không thể đổi kernel",
     "Restarting on the other kernel": "Đang khởi động lại với kernel kia",
-    "Not enough free space on the card. Free up at least:": "Thẻ nhớ không đủ dung lượng trống. Hãy giải phóng ít nhất:"
+    "Not enough free space on the card. Free up at least:": "Thẻ nhớ không đủ dung lượng trống. Hãy giải phóng ít nhất:",
+    "Restore DavStation Configuration": "Khôi phục cấu hình DavStation"
   }
 }

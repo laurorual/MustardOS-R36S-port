@@ -18,6 +18,9 @@
 #   /opt/muos/share/emulator/ppsspp-2021 build vk | 2021vk), GLES too
 #   /opt/muos/share/emulator/davpsp      DavPSP (build dav, P3) + a
 #                                        PPSSPPSDL link (muos-ppsspp --dav)
+#   /opt/muos/share/emulator/yabasanshiro-pirry, davstation   (P3)
+#                                        build-yabasanshiro-pirry.sh,
+#                                        build-davstation.sh
 #   /usr/lib/muos-levelbar.so            with the Vulkan layer (build-levelbar.sh)
 # The 4.4 stack (its modules, the r13p0 libmali pair) stays pinned as it
 # was; firmware-post-build.sh packs it into kernel44.sqfs. The 5.10 Image
@@ -33,7 +36,7 @@ fi=$repo/port/scripts/firmware-inputs.py
 mali=$repo/build/m19/libmali-next
 mali_sha=9a931238 mali32_sha=b49886c1 eula_sha=a78acc73 # sha256 prefixes
 mali32=$repo/build/m19/libmali-armhf/libmali-bifrost-g31-g24p0-gbm.so
-cmd=${1:-}; case $cmd in check|pin) ;; *) sed -n '3,20p' "$0" >&2; exit 2 ;; esac
+cmd=${1:-}; case $cmd in check|pin) ;; *) sed -n '3,30p' "$0" >&2; exit 2 ;; esac
 (cd "$repo/build/m19/out" && sha256sum -c --quiet SHA256SUMS)
 krel=$(cat "$repo/build/m19/out/krel")
 pre() { [ "$(sha256sum < "$1" | cut -c1-8)" = "$2" ] || { echo "$1: sha256 is not $2..." >&2; exit 1; }; }
@@ -52,6 +55,8 @@ cp -a --reflink=auto "$repo/build/m8/ppsspp-vk/tree/opt/muos/share/emulator/ppss
 cp -a --reflink=auto "$repo/build/m8/ppsspp-2021-vk/tree/opt/muos/share/emulator/ppsspp-2021-vk" "$st/opt/muos/share/emulator/ppsspp-2021"
 cp -a --reflink=auto "$repo/build/m8/davpsp/tree/opt/muos/share/emulator/davpsp" "$st/opt/muos/share/emulator/davpsp"
 ln -s davpsp "$st/opt/muos/share/emulator/davpsp/PPSSPPSDL"
+cp -a --reflink=auto "$repo/build/m8/yabasanshiro-pirry/tree/opt/muos/share/emulator/yabasanshiro-pirry" "$st/opt/muos/share/emulator/"
+cp -a --reflink=auto "$repo/build/m8/davstation/tree/opt/muos/share/emulator/davstation" "$st/opt/muos/share/emulator/"
 c "$repo/build/m12/levelbar/tree/usr/lib/muos-levelbar.so" "$st/usr/lib/"
 if [ "$cmd" = check ]; then
     python3 - "$man" "$st" <<'EOF'
@@ -72,7 +77,7 @@ sys.exit(1 if bad else 0)
 EOF
     exit
 fi
-for t in "lib/modules/$krel" opt/muos/share/emulator/ppsspp opt/muos/share/emulator/ppsspp-2021 opt/muos/share/emulator/davpsp; do
+for t in "lib/modules/$krel" opt/muos/share/emulator/ppsspp opt/muos/share/emulator/ppsspp-2021 opt/muos/share/emulator/davpsp opt/muos/share/emulator/yabasanshiro-pirry opt/muos/share/emulator/davstation; do
     python3 "$fi" pin-tree "$man" "$st" "$t"
 done
 python3 "$fi" pin-tree "$man" "$st" usr/share/licenses/libmali-g29p1

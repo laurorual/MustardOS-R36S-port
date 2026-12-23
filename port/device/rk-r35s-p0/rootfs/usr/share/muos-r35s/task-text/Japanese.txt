@@ -85,6 +85,7 @@ Restore PortMaster	PortMaster を復元
 Restore PPSSPP Configuration	PPSSPP の設定を復元
 Restore DraStic Configuration	DraStic の設定を復元
 Restore YabaSanshiro Configuration	YabaSanshiro の設定を復元
+Restore DavStation Configuration	DavStation の設定を復元
 Restore Flycast Configuration	Flycast の設定を復元
 Restore Mupen64Plus Configuration	Mupen64Plus の設定を復元
 PortMaster restored	PortMaster を復元しました

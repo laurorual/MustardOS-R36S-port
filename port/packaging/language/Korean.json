@@ -145,6 +145,7 @@
     "Restart": "다시 시작",
     "The kernel could not be switched": "커널을 전환할 수 없습니다",
     "Restarting on the other kernel": "다른 커널로 다시 시작하는 중",
-    "Not enough free space on the card. Free up at least:": "카드의 여유 공간이 부족합니다. 최소한 다음만큼 확보하세요:"
+    "Not enough free space on the card. Free up at least:": "카드의 여유 공간이 부족합니다. 최소한 다음만큼 확보하세요:",
+    "Restore DavStation Configuration": "DavStation 설정 복원"
   }
 }

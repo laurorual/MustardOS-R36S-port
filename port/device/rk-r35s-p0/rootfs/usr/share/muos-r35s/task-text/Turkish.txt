@@ -85,6 +85,7 @@ Restore PortMaster	PortMaster'ı geri yükle
 Restore PPSSPP Configuration	PPSSPP yapılandırmasını geri yükle
 Restore DraStic Configuration	DraStic yapılandırmasını geri yükle
 Restore YabaSanshiro Configuration	YabaSanshiro yapılandırmasını geri yükle
+Restore DavStation Configuration	DavStation yapılandırmasını geri yükle
 Restore Flycast Configuration	Flycast yapılandırmasını geri yükle
 Restore Mupen64Plus Configuration	Mupen64Plus yapılandırmasını geri yükle
 PortMaster restored	PortMaster geri yüklendi

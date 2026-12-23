@@ -145,6 +145,7 @@
     "Restart": "Riavvia",
     "The kernel could not be switched": "Impossibile cambiare kernel",
     "Restarting on the other kernel": "Riavvio con l'altro kernel",
-    "Not enough free space on the card. Free up at least:": "Spazio libero insufficiente sulla scheda. Libera almeno:"
+    "Not enough free space on the card. Free up at least:": "Spazio libero insufficiente sulla scheda. Libera almeno:",
+    "Restore DavStation Configuration": "Ripristina configurazione DavStation"
   }
 }

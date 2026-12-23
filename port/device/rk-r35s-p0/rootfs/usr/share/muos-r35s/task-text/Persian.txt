@@ -85,6 +85,7 @@ Restore PortMaster	بازیابی PortMaster
 Restore PPSSPP Configuration	بازیابی پیکربندی PPSSPP
 Restore DraStic Configuration	بازیابی پیکربندی DraStic
 Restore YabaSanshiro Configuration	بازیابی پیکربندی YabaSanshiro
+Restore DavStation Configuration	بازیابی پیکربندی DavStation
 Restore Flycast Configuration	بازیابی پیکربندی Flycast
 Restore Mupen64Plus Configuration	بازیابی پیکربندی Mupen64Plus
 PortMaster restored	PortMaster بازیابی شد
