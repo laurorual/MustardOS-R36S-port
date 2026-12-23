@@ -1,0 +1,70 @@
+diff --git a/core/audio/audiobackend_alsa.cpp b/core/audio/audiobackend_alsa.cpp
+index 6f9c8c9..a01057c 100644
+--- a/core/audio/audiobackend_alsa.cpp
++++ b/core/audio/audiobackend_alsa.cpp
+@@ -27,6 +27,7 @@ class AlsaAudioBackend : public AudioBackend
+ 	size_t primeFrames = 0;
+ 	bool primed = false;
+ 	bool writerRun = false;
++	bool stalled = false;	// writer thread only
+ 	int underruns = 0;
+ 	std::thread writer;
+ 	std::mutex fifoMutex;
+@@ -305,6 +306,9 @@ public:
+ 		return 1;
+ 	}
+ 
++	// muOS port: a sound server whose output stalls must not freeze the game
++	// (the emulation thread waits for FIFO space): after half a second
++	// without space the sound is dropped at its own pace until it drains again
+ 	void writeChunk(const u32 *data, size_t frames)
+ 	{
+ 		int failures = 0;
+@@ -313,10 +317,31 @@ public:
+ 			snd_pcm_sframes_t rc = snd_pcm_writei(handle, data, frames);
+ 			if (rc > 0)
+ 			{
++				if (stalled)
++					NOTICE_LOG(AUDIO, "ALSA: output running again");
++				stalled = false;
+ 				data += rc;
+ 				frames -= rc;
+ 				continue;
+ 			}
++			if (rc == -EAGAIN || rc == 0)
++			{
++				if (stalled)
++				{
++					std::this_thread::sleep_for(std::chrono::microseconds(frames * 1000000 / 44100));
++					return;
++				}
++				const int ready = snd_pcm_wait(handle, 500);
++				if (ready > 0)
++					continue;
++				if (ready == 0)
++				{
++					NOTICE_LOG(AUDIO, "ALSA: output stalled, playing without sound");
++					stalled = true;
++					return;
++				}
++				rc = ready;
++			}
+ 			failures++;
+ 			if (rc == -EPIPE)
+ 				NOTICE_LOG(AUDIO, "ALSA: underrun #%d", ++underruns);
+@@ -397,6 +422,7 @@ public:
+ 			primeFrames = frames / 2;
+ 			primed = false;
+ 			writerRun = true;
++			stalled = false;
+ 			underruns = 0;
+ 		}
+ 		stretcher.clear();
+@@ -405,6 +431,7 @@ public:
+ 		stretcher.setSetting(SETTING_USE_QUICKSEEK, 1);
+ 		stretcher.setSetting(SETTING_USE_AA_FILTER, 0);
+ 		stretcher.setTempo(1.0);
++		snd_pcm_nonblock(handle, 1);
+ 		writer = std::thread(&AlsaAudioBackend::writerLoop, this);
+ 	}
+ 

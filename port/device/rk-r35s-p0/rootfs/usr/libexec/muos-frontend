@@ -238,6 +238,7 @@ launch_content() {
         *ext-davstation*) ext=davstation ;; # P3, decision 93
         *ext-scummvm*) ext=scummvm ;; # M8 item 5
         *ext-flycast*) ext=flycast ;; # M8 thermal block T9
+        *ext-davcast*) ext=flycast ;; # P3: DavCast (muos-flycast --dav)
         *ext-pico8*) ext=pico8 ;; # M12: the user's own official PICO-8
         *ext-frotz*) ext=frotz ;; # M14: upstream ext-frotz.sh (dfrotz in Mustard Terminal)
         *ext-terminal*) ext=terminal ;; # M14: upstream ext-terminal.sh (a script in Mustard Terminal)
@@ -317,6 +318,8 @@ launch_content() {
             run_child /usr/libexec/muos-ppsspp --2021 "$content" >> /opt/muos/log/frontend.log 2>&1
         elif [ "$ext" = ppsspp ] && case "$core $launch" in *ext-davpsp*) true ;; *) false ;; esac; then
             run_child /usr/libexec/muos-ppsspp --dav "$content" >> /opt/muos/log/frontend.log 2>&1
+        elif [ "$ext" = flycast ] && case "$core $launch" in *ext-davcast*) true ;; *) false ;; esac; then
+            run_child /usr/libexec/muos-flycast --dav ${fresh:+"$fresh"} "$content" >> /opt/muos/log/frontend.log 2>&1
         elif [ "$ext" = davstation ]; then
             run_child /usr/libexec/muos-davstation ${fresh:+"$fresh"} "$content" >> /opt/muos/log/frontend.log 2>&1
         elif [ "$ext" = yabasanshiro ] && case "$core $launch" in *ext-yabasanshiro-pirry*) true ;; *) false ;; esac; then

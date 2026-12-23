@@ -18,9 +18,9 @@
 #   /opt/muos/share/emulator/ppsspp-2021 build vk | 2021vk), GLES too
 #   /opt/muos/share/emulator/davpsp      DavPSP (build dav, P3) + a
 #                                        PPSSPPSDL link (muos-ppsspp --dav)
-#   /opt/muos/share/emulator/yabasanshiro-pirry, davstation   (P3)
+#   /opt/muos/share/emulator/yabasanshiro-pirry, davstation, davcast (P3)
 #                                        build-yabasanshiro-pirry.sh,
-#                                        build-davstation.sh
+#                                        build-davstation.sh, build-davcast.sh
 #   /usr/lib/muos-levelbar.so            with the Vulkan layer (build-levelbar.sh)
 # The 4.4 stack (its modules, the r13p0 libmali pair) stays pinned as it
 # was; firmware-post-build.sh packs it into kernel44.sqfs. The 5.10 Image
@@ -57,6 +57,7 @@ cp -a --reflink=auto "$repo/build/m8/davpsp/tree/opt/muos/share/emulator/davpsp"
 ln -s davpsp "$st/opt/muos/share/emulator/davpsp/PPSSPPSDL"
 cp -a --reflink=auto "$repo/build/m8/yabasanshiro-pirry/tree/opt/muos/share/emulator/yabasanshiro-pirry" "$st/opt/muos/share/emulator/"
 cp -a --reflink=auto "$repo/build/m8/davstation/tree/opt/muos/share/emulator/davstation" "$st/opt/muos/share/emulator/"
+cp -a --reflink=auto "$repo/build/m8/davcast/tree/opt/muos/share/emulator/davcast" "$st/opt/muos/share/emulator/"
 c "$repo/build/m12/levelbar/tree/usr/lib/muos-levelbar.so" "$st/usr/lib/"
 if [ "$cmd" = check ]; then
     python3 - "$man" "$st" <<'EOF'
@@ -77,7 +78,7 @@ sys.exit(1 if bad else 0)
 EOF
     exit
 fi
-for t in "lib/modules/$krel" opt/muos/share/emulator/ppsspp opt/muos/share/emulator/ppsspp-2021 opt/muos/share/emulator/davpsp opt/muos/share/emulator/yabasanshiro-pirry opt/muos/share/emulator/davstation; do
+for t in "lib/modules/$krel" opt/muos/share/emulator/ppsspp opt/muos/share/emulator/ppsspp-2021 opt/muos/share/emulator/davpsp opt/muos/share/emulator/yabasanshiro-pirry opt/muos/share/emulator/davstation opt/muos/share/emulator/davcast; do
     python3 "$fi" pin-tree "$man" "$st" "$t"
 done
 python3 "$fi" pin-tree "$man" "$st" usr/share/licenses/libmali-g29p1

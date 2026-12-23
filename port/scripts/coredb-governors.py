@@ -28,7 +28,7 @@ import sys
 
 # external cores the image ships, per system (others in that system dropped)
 EXTERNAL = {"Nintendo N64": {"ext-mupen64plus-rice", "ext-mupen64plus-gliden64"},
-            "Sega Dreamcast": {"ext-flycast"}, "Sony PlayStation Portable": {"ext-ppsspp", "ext-ppsspp-2021", "ext-davpsp"},
+            "Sega Dreamcast": {"ext-flycast", "ext-davcast"}, "Sony PlayStation Portable": {"ext-ppsspp", "ext-ppsspp-2021", "ext-davpsp"},
             "Nintendo DS": {"ext-drastic"}, "Sega Saturn": {"ext-yabasanshiro", "ext-yabasanshiro-pirry"},
             "Sony PlayStation": {"ext-davstation"}}
 # M8 (decision 23): external emulators upstream's coredb has no entry for
@@ -44,7 +44,10 @@ ADD = {"Nintendo DS": {"drastic": {"name": "DraStic (Advanced)", "core": "ext-dr
                                            "launcher": "davstation.sh", "control": "modern"}},
        # M8 thermal block T9: dArkOSen's standalone Flycast (build-flycast-sa.sh)
        "Sega Dreamcast": {"flycast-sa": {"name": "Flycast - Standalone (dArkOSen)", "core": "ext-flycast",
-                                         "launcher": "flycast.sh", "control": "modern"}},
+                                         "launcher": "flycast.sh", "control": "modern"},
+                          # P3 (decision 82): DavOS's Flycast fork (build-davcast.sh)
+                          "davcast": {"name": "DavCast (DavOS)", "core": "ext-davcast",
+                                      "launcher": "flycast.sh", "control": "modern"}},
        "Sega Saturn": {"yabasanshiro-sa": {"name": "YabaSanshiro - Standalone (dArkOSen)", "core": "ext-yabasanshiro",
                                         "launcher": "yabasanshiro.sh", "control": "modern"},
                        # P3 (decision 53): the RK3326-optimized fork (build-yabasanshiro-pirry.sh)

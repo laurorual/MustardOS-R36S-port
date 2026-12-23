@@ -16,7 +16,8 @@ ppsspp)
 drastic) rm -f "$p/drastic/config/drastic.cfg" "$p/drastic/resources/settings.json" ;;
 # keymapv2.json is generated from input.cfg on the first start
 yabasanshiro) rm -f "$p"/yabasanshiro*/input.cfg "$p"/yabasanshiro*/keymapv2.json "$p/yabasanshiro-pirry/default.config" ;;
-flycast) rm -rf "$p/flycast/config/flycast/emu.cfg" "$p/flycast/config/flycast/mappings" ;;
+# config-dav: DavCast (muos-flycast --dav)
+flycast) rm -rf "$p"/flycast/config*/flycast/emu.cfg "$p"/flycast/config*/flycast/mappings ;;
 # the launcher forces its own options into a new file on the next start
 mupen64plus) rm -f "$p/mupen64plus/mupen64plus.cfg" ;;
 davstation) rm -f "$p/davstation/settings.ini" ;;

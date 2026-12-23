@@ -36,6 +36,15 @@
         "dist/firmware/test128-m21m.manifest",
         "build/m3a/test128-m21m.p2.img"
       ]
+    },
+    "test128-m21n": {
+      "reason": "P3: DavCast (DC option), Flycast v2.7 L2/R2 and auto-state fixes; T3 round 26",
+      "files": [
+        "dist/firmware/test128-m21n.img.zst",
+        "dist/firmware/test128-m21n.img.zst.sha256",
+        "dist/firmware/test128-m21n.manifest",
+        "build/m3a/test128-m21n.p2.img"
+      ]
     }
   },
   "keep": {

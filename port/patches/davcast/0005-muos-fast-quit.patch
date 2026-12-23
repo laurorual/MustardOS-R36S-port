@@ -1,0 +1,119 @@
+diff --git a/core/archive/rzip.cpp b/core/archive/rzip.cpp
+index d270bba..f6656f3 100644
+--- a/core/archive/rzip.cpp
++++ b/core/archive/rzip.cpp
+@@ -17,6 +17,10 @@
+     along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+ */
+ #include "rzip.h"
++#include <algorithm>
++#include <array>
++#include <thread>
++#include <vector>
+ #include <zlib.h>
+ 
+ #include <cstring>
+@@ -147,30 +151,55 @@ size_t RZipFile::Write(const void *data, size_t length)
+ 	size += length;
+ 	const u8 *p = (const u8 *)data;
+ 	// compression output buffer must be 0.1% larger + 12 bytes
+-	uLongf maxZippedSize = maxChunkSize + maxChunkSize / 1000 + 12;
+-	u8 *zipped = new u8[maxZippedSize];
++	const uLongf maxZippedSize = maxChunkSize + maxChunkSize / 1000 + 12;
++	// muOS port: a 27 MB state took ~2 s here on the RK3326, on every quit
++	// (auto save state): the chunks are independent, so four at a time on the
++	// four cores, at the fastest level
++	struct Chunk
++	{
++		std::vector<u8> zipped;
++		uLongf zippedSize = 0;
++		uLongf size = 0;
++		int rc = Z_OK;
++	};
++	std::array<Chunk, 4> chunks;
+ 	size_t rv = 0;
+ 	while (rv < length)
+ 	{
+-		uLongf zippedSize = maxZippedSize;
+-		uLongf uncompressedSize = std::min(maxChunkSize, (u32)(length - rv));
+-		u32 rc = compress(zipped, &zippedSize, p, uncompressedSize);
+-		if (rc != Z_OK)
++		std::vector<std::thread> threads;
++		size_t count = 0;
++		for (size_t offset = rv; count < chunks.size() && offset < length; count++)
+ 		{
+-			WARN_LOG(SAVESTATE, "Compression error: %d", rc);
+-			break;
++			Chunk& chunk = chunks[count];
++			chunk.zipped.resize(maxZippedSize);
++			chunk.zippedSize = maxZippedSize;
++			chunk.size = std::min<size_t>(maxChunkSize, length - offset);
++			auto work = [&chunk, src = p + offset]() {
++				chunk.rc = compress2(chunk.zipped.data(), &chunk.zippedSize, src, chunk.size, 1);
++			};
++			offset += chunk.size;
++			if (count + 1 < chunks.size() && offset < length)
++				threads.emplace_back(work);
++			else
++				work();
+ 		}
+-		u32 sz = (u32)zippedSize;
+-		if (file->write(&sz, sizeof(sz), 1) != 1
+-			|| file->write(zipped, zippedSize, 1) != 1)
++		for (auto& thread : threads)
++			thread.join();
++		for (size_t i = 0; i < count; i++)
+ 		{
+-			rv = 0;
+-			break;
++			const Chunk& chunk = chunks[i];
++			if (chunk.rc != Z_OK)
++			{
++				WARN_LOG(SAVESTATE, "Compression error: %d", chunk.rc);
++				return rv;
++			}
++			u32 sz = (u32)chunk.zippedSize;
++			if (file->write(&sz, sizeof(sz), 1) != 1
++				|| file->write(chunk.zipped.data(), chunk.zippedSize, 1) != 1)
++				return 0;
++			rv += chunk.size;
+ 		}
+-		p += uncompressedSize;
+-		rv += uncompressedSize;
+ 	}
+-	delete [] zipped;
+-	
++
+ 	return rv;
+ }
+diff --git a/core/linux-dist/main.cpp b/core/linux-dist/main.cpp
+index cace4bc..5c55334 100644
+--- a/core/linux-dist/main.cpp
++++ b/core/linux-dist/main.cpp
+@@ -277,6 +277,12 @@ int main(int argc, char* argv[])
+ 		ERROR_LOG(BOOT, "mainui_loop unknown exception");
+ 	}
+ 
++#ifndef DAVCAST_PGO_GEN
++	// muOS port: state, VMU and settings are on disk; the kernel frees the
++	// rest faster than the teardown does
++	fflush(nullptr);
++	_exit(0);
++#endif
+ 	flycast_term();
+ 	os_UninstallFaultHandler();
+ 
+diff --git a/core/ui/gui.cpp b/core/ui/gui.cpp
+index da5f926..c941f69 100644
+--- a/core/ui/gui.cpp
++++ b/core/ui/gui.cpp
+@@ -510,7 +510,8 @@ static void savestate()
+ {
+ 	// TODO save state async: png compression, savestate file compression/write
+ 	std::vector<u8> pngData;
+-	getScreenshot(pngData, 640);
++	// muOS port: a 640 pixel wide PNG takes about a second on the RK3326
++	getScreenshot(pngData, 320);
+ 	dc_savestate(config::SavestateSlot, pngData.empty() ? nullptr : &pngData[0], pngData.size());
+ 	ImguiStateTexture savestatePic;
+ 	savestatePic.invalidate();

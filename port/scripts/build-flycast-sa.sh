@@ -34,12 +34,17 @@ build)
     [ "$(sha256sum "$tarball" | cut -d' ' -f1)" = "$want" ] || { echo 'flycast2 tarball SHA256 mismatch' >&2; exit 1; }
     stage=$area/stage; rm -rf "$stage" "$tree"; mkdir -p "$stage"
     tar -C "$stage" -xf "$tarball"
-    cp "$patch003" "$stage/"
+    # DavCast is the same Flycast commit: its fast quit (v2.7 needed over 3 s
+    # to write the auto state and got SIGKILL, m21n T2: a cut state) and its
+    # digital trigger fix (L2/R2)
+    cp "$patch003" "$repo"/port/patches/davcast/000[56]-*.patch "$stage/"
     code='set -eu
 sdk=/work/graphics-config/output/host
 export PATH=$sdk/bin:$PATH CCACHE_DISABLE=1
 cd /stage/src
 patch -s -Np1 < /stage/flycastsa-patch-003-fix-sdl-controller.patch
+patch -s -Np1 < /stage/0005-muos-fast-quit.patch
+patch -s -Np1 < /stage/0006-muos-digital-triggers.patch
 sed -i "s/\-O[23]/-Ofast/" CMakeLists.txt
 if [ -n "$XCXX" ]; then # diagnostics: why the Vulkan swap chain is recreated
     v=core/rend/vulkan/vulkan_context.cpp

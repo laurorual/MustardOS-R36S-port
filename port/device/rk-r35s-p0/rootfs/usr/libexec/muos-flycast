@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
-# muos-flycast ROM: standalone Flycast v2.7 (DC; M8 thermal block T9,
+# muos-flycast [--dav] [--fresh] ROM: standalone Flycast v2.7 (DC; M8 thermal block T9,
 # heavy systems = performance first), as dArkOSen runs it since 2026-11
 # (dreamcast.sh standalone-Flycast, /opt/flycastsa): built by
 # build-flycast-sa.sh, run by muos-frontend for the DC "ext-flycast"
@@ -9,14 +9,42 @@
 # exit and auto load on start (Fn+Start = SIGTERM = a normal quit).
 # Data p3 MUOS/port/flycast: XDG config (emu.cfg, mappings) and data
 # (the BIOS from MUOS/bios/dc, VMU and save states).
+# --dav (P3, decision 82): DavCast, DavOS's Flycast fork (build-davcast.sh,
+# "ext-davcast"): the same VMU and save states, its own settings
+# (config-dav): sound through ALSA (its writer thread with time stretch
+# lives there), Vulkan on the 5.10 kernel (+11 % over GLES in Crazy Taxi),
+# the SH4 at 150 MHz (+8 %; its menu: Settings, Advanced), fast disc loads.
+# --fresh: the menu's fresh start, without loading the auto save state.
 # Sleep: muos-suspend stops and continues the process.
 set -u
-emu=/opt/muos/share/emulator/flycast
 w=/userdata/MUOS/port/flycast
+name=flycast conf=$w/config load=
+while :; do
+    case "${1:-}" in
+    --dav) name=davcast conf=$w/config-dav; shift ;;
+    --fresh) load="config:Dreamcast.AutoLoadState=no"; shift ;;
+    *) break ;;
+    esac
+done
+emu=/opt/muos/share/emulator/$name
 rom=${1:?rom}
 say() { echo "muos-flycast: $*"; }
-mkdir -p "$w/config/flycast" "$w/data/flycast" || exit 1
-[ -s "$w/config/flycast/emu.cfg" ] || cp /usr/share/muos-r35s/flycast/emu.cfg "$w/config/flycast/emu.cfg"
+cfg=$conf/flycast/emu.cfg
+mkdir -p "$conf/flycast" "$w/data/flycast" || exit 1
+if [ "$name" = davcast ]; then
+    rend=0; [ "$(cat /run/muos/kernel-stack 2>/dev/null)" != k510 ] || rend=4
+    [ -s "$cfg" ] || sed "s/^backend = .*/backend = alsa/; s/^pvr.rend = .*/pvr.rend = $rend/; s/^FastGDRomLoad = .*/FastGDRomLoad = yes/; s/^Sh4Clock = .*/Sh4Clock = 150/" \
+        /usr/share/muos-r35s/flycast/emu.cfg > "$cfg"
+    # a renderer the user picked stays, except Vulkan where there is none
+    [ $rend = 4 ] || sed -i 's/^pvr.rend = 4$/pvr.rend = 0/' "$cfg"
+    # T2 (t2-davcast-ab.sh): speed on stderr ("davcfps speed=100% ...") and
+    # test settings, only with a test-pushed /run file
+    if [ -e /run/muos/perf-capture ]; then
+        export MUOS_DAVCAST_FPSLOG=1
+        load=$load${MUOS_DAVCAST_CONFIG:+${load:+,}$MUOS_DAVCAST_CONFIG}
+    fi
+fi
+[ -s "$cfg" ] || cp /usr/share/muos-r35s/flycast/emu.cfg "$cfg"
 for b in dc_boot.bin dc_flash.bin; do
     [ -e "$w/data/flycast/$b" ] || [ ! -f "/mnt/mmc/MUOS/bios/dc/$b" ] || cp "/mnt/mmc/MUOS/bios/dc/$b" "$w/data/flycast/"
 done
@@ -30,6 +58,6 @@ bar=/usr/lib/muos-levelbar.so; [ -f "$bar" ] || bar=
 pre=$bar
 # T2 hook (t2-swapstat.sh): frame timing, only with a test-pushed /run file
 [ -e /run/muos/perf-capture ] && [ -f /run/muos/swapstat.so ] && pre="${pre:+$pre:}/run/muos/swapstat.so"
-say "start rom=$rom"
+say "start $name rom=$rom"
 cd "$w" || exit 1
-HOME=$w XDG_CONFIG_HOME=$w/config XDG_DATA_HOME=$w/data LD_PRELOAD=$pre exec "$emu/flycast" "$rom"
+HOME=$w XDG_CONFIG_HOME=$conf XDG_DATA_HOME=$w/data LD_PRELOAD=$pre exec "$emu/$name" ${load:+-config "$load"} "$rom"

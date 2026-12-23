@@ -3,9 +3,9 @@
 # shellcheck disable=SC2016 # the device expands the device-side script
 # T2 (P3): run one game in a standalone emulator that logs its own speed
 # once a second while /run/muos/perf-capture exists (DavStation "davfps",
-# both YabaSanshiros "yabafps") and print the lines of a window.
+# both YabaSanshiros "yabafps", DavCast "davcfps") and print the lines of a window.
 #   t2-emu-bench.sh CORE SYSTEM DIR FILE PROCESS [STEP...]
-#     CORE     ext-davstation, ext-yabasanshiro[-pirry]
+#     CORE     ext-davstation, ext-yabasanshiro[-pirry], ext-davcast
 #     STEP     sN sleep N s; fN print the speed lines of the next N s;
 #              gNAME framebuffer to build/logs/emu-bench/NAME.png; hold:KEY
 #              keeps KEY down in the background ($HOLD s, default 15);
@@ -33,7 +33,9 @@ n=0 up=0; while [ $up -lt 5 ]; do
     [ $n -lt 60 ] || { echo "FAIL menu not up"; exit 1; }
     if [ -n "$(fe)" ] && [ ! -e /run/muos/content ]; then up=$((up + 1)); else up=0; fi; sleep 0.3; n=$((n + 1))
 done
-vol=$(cat /opt/muos/config/settings/general/volume); /opt/muos/script/device/audio.sh 10 >/dev/null 2>&1
+vol=$(cat /opt/muos/config/settings/general/volume)
+trap "rm -f /run/muos/perf-capture; /opt/muos/script/device/audio.sh $vol >/dev/null 2>&1" EXIT
+/opt/muos/script/device/audio.sh 10 >/dev/null 2>&1
 touch /run/muos/perf-capture; [ -z "$fresh" ] || touch /tmp/ra_no_load; l0=$(wc -l < $L)
 printf "%s\n" "${file%.*}" "$core" "$system" 0 0 "$core" /mnt/mmc/ROMS "/$dir" "$file" > /run/muos/content
 echo performance > /run/muos/governor; echo explore > /run/muos/action; kill -TERM $(fe)
@@ -41,7 +43,7 @@ i=0; until pid=$(pidof $proc); do sleep 0.3; i=$((i + 1)); [ $i -lt 50 ] || { ec
 for k in "$@"; do
     case $k in
         s[0-9]*) sleep ${k#s} ;;
-        f[0-9]*) a=$(wc -l < $L); sleep ${k#f}; tail -n +$((a + 1)) $L | grep -a "^\(dav\|yaba\)fps"
+        f[0-9]*) a=$(wc -l < $L); sleep ${k#f}; tail -n +$((a + 1)) $L | grep -a "^\(dav\|davc\|yaba\)fps"
             echo "-- $(($(cat /sys/class/thermal/thermal_zone0/temp) / 1000)) C, $(($(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq) / 1000)) MHz" ;;
         g*) /run/t2-fbgrab /run/muos/bench-${k#g}.ppm >/dev/null ;;
         hold:*) $P $k & ;;
@@ -52,7 +54,7 @@ done
 t0=$(cut -d" " -f1 /proc/uptime); $P fn+start; i=0
 while pidof $proc >/dev/null && [ $i -lt 80 ]; do sleep 0.1; i=$((i + 1)); done
 echo "quit $t0 -> $(cut -d" " -f1 /proc/uptime)"
-rm -f /run/muos/perf-capture; /opt/muos/script/device/audio.sh "$vol" >/dev/null 2>&1; sleep 1
+sleep 1
 tail -n +$((l0 + 1)) $L | grep -a "^muos-\|exit rc=" | cut -c1-160'
 for k in "$@"; do
     case $k in s[0-9]*|f[0-9]*|hold:*) continue ;; g*) ;; *) continue ;; esac

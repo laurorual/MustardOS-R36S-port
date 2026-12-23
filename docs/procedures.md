@@ -583,11 +583,17 @@ README). Standalone emulators (M8): `build-ppsspp-sa.sh`,
 in the script), then
 `firmware-inputs.py pin-tree`/`pin-file`. P3 (GCC 13 SDK, offline):
 `build-yabasanshiro-pirry.sh` and `build-davstation.sh fetch|deps|build`
-(`RESUME=1` goes on after a compile error), pinned by `stage-k510.sh pin`.
+(`RESUME=1` goes on after a compile error), pinned by `stage-k510.sh pin`;
+`build-davcast.sh fetch|build` (a new PGO profile: `generate`, play on the
+device with `GCOV_PREFIX` set, `pull`, `profile DIR`).
 A new emulator is tested without a new image: its tree on p3 linked into
 `/opt/muos/share/emulator` (a boot tmpfs), changed `/usr/libexec` scripts
 bind-mounted, then `S99muos-ui stop`/`start`; all gone at a reboot.
-Bench: `t2-emu-bench.sh` (emulators that log their own speed). Screenshots of a GL emulator
+Bench: `t2-emu-bench.sh` (emulators that log their own speed),
+`t2-davcast-ab.sh` (builds and settings on one state). Two traps: an SSH
+session is bound to CPU3 (`taskset -p f $$` first), and Fn+Start sends Start
+to the game, so the state it saves can be the game's pause screen: look at
+the grabbed picture. Screenshots of a GL emulator
 for T2 (M8): `t2-swapstat.sh arm`, launch, `t2-swapstat.sh grab FILE.png`
 (the next frame's default framebuffer; PPSSPP, DraStic, Mupen64Plus);
 `t2-psp-fps.sh` takes `T2_PSP_GRAB=1`. Ports, applications and the

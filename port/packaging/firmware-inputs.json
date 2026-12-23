@@ -17320,7 +17320,7 @@
    "path": "/opt/muos/share/emulator/flycast/flycast",
    "type": "file",
    "mode": "755",
-   "sha256": "c345d09ccfbbef169bef8007a3547ffab32ab78dc1a5b10221c5cdea8c348457",
+   "sha256": "ad47bbc10fe5a727fbf9d84f0f770c6c4d9580d5679571633cb241f76d5a28f3",
    "origin": "build/m8f/flycast-sa/tree/opt/muos/share/emulator/flycast/flycast"
   },
   {
@@ -22664,6 +22664,32 @@
    "mode": "644",
    "sha256": "d9641efdb7bf796a7e715be240b1148cb6d25dab23606b999df5dc63cf16e5bc",
    "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/sounds/achievements/unlock.wav"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davcast",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davcast/LICENSE",
+   "type": "file",
+   "mode": "644",
+   "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davcast/LICENSE"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davcast/davcast",
+   "type": "file",
+   "mode": "755",
+   "sha256": "57a2a315d486cea8f9134d31fbed38403e27ecd70861186b4726080c17236a37",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davcast/davcast"
+  },
+  {
+   "path": "opt/muos/share/emulator/flycast/flycast",
+   "type": "file",
+   "mode": "755",
+   "sha256": "655d48aa100358acdca26cce5fa88dac16dd236efce095f14a423fe4e2a6d90b",
+   "origin": "build/m8f/flycast-sa/tree/opt/muos/share/emulator/flycast/flycast"
   }
  ],
  "remove": [

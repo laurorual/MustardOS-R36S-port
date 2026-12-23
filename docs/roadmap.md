@@ -163,8 +163,8 @@ another RK3326 system shows better numbers.
 
 Done: DavPSP (PSP default, 2026-12-22), yabasanshiro-pirry (Saturn
 default, decision 53, 2026-12-23), DavStation (PS1 option, 2026-12-23).
-Next: DavCast (DC, a snapshot of November 2026 under
-github.com/pirrypirrypirry), after a look at what it adds over Flycast.
+DavCast (DC option, 2026-12-23: the public snapshot; its tuned v1.0.0 is
+in a private repository, ported when it is published).
 Decision 82: no new survey items for now; the emulators DavOS writes for
 the R36S are ported first when released, other survey items (DSperate,
 Flycast 2021, Naomi/Atomiswave, Amiberry, Hatari, VICE, ...) after that.

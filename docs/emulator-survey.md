@@ -43,7 +43,7 @@ also writes a new U-Boot at sector 16384 and drops the uInitrd):
 |---|---|---|---|
 | PSP | **DavPSP** (PPSSPP 1.20.4 fork: GE thread, ARM64 JIT, texture cache, SoundTouch) | public, GPL-2.0+: github.com/djparentx/DavPSP v1.0.0 | built (`build-ppsspp-sa.sh build dav`), launcher `muos-ppsspp --dav`, `ext-davpsp` |
 | PS1 | **DavStation** (replaces DuckStation standalone) | snapshot of 2026-11-20: github.com/pirrypirrypirry/DavStation, GPL-3.0 (djparentx's commits: batch threading, swap thread, framebuffer fetch, Vulkan swapchain) | built from source (`build-davstation.sh`, `ext-davstation`; bench below); the snapshot may be older than DavOS's binary; the "GPL-3.0 OR CC-BY-NC-ND" files are used under GPL-3.0 |
-| DC, Naomi, Atomiswave | **DavCast** standalone + a davcast libretro core (replace Flycast) | snapshot of 2026-11-21: github.com/pirrypirrypirry/Davcast, GPL-2.0: Flycast of August 2026; the listed djparentx commits only add CPU/GPU/speed counters | not built; no speed work seen in its history |
+| DC, Naomi, Atomiswave | **DavCast** standalone + a davcast libretro core (replace Flycast) | public: only the snapshot of 2026-11-21, github.com/pirrypirrypirry/Davcast, GPL-2.0 = Flycast `5aa091fd` (the port's v2.7) + counters. DavCast v1.0.0 with its speed work ("speed-fix", MMU and shadow fixes, PGO profile) is a **private** repository; its build recipe is public | built (`build-davcast.sh`), DC option `ext-davcast`; bench below |
 | Saturn | yabasanshiro-pirry (kept) | public | the port's default too (above) |
 
 **DavPSP bench (2026-12-22, R35S, 5.10 Vulkan, CPU 1296 / GPU 520 MHz,
@@ -54,6 +54,26 @@ DavPSP **27–28/30 (88–93 %)**, 27.8–28.0 flips/s, 85–86 °C; PPSSPP 1.20
 default; its own state of the same fight, `gow-2021.ppst`, loaded by
 key): 16–23/30 (53–74 %) by its counter (its flip count, 40/s, is not
 usable). DavPSP is the fastest PSP emulator the port has measured.
+
+**DavCast bench (2026-12-23, R35S, 5.10):** the public snapshot built with
+djparentx's recipe (`-Ofast`, ALSA from a writer thread with time stretch)
+plus our own PGO profile, recorded on the R35S. Crazy Taxi arcade race,
+fixed state, accelerating, CPU held at 1008 MHz (`t2-davcast-ab.sh`),
+emulated speed: no PGO 52–53 %, **PGO 54.8 %**; PGO on GLES 49.2 %
+(Vulkan +11 %); PGO with the SH4 at 150 MHz **59.4 %** (120 MHz the same;
+frame skip 2 and no modifier volumes: no gain). The SH4 thread is at 99 %:
+the limit is the JIT, not the GPU. At 1296 MHz with the shipped settings
+(150 MHz, Vulkan): race 58–71 %, Power Stone 2 intro 88–97 %, Sonic
+Adventure intro film ~45 % (without PGO). Crazy Taxi's attract demo: DavCast
+~63 % against **~78 % for the libretro Flycast 2022**, which stays the
+default. The port's patches (`port/patches/davcast` 0003–0006): speed log; a
+stalled PipeWire sink no longer freezes the game; the state is written on
+four cores and the quit skips the teardown (3.8 → 2.3 s); **digital L2/R2
+work** (upstream maps them as an axis that a button never moves: no
+accelerator in Crazy Taxi; the port's Flycast v2.7 had it too, fixed with
+the same patch). The quit patch is in Flycast v2.7 as well: it needed over
+3 s to write its state, got SIGKILL and left a cut state (3.8 of 10 MB);
+now 3.3 s with the fade, the wait is 10 s, the state reloads.
 
 **DavStation bench (2026-12-23, R35S, 5.10, CPU 1296 / GPU 520 MHz):**
 CTR arcade race, 8 karts, fixed start state, accelerating, 14 s windows of
