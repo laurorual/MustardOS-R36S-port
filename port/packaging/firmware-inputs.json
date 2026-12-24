@@ -17369,8 +17369,8 @@
    "path": "/usr/lib/muos-levelbar.so",
    "type": "file",
    "mode": "755",
-   "sha256": "84f6194e16ea34007427dea3fb2e493b347e6a1c9c0ea4fc480b597ac86191a5",
-   "origin": "build/m19/stage/usr/lib/muos-levelbar.so"
+   "sha256": "99fb50315c458323a3c6cb785c4740f8b50808f23d6fecc4862581ddc40e68f7",
+   "origin": "build/m12/levelbar/tree/usr/lib/muos-levelbar.so"
   },
   {
    "path": "/opt/muos/frontend/mucredits",
@@ -22749,7 +22749,7 @@
    "path": "/usr/lib32/muos-levelbar.so",
    "type": "file",
    "mode": "755",
-   "sha256": "a22dcdc1e775d9c5ab230bd5e3a0c9ca99f789bc19735a2699c8346ec132397c",
+   "sha256": "38a271b187531f009875b2fb78b87f2a1d397f6c5eeb04ec18ebfe44da4af465",
    "origin": "build/m12/levelbar/tree/usr/lib32/muos-levelbar.so"
   }
  ],

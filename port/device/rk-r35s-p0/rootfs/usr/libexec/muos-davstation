@@ -25,11 +25,18 @@ mkdir -p "$w" || exit 1
 [ -s "$w/settings.ini" ] || cp /usr/share/muos-r35s/davstation/settings.ini "$w/settings.ini"
 renderer=OpenGL
 [ "$(cat /run/muos/kernel-stack 2>/dev/null)" != k510 ] || renderer=Vulkan
-# a renderer the user picked in the menu stays, except Vulkan where there is none
+# a renderer the user picked in the menu stays, except Vulkan where there is
+# none: .vulkan-off notes that 4.4 took it away, and 5.10 gives it back
 cur=$(sed -n '/^\[GPU\]/,/^\[/s/^Renderer = //p' "$w/settings.ini" | head -n1)
-case "$cur:$renderer" in
-    :* | Vulkan:OpenGL) sed -i "/^\[GPU\]/,/^\[/{/^Renderer = /d}; s/^\[GPU\]\$/[GPU]\nRenderer = $renderer/" "$w/settings.ini" ;;
+off=$w/.vulkan-off set_renderer=
+case "$renderer:$cur" in
+    OpenGL: | OpenGL:Vulkan) set_renderer=OpenGL; : > "$off" ;;
+    Vulkan:) set_renderer=Vulkan ;;
+    Vulkan:OpenGL) [ ! -e "$off" ] || set_renderer=Vulkan ;;
 esac
+[ $renderer = OpenGL ] || rm -f "$off"
+[ -z "$set_renderer" ] ||
+    sed -i "/^\[GPU\]/,/^\[/{/^Renderer = /d}; s/^\[GPU\]\$/[GPU]\nRenderer = $set_renderer/" "$w/settings.ini"
 # the libretro core's memory card of this game: copied by the emulator when
 # its own (memcards/TITLE_1.mcd) is missing or has no save
 n=${rom##*/} MUOS_DAV_IMPORT_CARD=

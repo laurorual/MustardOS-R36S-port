@@ -33,10 +33,17 @@ cfg=$conf/flycast/emu.cfg
 mkdir -p "$conf/flycast" "$w/data/flycast" || exit 1
 if [ "$name" = davcast ]; then
     rend=0; [ "$(cat /run/muos/kernel-stack 2>/dev/null)" != k510 ] || rend=4
-    [ -s "$cfg" ] || sed "s/^backend = .*/backend = alsa/; s/^pvr.rend = .*/pvr.rend = $rend/; s/^FastGDRomLoad = .*/FastGDRomLoad = yes/; s/^Sh4Clock = .*/Sh4Clock = 150/" \
+    new=; [ -s "$cfg" ] || new=1
+    [ -z "$new" ] || sed "s/^backend = .*/backend = alsa/; s/^pvr.rend = .*/pvr.rend = $rend/; s/^FastGDRomLoad = .*/FastGDRomLoad = yes/; s/^Sh4Clock = .*/Sh4Clock = 150/" \
         /usr/share/muos-r35s/flycast/emu.cfg > "$cfg"
-    # a renderer the user picked stays, except Vulkan where there is none
-    [ $rend = 4 ] || sed -i 's/^pvr.rend = 4$/pvr.rend = 0/' "$cfg"
+    # a renderer the user picked stays, except Vulkan where there is none:
+    # .vulkan-off notes that 4.4 took it away, and 5.10 gives it back
+    off=$conf/.vulkan-off
+    if [ $rend = 4 ]; then
+        [ ! -e "$off" ] || { sed -i 's/^pvr.rend = 0$/pvr.rend = 4/' "$cfg"; rm -f "$off"; }
+    elif [ -n "$new" ] || grep -qx 'pvr.rend = 4' "$cfg"; then
+        sed -i 's/^pvr.rend = 4$/pvr.rend = 0/' "$cfg"; : > "$off"
+    fi
     # T2 (t2-davcast-ab.sh): speed on stderr ("davcfps speed=100% ...") and
     # test settings, only with a test-pushed /run file
     if [ -e /run/muos/perf-capture ]; then

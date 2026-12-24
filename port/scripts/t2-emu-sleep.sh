@@ -9,7 +9,7 @@
 #   t2-emu-sleep.sh CORE SYSTEM DIR FILE PROCESS [BOOT_SECONDS]
 #   e.g. t2-emu-sleep.sh ext-davcast "Sega Dreamcast" DC \
 #        "Crazy Taxi (USA) (En,Ja).cue" davcast 25
-# Pictures: build/logs/emu-bench/sleep-PROCESS-{bar,wake,again}.ppm
+# Pictures: build/logs/emu-bench/sleep-PROCESS-{bar,wakebar,wake,again}.ppm
 set -euo pipefail
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 dev=$repo/port/scripts/device.sh
@@ -38,7 +38,10 @@ pcm() { awk "/^hw_ptr/ {print \$3}" /proc/asound/card0/pcm0p/sub0/status; }
 touch /run/muos/perf-capture; echo 15 > /run/muos/suspend-test-wake; : > /run/muos/wifi-wake-in-game
 start; sleep $boot; echo "speed: $(speed)"
 $P volup; sleep 0.4; kill -STOP $pid; sleep 0.05; /run/t2-fbgrab /run/muos/sl-bar.ppm >/dev/null; kill -CONT $pid; $P voldown
-touch $S; b=$(grep -c "suspend to" $S); $P power; sleep 28
+touch $S; b=$(grep -c "suspend to" $S); w=$(grep -c " resumed" $S); $P power
+i=0; while [ "$(grep -c " resumed" $S)" -le "$w" ] && [ $i -lt 90 ]; do sleep 0.3; i=$((i + 1)); done
+# the bar must be back right after the wake (round 29)
+sleep 2; $P volup; sleep 0.4; kill -STOP $pid; sleep 0.05; /run/t2-fbgrab /run/muos/sl-wakebar.ppm >/dev/null; kill -CONT $pid; $P voldown; sleep 5
 [ "$(grep -c "suspend to" $S)" -gt "$b" ] && echo "slept: $(tail -n 1 $S)" || echo "FAIL no sleep"
 [ "$(pidof $proc)" = "$pid" ] || { echo "FAIL $proc gone after the sleep"; end 1; }
 echo "speed after wake: $(speed)"; h=$(pcm); sleep 1; echo "sound: $(($(pcm) - h)) frames/s"
@@ -50,4 +53,4 @@ D
 } | "$dev" run 'cat > /run/emu-sleep.sh; rm -f /run/emu-sleep.done; setsid sh /run/emu-sleep.sh > /run/emu-sleep.log 2>&1 < /dev/null &'
 n=0; until "$dev" run '[ -e /run/emu-sleep.done ]' 2>/dev/null; do sleep 5; n=$((n + 1)); [ $n -lt 40 ] || { echo 'FAIL no result'; break; }; done
 "$dev" run 'cat /run/emu-sleep.log'
-for k in bar wake again; do "$dev" run "cat /run/muos/sl-$k.ppm; rm -f /run/muos/sl-$k.ppm" > "$out/sleep-$5-$k.ppm" || :; done
+for k in bar wakebar wake again; do "$dev" run "gzip -1c /run/muos/sl-$k.ppm; rm -f /run/muos/sl-$k.ppm" | gunzip > "$out/sleep-$5-$k.ppm" || :; done

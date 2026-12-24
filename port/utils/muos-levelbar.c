@@ -296,10 +296,10 @@ static int layout(const int W, const int H, rect_t *r, uint32_t *c) {
 void *levelbar_real_dlsym __attribute__((visibility("hidden")));
 static void *(*real_dlsym)(void *, const char *);
 static void *sdl_lib, *egl_lib; // the handles the hooked functions came from
-static void (*real_gl_swap)(void *), (*real_present)(void *);
+static int (*real_gl_swap)(void *), (*real_present)(void *); // SDL2: void, SDL3: bool
 static unsigned (*real_egl_swap)(void *, void *);
-void SDL_GL_SwapWindow(void *window);
-void SDL_RenderPresent(void *renderer);
+int SDL_GL_SwapWindow(void *window);
+int SDL_RenderPresent(void *renderer);
 unsigned eglSwapBuffers(void *dpy, void *surface);
 
 static void load_dlsym(void) {
@@ -877,10 +877,11 @@ static void said(const char *hook) {
     }
 }
 
-void SDL_GL_SwapWindow(void *window) {
+int SDL_GL_SwapWindow(void *window) {
     static void (*drawable)(void *, int *, int *);
     if (!real_gl_swap) *(void **) &real_gl_swap = next_sym(NULL, "SDL_GL_SwapWindow");
     if (!drawable) *(void **) &drawable = next_sym(sdl_lib, "SDL_GL_GetDrawableSize");
+    if (!drawable) *(void **) &drawable = next_sym(sdl_lib, "SDL_GetWindowSizeInPixels"); // SDL3 (DavStation)
     said("SDL_GL_SwapWindow");
     poll_levels();
     if ((visible || grab_pending) && drawable) {
@@ -890,8 +891,9 @@ void SDL_GL_SwapWindow(void *window) {
         if (grab_pending) gl_grab(w, h);
     }
     in_sdl++;
-    if (real_gl_swap) real_gl_swap(window);
+    const int r = real_gl_swap ? real_gl_swap(window) : 0;
     in_sdl--;
+    return r;
 }
 
 #define EGL_HEIGHT 0x3056
@@ -1110,15 +1112,16 @@ static void sdl_grab(void *ren) {
     free(px);
 }
 
-void SDL_RenderPresent(void *renderer) {
+int SDL_RenderPresent(void *renderer) {
     if (!real_present) *(void **) &real_present = next_sym(NULL, "SDL_RenderPresent");
     said("SDL_RenderPresent");
     poll_levels();
     if (visible && !nodraw) sdl_draw(renderer);
     if (grab_pending) sdl_grab(renderer);
     in_sdl++;
-    if (real_present) real_present(renderer);
+    const int r = real_present ? real_present(renderer) : 0;
     in_sdl--;
+    return r;
 }
 
 #ifdef LEVELBAR_VULKAN

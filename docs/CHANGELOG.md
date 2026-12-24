@@ -20,6 +20,12 @@ from source, are now the defaults.
   selectable: X on the game → Content Options → Content Core. Games with an
   emulator you chose yourself keep it.
 - **PSP:** DavPSP 1.0.0 stays the default.
+- **Volume and brightness bar:** it now shows in DavStation on the 4.4 kernel
+  too, and right after a sleep in every game (before, only after some
+  seconds).
+- **After trying the 4.4 kernel**, DavCast and DavStation go back to the
+  faster Vulkan graphics on 5.10 by themselves (before, they stayed on
+  OpenGL).
 
 ## v1.3.2.1
 

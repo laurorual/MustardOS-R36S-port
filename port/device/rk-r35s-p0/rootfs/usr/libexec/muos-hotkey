@@ -7,7 +7,7 @@
 #   IDLE_DISPLAY / IDLE_ACTIVE -> dim / restore the backlight
 #   IDLE_SLEEP                -> muos-suspend when settings/power/idle_sleep > 0
 #   RETROWAIT_IGNORE / _MENU  -> run/net_start (START / SELECT while resume.sh waits)
-# Events are ignored while /run/muos/recent_wake exists (set by muos-suspend
+# Events are ignored while /run/muos/wake_guard exists (set by muos-suspend
 # until a few seconds after resume), so the waking press cannot re-sleep.
 run=/run/muos
 fifo=$run/hotkey
@@ -32,7 +32,7 @@ while :; do
     # shellcheck disable=SC3045 # busybox ash has read -t
     IFS= read -r -t 5 key <&3 || continue
     [ -n "$key" ] || continue
-    [ ! -e "$run/recent_wake" ] || { case $key in SLEEP_*) say "$key ignored (recent wake)" ;; esac; continue; }
+    [ ! -e "$run/wake_guard" ] || { case $key in SLEEP_*) say "$key ignored (recent wake)" ;; esac; continue; }
     case "$key" in
         SLEEP_SHORT|SLEEP_LONG) say "$key"; /usr/libexec/muos-suspend ;;
         IDLE_SLEEP) [ "$(cfg settings/power/idle_sleep 0)" -gt 0 ] && { say "$key"; /usr/libexec/muos-suspend; } ;;

@@ -15,6 +15,23 @@ sleep, sound, quit and resume OK in both; CTR starts without a BIOS file
 (OpenGL ES, one-shot trial boot) the same round trip passes: Crazy Taxi
 89-99 % before and 93-99 % after the sleep, CTR 100 %.
 
+**Round 29 on m21r, 2026-12-24 (the user): 7 items, all play; three
+findings.** The 4.4 trial boot had left both emulators on OpenGL, so the
+round ran without Vulkan. Fixed for m21s:
+- **Vulkan did not come back after 4.4.** The launchers change it to OpenGL
+  there and took that for the user's choice on 5.10. `.vulkan-off` in the
+  data folder now notes who changed it (T0: four sequences; T2: both back
+  on Vulkan, Crazy Taxi 95-99 %).
+- **No volume/brightness bar in DavStation on OpenGL** (so on 4.4 too, which
+  the T2 above had missed: its picture was lost). It uses SDL3, which has no
+  `SDL_GL_GetDrawableSize`; muos-levelbar now takes
+  `SDL_GetWindowSizeInPixels`. T2: both bars, OpenGL and Vulkan.
+- **No bar for ~6 s after a wake**, in any emulator: `recent_wake` was also
+  the guard against a second sleep. That is `wake_guard` now, and
+  `recent_wake` ends with muos-suspend. T2: bar 2 s after the wake.
+Not a fault: DavCast's menu is on Select (as in Flycast), not on Fn; the
+checklist was wrong.
+
 ## P3 — new standalone emulators (2026-12-22/23, m21l–m21p; for v1.3.2)
 
 DavPSP (round 25), then yabasanshiro-pirry, DavStation and DavCast (round

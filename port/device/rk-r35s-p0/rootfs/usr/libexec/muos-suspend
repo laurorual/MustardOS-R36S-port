@@ -41,10 +41,12 @@ test_wake=; [ "${1:-}" = --test-wake ] && test_wake=$2
 
 exec 9>"$run/suspend.lock"
 flock -n 9 || { say "ignored: another sleep holds the lock"; exit 0; }
-[ ! -e "$run/recent_wake" ] || { say "ignored: recent wake"; exit 0; }
+[ ! -e "$run/wake_guard" ] || { say "ignored: recent wake"; exit 0; }
+: > "$run/wake_guard"
+# recent_wake: no volume/brightness bar while this runs (muxretro,
+# muos-levelbar). However it ends, re-arm sleep a few seconds later.
 : > "$run/recent_wake"
-# However this run ends, re-arm sleep a few seconds later.
-trap '( sleep 6; rm -f "$run/recent_wake" ) 9>&- &' EXIT
+trap 'rm -f "$run/recent_wake"; ( sleep 6; rm -f "$run/wake_guard" ) 9>&- &' EXIT
 
 # M8 (M8 T3 5): the press must read as instant. Before anything slow (the
 # process scans, muxretro's auto-save of ~1.3 s, the Wi-Fi stop): screen

@@ -195,23 +195,16 @@ None open.
 
 ## T3 queue
 
-**Round 29 (m21r, on test128; Dreamcast and PlayStation):**
-1. Explorar → DC → Crazy Taxi, a race: faster than before, clean sound.
-2. Explorar → DC → Sonic Adventure 2 or Marvel vs. Capcom 2: plays, the
-   buttons act by position (bottom = A).
-3. In either: Fn opens DavCast's menu, the volume keys show the bar,
-   Fn+Start quits; opened again it goes on from the same point.
-4. Explorar → PSX → R4 and Tekken 3, a race and a fight: full speed, clean
-   sound, controls right.
-5. Before saving in R4 on DavStation: X on R4 → Opções do conteúdo → Núcleo
-   do conteúdo → PCSX ReARMed; it plays with muOS's own menu; save in the
-   game, Fn+Start. Back to DavStation (DavOS) the same way: the save is in
-   the game's load screen.
-6. In a PS1 game: Fn opens DavStation's menu, the volume bar, Fn+Start
-   quits, opened again it goes on from the same point.
-7. Sleep (power button, about 1 min) in a Dreamcast and in a PS1 game:
-   picture, sound and buttons back.
-Clean result: m21r becomes recovery, m21o is retired, v1.3.3 is prepared.
+**Round 29 (m21r):** done 2026-12-24, 7 items play; three findings fixed in
+m21s (milestones "Dav v1.0.0"). It ran on OpenGL by accident, so:
+
+**Round 30 (m21s, 5.10 with Vulkan):**
+1. Explorar → DC → Crazy Taxi, a race: at least as fast as in round 29,
+   clean sound; the volume and Fn+volume (brightness) bars show.
+2. Explorar → PSX → Tekken 3, a fight: full speed, clean sound; both bars.
+3. In one of them, sleep about 1 min; press volume right after the wake: the
+   bar shows at once.
+Clean result: m21s becomes recovery, m21o is retired, v1.3.3 is prepared.
 
 **v1.3.2.1 (hotfix, user request 2026-12-23) is published** (2026-12-24, by
 the user; 9 assets checked against the local files, which are deleted). Updates up to
