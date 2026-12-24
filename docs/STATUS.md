@@ -202,7 +202,7 @@ lost 3072 MB; repaired over SSH (user OK), all files intact.
 - `muos-update`: deletes it at the next start, asks for 1.8 / 1.3 GB
   (public cards), removes what failed updates left (T1 stubs).
 - `muos-reclaim-space` (S89, once per exFAT card; FAT32: the 1 GiB
-  `FSCKnnnn.REC`): T2 `t2-reclaim-space.sh` pending on test128.
+  `FSCKnnnn.REC`): T2 OK on test128 (simulated cards).
 - `port/packaging/free-update-space.sh` (release asset, for v1.2.0 to
   v1.3.2, through `MUOS/init`): **T2 on original32 (v1.3.1.1, exFAT) OK**: a
   recreated 100 MB loss came back, files identical. First try hit "busy"
@@ -222,9 +222,8 @@ lost 3072 MB; repaired over SSH (user OK), all files intact.
   running, one sleep/wake in a game, Wi-Fi back. Backup: `build/original32-20261223` (delete
   once the user confirms).
 
-**Field update:** original32 (slot 1, public card) updates
-itself: Applications → Task Toolkit → Check for Online Update (rounds 22
-and 24's deferred item), then a game, sleep/wake and Wi-Fi.
+**Next:** arqPSX and the open PS1 default decision; P3 to-do items in the
+roadmap (Pocket Native, PokeDaisy).
 
 **Round 28 (m21p):** 2/2 OK 2026-12-23: DraStic's left stick as the d-pad,
 DSperate's controls right after a sleep. m21p promoted.
