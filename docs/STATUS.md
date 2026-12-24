@@ -219,8 +219,7 @@ lost 3072 MB; repaired over SSH (user OK), all files intact.
   v1.3.2.1 through Install Firmware Update, public p2): free space 5289 MB
   before and after (no loss), rootfs.img gone at the next start, all 95
   save/state files identical, no failed service, NES 60 fps with sound
-  running, one sleep/wake in a game, Wi-Fi back. Backup: `build/original32-20261223` (delete
-  once the user confirms).
+  running, one sleep/wake in a game, Wi-Fi back.
 
 **Next:** arqPSX and the open PS1 default decision; P3 to-do items in the
 roadmap (Pocket Native, PokeDaisy).
