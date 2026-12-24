@@ -30,6 +30,13 @@ cur=$(sed -n '/^\[GPU\]/,/^\[/s/^Renderer = //p' "$w/settings.ini" | head -n1)
 case "$cur:$renderer" in
     :* | Vulkan:OpenGL) sed -i "/^\[GPU\]/,/^\[/{/^Renderer = /d}; s/^\[GPU\]\$/[GPU]\nRenderer = $renderer/" "$w/settings.ini" ;;
 esac
+# the libretro core's memory card of this game: copied by the emulator when
+# its own (memcards/TITLE_1.mcd) is missing or has no save
+n=${rom##*/} MUOS_DAV_IMPORT_CARD=
+for f in /run/muos/storage/pickles/sram/pcsx_rearmed/*/"${n%.*}.srm" /run/muos/storage/pickles/sram/pcsx_rearmed/"${n%.*}.srm"; do
+    [ -f "$f" ] && { MUOS_DAV_IMPORT_CARD=$f; break; }
+done
+export MUOS_DAV_IMPORT_CARD
 map=/userdata/MUOS/port/gamecontrollerdb/retro.txt
 [ -s "$map" ] || map=/opt/muos/share/info/gamecontrollerdb/retro.txt
 . /usr/share/muos-r35s/sdl-env.sh

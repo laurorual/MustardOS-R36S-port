@@ -56,7 +56,10 @@ repositories github.com/djparentx/{Davcast,DavStation,DavPSP} are public.
    v2.7; A/B against the snapshot and Flycast 2022.
 3. DavStation v1.0.0 (`269e2b65`) over the snapshot, with OpenBIOS built from
    source (`build-openbios.sh`): it runs without a BIOS file; A/B in CTR.
-4. Licences, source bundle, texts, image m21r, trial-root T2, write-p2.
+4. Defaults (decision 100): DC → DavCast, PSX → DavStation (S91 migrations
+   `p3-davcast`, `p3-davstation`; per-game choices stay). The libretro
+   cores' memory cards are copied when the new emulator has none in use.
+5. Licences, source bundle, texts, image m21r, trial-root T2, write-p2.
 Tests: T1 ELF deps; T2 A/B, resume, sleep, volume bar, quit, old states and
 settings. T3: one short round (Dreamcast, PS1 with and without a BIOS).
 
@@ -175,30 +178,12 @@ publish scripts of v1.3.1.1 (templates) and v1.3.2 (Portuguese notes in
   Not a v1.2.1 regression; next: real BIOS on the test card, the core's
   `gpu_thread_rendering` mode, audio queue under a shader.
 
-## djparentx watch
-
-Last check **2026-12-22** (AGENTS.md rule, weekly): DavPSP v1.0.0 public
-(ported); DavOS-5.10 kernel unchanged since `fec2d9b`. Corrected
-2026-12-23: DavStation (PS1, GPL-3.0) and Davcast (DC, GPL-2.0) have public
-snapshots of 2026-11-20/21 under **github.com/pirrypirrypirry**, with
-djparentx's commits (none under djparentx): check that account too. No N64
-emulator in either (emulator-survey, "N64"). The public Davcast is the
-untuned snapshot (`b4e87573`: upstream Flycast v2.7 plus counters); the
-tuned v1.0.0 (speed fix, PGO) is in a private repository: look for it at
-every check.
-Also seen 2026-12-23: `DavOS_R36` is dArkOSen 11112026 files with
-precompiled emulators (created and last pushed 2026-11-14), no emulator
-source; `DavMP3` (new, 2026-12-22); `dArkOSen-updates` folder 12202026.
-
 ## Decisions for the user
 
-- **PS1 default: DavStation or pcsx_rearmed?** DavStation holds 100 % in
-  CTR where pcsx_rearmed misses 7–12 % of the vsyncs; its saves and states
-  are separate (memory cards per game in `MUOS/port/davstation/memcards`).
-  Recommendation: keep pcsx_rearmed for v1.3.2, DavStation as the option,
-  and switch after the user has played a few games on it.
-- Answered recently: 94 (djparentx is not asked for sources; Flycast 2022
-  stays the DC default), 85 (PSP: manual states only, quick quit), 86 (p2
+None open.
+
+- Answered recently: 100 (DavCast and DavStation become the defaults), 101 (no
+  weekly watch, no arqPSX), 85 (PSP: manual states only, quick quit), 86 (p2
   space: cores and emulators packed), 82 (P3: keep the current emulators; DavOS's R36S
   emulators first when released), 83 (menu governor: the menu alone on
   interactive, done in m19c), 84 (libmali stays; Mesa 25.x not tested),
@@ -234,8 +219,8 @@ lost 3072 MB; repaired over SSH (user OK), all files intact.
   save/state files identical, no failed service, NES 60 fps with sound
   running, one sleep/wake in a game, Wi-Fi back.
 
-**Next after "Dav v1.0.0" (above):** arqPSX and the open PS1 default
-decision; P3 to-do in the roadmap (Pocket Native).
+**Next after "Dav v1.0.0" (above):** the P3 to-do in the roadmap (Pocket
+Native).
 
 **Round 28 (m21p):** 2/2 OK 2026-12-23: DraStic's left stick as the d-pad,
 DSperate's controls right after a sleep. m21p promoted.

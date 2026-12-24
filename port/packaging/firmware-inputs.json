@@ -21994,7 +21994,7 @@
    "path": "/opt/muos/share/emulator/davstation/davstation",
    "type": "file",
    "mode": "755",
-   "sha256": "51d1a3d83914855950a1aa534ffc3e54c35cde83f2605eadb9967d7e2823c430",
+   "sha256": "8e8efc27169b24a1befd6a43e400cbda476e4c85ddf612f1b459ffec72a2650c",
    "origin": "build/m19/stage/opt/muos/share/emulator/davstation/davstation"
   },
   {

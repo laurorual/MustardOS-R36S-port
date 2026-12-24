@@ -22,7 +22,7 @@ MD|picodrive_libretro.so|Sega Mega Drive - Genesis|mu-picodrive|schedutil
 SMS|picodrive_libretro.so|Sega Master System|mu-picodrive|schedutil
 GG|picodrive_libretro.so|Sega Game Gear|mu-picodrive|schedutil
 32X|picodrive_libretro.so|Sega 32X|mu-picodrive|performance
-PSX|pcsx_rearmed_libretro.so|Sony PlayStation|mu-pcsx rearmed|performance
+PSX|ext-davstation|Sony PlayStation|ext-davstation|performance
 ATARI2600|stella2014_libretro.so|Atari 2600|mu-stella 2014|schedutil
 ATARI7800|prosystem_libretro.so|Atari 7800|mu-prosystem|schedutil
 LYNX|handy_libretro.so|Atari Lynx|mu-handy|schedutil
@@ -50,7 +50,7 @@ ARCADE|fbneo_libretro.so|Arcade|mu-finalburn neo|performance
 # rendering, i.e. full game speed with dropped frames instead of slow
 # motion; core 6.5 ms per frame vs 11.6 ms on v2.7). DC and Saturn need
 # their BIOS (MUOS/bios).
-DC|flycast2022_libretro.so|Sega Dreamcast|mu-flycast 2022|performance
+DC|ext-davcast|Sega Dreamcast|ext-davcast|performance
 PSP|ext-davpsp|Sony PlayStation Portable|ext-davpsp|performance
 NDS|ext-drastic|Nintendo DS|ext-drastic|performance
 # M8 item 17: Saturn defaults to dArkOSen's standalone YabaSanshiro

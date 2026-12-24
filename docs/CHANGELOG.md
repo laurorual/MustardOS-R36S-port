@@ -3,6 +3,24 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
+## v1.3.3 (in preparation)
+
+djparentx's emulators for the RK3326 in their official 1.0.0 versions, built
+from source, are now the defaults.
+
+- **Dreamcast: DavCast 1.0.0** is the new default and much faster: Crazy
+  Taxi runs at about 96 % of full speed, before at 74–82 %.
+- **PlayStation: DavStation 1.0.0** is the new default: heavy games such as
+  Tekken 3 and Crash Team Racing run at (or very near) full speed. It works
+  without a BIOS file too (OpenBIOS); a real one is still used first.
+- **Your saves carry over:** the memory card of the previous emulator is
+  copied the first time you open a game. Save states don't carry over: before
+  updating, save inside the game.
+- **Prefer the previous ones?** Flycast 2022 and pcsx_rearmed stay
+  selectable: X on the game → Content Options → Content Core. Games with an
+  emulator you chose yourself keep it.
+- **PSP:** DavPSP 1.0.0 stays the default.
+
 ## v1.3.2.1
 
 Hotfix: updates no longer lose space on the card.

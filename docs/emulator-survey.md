@@ -42,8 +42,8 @@ also writes a new U-Boot at sector 16384 and drops the uInitrd):
 | System | DavOS default | Source | Port state |
 |---|---|---|---|
 | PSP | **DavPSP** (PPSSPP 1.20.4 fork: GE thread, ARM64 JIT, texture cache, SoundTouch) | public, GPL-2.0+: github.com/djparentx/DavPSP v1.0.0 | built (`build-ppsspp-sa.sh build dav`), launcher `muos-ppsspp --dav`, `ext-davpsp` |
-| PS1 | **DavStation** (replaces DuckStation standalone) | snapshot of 2026-11-20: github.com/pirrypirrypirry/DavStation, GPL-3.0 (djparentx's commits: batch threading, swap thread, framebuffer fetch, Vulkan swapchain) | built from source (`build-davstation.sh`, `ext-davstation`; bench below); the snapshot may be older than DavOS's binary; the "GPL-3.0 OR CC-BY-NC-ND" files are used under GPL-3.0 |
-| DC, Naomi, Atomiswave | **DavCast** standalone + a davcast libretro core (replace Flycast) | public: only the snapshot of 2026-11-21, github.com/pirrypirrypirry/Davcast, GPL-2.0 = Flycast `5aa091fd` (the port's v2.7) + counters. DavCast v1.0.0 with its speed work ("speed-fix", MMU and shadow fixes, PGO profile) is a **private** repository; its build recipe is public | built (`build-davcast.sh`), DC option `ext-davcast`; bench below |
+| PS1 | **DavStation** (replaces DuckStation standalone) | public, GPL-3.0: github.com/djparentx/DavStation v1.0.0 | the default since m21r (`build-davstation.sh`, `ext-davstation`; bench below), with OpenBIOS (`build-openbios.sh`); the "GPL-3.0 OR CC-BY-NC-ND" files are used under GPL-3.0 |
+| DC, Naomi, Atomiswave | **DavCast** standalone + a davcast libretro core (replace Flycast) | public, GPL-2.0: github.com/djparentx/Davcast v1.0.0 (Flycast v2.7 fork) | the DC default since m21r (`build-davcast.sh`, `ext-davcast`), own PGO profile (theirs is for GCC 14); bench below |
 | Saturn | yabasanshiro-pirry (kept) | public | the port's default too (above) |
 
 **DavPSP bench (2026-12-22, R35S, 5.10 Vulkan, CPU 1296 / GPU 520 MHz,
@@ -55,7 +55,26 @@ default; its own state of the same fight, `gow-2021.ppst`, loaded by
 key): 16–23/30 (53–74 %) by its counter (its flip count, 40/s, is not
 usable). DavPSP is the fastest PSP emulator the port has measured.
 
-**DavCast bench (2026-12-23, R35S, 5.10):** the public snapshot built with
+**v1.0.0 bench (2026-12-24, R35S, 5.10 Vulkan, CPU 1296 MHz; scenes looked
+at):** emulated speed.
+
+| Scene | v1.0.0 | snapshot (v1.3.2) | libretro default until m21q |
+|---|---|---|---|
+| Crazy Taxi race (fixed state) | **96 %** (min 89) | 68 % (min 62) | – |
+| the same at 1008 MHz | **90 %** (no PGO: 73 %) | 51 % | – |
+| Crazy Taxi attract demo | **96 %** (min 91) | 73 % | 74–82 % (Flycast 2022) |
+| Sonic Adventure opening film | **91 %** | 62 % | 55–59 % (Flycast 2022) |
+| Power Stone 2 attract | **97 %** | – | – |
+| Tekken 3 attract fight (stage differs) | **96 %** (min 88) | – | 81 % (pcsx_rearmed) |
+| CTR race (fixed state, 1008 MHz) | 99.6 % (2x: 98.7) | 99.4 % | – |
+
+DavCast's own sound tempo agrees with its counter (0.97). VSync off is no
+gain (84 against 90 %). DavStation's official "software renderer for
+readbacks" costs 5 % in CTR and stays off here (its menu has it, for games
+that read back VRAM). In light PS1 scenes (R4 film) DavStation takes twice
+the CPU of pcsx_rearmed (66 against 33 % of a core): more battery use.
+
+**DavCast bench of the snapshot (2026-12-23, R35S, 5.10):** the public snapshot built with
 djparentx's recipe (`-Ofast`, ALSA from a writer thread with time stretch)
 plus our own PGO profile, recorded on the R35S. Crazy Taxi arcade race,
 fixed state, accelerating, CPU held at 1008 MHz (`t2-davcast-ab.sh`),
@@ -84,8 +103,7 @@ of a core); software 100 % (minimum 97, 106 % of a core). Only the first
 sight of a scene stutters (34–88 % in single seconds: Vulkan pipelines
 compile once, then come from its cache). pcsx_rearmed misses 7–12 % of the
 vsyncs in the same game (round 15). Presents FIFO (g29p1's display WSI has
-no mailbox), no tearing. Needs a real BIOS (no HLE): without one
-`muos-frontend` runs pcsx_rearmed instead. Resume state on quit
+no mailbox), no tearing. (Snapshot; it needed a real BIOS.) Resume state on quit
 (quit 1.9–2.5 s), Fn menu and the volume bar work.
 
 ## Other builds or emulators for systems the port has
@@ -195,7 +213,7 @@ only). New since November, by interest for the port:
   - **arqGBA** v2.5: recompiler, aimed at the A35/A55. RG353M (A55): 232-549
     fps against mGBA's 148-347. Measured here on 2026-12-23: above.
   - **arqPSX** v1.2.1: Mednafen's hardware model, recompiler, built-in open
-    BIOS. Compare with pcsx_rearmed and DavStation (CTR).
+    BIOS. Dropped by the user (decision 101): no third PS1 emulator on p2.
   - arqSAT: a Mednafen port, for accuracy; no speed claim for the A35. arqDC
     and arqNDS are work in progress: watch only.
 - **DSperate** 4.6.0 (2026-12-13, GPL-3.0): the new release cuts CPU per
@@ -407,8 +425,7 @@ Mario Galaxy, Minecraft PE (dArkOSen-specific ports, not emulators).
 
 1. Saturn pirry (v1.1.3, decided).
 2. DSperate vs DraStic (bench A/B; also open source).
-   Then arqN64 vs Mupen64Plus, arqGBA vs gpsp/mGBA, arqPSX vs pcsx_rearmed
-   and DavStation (proposed 2026-12-23, after the arkos4clone check).
+   Then arqN64 vs Mupen64Plus, arqGBA vs gpsp/mGBA (proposed 2026-12-23, after the arkos4clone check).
 3. Flycast 2021 vs 2022 (cheap A/B, two cores already buildable).
 4. Naomi/Atomiswave folders (no new emulator).
 5. Amiberry, Hatari, VICE, OpenBOR (new systems, light, open source).

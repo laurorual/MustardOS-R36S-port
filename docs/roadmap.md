@@ -26,7 +26,7 @@ clones are experimental. Current: P2 (M21), the 5.10 requalification.
 3. **P3 — standalone emulators upstream doesn't have**, for more
    compatible or faster systems ([emulator-survey.md](emulator-survey.md);
    pirry's YabaSanshiro first, decision 53). Decision 82: the current set
-   stays; DavOS's coming R36S emulators are ported first when released.
+   stays; DavOS's R36S emulators are ported (done 2026-12-24).
 
 **Interrupt rule:** when MustardOS publishes a new stable release (next:
 2612 Supernova), porting it becomes the next milestone (frontend and
@@ -162,12 +162,10 @@ another RK3326 system shows better numbers.
 ## P3 — standalone emulators beyond upstream
 
 Done: DavPSP (PSP default, 2026-12-22), yabasanshiro-pirry (Saturn
-default, decision 53, 2026-12-23), DavStation (PS1 option) and DavCast (DC
-option), first from public snapshots (2026-12-23), then from djparentx's
-official v1.0.0 (from 2026-12-24, STATUS).
-Decision 82: no new survey items for now; the emulators DavOS writes for
-the R36S are ported first when released, other survey items (DSperate,
-Flycast 2021, Naomi/Atomiswave, Amiberry, Hatari, VICE, ...) after that.
+default, decision 53, 2026-12-23), DavStation (PS1) and DavCast (DC) from
+djparentx's official v1.0.0, the defaults since 2026-12-24 (decision 100).
+Other survey items (Naomi/Atomiswave, Amiberry, Hatari, VICE, ...) are not
+scheduled; arqPSX is dropped (decision 101).
 Heavy-system rule (AGENTS.md): performance first. Benches and candidates:
 [emulator-survey.md](emulator-survey.md).
 

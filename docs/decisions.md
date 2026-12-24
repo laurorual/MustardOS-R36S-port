@@ -323,7 +323,7 @@ overrides an earlier one where they conflict (noted inline).
 
 92. (2026-12-22) Weekly check of djparentx's GitHub (and the dArkOSen-updates
     index) for new emulators to port; AGENTS.md "djparentx Watch", last
-    check in STATUS.
+    check in STATUS. Ended by 101.
 
 93. (2026-12-23) v1.3.2 waits until it is more substantial. Order of work
     for it: YabaSanshiro-pirry (Saturn), DavStation (PS1), then the
@@ -356,6 +356,16 @@ overrides an earlier one where they conflict (noted inline).
     version and its speed is not good enough on this console. DavCast,
     DavStation and DavPSP are ported from djparentx's official repositories,
     now public.
+
+100. (2026-12-24) The fastest emulator is the default (23): DavCast 1.0.0 for
+    Dreamcast (replaces 94's "Flycast 2022 stays for now"), DavPSP for PSP
+    (already since 91), and DavStation for PlayStation, unless it showed no
+    gain over pcsx_rearmed in speed or features. It does (Tekken 3 96 % vs
+    81 % of real speed; no missed vsyncs in CTR's race). The old cores stay
+    selectable and the memory cards are copied over.
+
+101. (2026-12-24) DavOS's emulators are out, so the weekly djparentx check
+    (92) ends. arqPSX is dropped: no further PS1 emulator, to save p2 space.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

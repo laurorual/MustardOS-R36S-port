@@ -1,0 +1,64 @@
+diff --git a/src/core/memory_card.cpp b/src/core/memory_card.cpp
+index 550793f..d070a12 100644
+--- a/src/core/memory_card.cpp
++++ b/src/core/memory_card.cpp
+@@ -17,6 +17,9 @@
+ 
+ #include "IconsFontAwesome5.h"
+ 
++#include <cstdio>
++#include <cstdlib>
++
+ Log_SetChannel(MemoryCard);
+ 
+ MemoryCard::MemoryCard()
+@@ -292,11 +295,49 @@ std::unique_ptr<MemoryCard> MemoryCard::Create()
+   return mc;
+ }
+ 
++// muOS port: MUOS_DAV_IMPORT_CARD is pcsx_rearmed's card of the same game (the same raw format). A game without a card
++// here, or with one that has no save yet, goes on with a copy of it.
++static void ImportMemoryCard(const std::string& filename)
++{
++  const char* source = std::getenv("MUOS_DAV_IMPORT_CARD");
++  if (!source || !source[0] || !filename.ends_with("_1.mcd"))
++    return;
++
++  const auto has_saves = [](const MemoryCardImage::DataArray& data) {
++    // directory frames 1-15, first byte 0x51: first block of a save
++    for (u32 i = 1; i < 16; i++)
++    {
++      if (data[i * 128] == 0x51)
++        return true;
++    }
++    return false;
++  };
++
++  auto data = std::make_unique<MemoryCardImage::DataArray>();
++  Error error;
++  if (FileSystem::FileExists(filename.c_str()) &&
++      (!MemoryCardImage::LoadFromFile(data.get(), filename.c_str(), &error) || has_saves(*data)))
++  {
++    return;
++  }
++
++  if (!FileSystem::FileExists(source) || !MemoryCardImage::LoadFromFile(data.get(), source, &error) ||
++      !has_saves(*data))
++  {
++    return;
++  }
++
++  const bool ok = MemoryCardImage::SaveToFile(*data, filename.c_str(), &error);
++  std::fprintf(stderr, "muos-davstation: memory card copied from pcsx_rearmed: %s\n", ok ? "ok" : "failed");
++}
++
+ std::unique_ptr<MemoryCard> MemoryCard::Open(std::string_view filename)
+ {
+   std::unique_ptr<MemoryCard> mc = std::make_unique<MemoryCard>();
+   mc->m_filename = filename;
+ 
++  ImportMemoryCard(mc->m_filename);
++
+   Error error;
+   if (!FileSystem::FileExists(mc->m_filename.c_str())) [[unlikely]]
+   {

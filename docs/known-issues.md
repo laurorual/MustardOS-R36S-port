@@ -68,10 +68,11 @@ MustardOS team.
   scenes slow down), Saturn (Sonic R races at 36–60 fps once the console
   is hot). Play them on battery; charging while playing heats the
   SoC and slows the CPU.
-- **PlayStation with a shader:** the heaviest games (Crash Team Racing)
-  slow down a little and the sound can crackle with a colour shader on;
-  without a shader they run well. The real BIOS (`scph5501.bin` in
-  `MUOS/bios`) helps. Lighter games (NASCAR Rumble) run well with one.
+- **PlayStation:** the default is DavStation, with its own menu (Fn). muOS's
+  shaders and overlays work with the pcsx_rearmed core only (Content
+  Core); the heaviest games (Crash Team Racing, Tekken 3) slow down there.
+- **PlayStation without a BIOS file:** a few games may not run on the
+  built-in OpenBIOS; `scph5501.bin` in `MUOS/bios` fixes that.
 - Standalone N64 (Mupen64Plus): screenshots are saved without a visual
   confirmation.
 - Nintendo DS: DraStic shows a brief glitch in Mario Kart DS's course
