@@ -16,7 +16,7 @@ power save, combo-dongle Bluetooth without Wi-Fi; issues #1–#4 answered
 the same day; local release files deleted, on GitHub).
 **v1.3.1.1 (hotfix) published 2026-12-21** (issues #3 and #6 answered and
 closed, #7 asked to test the built-in RTL8723DU driver); local release
-files deleted. **m21p is the recovery image** since 2026-12-23
+files deleted. **m21q is the recovery image** since 2026-12-24 (m21p before it)
 (round 28 passed; m21o before).
 Current milestone: **M21 (P2)**: 5.10 requalification; its release
 v1.3.1 is out; left: the field update on original32 (round 22 items
@@ -51,7 +51,7 @@ m21l. **Decision 95's list is done (rounds 27 and 28 passed). v1.3.2 was publish
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21p** since
+  "R36S-V12 2023-08-18 Panel 0"; test128 runs **m21q** since 2026-12-24 (write-p2 over m21p; original32 is in the console now); before it m21p since
   2026-12-23 (write-p2 over m21o, kept in `MUOS/trial/p2-previous.img`;
   the card was reflashed 2026-12-20, p3 restored from
   `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-81ec4dd51147`,
@@ -89,13 +89,13 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21p.img.zst` (raw `a2951cd8…`, p2 `d22f32c0…`; `build/m3a/test128-m21p.p2.img`) | m21o + DraStic's left stick as the d-pad, DSperate without the lid pulse after a sleep; **v1.3.2 candidate** | on the R35S since 2026-12-23 (trial-root T2: stick in four directions, volume bar, DSperate answers the first press after a sleep, NES 60.01, root ro; then write-p2); round 28 passed; **recovery since 2026-12-23** |
+| `dist/firmware/test128-m21q.img.zst` (raw `94fd601c…`, p2 `7342cff1…`; `build/m3a/test128-m21q.p2.img`) | m21p + updates that lose no card space, `muos-reclaim-space`; the rootfs of **v1.3.2.1** | on test128 since 2026-12-24 (trial root, then write-p2; normal start OK); its public p2 on original32, all checks OK; **recovery since 2026-12-24** |
+| `dist/firmware/test128-m21p.img.zst` (raw `a2951cd8…`, p2 `d22f32c0…`; `build/m3a/test128-m21p.p2.img`) | m21o + DraStic's left stick as the d-pad, DSperate without the lid pulse after a sleep; **v1.3.2 candidate** | on the R35S since 2026-12-23 (trial-root T2: stick in four directions, volume bar, DSperate answers the first press after a sleep, NES 60.01, root ro; then write-p2); round 28 passed; recovery 2026-12-23 to 24 |
 | `dist/firmware/test128-m21o.img.zst` (raw `f620bc2c…`, p2 `d7e02f09…`; `build/m3a/test128-m21o.p2.img`) | m21n + DSperate (NDS option), arqGBA (GBA option), Dreamcast face buttons by position | on the R35S since 2026-12-23 (trial-root T2: DSperate sleep/wake with sound and buttons back, quit 0.4 s, auto state resumed; DraStic resume 3/3; arqGBA resume, 60 fps in a level on schedutil; DavPSP with the volume bar; NES 60.00; root ro; then write-p2); round 27 passed; recovery for part of 2026-12-23; its p2 in `MUOS/trial/p2-previous.img` |
-| `dist/firmware/test128-m21n.img.zst` (raw `b28165fb…`, p2 `6154cac6…`; `build/m3a/test128-m21n.p2.img`) | m21m + DavCast (DC option), Flycast v2.7 with working L2/R2 and an uncut auto state | on the R35S since 2026-12-23 (trial-root T2: DavCast race 73–80 % at 1296 MHz, sleep/wake with sound and Wi-Fi back, quit 2.2 s and resume; Flycast v2.7 R2, whole state, clean exit; NES 59.98; root ro; then write-p2; `muos-flycast` updated in place after it); round 26 passed; recovery for part of 2026-12-23 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.2 public | on GitHub (v1.3.2 = latest, 2026-12-23); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 5/5 (M2, m21n, m21o, m21p, v1.3.2.1 public; m21m, m21l, m21j and m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
+`storage-retention.json`: 5/5 (M2, m21o, m21p, m21q, v1.3.2.1 public; m21n retired 2026-12-24; m21m, m21l, m21j and m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
 v1.3.1 public files retired 2026-12-20). `build/release`: notes and
 publish scripts of v1.3.1.1 (templates) and v1.3.2 (Portuguese notes in
 `docs/releases/`).
@@ -214,11 +214,14 @@ lost 3072 MB; repaired over SSH (user OK), all files intact.
   have been mounted on a normal start); caught on the trial root, fixed,
   checked by the post-build script now.
 - **Public v1.3.2.1** built from the same rootfs (p2 `cd2c3fa5...`), checks
-  and hashes OK. Left: T3 on original32 (Install Firmware Update with the
-  public p2), then the user runs `build/release/publish-v1.3.2.1.sh`
+  and hashes OK. **Field update on original32 OK** (2026-12-24, v1.3.1.1 to
+  v1.3.2.1 through Install Firmware Update, public p2): free space 5289 MB
+  before and after (no loss), rootfs.img gone at the next start, all 95
+  save/state files identical, no failed service, NES 60 fps with sound
+  running, one sleep/wake in a game, Wi-Fi back. Left: the user runs `build/release/publish-v1.3.2.1.sh`
   (9 assets, the script among them; its box is on top of the notes, FAQ
   entry in both languages). Backup: `build/original32-20261223` (delete
-  after original32 is OK). Then: m21q to recovery, retire m21n.
+  once the user confirms).
 
 **Field update:** original32 (slot 1, public card) updates
 itself: Applications → Task Toolkit → Check for Online Update (rounds 22

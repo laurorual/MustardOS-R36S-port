@@ -11,15 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m21n": {
-      "reason": "Recovery for part of 2026-12-23 (round 26 passed). P3: DavCast (DC option), Flycast v2.7 L2/R2 and auto-state fixes",
-      "files": [
-        "dist/firmware/test128-m21n.img.zst",
-        "dist/firmware/test128-m21n.img.zst.sha256",
-        "dist/firmware/test128-m21n.manifest",
-        "build/m3a/test128-m21n.p2.img"
-      ]
-    },
     "test128-m21o": {
       "reason": "Recovery for part of 2026-12-23 (round 27 passed). P3: DSperate (NDS option), arqGBA (GBA option), Dreamcast face buttons by position",
       "files": [
@@ -30,7 +21,7 @@
       ]
     },
     "test128-m21p": {
-      "reason": "RECOVERY since 2026-12-23 (round 28 passed); the p2 behind v1.3.2: m21o + DraStic's left stick as the d-pad, DSperate without the lid pulse after a sleep",
+      "reason": "Recovery 2026-12-23 to 24 (round 28 passed); the p2 behind v1.3.2: m21o + DraStic's left stick as the d-pad, DSperate without the lid pulse after a sleep",
       "files": [
         "dist/firmware/test128-m21p.img.zst",
         "dist/firmware/test128-m21p.img.zst.sha256",
@@ -49,6 +40,15 @@
         "dist/firmware/MustardOS-R36S-port-v1.3.2.1.p2.img.gz",
         "dist/firmware/MustardOS-R36S-port-v1.3.2.1.p2.img.sha256",
         "build/m3a/MustardOS-R36S-port-v1.3.2.1.p2.img"
+      ]
+    },
+    "test128-m21q": {
+      "reason": "RECOVERY since 2026-12-24; the rootfs behind v1.3.2.1: m21p + updates that lose no space on exFAT/FAT32, muos-reclaim-space",
+      "files": [
+        "dist/firmware/test128-m21q.img.zst",
+        "dist/firmware/test128-m21q.img.zst.sha256",
+        "dist/firmware/test128-m21q.manifest",
+        "build/m3a/test128-m21q.p2.img"
       ]
     }
   },
