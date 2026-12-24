@@ -28,9 +28,14 @@ Firmware Update. Keep the console on the charger or above 30 % battery.
 
 **The online update says "Download failed", but Wi-Fi works.**
 Look at the rest of the message: if it says `need 2.8 GB free on the
-card`, the card is too full, not offline. An update needs about 2.8 GB
-free on the card for the download (2.3 GB for Install Firmware Update),
-because the old system is kept until the new one starts. Delete or move
+card`, the card is too full, not offline. Versions up to v1.3.2
+need about 2.8 GB free on the card (2.3 GB for Install Firmware Update),
+later ones 1.8 GB (1.3 GB). On exFAT and FAT32 cards, updates up to v1.3.2
+also lost 1 GB each; v1.3.2.1 gives that space back by itself. To get it back
+before updating: copy [free-update-space.sh](https://github.com/laurorual/MustardOS-R36S-port/releases/download/v1.3.2.1/free-update-space.sh)
+to `MUOS/init` on the card, turn on Configuration → General →
+Advanced → User Init Scripts and restart; the screen goes black for up to
+a minute and the console restarts by itself. Not enough? Delete or move
 some games (big PSX, Dreamcast or PSP files free space fastest), then run
 Check for Online Update again. Your games, saves and settings are not
 touched by a failed attempt.

@@ -140,9 +140,11 @@ MustardOS team.
   address (Connectivity → Wi-Fi shows it).
 - Updating through Wi-Fi or the Task Toolkit replaces the system
   partition and the kernel; a new boot loader (rare) needs a full reflash.
-- **An update needs free space on the card:** about 2.8 GB for Check
-  for Online Update, 2.3 GB for Install Firmware Update (the old system
-  is kept until the new one starts). Up to v1.3.1 a full card shows
+- **An update needs free space on the card:** about 1.8 GB for Check
+  for Online Update, 1.3 GB for Install Firmware Update. Versions up to
+  v1.3.2 ask for 2.8 GB and 2.3 GB, and on exFAT and FAT32 cards each
+  update lost 1 GB of the card (v1.3.2.1 gives it back at its first
+  start). Up to v1.3.1 a full card shows
   "Download failed: … need 2.8 GB free on the card", which looks like a
   network problem: delete or move some games and try again. Later
   versions say how much to free.

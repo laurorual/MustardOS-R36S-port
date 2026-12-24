@@ -3,6 +3,19 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
+## v1.3.2.1
+
+Hotfix: updates no longer lose space on the card.
+
+- **exFAT and FAT32 cards:** every update so far left 1 GB of the card
+  taken without any file to delete. This version doesn't, and it gives the
+  lost space back by itself at the first start after the update. Games,
+  saves and settings are not touched. EXT4 cards never had the problem.
+- **No room to update?** `free-update-space.sh` (on the release page)
+  gives the lost space back on the older versions; see the FAQ.
+- **Updating needs less free space:** 1.8 GB instead of 2.8 GB (from this
+  version on: updating *to* it still asks for 2.8 GB).
+
 ## v1.3.2
 
 New standalone emulators, all built from source. To try an option: X on the

@@ -43,7 +43,12 @@ mount_p3() {
 $out"
         case $rc in 0|1) ;; *) echo "data: ${chk%% *} rc=$rc, mounting anyway" ;; esac
     fi
-    mount -t "$t" -o "rw,noatime,nosuid,nodev,$o" "$p3" "$data"
+    o=rw,noatime,nosuid,nodev,$o
+    mount -t "$t" -o "$o" "$p3" "$data" || return 1
+    # v1.3.2.1: the space earlier updates lost on exFAT/FAT32
+    [ "$t" = ext4 ] || [ ! -x /usr/libexec/muos-reclaim-space ] ||
+        /usr/libexec/muos-reclaim-space "$p3" "$t" "$data" "$o" "$fsck" ||
+        mount -t "$t" -o "$o" "$p3" "$data"
 }
 case "${1:-}" in
  start)

@@ -40,7 +40,9 @@ limit() {
     case "$action:${1##*/}" in
         stop:S99*) echo 30 ;;
         start:S10udev|stop:S89*) echo 60 ;;
-        start:S89*) echo 120 ;;  # e2fsck of p3 (bounded to 100 s inside)
+        # the check of p3, and once per exFAT card muos-reclaim-space (each
+        # bounded to 100 s inside)
+        start:S89*) echo 230 ;;
         *) echo 45 ;;
     esac
 }

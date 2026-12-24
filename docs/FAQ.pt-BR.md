@@ -31,10 +31,15 @@ mais de 30 % de bateria.
 
 **A atualização online diz "Falha no download", mas o Wi-Fi funciona.**
 Veja o resto da mensagem: se ela diz `need 2.8 GB free on the card`, o
-cartão está cheio, não sem rede. A atualização precisa de cerca de
-2,8 GB livres no cartão para o download (2,3 GB para Instalar
-atualização do sistema), porque o sistema antigo fica guardado até o novo
-iniciar. Apague ou mova alguns jogos (arquivos grandes de PSX, Dreamcast
+cartão está cheio, não sem rede. As versões até a v1.3.2
+precisam de cerca de 2,8 GB livres no cartão (2,3 GB para Instalar
+atualização do sistema); as seguintes, de 1,8 GB (1,3 GB). Em cartões
+exFAT e FAT32, cada atualização até a v1.3.2 também perdia 1 GB; a
+v1.3.2.1 devolve esse espaço sozinha. Para recuperá-lo antes de
+atualizar: copie [free-update-space.sh](https://github.com/laurorual/MustardOS-R36S-port/releases/download/v1.3.2.1/free-update-space.sh)
+para `MUOS/init` no cartão, ative Configuração → Geral →
+Avançado → Script de inicialização do usuário e reinicie; a tela fica
+preta por até um minuto e o console reinicia sozinho. Não bastou? Apague ou mova alguns jogos (arquivos grandes de PSX, Dreamcast
 ou PSP liberam espaço mais rápido) e rode Buscar atualização online de
 novo. Uma tentativa que falhou não mexe em jogos, saves e configurações.
 

@@ -1,0 +1,56 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# v1.3.2.1: give back the card space that updates up to v1.3.2 lost. They
+# deleted MUOS/trial/rootfs.img (1 GiB) while it was the running root; exFAT
+# and FAT32 have no orphan list, so the space stayed taken without a file
+# (original32: 3 updates, 3 GiB). ext4 frees it at the next mount.
+#
+#   muos-reclaim-space DEV exfat|vfat MNT MOUNT_OPTIONS CHECK_OUTPUT
+#
+# Called by S89muos-data right after it checked and mounted p3, before
+# anything else uses it. It may unmount and mount it again; exit 1 = MNT is
+# not mounted now (the caller mounts it).
+# - vfat: `fsck.fat -a` already turned the lost chains into /FSCKnnnn.REC at
+#   the start: delete those that are exactly 1 GiB and hold an ext4 image.
+# - exfat: once per card (marker MUOS/port/space-reclaimed), and only when
+#   the check found nothing wrong: `fsck.exfat -y -s` puts what is taken
+#   without a file into /LOST+FOUND/FILEnnnnnnn.CHK, deleted here. A
+#   LOST+FOUND that was there before is somebody's rescue: left alone.
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+dev=$1 t=$2 mnt=$3 opt=$4 checked=$5
+port=$mnt/MUOS/port log=$mnt/MUOS/log/space-reclaimed.log
+run() { if [ -x /usr/libexec/muos-run-bounded ]; then /usr/libexec/muos-run-bounded 100 "$@"; else "$@"; fi; }
+say() { mkdir -p "$mnt/MUOS/log"; echo "$(date '+%F %T') $*" >> "$log"; }
+case $t in
+vfat)
+    for f in "$mnt"/FSCK[0-9][0-9][0-9][0-9].REC "$mnt"/fsck[0-9][0-9][0-9][0-9].rec; do
+        [ -f "$f" ] && [ "$(stat -c %s "$f")" = 1073741824 ] || continue
+        # the ext4 magic (53 ef) at 1024 + 56
+        [ "$(dd if="$f" bs=1 skip=1080 count=2 2>/dev/null | od -An -tx1 | tr -d ' \n')" = 53ef ] || continue
+        rm -f "$f" && say "deleted ${f##*/} (an old update's system image, 1024 MiB)"
+    done ;;
+exfat)
+    done=$port/space-reclaimed busy=$port/space-reclaiming
+    [ -d "$port" ] && [ ! -f "$done" ] || exit 0
+    # started before and cut off (power): the files in LOST+FOUND are ours
+    if [ -d "$mnt/LOST+FOUND" ] && [ ! -f "$busy" ]; then
+        say 'LOST+FOUND was already there: nothing done'; : > "$done"; exit 0
+    fi
+    case $checked in *': clean.'*) ;; *) exit 0 ;; esac # the next start tries again
+    : > "$busy"; sync
+    umount "$mnt" || { rm -f "$busy"; exit 0; }
+    out=$(run fsck.exfat -y -s "$dev" 2>&1); rc=$?
+    mount -t exfat -o "$opt" "$dev" "$mnt" || exit 1
+    n=0 kb=0
+    for f in "$mnt/LOST+FOUND"/FILE*.CHK; do
+        [ -f "$f" ] || continue
+        s=$(stat -c %s "$f"); rm -f "$f" && n=$((n + 1)) kb=$((kb + s / 1024))
+    done
+    rmdir "$mnt/LOST+FOUND" 2>/dev/null
+    # 0 = clean, 1 = repaired; anything else is tried again at the next start
+    if [ "$rc" -le 1 ]; then : > "$done"; rm -f "$busy"; fi
+    say "rc=$rc, $((kb / 1024)) MiB given back ($n pieces)"
+    [ "$rc" -le 1 ] || say "$out"
+    sync ;;
+esac
+exit 0
