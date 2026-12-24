@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # shellcheck disable=SC2016 # the container scripts expand their own variables
 # P3 (decision 93): DavStation, DavOS's PS1 emulator (a DuckStation fork by
-# djparentx; snapshot github.com/pirrypirrypirry/DavStation, GPL-3.0: every
+# djparentx; tag v1.0.0 of github.com/djparentx/DavStation, GPL-3.0: every
 # DuckStation file in it is "GPL-3.0 OR CC-BY-NC-ND-4.0"/"OR PolyForm", used
 # under GPL-3.0). Its own SDL3 frontend, Vulkan on KMSDRM.
 # Dependencies as its scripts/deps/build-dependencies-linux.sh pins them,
@@ -19,8 +19,8 @@ set -euo pipefail
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 area=$repo/build/m8/davstation dl=$repo/build/m8/dl/davstation
 tree=$area/tree dest=opt/muos/share/emulator/davstation
-src=$repo/build/davstation-src src_commit=624882221a96151a8789a888035d8a3790ad1598
-sdk=$repo/build/m3a/output/host
+src=$repo/build/davstation-src src_commit=269e2b654b67a8277eea0999e9b113fc990a4ab5
+sdk=$repo/build/m3a/output/host openbios=$repo/build/m8/openbios
 gh=https://github.com
 inputs="fd6f417fe9e3a071cf1424a5152d926a34c4a3c5070745470be6cf12a404ed79 libbacktrace.zip $gh/ianlancetaylor/libbacktrace/archive/ad106d5fdd5d960bd33fae1c48a351af567fd075.zip
 e1351218d270db49c3dddcba04fb2153b09731ea3fa6830e423f5952f44585be cpuinfo.tar.gz $gh/stenzek/cpuinfo/archive/7524ad504fdcfcf75a18a133da6abd75c5d48053.tar.gz
@@ -35,7 +35,7 @@ in_container() { # LOG CODE [podman options]
     local log=$1 code=$2; shift 2
     podman run --rm --network=none --read-only --cap-drop=all --security-opt=no-new-privileges \
         --userns=keep-id --memory=12g --tmpfs /tmp:rw,nosuid,nodev,exec -v "$sdk:$sdk:ro,z" "$@" \
-        -e H="$sdk" -e OPT="$opt" "$(cat "$repo/build/phase4/rootfs-container.iid")" bash -euc '
+        -e H="$sdk" -e OPT="$opt" -e JOBS="${JOBS:-14}" "$(cat "$repo/build/phase4/rootfs-container.iid")" bash -euc '
 unset PKG_CONFIG_LIBDIR PKG_CONFIG_SYSROOT_DIR PKG_CONFIG_PATH
 export PATH=$H/bin:$PATH CCACHE_DISABLE=1 X=aarch64-buildroot-linux-gnu
 # the SDK says CMAKE_SYSTEM_NAME Buildroot: LINUX unset, cpuinfo and DuckStation refuse it
@@ -88,6 +88,7 @@ b shaderc -DSHADERC_SKIP_TESTS=ON -DSHADERC_SKIP_EXAMPLES=ON -DSHADERC_SKIP_COPY
 build)
     [ "$(git -C "$src" rev-parse HEAD)" = "$src_commit" ] || { echo "davstation-src is not at $src_commit" >&2; exit 1; }
     [ -d "$area/deps/lib" ] || { echo 'run build-davstation.sh deps first' >&2; exit 1; }
+    [ -s "$openbios/openbios.bin" ] || { echo 'run build-openbios.sh build first' >&2; exit 1; }
     stage=$area/stage
     if [ "${RESUME:-0}" = 1 ] && [ -d "$stage/b" ]; then # go on after an error (stage/src as it is)
         mkdir -p "$stage/nopatch"; patches=$stage/nopatch
@@ -102,11 +103,13 @@ OPT="$OPT -flax-vector-conversions" # clang mixes NEON vector types freely
 cm -B /s/b -S . -DBUILD_DAVSTATION_FRONTEND=ON -DENABLE_X11=OFF -DENABLE_WAYLAND=OFF -DENABLE_OPENGL=ON -DENABLE_VULKAN=ON \
     -DHOST_PAGE_SIZE=4096 -DHOST_CACHE_LINE_SIZE=64 -DCMAKE_CXX_STANDARD_LIBRARIES="-L/deps/lib -lsharpyuv" \
     -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON -DCMAKE_SKIP_BUILD_RPATH=OFF -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON -DCMAKE_INSTALL_RPATH="\$ORIGIN/lib"
-ninja -C /s/b -j14 -k 0 davstation
+ninja -C /s/b -j"${JOBS:-14}" -k 0 davstation
 ' -v "$stage:/s:rw,z" -v "$area/deps:/deps:ro,z" -v "$patches:/patches:ro,z"
     d=$tree/$dest; mkdir -p "$d/lib"
     cp "$stage/b/bin/davstation" "$d/"; cp -r "$stage/b/bin/resources" "$d/"
     cp "$src/LICENSE" "$d/"
+    # the free BIOS for cards without a real one (build-openbios.sh)
+    cp "$openbios/openbios.bin" "$d/resources/"; cp "$openbios/LICENSE" "$d/OPENBIOS-LICENSE"; chmod 644 "$d/resources/openbios.bin"
     for l in libSDL3.so.0 libsoundtouch.so.2 libshaderc_shared.so libspirv-cross-c-shared.so.0; do
         cp -L "$area/deps/lib/$l" "$d/lib/$l"
     done

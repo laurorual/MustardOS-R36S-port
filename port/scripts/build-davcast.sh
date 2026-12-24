@@ -1,16 +1,13 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
 # shellcheck disable=SC2016 # the container script expands its own variables
-# P3 (decision 82): DavCast, DavOS's Dreamcast emulator (a Flycast fork by
-# djparentx, GPL-2.0). Public source: the snapshot of 2026-11-21,
-# github.com/pirrypirrypirry/Davcast = flyinghead/flycast 5aa091fd (the
-# commit of the port's Flycast v2.7) + performance counters. The later
-# DavCast (v1.0.0, "speed-fix") is a private repository; its public build
-# recipe (djparentx/rk3326_core_builds_dArkOSen 559d7e9b, scripts/
-# davcast.sh, MIT) is followed here: the same flags, ALSA from a writer
-# thread with SoundTouch time stretch (port/patches/davcast 0001-0002, its
-# patches 006-007), Vulkan and GLES, and PGO. The PGO profile is our own,
-# recorded on the R35S (port/patches/davcast/pgo.tar.gz).
+# P3 (decision 82): DavCast, DavOS's Dreamcast emulator (a Flycast v2.7 fork
+# by djparentx, GPL-2.0), tag v1.0.0 of github.com/djparentx/Davcast (public
+# since 2026-12-13; before it the port had the snapshot of 2026-11-21).
+# Flags as its README, with Vulkan, GLES and SoundTouch (its CMakeLists
+# expects the clone in core/deps/soundtouch). Its own PGO profile
+# (pgo/davcast-pgo.tar.gz) is GCC 14's, the SDK is GCC 13: ours is recorded
+# on the R35S (port/patches/davcast/pgo.tar.gz).
 #   build-davcast.sh fetch     network: the pinned clones in build/davcast-src
 #   build-davcast.sh build     offline, with the profile -> build/m8/davcast/
 #                              tree/opt/muos/share/emulator/davcast
@@ -22,14 +19,14 @@
 set -euo pipefail
 export LC_ALL=C
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
-src=$repo/build/davcast-src/src src_commit=b4e87573c8b1b0aa9b1483dd783345d3d0c8959d
+src=$repo/build/davcast-src/src src_commit=4b55f9979d919ec1f0bd45c867763bf73915d8be
 st=$repo/build/davcast-src/soundtouch st_commit=b281fda49645c158c2085e1f2e0c3b82c84379ac
 subs="libchdr luabridge Vulkan-Headers VulkanMemoryAllocator glslang rcheevos asio libjuice websocketpp tinygettext freetype DreamPicoPort-API xbyak"
 patches=$repo/port/patches/davcast work=$repo/build/phase4 dest=opt/muos/share/emulator/davcast
 mode=${1:-}
 case "$mode" in
 fetch)
-    [ -d "$src/.git" ] || git clone -q https://github.com/pirrypirrypirry/Davcast.git "$src"
+    [ -d "$src/.git" ] || git clone -q https://github.com/djparentx/Davcast.git "$src"
     git -C "$src" checkout -q "$src_commit"
     for s in $subs; do git -C "$src" submodule --quiet update --init --recursive --depth 1 "core/deps/$s"; done
     [ -d "$st/.git" ] || git clone -q https://github.com/stenzek/soundtouch.git "$st"
@@ -42,7 +39,7 @@ profile)
     ls -l "$patches/pgo.tar.gz"; exit ;;
 build) name=davcast ;;
 plain | generate) name=davcast-$mode ;;
-*) sed -n '4,25p' "$0"; exit 2 ;;
+*) sed -n '4,22p' "$0"; exit 2 ;;
 esac
 [ "$(git -C "$src" rev-parse HEAD)" = "$src_commit" ] && [ "$(git -C "$st" rev-parse HEAD)" = "$st_commit" ] ||
     { echo 'build/davcast-src is not at the pinned commits (fetch)' >&2; exit 1; }

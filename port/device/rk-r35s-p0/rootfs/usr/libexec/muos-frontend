@@ -247,13 +247,6 @@ launch_content() {
         *\ lr-*) ext=retroarch ;; # M18: the RetroArch runtime (upstream lr-general.sh)
         *ext-*) say "external launcher $launch not supported yet"; return 1 ;;
     esac
-    # DavStation has no HLE BIOS: without a real one the game runs in the
-    # PSX folder's libretro core
-    if [ "$ext" = davstation ] && [ -z "$(find /mnt/mmc/MUOS/bios -maxdepth 1 -type f -size +500k \
-        \( -iname 'scph*.bin' -o -iname 'ps*.bin' \) 2>/dev/null | head -n1)" ]; then
-        say "no PS1 BIOS in MUOS/bios: pcsx_rearmed instead of DavStation"
-        ext='' core=pcsx_rearmed_libretro.so
-    fi
     [ -n "$ext" ] || [ -f "/opt/muos/share/core/$core" ] || { say "missing core $core"; return 1; }
     fresh=; [ ! -e /tmp/ra_no_load ] || fresh=--fresh
     if [ -s "$run/governor" ]; then set_governor "$(head -n1 "$run/governor")"; else default_governor; fi

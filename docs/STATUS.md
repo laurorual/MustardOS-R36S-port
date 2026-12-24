@@ -47,6 +47,19 @@ Benches: emulator-survey. DavPSP (decision 91) is the PSP default since
 m21l. **Decision 95's list is done (rounds 27 and 28 passed). v1.3.2 was published 2026-12-23 with
 `build/release/publish-v1.3.2.sh`.**
 
+**Current work: Dav v1.0.0 (user, 2026-12-24; decision 99).** The official
+repositories github.com/djparentx/{Davcast,DavStation,DavPSP} are public.
+1. DavPSP: the port already ships the official v1.0.0 (`e6e36db7`; only
+   the README changed after it). Nothing to do.
+2. DavCast v1.0.0 (`4b55f997`) over the snapshot: patches rebased, own PGO
+   profile (theirs needs GCC 14), folders and states shared with Flycast
+   v2.7; A/B against the snapshot and Flycast 2022.
+3. DavStation v1.0.0 (`269e2b65`) over the snapshot, with OpenBIOS built from
+   source (`build-openbios.sh`): it runs without a BIOS file; A/B in CTR.
+4. Licences, source bundle, texts, image m21r, trial-root T2, write-p2.
+Tests: T1 ELF deps; T2 A/B, resume, sleep, volume bar, quit, old states and
+settings. T3: one short round (Dreamcast, PS1 with and without a BIOS).
+
 ## Device and bench
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
@@ -221,8 +234,8 @@ lost 3072 MB; repaired over SSH (user OK), all files intact.
   save/state files identical, no failed service, NES 60 fps with sound
   running, one sleep/wake in a game, Wi-Fi back.
 
-**Next:** arqPSX and the open PS1 default decision; P3 to-do items in the
-roadmap (Pocket Native, PokeDaisy).
+**Next after "Dav v1.0.0" (above):** arqPSX and the open PS1 default
+decision; P3 to-do in the roadmap (Pocket Native).
 
 **Round 28 (m21p):** 2/2 OK 2026-12-23: DraStic's left stick as the d-pad,
 DSperate's controls right after a sleep. m21p promoted.

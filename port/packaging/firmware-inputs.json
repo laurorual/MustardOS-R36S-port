@@ -21984,10 +21984,17 @@
    "origin": "build/m19/stage/opt/muos/share/emulator/davstation/LICENSE"
   },
   {
+   "path": "/opt/muos/share/emulator/davstation/OPENBIOS-LICENSE",
+   "type": "file",
+   "mode": "644",
+   "sha256": "7e423e1aa58dc2b425021b233976036cb27d923034e3e54130111cd24f04a156",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/OPENBIOS-LICENSE"
+  },
+  {
    "path": "/opt/muos/share/emulator/davstation/davstation",
    "type": "file",
    "mode": "755",
-   "sha256": "2cdc2110228531c96968d5ddb0ce9d2aca7035a95452e70167ebeb3e95c9b7d4",
+   "sha256": "51d1a3d83914855950a1aa534ffc3e54c35cde83f2605eadb9967d7e2823c430",
    "origin": "build/m19/stage/opt/muos/share/emulator/davstation/davstation"
   },
   {
@@ -22062,6 +22069,13 @@
    "mode": "644",
    "sha256": "01b82644a5170705b6a00cebbd4de69530550b742ee085095e69ac46a4100a5c",
    "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/no-save.png"
+  },
+  {
+   "path": "/opt/muos/share/emulator/davstation/resources/openbios.bin",
+   "type": "file",
+   "mode": "644",
+   "sha256": "566ac4a0c34585ee5e12bfb27cccfac5847bd796f1e508d48ba9e41fb9ab9a4c",
+   "origin": "build/m19/stage/opt/muos/share/emulator/davstation/resources/openbios.bin"
   },
   {
    "path": "/opt/muos/share/emulator/davstation/resources/thirdparty.html",
@@ -22688,7 +22702,7 @@
    "path": "/opt/muos/share/emulator/davcast/davcast",
    "type": "file",
    "mode": "755",
-   "sha256": "57a2a315d486cea8f9134d31fbed38403e27ecd70861186b4726080c17236a37",
+   "sha256": "2c74806d8a99476858db4d1c9cfa647494d81ebe1cf22394cb0bdfc89633b391",
    "origin": "build/m19/stage/opt/muos/share/emulator/davcast/davcast"
   },
   {

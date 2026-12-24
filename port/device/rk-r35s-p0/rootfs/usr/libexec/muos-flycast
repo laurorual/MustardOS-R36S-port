@@ -9,7 +9,7 @@
 # exit and auto load on start (Fn+Start = SIGTERM = a normal quit).
 # Data p3 MUOS/port/flycast: XDG config (emu.cfg, mappings) and data
 # (the BIOS from MUOS/bios/dc, VMU and save states).
-# --dav (P3, decision 82): DavCast, DavOS's Flycast fork (build-davcast.sh,
+# --dav (P3, decision 82): DavCast v1.0.0, DavOS's Flycast fork (build-davcast.sh,
 # "ext-davcast"): the same VMU and save states, its own settings
 # (config-dav): sound through ALSA (its writer thread with time stretch
 # lives there), Vulkan on the 5.10 kernel (+11 % over GLES in Crazy Taxi),
@@ -48,6 +48,13 @@ fi
 for b in dc_boot.bin dc_flash.bin; do
     [ -e "$w/data/flycast/$b" ] || [ ! -f "/mnt/mmc/MUOS/bios/dc/$b" ] || cp "/mnt/mmc/MUOS/bios/dc/$b" "$w/data/flycast/"
 done
+# The memory card (VMU) of the libretro cores lies beside the BIOS: a first
+# start here, or one with a card still blank, goes on with a copy of it
+own=$w/data/flycast/vmu_save_A1.bin core=/mnt/mmc/MUOS/bios/dc/vmu_save_A1.bin
+blank=b4c5a531493665876fc72c3fcdef8ebd05fe0f7d14fb2aa73dd87d3586670b20
+if [ -s "$core" ] && { [ ! -s "$own" ] || [ "$(sha256sum < "$own" | cut -d' ' -f1)" = $blank ]; }; then
+    cp "$core" "$own" && say "memory card copied from the Flycast core"
+fi
 map=/userdata/MUOS/port/gamecontrollerdb/retro.txt
 [ -s "$map" ] || map=/opt/muos/share/info/gamecontrollerdb/retro.txt
 . /usr/share/muos-r35s/sdl-env.sh

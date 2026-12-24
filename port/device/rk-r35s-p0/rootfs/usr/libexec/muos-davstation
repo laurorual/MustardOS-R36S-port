@@ -5,8 +5,8 @@
 # muos-frontend for the "ext-davstation" assignment.
 # Data p3 MUOS/port/davstation (XDG_DATA_HOME/davstation): settings.ini
 # (seeded once from /usr/share/muos-r35s/davstation), memcards/,
-# savestates/, cache/ (compiled shaders). BIOS: MUOS/bios (scph*.bin; the
-# emulator needs a real one, there is no HLE).
+# savestates/, cache/ (compiled shaders). BIOS: MUOS/bios (scph*.bin);
+# without one it uses the bundled OpenBIOS (resources/openbios.bin).
 # Controls: muOS's label mapping of the muOS-Keys pad (Cross = B, Circle =
 # A, Square = Y, Triangle = X). Fn = its pause menu (states, settings).
 # Fn+Start quits (muos-standalone-quit: SIGTERM) and saves the resume

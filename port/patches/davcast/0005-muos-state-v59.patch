@@ -1,0 +1,55 @@
+diff --git a/core/imgread/common.cpp b/core/imgread/common.cpp
+index c2bd665..8c10c04 100644
+--- a/core/imgread/common.cpp
++++ b/core/imgread/common.cpp
+@@ -490,7 +490,9 @@ void libGDR_serialize(Serializer& ser)
+ 	ser << q_subchannel;
+ 	// DavCast: .m3u disc in the drive. -1: not a playlist game, -2: no disc, else disc index
+ 	s32 m3uDisc = m3uDiscs.empty() ? -1 : disc == nullptr ? -2 : m3uIndex;
+-	ser << m3uDisc;
++	// muOS port: only in states of playlist games (V60, see Serializer)
++	if (ser.version() >= Serializer::V60)
++		ser << m3uDisc;
+ 	sh4_sched_serialize(ser, schedId);
+ }
+ void libGDR_deserialize(Deserializer& deser)
+diff --git a/core/serialize.cpp b/core/serialize.cpp
+index 7491265..a8ea365 100644
+--- a/core/serialize.cpp
++++ b/core/serialize.cpp
+@@ -150,8 +150,13 @@ Deserializer::Deserializer(const void *data, size_t limit, bool rollback)
+ Serializer::Serializer(void *data, size_t limit, bool rollback)
+ 	: SerializeBase(limit, rollback), data((u8 *)data)
+ {
+-	Version v = Current;
+-	serialize(v);
++	// muOS port: V60 only adds the playlist disc. Without a playlist write V59,
++	// so that Flycast v2.7 can load the state too (same state files here)
++#ifndef LIBRETRO
++	if (gdr::m3uDiscCount() == 0)
++		_version = V59;
++#endif
++	serialize(_version);
+ 	if (settings.platform.isConsole())
+ 		serialize(settings.platform.ram_size);
+ }
+diff --git a/core/serialize.h b/core/serialize.h
+index 1d857aa..32fb6a4 100644
+--- a/core/serialize.h
++++ b/core/serialize.h
+@@ -178,6 +178,7 @@ public:
+ 		this->_size += size;
+ 	}
+ 	bool dryrun() const { return data == nullptr; }
++	Version version() const { return _version; }
+ 
+ private:
+ 	void doSerialize(const void *src, size_t size)
+@@ -195,6 +196,7 @@ private:
+ 		this->_size += size;
+ 	}
+ 
++	Version _version = Current;
+ 	u8 *data;
+ };
+ 

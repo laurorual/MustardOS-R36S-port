@@ -1,0 +1,26 @@
+diff --git a/core/ui/perf_counters.cpp b/core/ui/perf_counters.cpp
+index 4ec2f13..47db07c 100644
+--- a/core/ui/perf_counters.cpp
++++ b/core/ui/perf_counters.cpp
+@@ -18,6 +18,8 @@
+ #include "hw/sh4/sh4_sched.h"
+ #include <algorithm>
+ #include <atomic>
++#include <cstdio>
++#include <cstdlib>
+ #ifndef _WIN32
+ #include <time.h>
+ #endif
+@@ -126,6 +128,12 @@ void onFrame()
+ 	rendCpuUsage = (float)(rendDeltaMs / intervalMs * 100.0);
+ 	rendCpuTime = (float)(rendDeltaMs / framesRunf);
+ 
++	// muOS port: the T2 bench reads one line a second (t2-emu-bench.sh)
++	static const bool fpsLog = getenv("MUOS_DAVCAST_FPSLOG") != nullptr;
++	if (fpsLog)
++		fprintf(stderr, "davcfps speed=%.0f%% shown=%u vblanks=%u emu=%.0f%% rend=%.0f%% max=%.1fms\n", speed, framesRun,
++				vblanksRun, emuCpuUsage, rendCpuUsage, maxFrameTime);
++
+ 	resetBaseline(now);
+ }
+ 

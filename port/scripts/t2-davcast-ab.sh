@@ -6,14 +6,17 @@
 # ("davcfps") are averaged. The menu is stopped meanwhile; the CPU is held
 # at MHZ (default 1008) so that heat does not decide the result.
 #   t2-davcast-ab.sh STATE GAME KEY VARIANT...
-#     STATE    file in p3 MUOS/t2/davcast (NAME.state)
+#     STATE    file in p3 MUOS/t2/davcast (NAME.state), or none: from power-on
 #     GAME     ROM file in ROMS/DC
 #     KEY      muos-press key held during the window (r2 = accelerate)
 #     VARIANT  DIR[:key=value[,key=value]]: the build in MUOS/t2/davcast/DIR
 #              ("image" = the installed one) with transient emu.cfg values
 #              of [config] (pvr.rend=0: GLES, 4: Vulkan) or
 #              section:key=value (audio:backend=sdl2)
-#   SECS=12    window; MHZ=1008; each variant takes about SECS + 14 s
+#   SECS=12    window; MHZ=1008; WAIT=9 before the window (more for a boot);
+#              each variant takes about SECS + WAIT + 5 s. A variant called
+#              "generate" (build-davcast.sh generate) writes its profile
+#              counts to p3 MUOS/t2/davcast/gcov
 # The screen at the end of each window goes to build/logs/emu-bench/
 # ab-N.ppm: check that it is the scene (Fn+Start pauses a game before it
 # saves: make the state with kill -TERM).
@@ -21,13 +24,13 @@
 #        plain pgo plain:pvr.rend=0
 set -euo pipefail
 dev=$(dirname "$0")/device.sh
-[ $# -ge 4 ] || { sed -n '4,24p' "$0"; exit 2; }
+[ $# -ge 4 ] || { sed -n '4,27p' "$0"; exit 2; }
 state=$1 game=$2 key=$3; shift 3
 q() { printf "'%s'" "${1//\'/\'\\\'\'}"; }
 out=$(dirname "$0")/../../build/logs/emu-bench; mkdir -p "$out"
 "$dev" push "$(dirname "$0")/../../build/m7/t2-fbgrab" /run >/dev/null
 vars=; for v in "$@"; do vars="$vars $(q "$v")"; done
-"$dev" run "state=$(q "$state") game=$(q "$game") key=$key secs=${SECS:-12} khz=${MHZ:-1008}000 keep=${KEEP_STUCK:-}
+"$dev" run "state=$(q "$state") game=$(q "$game") key=$key secs=${SECS:-12} khz=${MHZ:-1008}000 keep=${KEEP_STUCK:-} wait=${WAIT:-9}
 set --$vars"'
 # an SSH session is bound to one core (the Wi-Fi side): use all, as the menu
 taskset -p f $$ > /dev/null
@@ -57,16 +60,18 @@ k=1; for v in "$@"; do
     d=${v%%:*} o=; [ "$v" = "$d" ] || o=${v#*:}
     [ "$d" = image ] || ln -sfn "$t/$d" /opt/muos/share/emulator/davcast
     if stuck; then echo "sink stuck"; [ -n "$keep" ] || setsid -w /opt/muos/script/init/S80pipewire.sh restart >/dev/null 2>&1 </dev/null; fi
-    cp "$t/$state" "$st"; l=/run/davcast-ab.log; [ ! -f $l ] || mv $l $l.prev
+    if [ "$state" = none ]; then rm -f "$st"; else cp "$t/$state" "$st"; fi
+    unset GCOV_PREFIX; lim=80; [ "$d" != generate ] || { export GCOV_PREFIX=$t/gcov; lim=600; }
+    l=/run/davcast-ab.log; [ ! -f $l ] || mv $l $l.prev
     MUOS_DAVCAST_CONFIG="$(echo "$o" | tr , "\n" | sed "/:/!s/^./config:&/" | tr "\n" , | sed "s/,\$//")" /usr/libexec/muos-flycast --dav "/mnt/mmc/ROMS/DC/$game" > $l 2>&1 &
-    sleep 9; n=$(wc -l < $l)
+    sleep $wait; n=$(wc -l < $l)
     [ "$key" = none ] || MUOS_PRESS_HOLD=$((secs + 1)) /usr/libexec/muos-press hold:$key &
     sleep 1; n=$(wc -l < $l); sleep $secs
     /run/t2-fbgrab /run/muos/ab-$k.ppm >/dev/null; k=$((k + 1))
     tail -n +$((n + 1)) $l | grep -a "^davcfps" > /run/davcast-ab.win; temp=$(($(cat /sys/class/thermal/thermal_zone0/temp) / 1000))
     p=$(pidof davcast) || { echo "$v: gone"; tail -n 3 $l; continue; }
     sleep 1; a=$(cut -d" " -f1 /proc/uptime); kill -TERM $p
-    i=0; while kill -0 $p 2>/dev/null && [ $i -lt 80 ]; do sleep 0.1; i=$((i + 1)); done; b=$(cut -d" " -f1 /proc/uptime)
+    i=0; while kill -0 $p 2>/dev/null && [ $i -lt $lim ]; do sleep 0.1; i=$((i + 1)); done; b=$(cut -d" " -f1 /proc/uptime)
     sed "s/[a-z]*=//g; s/%//g" /run/davcast-ab.win | awk -v v="$v" -v a=$a -v b=$b -v t=$temp "{ n++; s += \$2; h += \$3; e += \$5; r += \$6; if (n == 1 || \$2 < m) m = \$2 }
         END { if (n) printf \"%-28s %5.1f%% %4d%% %6.1f %5.0f%% %4.0f%% %5.1fs %4dC\n\", v, s / n, m, h / n, e / n, r / n, b - a, t; else print v \": no samples\" }"
 done'

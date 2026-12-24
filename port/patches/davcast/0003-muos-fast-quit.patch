@@ -87,7 +87,7 @@ index d270bba..f6656f3 100644
  	return rv;
  }
 diff --git a/core/linux-dist/main.cpp b/core/linux-dist/main.cpp
-index cace4bc..5c55334 100644
+index b220fe5..3afa8fb 100644
 --- a/core/linux-dist/main.cpp
 +++ b/core/linux-dist/main.cpp
 @@ -277,6 +277,12 @@ int main(int argc, char* argv[])
@@ -104,10 +104,10 @@ index cace4bc..5c55334 100644
  	os_UninstallFaultHandler();
  
 diff --git a/core/ui/gui.cpp b/core/ui/gui.cpp
-index da5f926..c941f69 100644
+index f32b46a..1f3968f 100644
 --- a/core/ui/gui.cpp
 +++ b/core/ui/gui.cpp
-@@ -510,7 +510,8 @@ static void savestate()
+@@ -511,7 +511,8 @@ static void savestate()
  {
  	// TODO save state async: png compression, savestate file compression/write
  	std::vector<u8> pngData;

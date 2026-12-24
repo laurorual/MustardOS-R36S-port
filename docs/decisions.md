@@ -350,7 +350,12 @@ overrides an earlier one where they conflict (noted inline).
     the roadmap: compatibility of its Ports folder with our port (P3).
 
 98. (2026-12-24) PokeDaisy goes on the roadmap as an optional core for
-    Pokémon games (P3), never a default.
+    Pokémon games (P3), never a default. Withdrawn by 99.
+
+99. (2026-12-24) PokeDaisy is off the roadmap: the user tried the PortMaster
+    version and its speed is not good enough on this console. DavCast,
+    DavStation and DavPSP are ported from djparentx's official repositories,
+    now public.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.
