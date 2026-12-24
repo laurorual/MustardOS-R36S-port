@@ -93,11 +93,12 @@ card, bootloader included (procedures.md).
 | `dist/firmware/test128-m21o.img.zst` (raw `f620bc2c…`, p2 `d7e02f09…`; `build/m3a/test128-m21o.p2.img`) | m21n + DSperate (NDS option), arqGBA (GBA option), Dreamcast face buttons by position | on the R35S since 2026-12-23 (trial-root T2: DSperate sleep/wake with sound and buttons back, quit 0.4 s, auto state resumed; DraStic resume 3/3; arqGBA resume, 60 fps in a level on schedutil; DavPSP with the volume bar; NES 60.00; root ro; then write-p2); round 27 passed; recovery for part of 2026-12-23; its p2 in `MUOS/trial/p2-previous.img` |
 | `dist/firmware/test128-m21n.img.zst` (raw `b28165fb…`, p2 `6154cac6…`; `build/m3a/test128-m21n.p2.img`) | m21m + DavCast (DC option), Flycast v2.7 with working L2/R2 and an uncut auto state | on the R35S since 2026-12-23 (trial-root T2: DavCast race 73–80 % at 1296 MHz, sleep/wake with sound and Wi-Fi back, quit 2.2 s and resume; Flycast v2.7 R2, whole state, clean exit; NES 59.98; root ro; then write-p2; `muos-flycast` updated in place after it); round 26 passed; recovery for part of 2026-12-23 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
+| `dist/firmware/MustardOS-R36S-port-v1.3.2.*` (raw `b9304bdf…`, p2 `da566179…`) + `build/release/…-v1.3.2-source-{1,2}.zip` | public v1.3.2, tag commit `0527b15`, same rootfs as m21p (the p2 differs only in identity, keys, password, version and first-boot flag) | public checks and all hashes OK 2026-12-23; **waiting for the publish script**; never booted itself |
 | v1.0.0-rc2 … v1.3.1.1 public | on GitHub (v1.3.1.1 = latest, 2026-12-21); local files and source zips deleted | T3 ok |
 
 `storage-retention.json`: 5/5 (M2, m21n, m21o, m21p, v1.3.2 public; m21m, m21l, m21j and m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
 v1.3.1 public files retired 2026-12-20). `build/release`: notes and
-publish script of v1.3.1.1 (templates; Portuguese notes in
+publish scripts of v1.3.1.1 (templates) and v1.3.2 (Portuguese notes in
 `docs/releases/`).
 
 ## Open problems
