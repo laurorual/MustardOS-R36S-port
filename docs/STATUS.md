@@ -211,7 +211,11 @@ deleted at the next start instead. v1.3.2's own install still loses 1 GiB
 simulated card with 1.2.5). To do for the next release: S89muos-data does
 this by itself for cards already hit; check FAT32 (same cause; `fsck.fat
 -a` may save the lost chains as FSCK*.REC); T2 on an exFAT card;
-known-issues entry.
+known-issues entry. **original32 repaired over SSH 2026-12-23** (user OK):
+3072 MB back (2250 -> 5322 MB free), every file still there, boots, sees
+v1.3.2; p3 needs `/var/lib/bluetooth` (loop on p3) unmounted before it can
+be unmounted, S76 stop leaves it. Backup and logs: `build/original32-20261223`
+(delete after the update is OK). Repeat after the v1.3.2 install (1 GiB).
 
 **Field update:** original32 (slot 1, public card) updates
 itself: Applications → Task Toolkit → Check for Online Update (rounds 22
