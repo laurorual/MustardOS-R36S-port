@@ -93,9 +93,9 @@ card, bootloader included (procedures.md).
 | `dist/firmware/test128-m21p.img.zst` (raw `a2951cd8…`, p2 `d22f32c0…`; `build/m3a/test128-m21p.p2.img`) | m21o + DraStic's left stick as the d-pad, DSperate without the lid pulse after a sleep; **v1.3.2 candidate** | on the R35S since 2026-12-23 (trial-root T2: stick in four directions, volume bar, DSperate answers the first press after a sleep, NES 60.01, root ro; then write-p2); round 28 passed; recovery 2026-12-23 to 24 |
 | `dist/firmware/test128-m21o.img.zst` (raw `f620bc2c…`, p2 `d7e02f09…`; `build/m3a/test128-m21o.p2.img`) | m21n + DSperate (NDS option), arqGBA (GBA option), Dreamcast face buttons by position | on the R35S since 2026-12-23 (trial-root T2: DSperate sleep/wake with sound and buttons back, quit 0.4 s, auto state resumed; DraStic resume 3/3; arqGBA resume, 60 fps in a level on schedutil; DavPSP with the volume bar; NES 60.00; root ro; then write-p2); round 27 passed; recovery for part of 2026-12-23; its p2 in `MUOS/trial/p2-previous.img` |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
-| v1.0.0-rc2 … v1.3.2 public | on GitHub (v1.3.2 = latest, 2026-12-23); local files and source zips deleted | T3 ok |
+| v1.0.0-rc2 … v1.3.2.1 public | on GitHub (v1.3.2.1 = latest, 2026-12-24); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 5/5 (M2, m21o, m21p, m21q, v1.3.2.1 public; m21n retired 2026-12-24; m21m, m21l, m21j and m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
+`storage-retention.json`: 4/5 (M2, m21o, m21p, m21q; m21n retired 2026-12-24; m21m, m21l, m21j and m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
 v1.3.1 public files retired 2026-12-20). `build/release`: notes and
 publish scripts of v1.3.1.1 (templates) and v1.3.2 (Portuguese notes in
 `docs/releases/`).
@@ -194,7 +194,8 @@ source; `DavMP3` (new, 2026-12-22); `dArkOSen-updates` folder 12202026.
 
 ## T3 queue
 
-**v1.3.2.1 (hotfix, user request 2026-12-23), in progress.** Updates up to
+**v1.3.2.1 (hotfix, user request 2026-12-23) is published** (2026-12-24, by
+the user; 9 assets checked against the local files, which are deleted). Updates up to
 v1.3.2 (published 2026-12-23) lose 1 GiB per update on exFAT cards:
 `rootfs.img` was deleted while it was the running root. original32 had
 lost 3072 MB; repaired over SSH (user OK), all files intact.
@@ -218,9 +219,7 @@ lost 3072 MB; repaired over SSH (user OK), all files intact.
   v1.3.2.1 through Install Firmware Update, public p2): free space 5289 MB
   before and after (no loss), rootfs.img gone at the next start, all 95
   save/state files identical, no failed service, NES 60 fps with sound
-  running, one sleep/wake in a game, Wi-Fi back. Left: the user runs `build/release/publish-v1.3.2.1.sh`
-  (9 assets, the script among them; its box is on top of the notes, FAQ
-  entry in both languages). Backup: `build/original32-20261223` (delete
+  running, one sleep/wake in a game, Wi-Fi back. Backup: `build/original32-20261223` (delete
   once the user confirms).
 
 **Field update:** original32 (slot 1, public card) updates
