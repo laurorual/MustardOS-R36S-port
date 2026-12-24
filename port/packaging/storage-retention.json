@@ -37,6 +37,15 @@
         "dist/firmware/test128-m21q.manifest",
         "build/m3a/test128-m21q.p2.img"
       ]
+    },
+    "test128-m21r": {
+      "reason": "Candidate for v1.3.3 (round 29 pending): m21q + DavCast and DavStation v1.0.0 as the Dreamcast and PlayStation defaults, OpenBIOS, memory cards copied from the cores",
+      "files": [
+        "dist/firmware/test128-m21r.img.zst",
+        "dist/firmware/test128-m21r.img.zst.sha256",
+        "dist/firmware/test128-m21r.manifest",
+        "build/m3a/test128-m21r.p2.img"
+      ]
     }
   },
   "keep": {

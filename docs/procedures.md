@@ -584,6 +584,8 @@ in the script), then
 `firmware-inputs.py pin-tree`/`pin-file`. P3 (GCC 13 SDK, offline):
 `build-yabasanshiro-pirry.sh` and `build-davstation.sh fetch|deps|build`
 (`RESUME=1` goes on after a compile error), pinned by `stage-k510.sh pin`;
+`build-openbios.sh` makes DavStation's PS1 BIOS from source (run it before
+`build-davstation.sh`, which packs it);
 `build-davcast.sh fetch|build` (a new PGO profile: `generate`, play on the
 device with `GCOV_PREFIX` set, `pull`, `profile DIR`; `build-dsperate.sh fetch|build`
 the same way (`plain` = no profile; `t2-nds-ab.sh` with a variant called
@@ -592,7 +594,9 @@ A new emulator is tested without a new image: its tree on p3 linked into
 `/opt/muos/share/emulator` (a boot tmpfs), changed `/usr/libexec` scripts
 bind-mounted, then `S99muos-ui stop`/`start`; all gone at a reboot.
 Bench: `t2-emu-bench.sh` (emulators that log their own speed),
-`t2-davcast-ab.sh` (builds and settings on one state), `t2-nds-ab.sh`
+`t2-davcast-ab.sh` and `t2-davstation-ab.sh` (builds and settings on one
+state), `t2-emu-sleep.sh` (volume bar, sleep, wake, quit and resume of a
+standalone), `t2-nds-ab.sh`
 (DraStic and DSperate builds) and `t2-core-ab.sh` (libretro cores and
 Mupen64Plus) from power-on with scripted keys, a contact sheet per run: look
 at it, a menu, title or paused game is not a measurement. On N64 the

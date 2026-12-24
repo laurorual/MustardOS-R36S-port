@@ -4,6 +4,17 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
+## Dav v1.0.0 — DavCast and DavStation as defaults (2026-12-24, m21r; round 29 pending)
+
+Decisions 99-101; benches in emulator-survey.md. DavPSP needed nothing: the
+port already shipped its v1.0.0. T2 on the m21r trial root (5.10): the
+migrations set DC and PSX and leave per-game choices alone; the PS1 card and
+the VMU are copied only when the new emulator has none in use; volume bar,
+sleep, sound, quit and resume OK in both; CTR starts without a BIOS file
+(OpenBIOS); NES 59.99. Then write-p2 and a normal start. On the 4.4 kernel
+(OpenGL ES, one-shot trial boot) the same round trip passes: Crazy Taxi
+89-99 % before and 93-99 % after the sleep, CTR 100 %.
+
 ## P3 — new standalone emulators (2026-12-22/23, m21l–m21p; for v1.3.2)
 
 DavPSP (round 25), then yabasanshiro-pirry, DavStation and DavCast (round
