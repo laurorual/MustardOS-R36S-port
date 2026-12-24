@@ -195,27 +195,22 @@ source; `DavMP3` (new, 2026-12-22); `dArkOSen-updates` folder 12202026.
 
 ## T3 queue
 
-**v1.3.2 is published (2026-12-23, by the user).** original32 has too little
-free space for the update: the updater asks for 2.8 GB although a public
-card needs about 1.5 GB (it counted the old-p2 copy only developer cards
-keep). Fixed for the next release: 1.8 GB (install 1.3 GB), and leftovers
-of a failed update in `MUOS/trial` are removed first (T0/T1 with stubs; T2
-pending; then FAQ and known-issues get the new numbers).
-
-**Every update loses 1 GiB on an exFAT card** (seen on original32 over SSH
-2026-12-23: 3 updates, 3071 MB marked used without a file): `rootfs.img`
-was deleted while it was the running root. Fixed for the next release:
-deleted at the next start instead. v1.3.2's own install still loses 1 GiB
-(the new version's code does it). Space comes back only with `fsck.exfat
--y -s` (p3 unmounted) and deleting `LOST+FOUND/FILE*.CHK` (tested on a
-simulated card with 1.2.5). To do for the next release: S89muos-data does
-this by itself for cards already hit; check FAT32 (same cause; `fsck.fat
--a` may save the lost chains as FSCK*.REC); T2 on an exFAT card;
-known-issues entry. **original32 repaired over SSH 2026-12-23** (user OK):
-3072 MB back (2250 -> 5322 MB free), every file still there, boots, sees
-v1.3.2; p3 needs `/var/lib/bluetooth` (loop on p3) unmounted before it can
-be unmounted, S76 stop leaves it. Backup and logs: `build/original32-20261223`
-(delete after the update is OK). Repeat after the v1.3.2 install (1 GiB).
+**v1.3.2.1 (hotfix, user request 2026-12-23), in progress.** Updates up to
+v1.3.2 (published 2026-12-23) lose 1 GiB per update on exFAT cards:
+`rootfs.img` was deleted while it was the running root. original32 had
+lost 3072 MB; repaired over SSH (user OK), all files intact.
+- `muos-update`: deletes it at the next start, asks for 1.8 / 1.3 GB
+  (public cards), removes what failed updates left (T1 stubs).
+- `muos-reclaim-space` (S89, once per exFAT card; FAT32: the 1 GiB
+  `FSCKnnnn.REC`): T2 `t2-reclaim-space.sh` pending on test128.
+- `port/packaging/free-update-space.sh` (release asset, for v1.2.0 to
+  v1.3.2, through `MUOS/init`): **T2 on original32 (v1.3.1.1, exFAT) OK**: a
+  recreated 100 MB loss came back, files identical. First try hit "busy"
+  (an orphaned `sleep 20` of the battery service holds a log): it now waits.
+  FAT32 path not tested on a card.
+- Image: test128-m21q (p2 `c1709f7a...`). To do: T2 on test128, public
+  image, source zips, publish script (with the extra asset). Backup of
+  original32: `build/original32-20261223` (delete after its update is OK).
 
 **Field update:** original32 (slot 1, public card) updates
 itself: Applications → Task Toolkit → Check for Online Update (rounds 22

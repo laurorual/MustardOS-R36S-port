@@ -79,11 +79,20 @@ if grep -q "^$dev " /proc/mounts; then
 fi
 c=$(fsck.exfat -n "$dev" 2>&1)
 case $c in
-*': clean.'*) r=$(fsck.exfat -y -s "$dev" 2>&1); rc=$? ;;
+*': clean.'*)
+    # a stopped service's last `sleep` can hold a log on the card up to 20 s
+    n=0
+    while :; do
+        r=$(fsck.exfat -y -s "$dev" 2>&1); rc=$?
+        case $r in *busy*) ;; *) break ;; esac
+        [ $n -lt 45 ] || break
+        sleep 1; n=$((n + 1))
+    done ;;
 *) r=$c rc=99 ;;
 esac
 mount -t exfat -o "$opt" "$dev" "$data" || { reboot; exit; }
-if [ "$rc" = 99 ]; then say "the card has errors, nothing done: $r"; over failed; fi
+# 0 = clean, 1 = repaired
+[ "$rc" -le 1 ] || { say "nothing given back (rc=$rc): $r"; over failed; }
 n=0 kb=0
 for f in "$data/LOST+FOUND"/FILE*.CHK; do
     [ -f "$f" ] || continue
