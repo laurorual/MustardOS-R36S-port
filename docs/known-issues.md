@@ -64,9 +64,9 @@ MustardOS team.
 ## Systems
 
 - **Heavy systems are limited by heat, not settings:** PSP (God of War
-  playable with frame skip 1), Dreamcast (most games full speed, some
-  heavy scenes slow down), Saturn (Sonic R 20–25 fps: only light games
-  are playable). Play them on battery; charging while playing heats the
+  at about 90 % speed), Dreamcast (most games full speed, some heavy
+  scenes slow down), Saturn (Sonic R races at 36–60 fps once the console
+  is hot). Play them on battery; charging while playing heats the
   SoC and slows the CPU.
 - **PlayStation with a shader:** the heaviest games (Crash Team Racing)
   slow down a little and the sound can crackle with a colour shader on;
@@ -74,6 +74,8 @@ MustardOS team.
   `MUOS/bios`) helps. Lighter games (NASCAR Rumble) run well with one.
 - Standalone N64 (Mupen64Plus): screenshots are saved without a visual
   confirmation.
+- Nintendo DS: DraStic shows a brief glitch in Mario Kart DS's course
+  intro; DSperate (Content Core) does not.
 - Many new systems were checked only with test content; please report
   games that misbehave.
 

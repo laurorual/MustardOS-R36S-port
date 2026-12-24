@@ -37,6 +37,15 @@
         "dist/firmware/test128-m21o.manifest",
         "build/m3a/test128-m21o.p2.img"
       ]
+    },
+    "test128-m21p": {
+      "reason": "v1.3.2 candidate: m21o + DraStic's left stick as the d-pad, DSperate without the lid pulse after a sleep; round 28",
+      "files": [
+        "dist/firmware/test128-m21p.img.zst",
+        "dist/firmware/test128-m21p.img.zst.sha256",
+        "dist/firmware/test128-m21p.manifest",
+        "build/m3a/test128-m21p.p2.img"
+      ]
     }
   },
   "keep": {

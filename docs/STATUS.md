@@ -51,8 +51,8 @@ release.**
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21o** since
-  2026-12-23 (write-p2 over m21n, kept in `MUOS/trial/p2-previous.img`;
+  "R36S-V12 2023-08-18 Panel 0"; test128 in slot 1 runs **m21p** since
+  2026-12-23 (write-p2 over m21o, kept in `MUOS/trial/p2-previous.img`;
   the card was reflashed 2026-12-20, p3 restored from
   `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
@@ -89,8 +89,9 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21o.img.zst` (raw `f620bc2c…`, p2 `d7e02f09…`; `build/m3a/test128-m21o.p2.img`) | m21n + DSperate (NDS option), arqGBA (GBA option), Dreamcast face buttons by position | on the R35S since 2026-12-23 (trial-root T2: DSperate sleep/wake with sound and buttons back, quit 0.4 s, auto state resumed; DraStic resume 3/3; arqGBA resume, 60 fps in a level on schedutil; DavPSP with the volume bar; NES 60.00; root ro; then write-p2); round 27 passed; **recovery since 2026-12-23** |
-| `dist/firmware/test128-m21n.img.zst` (raw `b28165fb…`, p2 `6154cac6…`; `build/m3a/test128-m21n.p2.img`) | m21m + DavCast (DC option), Flycast v2.7 with working L2/R2 and an uncut auto state | on the R35S since 2026-12-23 (trial-root T2: DavCast race 73–80 % at 1296 MHz, sleep/wake with sound and Wi-Fi back, quit 2.2 s and resume; Flycast v2.7 R2, whole state, clean exit; NES 59.98; root ro; then write-p2; `muos-flycast` updated in place after it); round 26 passed; recovery for part of 2026-12-23; its p2 in `MUOS/trial/p2-previous.img` |
+| `dist/firmware/test128-m21p.img.zst` (raw `a2951cd8…`, p2 `d22f32c0…`; `build/m3a/test128-m21p.p2.img`) | m21o + DraStic's left stick as the d-pad, DSperate without the lid pulse after a sleep; **v1.3.2 candidate** | on the R35S since 2026-12-23 (trial-root T2: stick in four directions, volume bar, DSperate answers the first press after a sleep, NES 60.01, root ro; then write-p2); round 28 open |
+| `dist/firmware/test128-m21o.img.zst` (raw `f620bc2c…`, p2 `d7e02f09…`; `build/m3a/test128-m21o.p2.img`) | m21n + DSperate (NDS option), arqGBA (GBA option), Dreamcast face buttons by position | on the R35S since 2026-12-23 (trial-root T2: DSperate sleep/wake with sound and buttons back, quit 0.4 s, auto state resumed; DraStic resume 3/3; arqGBA resume, 60 fps in a level on schedutil; DavPSP with the volume bar; NES 60.00; root ro; then write-p2); round 27 passed; **recovery since 2026-12-23**; its p2 in `MUOS/trial/p2-previous.img` |
+| `dist/firmware/test128-m21n.img.zst` (raw `b28165fb…`, p2 `6154cac6…`; `build/m3a/test128-m21n.p2.img`) | m21m + DavCast (DC option), Flycast v2.7 with working L2/R2 and an uncut auto state | on the R35S since 2026-12-23 (trial-root T2: DavCast race 73–80 % at 1296 MHz, sleep/wake with sound and Wi-Fi back, quit 2.2 s and resume; Flycast v2.7 R2, whole state, clean exit; NES 59.98; root ro; then write-p2; `muos-flycast` updated in place after it); round 26 passed; recovery for part of 2026-12-23 |
 | `dist/firmware/test128-m21m.img.zst` (raw `b23fcad3…`, p2 `8f4c6e74…`; `build/m3a/test128-m21m.p2.img`) | m21l + yabasanshiro-pirry (Saturn default), DavStation (PS1 option) | on the R35S since 2026-12-23 (trial-root T2: NES 59.95, CTR in DavStation 100 %, sleep in DavStation, Sonic R 43–62/60 throttled, no-BIOS fallback, S91 migration, PSP DavPSP 21.3 flips/s at a throttled 672 MHz, root ro; then write-p2); replaced by m21n the same day |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.1.1 public | on GitHub (v1.3.1.1 = latest, 2026-12-21); local files and source zips deleted | T3 ok |
@@ -112,9 +113,10 @@ publish script of v1.3.1.1 (templates; Portuguese notes in
 - **DraStic at start** (2026-12-23, bench script only): the first
   5 starts that loaded an auto state ended in its 6-s no-picture
   watchdog; the next 6 were fine, and so were 3 of 3 through the menu's
-  path. Cause open; watch for user reports.
+  path. None in round 27 (the user).
+  Cause open; watch for user reports.
 - **Heavy systems:** held by heat, not the clock cap; best on battery.
-  Saturn too heavy for Sonic R.
+  Saturn's Sonic R: 36-60 fps in a race (pirry).
 - **Audio:** occasional PipeWire sink stall (self-healed before each
   game, cause open); 200 % overdrive distorts (as upstream).
 - **Panel 4 user (2026-11-26/27):** black screen and B lowering the
