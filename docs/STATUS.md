@@ -203,14 +203,14 @@ None open.
    Fn+Start quits; opened again it goes on from the same point.
 4. Explorar → PSX → R4 and Tekken 3, a race and a fight: full speed, clean
    sound, controls right.
-5. A PS1 game with a save made before in PCSX ReARMed: the save is in the
-   game's own load screen.
+5. Before saving in R4 on DavStation: X on R4 → Opções do conteúdo → Núcleo
+   do conteúdo → PCSX ReARMed; it plays with muOS's own menu; save in the
+   game, Fn+Start. Back to DavStation (DavOS) the same way: the save is in
+   the game's load screen.
 6. In a PS1 game: Fn opens DavStation's menu, the volume bar, Fn+Start
    quits, opened again it goes on from the same point.
 7. Sleep (power button, about 1 min) in a Dreamcast and in a PS1 game:
    picture, sound and buttons back.
-8. X on a PS1 game → Opções do conteúdo → Núcleo do conteúdo → PCSX
-   ReARMed: it plays with muOS's own menu; then back to DavStation (DavOS).
 Clean result: m21r becomes recovery, m21o is retired, v1.3.3 is prepared.
 
 **v1.3.2.1 (hotfix, user request 2026-12-23) is published** (2026-12-24, by
