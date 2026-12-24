@@ -42,9 +42,23 @@ repo='' api=https://api.github.com
 [ ! -r /run/muos/update-test ] || . /run/muos/update-test
 api=${MUOS_UPDATE_API:-$api/repos/$repo/releases/latest}
 release=${MUOS_UPDATE_RELEASE:-$(sed -n 's/^release=//p' /etc/muos-port-release 2>/dev/null)}
-# free MB on the card that fetch (the download, the unpacked p2 and the old
-# p2 kept by write-p2) and stage need
-need_fetch=2800 need_stage=2300
+# free MB on the card that fetch (the download and the unpacked p2) and stage
+# need. Only a developer card keeps the old p2 too (write-p2), 1 GiB more:
+# up to v1.3.2 every card was asked for that room.
+need_fetch=1800 need_stage=1300
+[ ! -e /etc/muos-developer ] || { need_fetch=2800 need_stage=2300; }
+# leftovers: what an update that failed or was cut off left behind (1 GiB
+# each), and the old p2 that v1.0.0-rc2 kept on public cards. Not while an
+# update waits for its restart (pending), runs, or on a developer card.
+leftovers() {
+    [ ! -e /etc/muos-developer ] && [ ! -f "$upd/pending" ] || return 0
+    ! on_trial || return 0
+    (
+        flock -n 9 || exit 0
+        rm -f "$trial/rootfs.img" "$trial/rootfs.img.tmp" "$trial/p2-previous.img" \
+            "$trial/p2-previous.img.tmp" "$trial/p2-previous.img.sha256"
+    ) 9> /run/muos/update.lock
+}
 free_mb() { df -m /userdata | awk 'NR == 2 {print $4}'; }
 # short fetch|stage: MB still to free (0 when there is room); a partial
 # download counts as space already taken by the update
@@ -123,7 +137,7 @@ status)
     ls "$upd"/*.p2.img.gz 2>/dev/null || : ;;
 check) check ;;
 fetch) fetch ;;
-short) case ${2:-} in fetch | stage) short "$2" ;; *) echo 'short fetch|stage' >&2; exit 2 ;; esac ;;
+short) case ${2:-} in fetch | stage) leftovers; short "$2" ;; *) echo 'short fetch|stage' >&2; exit 2 ;; esac ;;
 version) version "${2:-$release}" ;;
 stage)
     lock

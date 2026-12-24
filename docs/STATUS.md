@@ -195,7 +195,14 @@ source; `DavMP3` (new, 2026-12-22); `dArkOSen-updates` folder 12202026.
 
 ## T3 queue
 
-**After v1.3.2 is published:** original32 (slot 1, public card) updates
+**v1.3.2 is published (2026-12-23, by the user).** original32 has too little
+free space for the update: the updater asks for 2.8 GB although a public
+card needs about 1.5 GB (it counted the old-p2 copy only developer cards
+keep). Fixed for the next release: 1.8 GB (install 1.3 GB), and leftovers
+of a failed update in `MUOS/trial` are removed first (T0/T1 with stubs; T2
+pending; then FAQ and known-issues get the new numbers).
+
+**Field update:** original32 (slot 1, public card) updates
 itself: Applications → Task Toolkit → Check for Online Update (rounds 22
 and 24's deferred item), then a game, sleep/wake and Wi-Fi.
 
