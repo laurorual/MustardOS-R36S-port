@@ -23,6 +23,9 @@ from source, are now the defaults.
 - **Volume and brightness bar:** it now shows in DavStation on the 4.4 kernel
   too, and right after a sleep in every game (before, only after some
   seconds).
+- **No sound in the menu:** in rare cases the sound service stopped after the
+  start and the menu stayed silent until the next game. It now comes back by
+  itself after a few seconds.
 - **After trying the 4.4 kernel**, DavCast and DavStation go back to the
   faster Vulkan graphics on 5.10 by themselves (before, they stayed on
   OpenGL).

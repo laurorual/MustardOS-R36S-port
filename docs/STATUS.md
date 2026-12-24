@@ -119,6 +119,14 @@ publish scripts of v1.3.1.1 (templates) and v1.3.2 (Portuguese notes in
 
 ## Open problems
 
+- **WirePlumber ends by itself** ~20 s after the menu comes up (m20b, m21s;
+  no message): cause unknown. `muos-headphone` starts it again (not in m21s);
+  its log line "is gone" in `MUOS/log/system/headphone.log` counts the cases. If it
+  ends inside a standalone, sound returns only when the game is closed.
+- **Wi-Fi driver oops at shutdown** (once, m21s, 5.10, 2026-12-24 19:29:
+  8821cu `_rtw_read16` from the Bluetooth coexistence timer, saved in
+  `MUOS/log/pstore/20261224-223015`): panic, so the console restarts instead
+  of finishing the shutdown. Not investigated.
 - **Licences:** Exophase (DraStic) never answered; Hardkernel answered
   without a position (decision 47). LICENSING.md request log.
 - **Wi-Fi:** warm-reboot H2C error (1 in 7); the watchdog
@@ -204,7 +212,10 @@ m21s (milestones "Dav v1.0.0"). It ran on OpenGL by accident, so:
 2. Explorar → PSX → Tekken 3, a fight: full speed, clean sound; both bars.
 3. In one of them, sleep about 1 min; press volume right after the wake: the
    bar shows at once.
-Clean result: m21s becomes recovery, m21o is retired, v1.3.3 is prepared.
+Clean result: the next image (m21s + the WirePlumber restart, built to p2 but
+not made yet) gets its trial-root T2, becomes recovery, m21o is retired and
+v1.3.3 is prepared. Until then the restart is only a bind mount on the bench
+console, gone at a reboot.
 
 **v1.3.2.1 (hotfix, user request 2026-12-23) is published** (2026-12-24, by
 the user; 9 assets checked against the local files, which are deleted). Updates up to

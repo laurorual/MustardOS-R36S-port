@@ -83,6 +83,47 @@ switch_volume() {
         SAVE_SINK_VOLUME >/dev/null 2>&1
     fi
 }
+# v1.3.3: WirePlumber ended by itself ~20 s after the menu came up (twice:
+# m20b T2 and round 30; no message, cause unknown) and left PipeWire
+# without a sink: silence until the next game start, where muos-frontend's
+# audio_check restarts both. Here it is started again alone, as S80 does:
+# PipeWire keeps its clients, so the menu or the game goes on with sound.
+# Only once it had been seen running, after 3 s without it and with no S80
+# at work; at most 5 times per boot. A new sink starts at 100 %, so the
+# output stays off until the level is set.
+# Only with the menu or muxretro up. In a standalone it waits for the game to
+# end (T2): an ALSA client (DavCast) and the new WirePlumber relink each other
+# without end, at full CPU, and wpctl hangs; SDL3 (DavStation) had dropped its
+# stream. So wpctl gets a time limit, and one that hangs ends WirePlumber.
+wp='' miss=0 restarts=0
+ui_up() { pgrep -f '^/opt/muos/frontend/mux(frontend|retro)' > /dev/null; }
+wp_watch() {
+    c=; [ -z "$wp" ] || read -r c 2>/dev/null < "/proc/$wp/comm" || :
+    [ "$c" != wireplumber ] || { miss=0; return; }
+    p=$(pidof -s wireplumber) && { wp=$p miss=0; return; }
+    [ -n "$wp" ] && [ "$restarts" -lt 5 ] || return
+    if ! pidof pipewire > /dev/null || pgrep -f S80pipewire.sh > /dev/null || ! ui_up; then miss=0; return; fi
+    miss=$((miss + 1)); [ "$miss" -ge 3 ] || return
+    miss=0 restarts=$((restarts + 1))
+    say "WirePlumber (pid $wp) is gone: starting it again ($restarts)"
+    amixer -q -c 0 sset 'Playback Path' OFF 2>/dev/null
+    { setsid wireplumber < /dev/null; echo "wireplumber ended: rc=$?"; } > /run/muos/wireplumber-again.log 2>&1 &
+    n=0; until timeout 2 wpctl get-volume @DEFAULT_AUDIO_SINK@ > /dev/null 2>&1; do
+        [ $? -lt 124 ] || break # it hung
+        n=$((n + 1)); [ "$n" -lt 30 ] || break
+        sleep 0.1
+    done
+    LOAD_SINK_VOLUME > /dev/null 2>&1 || :
+    level=$(GET_SAVED_AUDIO_VOLUME)
+    if timeout 2 wpctl set-volume @DEFAULT_AUDIO_SINK@ "${level}%" 2>/dev/null &&
+        timeout 2 wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 2>/dev/null; then
+        say "sink back, volume ${level}%"
+    else
+        say "no usable sink: WirePlumber stopped again"; pkill -9 -x wireplumber
+    fi
+    if [ "$last" = 1 ]; then path=HP; else path=$default; fi
+    amixer -q -c 0 sset 'Playback Path' "$path" 2>/dev/null || say "path $path refused"
+}
 last='' first=1
 while :; do
     now=$(jack)
@@ -93,5 +134,6 @@ while :; do
         amixer -q -c 0 sset 'Playback Path' "$path" 2>/dev/null && say "jack=$now path=$path" || say "jack=$now path $path refused"
         last=$now first=0
     fi
+    wp_watch
     sleep 1
 done

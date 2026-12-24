@@ -32,6 +32,16 @@ round ran without Vulkan. Fixed for m21s:
 Not a fault: DavCast's menu is on Select (as in Flycast), not on Fn; the
 checklist was wrong.
 
+**No sound in the menu on m21s (the user, 2026-12-24, before round 30).**
+WirePlumber had ended by itself 22 s after the menu came up (bluetoothd lost
+its endpoints then), without a message, crash or OOM; PipeWire stayed without
+a sink and the menu was silent for over an hour, as audio_check only looks
+before a game. Second time (first: m20b); cause unknown. `muos-headphone`
+now starts it again within ~4 s in the menu and in muxretro games, at the
+same volume. In a standalone it waits for the menu: DavCast (ALSA) and the
+new WirePlumber relink without end at full CPU, DavStation (SDL3) has
+dropped its stream. T2 `t2-wireplumber.sh` (new).
+
 ## P3 — new standalone emulators (2026-12-22/23, m21l–m21p; for v1.3.2)
 
 DavPSP (round 25), then yabasanshiro-pirry, DavStation and DavCast (round
