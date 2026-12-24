@@ -227,3 +227,9 @@ printf 'English\n' > "$c/settings/general/language"
 printf '50\n' > "$c/settings/general/volume"
 printf '0\n' > "$c/settings/advanced/volume"
 printf '0\n' > "$c/system/debug_mode"
+# v1.3.2.1: muos-run-bounded refuses more than 120 s (exit 125, the step
+# doesn't run at all; a 230 s S89 left the card unmounted)
+for n in $(sed -n 's/.*) echo \([0-9]*\) ;;.*/\1/p' "$1/usr/libexec/muos-rc") \
+    $(grep -rhoE 'muos-run-bounded [0-9]+' "$1/etc/init.d" "$1/usr/libexec" "$1/sbin" 2>/dev/null | cut -d' ' -f2); do
+    [ "$n" -ge 1 ] && [ "$n" -le 120 ] || { echo "muos-run-bounded limit $n is over its maximum (120)" >&2; exit 1; }
+done

@@ -19,7 +19,7 @@
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 dev=$1 t=$2 mnt=$3 opt=$4 checked=$5
 port=$mnt/MUOS/port log=$mnt/MUOS/log/space-reclaimed.log
-run() { if [ -x /usr/libexec/muos-run-bounded ]; then /usr/libexec/muos-run-bounded 100 "$@"; else "$@"; fi; }
+run() { if [ -x /usr/libexec/muos-run-bounded ]; then /usr/libexec/muos-run-bounded 60 "$@"; else "$@"; fi; }
 say() { mkdir -p "$mnt/MUOS/log"; echo "$(date '+%F %T') $*" >> "$log"; }
 case $t in
 vfat)

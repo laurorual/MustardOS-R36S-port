@@ -34,19 +34,22 @@ mount_p3() {
         vfat) chk="fsck.fat -a -w" o=uid=0,gid=0,fmask=0022,dmask=0022,utf8,shortname=mixed,errors=remount-ro ;;
         *) t=ext4 chk="e2fsck -p" o=data=ordered ;;
     esac
-    fsck=
+    fsck='' took=99
     if command -v "${chk%% *}" >/dev/null; then
         t0=$(cut -d' ' -f1 /proc/uptime)
         # shellcheck disable=SC2086 # the checker and its flags
         out=$(/usr/libexec/muos-run-bounded 100 $chk "$p3" 2>&1); rc=$?
+        took=$(awk -v a="$t0" '{printf "%d", $1 - a}' /proc/uptime)
         fsck="$t0 $chk rc=$rc took=$(awk -v a="$t0" '{print $1 - a}' /proc/uptime)s
 $out"
         case $rc in 0|1) ;; *) echo "data: ${chk%% *} rc=$rc, mounting anyway" ;; esac
     fi
     o=rw,noatime,nosuid,nodev,$o
     mount -t "$t" -o "$o" "$p3" "$data" || return 1
-    # v1.3.2.1: the space earlier updates lost on exFAT/FAT32
-    [ "$t" = ext4 ] || [ ! -x /usr/libexec/muos-reclaim-space ] ||
+    # v1.3.2.1: the space earlier updates lost on exFAT/FAT32. It checks the
+    # card once more (bounded to 60 s): only when the first check was quick,
+    # as muos-rc ends this whole step after 120 s.
+    [ "$t" = ext4 ] || [ "$took" -gt 30 ] || [ ! -x /usr/libexec/muos-reclaim-space ] ||
         /usr/libexec/muos-reclaim-space "$p3" "$t" "$data" "$o" "$fsck" ||
         mount -t "$t" -o "$o" "$p3" "$data"
 }

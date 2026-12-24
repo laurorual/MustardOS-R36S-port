@@ -171,6 +171,24 @@ Flycast 2021, Naomi/Atomiswave, Amiberry, Hatari, VICE, ...) after that.
 Heavy-system rule (AGENTS.md): performance first. Benches and candidates:
 [emulator-survey.md](emulator-survey.md).
 
+**To do: Pocket Native compatibility** (user request 2026-12-23,
+https://github.com/whovian64/pocket-native, MIT, Rust; v0.7.2 looked at):
+Nintendo 3DS games recompiled to ARM64 ahead of time on the user's PC, not
+an emulator we would build. The author's main test handheld is the R36S on
+ArkOS; muOS is reported working on H700 devices and the Brick Pro. Its
+folder goes to `ROMS/Ports/Pocket Native`, one `.sh` per game. To check on
+our port, with a game of the user's own dump:
+- the `.sh` files show up and start from Ports (subfolder; exFAT/FAT32/EXT4
+  cards; the libraries it expects);
+- screen (KMS or framebuffer, OpenGL ES 3.1 on the Mali-G31 blob, then
+  Vulkan on 5.10), ALSA sound beside PipeWire, evdev buttons and sticks;
+- Fn: a tap opens its menu and Fn+Start quits, against our own Fn hotkeys,
+  volume and brightness; the no-Fn models (L3 + R2, L3 + Start);
+- sleep/wake, memory use (1 GB, swap/zram), the governor, a clean way back
+  to the menu.
+Fix what is ours, report what is theirs upstream; then a FAQ entry and a
+CHANGELOG line. The image ships neither games nor built titles.
+
 ## Other tracks (unscheduled)
 
 - Fixes found in M22: the root staying rw (fixed in M21: the Bluetooth

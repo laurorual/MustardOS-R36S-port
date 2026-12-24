@@ -341,5 +341,13 @@ overrides an earlier one where they conflict (noted inline).
     Then the release. arqPSX waits for the version after. The arq* cores
     are pinned to a release and enter as options first.
 
+96. (2026-12-23) The space lost by updates on exFAT cards is critical: fix
+    it in a release right away (v1.3.2.1 on top of v1.3.2, so that v1.3.2
+    users get it too), clean up what past updates left by itself, and give
+    users of older versions a script that frees the space before updating.
+
+97. (2026-12-23) Pocket Native (3DS games recompiled for the R36S) goes on
+    the roadmap: compatibility of its Ports folder with our port (P3).
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.
