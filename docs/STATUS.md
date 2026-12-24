@@ -202,6 +202,17 @@ keep). Fixed for the next release: 1.8 GB (install 1.3 GB), and leftovers
 of a failed update in `MUOS/trial` are removed first (T0/T1 with stubs; T2
 pending; then FAQ and known-issues get the new numbers).
 
+**Every update loses 1 GiB on an exFAT card** (seen on original32 over SSH
+2026-12-23: 3 updates, 3071 MB marked used without a file): `rootfs.img`
+was deleted while it was the running root. Fixed for the next release:
+deleted at the next start instead. v1.3.2's own install still loses 1 GiB
+(the new version's code does it). Space comes back only with `fsck.exfat
+-y -s` (p3 unmounted) and deleting `LOST+FOUND/FILE*.CHK` (tested on a
+simulated card with 1.2.5). To do for the next release: S89muos-data does
+this by itself for cards already hit; check FAT32 (same cause; `fsck.fat
+-a` may save the lost chains as FSCK*.REC); T2 on an exFAT card;
+known-issues entry.
+
 **Field update:** original32 (slot 1, public card) updates
 itself: Applications → Task Toolkit → Check for Online Update (rounds 22
 and 24's deferred item), then a game, sleep/wake and Wi-Fi.
