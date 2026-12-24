@@ -4,7 +4,7 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
-## Dav v1.0.0 — DavCast and DavStation as defaults (2026-12-24, m21r; round 29 pending)
+## Dav v1.0.0 — DavCast and DavStation as defaults (2026-12-24, m21r and m21s; round 30 pending)
 
 Decisions 99-101; benches in emulator-survey.md. DavPSP needed nothing: the
 port already shipped its v1.0.0. T2 on the m21r trial root (5.10): the

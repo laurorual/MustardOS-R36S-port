@@ -47,7 +47,7 @@ Benches: emulator-survey. DavPSP (decision 91) is the PSP default since
 m21l. **Decision 95's list is done (rounds 27 and 28 passed). v1.3.2 was published 2026-12-23 with
 `build/release/publish-v1.3.2.sh`.**
 
-**Dav v1.0.0: done to T2 2026-12-24, round 29 (T3 queue) pending (user, 2026-12-24; decision 99).** The official
+**Dav v1.0.0: done to T2 2026-12-24, round 30 (T3 queue) pending (user, 2026-12-24; decision 99).** The official
 repositories github.com/djparentx/{Davcast,DavStation,DavPSP} are public.
 1. DavPSP: the port already ships the official v1.0.0 (`e6e36db7`; only
    the README changed after it). Nothing to do.
@@ -59,7 +59,7 @@ repositories github.com/djparentx/{Davcast,DavStation,DavPSP} are public.
 4. Defaults (decision 100): DC → DavCast, PSX → DavStation (S91 migrations
    `p3-davcast`, `p3-davstation`; per-game choices stay). The libretro
    cores' memory cards are copied when the new emulator has none in use.
-5. Licences, source bundle, texts, image m21r, trial-root T2, write-p2.
+5. Licences, source bundle, texts, image m21s (m21r before round 29), trial-root T2, write-p2.
 Tests: T1 ELF deps; T2 A/B, resume, sleep, volume bar, quit, old states and
 settings. T3: one short round (Dreamcast, PS1 with and without a BIOS).
 
@@ -68,7 +68,7 @@ settings. T3: one short round (Dreamcast, PS1 with and without a BIOS).
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
   "R36S-V12 2023-08-18 Panel 0"; test128 is in
-  the console and runs **m21r** since 2026-12-24 (write-p2 over m21q, which is
+  the console and runs **m21s** since 2026-12-24 (write-p2 over m21r, which is
   kept in `MUOS/trial/p2-previous.img`; the card was reflashed 2026-12-20, p3 restored from
   `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
@@ -105,14 +105,14 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21r.img.zst` (raw `5561431f…`, p2 `eb129946…`; `build/m3a/test128-m21r.p2.img`) | m21q + DavCast and DavStation v1.0.0 as the Dreamcast and PS1 defaults, OpenBIOS, memory cards copied from the cores; **v1.3.3 candidate** | on test128 since 2026-12-24 (trial-root T2, then write-p2; normal start OK; both emulators also on 4.4); round 29 pending |
+| `dist/firmware/test128-m21s.img.zst` (raw `5d07f0ef…`, p2 `0beb6adc…`; `build/m3a/test128-m21s.p2.img`) | m21q + DavCast and DavStation v1.0.0 as the Dreamcast and PS1 defaults, OpenBIOS, memory cards copied from the cores, round 29's fixes; **v1.3.3 candidate** | on test128 since 2026-12-24 (trial-root T2, then write-p2; normal start OK); round 30 pending |
 | `dist/firmware/test128-m21q.img.zst` (raw `94fd601c…`, p2 `7342cff1…`; `build/m3a/test128-m21q.p2.img`) | m21p + updates that lose no card space, `muos-reclaim-space`; the rootfs of **v1.3.2.1** | on test128 2026-12-24 (trial root, then write-p2; normal start OK); its public p2 on original32, all checks OK; **recovery since 2026-12-24** |
 | `dist/firmware/test128-m21p.img.zst` (raw `a2951cd8…`, p2 `d22f32c0…`; `build/m3a/test128-m21p.p2.img`) | m21o + DraStic's left stick as the d-pad, DSperate without the lid pulse after a sleep; **v1.3.2 candidate** | on the R35S since 2026-12-23 (trial-root T2: stick in four directions, volume bar, DSperate answers the first press after a sleep, NES 60.01, root ro; then write-p2); round 28 passed; recovery 2026-12-23 to 24 |
 | `dist/firmware/test128-m21o.img.zst` (raw `f620bc2c…`, p2 `d7e02f09…`; `build/m3a/test128-m21o.p2.img`) | m21n + DSperate (NDS option), arqGBA (GBA option), Dreamcast face buttons by position | on the R35S since 2026-12-23 (trial-root T2: DSperate sleep/wake with sound and buttons back, quit 0.4 s, auto state resumed; DraStic resume 3/3; arqGBA resume, 60 fps in a level on schedutil; DavPSP with the volume bar; NES 60.00; root ro; then write-p2); round 27 passed; recovery for part of 2026-12-23; its p2 in `MUOS/trial/p2-previous.img` |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.2.1 public | on GitHub (v1.3.2.1 = latest, 2026-12-24); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 5/5 (M2, m21o, m21p, m21q, m21r; m21o goes when m21r is promoted; m21n retired 2026-12-24; m21m, m21l, m21j and m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
+`storage-retention.json`: 5/5 (M2, m21o, m21p, m21q, m21s; m21o goes when m21s is promoted; m21r retired 2026-12-24, never promoted; m21n retired 2026-12-24; m21m, m21l, m21j and m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
 v1.3.1 public files retired 2026-12-20). `build/release`: notes and
 publish scripts of v1.3.1.1 (templates) and v1.3.2 (Portuguese notes in
 `docs/releases/`).
