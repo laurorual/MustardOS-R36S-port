@@ -34,6 +34,7 @@ DSperate. Two findings, fixed for m21p:
   `muos-drastic-pad.so` (port/utils) turns the stick into the d-pad's hat
   except in a turned layout, read from the hook's data. T2: four directions
   in the normal layout, the turned one and the d-pad unchanged.
+**Round 28 on m21p, 2026-12-23: 2/2 OK** (both fixes, in a race too).
 
 ## M21 — 5.10 requalification (2026-12-18/19; round 22 T3 pending)
 
