@@ -1,0 +1,45 @@
+diff -ru a/src/frontend/sdl/lid.cpp b/src/frontend/sdl/lid.cpp
+--- a/src/frontend/sdl/lid.cpp	2026-12-23 22:20:05.858370871 -0300
++++ b/src/frontend/sdl/lid.cpp	2026-12-23 22:20:05.874606000 -0300
+@@ -76,7 +76,9 @@
+ #endif
+   // No switch (or host froze before the event): clocks drifted >1s apart.
+   const s64 skew = clock_ns(CLOCK_BOOTTIME) - clock_ns(CLOCK_MONOTONIC);
+-  if (skew - skew_ns_ > 1000000000 && fd_ < 0) { pulse_ = 1; std::fprintf(stderr, "lid: host resumed from suspend; pulsing the lid\n"); }
++  // muOS R35S port: no pulse. muos-suspend has stopped this process around the sleep, so the game never saw it;
++  // a pulse only sent it into its own sleep and back (white screens, no controls for seconds) after the wake.
++  if (skew - skew_ns_ > 1000000000 && fd_ < 0) resumed_ = true;
+   skew_ns_ = skew;
+   bool raw = closed_;
+   if (pulse_ > 0) { --pulse_; raw = true; }
+diff -ru a/src/frontend/sdl/lid.h b/src/frontend/sdl/lid.h
+--- a/src/frontend/sdl/lid.h	2026-12-23 22:20:05.858428030 -0300
++++ b/src/frontend/sdl/lid.h	2026-12-23 22:20:05.874743117 -0300
+@@ -19,6 +19,8 @@
+   void close();
+   // Call once a frame. Returns true if state changed, stores it in `closed`.
+   bool poll(bool& closed);
++  // muOS R35S port: the host slept since the last call (seen by poll()); the guest's clock needs a resync.
++  bool take_resumed() { const bool r = resumed_; resumed_ = false; return r; }
+   bool has_switch() const { return fd_ >= 0; }
+   // The switch itself, as of the last poll: not what the guest is shown, which a close holds for
+   // kMinClosedFrames. False without one.
+@@ -31,6 +33,7 @@
+   bool closed_ = false;        // the switch itself
+   bool shown_ = false;         // what the guest has been told
+   int  hold_ = 0;              // frames the guest must still see closed
++  bool resumed_ = false;
+   int  pulse_ = 0;             // frames left of a suspend-detected close
+   s64  skew_ns_ = 0;           // last boottime - monotonic
+ };
+diff -ru a/src/frontend/sdl/main.cpp b/src/frontend/sdl/main.cpp
+--- a/src/frontend/sdl/main.cpp	2026-12-23 22:20:05.858594035 -0300
++++ b/src/frontend/sdl/main.cpp	2026-12-23 22:20:05.875771244 -0300
+@@ -5283,6 +5283,7 @@
+         input.set_lid(closed);
+         if (closed) flush_save();
+       }
++      if (lid.take_resumed()) nds.io.resync_rtc_clock();
+       host_lid_closed = closed;
+       if (sleep_ctl) {
+         const u64 now = SDL_GetTicks64();

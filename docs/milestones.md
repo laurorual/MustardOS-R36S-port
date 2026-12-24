@@ -4,7 +4,7 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
-## P3 — new standalone emulators (2026-12-22/23, m21l–m21n; for v1.3.2)
+## P3 — new standalone emulators (2026-12-22/23, m21l–m21p; for v1.3.2)
 
 DavPSP (round 25), then yabasanshiro-pirry, DavStation and DavCast (round
 26); benches in emulator-survey.md. **Round 26 on m21n, 2026-12-23: 12/12
@@ -18,6 +18,22 @@ button), the libretro core by position. `muos-flycast` now swaps a/b and
 x/y in the SDL line (decision 94). T2 on Crazy Taxi's pause menu: the right
 button does nothing, the bottom one confirms (DavCast); Flycast v2.7's
 bottom button does the same as DavCast's in the race.
+
+DSperate and arqGBA (decision 95), then **round 27 on m21o, 2026-12-23:
+10/10 OK**, Dreamcast buttons included; a Zelda save made in DraStic loads in
+DSperate. Two findings, fixed for m21p:
+- **DSperate ignored the d-pad and stick for seconds after a sleep.** It sees
+  the jump between CLOCK_BOOTTIME and CLOCK_MONOTONIC and "pulses the lid":
+  the game gets 60 frames of closed lid, sleeps (white screens) and wakes. The
+  process was stopped around the sleep anyway: patch 0002 drops the pulse and
+  keeps the clock resync. T2 (Mario Kart DS, on battery, woken by the RTC):
+  no white picture in 8 taken right after the wake, first press answered.
+- **DraStic: the left stick as the d-pad.** Its settings can't: the stick is
+  the d-pad of the two turned layouts (CONTROL_INDEX_VERTICAL_*); bound to
+  both, the two act at once there, and `rotate_dpad` turns every layout.
+  `muos-drastic-pad.so` (port/utils) turns the stick into the d-pad's hat
+  except in a turned layout, read from the hook's data. T2: four directions
+  in the normal layout, the turned one and the d-pad unchanged.
 
 ## M21 — 5.10 requalification (2026-12-18/19; round 22 T3 pending)
 

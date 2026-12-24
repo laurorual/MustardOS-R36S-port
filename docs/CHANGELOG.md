@@ -3,6 +3,28 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
+## v1.3.2
+
+New standalone emulators, all built from source. To try an option: X on the
+game → Content Options → Content Core.
+
+- **PSP: DavPSP** (djparentx's PPSSPP for the RK3326) is the new default,
+  clearly faster than before in heavy games. Saves made inside the games
+  carry over; save states don't. The previous PPSSPP versions stay
+  selectable.
+- **Saturn: YabaSanshiro - Pirry** is the new default: faster, and it goes
+  on where you left off. The previous one stays selectable.
+- **New options:** DavStation (PlayStation), DavCast (Dreamcast), DSperate
+  (Nintendo DS, smoother than DraStic in some games and slower in others;
+  the games' own saves are shared with DraStic) and arqGBA (Game Boy
+  Advance).
+- **Nintendo DS, DraStic:** the left stick also works as the d-pad.
+- **Dreamcast, Flycast - Standalone:** L2/R2 work, the face buttons are
+  where they are on a Dreamcast pad (A at the bottom), and leaving with
+  Fn+Start no longer cuts the automatic save state.
+- **Sleep** stops every standalone emulator again (some kept running until
+  the console was asleep).
+
 ## v1.3.1.1
 
 Hotfix: Wi-Fi, Bluetooth and menu fixes.

@@ -16086,6 +16086,13 @@
    "origin": "build/m8/advdrastic/tree/opt/muos/share/emulator/drastic/libs/libjson-c.so.5"
   },
   {
+   "path": "/opt/muos/share/emulator/drastic/libs/muos-drastic-pad.so",
+   "type": "file",
+   "mode": "644",
+   "sha256": "5e539225e8e32b97f335d87f72cdab92b91554eab82175ba11cfeb4f6aaf7e2c",
+   "origin": "build/m8/advdrastic/tree/opt/muos/share/emulator/drastic/libs/muos-drastic-pad.so"
+  },
+  {
    "path": "/opt/muos/share/emulator/drastic/microphone",
    "type": "dir",
    "mode": "755"
@@ -22714,7 +22721,7 @@
    "path": "/opt/muos/share/emulator/dsperate/dsperate",
    "type": "file",
    "mode": "755",
-   "sha256": "5e6dab92795be82bd987017152a8cb5962f1d03878ef50222759edf44fe1eb1c",
+   "sha256": "b1b2f2a60df64b220e16a5a895b63f77b40e3b7517d545ab14975ec0d75ac738",
    "origin": "build/m19/stage/opt/muos/share/emulator/dsperate/dsperate"
   },
   {

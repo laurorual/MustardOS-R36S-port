@@ -27,7 +27,9 @@
 #         L3, the stylus on the right stick (M8c T3), and dArkOS's performance settings (auto frameskip 1, threaded
 #         3D); layout_index 8 ("vh_s0": top screen 480x360 top left, touch
 #         screen 160x120 bottom right), auto save state on.
-#   build-drastic.sh stage-adv
+#   pad   libs/muos-drastic-pad.so in that tree (port/utils/
+#         muos-drastic-pad.c): the left stick as the d-pad
+#   build-drastic.sh stage-adv | pad     (stage-adv does both)
 set -euo pipefail
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 case "${1:-}" in
@@ -94,7 +96,20 @@ stage-adv)
   "pixel_filter":1
 }
 JSON
+    "$0" pad; du -sh "$a" ;;
+pad)
+    a=$repo/build/m8/advdrastic/tree/opt/muos/share/emulator/drastic gfx=$repo/build/phase4/graphics-config
+    # the addresses in muos-drastic-pad.c belong to this build of the hook
+    echo "ffa77841f7537f4474bb6128d769ecc36bdf2359a96815c0d6d365579b3fef07  $a/libs/libadvdrastic.so" | sha256sum -c --quiet
+    podman run --rm --network=none --read-only --cap-drop=all --security-opt=no-new-privileges \
+        --userns=keep-id --tmpfs /tmp:rw,nosuid,nodev \
+        -v "$gfx/output/host:/work/graphics-config/output/host:ro,z" \
+        -v "$repo/port/utils:/src:ro,z" -v "$a/libs:/out:rw,z" "$(cat "$repo/build/phase4/rootfs-container.iid")" sh -euc '
+        /work/graphics-config/output/host/bin/aarch64-buildroot-linux-gnu-gcc -mcpu=cortex-a35 -std=c11 -O2 -pipe \
+            -Wall -Wextra -Werror -fstack-protector-strong -D_FORTIFY_SOURCE=2 -fno-ident -shared -fPIC \
+            /src/muos-drastic-pad.c -o /out/pad.tmp -ldl -Wl,-z,relro,-z,now -s
+        chmod 644 /out/pad.tmp; mv /out/pad.tmp /out/muos-drastic-pad.so'
     (cd "$a" && find . -type f | sort | xargs -d '\n' sha256sum) > "$repo/build/m8/advdrastic/SHA256SUMS"
-    du -sh "$a" ;;
-*) sed -n '3,29p' "$0"; exit 2 ;;
+    ls -l "$a/libs/muos-drastic-pad.so" ;;
+*) sed -n '3,33p' "$0"; exit 2 ;;
 esac
