@@ -51,11 +51,19 @@ ocupado, sem nenhum arquivo para apagar (cartões EXT4 não têm o problema).
 - **Se não há espaço para atualizar (v1.2.0 a v1.3.2):** use o script
   [free-update-space.sh](https://github.com/laurorual/MustardOS-R36S-port/releases/download/v1.3.2.1/free-update-space.sh):
   1. Copie-o para a pasta `MUOS/init` do cartão.
-  2. No console, ative Configuração → Geral → Avançado → **Script de
-     inicialização do usuário**.
+  2. No console, ative o **Script de inicialização do usuário**, que fica
+     nas configurações avançadas:
+     - No menu principal, abra **Configuração**.
+     - Deixe o cursor em **Geral**, mas não abra: aperte **X** (Avançado).
+     - No aviso, escolha **Entendi** (o cursor começa em Cancelar) e
+       aperte **A**.
+     - Aperte **R1** até chegar à seção **Sistema**.
+     - Desça até **Script de inicialização do usuário** e aperte para a
+       direita para mudar para **Ativado**.
+     - Aperte **B** e escolha **Salvar**.
   3. Reinicie e espere no menu. A tela fica preta por até um minuto e o
      console reinicia sozinho: não desligue nesse intervalo.
-  4. Atualize. Depois, você pode desativar a opção.
+  4. Atualize. Depois, você pode desativar a opção, no mesmo lugar.
 
 O script roda uma vez só e não mexe em jogos, saves nem configurações. O
 que ele fez fica em `MUOS/log/free-update-space.log`, no cartão.

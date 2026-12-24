@@ -45,12 +45,21 @@ taken, with no file to delete (EXT4 cards don't have the problem).
 - **Without room to update (v1.2.0 to v1.3.2):** use the script
   [free-update-space.sh](https://github.com/laurorual/MustardOS-R36S-port/releases/download/v1.3.2.1/free-update-space.sh):
   1. Copy it to the `MUOS/init` folder on the card.
-  2. On the console, turn on Configuration → General → Advanced → **User
-     Init Scripts**.
+  2. On the console, turn on **User Init Scripts**, which is in the
+     Advanced settings:
+     - In the main menu, open **Configuration**.
+     - Leave the cursor on **General**, but don't open it: press **X**
+       (Advanced).
+     - In the warning, choose **I Understand** (the cursor starts on
+       Cancel) and press **A**.
+     - Press **R1** until you reach the **System** section.
+     - Go down to **User Init Scripts** and press right to change it to
+       **Enabled**.
+     - Press **B** and choose **Save**.
   3. Restart and wait at the menu. The screen goes black for up to a
      minute and the console restarts by itself: don't switch it off
      meanwhile.
-  4. Update. You can turn User Init Scripts off again.
+  4. Update. You can turn User Init Scripts off again, in the same place.
 
 The script runs once and doesn't touch games, saves or settings. What it
 did is in `MUOS/log/free-update-space.log` on the card.

@@ -102,8 +102,9 @@ No games or BIOS files are included; use only dumps of games you own.
 - **On a second card (slot 2):** a FAT32/exFAT card with a `ROMS` folder
   (`ROMS/<system>`); its games appear in Explore Content with the ones
   on the main card. It can go in or out with the console on.
-- **By USB cable (MTP, experimental):** Configuration → X (Advanced) →
-  USB Function → MTP, with the Wi-Fi adapter out of the USB-C port; the
+- **By USB cable (MTP, experimental):** in Configuration, leave the
+  cursor on General and press X (Advanced), choose I Understand, press R1
+  until the Storage section and set USB Function to MTP, with the Wi-Fi adapter out of the USB-C port; the
   card's storage shows up on the PC. **Unplug the charger from the DC
   port first:** the USB-C port always puts out 5 V, and the PC does too.
   Set USB Function back to Disabled to use the Wi-Fi adapter again.

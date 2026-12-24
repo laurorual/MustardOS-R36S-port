@@ -103,8 +103,9 @@ você possui.
 - **Num segundo cartão (slot 2):** cartão FAT32/exFAT com a pasta `ROMS`
   (`ROMS/<sistema>`); os jogos dele aparecem em Explorar conteúdo junto
   com os do cartão principal. Pode entrar e sair com o console ligado.
-- **Pelo cabo USB (MTP, experimental):** Configuração → X (Avançado) →
-  Função USB → MTP, com o adaptador Wi-Fi fora da porta USB-C; o
+- **Pelo cabo USB (MTP, experimental):** em Configuração, deixe o
+  cursor em Geral e aperte X (Avançado), escolha Entendi, aperte R1 até a
+  seção Armazenamento e mude Função USB para MTP, com o adaptador Wi-Fi fora da porta USB-C; o
   armazenamento do cartão aparece no PC. **Tire antes o carregador da
   porta DC:** a porta USB-C sempre fornece 5 V, e o PC também. Volte a
   Função USB para Desativado para usar o adaptador Wi-Fi de novo.

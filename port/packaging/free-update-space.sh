@@ -4,8 +4,9 @@
 # v1.3.2: gives back the card space that earlier updates lost on exFAT and
 # FAT32 cards (1 GB each), so that the next update fits.
 #
-# Use: copy this file to MUOS/init on the card, turn on Configuration ->
-# General -> Advanced -> User Init Scripts and restart. Once the
+# Use: copy this file to MUOS/init on the card. On the console: Configuration,
+# cursor on General (don't open it), X (Advanced), "I Understand", R1 to the
+# System section, User Init Scripts = Enabled, B, Save. Then restart. Once the
 # menu is up the screen goes black for up to a minute and the console
 # restarts by itself. Don't switch it off meanwhile.
 # It runs once (it renames itself to .done) and writes what it did to
