@@ -29,19 +29,36 @@ para `MUOS/update` no cartão e rode Aplicativos → Ferramentas de sistema
 → Instalar atualização do sistema. Deixe o console no carregador ou com
 mais de 30 % de bateria.
 
-**A atualização online diz "Falha no download", mas o Wi-Fi funciona.**
-Veja o resto da mensagem: se ela diz `need 2.8 GB free on the card`, o
-cartão está cheio, não sem rede. As versões até a v1.3.2
+**A atualização diz que falta espaço, ou "Falha no download" com o Wi-Fi
+funcionando.**
+Se a mensagem fala em `need 2.8 GB free on the card` ou em espaço
+insuficiente, o cartão está cheio, não sem rede. As versões até a v1.3.2
 precisam de cerca de 2,8 GB livres no cartão (2,3 GB para Instalar
-atualização do sistema); as seguintes, de 1,8 GB (1,3 GB). Em cartões
-exFAT e FAT32, cada atualização até a v1.3.2 também perdia 1 GB; a
-v1.3.2.1 devolve esse espaço sozinha. Para recuperá-lo antes de
-atualizar: copie [free-update-space.sh](https://github.com/laurorual/MustardOS-R36S-port/releases/download/v1.3.2.1/free-update-space.sh)
-para `MUOS/init` no cartão, ative Configuração → Geral →
-Avançado → Script de inicialização do usuário e reinicie; a tela fica
-preta por até um minuto e o console reinicia sozinho. Não bastou? Apague ou mova alguns jogos (arquivos grandes de PSX, Dreamcast
-ou PSP liberam espaço mais rápido) e rode Buscar atualização online de
-novo. Uma tentativa que falhou não mexe em jogos, saves e configurações.
+atualização do sistema); as seguintes, de 1,8 GB (1,3 GB). Primeiro
+recupere o espaço que as atualizações anteriores perderam (próxima
+pergunta). Ainda falta? Apague ou mova alguns jogos (arquivos grandes de
+PSX, Dreamcast ou PSP liberam espaço mais rápido) e rode Buscar atualização
+online de novo. Uma tentativa que falhou não mexe em jogos, saves e
+configurações.
+
+**Como recupero o espaço do cartão que as atualizações ocuparam?**
+Em cartões exFAT e FAT32, cada atualização até a v1.3.2 deixou 1 GB
+ocupado, sem nenhum arquivo para apagar (cartões EXT4 não têm o problema).
+
+- **Se há espaço para atualizar:** basta atualizar. A v1.3.2.1 e as
+  seguintes devolvem sozinhas o espaço perdido na primeira inicialização
+  normal.
+- **Se não há espaço para atualizar (v1.2.0 a v1.3.2):** use o script
+  [free-update-space.sh](https://github.com/laurorual/MustardOS-R36S-port/releases/download/v1.3.2.1/free-update-space.sh):
+  1. Copie-o para a pasta `MUOS/init` do cartão.
+  2. No console, ative Configuração → Geral → Avançado → **Script de
+     inicialização do usuário**.
+  3. Reinicie e espere no menu. A tela fica preta por até um minuto e o
+     console reinicia sozinho: não desligue nesse intervalo.
+  4. Atualize. Depois, você pode desativar a opção.
+
+O script roda uma vez só e não mexe em jogos, saves nem configurações. O
+que ele fez fica em `MUOS/log/free-update-space.log`, no cartão.
 
 ## Botões
 

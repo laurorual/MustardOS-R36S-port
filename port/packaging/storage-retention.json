@@ -38,17 +38,17 @@
         "build/m3a/test128-m21p.p2.img"
       ]
     },
-    "v1.3.2-public": {
-      "reason": "v1.3.2 public release files (from the m21p rootfs); retire after the publish is confirmed",
+    "v1.3.2.1-public": {
+      "reason": "v1.3.2.1 public release files (from the m21q rootfs); retire after the publish is confirmed",
       "files": [
-        "dist/firmware/MustardOS-R36S-port-v1.3.2.img.zst",
-        "dist/firmware/MustardOS-R36S-port-v1.3.2.img.zst.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.3.2.manifest",
-        "dist/firmware/MustardOS-R36S-port-v1.3.2.img.xz",
-        "dist/firmware/MustardOS-R36S-port-v1.3.2.img.xz.sha256",
-        "dist/firmware/MustardOS-R36S-port-v1.3.2.p2.img.gz",
-        "dist/firmware/MustardOS-R36S-port-v1.3.2.p2.img.sha256",
-        "build/m3a/MustardOS-R36S-port-v1.3.2.p2.img"
+        "dist/firmware/MustardOS-R36S-port-v1.3.2.1.img.zst",
+        "dist/firmware/MustardOS-R36S-port-v1.3.2.1.img.zst.sha256",
+        "dist/firmware/MustardOS-R36S-port-v1.3.2.1.manifest",
+        "dist/firmware/MustardOS-R36S-port-v1.3.2.1.img.xz",
+        "dist/firmware/MustardOS-R36S-port-v1.3.2.1.img.xz.sha256",
+        "dist/firmware/MustardOS-R36S-port-v1.3.2.1.p2.img.gz",
+        "dist/firmware/MustardOS-R36S-port-v1.3.2.1.p2.img.sha256",
+        "build/m3a/MustardOS-R36S-port-v1.3.2.1.p2.img"
       ]
     }
   },
