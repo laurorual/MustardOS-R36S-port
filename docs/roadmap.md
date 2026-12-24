@@ -189,6 +189,23 @@ our port, with a game of the user's own dump:
 Fix what is ours, report what is theirs upstream; then a FAQ entry and a
 CHANGELOG line. The image ships neither games nor built titles.
 
+**To do: PokeDaisy as an optional core for Pokémon games** (user request
+2026-12-24, https://pokedaisy.com, GPL-3.0; source
+https://gitlab.com/pokedaisy/pokedaisy; v1.7.2 packages looked at): the
+game plus a companion (party, bag, map, battle tips, HUD, wide map). The
+release has aarch64 libretro cores, needing glibc 2.27 at most: GBA (on
+armGBA), GB/GBC (on mGBA), DS (on DSperate), and a generic PortMaster port
+that also knows the muOS ROMS folders. Plan:
+- the libretro cores first, built from source (as arqGBA), entered as an
+  option in Content Core for GB, GBC, GBA and NDS, never a default;
+- check: the companion's buttons (X, L3) against ours and the models
+  without L3; menu use at 640x480; which languages; no network access
+  without asking; saves shared with gpSP/mGBA and DraStic/DSperate;
+- bench on the same scenes against gpSP, arqGBA and DraStic (the DS core
+  through RetroArch is the doubtful one on the RK3326);
+- size: about 50 MB of cores unpacked, so check p2's free space first;
+- the PortMaster port needs nothing from us: test that it starts, FAQ line.
+
 ## Other tracks (unscheduled)
 
 - Fixes found in M22: the root staying rw (fixed in M21: the Bluetooth

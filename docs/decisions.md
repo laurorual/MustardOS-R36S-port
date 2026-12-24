@@ -349,5 +349,8 @@ overrides an earlier one where they conflict (noted inline).
 97. (2026-12-23) Pocket Native (3DS games recompiled for the R36S) goes on
     the roadmap: compatibility of its Ports folder with our port (P3).
 
+98. (2026-12-24) PokeDaisy goes on the roadmap as an optional core for
+    Pokémon games (P3), never a default.
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.
