@@ -3,7 +3,7 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
-## v1.3.3 (in preparation)
+## v1.3.3
 
 djparentx's emulators for the RK3326 in their official 1.0.0 versions, built
 from source, are now the defaults.
