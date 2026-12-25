@@ -11,16 +11,17 @@ M14–M20 (v1.1.3), is in
 - **Never tested on the port** (compiled in, no T2/T3): Pickles Netplay,
   RetroAchievements, cheats, run-ahead, macros/turbo, text manuals;
   screensavers, launch splashes, passcode, kiosk, Community News; Proxy
-  Settings and static IP; Direct Link with a second console; USB
-  Function (MTP/ADB) on a PC. (Theme downloader: the user downloaded and
+  Settings and a static IP on Wi-Fi; Direct Link with a second console; USB
+  Function (MTP/ADB) on the 5.10 kernel (stable on 4.4). (Theme downloader: the user downloaded and
   applied themes, 2026-12-18.)
 - **Not taken:** `fixdisk.sh` (the port's S89 checks the card);
   Connect on Wake off (the port's sleep unbinds the Wi-Fi dongle and
   always reconnects; changing it needs the sleep path reworked); Hebrew
   and Maltese (upstream lists them without a translation).
 - **Pinned on purpose** (older than upstream's builds): flycast2022, the
-  PPSSPP core and the PPSSPP 2021 standalone (the PSP default, with the
-  port's patches), yabasanshiro, puae2021, Flycast 2.7.
+  PPSSPP core and the PPSSPP 2021 standalone (with the port's patches),
+  yabasanshiro, puae2021, Flycast 2.7. All are options since v1.3.3: the
+  defaults for DC, PSP, PS1 and Saturn are not upstream's (roadmap P3).
 
 ## Shown as "Unavailable" (no hardware)
 

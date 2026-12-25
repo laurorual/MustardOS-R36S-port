@@ -46,13 +46,8 @@ private, root-migration or offline-backup areas.
 
 ## Big consumers to watch
 
-- `refs/darkosen/.git` (361 MB): a blobless clone at the same commit
-  frees most of it; refs/ is the user's to change
-  (`build/tools/reclone-darkosen.sh`, run by the user).
-  `build/upstream/internal` was re-cloned on 2026-12-01
-  (`fetch-upstream-share.sh fetch`, .git 349 → 73 MB, files identical).
 - `build/m3a/output` (~14 GB, the firmware Buildroot), `build/m20/armhf`
-  (~10 GB, the armhf Buildroot), `build/release/` (source zips, ~3 GB
+  (~11 GB, the armhf Buildroot), `build/release/` (source zips, ~3 GB
   per release until published).
 - Unstripped or experimental builds (e.g. a debug PPSSPP) are deleted
   after use.

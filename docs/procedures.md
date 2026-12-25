@@ -18,9 +18,8 @@ put together. Current state and the recovery image are in
   - Bootloader at sectors 64 / 16384 / 24576; boot records at sectors
     32 (main), 33 (previous), 34 (trial).
   - p1: FAT `MUOSDIAG`, 16 MiB+100 MiB, ro at `/boot`.
-  - p2: ext4 root, 128 MiB+1 GiB (M8 image m8b on; 512 MiB before, the
-    m7d recovery image and older still have that layout), ro at runtime.
-  - p3: ext4 `MUOSDATA`, 1152 MiB (640 MiB in the old layout) to the end,
+  - p2: ext4 root, 128 MiB+1 GiB (since m8b), ro at runtime.
+  - p3: ext4 `MUOSDATA`, 1152 MiB to the end,
     rw at `/userdata`. 1 GiB in images; `flash-card.sh --grow` or the
     first boot (`muos-grow-p3`, since M3d) extends it.
   - **Public cards since M13 (decisions 50, 51):** the first boot's
@@ -36,9 +35,8 @@ put together. Current state and the recovery image are in
     images keep `boot/factory_reset` 0 (no first boot, p3 grown as
     before; `MUOS_FIRST_BOOT=1` for one that starts there). T1:
     `t1-install-storage.sh`; T2: `t2-first-boot.sh`.
-- **original32:** no longer stock dArkOSen (decisions 46, 52, 70): the
-  clone's developer card (or a public-image test card), flashed by the
-  user like test128.
+- **original32:** no longer stock dArkOSen: it holds the public image for
+  field updates (STATUS "Device and bench"). Never overwrite it.
 
 ## Flash with the host card reader (primary, since 2026-11-11)
 
@@ -66,8 +64,9 @@ previous kept image the same way.
 check). Both use sudo. Delete the tar once the restored card is
 T3-checked. (M8: 6539 entries, 5.5 GiB, ~15 min for all three steps.)
 
-**Flash via dArkOSen (fallback, no reader):**
-1. Power off. Put original32 in slot 1 and the target card in slot 2.
+**Flash via dArkOSen (fallback, no reader; needs a card with stock
+dArkOSen, which original32 no longer is):**
+1. Power off. Put the dArkOSen card in slot 1 and the target card in slot 2.
    Boot, join Wi-Fi, and enable Remote services (Options).
 2. On the host:
    `port/scripts/flash-card.sh darkosen <dArkOSen-IP> RECOVERY.img.zst --grow`
@@ -77,8 +76,10 @@ T3-checked. (M8: 6539 entries, 5.5 GiB, ~15 min for all three steps.)
 
 ## Build the firmware
 
-(about 50 min from scratch, minutes
-incrementally; rootfs in `build/m3a/output`, boot chain in `build/m3b`):
+About 50 min from scratch, minutes incrementally; rootfs in
+`build/m3a/output`, the 4.4 kernel and U-Boot in `build/m3b`, the 5.10 kernel
+in `build/m19/out` (`build-kernel-510.sh`, below).
+
 0. Boot chain: `port/scripts/build-boot.sh all` (kernel incremental in
    `build/m3b/kernel-output`, U-Boot in `build/m3b/uboot-boot`; outputs
    and `SHA256SUMS` in `build/m3b/boot`). `kernel-ref` / `uboot-ref`
@@ -121,8 +122,8 @@ incrementally; rootfs in `build/m3a/output`, boot chain in `build/m3b`):
    plus `build/m3a/<name>.p2.img` (raw p2 for the trial root). It refuses
    an image whose SDL2 lacks the pipewire driver (qemu check, then
    `check-rootfs-contract.sh` on the p2 image). The boot chain comes from
-   `build/m3b/boot`: U-Boot at 16384, the kernel on p1 under content
-   names, records main = it, previous = the M2 kernel.
+   `build/m3b/boot`: U-Boot at 16384, the kernels on p1 under content
+   names, records main = 5.10, previous = 4.4 (M19).
    - `image <name> --public` (M4a): the public variant, no developer
      identity (no Wi-Fi config, host key, authorized key; empty p3). Both
      variants set the root password (`MUOS_PUBLIC_ROOT_PASSWORD`, default
@@ -132,7 +133,7 @@ incrementally; rootfs in `build/m3a/output`, boot chain in `build/m3b`):
      the user can reflash: it has no SSH until enabled in the menu.
 3. `port/scripts/retention.py add <name> "<reason>" <files>`
 
-## Release (M9)
+## Release
 
 1. Licences: [LICENSING.md](LICENSING.md), `pending-licenses.json` and
    `port/scripts/third-party.sh` (rewrites THIRD-PARTY.txt; commit it)
@@ -345,10 +346,11 @@ By hand (development):
    the fallbacks (3 reboots).
 - Never overwrite or delete a p1 file that main or previous points to.
 - The label is short (about 20 characters; longer ones: "bad argument").
-- The 5.10 kernel (M19): `build-kernel-510.sh fetch|build` (pin and
-  `port/patches/kernel-5.10` in the script; outputs `build/m19/out`:
-  Image, config, modules tarball), trial as above with the main DTB.
-  Its userland lives on p3 until delivery: modules in
+- The 5.10 kernel (M19, the default): `build-kernel-510.sh fetch|build` (pin
+  and `port/patches/kernel-5.10` in the script; outputs `build/m19/out`:
+  Image, config, modules tarball), trial as above with the main DTB. Its
+  userland is in p2 (`stage-k510.sh`); to try another build of it without
+  an image, put it on p3: modules in
   `MUOS/kernel/lib/modules/<release>`, libmali g29p1 as
   `MUOS/kernel/lib/libmali.so`, `MUOS/kernel/vulkan` (loader,
   vulkaninfo, `mali.json`, SDL2 with Vulkan, `ppsspp-vk.env`) from
@@ -433,9 +435,11 @@ init, which runs `/usr/libexec/muos-rc start`:
 
 | Step | Service | What it does |
 |---|---|---|
+| 0 | S05 | `muos-kernel-stack`: mounts `core.sqfs` and `emulator.sqfs`, and the running kernel's own stack: `mali32.sqfs` on 5.10, `kernel44.sqfs` on 4.4 |
 | 1 | stock `seedrng`, syslog, sysctl, `udev`, D-Bus | standard Buildroot services; the TRNG has the RNG ready at 2.6 s |
 | 2 | S41muos-network | Wi-Fi and SSH in the background (waits for p3's profiles); up at about 20 s |
-| 3 | S85 | root ro ("root: stays rw (busy)" if p2 is open for write; until M21 the Bluetooth store loop on p2 caused it) |
+| 2b | S76, S77 | Bluetooth (its store waits for p3), USB gadget |
+| 3 | S85 | root ro ("root: stays rw (busy)" if p2 is open for write) |
 | 4 | S89 | p3 checked by type (`e2fsck -p`, M13: `fsck.exfat -p`, `fsck.fat -a`; ≤ 100 s; log p3 `MUOS/log/fsck-p3.log`), p3 rw at `/userdata`, p1 ro at `/boot`; M13: a first-boot Install request formats p3 here (`muos-install-storage apply`) |
 | 4b | (frontend) | M13: with `boot/factory_reset` 1 the menu opens MustardOS's first boot (muxinstall); its Install notes the format (`muos-install-task.sh`) and restarts |
 | 5 | S90 | muOS storage binds |
@@ -452,8 +456,9 @@ to kernel ~6.0 s, kernel to init ~1.7 s, `muos-rc` to the first paint
 ~15.7 s (S90 1.4, S91 1.8, S95 4.3, S99 5.2 s). `/run/muos-rc.log` times
 are uptime, which starts with the kernel.
 
-- **Content** runs in muxretro: Explore → `ROMS/<system>` → libretro core
-  (gambatte, fceumm). Saves and states go to p3 `MUOS/pickles`.
+- **Content:** Explore → `ROMS/<system>` → a libretro core in muxretro
+  (saves and states on p3 `MUOS/pickles`) or a standalone emulator
+  (`ext-*` → its launcher in `/usr/libexec`).
 - **Shutdown/reboot** (launcher or `device.sh`) runs `muos-rc stop`: UI →
   input → core → runtime → storage → p3 in about 2 s. Log in
   `/run/muos-rc.log`; the last shutdown's copy is p3 `MUOS/log/rc-last.log`.
@@ -467,7 +472,8 @@ are uptime, which starts with the kernel.
   warning at 25%, clean poweroff at ≤1% while discharging (M4d; only if
   the current-corrected voltage V + I·200 mΩ is below 3550 mV), with a
   "Battery empty" splash on the framebuffer (`muos-splash`) for 3 s. The
-  kernel powers off by itself below 3300 mV. One line per boot and per
+  kernel powers off by itself below 3300 mV; on 5.10 `muos-lowbattery` acts
+  first (hardware-findings "5.10 cut-off"). One line per boot and per
   clean stop (RTC date, %, mV, mA, the kernel's boot decision) in p3
   `MUOS/log/battery-history.log`. T1: `t1-lowbattery.sh`.
 - **Clock (M4d):** the RK817 RTC keeps UTC while off; the kernel sets the
@@ -481,14 +487,12 @@ are uptime, which starts with the kernel.
   its own volume (upstream `SWITCH_OUTPUT_VOLUME`).
 - **cpufreq:** muOS per-content governors through `muos-governor` (GPU
   floor, deep idle and DDR follow the CPU governor, as upstream). Menu:
-  `schedutil` (idles at 1008 MHz), dmc_ondemand. Games: `performance`
-  (M3d default; SoC ~82 °C after minutes of PSX, throttling starts near
-  85 °C). Per system from `core-assign.txt` (PSX/32X `performance`, the
-  rest `schedutil`); per folder or game: muOS Content Options → Governor.
-  Volume/brightness keys boost CPU/GPU floors for 2 s (`muos-boost`). No
-  overclock (deferred to the end of the project as a user toggle; a
-  1512 MHz DTB from `make-dtb-opp.sh` would go in as a trial kernel).
-  M7: the port DTS carries the stock OPPs to 1512 MHz; the CPU stays at
+  `interactive` on 5.10 (decision 83), `schedutil` on 4.4. Games, per system
+  from `core-assign.txt`: `performance` for 32X, PSX and the heavy systems
+  (SoC ~82 °C after minutes, throttling starts near 85 °C), `schedutil` for
+  the light ones; per folder or game: muOS Content Options → Governor.
+  Volume/brightness keys boost CPU/GPU floors for 2 s (`muos-boost`). The
+  port DTS carries the stock OPPs to 1512 MHz; the CPU stays at
   1296 MHz unless config `danger/cpu_max` (menu: Danger → Processor
   Maximum; 0 = highest) says otherwise (`muos-governor`, `muos-rc`).
 - **Wi-Fi and SSH (M4a):** muOS's Connectivity menu (Wi-Fi Network:
@@ -648,9 +652,9 @@ host key is the only persistent identity (M1 decision, see archive/milestones-m1
 | Trial-boot fallback in the init shim | Turns a broken init into a power cycle instead of a reflash. |
 | Root ro at runtime; p3 journal; ordered, bounded `muos-rc stop`; `umount -a -r` | Power-loss and shutdown safety. |
 | 4.4-safe ext4 features (no 64bit, metadata_csum_seed, orphan_file or fast_commit) | Kernel 4.4 compatibility. |
-| btusb blacklist (Wi-Fi-only) | The warm-reboot dongle fix. |
+| `rtk_btusb` blacklist | Realtek's own Bluetooth driver would claim the dongle that btusb + btrtl drive (M20). |
 | `muos-run-bounded` | Time limits for services. |
-| Boot records + one-shot trial kernel; previous = the M2 kernel | Kernel/DTB changes never touch the bootloader; a bad kernel costs a power cycle. |
+| Boot records + one-shot trial kernel; previous = the 4.4 kernel | Kernel/DTB changes never touch the bootloader; a bad kernel costs a power cycle. |
 | Never `saveenv` or dArkOSen `flash_uboot.sh` | Protects the bootloader. |
 | ≤ 5 firmware versions (`retention.py`) | Host disk space. |
 

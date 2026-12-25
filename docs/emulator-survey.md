@@ -1,25 +1,30 @@
-# Emulator survey (2026-11-28)
+# Emulator survey
 
-Candidates to analyse later (decision 53): other standalone builds for
-the systems the port has, other emulators for them, and standalones for
-systems it does not have yet. Nothing here is decided; each entry needs a
-bench measurement before it replaces anything (AGENTS.md "Heavy
-systems": performance first, dArkOSen the first reference). Since
-decision 54 the standalones here are P3 (roadmap.md); the "Kernel 5.10"
-section fed P2 (M19). DavOS's R36S emulators are ported (v1.3.3); the rest
-of this list is not scheduled (decision 82).
+Benches of the emulators the port has tried, and candidates it has not.
+Rule (AGENTS.md "Heavy Systems", decision 100): performance first, the
+fastest is the default; every entry needs a bench on the R35S before it
+replaces anything. What is scheduled: [roadmap.md](roadmap.md) P3; the rest
+of this list is not (decision 82). First written 2026-11-28 from
+arkos4clone's tree and release notes, the local references
+(`refs/darkosen` launchers; ROCKNIX's `virtual/emulators` for the RK3326),
+the emulators' pages and the R36S compatibility lists. r/R36S can't be read
+by the agent (Reddit refuses its tools): the user pastes or links threads.
 
-Sources: arkos4clone's tree and release notes (2026-11-28), the local references (`refs/darkosen` launchers in
-`usr/local/bin`; ROCKNIX `packages/virtual/emulators/package.mk` on
-`next`, the RK3326 lines), the emulators' own pages, and the R36S
-compatibility lists. r/R36S itself could not be read (Reddit refuses the
-agent's tools); threads the user finds can be added here.
+## Defaults and options (v1.3.3)
 
-## Planned
+| System | Default | Options | Bench |
+|---|---|---|---|
+| PSP | DavPSP | PPSSPP 1.20.4, 1.12.3, the libretro core | "DavOS's emulators" |
+| Dreamcast | DavCast | Flycast 2022 (libretro), Flycast v2.7 standalone | "DavOS's emulators" |
+| PS1 | DavStation | pcsx_rearmed, swanstation | "DavOS's emulators" |
+| Saturn | YabaSanshiro-pirry | dArkOSen's YabaSanshiro | below |
+| NDS | DraStic (advanced) | DSperate | "DSperate against DraStic" |
+| N64 | Mupen64Plus standalone, Rice | mupen64plus-next | "N64", "arqN64" |
+| GBA | gpSP | arqGBA, mGBA | "arqGBA" |
 
-| System | Now | Candidate | Evidence | Notes |
-|---|---|---|---|---|
-| Saturn | **yabasanshiro-pirry** 1.6.4 (the default since 2026-12-23) | — | built from source with the port's patches (`build-yabasanshiro-pirry.sh`); dArkOSen's YabaSanshiro stays selectable | bench below |
+**Next to measure (decision 102):** jokubasver's PPSSPP 2.0.2 and Flycast
+v2.7 against DavPSP and DavCast; his numbers, sources and the plan are in
+roadmap P3.
 
 **YabaSanshiro-pirry bench (2026-12-23, R35S, 5.10; the console hot and
 charging, 80–84 °C, clock throttled to 1008 MHz and below in both runs):**
@@ -30,7 +35,7 @@ shown. dArkOSen's build was not taken into the race this time (2026-11-28,
 same scene: 22.3 shown against 35.5). Menus 60/60. Auto save state on quit
 54–71 ms, load ~80 ms; the picture comes ~4 s after the start.
 
-## DavOS's emulators (2026-12-22)
+## DavOS's emulators (ported, v1.3.2 and v1.3.3)
 
 DavOS (djparentx; the Patreon release of dArkOSen's successor) replaces
 dArkOSen's standalones with its own forks. Seen in its public update
@@ -49,8 +54,8 @@ also writes a new U-Boot at sector 16384 and drops the uInitrd):
 FrameSkip 0, `t2-psp-fps.sh` with KMS flips and the emulator's own speed
 counter):** God of War beach fight on the ship, `MUOS/t2/gow.ppst`:
 DavPSP **27–28/30 (88–93 %)**, 27.8–28.0 flips/s, 85–86 °C; PPSSPP 1.20.4
-15.3 flips/s (~51 %) on the same state. PPSSPP 1.12.3 (the current
-default; its own state of the same fight, `gow-2021.ppst`, loaded by
+15.3 flips/s (~51 %) on the same state. PPSSPP 1.12.3 (the default
+until v1.3.2; its own state of the same fight, `gow-2021.ppst`, loaded by
 key): 16–23/30 (53–74 %) by its counter (its flip count, 40/s, is not
 usable). DavPSP is the fastest PSP emulator the port has measured.
 
@@ -105,17 +110,15 @@ vsyncs in the same game (round 15). Presents FIFO (g29p1's display WSI has
 no mailbox), no tearing. (Snapshot; it needed a real BIOS.) Resume state on quit
 (quit 1.9–2.5 s), Fn menu and the volume bar work.
 
-## Other builds or emulators for systems the port has
+## Other candidates for systems the port has
 
-| System | Now | Candidate | Evidence | Assessment |
-|---|---|---|---|---|
-| NDS | DraStic (steward-fu's advanced) | **DSperate** (github.com/beebono/DSperate; clean-room DraStic-style JIT + melonDS features, DSi too) | in dArkOSen (`NDS.sh` "dsperate"), arkos4clone, spruceOS; ROCKNIX ships it on aarch64 (DraStic stays its RK3326 default); v3.5.0 notes: NSMB, Spirit Tracks, Phantom Hourglass, Mario Kart DS "well above 30 fps" on an RK3326 (G350) | measured 2026-12-23 (below); GPL-3.0, needs no BIOS files; an option beside DraStic |
-| N64 | mupen64plus standalone, Rice | the same mupen64plus with **GLideN64** or Glide64mk2 (dArkOSen `n64.sh` offers all three) | community lists: Rice the fastest on RK3326, GLideN64 more accurate and heavier; per-game (the R36S compatibility sheet has entries where only one plugin works) | offer GLideN64 as a per-game choice for games Rice draws wrongly; not a default change |
-| PS1 | pcsx_rearmed (libretro) | **DuckStation standalone** (dArkOSen `standalone-duckstation`, ROCKNIX `duckstation-sa`) | more accurate (fixes games that crash on pcsx_rearmed); heavier; no RK3326 numbers found | optional per game for compatibility; pcsx_rearmed stays the default; DuckStation's licence (CC BY-NC-ND for new versions) to check before shipping |
-| DC | Flycast 2022 libretro (+ `muos-flycast` standalone) | flycast2021 libretro (ROCKNIX's RK3326 default), newer Flycast standalone (`flycastsa` in dArkOSen) | ROCKNIX picks flycast2021-lr by default on RK3326 | A/B flycast2021 vs 2022 on the bench games (Power Stone 2 fight state) |
-| PSP | PPSSPP 1.12.3 ("2021", frameskip 1) + newer libretro | DavPSP (above) | measured 2026-12-22: DavPSP 88–93 % vs 1.12.3 53–74 % | see "DavOS's emulators" |
-| DOS | DOSBox Pure (libretro) | dosbox-staging / DOSBox-X standalone | none for RK3326 | low priority |
-| Arcade | FBNeo | MAME 2003-Plus, AdvanceMAME | — | per-game alternative; low priority |
+| System | Candidate | Evidence | Assessment |
+|---|---|---|---|
+| N64 | mupen64plus with **GLideN64** or Glide64mk2 (dArkOSen `n64.sh` offers all three) | community lists: Rice the fastest on RK3326, GLideN64 more accurate and heavier; some games work with one plugin only | a per-game choice for games Rice draws wrongly; not a default change |
+| PS1 | **DuckStation standalone** (dArkOSen, ROCKNIX) | more accurate, heavier | superseded: DavStation is a DuckStation fork |
+| DC | flycast2021 libretro (ROCKNIX's RK3326 default) | no numbers | superseded by DavCast unless it beats it |
+| DOS | dosbox-staging / DOSBox-X standalone | none for RK3326 | low priority |
+| Arcade | MAME 2003-Plus, AdvanceMAME beside FBNeo | — | per-game alternative; low priority |
 
 ### N64 (checked 2026-12-23)
 
@@ -141,7 +144,8 @@ pirry's accounts, web). Leads:
 ### DSperate against DraStic (2026-12-23, decision 95): an option
 
 `t2-nds-ab.sh`, CPU held at 1296 MHz, every step's picture checked, CPU %
-of one core. DSperate v4.6.0, the 3D on the CPU:
+of one core. DSperate v4.6.0 (github.com/beebono/DSperate, GPL-3.0, needs no
+BIOS files), the 3D on the CPU:
 
 | Scene | DSperate, no profile | DSperate, 3D on the GPU | DSperate, our PGO profile | DraStic (auto frame skip) |
 |---|---|---|---|---|
@@ -204,23 +208,19 @@ only). New since November, by interest for the port:
 
 - **Arqulation's cores** (github.com/Arqulation, GPL-2.0, by Magnominus;
   first public in Oct/Nov 2026, commits daily; libretro, so menu, states and
-  overlay come for free). All need our own bench, no RK3326 numbers exist:
-  - **arqN64** v1.9.3: own recompilers for the CPU and the RSP, GL, Vulkan
-    and exact CPU renderers, no per-game hacks. Its table (Pi 5, CPU
-    renderer, Fast): 164-509 fps; the A35 is several times slower. The most
-    interesting: N64 has no other new candidate.
+  overlay come for free). No RK3326 numbers of their own:
+  - **arqN64** v1.9.3: measured here on 2026-12-23, not adopted (above).
   - **arqGBA** v2.5: recompiler, aimed at the A35/A55. RG353M (A55): 232-549
     fps against mGBA's 148-347. Measured here on 2026-12-23: above.
   - **arqPSX** v1.2.1: Mednafen's hardware model, recompiler, built-in open
     BIOS. Dropped by the user (decision 101): no third PS1 emulator on p2.
   - arqSAT: a Mednafen port, for accuracy; no speed claim for the A35. arqDC
     and arqNDS are work in progress: watch only.
-- **DSperate** 4.6.0 (2026-12-13, GPL-3.0): the new release cuts CPU per
-  frame; already next in the order below.
+- **DSperate** 4.6.0 (2026-12-13, GPL-3.0): measured, an option (above).
 - PS2 (ARMSX2 3.0.3), Dolphin, Azahar: still updated there; the assessment
   below stands (light games at best, 1 GB of RAM).
-- Its Flycast 2022 patch only touches the build; PPSSPP 2.0.1 is upstream
-  with rotation fixes. A MAILBOX present mode for the Vulkan display layer
+- Its Flycast 2022 patch only touches the build. Its PPSSPP and Flycast v2.7
+  changed a lot on 2026-12-24: next section. A MAILBOX present mode for the Vulkan display layer
   (`vulkan-wsi-layer-0002`) is an idea for our FIFO-only one.
 
 ## Standalones for systems the port does not have
@@ -274,18 +274,14 @@ Facts on the port's side:
   prebuilt binaries are Debian trixie builds (GCC 14 libstdc++, as
   pirry's dArkOS build): build from source in the container, as for
   YabaSanshiro.
-- The bundled Hardkernel libmali (r13p0, "gbm_with_vulkan_and_cl")
-  already exports Vulkan (`vkCreateInstance`, 221 `vk*` symbols); the
-  root has no Vulkan loader yet (Buildroot `vulkan-loader`,
-  `vulkan-headers` are available). Whether that blob's Vulkan works on
-  the 4.4 kbase is untested; arkos4clone enables Vulkan for PPSSPP and
-  Flycast only on 5.10, which suggests it does not (or not well).
+- Since v1.3.0 the port has the 5.10 kernel that Dolphin and Azahar ask for
+  there, libmali g29p1 with Vulkan 1.3 and the Vulkan loader; ARMSX2 and
+  Azahar also need malisx2, which the port does not have.
 - RAM: 1 GB with zram; PS2 (32 MB EE + 4 MB VRAM + JIT caches) fits;
   Dolphin and 3DS are tight.
 
 Assessment:
-1. **PS2 (ARMSX2 + malisx2): feasible on the current kernel.** Work:
-   vulkan-loader in the rootfs, malisx2 built from source (meson, rustc
+1. **PS2 (ARMSX2 + malisx2): feasible.** Work: malisx2 built from source (meson, rustc
    >= 1.85, bindgen; a cross build like its ROCKNIX recipe), ARMSX2 SDL
    built from source, a `muos-armsx2` launcher (Fn+Start quit by
    SIGTERM or its hotkey, the level bar if it presents through SDL,
@@ -293,48 +289,26 @@ Assessment:
    measure fps and heat (performance governor, maybe the overclock
    option). Sleep must stop the emulator first (the driver freezes).
    Licences: GPL-3.0 + MIT + Mesa (MIT): source in the bundle.
-2. **Vulkan for PPSSPP/Flycast/others:** test malisx2 and the libmali
-   Vulkan on the 4.4 kbase with vulkaninfo/vkcube first; malisx2 does
-   not aim beyond ARMSX2 on Linux.
-3. **GameCube/Wii (Dolphin) and 3DS (Azahar): need the 5.10 kernel** in
-   arkos4clone. For the port that is a kernel-base change (roadmap
-   "Kernel base": a 5.10 BSP kernel or mainline, full re-qualification
-   of display, audio, Wi-Fi, sleep, battery) unless they work with
-   malisx2 on 4.4, which nobody reports. arkos4clone's dual-kernel boot
-   (`switch-kernel`, 4.4.189 and 5.10.252 side by side) is a model: the
-   port's boot records already hold two kernels. Later milestone; 1 GB
-   limits them to the lightest games anyway.
+2. **GameCube/Wii (Dolphin) and 3DS (Azahar):** the kernel no longer blocks
+   them (5.10 is the default); speed and 1 GB of RAM do.
 
+**jokubasver's numbers (2026-12-24, github.com/lcdyk0517/3326_cores_builds
+pull requests 2 and 3; his R36S clone, 5.10, Vulkan, 1x; not measured
+here),** % of full speed with his tuned builds:
+- ARMSX2 3.0.5: Metal Slug Anthology 100, Ratchet & Clank 93–97 (about 8
+  pictures/s), Shadow of the Colossus 87 (about 6 pictures/s), Disgaea 76–86,
+  Resident Evil 4 41, Call of Duty 3 33, SSX 3 31, God of War 26, Burnout 3 18.
+- Dolphin: Super Paper Mario 60, Kirby's Epic Yarn 48, Mario Kart: Double Dash
+  44, Paper Mario TTYD 37, Medal of Honor 34, Animal Crossing 32.
 
-## Kernel 5.10: performance gains? (2026-11-28)
+So: light PS2 games at best, no GameCube/Wii game at full speed. Not
+scheduled.
 
-Candidate: github.com/djparentx/dArkOSen-BSP-kernel (`DavOS-5.10`,
-Rockchip BSP 5.10 + RK3326 handheld work by djparentx since 2026-10-31;
-dArkOSen's coming 5.10 release; dArkOSen 11112026 was its last 4.4
-update). arkos4clone 20261124 ships a 5.10.252 next to 4.4.189.
-Nobody has published 4.4-vs-5.10 measurements (dArkOSen has a
-BENCHMARKING menu: glmark2 + CPU/RAM, same formula as R36 Tuner Next);
-the only 5.10 test report found is one R36MAX.
+## Kernel 5.10 measurements (M19, 2026-11-29 to 12-17)
 
-Where a gain can come from:
-- **GPU driver stack (the likely one).** kbase g29p1 needs a matching
-  newer Mali userspace (a g-series DDK, ~2021+) instead of the r13p0
-  (2018) blob: newer GLES driver and shader compiler, and **Vulkan that
-  works** (arkos4clone: Vulkan for PPSSPP, PPSSPP 2021, Flycast, Flycast
-  2022, Dolphin, Azahar only on 5.10). Whether Vulkan is faster than
-  GLES on a G31 MP2 is per emulator (dArkOS made Vulkan PPSSPP its PSP
-  default in 04/2026; Arch R runs PPSSPP 1.20.4 on PanVK with frame skip
-  2). This is also what GameCube/Wii and 3DS need.
-- **CPU:** none expected from the kernel itself: same Cortex-A35, the
-  port already runs its OPPs, the performance governor and the
-  overclock rows. Scheduler and cpufreq changes between 4.4 and 5.10
-  matter little on four identical cores. zram with lz4/zstd (arkos4clone
-  adds algorithms) helps only under memory pressure (Dolphin, 3DS, PS2).
-- **Memory/IO:** newer MMC and ext4 code; uclamp (frontend vs game);
-  DDR devfreq coupling to the VOP (`vop-bw-dmc-freq`, missing on 4.4)
-  could raise DDR under load; RGA2 for scaling. Small or unknown.
-- **Not performance:** better USB suspend, newer Wi-Fi drivers
-  (rtl8733), the BSP's newer DRM.
+DavOS-5.10 became the default kernel (decisions 77, 79). The gain is Vulkan,
+not the kernel or the GLES driver; the plan and the cost estimate written
+before the measurement are in Git (before 2026-12-25).
 
 **Measured (M19 step 1, 2026-11-29, bench R35S, `build-kernel-510.sh`,
 `t2-kernel-inventory.sh`):** DavOS-5.10 at `5f929b8` (5.10.252, its CI
@@ -391,27 +365,8 @@ GLFW and Android NDK builds; the retro_arena frontend lists only
 VIDOGL): a port of the window code plus shaderc, not measured.
 Menu idle (backlight 70, Wi-Fi on, 120 s after 10 min up): 5.10 461 mA,
 4.4 428 mA (+8 %: 5.10 spends 42 % of the time at 1296 MHz vs 7 %, and
-twice the system CPU time; to trace).
-
-Costs for the port: a second kernel to qualify (panel and the 22 model
-DTBs, rk817 audio/charger/battery gauge, joypad, sleep, the port's
-kernel patches incl. the battery fix 0011, rtl8821cu and the M10 USB
-Wi-Fi drivers, rumble), a different Mali userspace (licence: the
-Rockchip libmali terms, LICENSING), 5.10 modules beside the 4.4 ones.
-The boot chain already holds two kernels (main/previous records,
-`muos-boot-slot` trials): a 5.10 trial needs no reflash.
-
-Plan (measurement before any decision):
-1. Build the DavOS-5.10 kernel + the R36S Panel 0 DTB in the container
-   (its `build.yml` as the recipe), modules to `/lib/modules/5.10.*` on a
-   trial root; Mali userspace matching g29p1.
-2. Trial-kernel boot on test128 (fallback to 4.4 automatic); check
-   panel, input, audio, Wi-Fi, battery; then measure under both kernels
-   at the same clocks: glmark2, NES/PSX/N64 (Rice)/PSP/DC/Saturn fps,
-   menu idle power, sleep current.
-3. If GLES gains are real or Vulkan opens PS2/GC/3DS: a kernel
-   milestone (dual kernel like arkos4clone, or a full switch); if not,
-   stay on 4.4 and take PS2 through malisx2.
+twice the system CPU time; traced and fixed, decision 83:
+hardware-findings "Menu idle on 5.10").
 
 Other dArkOSen notes (10152026–11112026) for the emulator items above:
 DuckStation standalone rebuilt ("drastically improved performance, 60
@@ -419,20 +374,3 @@ fps in some titles"), FlycastSA 2.7 ("30 fps in most titles", ALSA),
 Mupen64Plus standalone optimized, DSperate added (Select hotkeys), pirry
 YabaSanshiro since 10152026; ports Halo CE (25-32 fps), Bully AE, Super
 Mario Galaxy, Minecraft PE (dArkOSen-specific ports, not emulators).
-
-## Order to analyse (suggestion)
-
-1. Saturn pirry (v1.1.3, decided).
-2. DSperate vs DraStic (bench A/B; also open source).
-   Then arqN64 vs Mupen64Plus, arqGBA vs gpsp/mGBA (proposed 2026-12-23, after the arkos4clone check).
-3. Flycast 2021 vs 2022 (cheap A/B, two cores already buildable).
-4. Naomi/Atomiswave folders (no new emulator).
-5. Amiberry, Hatari, VICE, OpenBOR (new systems, light, open source).
-6. GLideN64 per game; DuckStation per game; newer PPSSPP A/B.
-7. BigPEmu, hypseus-singe, Doom, Apple II (niche).
-8. PS2: ARMSX2 + malisx2 on the current kernel (a milestone of its own:
-   Vulkan stack, two source builds, launcher, heat).
-9. Vulkan test of malisx2 / libmali on 4.4 (decides 10 and the Vulkan
-   backends of PPSSPP and Flycast).
-10. Kernel 5.10 measurement trial (above); then GameCube/Wii and 3DS
-    if it is adopted.

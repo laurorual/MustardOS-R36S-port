@@ -10,7 +10,7 @@ unresolved.
 Everything below was measured on **one unit**, so it does not prove anything
 about other R35S/R36S panels or revisions.
 
-## Support summary (2026-12-01)
+## Support summary (2026-12-25)
 
 Replaces the old compatibility matrix (its Phase 4 version is in
 [archive/phase4/compatibility-matrix.md](archive/phase4/compatibility-matrix.md)).
@@ -21,22 +21,22 @@ The open problems behind each "partial" are in STATUS.
 |---|---|---|---|
 | CPU / ABI | T3 | A35, glibc 2.41, 1296 MHz by default; stock OPPs to 1512 MHz as an opt-in (M7, T2) | Power and battery |
 | Boot chain | T3 | Own U-Boot (destructive paths removed), rkbin payloads, boot records main/previous, trial kernel | Boot chain |
-| Kernel / DTB | T3 | `4.4.189-muos-r35s-p4` + patches 0001–0014, own Panel 0 DTB; the other models from dArkOSen's DTBs + port deltas | Boot chain |
-| Root FS / init | T3 | ext4 p2 (meant ro at runtime; seen rw on the clone, STATUS), BusyBox init with rcS/rcK, trial root, p3 auto-grow | Storage |
+| Kernel / DTB | T3 | 5.10 (DavOS-5.10 + `port/patches/kernel-5.10`) by default since v1.3.0, `4.4.189-muos-r35s-p4` + patches 0001–0015 as the option; own Panel 0 DTB for both; the other models from dArkOSen's DTBs + port deltas | Boot chain |
+| Root FS / init | T3 | ext4 p2 (ro at runtime), BusyBox init with rcS/rcK, trial root, p3 auto-grow | Storage |
 | Display | T3 | 640×480 @ 60.0046 Hz, brightness, blank | Display |
-| GPU | T3 | Mali-G31, r13p0 blob (private licence), SDL2 KMSDRM/GLES | Graphics (GPU) |
+| GPU | T3 | Mali-G31, libmali g29p1 (GLES, Vulkan 1.3) on 5.10, the r13p0 blob (GLES) on 4.4; SDL2 KMSDRM | Graphics (GPU) |
 | Controls | T3 | All buttons, sticks, volume keys, Power key (sleep, long press) | Input |
 | Audio | T3 partial | Speaker, headphone switching (jack contact faulty); underrun bursts | Audio |
-| Battery / charging | T3 | RK817 gauge % (port patches 0001–0014: end of charge, learned capacity), low-battery poweroff, charging screen | Power and battery |
+| Battery / charging | T3 | RK817 gauge % (port patches on both kernels: end of charge, learned capacity), low-battery poweroff, charging screen | Power and battery |
 | Sleep / poweroff | T3 | mem sleep and wake (~9 s to Wi-Fi), shutdown timer, hard power-cut recovery | Power and battery |
-| Wi-Fi (RTL8821CU dongle; TP-Link RTL8822BU 2357:0115 and RTL8812AU 2357:0101 user-tested, table in "Network and USB"; others experimental since M10) | T3 partial | Profiles, scan, sleep/wake, replug; warm-reboot H2C 1 in 7, dwc2 missed events (watchdog), firmware error loop with no traffic (once, M5) | Network and USB |
+| Wi-Fi (RTL8821CU dongle; TP-Link RTL8822BU 2357:0115 and RTL8812AU 2357:0101 user-tested, table in "Network and USB"; the built-in RTL8188EUS, RTL8188FTV and RTL8723DU by users; others experimental since M10) | T3 partial | Profiles, scan, sleep/wake, replug; warm-reboot H2C 1 in 7, dwc2 missed events (watchdog), firmware error loop with no traffic (once, M5) | Network and USB |
 | SSH / SFTP | T3 partial | Developer SSH/SFTP; menu SFTP jailed on 2022 (FileZilla saved site open) | Network and USB |
 | RTC / clock | T3 | RK817 RTC in UTC, time zone, NTP | Power and battery |
 | LEDs / rumble | T3 | Centre LED via `muos-led` (M22): R35S GPIO 77 one bicolour line (high red, low blue: no off, no both; the Power rows offer blue/red only there, `/run/muos/led.lines`); clones red GPIO 17 + blue GPIO 0 (needs kernel 0015); Configuration → Power rows; the red charge LED is hardware; no rumble motor | Power and battery |
 | Colour temperature | T3 | VOP gamma LUT (256 entries, `drmModeCrtcSetGamma`, as dArkOSen's night filter): `muos-colour`, −10…10 (M22) | Display |
 | Bluetooth | T3 | Through the RTL8821CU dongle (btusb/btrtl, bluez, M20); headsets, controllers | Network and USB |
 | Slot 2 (`ff380000.dwmmc`) | T3 | exFAT/FAT32/ext4 at /mnt/sdcard, hotplug; the clones' card detect needs a pull-up (`muos-sd2-detect`, M22) | Storage |
-| Emulation | T3 | Libretro cores at full speed with saves/states; standalone PSP, NDS, N64, DC, Saturn (heat-limited) | Emulation stack facts |
+| Emulation | T3 | Libretro cores at full speed with saves/states; standalone PSP, PS1, NDS, N64, DC, Saturn (the heavy ones heat-limited) | Emulation stack facts |
 | Other panels / clones | T3 one clone | The clone "R36S-V12 2023-08-18 Variant 1 Panel 3 A" T3 (M22); 22 other dArkOSen board models and 12 clones experimental (model selector) | Device identity |
 
 ## Device identity
@@ -684,10 +684,10 @@ The open problems behind each "partial" are in STATUS.
   every association; dArkOSen (vendor `8188eu`, cfg80211) connects to
   the same router. Since 2026-12-20 5.10 also builds Realtek's vendor
   driver (aircrack-ng rtl8188eus v5.3.9, `extra/8188eu.ko`, firmware
-  inside, 12 of r8188eu's 15 IDs); `wifi_pref` already prefers `8188eu`,
-  so r8188eu remains only for its 3 other IDs. Untested on a chip
-  (none on the bench).
-- **Built-in Wi-Fi (GitHub issue #3, 2026-12-18, untested):** 1 of the
+  inside, 12 of r8188eu's 15 IDs); `wifi_pref` prefers `8188eu`,
+  so r8188eu remains only for its 3 other IDs. Confirmed on a user's V30
+  (v1.3.1.1; "WPA2/WPA3 routers" below).
+- **Built-in Wi-Fi (GitHub issue #3, 2026-12-18; works since v1.3.1.1):** 1 of the
   35 model DTBs (R36S-V30 2025-11-18 2603; also dArkOSen's R50S-V30, not
   a port model) has a `vcc_wifi` PMIC regulator (LDO_REG9, 3.3 V, always
   on); a user's V30 has an RTL8188EUS on the board and v1.2.1 found no
@@ -1325,8 +1325,7 @@ The open problems behind each "partial" are in STATUS.
 - **Reboot (M1):** `reboot` through init and the launcher's Reboot entry both
   run the ordered rcK (UI → input → core → runtime → storage → p3 unmount)
   and come back cleanly; p3 needs no journal recovery afterwards. Poweroff
-  uses the same path but is untested by hand, and suspend is untested.
-  `/sys/power` is bound ro until M2.
+  uses the same path (T3 since). Suspend: M2 on.
 
 ## Emulation stack facts
 
@@ -1515,7 +1514,8 @@ The open problems behind each "partial" are in STATUS.
     stutters briefly before it settles; the standalone N64 shows its
     last frame for ~1 s and then runs smoothly. Holding the game a little
     longer reads better than resuming into slow frames (M8).
-  - *Volume/brightness (still open):* unchanged by the governor (vol 44–48,
+  - *Volume/brightness (M3d; fixed later: the in-game bar and
+    `muos-volumed`, above):* unchanged by the governor (vol 44–48,
     bright 22 slow frames per 14 s) and by priority (renice −10 of every
     muxretro thread, SCHED_RR 5 of the main thread: no gain or worse).
     Parts: the overlay alone ~20; `wpctl set-volume` alone 13 (2/s),
@@ -1557,12 +1557,11 @@ The open problems behind each "partial" are in STATUS.
 ## Recovery facts
 
 - **original32:**
-  - The stock dArkOSen card. Since M1 it is the flasher station: boot it
-    in slot 1 with the target card in slot 2 (`/dev/mmcblk1`) and run
-    `flash-card.sh darkosen` (it gets our key as root once). Never write
-    original32 itself.
+  - The stock dArkOSen card until 2026-11-25, and the flasher station (boot
+    it in slot 1 with the target card in slot 2, `/dev/mmcblk1`, and run
+    `flash-card.sh darkosen`). Now it holds the public image: never write it.
   - Power off before swapping cards.
-  - When booting dArkOSen, keep the test card out of slot 2. Otherwise it
+  - When booting any dArkOSen card, keep the test card out of slot 2. Otherwise it
     automounts its FAT as `/roms2`.
   - (phase4-memory-monitor.md, phase4-linux-diagnostic.md)
 - **Black screen:** wait 2 minutes before powering off.
@@ -1606,7 +1605,8 @@ The open problems behind each "partial" are in STATUS.
 - **muxretro core options:** `pickles/coreopt/core/<core>.ini`, section
   `[options]`, `key=value` without spaces (mini trims the key only).
 
-- **PSP performance (summary; details in
+- **PSP before DavPSP (the default since v1.3.2, emulator-survey; summary,
+  details in
   [archive/hardware-m8-experiments.md](archive/hardware-m8-experiments.md)):**
   CPU-bound and thermally limited. God of War CoO: v1.12.3 is ~17 % faster
   than v1.20.4 at a fixed clock; FrameSkip 1 roughly doubles the emulated
@@ -1635,14 +1635,16 @@ The open problems behind each "partial" are in STATUS.
   a SIGTERM during that save deadlocks it ("Can't savestate, busy saving
   old one", M8c T3 5), so muos-standalone-quit only waits for DraStic.
   Stylus: TOUCH_CURSOR on the right stick (1154/1218 a2, 1155/1219 a3).
-- **Dreamcast (summary; details in the archive):** libretro/flycast
+- **Dreamcast before DavCast (the default since v1.3.3, emulator-survey;
+  summary, details in the archive):** libretro/flycast
   (parallel_dc fork) never shows a frame; Flycast v2.7 waits for the GPU
-  (slow motion in heavy fights). The default is the libretro Flycast of
-  April 2022 (`flycast2022`, dArkOSen's choice) at 640x480 internal,
+  (slow motion in heavy fights). The default until v1.3.2 was the libretro
+  Flycast of April 2022 (`flycast2022`, dArkOSen's choice) at 640x480 internal,
   `reicast_framerate=normal`, muxretro's Speed Limiter on (audio
   backpressure; without it the threaded core races ahead). Threaded
   rendering off hangs that core. Heavy attract scenes stay at ~86 %.
-- **Saturn (summary; details in the archive):** YabaSanshiro libretro
+- **Saturn before YabaSanshiro-pirry (the default since v1.3.2,
+  emulator-survey; summary, details in the archive):** YabaSanshiro libretro
   ~21 fps in Sonic R; the standalone (dArkOS retro_arena build + the
   port's patches: vblank flips, nanovg fix, SCSP deadline) 20–25 of 60
   emulated fps, limited by the real-time sound thread (68K + SCSP). Needs
@@ -1788,7 +1790,8 @@ The open problems behind each "partial" are in STATUS.
   /lib/ld-linux-armhf.so.3 (PortMaster's DEVICE_HAS_ARMHF test) and an
   armhf-only /etc/ld.so.cache (the aarch64 loader ignores its entries).
 - T2: an armhf SDL2 program gets KMSDRM, "Mali-G31 / OpenGL ES 3.2
-  v1.r13p0" and PipeWire audio once the armhf PipeWire client looks for
+  v1.r13p0" (4.4; 5.10 uses the arm32 g24p0, "32-bit GLES on 5.10") and
+  PipeWire audio once the armhf PipeWire client looks for
   its SPA plugins in /usr/lib32 (patch in port/patches/armhf).
 
 ## PICO-8 (M12)
