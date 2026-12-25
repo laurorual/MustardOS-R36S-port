@@ -17,8 +17,9 @@ English: [install.md](install.md).
 - Um PC com leitor de cartão e balenaEtcher, Rufus ou Raspberry Pi Imager.
 - Opcional: um adaptador Wi-Fi USB (para SFTP, hora automática,
   atualizações e, se ele tiver, Bluetooth); testado até agora com os
-  chips Realtek RTL8821CU (Wi-Fi e Bluetooth) e RTL8822BU, outros chips
-  são experimentais (README). Um segundo microSD (FAT32 ou exFAT) para
+  chips Realtek RTL8821CU (Wi-Fi e Bluetooth), RTL8822BU e RTL8812AU; os
+  outros estão na
+  [lista de adaptadores](supported-devices.pt-BR.md). Um segundo microSD (FAT32 ou exFAT) para
   ROMs no slot 2.
 
 Guarde o seu cartão original: gravar esta imagem apaga o cartão usado.
@@ -110,9 +111,10 @@ você possui.
   porta DC:** a porta USB-C sempre fornece 5 V, e o PC também. Volte a
   Função USB para Desativado para usar o adaptador Wi-Fi de novo.
 
-Sistemas que precisam de BIOS: PlayStation (`scph5501.bin` ou similar),
-Sega CD (`bios_CD_U.bin`…), PC Engine CD (`syscard3.pce`), Dreamcast
+Sistemas que precisam de BIOS: Sega CD (`bios_CD_U.bin`…), PC Engine CD (`syscard3.pce`), Dreamcast
 (`dc/dc_boot.bin`, `dc/dc_flash.bin`), Saturn (`saturn_bios.bin`).
+O PlayStation funciona sem BIOS; alguns jogos podem precisar de uma
+verdadeira (`scph5501.bin` ou similar), usada primeiro quando existe.
 
 ## Atualizações
 

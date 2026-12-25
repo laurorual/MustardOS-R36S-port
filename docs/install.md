@@ -17,7 +17,8 @@ Português (Brasil): [install.pt-BR.md](install.pt-BR.md).
 - A PC with a card reader and balenaEtcher, Rufus or Raspberry Pi Imager.
 - Optional: a USB Wi-Fi adapter (for SFTP, time sync, updates and, if it
   has it, Bluetooth); tested so far with the Realtek RTL8821CU (Wi-Fi and
-  Bluetooth) and RTL8822BU chips, other chips are experimental (README).
+  Bluetooth), RTL8822BU and RTL8812AU chips; the others are in the
+  [list of adapters](supported-devices.md#wi-fi-and-bluetooth-adapters).
   A second microSD (FAT32 or exFAT) for ROMs in slot 2.
 
 Keep your original card: writing this image erases the card you use.
@@ -109,9 +110,10 @@ No games or BIOS files are included; use only dumps of games you own.
   port first:** the USB-C port always puts out 5 V, and the PC does too.
   Set USB Function back to Disabled to use the Wi-Fi adapter again.
 
-Systems that need BIOS files: PlayStation (`scph5501.bin` or similar),
-Sega CD (`bios_CD_U.bin`…), PC Engine CD (`syscard3.pce`), Dreamcast
+Systems that need BIOS files: Sega CD (`bios_CD_U.bin`…), PC Engine CD (`syscard3.pce`), Dreamcast
 (`dc/dc_boot.bin`, `dc/dc_flash.bin`), Saturn (`saturn_bios.bin`).
+PlayStation works without one; a few games may need a real BIOS
+(`scph5501.bin` or similar), which is used first when it is there.
 
 ## Updates
 

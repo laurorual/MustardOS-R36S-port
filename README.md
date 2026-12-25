@@ -57,9 +57,9 @@ Experimental (not tested, feedback welcome):
 
 - **Other models** in the model selector: 22 more R36S boards and 12 more
   clones ("(clone)" in their names). The clones on the 5.10 kernel.
-- **Built-in Wi-Fi** of the R36S-V30 (RTL8188EUS).
+- **Built-in Wi-Fi** of the R36S-V30 (RTL8188EUS): works for a user.
 - **Other USB Wi-Fi chips:** Realtek RTL8188EU/FTV, RTL8192CU, RTL8723BU,
-  RTL8821AU, RTL8192SU (4.4 kernel only), RTL8723AU, RTL8187; MediaTek MT7601U;
+  RTL8723DU, RTL8821AU, RTL8192SU (4.4 kernel only), RTL8723AU, RTL8187; MediaTek MT7601U;
   Ralink RT5370 and RT73 families; Atheros AR9271 (5.10 kernel only). Bluetooth of other Realtek adapters.
 - USB Ethernet adapters (Connectivity → Wired Network) and Direct Link;
   USB Function (MTP, ADB) on the 5.10 kernel (stable on 4.4).
