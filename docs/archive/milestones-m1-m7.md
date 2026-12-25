@@ -1,7 +1,7 @@
 # Completed milestones M1–M7 (archive)
 
-Moved from [milestones.md](../milestones.md) on 2026-11-25. M8 onwards
-stay there.
+Moved from [milestones.md](../milestones.md) on 2026-11-25. M8–M13 are in
+[milestones-m8-m13.md](milestones-m8-m13.md), later ones in milestones.md.
 
 ## M7 — polish: language, performance, power (done 2026-11-20, T3 passed; m7d is recovery)
 
