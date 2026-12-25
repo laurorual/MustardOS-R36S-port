@@ -28,6 +28,14 @@ from source, are now the defaults.
 - **No sound in the menu:** in rare cases the sound service stopped after the
   start and the menu stayed silent until the next game. It now comes back by
   itself after a few seconds.
+- **DavStation's messages** (top left, when a game starts) are half the size;
+  they could cover half of the screen. To change it: Fn → Settings →
+  Interface → OSD Scale.
+- **Turning off or restarting with a USB Wi-Fi adapter** (Realtek RTL8821CU,
+  RTL8822BU, RTL8812AU, RTL8821AU, RTL8723DU) could crash the kernel at the
+  very end, so that the console restarted instead of turning off. Fixed.
+- **Not supported**, now in the [list](supported-devices.md): the R36S-V20
+  2025-05-18 and any console with the RK3326-S (PX30S) chip.
 - **After trying the 4.4 kernel**, DavCast and DavStation go back to the
   faster Vulkan graphics on 5.10 by themselves (before, they stayed on
   OpenGL).

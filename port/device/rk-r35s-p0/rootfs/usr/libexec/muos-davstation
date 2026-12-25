@@ -23,6 +23,10 @@ export MUOS_DAV_RESUME
 rom=${1:?rom}
 mkdir -p "$w" || exit 1
 [ -s "$w/settings.ini" ] || cp /usr/share/muos-r35s/davstation/settings.ini "$w/settings.ini"
+# messages at half DavStation's size (they covered half of the 640x480
+# screen; v1.3.3): added where the key is missing, so the menu's choice stays
+grep -q '^OSDScale = ' "$w/settings.ini" ||
+    sed -i 's/^\[Display\]$/[Display]\nOSDScale = 50/' "$w/settings.ini"
 renderer=OpenGL
 [ "$(cat /run/muos/kernel-stack 2>/dev/null)" != k510 ] || renderer=Vulkan
 # a renderer the user picked in the menu stays, except Vulkan where there is

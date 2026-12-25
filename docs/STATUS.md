@@ -16,8 +16,8 @@ power save, combo-dongle Bluetooth without Wi-Fi; issues #1–#4 answered
 the same day; local release files deleted, on GitHub).
 **v1.3.1.1 (hotfix) published 2026-12-21** (issues #3 and #6 answered and
 closed, #7 asked to test the built-in RTL8723DU driver); local release
-files deleted. **m21q is the recovery image** since 2026-12-24 (m21p before it)
-(round 28 passed; m21o before).
+files deleted. **m21t is the recovery image** since 2026-12-24
+(round 31 passed; m21q before).
 Current milestone: **M21 (P2)**: 5.10 requalification; its release
 v1.3.1 is out; left: the field update on original32 (round 22 items
 5–6), the backup stall, the exFAT Bluetooth copy-back nit.
@@ -47,7 +47,7 @@ Benches: emulator-survey. DavPSP (decision 91) is the PSP default since
 m21l. **Decision 95's list is done (rounds 27 and 28 passed). v1.3.2 was published 2026-12-23 with
 `build/release/publish-v1.3.2.sh`.**
 
-**Dav v1.0.0: done to T2 2026-12-24, round 31 (T3 queue) pending (user, 2026-12-24; decision 99).** The official
+**Dav v1.0.0: done to T2 2026-12-24, round 32 (T3 queue) pending, then v1.3.3 (user, 2026-12-24; decision 99).** The official
 repositories github.com/djparentx/{Davcast,DavStation,DavPSP} are public.
 1. DavPSP: the port already ships the official v1.0.0 (`e6e36db7`; only
    the README changed after it). Nothing to do.
@@ -68,7 +68,7 @@ settings. T3: one short round (Dreamcast, PS1 with and without a BIOS).
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
   "R36S-V12 2023-08-18 Panel 0"; test128 is in
-  the console and runs **m21t** since 2026-12-24 (write-p2 over m21s, which is
+  the console and runs **m21u** since 2026-12-24 (write-p2 over m21t, which is
   kept in `MUOS/trial/p2-previous.img`; the card was reflashed 2026-12-20, p3 restored from
   `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
@@ -105,14 +105,14 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21t.img.zst` (raw `0d3c1c8b…`, p2 `9109595f…`; `build/m3a/test128-m21t.p2.img`) | m21q + DavCast and DavStation v1.0.0 as the Dreamcast and PS1 defaults, OpenBIOS, memory cards copied from the cores, the fixes of rounds 29 and 30 (GPU-blended level bar, WirePlumber restart); **v1.3.3 candidate** | on test128 since 2026-12-24 (trial-root T2, then write-p2) |
-| `dist/firmware/test128-m21q.img.zst` (raw `94fd601c…`, p2 `7342cff1…`; `build/m3a/test128-m21q.p2.img`) | m21p + updates that lose no card space, `muos-reclaim-space`; the rootfs of **v1.3.2.1** | on test128 2026-12-24 (trial root, then write-p2; normal start OK); its public p2 on original32, all checks OK; **recovery since 2026-12-24** |
+| `dist/firmware/test128-m21u.img.zst` (raw `b26c837a…`, p2 `c6111270…`; `build/m3a/test128-m21u.p2.img`) | m21t + Realtek Wi-Fi drivers that stop their command thread at shutdown (5.10), DavStation messages at half size; **v1.3.3 candidate** | on test128 since 2026-12-24 (trial-root T2, then write-p2); round 32 pending |
+| `dist/firmware/test128-m21t.img.zst` (raw `0d3c1c8b…`, p2 `9109595f…`; `build/m3a/test128-m21t.p2.img`) | m21q + DavCast and DavStation v1.0.0 as the Dreamcast and PS1 defaults, OpenBIOS, memory cards copied from the cores, the fixes of rounds 29 and 30 (GPU-blended level bar, WirePlumber restart) | on test128 since 2026-12-24 (trial-root T2, then write-p2); round 31 passed; **recovery since 2026-12-24** |
+| `dist/firmware/test128-m21q.img.zst` (raw `94fd601c…`, p2 `7342cff1…`; `build/m3a/test128-m21q.p2.img`) | m21p + updates that lose no card space, `muos-reclaim-space`; the rootfs of **v1.3.2.1** | on test128 2026-12-24 (trial root, then write-p2; normal start OK); its public p2 on original32, all checks OK; recovery for part of 2026-12-24 |
 | `dist/firmware/test128-m21p.img.zst` (raw `a2951cd8…`, p2 `d22f32c0…`; `build/m3a/test128-m21p.p2.img`) | m21o + DraStic's left stick as the d-pad, DSperate without the lid pulse after a sleep; **v1.3.2 candidate** | on the R35S since 2026-12-23 (trial-root T2: stick in four directions, volume bar, DSperate answers the first press after a sleep, NES 60.01, root ro; then write-p2); round 28 passed; recovery 2026-12-23 to 24 |
-| `dist/firmware/test128-m21o.img.zst` (raw `f620bc2c…`, p2 `d7e02f09…`; `build/m3a/test128-m21o.p2.img`) | m21n + DSperate (NDS option), arqGBA (GBA option), Dreamcast face buttons by position | on the R35S since 2026-12-23 (trial-root T2: DSperate sleep/wake with sound and buttons back, quit 0.4 s, auto state resumed; DraStic resume 3/3; arqGBA resume, 60 fps in a level on schedutil; DavPSP with the volume bar; NES 60.00; root ro; then write-p2); round 27 passed; recovery for part of 2026-12-23; its p2 in `MUOS/trial/p2-previous.img` |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.2.1 public | on GitHub (v1.3.2.1 = latest, 2026-12-24); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 5/5 (M2, m21o, m21p, m21q, m21t; m21o goes when m21t is promoted; m21s retired 2026-12-24, never promoted; m21r retired 2026-12-24, never promoted; m21n retired 2026-12-24; m21m, m21l, m21j and m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
+`storage-retention.json`: 5/5 (M2, m21p, m21q, m21t, m21u; m21o retired 2026-12-24; m21s retired 2026-12-24, never promoted; m21r retired 2026-12-24, never promoted; m21n retired 2026-12-24; m21m, m21l, m21j and m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
 v1.3.1 public files retired 2026-12-20). `build/release`: notes and
 publish scripts of v1.3.1.1 (templates) and v1.3.2 (Portuguese notes in
 `docs/releases/`).
@@ -123,12 +123,6 @@ publish scripts of v1.3.1.1 (templates) and v1.3.2 (Portuguese notes in
   no message): cause unknown. `muos-headphone` starts it again (from m21t on);
   its log line "is gone" in `MUOS/log/system/headphone.log` counts the cases. If it
   ends inside a standalone, sound returns only when the game is closed.
-- **Wi-Fi driver oops at shutdown** (twice in the reboots of 2026-12-24,
-  5.10, both from m21s; `MUOS/log/pstore`): 8821cu's `RTW_CMD_THREAD` runs the
-  Bluetooth coexistence timer (`_rtw_read8/16`) after `rtw_dev_shutdown`
-  deinitialised the hardware without stopping that thread. Panic, so a power-off can end in a restart. Not in p2 or
-  p3 data so far. Idea: take the link down and unload 8821cu in
-  `S41muos-network stop`; to do before v1.3.3's public image.
 - **Licences:** Exophase (DraStic) never answered; Hardkernel answered
   without a position (decision 47). LICENSING.md request log.
 - **Wi-Fi:** warm-reboot H2C error (1 in 7); the watchdog
@@ -215,7 +209,16 @@ while the bar showed) and the silent menu are fixed in m21t.
 1. In the main menu, move around: the navigation sounds play.
 2. Explorar → PSX → Tekken 3, in a fight (Start leaves the pause): change the
    volume and the brightness (Fn+volume): no slowdown, both bars look as before.
-Clean result: m21t becomes recovery, m21o is retired, v1.3.3 is prepared.
+Done 2026-12-24, 2/2 OK: m21t is recovery, m21o retired. The user asked for
+smaller DavStation messages (they covered half of the screen): in m21u.
+
+**Round 32 (m21u):**
+1. Explorar → PSX → any game: the messages at the top left are small (at most
+   about a fifth of the screen) and readable.
+2. Main menu → Desligar, with the Wi-Fi adapter plugged in, twice: the console
+   turns off and stays off.
+Clean result: m21u becomes recovery, m21p is retired, v1.3.3 (public image,
+source zips; the notes are ready in `build/release`) is built for publishing.
 
 **v1.3.2.1 (hotfix, user request 2026-12-23) is published** (2026-12-24, by
 the user; 9 assets checked against the local files, which are deleted). Updates up to

@@ -57,6 +57,21 @@ read-back and no wait: 99-101 %. Crazy Taxi (attract demo) 89-96 -> 91-96 %,
 DavStation; bar OK in DavPSP. T2 `t2-bar-speed.sh` (new): it refuses a still
 picture, as the first runs had measured a paused fight (the user saw it).
 
+**Round 31 on m21t, 2026-12-24 (the user): 2/2 OK** (m21t is recovery). For
+m21u, both asked by the user:
+- **Kernel oops at shutdown with a USB Wi-Fi adapter** (two pstore records of
+  2026-12-24). Realtek's `rtw_dev_shutdown` calls `rtw_btcoex_HaltNotify`,
+  which clears the global Bluetooth coexistence adapter, while the command
+  thread may be in its 2 s periodic work with it (NULL pointer in
+  `_rtw_read8`); `rtw_dev_remove` stops the thread first. The same now in
+  `rtw_dev_shutdown` of 8821cu, 88x2bu, 8812au, 8821au and 8723du
+  (`port/patches/wifi-*`); 8188eu, 8188fu, 8723bu and the 4.4 kernel's drivers don't
+  call it there. T2 `t2-wifi-shutdown.sh` (new) stretches the periodic work to 1.8 s:
+  the old driver crashes 2/2, the fixed one 0/2. Only the 8821cu was run.
+- **DavStation's messages covered half of the screen:** Dav draws them at
+  twice DuckStation's size. `OSDScale = 50` in the seeded settings, and the
+  launcher adds it where the key is missing, so a size chosen in the menu stays.
+
 ## P3 — new standalone emulators (2026-12-22/23, m21l–m21p; for v1.3.2)
 
 DavPSP (round 25), then yabasanshiro-pirry, DavStation and DavCast (round

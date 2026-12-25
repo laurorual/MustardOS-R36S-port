@@ -65,6 +65,8 @@ No seletor de modelo, os clones terminam em "(clone)". Os clones só foram testa
 
 ### Não suportados
 
+- R36S-V20 2025-05-18 (clone; o DTB do cartão original é `rf3536k3ka.dtb`). O HL-R36H-V20 é outra placa e funciona.
+- Qualquer console com o chip RK3326-S (também marcado PX30S), como o GKD Pixel 2 e o GameMT E6 mais novo: o bootloader deste sistema não inicia nele.
 - Placas Y3506 ("soysauce")
 - R50S
 - Telas 720p e 1024x768

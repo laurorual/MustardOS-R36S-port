@@ -1,0 +1,14 @@
+--- a/os_dep/usb_intf.c
++++ b/os_dep/usb_intf.c
+@@ -35,6 +35,11 @@
+ 			adapter = dvobj_get_primary_adapter(dvobj);
+ 			if (adapter) {
+ 				if (!rtw_is_surprise_removed(adapter)) {
++					/* muOS R35S port: as rtw_dev_remove() does. HaltNotify clears
++					 * the BT coexistence adapter, which the command thread's
++					 * periodic work still reads: NULL pointer oops at shutdown. */
++					rtw_set_drv_stopped(adapter);
++					rtw_stop_cmd_thread(adapter);
+ 					rtw_btcoex_HaltNotify(adapter);
+ 					rtw_hal_deinit(adapter);
+ 					rtw_set_surprise_removed(adapter);

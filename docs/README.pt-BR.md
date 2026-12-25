@@ -71,7 +71,8 @@ Experimental (não testado, retorno bem-vindo):
 > PC, tire antes o carregador da porta DC, e nunca ligue a USB-C a outro
 > console pela USB-C dele.
 
-Não suportado: placas Y3506 ("soysauce"), R50S, telas 720p e 1024x768.
+Não suportado: R36S-V20 2025-05-18 e qualquer console com o chip RK3326-S
+(PX30S), placas Y3506 ("soysauce"), R50S, telas 720p e 1024x768.
 
 Todos os modelos e adaptadores com o estado de cada um (testado,
 relatado por usuários, não testado): [supported-devices.pt-BR.md](supported-devices.pt-BR.md).

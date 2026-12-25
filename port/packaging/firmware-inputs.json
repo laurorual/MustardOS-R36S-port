@@ -17370,7 +17370,7 @@
    "type": "file",
    "mode": "755",
    "sha256": "1876c25980a1cf0e5954d67f02bbdf87fd455acf8330c99bdbd44d90d581cb02",
-   "origin": "build/m12/levelbar/tree/usr/lib/muos-levelbar.so"
+   "origin": "build/m19/stage/usr/lib/muos-levelbar.so"
   },
   {
    "path": "/opt/muos/frontend/mucredits",
@@ -19273,35 +19273,35 @@
    "path": "/lib/modules/5.10.252-DavOS/extra/8723du.ko",
    "type": "file",
    "mode": "644",
-   "sha256": "df7a4ebe9b4a321c4ae17144aef9d59d43e5b3f335f7a44c443d77aa4ba54a23",
+   "sha256": "4d4d180b2c7715064eac9cc1e873f84c3893bcf9e52b376ffd59491d51d94f47",
    "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/extra/8723du.ko"
   },
   {
    "path": "/lib/modules/5.10.252-DavOS/extra/8812au.ko",
    "type": "file",
    "mode": "644",
-   "sha256": "81c95a85d34537fb9c3174c921a0d50348aee5542a324e6fa3909aef18028ef2",
+   "sha256": "348abd0d36dc419c11025feecbbe46a3cd2d018a85171a104000c80e5acbb9c8",
    "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/extra/8812au.ko"
   },
   {
    "path": "/lib/modules/5.10.252-DavOS/extra/8821au.ko",
    "type": "file",
    "mode": "644",
-   "sha256": "ad1388ddeb79a3ea67eeeac48e16ab9d2a530b79bbad82dd0e85a65f6f4d2693",
+   "sha256": "c2ff6da8ca1bbec97b2593e32ccc0f79a24d6d945e6813e892d98ba004411eda",
    "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/extra/8821au.ko"
   },
   {
    "path": "/lib/modules/5.10.252-DavOS/extra/8821cu.ko",
    "type": "file",
    "mode": "644",
-   "sha256": "ee95c2c4c7bc01b1cfdd5c7333b72ae673f575e943234b8263d50cb534f7530b",
+   "sha256": "fb6a2b27d2d8b3f4229777a0112e23b7901fc5f5025be097618413d07037ad30",
    "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/extra/8821cu.ko"
   },
   {
    "path": "/lib/modules/5.10.252-DavOS/extra/88x2bu.ko",
    "type": "file",
    "mode": "644",
-   "sha256": "7df82660c0ad89d8a665f533a7559b7aa6e86e5f275cdaf1e46c98696fdfd886",
+   "sha256": "8c41b71f845a26ff4442ba02ec56c61788a7f6fbce3aee3bc65a846b6c7c139f",
    "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/extra/88x2bu.ko"
   },
   {

@@ -1,0 +1,14 @@
+--- a/os_dep/linux/usb_intf.c
++++ b/os_dep/linux/usb_intf.c
+@@ -70,6 +70,11 @@
+ 					else
+ 					#endif
+ 					{
++						/* muOS R35S port: as rtw_dev_remove() does. HaltNotify clears
++						 * the BT coexistence adapter, which the command thread's
++						 * periodic work still reads: NULL pointer oops at shutdown. */
++						rtw_set_drv_stopped(adapter);
++						rtw_stop_cmd_thread(adapter);
+ 						#ifdef CONFIG_BT_COEXIST
+ 						RTW_INFO("%s call halt notify\n", __FUNCTION__);
+ 						rtw_btcoex_HaltNotify(adapter);
