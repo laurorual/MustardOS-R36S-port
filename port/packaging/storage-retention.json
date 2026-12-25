@@ -38,13 +38,13 @@
         "build/m3a/test128-m21q.p2.img"
       ]
     },
-    "test128-m21s": {
-      "reason": "Candidate for v1.3.3 (round 30 pending): m21q + DavCast and DavStation v1.0.0 as defaults, OpenBIOS, memory cards copied from the cores, Vulkan back after a stay on 4.4, level bar on SDL3 and right after a wake",
+    "test128-m21t": {
+      "reason": "Candidate for v1.3.3 (round 31 pending): m21s + GPU-blended level bar, WirePlumber started again when it ends, normal DAC level after an audio restart",
       "files": [
-        "dist/firmware/test128-m21s.img.zst",
-        "dist/firmware/test128-m21s.img.zst.sha256",
-        "dist/firmware/test128-m21s.manifest",
-        "build/m3a/test128-m21s.p2.img"
+        "dist/firmware/test128-m21t.img.zst",
+        "dist/firmware/test128-m21t.img.zst.sha256",
+        "dist/firmware/test128-m21t.manifest",
+        "build/m3a/test128-m21t.p2.img"
       ]
     }
   },
