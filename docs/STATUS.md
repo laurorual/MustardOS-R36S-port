@@ -16,8 +16,8 @@ power save, combo-dongle Bluetooth without Wi-Fi; issues #1–#4 answered
 the same day; local release files deleted, on GitHub).
 **v1.3.1.1 (hotfix) published 2026-12-21** (issues #3 and #6 answered and
 closed, #7 asked to test the built-in RTL8723DU driver); local release
-files deleted. **m21t is the recovery image** since 2026-12-24
-(round 31 passed; m21q before).
+files deleted. **m21u is the recovery image** since 2026-12-25
+(round 32 passed; m21t before).
 Current milestone: **M21 (P2)**: 5.10 requalification; its release
 v1.3.1 is out; left: the field update on original32 (round 22 items
 5–6), the backup stall, the exFAT Bluetooth copy-back nit.
@@ -47,7 +47,7 @@ Benches: emulator-survey. DavPSP (decision 91) is the PSP default since
 m21l. **Decision 95's list is done (rounds 27 and 28 passed). v1.3.2 was published 2026-12-23 with
 `build/release/publish-v1.3.2.sh`.**
 
-**Dav v1.0.0: done to T2 2026-12-24, round 32 (T3 queue) pending, then v1.3.3 (user, 2026-12-24; decision 99).** The official
+**Dav v1.0.0: done to T2 2026-12-24, T3 passed (round 32), v1.3.3 waits for the user to publish it (user, 2026-12-24; decision 99).** The official
 repositories github.com/djparentx/{Davcast,DavStation,DavPSP} are public.
 1. DavPSP: the port already ships the official v1.0.0 (`e6e36db7`; only
    the README changed after it). Nothing to do.
@@ -105,14 +105,13 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21u.img.zst` (raw `b26c837a…`, p2 `c6111270…`; `build/m3a/test128-m21u.p2.img`) | m21t + Realtek Wi-Fi drivers that stop their command thread at shutdown (5.10), DavStation messages at half size; **v1.3.3 candidate** | on test128 since 2026-12-24 (trial-root T2, then write-p2); round 32 pending |
-| `dist/firmware/test128-m21t.img.zst` (raw `0d3c1c8b…`, p2 `9109595f…`; `build/m3a/test128-m21t.p2.img`) | m21q + DavCast and DavStation v1.0.0 as the Dreamcast and PS1 defaults, OpenBIOS, memory cards copied from the cores, the fixes of rounds 29 and 30 (GPU-blended level bar, WirePlumber restart) | on test128 since 2026-12-24 (trial-root T2, then write-p2); round 31 passed; **recovery since 2026-12-24** |
+| `dist/firmware/test128-m21u.img.zst` (raw `b26c837a…`, p2 `c6111270…`; `build/m3a/test128-m21u.p2.img`) | m21t + Realtek Wi-Fi drivers that stop their command thread at shutdown (5.10), DavStation messages at half size; the rootfs of **v1.3.3** | on test128 since 2026-12-24 (trial-root T2, then write-p2); round 32 passed; **recovery since 2026-12-25** |
+| `dist/firmware/test128-m21t.img.zst` (raw `0d3c1c8b…`, p2 `9109595f…`; `build/m3a/test128-m21t.p2.img`) | m21q + DavCast and DavStation v1.0.0 as the Dreamcast and PS1 defaults, OpenBIOS, memory cards copied from the cores, the fixes of rounds 29 and 30 (GPU-blended level bar, WirePlumber restart) | on test128 since 2026-12-24 (trial-root T2, then write-p2); round 31 passed; recovery until 2026-12-25 |
 | `dist/firmware/test128-m21q.img.zst` (raw `94fd601c…`, p2 `7342cff1…`; `build/m3a/test128-m21q.p2.img`) | m21p + updates that lose no card space, `muos-reclaim-space`; the rootfs of **v1.3.2.1** | on test128 2026-12-24 (trial root, then write-p2; normal start OK); its public p2 on original32, all checks OK; recovery for part of 2026-12-24 |
-| `dist/firmware/test128-m21p.img.zst` (raw `a2951cd8…`, p2 `d22f32c0…`; `build/m3a/test128-m21p.p2.img`) | m21o + DraStic's left stick as the d-pad, DSperate without the lid pulse after a sleep; **v1.3.2 candidate** | on the R35S since 2026-12-23 (trial-root T2: stick in four directions, volume bar, DSperate answers the first press after a sleep, NES 60.01, root ro; then write-p2); round 28 passed; recovery 2026-12-23 to 24 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.2.1 public | on GitHub (v1.3.2.1 = latest, 2026-12-24); local files and source zips deleted | T3 ok |
 
-`storage-retention.json`: 5/5 (M2, m21p, m21q, m21t, m21u; m21o retired 2026-12-24; m21s retired 2026-12-24, never promoted; m21r retired 2026-12-24, never promoted; m21n retired 2026-12-24; m21m, m21l, m21j and m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
+`storage-retention.json`: 4/5 (M2, m21q, m21t, m21u; m21p retired 2026-12-25; m21o retired 2026-12-24; m21s retired 2026-12-24, never promoted; m21r retired 2026-12-24, never promoted; m21n retired 2026-12-24; m21m, m21l, m21j and m21i retired 2026-12-23, m21k 2026-12-22; m21g and the v1.3.1.1 public files retired 2026-12-21; m19f, m21h-firstboot and the
 v1.3.1 public files retired 2026-12-20). `build/release`: notes and
 publish scripts of v1.3.1.1 (templates) and v1.3.2 (Portuguese notes in
 `docs/releases/`).
@@ -217,7 +216,9 @@ smaller DavStation messages (they covered half of the screen): in m21u.
    about a fifth of the screen) and readable.
 2. Main menu → Desligar, with the Wi-Fi adapter plugged in, twice: the console
    turns off and stays off.
-Clean result: m21u becomes recovery, m21p is retired, v1.3.3 (public image,
+Done 2026-12-25, OK. The logs agree: Tekken 3 resumed and quit with rc 0, one
+menu power-off recorded (not two), no new crash record, p3 clean, sound and
+Wi-Fi up. m21u is recovery, m21p retired. v1.3.3 (public image,
 source zips, built and checked 2026-12-24 at `4ae029c`) is published by the
 user with `build/release/publish-v1.3.3.sh`. 8 plain reboots on m21u: no crash.
 

@@ -67,10 +67,13 @@ m21u, both asked by the user:
   `rtw_dev_shutdown` of 8821cu, 88x2bu, 8812au, 8821au and 8723du
   (`port/patches/wifi-*`); 8188eu, 8188fu, 8723bu and the 4.4 kernel's drivers don't
   call it there. T2 `t2-wifi-shutdown.sh` (new) stretches the periodic work to 1.8 s:
-  the old driver crashes 2/2, the fixed one 0/2. Only the 8821cu was run.
+  the old driver crashes 2/2, the fixed one 0/2; 8 plain reboots clean. Only
+  the 8821cu was run.
 - **DavStation's messages covered half of the screen:** Dav draws them at
   twice DuckStation's size. `OSDScale = 50` in the seeded settings, and the
   launcher adds it where the key is missing, so a size chosen in the menu stays.
+
+**Round 32 on m21u, 2026-12-25 (the user): OK** (m21u is recovery; v1.3.3).
 
 ## P3 — new standalone emulators (2026-12-22/23, m21l–m21p; for v1.3.2)
 

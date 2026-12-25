@@ -11,15 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m21p": {
-      "reason": "Recovery 2026-12-23 to 24 (round 28 passed); the p2 behind v1.3.2: m21o + DraStic's left stick as the d-pad, DSperate without the lid pulse after a sleep",
-      "files": [
-        "dist/firmware/test128-m21p.img.zst",
-        "dist/firmware/test128-m21p.img.zst.sha256",
-        "dist/firmware/test128-m21p.manifest",
-        "build/m3a/test128-m21p.p2.img"
-      ]
-    },
     "test128-m21q": {
       "reason": "Recovery for part of 2026-12-24; the rootfs behind v1.3.2.1: m21p + updates that lose no space on exFAT/FAT32, muos-reclaim-space",
       "files": [
@@ -30,7 +21,7 @@
       ]
     },
     "test128-m21t": {
-      "reason": "RECOVERY since 2026-12-24 (round 31 passed): m21s + GPU-blended level bar, WirePlumber started again when it ends, normal DAC level after an audio restart",
+      "reason": "Recovery until 2026-12-25 (round 31 passed): m21s + GPU-blended level bar, WirePlumber started again when it ends, normal DAC level after an audio restart",
       "files": [
         "dist/firmware/test128-m21t.img.zst",
         "dist/firmware/test128-m21t.img.zst.sha256",
@@ -39,7 +30,7 @@
       ]
     },
     "test128-m21u": {
-      "reason": "Candidate for v1.3.3 (round 32 pending): m21t + Realtek Wi-Fi drivers stop their command thread at shutdown, DavStation messages at half size",
+      "reason": "RECOVERY since 2026-12-25 (round 32 passed); the rootfs behind v1.3.3: m21t + Realtek Wi-Fi drivers stop their command thread at shutdown, DavStation messages at half size",
       "files": [
         "dist/firmware/test128-m21u.img.zst",
         "dist/firmware/test128-m21u.img.zst.sha256",
