@@ -17369,7 +17369,7 @@
    "path": "/usr/lib/muos-levelbar.so",
    "type": "file",
    "mode": "755",
-   "sha256": "99fb50315c458323a3c6cb785c4740f8b50808f23d6fecc4862581ddc40e68f7",
+   "sha256": "1876c25980a1cf0e5954d67f02bbdf87fd455acf8330c99bdbd44d90d581cb02",
    "origin": "build/m12/levelbar/tree/usr/lib/muos-levelbar.so"
   },
   {
@@ -19137,8 +19137,8 @@
    "path": "/usr/lib32/libmuos-levelbar.so",
    "type": "file",
    "mode": "755",
-   "sha256": "a22dcdc1e775d9c5ab230bd5e3a0c9ca99f789bc19735a2699c8346ec132397c",
-   "origin": "build/m20/armhf/tree/usr/lib32/libmuos-levelbar.so"
+   "sha256": "6bcbcff4c9374d8d06b9a40ac583fbbf7f9ef269fde831860ce7805866940db0",
+   "origin": "build/m12/levelbar/tree/usr/lib32/muos-levelbar.so"
   },
   {
    "path": "/usr/bin/muos-colour",
@@ -22749,7 +22749,7 @@
    "path": "/usr/lib32/muos-levelbar.so",
    "type": "file",
    "mode": "755",
-   "sha256": "38a271b187531f009875b2fb78b87f2a1d397f6c5eeb04ec18ebfe44da4af465",
+   "sha256": "6bcbcff4c9374d8d06b9a40ac583fbbf7f9ef269fde831860ce7805866940db0",
    "origin": "build/m12/levelbar/tree/usr/lib32/muos-levelbar.so"
   }
  ],

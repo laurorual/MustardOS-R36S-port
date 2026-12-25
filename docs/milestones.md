@@ -4,7 +4,7 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
-## Dav v1.0.0 — DavCast and DavStation as defaults (2026-12-24, m21r and m21s; round 30 pending)
+## Dav v1.0.0 — DavCast and DavStation as defaults (2026-12-24, m21r to m21t)
 
 Decisions 99-101; benches in emulator-survey.md. DavPSP needed nothing: the
 port already shipped its v1.0.0. T2 on the m21r trial root (5.10): the
@@ -46,6 +46,16 @@ Its first version left the console silent (the user again): it closed
 turns the DAC down instead, and T2 reads the codec's gain. Found with it: on
 5.10 a full S80 restart (audio_check, before a game) left the sound 16 dB
 low until the next boot; muos-frontend sets the level again.
+
+**Round 30 on m21s, 2026-12-24 (the user): 3/3 OK, one finding: PS1 slows
+down while the volume or brightness changes.** The Vulkan bar read its
+rectangle back, blended it on the CPU and waited for the GPU twice a frame:
+Tekken 3 in a fight 78-85 % while it shows, 100 % without; the scripts alone
+cost nothing. Now the GPU blends it in one small render pass, with no
+read-back and no wait: 99-101 %. Crazy Taxi (attract demo) 89-96 -> 91-96 %,
+96-97 % without the bar. Same picture; sleep, quit and resume OK in
+DavStation; bar OK in DavPSP. T2 `t2-bar-speed.sh` (new): it refuses a still
+picture, as the first runs had measured a paused fight (the user saw it).
 
 ## P3 — new standalone emulators (2026-12-22/23, m21l–m21p; for v1.3.2)
 

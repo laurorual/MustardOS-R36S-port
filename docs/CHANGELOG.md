@@ -23,6 +23,8 @@ from source, are now the defaults.
 - **Volume and brightness bar:** it now shows in DavStation on the 4.4 kernel
   too, and right after a sleep in every game (before, only after some
   seconds).
+- **Changing the volume or brightness** no longer slows PlayStation and
+  Dreamcast games down while the bar shows.
 - **No sound in the menu:** in rare cases the sound service stopped after the
   start and the menu stayed silent until the next game. It now comes back by
   itself after a few seconds.

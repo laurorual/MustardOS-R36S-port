@@ -597,7 +597,8 @@ Bench: `t2-emu-bench.sh` (emulators that log their own speed),
 `t2-davcast-ab.sh` and `t2-davstation-ab.sh` (builds and settings on one
 state), `t2-emu-sleep.sh` (volume bar, sleep, wake, quit and resume of a
 standalone), `t2-wireplumber.sh` (sound back after WirePlumber ends, in the
-menu and a game), `t2-nds-ab.sh`
+menu and a game), `t2-bar-speed.sh` (emulator speed while the volume bar
+shows, old or new `muos-levelbar.so`), `t2-nds-ab.sh`
 (DraStic and DSperate builds) and `t2-core-ab.sh` (libretro cores and
 Mupen64Plus) from power-on with scripted keys, a contact sheet per run: look
 at it, a menu, title or paused game is not a measurement. On N64 the

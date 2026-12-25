@@ -17,6 +17,9 @@
 # is the image's /usr/share/vulkan/implicit_layer.d/muos_levelbar.json
 # (port/device/rk-r35s-p0/rootfs), an implicit layer since 5.10 is the
 # default kernel (decision 79).
+#   build-levelbar.sh shaders   first writes port/utils/muos-levelbar-spv.h
+#     again from muos-levelbar.{vert,frag} (needs DavStation's libshaderc,
+#     build/m8/davstation/deps; only after a change of the shaders)
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/../.." && pwd)
 gfx=$repo/build/phase4/graphics-config
@@ -26,6 +29,19 @@ iid=$(cat "$repo/build/phase4/rootfs-container.iid")
 vkh=$repo/build/m19/vulkan/src/Vulkan-Headers-1.3.262/include
 [ -f "$vkh/vulkan/vk_layer.h" ] || { echo "no Vulkan headers: run build-vulkan-trial.sh fetch" >&2; exit 1; }
 mkdir -p "$out" "${log%/*}"
+if [ "${1:-}" = shaders ]; then
+    deps=$repo/build/m8/davstation/deps
+    podman run --rm --network=none --read-only --cap-drop=all --security-opt=no-new-privileges \
+        --userns=keep-id --tmpfs /tmp:rw,nosuid,nodev,exec \
+        -v "$gfx/output/host:/work/graphics-config/output/host:ro,z" \
+        -v "$repo/port/utils:/src:ro,z" -v "$deps:/deps:ro,z" "$iid" sh -euc '
+        h=/work/graphics-config/output/host; sys=$h/aarch64-buildroot-linux-gnu/sysroot
+        $h/bin/aarch64-buildroot-linux-gnu-gcc -O1 -Wall -Wextra -Werror -I/deps/include /src/spirv-header.c \
+            -o /tmp/spirv-header -L/deps/lib -lshaderc_shared -Wl,--allow-shlib-undefined
+        cd /src; qemu-aarch64 -L "$sys" -E LD_LIBRARY_PATH=/deps/lib:/lib:/usr/lib \
+            /tmp/spirv-header muos-levelbar.vert muos-levelbar.frag' > "$log.spv"
+    mv "$log.spv" "$repo/port/utils/muos-levelbar-spv.h"
+fi
 podman run --rm --network=none --read-only --cap-drop=all --security-opt=no-new-privileges \
     --userns=keep-id --tmpfs /tmp:rw,nosuid,nodev \
     -v "$gfx/output/host:/work/graphics-config/output/host:ro,z" \

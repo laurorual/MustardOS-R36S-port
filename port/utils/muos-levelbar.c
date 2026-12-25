@@ -18,7 +18,7 @@
 //     render target)
 // Without the assets a plain panel of rectangles is drawn instead.
 //   vkQueuePresentKHR (M19, -DLEVELBAR_VULKAN): a Vulkan layer in this
-//     library blends the bar on the CPU into the presented image
+//     library blends the bar over the presented image
 //     (muos-levelbar-vk.c, manifest muos_levelbar.json)
 // No SDL/GL headers or link: the hooked and used functions are looked up at
 // run time, so it adds nothing to a program that never swaps. Programs that
@@ -235,7 +235,9 @@ typedef struct {
     float fade, sx, sy;
 } bar_t;
 
+static int fade_full; // draw at full opacity: the caller fades it itself
 static float fade_now(void) {
+    if (fade_full) return 1.0f;
     const uint64_t age = now_ms() - shown_at;
     if (age <= HOLD_MS) return 1.0f;
     if (age >= HOLD_MS + FADE_MS) return 0.0f;
