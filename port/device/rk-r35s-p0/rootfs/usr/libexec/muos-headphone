@@ -89,8 +89,10 @@ switch_volume() {
 # audio_check restarts both. Here it is started again alone, as S80 does:
 # PipeWire keeps its clients, so the menu or the game goes on with sound.
 # Only once it had been seen running, after 3 s without it and with no S80
-# at work; at most 5 times per boot. A new sink starts at 100 %, so the
-# output stays off until the level is set.
+# at work; at most 5 times per boot. A new sink starts at 100 %, so the DAC
+# is turned down until the level is set (5.10; the 4.4 control can't set the
+# level back). Never through "Playback Path" OFF: with a stream running the
+# codec comes back without its I2S clock (0x15 = 0e) and stays silent.
 # Only with the menu or muxretro up. In a standalone it waits for the game to
 # end (T2): an ALSA client (DavCast) and the new WirePlumber relink each other
 # without end, at full CPU, and wpctl hangs; SDL3 (DavStation) had dropped its
@@ -106,7 +108,8 @@ wp_watch() {
     miss=$((miss + 1)); [ "$miss" -ge 3 ] || return
     miss=0 restarts=$((restarts + 1))
     say "WirePlumber (pid $wp) is gone: starting it again ($restarts)"
-    amixer -q -c 0 sset 'Playback Path' OFF 2>/dev/null
+    dac=$(amixer -c 0 cget name='DAC Playback Volume' 2>/dev/null | sed -n 's/.*: values=//p')
+    [ -z "$dac" ] || amixer -q -c 0 cset name='DAC Playback Volume' 0,0 > /dev/null 2>&1
     { setsid wireplumber < /dev/null; echo "wireplumber ended: rc=$?"; } > /run/muos/wireplumber-again.log 2>&1 &
     n=0; until timeout 2 wpctl get-volume @DEFAULT_AUDIO_SINK@ > /dev/null 2>&1; do
         [ $? -lt 124 ] || break # it hung
@@ -121,8 +124,7 @@ wp_watch() {
     else
         say "no usable sink: WirePlumber stopped again"; pkill -9 -x wireplumber
     fi
-    if [ "$last" = 1 ]; then path=HP; else path=$default; fi
-    amixer -q -c 0 sset 'Playback Path' "$path" 2>/dev/null || say "path $path refused"
+    [ -z "$dac" ] || amixer -q -c 0 cset name='DAC Playback Volume' "$dac" > /dev/null 2>&1 || say "DAC level $dac refused"
 }
 last='' first=1
 while :; do

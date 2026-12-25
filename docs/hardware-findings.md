@@ -1533,6 +1533,13 @@ The open problems behind each "partial" are in STATUS.
   iface=CARD,name='Headphone Jack'`) reads `off` with nothing plugged in.
   RK817 `Playback Path` items: OFF/SPK/HP/SPK_HP. Polarity is
   unconfirmed until headphones are inserted.
+- **RK817, "playing" but silent (5.10, 2026-12-24):** `Playback Path` OFF and
+  back on while a stream runs leaves the I2S clock off (0x15 = 0e, low digit
+  must be f) and the gain in effect at ff (0x39/0x3a), while PipeWire, hw_ptr
+  and the mixer controls look healthy; only a new PCM open ends it. So never
+  switch it off under a stream, and check sound with 0x15/0x39, not hw_ptr.
+  Normal: 0x31 = 0x39 = 0a. S80's `alsactl restore` gives 0x34 (-19.5 dB) on
+  5.10; `DAC Playback Volume` 245 is 0a.
 - **GB (Gambatte):**
   - 59.8 fps measured against 59.7275 nominal.
   - The green palette in C77 comes from `gambatte_gb_colorization=internal`,

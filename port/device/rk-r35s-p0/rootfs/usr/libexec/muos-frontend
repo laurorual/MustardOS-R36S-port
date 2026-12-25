@@ -82,7 +82,14 @@ clear_requests() {
 # their own (setsid -w waits for S80): in the UI's process group,
 # S99muos-ui stop took WirePlumber along and left PipeWire without sinks
 # (seen after a UI restart over SSH, m20b and m20d T2).
-pw_restart() { setsid -w /opt/muos/script/init/S80pipewire.sh restart > /dev/null 2>&1 < /dev/null; }
+# v1.3.3: S80's alsactl restore leaves the 5.10 DAC at -19.5 dB (0x34, its
+# "Playback Volume" has another scale): back to -3.75 dB (0x0a). 4.4 has no
+# such control.
+pw_restart() {
+    setsid -w /opt/muos/script/init/S80pipewire.sh restart > /dev/null 2>&1 < /dev/null; r=$?
+    amixer -q -c 0 cset name='DAC Playback Volume' 245,245 > /dev/null 2>&1
+    return "$r"
+}
 audio_check() {
     [ "$SDL_AUDIODRIVER" = pipewire ] || return 0
     # M20: once (m20b T2, not reproduced) WirePlumber was gone after boot:

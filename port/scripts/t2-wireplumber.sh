@@ -19,15 +19,20 @@ fe() { for p in /proc/[0-9]*; do [ "$(readlink $p/exe)" = /opt/muos/frontend/mux
 pcm() { awk '/^hw_ptr/ {print $3}' $s; }
 gone() { grep -c "is gone" $H; }
 ok() { if [ "$2" = 1 ]; then echo "PASS $1"; else echo "FAIL $1"; bad=1; fi; }
-sound() { # LABEL: a sink at the set level, open path, samples moving
+reg() { i2cget -f -y 0 0x20 "$1" b; }
+sound() { # LABEL: a sink at the set level, open path, samples moving, and the
+    # codec really playing: 0x15 its clocks, 0x39/0x3a the gain in effect
+    # (ff = silent; PipeWire and hw_ptr look healthy then too)
     v=$(timeout 2 wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>&1 | head -n 1); path=$(amixer -c0 cget name="Playback Path" | sed -n "s/.*: values=//p")
-    a=$(pcm); sleep 2; b=$(pcm); r=$(( (${b:-0} - ${a:-0}) / 2 ))
-    echo "$1: $v path=$path $r frames/s"; [ "$v" = "Volume: 0.10" ] && [ "$path" = 3 ] && [ $r -gt 40000 ] && ok "$1" 1 || ok "$1" 0
+    a=$(pcm); sleep 2; b=$(pcm); r=$(( (${b:-0} - ${a:-0}) / 2 )); c="$(reg 0x15) $(reg 0x39) $(reg 0x3a)"
+    echo "$1: $v path=$path $r frames/s codec $c"; [ "$v" = "Volume: 0.10" ] && [ "$path" = 3 ] && [ $r -gt 40000 ] && case "$c" in 0x?f\ 0x0a\ 0x0a) ;; *) false ;; esac && ok "$1" 1 || ok "$1" 0
 }
 vol=$(cat /opt/muos/config/settings/general/volume); /opt/muos/script/device/audio.sh 10 > /dev/null 2>&1
 sound "menu before"
 g=$(gone); kill -KILL $(pidof wireplumber); sleep 7; sound "menu after"; ok "one restart" $(( $(gone) == g + 1 ))
-g=$(gone); setsid -w /opt/muos/script/init/S80pipewire.sh restart > /dev/null 2>&1 < /dev/null; sleep 5
+g=$(gone); setsid -w /opt/muos/script/init/S80pipewire.sh restart > /dev/null 2>&1 < /dev/null
+amixer -q -c 0 cset name="DAC Playback Volume" 245,245 # as muos-frontend's pw_restart
+sleep 5
 ok "S80 restart left alone" $(( $(gone) == g )); set -- $(pidof wireplumber); ok "one WirePlumber" $(( $# == 1 ))
 /opt/muos/script/device/audio.sh 10 > /dev/null 2>&1
 printf "%s\n" "${file%.*}" "$core" "$system" 0 0 "$core" /mnt/mmc/ROMS "/$dir" "$file" > /run/muos/content

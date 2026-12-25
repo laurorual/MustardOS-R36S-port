@@ -41,6 +41,11 @@ now starts it again within ~4 s in the menu and in muxretro games, at the
 same volume. In a standalone it waits for the menu: DavCast (ALSA) and the
 new WirePlumber relink without end at full CPU, DavStation (SDL3) has
 dropped its stream. T2 `t2-wireplumber.sh` (new).
+Its first version left the console silent (the user again): it closed
+"Playback Path" around the restart, and T2 only looked at PipeWire. Now it
+turns the DAC down instead, and T2 reads the codec's gain. Found with it: on
+5.10 a full S80 restart (audio_check, before a game) left the sound 16 dB
+low until the next boot; muos-frontend sets the level again.
 
 ## P3 — new standalone emulators (2026-12-22/23, m21l–m21p; for v1.3.2)
 
