@@ -218,7 +218,8 @@ smaller DavStation messages (they covered half of the screen): in m21u.
 2. Main menu → Desligar, with the Wi-Fi adapter plugged in, twice: the console
    turns off and stays off.
 Clean result: m21u becomes recovery, m21p is retired, v1.3.3 (public image,
-source zips; the notes are ready in `build/release`) is built for publishing.
+source zips, built and checked 2026-12-24 at `4ae029c`) is published by the
+user with `build/release/publish-v1.3.3.sh`. 8 plain reboots on m21u: no crash.
 
 **v1.3.2.1 (hotfix, user request 2026-12-23) is published** (2026-12-24, by
 the user; 9 assets checked against the local files, which are deleted). Updates up to
