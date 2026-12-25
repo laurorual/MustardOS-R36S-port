@@ -47,7 +47,8 @@ Arrives with the next stable release (roadmap interrupt rule):
   user-video screensavers, Pickles/Wasabi hotkeys without MENU,
   WebP/QOI/TGA overlays, ADB and MTP USB functions, dashboard upload
   progress, RetroArch save import, Direct Link renamed Device Link,
-  Community News removed.
+  Community News removed; the frontend ported to SDL3 with an SDL2
+  fallback (2026-12-17), which the port will have to absorb.
 - main (2026-11-25): the Chutney reader, the muaudio daemon, JSON theme
   layouts and main-menu styles, lower idle/sleep power.
 - muos.dev roadmap: dashboard translations, Bluetooth PIN pairing, Game

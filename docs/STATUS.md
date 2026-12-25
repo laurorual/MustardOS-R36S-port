@@ -250,8 +250,10 @@ lost 3072 MB; repaired over SSH (user OK), all files intact.
   save/state files identical, no failed service, NES 60 fps with sound
   running, one sleep/wake in a game, Wi-Fi back.
 
-**Next after "Dav v1.0.0" (above):** the P3 to-do in the roadmap (Pocket
-Native).
+**Next step (decision 102, recorded 2026-12-25, not started):** T2 of
+jokubasver's PPSSPP 2.0.2 and Flycast v2.7 against DavPSP and DavCast; plan,
+sources and hashes: roadmap P3. Needs the R35S on, with the charger; one or
+two more PSP games from the user would help. Then Pocket Native.
 
 **Round 28 (m21p):** 2/2 OK 2026-12-23: DraStic's left stick as the d-pad,
 DSperate's controls right after a sleep. m21p promoted.
@@ -380,8 +382,7 @@ dongle elsewhere or unplugged):
 
 ## Last milestone: M19 — DavOS-5.10 with Vulkan, v1.3.0 (published 2026-12-18)
 
-Plan and items: roadmap.md "M19"; steps, T3 rounds 16–21: milestones.md
-M19. Test data: `build/logs/m19`, `build/logs/m24`, `build/m19/out`
+Steps, delivery, T3 rounds 16–21 and M24: milestones.md M19. Test data: `build/logs/m19`, `build/logs/m24`, `build/m19/out`
 (kernel), `build/m24/{out,mesa,glmark2}`. GitHub issues #1–#3 wait for
 the reporters (local triage: `docs/issues.md`).
 

@@ -367,5 +367,10 @@ overrides an earlier one where they conflict (noted inline).
 101. (2026-12-24) DavOS's emulators are out, so the weekly djparentx check
     (92) ends. arqPSX is dropped: no further PS1 emulator, to save p2 space.
 
+102. (2026-12-25) The next step is to measure jokubasver's RK3326 builds of
+    PPSSPP and Flycast (lcdyk0517/3326_cores_builds) against DavPSP and
+    DavCast, before Pocket Native. Not now: the R35S is off. Plan: roadmap
+    P3.
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

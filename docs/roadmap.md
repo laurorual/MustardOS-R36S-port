@@ -1,175 +1,108 @@
 # Roadmap: native AArch64 MustardOS for the R35S/R36S
 
-The release plan from the current state on (decision 54, 2026-11-28).
-The plan up to v1.1.2 is in [archive/roadmap-v1.md](archive/roadmap-v1.md);
-the current state is in [STATUS.md](STATUS.md), finished milestones in
-[milestones.md](milestones.md).
+What comes next and why: the open work, in order, then the approach and
+the kernel base. The current state and the T3 queue are in
+[STATUS.md](STATUS.md), finished work in [milestones.md](milestones.md),
+decisions in [decisions.md](decisions.md), the plan up to v1.1.2 in
+[archive/roadmap-v1.md](archive/roadmap-v1.md).
 
 ## Where we are
 
-**v1.3.0 published 2026-12-18** (GitHub's latest): the 5.10 kernel
-with Vulkan as the default (4.4 one menu option away). It matches
-**MustardOS 2606.0 Andromeda**, the current stable release (pinned in
-`upstream-revisions.txt`; what remains: [upstream-gap.md](upstream-gap.md)),
-with dArkOSen's 13 rg351v clone models, colour temperature, the centre
-LED settings and the PSP fixes. Tested units: an R35S (Panel 0) and one
-clone (Variant 1 Panel 3 A, on 4.4 only); 22 other R36S models and 12
-clones are experimental. Current: P2 (M21), the 5.10 requalification.
+**v1.3.3 published 2026-12-25** (GitHub's latest). It matches **MustardOS
+2606.0 Andromeda**, the current stable release (what remains:
+[upstream-gap.md](upstream-gap.md)), on the 5.10 kernel with Vulkan (4.4
+one menu option away), with DavCast, DavStation, DavPSP and pirry's
+YabaSanshiro as the defaults for Dreamcast, PS1, PSP and Saturn. Models
+and adapters: [supported-devices.md](supported-devices.md).
 
-## Priorities (decision 54)
-
-1. **P1 — upstream parity.** Done (M14–M18, M20); new upstream features
-   come with the next stable release (interrupt rule).
-2. **P2 — the GPU/kernel base.** The dArkOSen 5.10 kernel (DavOS-5.10)
-   with Vulkan, beside 4.4 first, then as the main kernel (M19, M21;
-   decision 77).
-3. **P3 — standalone emulators upstream doesn't have**, for more
-   compatible or faster systems ([emulator-survey.md](emulator-survey.md);
-   pirry's YabaSanshiro first, decision 53). Decision 82: the current set
-   stays; DavOS's R36S emulators are ported (done 2026-12-24).
-
-**Interrupt rule:** when MustardOS publishes a new stable release (next:
-2612 Supernova), porting it becomes the next milestone (frontend and
-internal re-pinned, the port's patches rebased, its new features as P1
-items); then the plan resumes. Upstream's main branch between releases
-is not a target. Checked 2026-12-18: 2606.0 is still the latest release;
-2612 Supernova is "in progress" on mustardos.github.io (internal's
-version file already says 2612_SUPERNOVA; frontend ported to SDL3 with
-an SDL2 fallback on 2026-12-17, which the port will have to absorb).
-
-**T3 cadence:** as many features as possible per T3 round; a checklist
-may cover two milestones when the first has no blocking item (AGENTS.md:
-≤ 12 items, grouped by screen).
-
-**p2 budget:** the root partition is 1 GiB and updates can't resize it.
-Since m19d the image's cores and standalone emulators are gzip squashfs
-packs (`core.sqfs`, `emulator.sqfs`, decision 86): ~336 MB free. System pieces and small assets go to p2; large optional
-content (cores, game data, soundfonts, big applications) goes to p3
-through Core Management and Task Toolkit → Extras (decisions 55–56).
-
-## Done: P1 and the clone wave
-
-| Milestone | Release | Content |
+| Order | Work | State |
 |---|---|---|
-| M14–M17 | v1.1.3 | Upstream hotkeys, Restore tasks, Pickles assets, credits, Mustard Terminal, Local DNS, Web Dashboard, ttyd, Syncthing, USB storage, storage migration, Core Management on p3, the missing systems and alternative cores, Wasabi, mReader, upstream applications and external launchers |
-| M18 | v1.1.3 | RetroArch as an application and second runtime |
-| M20 | v1.1.3 | Bluetooth (RTL8821CU), armhf userland, Danger settings, swap/zram, Direct Link + USB Function, hardware-less rows shown unavailable |
-| M22 | v1.2.0 (2026-12-02) | rg351v clone models (per-model U-Boot DTBs, muinput `rk-r35s-clone`, jack polarity learned per model), undervolt on every model, colour temperature, the centre LED on every model with its settings (kernel patch 0015), PSP fixes (PPSSPP 2021 patches 010, 011) |
+| 1 | jokubasver's PPSSPP and Flycast against our defaults (P3) | next; needs the R35S on |
+| 2 | Pocket Native compatibility (P3) | to do |
+| – | M21 leftovers (P2) | STATUS "Current phase"; fitted in along the way |
+| – | 2612 Supernova | interrupts the plan when it is released |
 
-Details per item: milestones.md.
+## Rules of the plan (decision 54)
+
+- **Priorities:** P1 upstream parity, P2 the GPU/kernel base, P3 standalone
+  emulators upstream doesn't have.
+- **Interrupt rule:** when MustardOS publishes a new stable release (next:
+  2612 Supernova), porting it becomes the next milestone (frontend and
+  internal re-pinned, the port's patches rebased, its new features as P1
+  items); then the plan resumes. Upstream's main branch between releases
+  is not a target. Checked 2026-12-25: 2606.0 is still the latest release.
+  What is coming: upstream-gap "Upstream after the pin".
+- **p2 budget:** the root partition is 1 GiB and updates can't resize it;
+  the cores and standalone emulators are packed (decision 86), ~336 MB free
+  at m19d. System pieces and small assets go to p2; large optional content
+  (cores, game data, soundfonts, big applications) goes to p3 through Core
+  Management and Task Toolkit → Extras (decisions 55–56).
+
+## P1 — upstream parity
+
+Done (M14–M18, M20). New upstream features come with the next stable
+release (interrupt rule).
 
 ## P2 — GPU and kernel base
 
-### M19 — DavOS-5.10 with Vulkan (done, v1.3.0 2026-12-18; decision 77)
+Done: DavOS-5.10 with Vulkan is the default kernel since v1.3.0 (M19,
+decisions 77 and 79); 4.4 stays switchable without new work (decision 81).
+libmali g29p1 stays the GPU driver: Panfrost was measured and brought no
+gain (M24, decision 84). A second round (Mesa 25.x, or a 6.x mainline
+kernel) only if another RK3326 system shows better numbers.
 
-The 5.10 kernel runs as a one-shot trial (`muos-boot-slot`, fallback to
-4.4) until it is delivered beside 4.4. Bench: the R35S only (decision 78).
-
-Done (2026-11-29, 2026-12-16):
-1. DavOS-5.10 `fec2d9b` built from source (`build-kernel-510.sh`,
-   `davos.config`) with `port/patches/kernel-5.10`: the 4.4 gauge fixes
-   in 5.10's units + its `vol2soc` saturation (0001), dw_mmc sleeping
-   waits (0002), btrtl after a warm reboot (0003), the RTC calendar as
-   4.4 (0004). The 4.4 charge LED patch (0015) has no 5.10 counterpart
-   (no LED worker in its charger).
-2. Trial with the port's DTB and p2: display, input, power key, audio
-   (`muos-headphone` fix for both kernels), Wi-Fi, Bluetooth, sleep 3/3,
-   gauge and RTC consistent across kernel switches.
-3. libmali g29p1 (GLES + GBM + Vulkan 1.3, Arm EULA allows
-   redistribution), Khronos loader 1.3.262, SDL2 with Vulkan, PPSSPP
-   1.20.4 and 1.12.3 Vulkan (`build-ppsspp-sa.sh build vk|2021vk`);
-   the volume bar over Vulkan by a Vulkan layer in `muos-levelbar.so`
-   (`VK_LAYER_MUOS_levelbar`); the 5.10 gauge's relax calibration
-   gated as 4.4 (0005).
-4. Measurements (emulator-survey "Kernel 5.10"): GLES equal on both
-   kernels; PSP God of War title Vulkan ~100 % vs GLES ~80 %, in a heavy
-   fight CPU-bound (Vulkan +10–15 %); idle +8 %.
-
-Left:
-5. Delivery (decision 79), done to T2 2026-12-17 (image m19a, written to
-   the bench p2): main = 5.10, previous = 4.4 on p1;
-   `kernel-variants.txt` (default=k510, k44) in the boot files. p2 holds
-   the 5.10 stack (modules incl. the out-of-tree USB Wi-Fi 8821cu, 88x2bu,
-   8812au, rtl8188fu; libmali g29p1 aarch64 + arm32 GLES with the EULA;
-   Buildroot's Vulkan loader; SDL2 with Vulkan; the PPSSPP Vulkan builds;
-   the level bar as an implicit Vulkan layer); the 4.4 stack (its modules,
-   both r13p0) is `/usr/share/muos-r35s/kernel44.sqfs` (gzip, 42 MB) that
-   `S05muos-kernel-stack` mounts when 4.4 boots. p2 free: 28 MB in m19c,
-   ~336 MB from m19d (the cores and emulators packed, decision 86).
-   `muos-ppsspp` picks Vulkan on 5.10, OpenGL on 4.4. Task Toolkit ->
-   Switch Kernel (`muos-kernel`) arms the other kernel as a trial;
-   `muos-boot-sync` keeps a chosen 4.4 across updates and moves a pre-M19
-   4.4 main to 5.10 through the usual kernel-update trial. Model DTBs:
-   every driver the 36 models use exists on 5.10 except `rockchip,key`
-   (13 clone models' ADC volume keys: a `/muos-adc-keys` node for 5.10's
-   adc-keys, untested on hardware) and the VPU (unused). T2: trial root on
-   4.4 and 5.10 (menu, 32-bit GLES, PSP 12.3 GLES on 4.4 / 13.8 Vulkan on
-   5.10, the bar over Vulkan, Flycast, N64, sleep 2/2), write-p2, the
-   update path's arming and promotion, Switch Kernel both ways.
-6. 5.10-only items: the idle +33 mA (traced 2026-12-17: schedutil
-   keeps the idle menu at 1200+ MHz ~40 % of the time and its sugov
-   kthread spends ~9 % of a CPU on I2C voltage switches; 359 mA vs
-   320–334 with interactive/conservative/ondemand at backlight 0; fixed
-   by decision 83, m19c: the menu runs interactive), 32-bit GLES ports
-   (round 18: the g29p1 arm32 driver aborted on GameMaker ports; m19c
-   ships arm32 g24p0 in mali32.sqfs), the charger and gauge over a full
-   cycle (done 2026-12-17, round 20: charge 9 → 100 % "Full" in 3 h 57,
-   no fix needed; the 3.3 V kernel cut-off fixed for m19e), muhotkey on
-   `rk805 pwrkey` (done 2026-12-17: found by name, frontend 0019), the heavy systems on Vulkan (Flycast standalone
-   measured 2026-12-17: +3–4 %, CPU-bound, stays GLES; YabaSanshiro,
-   N64 and NDS have no Linux Vulkan path: emulator-survey), what DavOS
-   adds as it is released.
-7. T3 on the R35S under 5.10 (STATUS).
-
-The ROCKNIX/Panfrost mainline measurement is no longer a precondition
-(decision 77); the GPU driver evaluation is M24 (decision 80).
-
-### M21 — 5.10 requalification (current)
-
-5.10 is already the default (M19, v1.3.0, delivered through the update
-path's kernel trial). M21 closes what that left open: the Wi-Fi stall on
-long uploads, the kbase GPU-map warning, the USB Wi-Fi driver matrix and
-the 49 model DTBs on 5.10, long sleeps, the field update from v1.2.1,
-issues #1–#3. Items and tests: STATUS.
-
-### M24 — GPU driver evaluation (decision 80)
-
-After M19/M21: is there a GPU driver that gets more out of the Mali-G31
-than libmali g29p1? Candidates: Panfrost + Mesa (the DavOS 5.10 tree has
-`drivers/gpu/drm/panfrost`; Bifrost G31 maturity on 5.10 vs a 6.x
-mainline such as ROCKNIX's is the first question), Mesa's Vulkan
-driver for Bifrost (PanVK) if usable, newer libmali builds. Tests: the
-same scenes as M19 (PSP God of War beach fight on 1.12.3/1.20.4, GLES
-and Vulkan; Flycast, N64 standalone, the menu, a GLES port), frame rate
-and CPU/GPU clocks at fixed governor, power draw, correctness (no
-rendering errors in those scenes). Decision by the numbers: switch, keep
-the blob, or ship both.
-
-Round 1 (2026-12-17, T2, decision 81: 5.10 only): DavOS-5.10 with
-Panfrost in place of kbase (`build-kernel-510.sh` K510_VARIANT=panfrost,
-release `-DavOS-pf`; `make-dtb-panfrost.sh`) and Mesa 24.0.9
-(`build-mesa-panfrost.sh`; p3 via `t2-panfrost-init.sh`) as a one-shot
-trial. Menu, PSP and glmark2 render correctly. At CPU 1296 / GPU 520 MHz:
-glmark2 (`t2-glmark2.sh`, off-screen) libmali 471, Panfrost 451 (texture
-and fill +30–60 %, vertex-heavy scenes −55–70 %); PSP God of War 1.12.3
-GLES 12.5 → 10.2 fps (libmali Vulkan 13.8–14.1). PanVK 24.0 has only a
-Wayland surface (no VK_KHR_display): no Vulkan on our KMS-only system.
-**Result: libmali g29p1 stays** (decision 84). Round 2 not planned:
-Mesa 25.x (PanVK with display WSI, newer Bifrost compiler; needs
-LLVM/libclc at build time) or a 6.x mainline kernel (ROCKNIX's) only if
-another RK3326 system shows better numbers.
+**M21, the 5.10 requalification**, is released (v1.3.1); its few open items
+are in STATUS.
 
 ## P3 — standalone emulators beyond upstream
 
-Done: DavPSP (PSP default, 2026-12-22), yabasanshiro-pirry (Saturn
-default, decision 53, 2026-12-23), DavStation (PS1) and DavCast (DC) from
-djparentx's official v1.0.0, the defaults since 2026-12-24 (decision 100).
+Performance first (AGENTS.md "Heavy Systems"), and the fastest emulator is
+the default (decision 100). Done in v1.3.2 and v1.3.3: DavPSP,
+YabaSanshiro-pirry, DavStation, DavCast, and DSperate and arqGBA as options.
 Other survey items (Naomi/Atomiswave, Amiberry, Hatari, VICE, ...) are not
-scheduled; arqPSX is dropped (decision 101).
-Heavy-system rule (AGENTS.md): performance first. Benches and candidates:
+scheduled; arqPSX is dropped (decision 101). Benches and candidates:
 [emulator-survey.md](emulator-survey.md).
 
-**To do: Pocket Native compatibility** (user request 2026-12-23,
+### 1. jokubasver's PPSSPP and Flycast against DavPSP and DavCast
+
+Decision 102, 2026-12-25; not started, waits for the R35S to be on.
+Two builds tuned for the RK3326, merged 2026-12-24, tested by their author
+on an R36S clone (5.10, Vulkan):
+- Recipes and patches: github.com/lcdyk0517/3326_cores_builds, looked at
+  `8dd01806` (no licence file; patches to GPL emulators). Binaries:
+  github.com/lcdyk0517/arkos4clone (commit `19e1247d`),
+  `rootfs/dArkOS/opt/flycastsa/flycast` (sha256 `4ce14eb5...`) and
+  `opt/ppsspp/PPSSPPSDL` (`16e33132...`); settings: `emu-v2.7.cfg`
+  (built-in defaults) and `scripts/ppsspp-defaults/ppsspp.ini`.
+- PPSSPP 2.0.2: GE lists on their own thread, clang ThinLTO + PGO, 30 fps
+  limit per game. His God of War: Chains of Olympus: 72 % without a limit,
+  100 % at 30 fps; ours, DavPSP: 88-93 % at 30 fps.
+- Flycast v2.7: shorter JIT code, ten SH4 registers kept in ARM registers,
+  direct memory access, threaded sound, Vulkan depth and sorting fixes.
+  His Crazy Taxi: 139 % without a limit; ours, DavCast: 96 % in the race.
+- Scenes and clocks differ and he does not compare with DavOS's builds, so
+  none of this proves a gain.
+
+Steps:
+1. T2 with his binaries from p3, nothing installed. Flycast looks close to
+   a drop-in; PPSSPP also needs SDL3, SDL3_ttf, fontconfig and X11 libraries
+   beside it (DavStation ships an SDL3 3.2.0; his is the newer `libSDL3.so.0.4.20`).
+   Check the rotation on Panel 0.
+2. Same scene, clocks and settings on both sides, the screen looked at:
+   `MUOS/t2/gow.ppst` (may not load in 2.0.2: then recreate the scene in
+   both) and `davcast/ct-race.state` (same doubt), Power Stone 2, Sonic
+   Adventure. Dreamcast without a speed limit on both sides. Also picture,
+   sound, temperature. `port/roms/PSP` only has God of War: one or two
+   of Midnight Club: LA Remix, Dante's Inferno, Syphon Filter: Logan's
+   Shadow would help (asked of the user).
+3. A clear win: build from source with the port's additions (buttons, volume
+   bar, quick quit, folders, speed log) and make it the default (decision
+   100). A partial win: port the useful patches to DavPSP or DavCast.
+   Before a default changes: in-game saves carry over, save states checked.
+
+### 2. Pocket Native compatibility
+
+(User request 2026-12-23, decision 97;
 https://github.com/whovian64/pocket-native, MIT, Rust; v0.7.2 looked at):
 Nintendo 3DS games recompiled to ARM64 ahead of time on the user's PC, not
 an emulator we would build. The author's main test handheld is the R36S on
@@ -189,21 +122,6 @@ CHANGELOG line. The image ships neither games nor built titles.
 
 ## Other tracks (unscheduled)
 
-- Fixes found in M22: the root staying rw (fixed in M21: the Bluetooth
-  store); menu stalls during an SFTP copy (M21: measured on ext4, under
-  1 s; exFAT open); the first boot's clock (fixed in M21: frontend
-  0020).
-- Game Link / Netplay between two consoles over Wi-Fi.
-- **OTG VBUS source and Direct Link by cable** (waits for the user's
-  meter; user present: PMIC write). With a meter on the OTG port, the
-  agent switches the RK817 BOOST off for a few seconds (0xB4 = 0x20,
-  auto-restored), in host mode and in device mode (USB Function). 5 V
-  stays → a board supply software can't switch: console-to-console only
-  with a VBUS-cut cable. ~4 V or 0 → BOOST feeds the port: find its
-  other loads (speaker amp?), then `muos-usb-role` switches BOOST off in
-  device mode and Direct Link between two consoles gets a T3. Must hold
-  for every model (R36S-V22's `vcc_host` on GPIO0_B7 is a real switch).
-  Details: hardware-findings "VBUS in the DTBs".
 - **Faster boot** (user, 2026-12-22: wanted, not a priority now). The
   menu appears ~23 s after power-on (measured 2026-12-22, procedures
   "Boot and runtime": loader ~6.0 s, kernel ~1.7 s, init ~15.7 s with
@@ -232,11 +150,22 @@ CHANGELOG line. The image ships neither games nor built titles.
      no DT scan before relocation, word-sized LZ4/memmove) only apply
      to a mainline U-Boot (Kernel base).
   Every item must hold for all models and the clones.
-- Overclock beyond stock (CPU above 1512 MHz, GPU above 520 MHz) as a
+- **OTG VBUS source and Direct Link by cable** (waits for the user's
+  meter; user present: PMIC write). With a meter on the OTG port, the
+  agent switches the RK817 BOOST off for a few seconds (0xB4 = 0x20,
+  auto-restored), in host mode and in device mode (USB Function). 5 V
+  stays → a board supply software can't switch: console-to-console only
+  with a VBUS-cut cable. ~4 V or 0 → BOOST feeds the port: find its
+  other loads (speaker amp?), then `muos-usb-role` switches BOOST off in
+  device mode and Direct Link between two consoles gets a T3. Must hold
+  for every model (R36S-V22's `vcc_host` on GPIO0_B7 is a real switch).
+  Details: hardware-findings "VBUS in the DTBs".
+- **Game Link / Netplay** between two consoles over Wi-Fi.
+- **Overclock beyond stock** (CPU above 1512 MHz, GPU above 520 MHz) as a
   labelled option.
-- Later model waves: R50S (other input names), the Y3506 boards, the
+- **Later model waves:** R50S (other input names), the Y3506 boards, the
   720/1024 panels (a frontend resolution port).
-- Automated builds and update packages.
+- **Automated builds** and update packages.
 
 ## Approach
 
@@ -253,33 +182,36 @@ CHANGELOG line. The image ships neither games nor built titles.
   model DTBs.
 - **Image format:** ext4 root plus FAT boot, built with Buildroot
   2025.02.
-- **Build hygiene:** builds only in `build/`, never in `refs/`, in
-  rootless pinned containers.
-- **Licences:** [LICENSING.md](LICENSING.md) is the single source;
-  `port/packaging/pending-licenses.json` is its machine-readable mirror.
 
 ## Kernel base
 
 | Option | For | Against |
 |---|---|---|
-| **rk351 4.4.189 BSP (current)** | Everything qualified (sleep, audio, battery, Wi-Fi, panel, the clones); reproducible build | Mali r13p0 blob with unclear terms; vendor boot payloads; no uclamp; DWC2 unbound around suspend; DDR devfreq not synced to the VOP |
-| **dArkOSen 5.10** (github.com/djparentx/dArkOSen-BSP-kernel, `DavOS-5.10`; **chosen, decision 77**) | Newer drivers, kbase g29p1, Vulkan (PSP full speed on the R35S), Dolphin/Azahar, DavOS's coming features; arkos4clone ships it beside 4.4 | Still a Mali blob (g29p1, but with an Arm EULA that allows redistribution) and the vendor boot chain; +8 % idle draw so far; the port's fixes carried as `port/patches/kernel-5.10` |
-| **ROCKNIX mainline (6.x)** | Panfrost + Mesa removes the Mali licence blocker; open TF-A for PX30; rtw88 in-tree; maintained R36S panel mode | Full re-qualification (rk817 audio/charger, joypad, sleep, panel, battery); DDR init blob stays; months of work |
+| **DavOS-5.10** (github.com/djparentx/dArkOSen-BSP-kernel; **the base, decision 77**) | Newer drivers, kbase g29p1, Vulkan; what the Dav emulators and the arkos4clone builds are made for | Still a Mali blob (with an Arm EULA that allows redistribution) and the vendor boot chain; the port's fixes carried as `port/patches/kernel-5.10` |
+| **rk351 4.4.189 BSP** (switchable, no new work, to be dropped: decision 81) | Everything was qualified on it | Mali r13p0 blob with unclear terms, OpenGL ES only in the port; no uclamp; DDR devfreq not synced to the VOP |
+| **Mainline** (ROCKNIX 6.x, PaperPlaneOS 7.2) | Panfrost + Mesa removes the Mali blob; open TF-A for PX30; rtw88 in-tree; maintained R36S panel mode | Full re-qualification (rk817 audio/charger, joypad, sleep, panel, battery); the DDR init blob stays; months of work |
 
-5.10 is the P2 base (decision 77); the Mali licence question still
-counts for Panfrost later.
+**PaperPlaneOS** (github.com/PaperPlaneOS/paperplane, seen 2026-12-22):
+Linux 7.2, mainline U-Boot 2026.01 with rkbin BL31 and the closed DDR
+init/miniloader, Mesa 26.2 Panfrost (GLES 3.1, KMS/GBM), A/B system slots.
+Useful patches: the generic DSI panel, the odroidgo3 joypad, the rk817
+charger, PX30 DMC devfreq, NPLL 1040 MHz for a 520 MHz GPU, a dw_mmc SD
+tuning cache, rtl8xxxu fixes for 8188F/EU. Its kernel and U-Boot patches are
+GPL-2.0 (reusable with attribution in LICENSING.md), the rest GPL-3.0. It
+supports only Panel 4 boards (V12 Panel 4, V21, V22, R36H) and the V30,
+**not Panel 0 or the clones** (its README warns a clone can be damaged):
+never boot it on the bench R35S or a clone. It publishes no frame rates, so
+it doesn't reopen the GPU driver question by itself.
 
-**PaperPlaneOS** (github.com/PaperPlaneOS/paperplane, seen 2026-12-22)
-is a second mainline reference for the RK3326: Linux 7.2, mainline
-U-Boot 2026.01 with rkbin BL31 and the closed DDR init/miniloader, Mesa
-26.2 Panfrost (GLES 3.1, KMS/GBM), A/B system slots with a fallback
-kernel. Kernel patches cover the generic DSI panel, the odroidgo3
-joypad on 7.2, the rk817 charger, PX30 DMC devfreq, NPLL 1040 MHz for a
-520 MHz GPU, a dw_mmc SD tuning cache and rtl8xxxu fixes for 8188F/EU.
-It supports only Panel 4 boards (V12 Panel 4, V21, V22, R36H) and the
-V30, **not Panel 0 or the clones** (its README warns a clone can be
-damaged): never boot it on the bench R35S or the clone. Licences: the
-kernel and U-Boot patches are GPL-2.0 (reusable with attribution in
-LICENSING.md), the rest is GPL-3.0. It publishes no per-system frame
-rates, so it doesn't reopen M24's round 2 by itself; a 6.x/7.x
-evaluation would compare it with ROCKNIX.
+## Released so far
+
+| Milestone | Release | Content |
+|---|---|---|
+| M1–M13 | v1.0.0–v1.1.2 | [archive/roadmap-v1.md](archive/roadmap-v1.md) |
+| M14–M18, M20 | v1.1.3 | upstream parity: hotkeys, web services, storage, Core Management, RetroArch, Bluetooth, armhf userland, Direct Link, USB Function |
+| M22 | v1.2.0 | the 13 rg351v clone models, undervolt, colour temperature, the centre LED |
+| – | v1.2.1 | Scrappy, threaded core run, audio fixes |
+| M19, M24 | v1.3.0 | DavOS-5.10 with Vulkan; Panfrost measured, not adopted |
+| M21 | v1.3.1, v1.3.1.1 | Fn stand-in, wired network, phone tethering, Wi-Fi power save and driver fixes |
+| P3 | v1.3.2, v1.3.2.1 | DavPSP and pirry as defaults, new emulator options; updates that lose no card space |
+| P3 | v1.3.3 | DavCast and DavStation 1.0.0 as defaults |

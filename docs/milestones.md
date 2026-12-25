@@ -755,6 +755,22 @@ Core Management with upstream's signed cores. One T3 round for all
   2 (start, frames, Fn+Start quit, no crash lines), Hoopervania (process
   `gmloader`; quit to the menu, no leftover), sleep 2/2, muhotkey on
   event0 with the release libmuxcom.
+- Delivery (decision 79; moved from the roadmap): main = 5.10, previous =
+  4.4 on p1, `kernel-variants.txt` (default=k510, k44) in the boot files. p2
+  holds the 5.10 stack; the 4.4 one (modules, both r13p0) is
+  `/usr/share/muos-r35s/kernel44.sqfs`, mounted by `S05muos-kernel-stack`
+  when 4.4 boots. `muos-ppsspp` picks Vulkan on 5.10, OpenGL on 4.4. Task
+  Toolkit → Switch Kernel (`muos-kernel`) arms the other kernel as a trial;
+  `muos-boot-sync` keeps a chosen 4.4 across updates and moves a pre-M19 4.4
+  main to 5.10 through the kernel-update trial. Every driver the 36 models
+  use exists on 5.10 except `rockchip,key` (13 clone models' volume keys: a
+  `/muos-adc-keys` node instead, untested on hardware) and the VPU (unused).
+- M24 round 1, Panfrost instead of kbase (2026-12-17, 5.10 only): built by
+  `build-kernel-510.sh` (`K510_VARIANT=panfrost`, release `-DavOS-pf`),
+  `make-dtb-panfrost.sh` and `build-mesa-panfrost.sh`, run as a trial with
+  Mesa on p3 (`t2-panfrost-init.sh`). PSP God of War 1.12.3 GLES 12.5 → 10.2
+  fps (libmali Vulkan 13.8–14.1); the rest in hardware-findings "Panfrost on
+  DavOS-5.10". libmali stays (decision 84).
 - Issues #2/#3 (2026-12-18): the worker skips `p2p*` (8188fu's second
   interface took the lease), names 5.10's `r8188eu`/`rtl8188fu` (outside
   `drivers/net/wireless`), the V30 DTB turns EHCI/OHCI on, `builtin_wifi`
