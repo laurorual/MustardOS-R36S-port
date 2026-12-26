@@ -22,16 +22,18 @@ open from `ROMS/3DS`, with Pocket Native out of sight; Flycast 2022 and PPSSPP
 GitHub's digests).
 
 **In parallel: the installer app** (decision 105, roadmap; repository
-`/var/home/lauro/dev/MustardOS-R36S-installer`, GitHub `laurorual/MustardOS-R36S-Installer`, empty until the user runs `scripts/first-publish.sh`). Done: the
-engine (13 tests, and v1.3.2.1/v1.3.3 on cards as files), the Linux card
-access and the window, as an AppImage. Waiting for the user: the test on a
-real block device (`scripts/test-linux-card.sh .cache/images`, asks for the
-password; fixed since the first try). The user's phone sees the microSD
-through the PC's USB hub and reader (EtchDroid, 2026-12-26; nothing written).
-Android: the USB reader layer (tested on a simulated reader), the permission
-and the window compile; first APK next, then Windows. The tests on a real card
-use test128, never original32; they put a public image on it (no SSH), then
-the developer image goes back.
+`/var/home/lauro/dev/MustardOS-R36S-installer`, GitHub
+`laurorual/MustardOS-R36S-Installer`). Works on Linux and Android; no release
+yet. Tested 2026-12-26: install from scratch, update, go back and model change
+in an Android emulator (byte-exact), the last three on the user's phone with
+test128 (developer image back, no system file changed); Windows' card access on
+a virtual disk in GitHub Actions (its window and setup never ran on a real PC:
+experimental); the app's own update on Linux and the phone. Waiting for the
+user: `git push`, the tag `v0.1.0` (draft release; the Android key is already in
+the repository's secrets), `scripts/test-linux-card.sh .cache/images` (password). After
+the release: links in `docs/install*.md` and the READMEs.
+A phone mounts p1 when the card goes in and leaves empty `Android/` and
+`LOST.DIR/` folders there (harmless; seen on test128).
 
 **M21 leftovers**, fitted in along the way (details: milestones M21):
 - a very large transfer over Wi-Fi (several GB) can pause for minutes and

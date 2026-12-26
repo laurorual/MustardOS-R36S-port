@@ -153,11 +153,10 @@ work (quit in ~0.5 s, back to the menu).
 - **Installer app for PC and Android** (decision 105, in progress): put the
   card in, press one button, wait. Own repository
   (`../MustardOS-R36S-installer`), as `muos-update` reads this one's
-  `releases/latest`. Stages: 0 short proofs (WebKitGTK on NVIDIA/Wayland,
-  a USB card reader on Android), 1 the Rust engine, 2 Linux and Windows,
-  3 Android (USB card readers only: a phone's own slot needs root), 4
-  release. After v1: the model found from the original card's DTB, macOS,
-  a signed Windows build.
+  `releases/latest`. The engine, Linux, Windows and Android (USB card readers
+  only: a phone's own slot needs root) are written, and the app updates itself;
+  the first release is next (state: STATUS). After v1: the model found from
+  the original card's DTB, macOS, a signed Windows build.
 - **Automated builds** and update packages.
 
 ## Approach
