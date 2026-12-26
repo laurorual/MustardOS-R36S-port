@@ -391,6 +391,7 @@ overrides an earlier one where they conflict (noted inline).
     updates; an update writes p2 only, after saving sector 1 to the end of p2
     on the PC or phone (the way back), and never a p2 older than the
     installed one. Windows is experimental (no Windows PC here); macOS later.
+    On Linux it is distributed as an AppImage first (user, same day).
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.
