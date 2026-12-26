@@ -18,7 +18,8 @@ Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
 "Mupen64Plus-pirry in Pickles"): done to T2 as **m21z**, on test128; round 35
 (T3 queue) decides whether it becomes recovery and v1.3.5 (changelog written).
 For the release: N64 in the READMEs' games and thanks rows, both languages
-(pirrypirrypirry, beebono), and the licence question below.
+(pirrypirrypirry, beebono); if pirry publishes the source (the user asks,
+decision 110), add it to the source bundle, LICENSING and THIRD-PARTY.
 
 **v1.3.4 published 2026-12-26** (m21y's rootfs; its 8 files compared with
 GitHub's digests).
@@ -148,21 +149,18 @@ v1.3.4 as templates; Portuguese notes in `docs/releases/`.
 1. **What to port next** (emulator-survey "What else is worth porting").
    Recommended: PS2 (ARMSX2 + malisx2) as an optional download, light games
    only; then Naomi and Atomiswave on the new Flycast.
-2. **Before v1.3.5: the source of Mupen64Plus-pirry** (LICENSING): pirry's
-   permission doesn't cover the GPL parts by others (Mupen64Plus, GLideN64), and
-   the release has no source. Recommended: ask pirry for it on their GitHub
-   (needs the user's OK); otherwise download the core on the console instead of
-   shipping it, or ship it as it is and accept the risk.
-3. **A second emulator in Pickles?** (emulator-survey "Moving the other
+2. **A second emulator in Pickles?** (emulator-survey "Moving the other
    standalones into Pickles"). Recommended: try Flycast as an experiment only;
    it replaces the standalone if it is as fast.
 
-The latest answered: 109 (pirry's N64 core in Pickles), 107 (3DS in `ROMS/3DS`), 106 (Flycast 2022 and PPSSPP
+The latest answered: 110 (it ships in the public image, source or not; the
+user posts the request for the source), 109 (pirry's N64 core in Pickles), 107 (3DS in `ROMS/3DS`), 106 (Flycast 2022 and PPSSPP
 1.12.3 out), 105 (the installer app).
 
 ## T3 queue
 
-**Round 35, m21z (already on test128):**
+**Round 35, m21z (already on test128, console off; list sent by Telegram
+2026-12-26, the user tests later):**
 1. Explorar conteúdo → Nintendo N64 → Super Mario 64: opens in a few seconds
    (the first time a little longer) and your file with 5 stars is there.
 2. In the game: sound clean, left stick, A, B, Z = L2, R = R1, right stick =

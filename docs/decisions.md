@@ -419,6 +419,10 @@ overrides an earlier one where they conflict (noted inline).
     (migration `n64-pirry-109`), per-game choices stay. The user states that
     pirry allows their emulators to be distributed in third-party systems; what
     that doesn't settle (the GPL's source duty) is in LICENSING.
+110. (2026-12-26, the user) Mupen64Plus-pirry ships in the public image from
+    v1.3.5 on, whether or not its source is out by then. The user asks pirry
+    for the source with an issue on the Mupen64Plus-pirry-release repository
+    (posted by the user, not by the agent).
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.
