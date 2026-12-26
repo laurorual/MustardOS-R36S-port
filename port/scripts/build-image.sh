@@ -112,6 +112,42 @@ stage_overlay() { # the port rootfs with its init-script symlinks resolved
     rm -rf "$m3a/overlay"; mv "$m3a/overlay.tmp" "$m3a/overlay"
 }
 
+# The target tree is incremental: a file the port no longer ships would stay in
+# it and in the image. shipped.list = what the last build shipped (overlay and
+# pinned inputs); whatever of it is gone now leaves the target. Only in the
+# port's own folders: elsewhere Buildroot may have a file of its own there.
+drop_unshipped() {
+    python3 -I - "$m3a" "$inputs" << 'PY'
+import json, os, sys
+m3a, inputs = sys.argv[1:]
+mine = ('opt/muos/', 'usr/share/muos-r35s/', 'usr/libexec/muos-')
+now = {e['path'].lstrip('/') for e in json.load(open(inputs))['entries'] if isinstance(e, dict)}
+top = m3a + '/overlay'
+for d, dirs, files in os.walk(top):
+    now |= {os.path.relpath(os.path.join(d, f), top) for f in dirs + files}
+lst = m3a + '/shipped.list'
+was = set(open(lst, encoding='utf-8').read().splitlines()) if os.path.exists(lst) else set()
+n = 0
+for p in sorted(was - now, reverse=True):  # a folder comes after its files
+    f = os.path.join(m3a, 'output/target', p)
+    if not p.startswith(mine) or '..' in p.split('/') or not os.path.lexists(f):
+        continue
+    if os.path.isdir(f) and not os.path.islink(f):
+        if os.listdir(f):
+            continue
+        os.rmdir(f)
+    else:
+        os.unlink(f)
+    n += 1
+    d = os.path.dirname(f)
+    while os.path.relpath(d, m3a + '/output/target') not in now and d.count('/') > (m3a + '/output/target/opt/muos').count('/') and not os.listdir(d):
+        os.rmdir(d)
+        d = os.path.dirname(d)
+open(lst, 'w', encoding='utf-8').write('\n'.join(sorted(now)) + '\n')
+print(f'target: {n} files and folders no longer shipped removed')
+PY
+}
+
 case "${1:-status}" in
 prepare)
     ! running || { echo 'a job is running' >&2; exit 1; }
@@ -145,6 +181,7 @@ source|build)
         [ "$(cat "$m3a/logs/source.exit" 2>/dev/null)" = 0 ] || { echo 'run source first' >&2; exit 1; }
         stage_overlay
         python3 "$repo/port/scripts/firmware-inputs.py" verify "$inputs" "$m3a/inputs"
+        drop_unshipped
     fi
     avail=$(df --output=avail -k "$m3a" | tail -1)
     (( avail > 20 * 1024 * 1024 )) || { echo 'need 20 GiB free' >&2; exit 1; }
