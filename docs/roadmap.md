@@ -17,8 +17,9 @@ and adapters: [supported-devices.md](supported-devices.md).
 
 | Order | Work | State |
 |---|---|---|
-| 1 | 3DS through Pocket Native (P3) | plays from `ROMS/3DS`; a few checks left |
-| 2 | Faster boot (Other tracks) | userspace: menu 6 s sooner in m21w; loader and kernel to do |
+| 1 | N64 on Mupen64Plus-pirry in Pickles (P3, decision 109) | T2 done (m21z); round 35, then v1.3.5 |
+| 2 | 3DS through Pocket Native (P3) | plays from `ROMS/3DS`; a few checks left |
+| 3 | Faster boot (Other tracks) | userspace: menu 6 s sooner in m21w; loader and kernel to do |
 | – | M21 leftovers (P2) | STATUS "Current phase"; fitted in along the way |
 | – | 2612 Supernova | interrupts the plan when it is released |
 

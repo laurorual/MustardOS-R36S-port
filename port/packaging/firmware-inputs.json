@@ -5328,7 +5328,7 @@
    "path": "/opt/muos/frontend/muxretro",
    "type": "file",
    "mode": "755",
-   "sha256": "80df744ba387d016f9b4eb741e11041c4cfd90440738546d4e1f349d890c57c7",
+   "sha256": "215fce757982aad20bac78b1d875d65e6af6127654d2c2e20ea8776c30ef27d0",
    "origin": "build/m3d/muxretro/release/opt/muos/frontend/muxretro"
   },
   {
@@ -21841,6 +21841,1626 @@
    "mode": "755",
    "sha256": "6bcbcff4c9374d8d06b9a40ac583fbbf7f9ef269fde831860ce7805866940db0",
    "origin": "build/m12/levelbar/tree/usr/lib32/muos-levelbar.so"
+  },
+  {
+   "path": "/opt/muos/share/core/mupen64plus_pirry_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "f10fbc8a636a02f608f2f15c44bb5b3e8e793a57f36053ede1fbb1cd16816247",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/core/mupen64plus_pirry_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/README.txt",
+   "type": "file",
+   "mode": "644",
+   "sha256": "71def8be9ecc75d4a6fb448184e8bf963ad57acc95fbc75319a34c9e8df6a6af",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/README.txt"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/VERSION",
+   "type": "file",
+   "mode": "644",
+   "sha256": "dfe7d71b3f428eb73ed853f8fded65e2986896e21d69f45ebf06bb623b450e14",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/VERSION"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/mupen64plus-pirry.ini",
+   "type": "file",
+   "mode": "644",
+   "sha256": "7c2e85a8b4c191d2d786ec03c0268194c56636023060313e630230ed59fa011d",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/mupen64plus-pirry.ini"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.1080_SNOWBOARDING.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d52e1b32c689f0c159b6df3115ec6c665fea2cacb133cc66a788fce73886f851",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.1080_SNOWBOARDING.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.40_WINKS.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "170b46fcc33ab513e588309a609fc83cf00bb090cdf2c1b88da8dc94e6022ed9",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.40_WINKS.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.77a-SE_By_Count0.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e1ded383236732bdc474202edbb481b95d2c106886b5c18f3187efa6b67a5ba1",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.77a-SE_By_Count0.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.AEROGAUGE.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "04262d4e3b6961aa93a94fe72f3e514a66bbfd5c770a9b9a1b1bee4c52fe1fcc",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.AEROGAUGE.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.AERO_FIGHTERS_ASSAUL.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "5271bcce86e8b2d40b0291ab8e360607f2d68b0ce91754fbece6971cdc8aabaf",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.AERO_FIGHTERS_ASSAUL.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.AIDYN_CHRONICLES.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "3e30690eb89904ff652d6a193a1b0c887ea96d1f4d55f90191368c60ee2e2572",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.AIDYN_CHRONICLES.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.AIR_BOARDER_64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "fcabf25405236d5f8ba24967f65178326973d9f4b4ec8eb8b6671e4db369fb7c",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.AIR_BOARDER_64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.ARMYMENAIRCOMBAT.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "fb4f507ce5d464e61be87f2e2ac2effd0637a4a597787e5f0849b6aa750e5c06",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.ARMYMENAIRCOMBAT.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.ARMYMEN_SARGE_2.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "4a0ffec3cc36f5b3df81f5cb04db55e14809325302bc42c878b4ae6d21ecd6ea",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.ARMYMEN_SARGE_2.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.A_Bug's_Life.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "2f6f2b4765c0bf8e3d527f3cae4de658a9d3839908a375eb75865188396c8d9f",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.A_Bug's_Life.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.All-Star_Baseball_20.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "3aed0f1561c20ec82cca611ea131ff75873c9189acd5d13d1f8c5c9b96ff1ee5",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.All-Star_Baseball_20.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Armorines_Project_S..Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "39d8822b56cc72cfb3d29e321eb8049f6a0a5a8ec6319bd9409acd11001ebf27",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Armorines_Project_S..Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BANGAIOH.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e7d4e51518411d279488c6dd2370f689f08022302c4666839c754c7f1297bb08",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BANGAIOH.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BANJO_TOOIE.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "8e88fae0a9179d654bc984cb12315d2b2f8250541fe408ce687cb02276d9bf1f",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BANJO_TOOIE.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BATTLETANXGA.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "abbc6d4e820f70a387d51b1c82dbef6656806d65973aa35694259814206bacb2",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BATTLETANXGA.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BEAST_WARS_US.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "90814bd46c006f0d3ad1aa6cdc962a2149dde7be66104e5aaef7bf54a1e44419",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BEAST_WARS_US.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BIOFREAKS.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "4a669668eb04de9376bed13f191227273ee995578496be7c23d85360237d330d",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BIOFREAKS.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BLADES_OF_STEEL_'99.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "3274b18e0f6e2ab4a82e899498047975bcf5be80068409ed99fb3940e45d1e0d",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BLADES_OF_STEEL_'99.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BLUES_BROTHERS_2000.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d0a943e203248a3c9d7ddd193139c465c8f9dd6aa69bffc7040640499c4f492d",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BLUES_BROTHERS_2000.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BODY_HARVEST.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "614407e717b7d9b5f1981505396dab412684be35332f9d510b72f2b55aabe2b3",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BODY_HARVEST.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BOMBERMAN64E.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "156da3d68eee968c8666482705634179a8f091852f6744d785f47e41267aba79",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BOMBERMAN64E.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BOMBERMAN64U.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "cda53657413cb612141b1ac989e5059e88955b5f21e9201e0a2e6d6b8f40874c",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BOMBERMAN64U.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BOMBERMAN64U2.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "4da9a05f6c7f3e86a5aad59cdba1b306872bb5bee1f3fa748ce800c050923460",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BOMBERMAN64U2.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BOMBERMAN_HERO.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "bd5e88bd17a8babd79ce35192be1a2327998359065e088e826bdc273822a3452",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BOMBERMAN_HERO.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BRUNSWICKBOWLING.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "60157b9ee4732050e66e3e2c590d33c25e6cd0edc0585931958b8354e0351917",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BRUNSWICKBOWLING.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BUCK_BUMBLE.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b77f5790e9f62ca78888c1c86d8a283bb903ae9d74f93205ff7744e75c10e168",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.BUCK_BUMBLE.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Banjo-Kazooie.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "05f57acfa788babaf7596ed5b518ae0cc6a5f1009cb42ce40dfa74ed620d5a3e",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Banjo-Kazooie.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Battle_for_Naboo.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f8b2dd1412a24d0b17a1905d616d0ae008b2cc29f46c23208810417b6b248f3a",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Battle_for_Naboo.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Beetle_Adventure_Rac.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "2c1c3bfbbbb39ecccbf0d3f00ae145becd9883d754adf919128a39065e04fe7a",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Beetle_Adventure_Rac.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Big_Mountain_2000.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "90ace2a1a0061337714fd468ce7fc980f8bc7609da4dcd1536aad0f6d8ded76d",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Big_Mountain_2000.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Blast_Corps.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a6077f9f76a38c56437196a11fef7a640355a7e05f6cfedba6e5052bed9c5cad",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Blast_Corps.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Bottom_of_the_9th.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "4a7c5a43f54a8c7f97c8dcd5ede86365bc8249722af4a38717a506b9f70a1210",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Bottom_of_the_9th.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Bust_A_Move_'99.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "98361381c86b32263a6f1774b6b93c41ac9bf078da6e80ff91be39036493f465",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Bust_A_Move_'99.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CAL_SPEED.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b3bcad6a7ee87e1a00e4eb845b4bcf26bc8d0c90d0407915d3287ba1dc420377",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CAL_SPEED.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CARMAGEDDON64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "bacc17b73447123a0460a6230bc9cf464ba33d33b497070f73bd6e8681b5c281",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CARMAGEDDON64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CASTLEVANIA.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d61a56209cf651d30fd8b3a428a32570d1b265249deef0334d642e664ea69f06",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CASTLEVANIA.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CASTLEVANIA2.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e235bcb33efe8fb3ab476cb5d2c503a1d764d74adafa00bec75dee0726d89546",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CASTLEVANIA2.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CHARLIE_BLAST'S.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "c015153ffad05a16d583c89fb940b685b226a869cb22e85685031fef5bf98158",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CHARLIE_BLAST'S.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CLAYFIGHTER_63.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d94954b87de036fc0e2cbf5ac95f1eed8f676eefb662a353422b656d1ac0a1bb",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CLAYFIGHTER_63.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CONKER_BFD.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "0a373a74b27b93c5f0ddb2a2e6b282f475b3844d82a00b5632694101c0074d77",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CONKER_BFD.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CRUIS'N_WORLD.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "4f4a00ea07d4dfd027d23640938fc5ff983802ecf2ebd10ea5c291c0d6e2cd2f",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CRUIS'N_WORLD.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CUSTOMROBOV2.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "780effb3424fd4a20a8893e171676752a55407ad8e3874568d8d3c7950f8c14f",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CUSTOMROBOV2.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Chameleon_Twist.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "8a13bb09b0a6f6a9b0abe5f4fcdf69485adc72ab7e2acca2b82b56c1e1fad4f6",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Chameleon_Twist.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Chameleon_Twist2.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "305e0b01b39a369f2ac73eb776c9cea890c826960a5384482c2da694f73b0de5",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Chameleon_Twist2.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Clayfighter_SC.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "654e297dd151b3fc4fbae393e078fff6db556b3184f83b9d7649c378831b6f68",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Clayfighter_SC.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Command&Conquer.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "2eb8c24782f8746d6bfdb9a5c10d56721af490ad59fa461e16f363fa94c1d781",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Command&Conquer.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Cruis'n_USA.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "aba20798700f3e9d19a6b0f15bcb02804cf6c4354b5fa2c05ebea065b3aac2b5",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Cruis'n_USA.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CruisnExotica.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "6d7dd6407dec00c11752c196134410d4f80077ef4be8712dd819296482fd091c",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CruisnExotica.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CyberTiger.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e750900cf37210d0e9e2adc84918929820dcf7017f8ae5620aa140da39f2bba0",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.CyberTiger.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DAFFY_DUCK_STARRING.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "2baf19510723bc142446d297f12fac55f94231da22133e7bf83af6028e03675e",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DAFFY_DUCK_STARRING.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DAIKATANA.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "668bce611eb65bb4e61610d225862d5fa67e44f61467de269dae00e414524042",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DAIKATANA.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DARK_RIFT.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "94cc8d17ab27363b1af035709a532a41e11981013220a48c91d97a894122c039",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DARK_RIFT.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DESTRUCT_DERBY.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "bb976333846bf7912537bdde9950e5519e9f0706615e595902586f51d876b268",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DESTRUCT_DERBY.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DINO_PLANET.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "96dea474700c539eefdfbcaa43725412f166aadf7505e63839b977fb1267a1b2",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DINO_PLANET.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DONKEY_KONG_64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d1ba935e477644f15871ed0db3361f518b7589d9701659cb6b144fb92dbab758",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DONKEY_KONG_64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DR.MARIO_64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d4b5a7930c6d461eaac21e89c50ff160c80d5c413e9c9729de6d34a423330f80",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DR.MARIO_64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DUKE_NUKEM.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "3acc48a3d164f22d6604b416b1c3f2f024f48e20276857b6aeef9264052bc15d",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DUKE_NUKEM.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DUKE_NUKEM_ZERO_HOUR.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ce72440439ae10fd40fb216342b1267518890806f99ae656e76cd290fb44a154",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DUKE_NUKEM_ZERO_HOUR.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DeadlyArts.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "c0ac860928402c329c94dbb521b1bfada13333327fd4d0a4cd6cd694378809f7",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DeadlyArts.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Diddy_Kong_Racing.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "71e8dcf853fadf95485fbe2b2b5f5f97cd2c58bdfc51b3cbe774a9b1d79041c5",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Diddy_Kong_Racing.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Donald_Duck_Goin'_Qu.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "7f56793a1683446c6a684feeda132271a8ef8bd291ad6a7be18f403aca97f785",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Donald_Duck_Goin'_Qu.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Donald_Duck_Quack_At.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "5f9587756a03daac2e79298cfdd651d167c880329aecbd18ce7be23552d320ea",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Donald_Duck_Quack_At.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Doom64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "47ec1954013479ef52f9515c6bcb707c9afa2fa6c1c899958a63ca94d27eec1a",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Doom64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DragonStorm.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d9eafb46e5f8b03dc252f360ec30748d7edfd5d0efccecfe0c7b246bddd8c30a",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.DragonStorm.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Dual_heroes_USA.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "5cdf52ee52e3c2c4d9a2194f01a39e9cc245478b578bcc8c8107f5a80ea3d4ba",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Dual_heroes_USA.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.EARTHWORM_JIM_3D.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "2759c612b41831971dd5bca6a9a61ecacaef2bbcc717eb23097bc00969043ce7",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.EARTHWORM_JIM_3D.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.EVANGELION.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "29605acbb65b71cb0f390e84f4fa6a19681cc4dba3c7a0265dff38996cc87280",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.EVANGELION.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.EXCITEBIKE64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "27f96cbbffab7fe195e07d9b73882a2e1785bbf8a0014c9a054aa183c032da46",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.EXCITEBIKE64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Extreme_G_2.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ceb0d2bd76665edbb47df922bca8d2502106e6fae01149b914cb0a49d177f14f",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Extreme_G_2.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.F-ZERO_X.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "7c4473d7f83dce909a5566474e65d55b1d801a419e80cb8cae4a51cfc9d1230d",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.F-ZERO_X.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.F1RacingChampionship.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "05704478664516d539f79c43e53e9b77746b2fb22351f6e2a856bb7033b421e5",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.F1RacingChampionship.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.FIFA_99.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "65995e4312ed6b7952e1218979c283cf2b79c36389ee6c2fd76f3b999dea537a",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.FIFA_99.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.FIFA_Soccer_64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "946d690dadc276b6a7b1abeb36a717e04dcc1d5eac3407f824c27804ea0e38f7",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.FIFA_Soccer_64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.FIGHTER_DESTINY2.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "01b719969eced6878e5e134cacdd43a5138d4191d116924244d63ebae4045ed5",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.FIGHTER_DESTINY2.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.FLYING_DRAGON.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "5df060b2c5822751ad68806c4d28e1f519f002c92c194a7c31ecc999583fdf03",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.FLYING_DRAGON.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Fighter's_Destiny.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "dc6e34f5bd6539d229b1a8abaed6af907d35fb29c5e8d928d7a9cc12bc87a283",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Fighter's_Destiny.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Fighting_Force.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b323f70155ddb2bb311853de357ce566eb5dc42bd31b2584bb3d3f64572fc015",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Fighting_Force.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Forsaken.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "9edb23e0680a796afaaf90b7af36063150b0f8b7e45fa16bfcc6b74797495f8b",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Forsaken.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Fox_Sports_Hoops_99.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ce5ee7f71833d459d47417fb01641e696c08de56cbadc903da5b5458b4fbf6a9",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Fox_Sports_Hoops_99.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.G.A.S.P!!Fighters'NE.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e1efb704120c8bdea7ffdf7e6eb079e5c2b7264c0418b5efeb4d8c18f1e7bc48",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.G.A.S.P!!Fighters'NE.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.GAUNTLET_LEGENDS.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f063d141c6f3c39cb6adfca62163fc1edebed8a6ba12c68910256eb0d0254c56",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.GAUNTLET_LEGENDS.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.GEX__ENTER_THE_GECKO.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b9687c6a2dbe7e66529efc1ccf51c6fbdcd3305777055e5a2e275ff7791bde95",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.GEX__ENTER_THE_GECKO.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.GOLDENEYE.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "7e4a3a72e77b899b9a564808c61b0c4befe5c8c1bf0e63d785dcc8dbbc9a28f6",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.GOLDENEYE.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.GOLDEN_NUGGET_64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "fc3c32801e944704a535a32e9d6f3161123fbcadfbdfff19e4028ca91c006b7f",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.GOLDEN_NUGGET_64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.GT64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "da37c395b84f0bacbc1818175721a13ccb3eb69e6e818b32c5eb5133c7d8a944",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.GT64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Gex_3_Deep_Cover_Gec.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "922871b0a8db20feb230fef4fed46c49234f67747288318c59376500654fe4c6",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Gex_3_Deep_Cover_Gec.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Glover.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "8c68ba4088543480b4ccf96fe8d79f1594f2bd6a0f5025aa8c8dc5cb5ce423df",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Glover.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.HARVESTMOON64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "c062492ef569726cd593c8251e84ad1ea803cf04463b2ebfb2196d2cbacb97ea",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.HARVESTMOON64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.HERCULES.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "187dd7736f22ce8bc757f3703c23a801fb4cf1b7b34bf24800139b5e5d3bd752",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.HERCULES.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.HEXEN.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d55eb848191227026ba9c6d422ac283d398bd35d48a4f90e1ccf584c7ff9d17c",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.HEXEN.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.HYBRID_HEAVEN_PAL.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "254c08fe7dee93a2dd93fb645c658a34ed7126ba3efb2df903a0bf969bf140d8",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.HYBRID_HEAVEN_PAL.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Holy_Magic_Century.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "95b760bf22c6aa753f528736be2889dbbdf7c21a838b268232dee0065f4466ac",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Holy_Magic_Century.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Hydro_Thunder.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "0a1a0c783d51d63dd80ea9e854c6cba04239edc9161dc5a91e52c8aa388d2f21",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Hydro_Thunder.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.I.S.S.2000.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "64f33004443e988917203b61b861e78915869bf873ce9bbc188bc5054074370a",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.I.S.S.2000.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.IT&F_SUMMERGAMES.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f0c728c42e31b7c50467127a43928b42353dd165ef3b96634cd61b8b953a700b",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.IT&F_SUMMERGAMES.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.I_S_S_64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "1138f4deabed2ac3bb91efc177de9fcc20f85f5a631c0178039d079e66a19068",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.I_S_S_64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Iggy's_Reckin'_Balls.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "2d9f99d0879f48ec634fce72ccdc947e71ba63d24eb5f33ee8865108822bd415",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Iggy's_Reckin'_Balls.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Indiana_Jones.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "0da96fcc1a7142f2c280f91a442f5677ba24690dde31b88941b0894288c58403",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Indiana_Jones.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.JET_FORCE_GEMINI.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a13a8c998befbf2ad3a1085c103cf346552d874a7600c5aee3268d307183a981",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.JET_FORCE_GEMINI.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.KEN_GRIFFEY_SLUGFEST.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "31d56452fc192521307d535fd6cb240214ce8c3324c5248e0f2ff3c20ddee072",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.KEN_GRIFFEY_SLUGFEST.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.KNIFE_EDGE.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "2ed33b9fe5ffc415515918ba44b1fb053ebbaae28ccb08bd0e07b62893c989a3",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.KNIFE_EDGE.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Killer_Instinct_Gold.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a7be4f4f6acd53361f36598f2388e8f12e8c0848e2cd0b401e01a13c040b314b",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Killer_Instinct_Gold.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Kirby64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "19ffc6c97fe4d0a22e4c53adb2d708908ef9f03cd805d3d3dd7c68f38a2b49ed",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Kirby64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Knockout_Kings_2000.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "67bd2175308cde55bb7764f0671a96f79afbaf27b97d9259b652dd3e2274287f",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Knockout_Kings_2000.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.LAMBORGHINI.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "fc77a1da0a07d3fd53b4f4000c7253fcc8d85a82c6a9c133ebffee61f0a6963c",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.LAMBORGHINI.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.LEGORacers.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "5b69a7d398bdd36ab3e29bfc2c34348e27393e6e2807c74837f5d0a14fae5f82",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.LEGORacers.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Lode_Runner_3D.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "17da836caf8221de3922b029eeef624c0dc64bb7e12a38175b3ed1943ce0eacd",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Lode_Runner_3D.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MACE.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "cb0e5f3fa6675a27cfe640b7e285500d4f636cca32f3c2dc5dc3961a680e323f",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MACE.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MARIOKART64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "cf90e9e91975bb6b2b18b464b731e628718886f8c41aeba7a140ff130acc4e94",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MARIOKART64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MICKEY_USA_PAL.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "3e68b659c9e679cdc1d6265b84584be97d9563272bc502b8cbb58613427bef7f",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MICKEY_USA_PAL.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MICROMACHINES64TURBO.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "de21dcf976b65172797b2a8403ff1e0b9b7d50d67aafec638d754196c04377da",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MICROMACHINES64TURBO.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MISCHIEF_MAKERS.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b48f15b62658b4c9662cd3e212dcd1e2bd157fccf5bcbc8704e335bf5e403417",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MISCHIEF_MAKERS.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MISSION_IMPOSSIBLE.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d3f5c50ec10cb07a0d9e2849a08496b8c6aeb88e10bfa7c5d91e6d033e7517ca",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MISSION_IMPOSSIBLE.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MK_MYTHOLOGIES.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "2eab5a54e9a909a6c7c04a7fd6c86ccea834f6e121e1158b2490c08266c8dcd0",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MK_MYTHOLOGIES.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MORTAL_KOMBAT_4.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d6b7edd6f679f1864757693abf5fb4e66f27808e8e31e1670966e67526d86b12",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MORTAL_KOMBAT_4.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MS._PAC-MAN_MM.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "991a5794dfb71ecd1e9558e15e18f6b976e7a2c63ddafdd658666282e08afb03",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MS._PAC-MAN_MM.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MTM64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "5acf896e7744999b8aa3764f4abb6b540986ec38e08744b905a121bcbe4ac208",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MTM64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MULTI_RACING.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "38c0605cdb256d9be80406876596817517f046d0b5e3b362a5cb3052ba55d03b",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MULTI_RACING.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MYSTICAL_NINJA.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "697bb5b581620faf5283c2f4ab243b65433c22b56150b138e41bbe59d1f338c1",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MYSTICAL_NINJA.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MYSTICAL_NINJA2_SG.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f523721dd1d4d77383d457ce57b7cabfae507b473abde4c10a1b0d4e3579165a",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MYSTICAL_NINJA2_SG.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Madden_NFL_2002.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "69c75f85e0f51e012f4b184ba884730f9557ea2668926f03ef5cfa47549c1c05",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Madden_NFL_2002.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MarioGolf64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f2cbc5b0e84a1f51a93a0e1fc2f9332c047994a410bcdf3ec26b6ceed5222655",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MarioGolf64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MarioTennis.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "301c063ba258d27f0b0d0a448e957942a4732d2c11644a6db994d9b6e9b477ea",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.MarioTennis.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Mega_Man_64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f09e82ce0fe53e3ed8003fb7ee2379bb56677f1879a60d37ae433e944a0516d3",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Mega_Man_64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NAGANO_OLYMPICS.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "420196e1b6e9512b7a69eb1702b6b060a3bf6bd1b2d839239aa2597e136c82fe",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NAGANO_OLYMPICS.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NASCAR_2000.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "de5d2b876692e364255d77c8a3761f9f3888247998d4b5351d5e3359db23d1b3",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NASCAR_2000.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NBA_COURTSIDE.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ee5dfe5171f3ed1c9fb33832a8e524845a9fff32c7ef5b54c16c08995a1e2526",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NBA_COURTSIDE.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NBA_IN_THE_ZONE_2000.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a890aa0a83d2f1be68c9235e9f15079637f012ce18fc13661e594633f71e8c98",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NBA_IN_THE_ZONE_2000.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NBA_LIVE_2000.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b8941c75a0790361bfe026757a373f6546e153ed0e29121c35cdf390c0d1c873",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NBA_LIVE_2000.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NEWTETRIS.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "9fa8000be4f138032fba6ec50fb2175b3556cd5ba8727bfd0d0aaee1dce08fd2",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NEWTETRIS.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NFL_Quarterback_Club.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "bc27a7023c93cc958dcaf53d0850757ca3a11042e9de11d3d8d0a7234b99a9e0",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NFL_Quarterback_Club.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NHL_99.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "7b2af838f3aac3bd7067f8b016c5bfb0f65d3d9c6bc40957742a19b0f6042444",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NHL_99.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NITRO64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b642c180bb1ddf7ee6d0b2f4039694e487960ea513a7d616280cdd95c3a0cd66",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NITRO64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NUCLEARSTRIKE64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "78ad08d9693161f42c5d0fb0002f20646c64e0285bde0f6bf58b4ad77becd492",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.NUCLEARSTRIKE64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.OPERATION_WINBACK.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "cf6a98ead4d7f2bcdf86d5667d94cc2eecad4d168fedd3b92efa38ec055ea542",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.OPERATION_WINBACK.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.OgreBattle64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "64b78eb4e86c7bc4fec9f8957fc832090b11b51ff3781ad62befbd595637697e",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.OgreBattle64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.PAPER_MARIO.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "57aca93461702e676f600a90b3e774ce9e92f7e7ed63d53f1678ff79a4c14067",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.PAPER_MARIO.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.PENNY_RACERS.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "900c0fa0a42832f7488e0d8eb6ba29f373c8beaf733df3f9ff211e0127fe86e4",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.PENNY_RACERS.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.POKEMON_SNAP.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e5803ab6ba5ac10d9ff4ff5628d9a20f75bce1d2415b37b3eac7a237c959e018",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.POKEMON_SNAP.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.POKEMON_STADIUM.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "4f83674a83c72571b2bdcf9a6afa6d105f79b302b2d00fd0c7971235ddcc8b3e",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.POKEMON_STADIUM.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.POKEMON_STADIUM_2.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "eec36f628cecddc3f36a2ec71a9627841a08938165f16a82a143de89c2ee12c1",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.POKEMON_STADIUM_2.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.POLARISSNOCROSS.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f7fb15a08266b4df273664d5f9440df43f3c318aa7973249174f7ec4bdc75fb7",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.POLARISSNOCROSS.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.POWER_RANGERS.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "fe1247d5a391ca27282bcab508272e094c8a2f935775f0b397372b8236ced002",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.POWER_RANGERS.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.PUZZLE_LEAGUE_N64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "feb72e1f05a3cf4441ae653a3f963ebc8fd761781c1bf7da4c16e040cf2af93a",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.PUZZLE_LEAGUE_N64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Perfect_Dark.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b864570665c08315060797ad96eb0f20e7d6de936fdc52bccf342cfc81ded981",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Perfect_Dark.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Pilot_Wings64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "427a71d1b2851eb75857f78a4a949f84a79e7bc123d608df708afcfe7d742ebe",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Pilot_Wings64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.QUAKE_II.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a29e1622d113b4df0161e1a29d2edbf78090bada0211c7abee8bef88030dea8d",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.QUAKE_II.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.RAINBOW_SIX.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ff752f2f05241040cab17578e2235e639ef84860802b0757614466033a08cdde",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.RAINBOW_SIX.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.RALLY_CHALLENGE.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "4bc36d13f0da4ca80ed37f36410b876591914231f8b6f901ec094a81cfa439ce",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.RALLY_CHALLENGE.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.RAZOR_FREESTYLE.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "47a177977dec58d096338272a7b582bc69341cfa53f1ac51714f28120ac873b0",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.RAZOR_FREESTYLE.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.RIDGE_RACER_64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "fd38d59ba86d658d3f7a5871c5452cc15f2290f50a31444d0b65c2503f8bf072",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.RIDGE_RACER_64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.ROADSTERS_TROPHY.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "9f1c739e365085ddb113ab2ba9abf5a1a910f0ff7b7c26154ed1473d5d94109f",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.ROADSTERS_TROPHY.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.ROAD_RASH_64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "6d8f2e0ac376c1a6cb5d2a6fbdf8a7354db22a51df4a03b230e81aa35beec7c1",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.ROAD_RASH_64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.ROBOTRON-64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "636e47a433c2f97ebdb58b9baddfe5faf2efb419d4dac423106ab2bfb40b61a5",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.ROBOTRON-64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.ROCKETROBOTONWHEELS.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "44052f899c1d22b0cd46663d2f930b128f3c82be2a12b1aa70f08acc2f5dde88",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.ROCKETROBOTONWHEELS.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.RUSH_2.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "fbc400995140f34ba640446fe04c3099c5e1b482890338bbd458edf647c62a82",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.RUSH_2.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.RUSH_2049.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e47c995493de95d447df319d0a253568088d5a114444d828a5547d2a0df62273",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.RUSH_2049.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Rayman_2.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "711ce1558e6b621721c6a9fb3ef69d530452a8a5b970f3834c477ea41efccdf5",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Rayman_2.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Re-Volt.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "3c816b7835b8d61054bf6645cdf3b81014b43167a3cdef2f44cc3bc77f44d35b",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Re-Volt.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Ready_to_Rumble.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "93fc08739215335b2df1300f2ecb692c64ac29a2e0bec6a301acdd92d6d332bd",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Ready_to_Rumble.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Resident_Evil_II.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "7d67d0bd532aabbaa96b0cd2f379fa5749519b96a4128d0a6235ac3517111818",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Resident_Evil_II.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Rogue_Squadron.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "5339a47883c7f88a9a078a55b36a122605c5ff9ee0e2037ccefa3f6e42391782",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Rogue_Squadron.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Rush_2049.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "108c3b8fa4ac728548e56e91974b5def9ccdc07566e5c343f2bfc55707bfc449",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Rush_2049.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.SCARS.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "06ac283b7a76da3cddac60c28d4e212005d285a3c5c26f5d2d888be90d504a00",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.SCARS.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.SHADOWGATE64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "c5595e71a8657b9334bd7097dc2dcae5e014a02e24ba25155bdc79b192047e95",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.SHADOWGATE64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.SMASH_BROTHERS.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e5071410d598fb45f349e9717b62416791f67cdc658fc3bdaa90ca18035c650a",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.SMASH_BROTHERS.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.SNOWBOARD_KIDS.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e18b00bff79e976066cbc62fb24abb2be184d79ec90faa22d4e788c9da0a827c",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.SNOWBOARD_KIDS.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.SNOWBOARD_KIDS2.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "bff0d4ce63f05fd6e9d39d42b31e27ac55ac5b74a421e5884b99bd6293c78e1f",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.SNOWBOARD_KIDS2.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.SPIDERMAN.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b4346fa80847397a58bf8ed1142422aa433bd3430f493de1ada24524747cb5d7",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.SPIDERMAN.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.STARCRAFT_64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b10fa83a682729357150f7743f2bd7575789bcd18f27ce29901a9397d80302a4",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.STARCRAFT_64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.STARFOX64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "be67f6649ba2282ed69320bc94e1b180e43309ee57012f631b04e55eccbf9b85",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.STARFOX64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.STAR_SOLDIER.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "6554e37d8c6e66c4fbb40257a245ae44d7d8b6545d3f8ee1da44b40eb29f3557",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.STAR_SOLDIER.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.STAR_WARS_EP1_RACER.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b84015ed4bf68ab69ae9edf5aed0225f52180005d5ebd5f61b15dd433500ac61",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.STAR_WARS_EP1_RACER.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.SUPERMAN.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "81e0593e11e11b1ef88f19ae3428c80a98504b06f8ede1ad9571e6d657546e14",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.SUPERMAN.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.SUPER_BOWLING.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "7650b5d0dc9eaa58586f99140730960b881fd9a520afb6f153a770cc5642e22a",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.SUPER_BOWLING.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.SUPER_MARIO_64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "490906b6414f47215a9c735fadff029df5cad233156b91279cf277247be8ea14",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.SUPER_MARIO_64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Shadow_of_the_Empire.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b1e8dbd2ba54a0ddff0d3fbcc4406f43b3812844f2fadc4f4ad4a5cbd0fa55c6",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Shadow_of_the_Empire.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Shadowman.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "6dd391c22df3358e44c9efeb9b07c5bdf035d1df36a9f939adb6f92ab3ec6ab8",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Shadowman.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Silicon_Valley.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a05f9d497f6906e7772dcbbda0c26f787b921f70af4c3700fe6e7cb95a7c5a00",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Silicon_Valley.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Sin_and_Punishment.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "aedbdb8aa6d99d11f6d0aa945d6acca5194821baaa235bd816d86abbb0a1bd5c",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Sin_and_Punishment.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.South_Park.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "4f018e6749a5184a41e35614056d95ceb2df888bc2ffd37b2aced94d5362615d",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.South_Park.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Starshot.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ae4859d6991e4c683f37e7549a3ad3aae26dae03df349a38271af7bcdfd9c899",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Starshot.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Stunt_Racer_64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "002a7c29f13f3b1c49f19341e555c67cdf566985c68741e1894c571e1552aa90",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Stunt_Racer_64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Supercross.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "0ee8d307e6d45834fbce9f00e996da47a33a2f6fa565c68ba833061226da79ee",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Supercross.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.TETRISPHERE.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e72a337dd144c9a9430d5324aafcdc60be67705f1bd477a87da5adc66893c072",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.TETRISPHERE.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.THE_LEGEND_OF_ZELDA.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "574a0ed2990af591dea7d16e79788b4f6ef70f9f6184037b086a5793199ddce2",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.THE_LEGEND_OF_ZELDA.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.THPS2.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "aeb9de8ef4fab53e8a0bef508c8f81c88511972ef5d9e6638262cd6a99fea5fc",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.THPS2.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.TONY_HAWK_SKATEBOARD.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e547c6fbacfcda1cb56b0e12aaada97eb715f4560455888d85ec7ff2aeb0619d",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.TONY_HAWK_SKATEBOARD.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.TOP_GEAR_RALLY.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "5a38f73d559daa4b7c8c2fdfb26eafbf9626fa198c3e85608aae89314f4a80d0",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.TOP_GEAR_RALLY.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.TOP_GEAR_RALLY_2.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "0238ef7972c469f761231b27f41e4e1a0029b54af90156b234dedc5b0ed07403",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.TOP_GEAR_RALLY_2.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.TUROK_DINOSAUR_HUNTE.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "71893aa79c6705231dd31fa5605283377259ff4e0a79cd1ab0a84ec141a4b470",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.TUROK_DINOSAUR_HUNTE.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.TWINE.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b97131fae5f30f226e3eea7c7638bedab125992d8753ee2f2fd6234df0299ea5",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.TWINE.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.TWISTED_EDGE.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a5fe0292a704a9e8e184aa61e3c58737d521fe10705644b8cc7cdcbab4530182",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.TWISTED_EDGE.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Taz_Express.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ef03696fb6bc7d00528392a7f3d995b1057d4e9ab58bcdc6e748ea2d15f6de8f",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Taz_Express.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Tonic_Trouble.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "0913611c0641296e7a1fba672b0c0a448acc725a79e150a5388b6252f3ccd876",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Tonic_Trouble.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Top_Gear_Hyper_Bike.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f7406b12425cfa4eeda25c302081fe2a74663af23a06058415d44ef3f15b29d7",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Top_Gear_Hyper_Bike.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Top_Gear_Overdrive.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "c4fba28827b19e33cad97f001735dd58e476f08524ae3da6db95d81646f8756d",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Top_Gear_Overdrive.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Toy_Story_2.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "38294229c30e2c6bf2eb6f5f7b9320d043511dc7264faa4df4678dc5c35f0b5d",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Toy_Story_2.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Turok_2__Seeds_of_Ev.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "db8afbe63317875d0ab15c195e6d6a3f0633a5a689ebe4ea5ac92e7631bee468",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Turok_2__Seeds_of_Ev.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Turok_3__Shadow_of_O.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "7197ec9f414d0f92b0a8c2611144ae499ae78dd7cde8a71079cad9082569e6dd",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Turok_3__Shadow_of_O.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Turok__Rage_Wars.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "9bcaf8c034669f2e9627ceadb41934d5ffbf00863d8fa91e37cafd563eede4bc",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Turok__Rage_Wars.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.V-RALLY.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "1a5198b50ce534e06c9c6a69b05061f7f8603151ff8a52e9fa23058fd39d83b2",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.V-RALLY.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.V8__SECOND_OFFENSE.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "72d7cc024b76fad7b7fabda8b34953f7310107fa6729a40720dbdd9cfbe8b607",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.V8__SECOND_OFFENSE.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.VIGILANTE_8.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f988f002188f47beb79909c4651bafbe2ce8017c7046f5c9ea5475147a5f76f8",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.VIGILANTE_8.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.VIRTUALCHESS.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b5d17af75fb66605be42f0383dd61be309f699e51f871ab951796c0e035faa72",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.VIRTUALCHESS.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Virtual_Pool_64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "119fc09d863373d2b3afc2225d17837b3ce1fa8060cf5eec97e34505f9ea9711",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Virtual_Pool_64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.W.G._3DHOCKEY.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f0b5692cb00001ec97b92c70eb3a4f1acd90236d7b3cb295cf6288b58d0aa2dd",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.W.G._3DHOCKEY.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.WAR_GODS.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "0de75cd23f26169ff85a0b7ea72409bc6ca4beec6d15737e71a8babfd9f23271",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.WAR_GODS.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.WAVE_RACE_64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "2885c2ef7e8a9833527f2a1d3e8e4010266ac999bd1f083c40107a1f7c2b6950",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.WAVE_RACE_64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.WCW_BACKSTAGE.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "321e60198c8b001f6ce1b1a0899c273f465b07ce668fdf253073291d4ea1c5e9",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.WCW_BACKSTAGE.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.WCW_MAYHEM.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "51a185ef8cecd1d714015988254e53f20f51fcee617386d0488e7e6e236d6388",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.WCW_MAYHEM.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.WIN_BACK.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f360c004970dee6cc8c4b669f67927a7e503ceb6428063c8e6cde6a16eb6735c",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.WIN_BACK.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.WORLD_DRIVER_CHAMP.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "1f47ff4b47848bafc71713adcc7a3fe7d1fdb06ee8824d580a7ad6aa5603b273",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.WORLD_DRIVER_CHAMP.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.WRESTLEMANIA2000.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b38313e6a134774193c2942e1c11223c4cb6ceab061f9525eb4266247fd72e05",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.WRESTLEMANIA2000.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.WWF_No_Mercy.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "3cc425a50918bc629958fed46ea09b145b75d30bffd224b12ae295a51350baa7",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.WWF_No_Mercy.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.WWF__Attitude.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "2af7b8ec7f2af005113c4f09f988d48897433c02deddbffd1e600be0d091c2eb",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.WWF__Attitude.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Waialae_Country_Club.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a00ebe0860054d5c515b8941b86815637bf138227d778697cccd21059fb3ba6d",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Waialae_Country_Club.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Wipeout_64.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "1a27f463a92980fa71a1734c9babc26bb6f55bb1af751ad590757d993e900eef",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.Wipeout_64.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.World_Cup_98.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b3923642d8dc192a9538c2a548bbf4b2d713605dd4a4b8c9c97c3adede5e08d4",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.World_Cup_98.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.XENAWARRIORPRINCESS.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "54c944b0a9586b149645225f7d34c75b87037e25be2aa138985d01369057010b",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.XENAWARRIORPRINCESS.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.YOSHI_STORY.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f0cb53046f39f03c517e83ecf7ff8af73d8c2b1d8b4e44860338f04ecb19e0a4",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.YOSHI_STORY.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.ZELDA_MAJORA'S_MASK.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "292847cfe939401a99ce4cd8de5822bba2f5534fc2056b2ed90aa88a5dc14b5d",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.ZELDA_MAJORA'S_MASK.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.extreme_g.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "85c93c4d836f6790b61681c6ce654aa62487c74a4d819cc1b19665594975738d",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.extreme_g.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.extremeg.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a7cd42fc2d1630b50afc432a1b4d7fa92382d46f02ba67b72e08bc8f60f3f018",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.extremeg.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.hey_you,_pikachu.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "369e6f7f7b65bcec4fbfb8ec146ec811605c4eca0b3f7432541939f462c86759",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.hey_you,_pikachu.Vulkan.pipes"
+  },
+  {
+   "path": "/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.monopoly.Vulkan.pipes",
+   "type": "file",
+   "mode": "644",
+   "sha256": "255029e5fcf8ee3082ccba72311e4bdcac9b9b56d4d1215ea21cd6f604c5f4d3",
+   "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.monopoly.Vulkan.pipes"
   }
  ],
  "remove": [

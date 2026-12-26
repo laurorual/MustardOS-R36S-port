@@ -19,7 +19,7 @@ by the agent (Reddit refuses its tools): the user pastes or links threads.
 | PS1 | DavStation | pcsx_rearmed, swanstation | "DavOS's emulators" |
 | Saturn | YabaSanshiro-pirry | dArkOSen's YabaSanshiro | below |
 | NDS | DraStic (advanced) | DSperate | "DSperate against DraStic" |
-| N64 | Mupen64Plus standalone, Rice | mupen64plus-next | "N64", "arqN64" |
+| N64 | Mupen64Plus-pirry in Pickles (5.10); Mupen64Plus standalone, Rice (4.4) | mupen64plus-next, standalone Rice/GLideN64 | "N64", "arqN64", "pirry" |
 | GBA | gpSP | arqGBA, mGBA | "arqGBA" |
 
 ## jokubasver's PPSSPP and Flycast (2026-12-26, decision 103)
@@ -164,7 +164,7 @@ pirry's accounts, web). Leads:
 - GoldenEye 007 as a native AArch64 port (alpha, 2026-09): a game port, not
   an emulator; needs dArkOS's Debian Trixie libraries.
 
-### Mupen64Plus-pirry against Rice (2026-12-26): faster, cannot ship yet
+### Mupen64Plus-pirry against Rice (2026-12-26): the default on 5.10 (decision 109)
 
 github.com/pirrypirrypirry/Mupen64Plus-pirry-release v1.5.1: a libretro core
 from beebono's mupen64plus-pow2, GLideN64 on Vulkan at 640x480, a CPU timing
@@ -192,9 +192,40 @@ on: equal within the spread, not a ranking.)
 - RetroArch's `cpu_scaling_mode` 0 sets the `ondemand` governor and lifts our
   clock cap: `"5"` (manual) leaves the clock alone. The author's
   `audio_device = plug:dmix` fails under PipeWire: `default`.
-- **Before shipping:** his changes' source (GPL-2.0; the repository has only
-  the binary), and a Vulkan frontend: the RetroArch build above (15 MB) or
-  Vulkan cores in muxretro. 5.10 kernel only, so Rice stays for 4.4.
+
+**In Pickles (muxretro patch 0008), same scenes, 1008 MHz, pictures checked:**
+
+| Scene | Speed | New frames/s |
+|---|---|---|
+| GoldenEye, Dam | 89-96 % | 26-38 |
+| Majora's Mask attract scenes | 98-99 % | 20-23 |
+| Donkey Kong 64 intro | 98-99 % | 28-30 |
+| Super Smash Bros. intro | 89-97 % | 39-56 |
+
+As fast as in RetroArch or faster, 350-370 MB. Fast-forward ~2x in SM64.
+Not taken from the author's package: swapped sticks for the Turok games, Rage
+Wars, Quake II, Armorines, Forsaken 64 and Daikatana (RetroArch files; the
+player can remap in Pickles), and "no memory pak" for Chameleon Twist 1/2.
+Not measured on battery.
+
+### Moving the other standalones into Pickles (looked at 2026-12-26)
+
+Pickles draws GL and, since patch 0008, Vulkan cores, so the graphics no
+longer decide it. What Pickles gives: one pause menu, save states with
+pictures, settings per game, cheats, shaders. What it costs: a core
+written for libretro runs the emulator and the drawing in turns that the
+frontend times, and the gains of our standalones live in their own frontends,
+threads and profiles. Only sources were read; nothing was built or measured.
+
+| Emulator | libretro side | Work | Verdict |
+|---|---|---|---|
+| ScummVM | official core, already in the image | none | selectable today |
+| Flycast v2.7 (jokubasver), DavCast | in the same tree (`-DLIBRETRO=ON`), GL and Vulkan | small to build; its threaded drawing and a new PGO profile must be measured | first candidate |
+| PPSSPP 2.0.2 (jokubasver), DavPSP | in the same tree, GL and Vulkan | the same; the Vulkan side lets the core create the device (the older negotiation: written in Pickles, never run) | second candidate |
+| YabaSanshiro-pirry | upstream's old libretro folder is in the tree, not kept up by pirry | medium: the author's drawing threads aren't wired to it | only if someone needs it |
+| DavStation | none (SwanStation is an old DuckStation fork without these gains) | large: a new frontend | no |
+| DSperate | none | large: two screens, stylus and its own menu to redo | no |
+| DraStic, Pocket Native | closed, or no emulator core at all | not possible | no |
 
 ### DSperate against DraStic (2026-12-23, decision 95): an option
 

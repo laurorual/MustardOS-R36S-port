@@ -238,6 +238,13 @@ launch_content() {
     content="$dir1$dir2/$file"
     say "content name=$name core=$core assign=$assign launch=$launch file=$content"
     [ -f "$content" ] || { say "missing content $content"; return 1; }
+    # decision 109: the N64 default draws with Vulkan, which only the 5.10
+    # kernel's driver shares with Pickles (muxretro hw_vulkan.c needs this
+    # heap); on 4.4 the same games run in the standalone Mupen64Plus (Rice)
+    if [ "$core" = mupen64plus_pirry_libretro.so ] && [ ! -e /dev/dma_heap/system-uncached ]; then
+        say "no Vulkan here: the standalone Mupen64Plus instead"
+        core=ext-mupen64plus-rice launch=$core
+    fi
     ext=
     [ "$core" != external ] || ext=port
     case "$ext $core $launch" in
@@ -412,6 +419,9 @@ launch_content() {
                     say "easyrpg content $content" ;;
             esac ;;
     esac
+    if [ "$core" = mupen64plus_pirry_libretro.so ]; then
+        /usr/libexec/muos-n64-pirry "$content" >> /opt/muos/log/frontend.log 2>&1 || :
+    fi
     if [ "$core" = nxengine_libretro.so ]; then
         content=/mnt/mmc/MUOS/bios/nxengine/Doukutsu.exe
         [ -f "$content" ] || { say "no Cave Story data in MUOS/bios/nxengine"; return 1; }

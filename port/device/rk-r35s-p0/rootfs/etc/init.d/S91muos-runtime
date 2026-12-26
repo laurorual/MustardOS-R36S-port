@@ -187,6 +187,15 @@ case "${1:-}" in
         fi
         echo "$1" >> "$mig"; sync
     done
+    # n64-pirry-109 (decision 109): N64 defaults to Mupen64Plus-pirry in
+    # Pickles; the same rule as p3-pirry. muos-n64-pirry takes the saves over.
+    if ! grep -qx n64-pirry-109 "$mig"; then
+        f=$port/info-content/N64/core.cfg
+        if [ -f /opt/muos/share/core/mupen64plus_pirry_libretro.so ] && [ -f "$f" ] && [ "$(sed -n 1p "$f")" = ext-mupen64plus-rice ]; then
+            sed -i '1s/.*/mupen64plus_pirry_libretro.so/;5s/.*/mu-mupen64plus-pirry/' "$f" && echo "runtime: migrated info-content/N64/core.cfg -> mupen64plus_pirry"
+        fi
+        echo n64-pirry-109 >> "$mig"; sync
+    fi
     # removed-cores-106 (decision 106): PPSSPP 1.12.3 and Flycast 2022 left the
     # image: every assignment to them, a folder's or a game's, moves to the
     # system's default.

@@ -73,7 +73,10 @@ RENAME_EXTERNAL = {"ScummVM": ("scummvm", "scummvm-sa", "ScummVM - Standalone")}
 # M8 T3 8: libretro cores upstream's coredb has no entry for
 ADD_LIBRETRO = {# P3 (decision 95): mGBA-like accuracy at gpSP's cost
                 "Nintendo Game Boy Advance": {"arqgba": {"name": "arqGBA", "core": "arq_gba_libretro.so",
-                                                         "bios_required": 0}}}
+                                                         "bios_required": 0}},
+                # decision 109: Vulkan in Pickles, 5.10 kernel (Rice on 4.4: muos-frontend)
+                "Nintendo N64": {"mupen64plus-pirry": {"name": "Mupen64Plus - Pirry", "core": "mupen64plus_pirry_libretro.so",
+                                                       "bios_required": 0}}}
 
 
 def main(table, path, core_dir=None):

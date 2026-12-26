@@ -38,7 +38,8 @@
 #                        package (build-image.sh legal-info)
 #   model-dts            the source (DTS) of every model DTB (M10)
 # Not included (no source exists): Mali r13p0 and g29p1 userspace, DraStic,
-# libadvdrastic.so; see docs/LICENSING.md.
+# libadvdrastic.so; nor Mupen64Plus-pirry's (GPL-2.0, its author has not
+# published it); see docs/LICENSING.md.
 set -euo pipefail
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 b=$repo/build

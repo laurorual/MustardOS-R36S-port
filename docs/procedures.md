@@ -93,6 +93,10 @@ in `build/m19/out` (`build-kernel-510.sh`, below).
    `btrtl.ko`) into `build/m20/kmods`; the Image may differ only by its
    embedded config, so the pinned Image stays. Pin each module with
    `firmware-inputs.py pin-file`.
+   The N64 core (decision 109) is the author's binary:
+   `port/scripts/fetch-mupen64plus-pirry.sh` downloads the pinned release,
+   checks it and pins it with its values and shader lists; `muos-n64-pirry`
+   puts those in `MUOS/bios` and converts the Rice saves when a game opens.
    armhf userland (M20): `port/scripts/build-armhf.sh prepare | source |
    build | stage` (a second Buildroot, `build/m20/armhf`, ~8 GB); `stage`
    writes `build/m20/armhf/tree` (`/usr/lib32`, the arm32 libmali,

@@ -1,0 +1,35 @@
+# Software Information
+display_name = "Nintendo - Nintendo 64 (Mupen64Plus-pirry)"
+authors = "Mupen64Plus Team|gonetz|GLideN64 Contributors|beebono|pirrypirrypirry"
+supported_extensions = "n64|v64|z64|ndd|bin|u1"
+corename = "Mupen64Plus-pirry"
+license = "GPLv2"
+permissions = "dynarec_optional"
+display_version = "1.5.1"
+categories = "Emulator"
+
+# Hardware Information
+manufacturer = "Nintendo"
+systemname = "Nintendo 64"
+systemid = "nintendo_64"
+
+# Libretro Features
+supports_no_game = "false"
+database = "Nintendo - Nintendo 64"
+hw_render = "true"
+required_hw_api = "Vulkan >= 1.0"
+savestate = "true"
+savestate_features = "serialized"
+savestate_warmup_frames = "5"
+netplay_support = "false"
+runahead_support = "false"
+cheats = "true"
+input_descriptors = "true"
+memory_descriptors = "true"
+libretro_saves = "true"
+core_options = "true"
+needs_fullpath = "false"
+disk_control = "false"
+is_experimental = "false"
+
+description = "Mupen64Plus tuned for the RK3326 (R36S) by pirrypirrypirry: GLideN64 on Vulkan and speed values for 467 games. Needs the 5.10 kernel."

@@ -1,0 +1,95 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# muos-n64-pirry ROM: what the Mupen64Plus-pirry core (decision 109) needs on
+# the card before muxretro starts it (muos-frontend; the files come from
+# fetch-mupen64plus-pirry.sh, in /opt/muos/share/emulator/mupen64plus-pirry):
+# - MUOS/bios/Mupen64plus/mupen64plus-pirry.ini, the author's values for 467
+#   games. The core writes a stub without values when there is none and never
+#   changes it again, so the file is ours until the user edits it: a missing
+#   one, the stub and the one a past version wrote (its sha256 is kept beside
+#   it) are replaced, any other stays.
+# - MUOS/bios/ParallelN64/shaders, the pipelines each game needs, built while
+#   it loads instead of in the middle of the game. The core adds to them.
+# - the game's save: the first time, the in-game save made with the standalone
+#   Mupen64Plus (the default until then) becomes the core's save RAM. Same
+#   bytes, one file: EEPROM 0x800, 4 memory paks of 0x8000, SRAM 0x8000, flash
+#   0x20000 (muos-mupen64plus splits it the other way). Without one, the save
+#   of the mupen64plus-next core, as it is. Never over a save of this core.
+# Not carried over: save states (each emulator has its own format).
+set -u
+src=${MUOS_N64_PIRRY_SRC:-/opt/muos/share/emulator/mupen64plus-pirry}
+bios=${MUOS_N64_PIRRY_BIOS:-/run/muos/storage/bios}
+pk=${MUOS_N64_PIRRY_PICKLES:-/run/muos/storage/pickles}
+rom=${1:?rom}
+say() { echo "muos-n64-pirry: $*"; }
+sha() { sha256sum "$1" 2>/dev/null | cut -d' ' -f1; }
+
+ini=$bios/Mupen64plus/mupen64plus-pirry.ini
+new=$(sha "$src/mupen64plus-pirry.ini") old=$(sha "$ini")
+if [ -n "$new" ] && [ "$new" != "$old" ]; then
+    if [ -z "$old" ] || [ "$old" = "$(cat "$ini.seed" 2>/dev/null)" ] || ! grep -qv '^[[:space:]]*\([;#]\|$\)' "$ini"; then
+        mkdir -p "${ini%/*}" && cp "$src/mupen64plus-pirry.ini" "$ini.tmp" && mv -f "$ini.tmp" "$ini" &&
+            echo "$new" > "$ini.seed" && say "per-game values installed"
+    else
+        say "the user's own mupen64plus-pirry.ini stays"
+    fi
+fi
+
+sh=$bios/ParallelN64/shaders ver=$(cat "$src/VERSION" 2>/dev/null)
+if [ -d "$src/shaders" ] && [ "$(cat "$sh/.seed" 2>/dev/null)" != "$ver" ]; then
+    mkdir -p "$sh"
+    ok=1
+    for f in "$src/shaders"/*; do
+        [ -e "$sh/${f##*/}" ] || cp "$f" "$sh/" || ok=
+    done
+    [ -z "$ok" ] || { echo "$ver" > "$sh/.seed"; say "shader lists installed"; }
+fi
+
+name=${rom##*/}; name=${name%.*}
+sys=${rom%/*}; sys=${sys##*/}
+srm=$pk/sram/mupen64plus_pirry/$sys/$name.srm
+[ ! -e "$srm" ] && [ ! -e "$srm.bk0" ] || exit 0
+
+# piece FILE SIZE: FILE cut or filled (0xff, as an unused chip) to SIZE bytes
+piece() {
+    { [ -z "$1" ] || cat "$1"; tr '\000' '\377' < /dev/zero | head -c "$2"; } | head -c "$2"
+}
+# an empty, formatted memory pak, as the core makes it: zeros, four copies of
+# its label and two of its page table
+blank_pak() {
+    z() { head -c "$1" /dev/zero; }
+    id() { z 24; printf '\000\001\001\000\001\001\376\361'; }
+    tab() {
+        printf '\000\161'; z 8
+        i=0; while [ $i -lt 123 ]; do printf '\000\003'; i=$((i + 1)); done
+    }
+    z 32; id; z 32; id; id; z 32; id; z 32
+    tab; tab; z 32000
+}
+one() { for f in "$sa"/*."$1"; do [ -s "$f" ] && { printf '%s' "$f"; return; }; done; }
+
+sa=$pk/sram/mupen64plus_sa/$sys/$name
+eep=$(one eep) mpk=$(one mpk) sra=$(one sra) fla=$(one fla)
+if [ -n "$eep$mpk$sra$fla" ]; then
+    mkdir -p "${srm%/*}"
+    {
+        piece "$eep" 2048
+        if [ -n "$mpk" ] && [ "$(wc -c < "$mpk")" -eq 131072 ]; then
+            cat "$mpk"
+        else
+            for i in 1 2 3 4; do blank_pak; done
+        fi
+        piece "$sra" 32768
+        piece "$fla" 131072
+    } > "$srm.tmp"
+    if [ "$(wc -c < "$srm.tmp")" -eq 296960 ]; then
+        mv -f "$srm.tmp" "$srm" && say "save taken over from the standalone Mupen64Plus"
+    else
+        rm -f "$srm.tmp"; say "save of the standalone Mupen64Plus not taken over"
+    fi
+elif [ -s "$pk/sram/mupen64plus_next/$sys/$name.srm" ]; then
+    mkdir -p "${srm%/*}"
+    cp "$pk/sram/mupen64plus_next/$sys/$name.srm" "$srm.tmp" && mv -f "$srm.tmp" "$srm" &&
+        say "save taken over from mupen64plus-next"
+fi
+exit 0

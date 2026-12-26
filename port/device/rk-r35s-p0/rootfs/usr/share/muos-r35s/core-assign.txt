@@ -64,12 +64,10 @@ DOS|dosbox_pure_libretro.so|PC DOS|mu-dosbox-pure|performance
 # Decision 29 (M8g T3, the user): the standalone is the default (its own
 # menus, 60 Hz; it played better); the libretro core stays selectable.
 SCUMMVM|ext-scummvm-sa|ScummVM|ext-scummvm-sa|schedutil
-# N64: the standalone Mupen64Plus with Rice (M7c T3, the user's choice:
-# steadier than mupen64plus-next, DK64 intro 58 VI/s vs 30.6 fps). An
-# ext-NAME-* core is installed when /opt/muos/share/emulator/NAME exists;
-# the launcher column is muOS's assign tag (ext- = the coredb's external
-# section).
-N64|ext-mupen64plus-rice|Nintendo N64|ext-mupen64plus - standalone - rice|performance
+# N64: Mupen64Plus-pirry in Pickles, Vulkan (decision 109). The 4.4 kernel has
+# no Vulkan: muos-frontend starts the standalone Mupen64Plus (Rice) instead,
+# the default until then and still selectable (S91 migration n64-pirry-109).
+N64|mupen64plus_pirry_libretro.so|Nintendo N64|mu-mupen64plus-pirry|performance
 # M11: PortMaster's launch scripts (muos-portmaster; core "external" runs
 # them in muos-frontend); performance as for the heavy systems.
 Ports|external|External - Ports|external|performance

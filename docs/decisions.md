@@ -411,5 +411,14 @@ overrides an earlier one where they conflict (noted inline).
     first; flashing with other tools and `MUOS/update` stay as "without the
     app".
 
+109. (2026-12-26, the user) Mupen64Plus-pirry 1.5.1 is the N64 default on the
+    5.10 kernel, and it runs in Pickles (muxretro learned Vulkan cores) instead
+    of a RetroArch of our own. On 4.4 the same games open in the standalone
+    Mupen64Plus (Rice), which stays selectable. In-game saves made with Rice
+    are copied the first time a game opens; the folder's old default moves
+    (migration `n64-pirry-109`), per-game choices stay. The user states that
+    pirry allows their emulators to be distributed in third-party systems; what
+    that doesn't settle (the GPL's source duty) is in LICENSING.
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

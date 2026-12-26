@@ -233,6 +233,15 @@ The open problems behind each "partial" are in STATUS.
   GLES3 (`GLES3=1 FORCE_GLES3=1`) it runs: Mario Kart 64 59.9 fps,
   Donkey Kong 64 ~60 fps with ~100 missed frames in 3 min, SoC 80–83 °C
   with short throttling to 1008 MHz.
+- **Sharing Vulkan images with GL (libmali g29p1, 5.10, 2026-12-26; muxretro
+  patch 0008):** `vkGetMemoryFdKHR` returns success with fd -1, so an image
+  can't be exported. Works: allocate from `/dev/dma_heap/system-uncached`,
+  import the dma-buf in Vulkan (DRM format modifier) and in EGL (EGLImage).
+  All 13 modifiers of RGBA8888 plus linear give the right pixels; sync fds
+  are accepted. With both APIs on the GPU the page flip's small GL job waited
+  behind the core's next frame (`present_flip` 14 ms): a Vulkan queue with
+  `VK_KHR_global_priority` LOW brings it to 2.4 ms. Vulkan memory must not be
+  touched by a second device: the core owns its device, GL only samples.
 - **SDL KMSDRM async flips (M7):** with swap interval 0 SDL asks for
   `DRM_MODE_PAGE_FLIP_ASYNC`; this 4.4 kernel refuses every such flip
   (`DRM_IOCTL_MODE_PAGE_FLIP` ret -22, `drm.debug=0x06`) and nothing is

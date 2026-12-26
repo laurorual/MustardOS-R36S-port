@@ -4,6 +4,27 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
+## Mupen64Plus-pirry in Pickles, the N64 default (2026-12-26, m21z)
+
+Decision 109; numbers: emulator-survey "Mupen64Plus-pirry against Rice".
+- **Pickles runs Vulkan cores** (muxretro patch 0008): the core draws on its
+  own Vulkan device, the frame is copied into a buffer GL shows, so the pause
+  menu, level bar and colour pass are the same as for the other cores
+  (hardware-findings "Sharing Vulkan images with GL").
+- **The core is packed** with the author's per-game values and shader lists;
+  `muos-n64-pirry` puts them on the card and turns the Rice save of each game
+  into the core's (byte-identical blocks; Super Mario 64's 5 stars there).
+- **4.4 kernel:** the same games open in Rice, with their saves.
+- **T2 on m21z** (trial root, then write-p2; pictures checked): the folder
+  default moved, a game assigned to Rice stayed; save state, load, quit and
+  resume; Rice for a single game; GoldenEye 93-96 %, 34-37 new frames/s;
+  NES, SNES, GBA, MD 60/60; on 4.4 Mario 64 in Rice, NES 60/60 and
+  mupen64plus-next. With the same muxretro before the image: sleep and wake
+  in a game, fast-forward ~2x, colour filter.
+- **Not tested:** buttons and sound by a person (T3), battery, a long play, an
+  exFAT card, SRAM/flash and memory pak saves inside a game (checked as bytes
+  only).
+
 ## 3DS games in ROMS/3DS, two old cores out (2026-12-26, m21x, m21y)
 
 **Round 33 on m21w (the user): 7 items, 6 OK**; m21w is the recovery image.

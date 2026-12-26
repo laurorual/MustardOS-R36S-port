@@ -3,6 +3,21 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
+## v1.3.5 (not released)
+
+- **Nintendo 64: much faster heavy games.** Mupen64Plus-pirry 1.5.1, tuned
+  for this console by pirrypirrypirry, is the new default and runs in Pickles:
+  GoldenEye 007's first level goes from about 60 % to about 90 % of full speed,
+  with twice the pictures per second. Its picture is closer to the real
+  console too.
+- **N64 games now have the Pickles menu** (Fn): save states with pictures,
+  settings per game, cheats.
+- **Your in-game saves come along** the first time you open each game. Save
+  states don't: they belong to the emulator that made them.
+- **Prefer the previous one?** X on the game → Content Options → Content Core
+  → Mupen64Plus - Standalone - Rice. Games with an emulator you chose yourself
+  keep it, and the 4.4 kernel keeps using Rice.
+
 ## v1.3.4
 
 Faster PSP and Dreamcast, and the menu comes up about 6 seconds sooner.
