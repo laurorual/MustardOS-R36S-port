@@ -24,9 +24,14 @@ and "Faster boot" (loader and kernel: the user present), or what the user
 picks from emulator-survey "What else is worth porting".
 
 **In parallel: the installer app** (decision 105, roadmap; repository
-`/var/home/lauro/dev/MustardOS-R36S-installer`): stages 0 and 1 in progress
-(short proofs, the engine tested on files). Its card tests with the user
-come after round 33; they put a public image on test128 (no SSH), then the
+`/var/home/lauro/dev/MustardOS-R36S-installer`, local only so far). Done
+2026-12-26: the engine (12 tests, and v1.3.2.1/v1.3.3 on cards as files:
+install, update, way back, 37 models = select-model.sh), the Linux card
+access and the window, as an AppImage (opens on this PC, NVIDIA + Wayland).
+Not run yet: the Linux access on a real block device
+(`scripts/test-linux-card.sh`, asks for the user's password) and any real
+card. Next: Windows access, then Android. The card tests with the user come
+after round 33; they put a public image on test128 (no SSH), then the
 developer image goes back.
 
 **M21 leftovers**, fitted in along the way (details: milestones M21):
