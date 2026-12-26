@@ -8,12 +8,11 @@ decisions in [decisions.md](decisions.md), the plan up to v1.1.2 in
 
 ## Where we are
 
-**v1.3.3 published 2026-12-25** (GitHub's latest). It matches **MustardOS
+**v1.3.4 published 2026-12-26** (GitHub's latest). It matches **MustardOS
 2606.0 Andromeda**, the current stable release (what remains:
 [upstream-gap.md](upstream-gap.md)), on the 5.10 kernel with Vulkan (4.4
-one menu option away), with DavCast, DavStation, DavPSP (m21w: jokubasver's
-Flycast and PPSSPP for Dreamcast and PSP) and pirry's
-YabaSanshiro as the defaults for Dreamcast, PS1, PSP and Saturn. Models
+one menu option away), with jokubasver's Flycast and PPSSPP, DavStation and
+pirry's YabaSanshiro as the defaults for Dreamcast, PSP, PS1 and Saturn. Models
 and adapters: [supported-devices.md](supported-devices.md).
 
 | Order | Work | State |
@@ -209,3 +208,4 @@ it doesn't reopen the GPU driver question by itself.
 | M21 | v1.3.1, v1.3.1.1 | Fn stand-in, wired network, phone tethering, Wi-Fi power save and driver fixes |
 | P3 | v1.3.2, v1.3.2.1 | DavPSP and pirry as defaults, new emulator options; updates that lose no card space |
 | P3 | v1.3.3 | DavCast and DavStation 1.0.0 as defaults |
+| P3 | v1.3.4 | jokubasver's PPSSPP and Flycast as defaults, 3DS games from `ROMS/3DS`, menu 6 s sooner |

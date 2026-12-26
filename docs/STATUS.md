@@ -11,15 +11,15 @@ in `archive/`); hardware facts:
 ## Current phase
 
 Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
-**v1.3.3 is the latest release** (2026-12-25), **m21y the recovery image**
+**v1.3.4 is the latest release** (2026-12-26), **m21y the recovery image**
 (round 34 passed).
 
 **Done 2026-12-26 (m21x, m21y; milestones "3DS games in ROMS/3DS"):** 3DS games
 open from `ROMS/3DS`, with Pocket Native out of sight; Flycast 2022 and PPSSPP
 1.12.3 are gone (decisions 106 and 107).
 
-**Next step:** **v1.3.4 is built from m21y's rootfs and checked**; the user
-publishes it with `build/release/publish-v1.3.4.sh`.
+**v1.3.4 published 2026-12-26** (m21y's rootfs; its 8 files compared with
+GitHub's digests).
 
 **In parallel: the installer app** (decision 105, roadmap; repository
 `/var/home/lauro/dev/MustardOS-R36S-installer`, GitHub `laurorual/MustardOS-R36S-Installer`, empty until the user runs `scripts/first-publish.sh`). Done: the
@@ -89,11 +89,11 @@ card, bootloader included (procedures.md).
 | `dist/firmware/test128-m21w.img.zst` (raw `f82cb897…`, p2 `c3587077…`; `build/m3a/test128-m21w.p2.img`) | m21u + jokubasver's PPSSPP 2.0.2 and Flycast v2.7 as defaults, faster boot, a cache folder and governor fixes for ports | on test128 2026-12-26 (trial-root T2, then write-p2); round 33 passed; recovery until m21y |
 | `dist/firmware/test128-m21u.img.zst` (raw `b26c837a…`, p2 `c6111270…`; `build/m3a/test128-m21u.p2.img`) | m21t + Realtek Wi-Fi drivers that stop their command thread at shutdown (5.10), DavStation messages at half size; the rootfs of **v1.3.3** | on test128 2026-12-24 to 12-26; round 32 passed; recovery until 2026-12-26 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
-| v1.0.0-rc2 … v1.3.3 public | on GitHub (v1.3.3 = latest, 2026-12-25); local files and source zips deleted | T3 ok |
+| v1.0.0-rc2 … v1.3.4 public | on GitHub (v1.3.4 = latest, 2026-12-26); local files and source zips deleted | T3 ok |
 
 `port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21u, m21w,
 m21x, m21y; m21u goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
-v1.3.3 as templates; Portuguese notes in `docs/releases/`.
+v1.3.4 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
 
