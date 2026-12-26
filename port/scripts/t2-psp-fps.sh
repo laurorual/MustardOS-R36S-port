@@ -29,8 +29,11 @@
 #        file muos-ppsspp sources: the trial's LD_LIBRARY_PATH and
 #        VK_ICD_FILENAMES), T2_FLIPS=1 (count KMS page flips instead of GL
 #        swaps: the same measure for GLES and Vulkan)
+#        T2_PSP_MASH="y y b": muos-press keys pressed over and over in the
+#        window, so that the character acts (a fight, not a standing scene)
+#        T2_COOL=65: start below this temperature. "cut" = samples where the
+#        thermal governor held the CPU below its cap: not a result then
 set -euo pipefail
-dev=$(dirname "$0")/device.sh
 repo=$(cd "$(dirname "$0")/../.." && pwd)
 label=${1:?label}; secs=${2:-40}; shift; [ $# -gt 0 ] && shift
 logs=$repo/build/logs/m8; mkdir -p "$logs"
@@ -70,6 +73,7 @@ elif [ -n "$state" ]; then
 fi
 r " rm -f /run/muos/ppsspp-2021-emu; ${T2_PSP_EMU:+echo '$T2_PSP_EMU' > /run/muos/ppsspp-emu;} ${T2_PSP_BACKEND:+echo '$T2_PSP_BACKEND' > /run/muos/ppsspp-backend;} ${T2_PSP_ENV:+cp '$T2_PSP_ENV' /run/muos/ppsspp-env;} rm -f /run/swapstat-flips; ${T2_FLIPS:+touch /run/swapstat-flips;} echo 1 > /dev/null"
 "$(dirname "$0")/t2-swapstat.sh" arm
+[ -z "${T2_COOL:-}" ] || r "i=0; while [ \$(cat /sys/class/thermal/thermal_zone0/temp) -gt ${T2_COOL}000 ] && [ \$i -lt 60 ]; do sleep 1; i=\$((i+1)); done"
 wait_module muxlaunch 5 || { for _ in 1 2 3; do r "/usr/libexec/muos-press b"; sleep 2; done; wait_module muxlaunch 10 || fail "not at launcher"; }
 core=${T2_PSP_CORE:-ext-ppsspp-2021}; [ "$core" != ext-davpsp ] || [ -n "${native:-}" ] || core=ext-ppsspp
 r 'printf "%s\n" "t2" '"$core"' "Sony PlayStation Portable" 0 0 '"$core"' /mnt/mmc/ROMS /PSP "'"$rom"'" > /run/muos/content
@@ -80,17 +84,18 @@ r 'pidof PPSSPPSDL >/dev/null' || fail "PPSSPP did not start"
 if [ -n "${T2_PSP_BYKEY:-}" ]; then sleep 30; r '/usr/libexec/muos-press l3'; fi
 sleep 15  # boot + state load (the report skips the first 15 s of swaps)
 : > "$logs/psp-$label.samples"
+[ -z "${T2_PSP_MASH:-}" ] || r "( e=\$((\$(cut -d. -f1 /proc/uptime) + $secs + 4)); while [ \$(cut -d. -f1 /proc/uptime) -lt \$e ] && pidof PPSSPPSDL >/dev/null; do /usr/libexec/muos-press $T2_PSP_MASH; done ) > /dev/null 2>&1 < /dev/null &"
 for i in $(seq 1 $((secs / 5))); do
     sleep 5
     [ -z "${T2_PSP_GRAB:-}" ] || "$(dirname "$0")/t2-swapstat.sh" grab "$logs/psp-$label-$i.png" >/dev/null || :
     [ -z "${T2_PSP_FBGRAB:-}" ] || "$(dirname "$0")/t2-swapstat.sh" fbgrab "$logs/psp-$label-$i.png" >/dev/null 2>&1 || :
-    r 'echo "$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq) $(cat /sys/class/thermal/thermal_zone0/temp) $(cat /sys/class/devfreq/dmc/cur_freq) $(cat /sys/class/devfreq/ff400000.gpu/cur_freq)"' >> "$logs/psp-$label.samples"
+    r 'echo "$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq) $(cat /sys/class/thermal/thermal_zone0/temp) $(cat /sys/class/devfreq/dmc/cur_freq) $(cat /sys/class/devfreq/ff400000.gpu/cur_freq) $(( $(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq) < $(cat /opt/muos/config/danger/cpu_max) ))"' >> "$logs/psp-$label.samples"
 done
 rep=$("$(dirname "$0")/t2-swapstat.sh" report $(( ${T2_PSP_BYKEY:+30} + 15 )))
 r 'cp /run/swapstat.log /run/t2-psp-swap.log; kill -TERM $(pidof PPSSPPSDL) 2>/dev/null; rm -f /run/muos/ppsspp-state /run/muos/ppsspp-emu /run/muos/ppsspp-2021-emu /run/muos/ppsspp-backend /run/muos/ppsspp-env /run/swapstat-flips /run/muos/perf-capture'
 sleep 4
 wait_module muxplore 20 || :
 for _ in 1 2 3; do [ "$(module)" = muxlaunch ] && break; r '/usr/libexec/muos-press b'; sleep 2; done
-hw=$(awk '{m+=$1; if ($2>t) t=$2; d=$3; g=$4; n++} END {if (n) printf "cpu %.0f MHz, max %.1f C, ddr %d MHz, gpu %d MHz", m/n/1000, t/1000, d/1e6, g/1e6}' "$logs/psp-$label.samples")
+hw=$(awk '{m+=$1; if ($2>t) t=$2; d=$3; g=$4; c+=$5; n++} END {if (n) printf "cpu %.0f MHz, max %.1f C, ddr %d MHz, gpu %d MHz, cut %d/%d", m/n/1000, t/1000, d/1e6, g/1e6, c, n}' "$logs/psp-$label.samples")
 line="$(date -u +%FT%TZ) psp $label [$*]: $rep; $hw"
 echo "$line" | tee -a "$logs/psp-fps.log"
