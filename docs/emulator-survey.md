@@ -164,15 +164,37 @@ pirry's accounts, web). Leads:
 - GoldenEye 007 as a native AArch64 port (alpha, 2026-09): a game port, not
   an emulator; needs dArkOS's Debian Trixie libraries.
 
-**Found 2026-12-26, not tried yet: Mupen64Plus-pirry**
-(github.com/pirrypirrypirry/Mupen64Plus-pirry-release, first public
-2026-12-24, v1.5.1): a libretro core for the RK3326 from beebono's
-mupen64plus-pow2, GLideN64 on Vulkan at 640x480, a CPU timing step per game
-(~470 games), shader lists, PGO. His numbers, 1512/600 MHz: Quake II 28 to 49
-new frames/s; GoldenEye and Perfect Dark still drop. Before a bench: it needs
-a Vulkan libretro frontend (muxretro only does GLES cores), so RetroArch for
-the test and Vulkan in muxretro to ship it; 5.10 only. Before shipping: his
-repository has the binary and the GPL-2.0 text but no source.
+### Mupen64Plus-pirry against Rice (2026-12-26): faster, cannot ship yet
+
+github.com/pirrypirrypirry/Mupen64Plus-pirry-release v1.5.1: a libretro core
+from beebono's mupen64plus-pow2, GLideN64 on Vulkan at 640x480, a CPU timing
+step per game, shader lists, PGO. Run in RetroArch 1.22.2 built with Vulkan,
+against our default (standalone, Rice): same keys, order alternated, governor
+performance, 1008 MHz, on the charger (78-81 C), every picture checked. New
+frames/s and game speed:
+
+| Scene | pirry | Rice |
+|---|---|---|
+| GoldenEye, Dam, standing in the level | 25-29, 85-99 % | 16-17, 55-61 % |
+| Majora's Mask, Clock Town attract scenes | 20 (its full rate), 97-99 % | 13-18, 65-89 % |
+| Donkey Kong 64 intro | 30, 96-98 % | 24-27, 80-88 % |
+| Super Smash Bros. intro | 35-55, 87-97 % | 20-46, 54-98 % |
+| Smash "How to Play", Mario Kart 64 demo, Ocarina and Banjo intros, SM64 demo, Pokemon Stadium title | full speed | full speed |
+
+(The last row partly at 1296 MHz and with RetroArch's own clock control still
+on: equal within the spread, not a ranking.)
+
+- It costs more CPU where it is ahead (GoldenEye 125-180 % of a core, Rice
+  100 %) and heat then cuts its clock to 408 MHz for moments; still faster.
+  Not measured on battery. Memory ~340 MB against 110-620 MB.
+- Seen once in 8 starts: Rice frozen on Paper Mario's N64 logo (0 % CPU).
+- Its picture is closer to the console (Rice loses lighting in SM64).
+- RetroArch's `cpu_scaling_mode` 0 sets the `ondemand` governor and lifts our
+  clock cap: `"5"` (manual) leaves the clock alone. The author's
+  `audio_device = plug:dmix` fails under PipeWire: `default`.
+- **Before shipping:** his changes' source (GPL-2.0; the repository has only
+  the binary), and a Vulkan frontend: the RetroArch build above (15 MB) or
+  Vulkan cores in muxretro. 5.10 kernel only, so Rice stays for 4.4.
 
 ### DSperate against DraStic (2026-12-23, decision 95): an option
 

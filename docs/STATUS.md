@@ -146,6 +146,9 @@ v1.3.4 as templates; Portuguese notes in `docs/releases/`.
 1. **What to port next** (emulator-survey "What else is worth porting").
    Recommended: PS2 (ARMSX2 + malisx2) as an optional download, light games
    only; then Naomi and Atomiswave on the new Flycast.
+2. **Mupen64Plus-pirry as the N64 default on 5.10?** Measured 2026-12-26: much
+   faster in heavy games (emulator-survey). Recommended: yes, once the author
+   publishes the source; asking for it needs the user's OK.
 
 The latest answered: 107 (3DS in `ROMS/3DS`), 106 (Flycast 2022 and PPSSPP
 1.12.3 out), 105 (the installer app).
