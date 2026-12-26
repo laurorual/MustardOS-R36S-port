@@ -405,5 +405,11 @@ overrides an earlier one where they conflict (noted inline).
     `MUOS/update`. A folder the user keeps in `ROMS/Ports` still works and is
     never changed; its saves are copied the first time a game is prepared.
 
+108. (2026-12-26) The installer app is the main way to install, and the way to
+    update a console without Wi-Fi; with Wi-Fi, Check for Online Update stays
+    first. The READMEs, FAQ, install guides and release notes name the app
+    first; flashing with other tools and `MUOS/update` stay as "without the
+    app".
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

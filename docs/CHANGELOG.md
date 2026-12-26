@@ -7,6 +7,10 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
 Faster PSP and Dreamcast, and the menu comes up about 6 seconds sooner.
 
+- **A new installer app for PC and Android** (a separate download): the
+  [MustardOS R36S Installer](https://github.com/laurorual/MustardOS-R36S-Installer)
+  installs the system, updates a card without Wi-Fi and without free space
+  on it, and changes the console model.
 - **PSP: PPSSPP 2.0.2 with jokubasver's RK3326 work** is the new default: a
   heavy fight in God of War: Chains of Olympus that ran at 67-84 % of full
   speed now runs at 100 %. Your saves and save states are kept.

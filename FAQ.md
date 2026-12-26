@@ -8,12 +8,24 @@ is in [docs/known-issues.md](docs/known-issues.md).
 
 ## Install and models
 
-**The screen stays black (or looks wrong) after flashing.**
-The card starts with the R35S/R36S **Panel 0** model. Any other model or
-clone needs its own choice: open the card's boot partition on a PC and
-run `select-model` (see [Another model or a clone](docs/install.md#another-model-or-a-clone)).
-Not sure which model you have? The
+**What is the easiest way to install?**
+With the [MustardOS R36S Installer](https://github.com/laurorual/MustardOS-R36S-Installer), our app for PC and Android: put
+the card in the reader, press **Install**, choose your console and wait.
+It downloads the newest version by itself. Downloads and steps:
+[install guide](docs/install.md#install-with-the-app).
+
+**Can I do it from my phone?**
+Yes, with Android 8 or newer and a **USB card reader**, straight in
+the phone or through a USB hub. The phone's own card slot doesn't work.
+There is no app for iPhone.
+
+**The screen stays black (or looks wrong) after installing.**
+The console model on the card may be the wrong one. Put the card back in
+the reader, press **Change the console model** in the app and try another
+one; nothing has to be installed again. Not sure which model you have? The
 [R36S DTB tools](https://r36s.dpdns.org/dtbTools.html) help identify it.
+Without the app, see [Without the app](docs/install.md#without-the-app),
+step 4.
 
 **Can I open the card on Windows to copy games?**
 Yes, if you chose **exFAT** (or FAT32) at the first start. EXT4 cards
@@ -21,17 +33,28 @@ need extra software on Windows. Games go in `ROMS/<system>`, BIOS files
 in `MUOS/bios` ([Add games and BIOS files](docs/install.md#add-games-and-bios-files)).
 
 **How do I update without losing my games and saves?**
-With Wi-Fi: Applications → Task Toolkit → Check for Online Update.
-Without Wi-Fi: copy the release's `.p2.img.gz` and `.p2.img.sha256` to
-`MUOS/update` on the card, then Applications → Task Toolkit → Install
-Firmware Update. Keep the console on the charger or above 30 % battery.
+They stay in every kind of update.
+
+- **With Wi-Fi on the console:** Applications → Task Toolkit → Check for
+  Online Update. Keep the console on the charger or above 30 % battery.
+- **Without Wi-Fi:** shut the console down, put its card in your PC or
+  phone, open the [installer app](https://github.com/laurorual/MustardOS-R36S-Installer) and press **Update**.
+
+**Can I go back to the previous version?**
+Yes, if you updated with the app: put the card in the same PC or phone
+again and press **Go back**. Only the last version is kept there.
 
 **The update says there is not enough space, or "Download failed" with
 Wi-Fi working.**
 If the message says `need 2.8 GB free on the card` or `Not enough free
 space`, the card is too full, not offline. Versions up to v1.3.2 need about
 2.8 GB free on the card (2.3 GB for Install Firmware Update), later ones
-1.8 GB (1.3 GB). First get back the space earlier updates lost (next
+1.8 GB (1.3 GB).
+
+The quickest way out is the [installer app](https://github.com/laurorual/MustardOS-R36S-Installer): it needs no free
+space on the card. Put the card in your PC or phone and press **Update**.
+
+To stay with Wi-Fi, first get back the space earlier updates lost (next
 question). Still not enough? Delete or move some games (big PSX, Dreamcast
 or PSP files free space fastest), then run Check for Online Update again.
 Your games, saves and settings are not touched by a failed attempt.
@@ -42,7 +65,10 @@ taken, with no file to delete (EXT4 cards don't have the problem).
 
 - **With room to update:** just update. v1.3.2.1 and later give the lost
   space back by themselves at the first normal start.
-- **Without room to update (v1.2.0 to v1.3.2):** use the script
+- **Without room to update:** update with the
+  [installer app](https://github.com/laurorual/MustardOS-R36S-Installer), which needs no free space on the card. The
+  lost space comes back at the first normal start.
+- **Without room and without the app (v1.2.0 to v1.3.2):** use the script
   [free-update-space.sh](https://github.com/laurorual/MustardOS-R36S-port/releases/download/v1.3.2.1/free-update-space.sh):
   1. Copy it to the `MUOS/init` folder on the card.
   2. On the console, turn on **User Init Scripts**, which is in the
@@ -174,7 +200,7 @@ never to the MustardOS team (Discord, forum or GitHub): this port is not
 theirs.
 
 **What should an issue include?**
-Your console's model (the one you picked in `select-model`), the port's
+Your console's model (the one you chose when installing), the port's
 version, the kernel (5.10 or 4.4), what you did and what happened. Logs
 help a lot: Applications → Task Toolkit → Diagnostics → Run Diagnostics
 saves a ZIP on the card to attach. Or shut down from the menu, put the

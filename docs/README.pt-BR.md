@@ -16,27 +16,43 @@ English: [README.md](../README.md).
 
 ## Instalação
 
-1. Baixe o `MustardOS-R36S-port-<versão>.img.xz` mais recente em
-   [releases](https://github.com/laurorual/MustardOS-R36S-port/releases).
-2. Grave num cartão microSD (8 GB ou mais) com balenaEtcher, Rufus ou
-   Raspberry Pi Imager. O cartão é apagado.
-3. **Não é um R35S/R36S com Panel 0?** No PC, abra a partição de boot do
-   cartão e rode `select-model.bat` (Windows), `select-model.command`
-   (macOS) ou `sh select-model.sh` (Linux) e escolha o seu modelo (na
-   dúvida, as [ferramentas de DTB do R36S](https://r36s.dpdns.org/dtbTools.html)
-   ajudam a identificá-lo).
-4. Coloque o cartão no slot 1 e ligue. O primeiro início pergunta como
+Use o [**MustardOS R36S Installer**](https://github.com/laurorual/MustardOS-R36S-Installer/blob/main/README.pt-BR.md), o
+nosso app para PC e Android. Ele baixa a versão mais nova, grava o cartão
+e confere tudo.
+
+<img src="https://raw.githubusercontent.com/laurorual/MustardOS-R36S-Installer/main/docs/app.pt-BR.png" width="360" alt="O app instalador, pronto para atualizar um cartão">
+
+| Seu aparelho | Baixar |
+|---|---|
+| PC com Linux | [x86_64.AppImage](https://github.com/laurorual/MustardOS-R36S-Installer/releases/latest/download/MustardOS-R36S-Installer-x86_64.AppImage) |
+| PC com Windows 10 ou 11 (experimental) | [windows-setup.exe](https://github.com/laurorual/MustardOS-R36S-Installer/releases/latest/download/MustardOS-R36S-Installer-windows-setup.exe) |
+| Celular Android (8 ou mais novo) com um **leitor de cartão USB** | [android.apk](https://github.com/laurorual/MustardOS-R36S-Installer/releases/latest/download/MustardOS-R36S-Installer-android.apk) |
+
+1. Guarde o cartão original do console. Coloque outro microSD (8 GB ou
+   mais) no leitor e abra o app. **Tudo o que estiver nesse cartão será
+   apagado.**
+2. Aperte **Instalar** e escolha o seu console. Não sabe? Comece por
+   "R35S ou R36S original (Panel 0)".
+3. Coloque o cartão no slot 1 e ligue. O primeiro início pergunta como
    formatar o armazenamento do cartão: **exFAT** é a escolha comum (os
    jogos vão direto para as pastas `ROMS` em qualquer PC).
 
-Guia completo, opções de armazenamento e escolha de modelo:
+**A tela ficou preta?** Coloque o cartão de volta no leitor, aperte
+**Trocar o modelo do console** e tente outro. Não é preciso instalar de
+novo.
+
+No Mac, ou se você prefere o balenaEtcher, o Rufus ou o Raspberry Pi
+Imager: [instalar sem o app](install.pt-BR.md#sem-o-app). Guia completo:
 [install.pt-BR.md](install.pt-BR.md).
 
-**Atualizações** (jogos, saves, configurações e o modelo escolhido ficam): com Wi-Fi,
-Aplicativos → Ferramentas de sistema → Buscar atualização online. Sem
-Wi-Fi, copie o `.p2.img.gz` e o `.p2.img.sha256` da release para
-`MUOS/update` no cartão e use Aplicativos → Ferramentas de sistema →
-Instalar atualização do sistema.
+## Atualização
+
+Jogos, saves, configurações e o modelo escolhido ficam.
+
+- **Com Wi-Fi no console:** Aplicativos → Ferramentas de sistema → Buscar
+  atualização online.
+- **Sem Wi-Fi:** coloque o cartão no PC ou celular, abra o
+  [app instalador](https://github.com/laurorual/MustardOS-R36S-Installer/blob/main/README.pt-BR.md) e aperte **Atualizar**.
 
 Nenhum jogo ou BIOS acompanha o sistema.
 

@@ -14,16 +14,63 @@ Português (Brasil): [install.pt-BR.md](install.pt-BR.md).
   black or garbled: nothing breaks, just put your old card back.
 - A microSD card of 8 GB or more (a good brand; the card in slot 1 holds
   the system and your saves).
-- A PC with a card reader and balenaEtcher, Rufus or Raspberry Pi Imager.
+- One of these, with a microSD card reader:
+  - a PC with Linux, or Windows 10 or 11 (the Windows app is
+    experimental);
+  - an Android phone (8 or newer) and a **USB** card reader. The phone's
+    own card slot doesn't work;
+  - a Mac: [without the app](#without-the-app).
 - Optional: a USB Wi-Fi adapter (for SFTP, time sync, updates and, if it
   has it, Bluetooth); tested so far with the Realtek RTL8821CU (Wi-Fi and
   Bluetooth), RTL8822BU and RTL8812AU chips; the others are in the
   [list of adapters](supported-devices.md#wi-fi-and-bluetooth-adapters).
   A second microSD (FAT32 or exFAT) for ROMs in slot 2.
 
-Keep your original card: writing this image erases the card you use.
+Keep your original card: installing erases the card you use.
 
-## Write the card
+## Install with the app
+
+The [MustardOS R36S Installer](https://github.com/laurorual/MustardOS-R36S-Installer) downloads the newest version, writes
+the card and reads it back to check it.
+
+1. Download the app and open it:
+   - **Linux:** [x86_64.AppImage](https://github.com/laurorual/MustardOS-R36S-Installer/releases/latest/download/MustardOS-R36S-Installer-x86_64.AppImage).
+     Allow it to run first (file properties → Executable). It asks for
+     your password when it writes.
+   - **Windows (experimental):** [windows-setup.exe](https://github.com/laurorual/MustardOS-R36S-Installer/releases/latest/download/MustardOS-R36S-Installer-windows-setup.exe).
+     If "Windows protected your PC" appears: More info → Run anyway.
+   - **Android:** [android.apk](https://github.com/laurorual/MustardOS-R36S-Installer/releases/latest/download/MustardOS-R36S-Installer-android.apk).
+     Allow installing from this source.
+2. Put the card in the reader and press **Install**. **Everything on the
+   card will be erased.**
+3. Choose your console ([not sure?](#another-model-or-a-clone)) and wait
+   for "All done!".
+
+No internet on that PC or phone? "Use a file I already downloaded" takes
+the `.img.xz` file of any
+[release](https://github.com/laurorual/MustardOS-R36S-port/releases).
+
+## Another model or a clone
+
+The usual choice is "Original R35S or R36S (Panel 0)". For any other
+console, press **Another model or a clone** in the app and pick yours
+(clones end in "(clone)"). If you don't know your model, the
+[R36S DTB tools](https://r36s.dpdns.org/dtbTools.html) help identify it.
+
+**The screen stays black, or the card moves to another console?** Put the
+card back in the reader, press **Change the console model** and choose
+another one. Games, saves and settings stay.
+
+At the first start with another model the console restarts once by
+itself to apply it; on a clone that takes about a minute and the
+screen may stay black until the restart: don't press any button.
+Keep headphones unplugged at that start: the system learns how the
+headphone jack of your console reads.
+
+## Without the app
+
+For a Mac, or if you prefer another tool. If you installed with the app,
+skip to [First start](#first-start).
 
 1. From the [releases page](https://github.com/laurorual/MustardOS-R36S-port/releases)
    download `MustardOS-R36S-port-<version>.img.xz` and
@@ -36,24 +83,11 @@ Keep your original card: writing this image erases the card you use.
    (sdX = the card; check with `lsblk`).
 3. Windows may offer to "format" the card afterwards: say **no** (its
    partitions are Linux partitions).
-
-## Another model or a clone
-
-Skip this for the R35S/R36S Panel 0. Otherwise, before the first start,
-choose your model on the PC: open the card's small boot partition
-(MUOSDIAG) and run `select-model.bat` (Windows), `select-model.command`
-(macOS) or, on Linux, `sh select-model.sh` in a terminal there; type the
-number of your model (clones end in "(clone)"). If you don't know your
-model, the [R36S DTB tools](https://r36s.dpdns.org/dtbTools.html) help
-identify it. At the first start the console restarts once by
-itself to apply the model; on a clone that takes about a minute and the
-screen may stay black until the restart: don't press any button.
-Keep headphones unplugged at that start: the system learns how the
-headphone jack of your console reads.
-
-A card already in use moves to another console the same way: run the
-selector again for the new console's model; games, saves and settings
-stay.
+4. **Not an R35S/R36S with Panel 0?** Before the first start, open the
+   card's small boot partition (MUOSDIAG) on the PC and run
+   `select-model.bat` (Windows), `select-model.command` (macOS) or, on
+   Linux, `sh select-model.sh` in a terminal there; type the number of
+   your model. Run it again to change the model later.
 
 ## First start
 
@@ -118,23 +152,27 @@ PlayStation works without one; a few games may need a real BIOS
 ## Updates
 
 Only the system partition changes; games, saves and settings stay, and
-so does the model chosen with the selector (and the undervolt choice): no
-need to run the selector again. Nothing is downloaded without asking.
+so does the console model (and the undervolt choice). Nothing is
+downloaded without asking.
 
-- With Wi-Fi: Applications → Task Toolkit → "Check for Online Update"
+- **With Wi-Fi:** Applications → Task Toolkit → "Check for Online Update"
   shows a newer release and asks before downloading it and before
-  installing it.
-- Without Wi-Fi: copy `MustardOS-R36S-port-<version>.p2.img.gz` and its
-  `.p2.img.sha256` from the release into `MUOS/update` on the card (on a
-  PC with an exFAT/FAT32 card, or over SFTP), then Applications → Task
-  Toolkit → "Install Firmware Update".
-- An update shows its progress, restarts the device twice and takes
-  about 10 minutes: keep it on, on the charger or with at least 30 %
-  battery. If the new system does not reach the menu, the next start
-  returns to the previous one by itself; a new kernel is kept only after
-  it reaches the menu.
-- A full reflash (the steps above) erases saves: copy `MUOS/save` and
-  `MUOS/pickles` off the card first.
+  installing it. It shows its progress, restarts the device twice and
+  takes about 10 minutes: keep it on, on the charger or with at least
+  30 % battery. If the new system does not reach the menu, the next start
+  returns to the previous one by itself.
+- **Without Wi-Fi:** shut the console down from the menu, put its card in
+  your PC or phone, open the [installer app](https://github.com/laurorual/MustardOS-R36S-Installer) and press **Update**.
+  It needs no free space on the card. The app first saves the previous
+  version on the PC or phone; to have it back, put the card in the same
+  PC or phone again and press **Go back**.
+- **Without Wi-Fi and without the app:** copy
+  `MustardOS-R36S-port-<version>.p2.img.gz` and its `.p2.img.sha256` from
+  the release into `MUOS/update` on the card (on a PC with an exFAT/FAT32
+  card, or over SFTP), then Applications → Task Toolkit → "Install
+  Firmware Update". It goes on as an update with Wi-Fi does.
+- **Install from scratch** erases everything on the card: copy
+  `MUOS/save` and `MUOS/pickles` off it first.
 
 ## PortMaster and PICO-8
 

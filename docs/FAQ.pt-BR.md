@@ -9,13 +9,24 @@ de problemas conhecidos (em inglês) está em
 
 ## Instalação e modelos
 
-**A tela fica preta (ou estranha) depois de gravar o cartão.**
-O cartão começa com o modelo R35S/R36S **Panel 0**. Qualquer outro
-modelo ou clone precisa ser escolhido: abra a partição de boot do cartão
-no PC e rode o `select-model` (veja
-[Outro modelo ou um clone](install.pt-BR.md#outro-modelo-ou-um-clone)). Não sabe qual é o seu? As
+**Qual é o jeito mais fácil de instalar?**
+Com o [MustardOS R36S Installer](https://github.com/laurorual/MustardOS-R36S-Installer/blob/main/README.pt-BR.md), o nosso
+app para PC e Android: coloque o cartão no leitor, aperte **Instalar**,
+escolha o seu console e espere. Ele baixa a versão mais nova sozinho.
+Downloads e passos: [guia de instalação](install.pt-BR.md#instalar-com-o-app).
+
+**Dá para fazer pelo celular?**
+Sim, com Android 8 ou mais novo e um **leitor de cartão USB**, direto no
+celular ou por um hub USB. O slot do próprio celular não funciona. Não há
+app para iPhone.
+
+**A tela fica preta (ou estranha) depois de instalar.**
+O modelo do console gravado no cartão pode ser o errado. Coloque o cartão
+de volta no leitor, aperte **Trocar o modelo do console** no app e tente
+outro; não é preciso instalar de novo. Não sabe qual é o seu? As
 [R36S DTB tools](https://r36s.dpdns.org/dtbTools.html) ajudam a
-identificar.
+identificar. Sem o app, veja [Sem o app](install.pt-BR.md#sem-o-app),
+passo 4.
 
 **Dá para abrir o cartão no Windows e copiar jogos?**
 Sim, se você escolheu **exFAT** (ou FAT32) na primeira inicialização.
@@ -23,20 +34,32 @@ Cartões EXT4 precisam de programa extra no Windows. Jogos vão em
 `ROMS/<sistema>` e BIOS em `MUOS/bios` ([Jogos e BIOS](install.pt-BR.md#jogos-e-bios)).
 
 **Como atualizo sem perder jogos e saves?**
-Com Wi-Fi: Aplicativos → Ferramentas de sistema → Buscar atualização
-online. Sem Wi-Fi: copie o `.p2.img.gz` e o `.p2.img.sha256` da release
-para `MUOS/update` no cartão e rode Aplicativos → Ferramentas de sistema
-→ Instalar atualização do sistema. Deixe o console no carregador ou com
-mais de 30 % de bateria.
+Eles ficam em qualquer tipo de atualização.
+
+- **Com Wi-Fi no console:** Aplicativos → Ferramentas de sistema → Buscar
+  atualização online. Deixe o console no carregador ou com mais de 30 % de
+  bateria.
+- **Sem Wi-Fi:** desligue o console, coloque o cartão dele no PC ou
+  celular, abra o [app instalador](https://github.com/laurorual/MustardOS-R36S-Installer/blob/main/README.pt-BR.md) e aperte
+  **Atualizar**.
+
+**Dá para voltar à versão anterior?**
+Sim, se você atualizou com o app: coloque o cartão de novo no mesmo PC ou
+celular e aperte **Voltar**. Só a última versão fica guardada lá.
 
 **A atualização diz que falta espaço, ou "Falha no download" com o Wi-Fi
 funcionando.**
 Se a mensagem fala em `need 2.8 GB free on the card` ou em espaço
 insuficiente, o cartão está cheio, não sem rede. As versões até a v1.3.2
 precisam de cerca de 2,8 GB livres no cartão (2,3 GB para Instalar
-atualização do sistema); as seguintes, de 1,8 GB (1,3 GB). Primeiro
-recupere o espaço que as atualizações anteriores perderam (próxima
-pergunta). Ainda falta? Apague ou mova alguns jogos (arquivos grandes de
+atualização do sistema); as seguintes, de 1,8 GB (1,3 GB).
+
+O caminho mais rápido é o [app instalador](https://github.com/laurorual/MustardOS-R36S-Installer/blob/main/README.pt-BR.md):
+ele não precisa de espaço livre no cartão. Coloque o cartão no PC ou
+celular e aperte **Atualizar**.
+
+Para continuar pelo Wi-Fi, primeiro recupere o espaço que as atualizações
+anteriores perderam (próxima pergunta). Ainda falta? Apague ou mova alguns jogos (arquivos grandes de
 PSX, Dreamcast ou PSP liberam espaço mais rápido) e rode Buscar atualização
 online de novo. Uma tentativa que falhou não mexe em jogos, saves e
 configurações.
@@ -48,7 +71,11 @@ ocupado, sem nenhum arquivo para apagar (cartões EXT4 não têm o problema).
 - **Se há espaço para atualizar:** basta atualizar. A v1.3.2.1 e as
   seguintes devolvem sozinhas o espaço perdido na primeira inicialização
   normal.
-- **Se não há espaço para atualizar (v1.2.0 a v1.3.2):** use o script
+- **Se não há espaço para atualizar:** atualize com o
+  [app instalador](https://github.com/laurorual/MustardOS-R36S-Installer/blob/main/README.pt-BR.md), que não precisa de
+  espaço livre no cartão. O espaço perdido volta na primeira inicialização
+  normal.
+- **Sem espaço e sem o app (v1.2.0 a v1.3.2):** use o script
   [free-update-space.sh](https://github.com/laurorual/MustardOS-R36S-port/releases/download/v1.3.2.1/free-update-space.sh):
   1. Copie-o para a pasta `MUOS/init` do cartão.
   2. No console, ative o **Script de inicialização do usuário**, que fica
@@ -178,7 +205,7 @@ deste repositório, nunca à equipe do MustardOS (Discord, fórum ou
 GitHub): este port não é deles.
 
 **O que colocar numa issue?**
-O modelo do console (o que você escolheu no `select-model`), a versão do
+O modelo do console (o que você escolheu ao instalar), a versão do
 port, o kernel (5.10 ou 4.4), o que você fez e o que aconteceu. Logs
 ajudam muito: Aplicativos → Ferramentas de sistema → Diagnósticos, a
 tarefa que gera um ZIP de diagnóstico no cartão para anexar. Ou desligue

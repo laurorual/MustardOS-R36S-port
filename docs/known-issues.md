@@ -141,7 +141,8 @@ MustardOS team.
   address (Connectivity → Wi-Fi shows it).
 - Updating through Wi-Fi or the Task Toolkit replaces the system
   partition and the kernel; a new boot loader (rare) needs a full reflash.
-- **An update needs free space on the card:** about 1.8 GB for Check
+- **An update on the console needs free space on the card** (one with the
+  [installer app](https://github.com/laurorual/MustardOS-R36S-Installer) needs none): about 1.8 GB for Check
   for Online Update, 1.3 GB for Install Firmware Update. Versions up to
   v1.3.2 ask for 2.8 GB and 2.3 GB, and on exFAT and FAT32 cards each
   update lost 1 GB of the card (v1.3.2.1 gives it back at its first

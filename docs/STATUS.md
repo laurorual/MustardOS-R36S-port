@@ -21,17 +21,18 @@ open from `ROMS/3DS`, with Pocket Native out of sight; Flycast 2022 and PPSSPP
 **v1.3.4 published 2026-12-26** (m21y's rootfs; its 8 files compared with
 GitHub's digests).
 
-**In parallel: the installer app** (decision 105, roadmap; repository
+**In parallel: the installer app** (decisions 105 and 108, roadmap; repository
 `/var/home/lauro/dev/MustardOS-R36S-installer`, GitHub
-`laurorual/MustardOS-R36S-Installer`). Works on Linux and Android; no release
-yet. Tested 2026-12-26: install from scratch, update, go back and model change
+`laurorual/MustardOS-R36S-Installer`): **tag v0.1.0 pushed 2026-12-26**, its
+draft release waits for the check of the files, then the user publishes it.
+Tested: install, update, go back and model change on a loop device (Linux) and
 in an Android emulator (byte-exact), the last three on the user's phone with
-test128 (developer image back, no system file changed); Windows' card access on
-a virtual disk in GitHub Actions (its window and setup never ran on a real PC:
-experimental); the app's own update on Linux and the phone. Waiting for the
-user: `git push`, the tag `v0.1.0` (draft release; the Android key is already in
-the repository's secrets), `scripts/test-linux-card.sh .cache/images` (password). After
-the release: links in `docs/install*.md` and the READMEs.
+test128; Windows' card access on a virtual disk in GitHub Actions (its window
+and setup never ran on a real PC: experimental); the app's own update on Linux
+and the phone.
+**Docs written around the app** (READMEs, install guides, FAQ, v1.3.4 notes;
+local commits): after the app's release the user runs
+`build/release/publish-installer-docs.sh` (push + the v1.3.4 release text).
 A phone mounts p1 when the card goes in and leaves empty `Android/` and
 `LOST.DIR/` folders there (harmless; seen on test128).
 

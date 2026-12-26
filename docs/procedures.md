@@ -158,6 +158,10 @@ in `build/m19/out` (`build-kernel-510.sh`, below).
    text goes to `docs/releases/<version>.pt-BR.md`, committed before the
    tag). The agent can't push: it writes `build/release/publish-<version>.sh`
    (tag at the zips' commit) and the user runs it after their T3.
+5. The installer app (`../MustardOS-R36S-installer`) offers a release as soon
+   as it is this repository's "latest". It needs exactly one asset ending in
+   `.img.xz` with the version in its name, and the partition layout of the
+   cards in use. A release that changes the layout needs a new app first.
 
 ## Plan B: inject a component on the PC (decision 36, not used)
 
