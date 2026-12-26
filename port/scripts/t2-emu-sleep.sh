@@ -35,6 +35,7 @@ start() {
 speed() { a=$(wc -l < $L); sleep 8; tail -n +$((a + 1)) $L | grep -a "^\(dav\|davc\|yaba\)fps" | cut -d" " -f2 | tr "\n" " "; }
 quit() { t0=$(cut -d" " -f1 /proc/uptime); $P fn+start; i=0; while pidof $proc >/dev/null && [ $i -lt 120 ]; do sleep 0.1; i=$((i + 1)); done; echo "quit: $t0 -> $(cut -d" " -f1 /proc/uptime)"; pidof $proc > /dev/null && { echo "FAIL still running"; end 1; }; }
 pcm() { awk "/^hw_ptr/ {print \$3}" /proc/asound/card0/pcm0p/sub0/status; }
+rm -f /run/muos/swapstat.so # preloaded it hangs Flycast on Vulkan
 touch /run/muos/perf-capture; echo 15 > /run/muos/suspend-test-wake; : > /run/muos/wifi-wake-in-game
 start; sleep $boot; echo "speed: $(speed)"
 $P volup; sleep 0.4; kill -STOP $pid; sleep 0.05; /run/t2-fbgrab /run/muos/sl-bar.ppm >/dev/null; kill -CONT $pid; $P voldown

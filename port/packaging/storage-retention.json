@@ -37,6 +37,15 @@
         "dist/firmware/test128-m21u.manifest",
         "build/m3a/test128-m21u.p2.img"
       ]
+    },
+    "test128-m21w": {
+      "reason": "On test128 since 2026-12-26 (trial-root T2, then write-p2), T3 round 33 pending: m21u + jokubasver's PPSSPP 2.0.2 and Flycast v2.7 as the PSP and DC defaults, faster boot, a cache folder and governor fixes for ports",
+      "files": [
+        "dist/firmware/test128-m21w.img.zst",
+        "dist/firmware/test128-m21w.img.zst.sha256",
+        "dist/firmware/test128-m21w.manifest",
+        "build/m3a/test128-m21w.p2.img"
+      ]
     }
   },
   "keep": {

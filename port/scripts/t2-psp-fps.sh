@@ -11,8 +11,8 @@
 # FrameSkip = 0 presented frames = emulated frames (God of War: 30 = full
 # speed); CPU MHz and SoC temperature are sampled.
 #   t2-psp-fps.sh LABEL [SECS] [KEY=VALUE...]
-#   env: T2_PSP_CORE (default ext-ppsspp-2021, the PSP default; ext-ppsspp
-#        = v1.20.4), T2_CAP (CPU cap kHz), T2_PSP_ROM (default God of War), T2_PSP_STATE (PPSSPP_STATE file),
+#   env: T2_PSP_CORE (default ext-ppsspp, the PSP default: PPSSPP 2.0.2;
+#        ext-ppsspp-2021 = v1.12.3), T2_CAP (CPU cap kHz), T2_PSP_ROM (default God of War), T2_PSP_STATE (PPSSPP_STATE file),
 #        T2_PSP_EMU (the PPSSPPSDL directory, default the image's),
 #        T2_PSP_BYKEY=1: v1.12.3 dies (SIGBUS) loading a state from the
 #        command line: the state goes to slot 0 for the run (the user's
@@ -39,10 +39,12 @@ label=${1:?label}; secs=${2:-40}; shift; [ $# -gt 0 ] && shift
 logs=$repo/build/logs/m8; mkdir -p "$logs"
 rom=${T2_PSP_ROM:-God of War - Chains of Olympus (USA).iso}
 state=${T2_PSP_STATE:-/userdata/MUOS/port/ppsspp/PSP/PPSSPP_STATE/UCUS98653_1.00_0.ppst}
+# shellcheck disable=SC2034 # t2-game.lib.sh uses it
+dev=$(dirname "$0")/device.sh
 # shellcheck source=port/scripts/t2-game.lib.sh
 . "$(dirname "$0")/t2-game.lib.sh"
 ini=/userdata/MUOS/port/ppsspp/PSP/SYSTEM/ppsspp.ini
-case ${T2_PSP_CORE:-ext-ppsspp-2021} in
+case ${T2_PSP_CORE:-ext-ppsspp} in
 ext-ppsspp) ;;
 ext-davpsp) ini=/userdata/MUOS/port/davpsp/PSP/SYSTEM/davpsp.ini
     native=; r 'test -d /opt/muos/share/emulator/davpsp' && native=1
@@ -62,7 +64,7 @@ trap 'r "${trap_slot:-} cp -a /run/t2-ppsspp.ini.user $ini 2>/dev/null; rm -f /r
 for kv in "$@"; do printf 's|^%s = .*|%s = %s|\n' "${kv%%=*}" "${kv%%=*}" "${kv#*=}"; done |
     r "cat > /run/t2-ppsspp.sed; cp -a $ini /run/t2-ppsspp.ini.user; sed -i -f /run/t2-ppsspp.sed $ini"
 stick=/userdata/MUOS/port/ppsspp sdir=PPSSPP_STATE
-case ${T2_PSP_CORE:-ext-ppsspp-2021} in ext-ppsspp) ;; ext-davpsp) stick=/userdata/MUOS/port/davpsp sdir=DAVPSP_STATE ;;
+case ${T2_PSP_CORE:-ext-ppsspp} in ext-ppsspp) ;; ext-davpsp) stick=/userdata/MUOS/port/davpsp sdir=DAVPSP_STATE ;;
 *) stick=/userdata/MUOS/port/ppsspp-2021/ppsspp ;; esac
 slot=$stick/PSP/$sdir/UCUS98653_1.00_0.ppst
 if [ -n "${T2_PSP_BYKEY:-}" ]; then
@@ -75,7 +77,7 @@ r " rm -f /run/muos/ppsspp-2021-emu; ${T2_PSP_EMU:+echo '$T2_PSP_EMU' > /run/muo
 "$(dirname "$0")/t2-swapstat.sh" arm
 [ -z "${T2_COOL:-}" ] || r "i=0; while [ \$(cat /sys/class/thermal/thermal_zone0/temp) -gt ${T2_COOL}000 ] && [ \$i -lt 60 ]; do sleep 1; i=\$((i+1)); done"
 wait_module muxlaunch 5 || { for _ in 1 2 3; do r "/usr/libexec/muos-press b"; sleep 2; done; wait_module muxlaunch 10 || fail "not at launcher"; }
-core=${T2_PSP_CORE:-ext-ppsspp-2021}; [ "$core" != ext-davpsp ] || [ -n "${native:-}" ] || core=ext-ppsspp
+core=${T2_PSP_CORE:-ext-ppsspp}; [ "$core" != ext-davpsp ] || [ -n "${native:-}" ] || core=ext-ppsspp
 r 'printf "%s\n" "t2" '"$core"' "Sony PlayStation Portable" 0 0 '"$core"' /mnt/mmc/ROMS /PSP "'"$rom"'" > /run/muos/content
    echo performance > /run/muos/governor; echo explore > /run/muos/action
    '"$(pids_of muxfrontend)"' | while read -r q; do kill -TERM "$q"; done'
