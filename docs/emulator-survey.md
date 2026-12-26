@@ -14,8 +14,8 @@ by the agent (Reddit refuses its tools): the user pastes or links threads.
 
 | System | Default | Options | Bench |
 |---|---|---|---|
-| PSP | PPSSPP 2.0.2 (jokubasver) | DavPSP, PPSSPP 1.12.3, the libretro core | "jokubasver's PPSSPP and Flycast" |
-| Dreamcast | Flycast v2.7 (jokubasver) | DavCast, Flycast 2022 (libretro) | "jokubasver's PPSSPP and Flycast" |
+| PSP | PPSSPP 2.0.2 (jokubasver) | DavPSP, the libretro core | "jokubasver's PPSSPP and Flycast" |
+| Dreamcast | Flycast v2.7 (jokubasver) | DavCast | "jokubasver's PPSSPP and Flycast" |
 | PS1 | DavStation | pcsx_rearmed, swanstation | "DavOS's emulators" |
 | Saturn | YabaSanshiro-pirry | dArkOSen's YabaSanshiro | below |
 | NDS | DraStic (advanced) | DSperate | "DSperate against DraStic" |

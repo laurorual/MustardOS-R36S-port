@@ -93,9 +93,9 @@ the bundle), patches in `port/patches/cores`.
 | mame2003_plus | libretro/mame2003-plus-libretro `dce2e9a2` | MAME licence (NC) | open |
 | mupen64plus_next | libretro/mupen64plus-libretro-nx `15bada85` | GPL-2.0 | open |
 | dosbox_pure | libretro/dosbox-pure `e39497e7` | GPL-2.0 | open |
-| flycast (parallel_dc), flycast2022 | libretro/flycast `328a768a`, libretro/parallel-dc `4c293f30` | GPL-2.0 | open |
+| flycast (parallel_dc) | libretro/flycast `328a768a`, libretro/parallel-dc `4c293f30` | GPL-2.0 | open |
 | flycast2 (v2.7) | flyinghead/flycast `5aa091fd` | GPL-2.0 | open |
-| ppsspp, ppsspp2021 | hrydgard/ppsspp `fa50bb19` (v1.20.4), `ce0a45cf` (v1.12.3) | GPL-2.0+ (bundled FFmpeg LGPL) | open |
+| ppsspp | hrydgard/ppsspp `fa50bb19` (v1.20.4) | GPL-2.0+ (bundled FFmpeg LGPL) | open |
 | melonds | libretro/melonds `4081e835` | GPL-3.0 | open |
 | yabasanshiro | libretro/yabause `09ed8e5b` | GPL-2.0 | open |
 | gambatte | libretro/gambatte-libretro `77f2567d` | GPL-2.0 | open (moved to `build-cores.sh` 2026-11-25) |
@@ -110,7 +110,7 @@ the bundle), patches in `port/patches/cores`.
 |---|---|---|---|
 | Mupen64Plus core, ui-console, audio-sdl, input-sdl, rsp-hle, video-rice; GLideN64 | pins in `build-mupen64plus-sa.sh` | GPL-2.0 | open |
 | PPSSPP standalone v2.0.2 (jokubasver's build, decision 103) | hrydgard/ppsspp `facf1f40` + `ppsspp.patch`, `ppsspp-ffmpeg-neon.patch` and the PGO profile of lcdyk0517/3326_cores_builds `17ad2102`, applied unmodified (that repository has no licence file; its patches are derivatives of GPL code, so GPL applies to them) | GPL-2.0+ (bundled FFmpeg LGPL) | open |
-| PPSSPP standalone v1.12.3 | the ppsspp2021 tarball + `port/patches/ppsspp-2021` (dArkOS's patches) | GPL-2.0+ | open |
+| Pocket Native 0.7.5 (3DS, decision 107) | **not distributed**: `muos-3ds` downloads whovian64/pocket-native's handheld release (sha256 `14a610d7…`) to the user's card when the first 3DS game is opened (or takes the user's own zip from `MUOS/update`), unmodified | MIT; its bundled Mesa, LLVM and other parts carry their own licences in its `engine/THIRD_PARTY_LICENSES.txt` | no distribution duty (the user's download) |
 | DavPSP v1.0.0 (djparentx's PPSSPP 1.20.4 fork, P3) | djparentx/DavPSP `e6e36db7` (tag v1.0.0), built from the ppsspp tarball + its v1.20.4..v1.0.0 diff (`build-ppsspp-sa.sh build dav`); bundles SoundTouch | GPL-2.0+; SoundTouch LGPL-2.1 (`SOUNDTOUCH-COPYING.TXT` beside the binary) | open |
 | Flycast standalone v2.7 (jokubasver's build, decision 103) | flycast2 tarball + the `flycast-v2.7*` patches and PGO profile of lcdyk0517/3326_cores_builds `17ad2102` (as PPSSPP above) + `port/patches/flycast-jk`; static SoundTouch `b281fda4` (LGPL-2.1; relinkable from the source bundle) | GPL-2.0 | open |
 | YabaSanshiro standalone | christianhaitian/yabasanshiro-standalone `c7618d2e` + dArkOS patches + `port/patches/yabasanshiro-sa`; Boost 1.83.0 static | GPL-2.0; Boost BSL-1.0 | open |

@@ -649,6 +649,23 @@ skipped, SSH still comes up.
 **Seed:** stock seedrng only; images ship without `seed.*`; the dropbear
 host key is the only persistent identity (M1 decision, see archive/milestones-m1-m7.md).
 
+## 3DS games (Pocket Native, decision 107)
+
+`ROMS/3DS` has the core `ext-pocketnative`. `muos-frontend` asks
+`muos-3ds status ROM`: `ready` plays it (`run`, as a port: `run_port`);
+`install` or `build` opens the task screen with `muos-3ds-task.sh` (task
+autorun, coming back to Explore), which then hands the game to the menu's loop.
+- p3 `MUOS/port/3ds`: `engine/` (the pinned release, unmodified), `games/ID/`
+  (built), `roms/ID.3ds` (a link to the user's file, or a bind mount while it
+  plays where there are no links; a real copy only for a game that had to be
+  decrypted), `saves/ID/` (saves, settings and `log.txt`), `config/`,
+  `build.log`. Never call this folder `pocket-native` (roadmap).
+- New release: change `ver` and `sha` in `muos-3ds`; users get theirs from a
+  zip in `MUOS/update`. A game is built again when `engine/VERSION` changes.
+- T2: don't take a framebuffer grab while the game starts. Seen once: the
+  game could not open the GPU and drew in software (`log.txt`), probably
+  because the grab held DRM at that moment.
+
 ## Safety mechanisms kept
 
 | Mechanism | Why it stays |

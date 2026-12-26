@@ -18,7 +18,7 @@ and adapters: [supported-devices.md](supported-devices.md).
 
 | Order | Work | State |
 |---|---|---|
-| 1 | Pocket Native compatibility (P3) | runs; a few checks left |
+| 1 | 3DS through Pocket Native (P3) | plays from `ROMS/3DS`; a few checks left |
 | 2 | Faster boot (Other tracks) | userspace: menu 6 s sooner in m21w; loader and kernel to do |
 | – | M21 leftovers (P2) | STATUS "Current phase"; fitted in along the way |
 | – | 2612 Supernova | interrupts the plan when it is released |
@@ -69,16 +69,21 @@ Atomiswave on the new Flycast.
 jokubasver's PPSSPP 2.0.2 and Flycast v2.7 are the PSP and Dreamcast
 defaults since m21w (decision 103).
 
-### 1. Pocket Native compatibility
+### 1. 3DS through Pocket Native
 
 (User request 2026-12-23, decision 97;
 https://github.com/whovian64/pocket-native, MIT, Rust): Nintendo 3DS games
-recompiled to ARM64 ahead of time on the user's PC, not an emulator we would
-build. The image ships neither games nor built titles.
+recompiled to ARM64, not an emulator we would build. The image ships neither
+Pocket Native, nor games, nor built titles.
 
-T2 2026-12-26, v0.7.5, Super Mario 3D Land (the R35S, 5.10): its folder in
-`ROMS/Ports/Pocket Native` starts from Explore → Ports unchanged. The first
-start builds 1025 shaders (~3 min). World 1-1, running and jumping: 100 % of
+Since decision 107 the games go in `ROMS/3DS` and everything else is out of
+sight (`muos-3ds`; procedures "3DS games"). T2 2026-12-26 from the menu, Super
+Mario 3D Land: about 45 s from A on the game to its title screen the first time
+(35 MB download, build and copy included), then ~2 s to the start; no second
+copy of the game file.
+
+T2 2026-12-26, v0.7.5, Super Mario 3D Land (the R35S, 5.10), with its folder
+in `ROMS/Ports/Pocket Native`: the first start builds 1025 shaders (~3 min). World 1-1, running and jumping: 100 % of
 full speed, 23-24 pictures/s, also with the CPU cut to ~1036 MHz by heat;
 OpenGL ES driver; ~254 MB of memory. Its Fn menu, our volume bar and Fn+Start
 work (quit in ~0.5 s, back to the menu).
@@ -89,10 +94,14 @@ work (quit in ~0.5 s, back to the menu).
   game: OK, with sound.
 - Theirs, to report (text ready for the user in the local issues file): A
   and B are swapped, because `muos_button()` takes key 304 as A on every
-  "muOS-Keys" pad; ours sends 305 for A. Until then: its menu → Settings →
-  Controls.
-- Still to check: the sound by ear, its Vulkan driver, the
-  no-Fn models (L3 + R2, L3 + Start), an exFAT card.
+  "muOS-Keys" pad; ours sends 305 for A. `muos-3ds` sets its `[mapping]` so
+  that games are right; its own menu still confirms with the physical B.
+- Theirs: a folder called `pocket-native` is taken for its layout before
+  0.7.0, and the games built in it are deleted at the start; ours is called
+  `3ds`.
+- Still to check: a game that needs `aes_keys.txt`, a `.cia`, a game with an
+  update, a game on card 2, its Vulkan driver, the no-Fn models (L3 + R2,
+  L3 + Start). A card without links (exFAT, FAT32) passed on a FAT32 image.
 
 ## Other tracks (unscheduled)
 

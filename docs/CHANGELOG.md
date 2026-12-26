@@ -18,11 +18,16 @@ Faster PSP and Dreamcast, and the menu comes up about 6 seconds sooner.
   game → Content Options → Content Core. Games with an emulator you chose
   yourself keep it.
 - **Faster start:** the menu appears about 6 seconds sooner after power-on.
-- **3DS games through Pocket Native** (https://github.com/whovian64/pocket-native):
-  tested with Super Mario 3D Land from Explore → Ports, at full speed. The
-  graphics it prepares at the first start (2 to 3 minutes) are now kept on the
-  card; before, every restart of the console did it again. See the
-  [FAQ](../FAQ.md) for how the buttons are set.
+- **3DS games** through Pocket Native (https://github.com/whovian64/pocket-native):
+  put your games in `ROMS/3DS` and open them like any other. The first one
+  downloads Pocket Native (about 35 MB) and prepares the game in under a
+  minute. Tested with Super Mario 3D Land, at full speed. Already had it in
+  `ROMS/Ports`? That folder keeps working, and its saves are copied over. See
+  the [FAQ](../FAQ.md).
+- **Two old options are gone:** Flycast 2022 (Dreamcast) and PPSSPP 2021 (PSP).
+  Games set to them now open in the default emulator.
+- **Ports in a folder of their own** inside `ROMS/Ports` open again without
+  choosing a core.
 - **After closing a port with Fn+Start**, the GPU and the memory stayed at
   their highest clock until the next game and used more battery. Fixed.
 

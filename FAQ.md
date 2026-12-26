@@ -151,12 +151,19 @@ while playing heats the chip and slows it down); some heavy games stay
 slow. Details in [known-issues](docs/known-issues.md#systems).
 
 **Can it run Nintendo 3DS games?**
-Not with an emulator, but [Pocket Native](https://github.com/whovian64/pocket-native)
-(a separate project) turns a 3DS game you dumped yourself into a native one
-on your PC. Copy its `Pocket Native` folder to `ROMS/Ports` on the card and
-start the game from Explore → Ports. Tested with Super Mario 3D Land, at full
-speed. The first start prepares the graphics for about 3 minutes. A and B may
-come swapped: tap Fn → Settings → Controls to change them. Fn+Start quits.
+Some of them, through [Pocket Native](https://github.com/whovian64/pocket-native)
+(a separate project, not an emulator). Put games you dumped yourself (`.3ds`,
+`.cci` or `.cia`) in `ROMS/3DS` and open one from Explore → 3DS. The first
+time, the console downloads Pocket Native (about 35 MB, needs Wi-Fi) and
+prepares the game, in about a minute; after that the game opens directly. In
+its first minutes it also prepares graphics, so it can stutter. Tested with
+Super Mario 3D Land, at full speed. Tap Fn for its menu (there, B confirms);
+Fn+Start quits.
+
+- No Wi-Fi? Copy `pocket-native-handheld-…-aarch64.zip` from its
+  [releases](https://github.com/whovian64/pocket-native/releases) to
+  `MUOS/update`. A newer version is installed the same way.
+- Encrypted game? It may need your console's `aes_keys.txt` in `MUOS/bios/3ds`.
 
 ## Reporting a problem
 

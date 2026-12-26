@@ -18,8 +18,7 @@ M14–M20 (v1.1.3), is in
   Connect on Wake off (the port's sleep unbinds the Wi-Fi dongle and
   always reconnects; changing it needs the sleep path reworked); Hebrew
   and Maltese (upstream lists them without a translation).
-- **Pinned on purpose** (older than upstream's builds): flycast2022, the
-  PPSSPP core and the PPSSPP 2021 standalone (with the port's patches),
+- **Pinned on purpose** (older than upstream's builds): the PPSSPP core,
   yabasanshiro, puae2021, Flycast 2.7. All are options since v1.3.3: the
   defaults for DC, PSP, PS1 and Saturn are not upstream's (roadmap P3).
 

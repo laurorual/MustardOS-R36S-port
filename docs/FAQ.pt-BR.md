@@ -155,13 +155,20 @@ esquenta o chip e o deixa mais lento); alguns jogos pesados continuam
 lentos. Detalhes em [known-issues](known-issues.md#systems).
 
 **Roda jogos de Nintendo 3DS?**
-Com emulador, não. Mas o [Pocket Native](https://github.com/whovian64/pocket-native)
-(outro projeto) transforma no PC um jogo de 3DS que você mesmo extraiu em um
-jogo nativo. Copie a pasta `Pocket Native` dele para `ROMS/Ports` no cartão e
-abra o jogo em Explore → Ports. Testado com Super Mario 3D Land, em
-velocidade cheia. A primeira abertura prepara os gráficos por uns 3 minutos.
-A e B podem vir trocados: toque em Fn → Settings → Controls para mudar.
-Fn+Start fecha o jogo.
+Alguns, com o [Pocket Native](https://github.com/whovian64/pocket-native)
+(outro projeto, que não é um emulador). Ponha os jogos que você mesmo extraiu
+(`.3ds`, `.cci` ou `.cia`) em `ROMS/3DS` e abra um deles em Explore → 3DS. Na
+primeira vez, o console baixa o Pocket Native (cerca de 35 MB, precisa de
+Wi-Fi) e prepara o jogo, em cerca de um minuto; depois o jogo abre direto. Nos
+primeiros minutos ele também prepara os gráficos e pode engasgar. Testado com
+Super Mario 3D Land, em velocidade cheia. Toque em Fn para abrir o menu dele
+(lá, o B confirma); Fn+Start fecha o jogo.
+
+- Sem Wi-Fi? Copie o `pocket-native-handheld-…-aarch64.zip` dos
+  [releases](https://github.com/whovian64/pocket-native/releases) dele para
+  `MUOS/update`. Uma versão mais nova se instala do mesmo jeito.
+- Jogo criptografado? Ele pode precisar do `aes_keys.txt` do seu console em
+  `MUOS/bios/3ds`.
 
 ## Relatar um problema
 

@@ -393,5 +393,17 @@ overrides an earlier one where they conflict (noted inline).
     installed one. Windows is experimental (no Windows PC here); macOS later.
     On Linux it is distributed as an AppImage first (user, same day).
 
+106. (2026-12-26, the user, round 33) Flycast 2022 (Dreamcast) and PPSSPP
+    1.12.3 "2021" (PSP) leave the image. Games and folders assigned to them
+    move to Flycast v2.7 and PPSSPP 2.0.2 (migration `removed-cores-106`);
+    the save states of 1.12.3 are still copied over.
+
+107. (2026-12-26, the user's idea) 3DS games go in `ROMS/3DS`, and Pocket
+    Native's own files stay out of sight in p3 `MUOS/port/3ds`; `ROMS/Ports`
+    is for PortMaster's ports. The port doesn't ship Pocket Native: the first
+    3DS game opened downloads the pinned release (0.7.5) or takes its zip from
+    `MUOS/update`. A folder the user keeps in `ROMS/Ports` still works and is
+    never changed; its saves are copied the first time a game is prepared.
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.
