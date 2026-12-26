@@ -143,3 +143,15 @@ Restart	Рестартиране
 The kernel could not be switched	Ядрото не можа да бъде сменено
 Restarting on the other kernel	Рестартиране с другото ядро
 Not enough free space on the card. Free up at least:	Няма достатъчно свободно място на картата. Освободете поне:
+Preparing the 3DS game	Подготовка на играта за 3DS
+Downloading Pocket Native (about 35 MB)	Изтегляне на Pocket Native (около 35 MB)
+Only the first time. Needs Wi-Fi	Само първия път. Нужен е Wi-Fi
+Pocket Native could not be installed	Pocket Native не можа да се инсталира
+Unpacking the game	Разархивиране на играта
+Rebuilding the game for this console	Адаптиране на играта за тази конзола
+Copying the game	Копиране на играта
+Listing its graphics	Изброяване на графиката на играта
+The game could not be prepared	Играта не можа да се подготви
+Ready: the game opens now	Готово: играта се отваря
+Encrypted: needs MUOS/bios/3ds/aes_keys.txt	Шифрована: липсва MUOS/bios/3ds/aes_keys.txt
+Not a valid 3DS game file	Невалиден файл на игра за 3DS

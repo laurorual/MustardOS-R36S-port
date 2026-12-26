@@ -143,3 +143,15 @@ Restart	Herstarten
 The kernel could not be switched	De kernel kon niet worden gewisseld
 Restarting on the other kernel	Herstarten met de andere kernel
 Not enough free space on the card. Free up at least:	Niet genoeg vrije ruimte op de kaart. Maak minstens vrij:
+Preparing the 3DS game	3DS-spel voorbereiden
+Downloading Pocket Native (about 35 MB)	Pocket Native downloaden (ongeveer 35 MB)
+Only the first time. Needs Wi-Fi	Alleen de eerste keer. Wifi nodig
+Pocket Native could not be installed	Pocket Native kon niet worden geïnstalleerd
+Unpacking the game	Spel uitpakken
+Rebuilding the game for this console	Spel aanpassen voor deze console
+Copying the game	Spel kopiëren
+Listing its graphics	Graphics van het spel verzamelen
+The game could not be prepared	Het spel kon niet worden voorbereid
+Ready: the game opens now	Klaar: het spel wordt nu geopend
+Encrypted: needs MUOS/bios/3ds/aes_keys.txt	Versleuteld: MUOS/bios/3ds/aes_keys.txt ontbreekt
+Not a valid 3DS game file	Geen geldig 3DS-spelbestand

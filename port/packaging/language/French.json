@@ -146,6 +146,18 @@
     "The kernel could not be switched": "Impossible de changer de noyau",
     "Restarting on the other kernel": "Redémarrage sur l'autre noyau",
     "Not enough free space on the card. Free up at least:": "Pas assez d'espace libre sur la carte. Libérez au moins :",
-    "Restore DavStation Configuration": "Restaurer la configuration de DavStation"
+    "Restore DavStation Configuration": "Restaurer la configuration de DavStation",
+    "Preparing the 3DS game": "Préparation du jeu 3DS",
+    "Downloading Pocket Native (about 35 MB)": "Téléchargement de Pocket Native (environ 35 Mo)",
+    "Only the first time. Needs Wi-Fi": "Seulement la première fois. Wi-Fi nécessaire",
+    "Pocket Native could not be installed": "Pocket Native n'a pas pu être installé",
+    "Unpacking the game": "Décompression du jeu",
+    "Rebuilding the game for this console": "Adaptation du jeu à cette console",
+    "Copying the game": "Copie du jeu",
+    "Listing its graphics": "Liste des graphismes du jeu",
+    "The game could not be prepared": "Le jeu n'a pas pu être préparé",
+    "Ready: the game opens now": "Prêt : le jeu s'ouvre",
+    "Encrypted: needs MUOS/bios/3ds/aes_keys.txt": "Chiffré : il manque MUOS/bios/3ds/aes_keys.txt",
+    "Not a valid 3DS game file": "Ce n'est pas un jeu 3DS valide"
   }
 }

@@ -2017,7 +2017,19 @@
     "The kernel could not be switched": "カーネルを切り替えられませんでした",
     "Restarting on the other kernel": "もう一方のカーネルで再起動中",
     "Not enough free space on the card. Free up at least:": "カードの空き容量が足りません。少なくとも次の容量を空けてください：",
-    "Restore DavStation Configuration": "DavStation の設定を復元"
+    "Restore DavStation Configuration": "DavStation の設定を復元",
+    "Preparing the 3DS game": "3DSゲームを準備中",
+    "Downloading Pocket Native (about 35 MB)": "Pocket Nativeをダウンロード中（約35 MB）",
+    "Only the first time. Needs Wi-Fi": "初回のみ。Wi-Fiが必要です",
+    "Pocket Native could not be installed": "Pocket Nativeをインストールできませんでした",
+    "Unpacking the game": "ゲームを展開中",
+    "Rebuilding the game for this console": "この本体向けにゲームを変換中",
+    "Copying the game": "ゲームをコピー中",
+    "Listing its graphics": "ゲームのグラフィックを一覧化中",
+    "The game could not be prepared": "ゲームを準備できませんでした",
+    "Ready: the game opens now": "準備完了：ゲームを開きます",
+    "Encrypted: needs MUOS/bios/3ds/aes_keys.txt": "暗号化済み：MUOS/bios/3ds/aes_keys.txtが必要",
+    "Not a valid 3DS game file": "有効な3DSゲームファイルではありません"
   },
   "muxterm": {
     "Black": "黒",

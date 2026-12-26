@@ -146,6 +146,18 @@
     "The kernel could not be switched": "Níorbh fhéidir an eithne a athrú",
     "Restarting on the other kernel": "Ag atosú ar an eithne eile",
     "Not enough free space on the card. Free up at least:": "Níl go leor spáis saor ar an gcárta. Saor ar a laghad:",
-    "Restore DavStation Configuration": "Athchóirigh cumraíocht DavStation"
+    "Restore DavStation Configuration": "Athchóirigh cumraíocht DavStation",
+    "Preparing the 3DS game": "An cluiche 3DS á ullmhú",
+    "Downloading Pocket Native (about 35 MB)": "Pocket Native á íoslódáil (thart ar 35 MB)",
+    "Only the first time. Needs Wi-Fi": "An chéad uair amháin. Wi-Fi de dhíth",
+    "Pocket Native could not be installed": "Níorbh fhéidir Pocket Native a shuiteáil",
+    "Unpacking the game": "An cluiche á dhíphacáil",
+    "Rebuilding the game for this console": "An cluiche á chur in oiriúint don chonsól seo",
+    "Copying the game": "An cluiche á chóipeáil",
+    "Listing its graphics": "Grafaicí an chluiche á liostú",
+    "The game could not be prepared": "Níorbh fhéidir an cluiche a ullmhú",
+    "Ready: the game opens now": "Réidh: tá an cluiche ag oscailt anois",
+    "Encrypted: needs MUOS/bios/3ds/aes_keys.txt": "Criptithe: MUOS/bios/3ds/aes_keys.txt de dhíth",
+    "Not a valid 3DS game file": "Ní comhad cluiche 3DS bailí é"
   }
 }

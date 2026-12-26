@@ -146,6 +146,18 @@
     "The kernel could not be switched": "Језгро није могуће променити",
     "Restarting on the other kernel": "Поновно покретање са другим језгром",
     "Not enough free space on the card. Free up at least:": "Нема довољно слободног простора на картици. Ослободите најмање:",
-    "Restore DavStation Configuration": "Врати конфигурацију DavStation-а"
+    "Restore DavStation Configuration": "Врати конфигурацију DavStation-а",
+    "Preparing the 3DS game": "Припрема 3DS игре",
+    "Downloading Pocket Native (about 35 MB)": "Преузимање Pocket Native (око 35 MB)",
+    "Only the first time. Needs Wi-Fi": "Само први пут. Потребан је Wi-Fi",
+    "Pocket Native could not be installed": "Pocket Native није могао да се инсталира",
+    "Unpacking the game": "Распакивање игре",
+    "Rebuilding the game for this console": "Прилагођавање игре овој конзоли",
+    "Copying the game": "Копирање игре",
+    "Listing its graphics": "Пописивање графике игре",
+    "The game could not be prepared": "Игра није могла да се припреми",
+    "Ready: the game opens now": "Спремно: игра се сада отвара",
+    "Encrypted: needs MUOS/bios/3ds/aes_keys.txt": "Шифровано: недостаје MUOS/bios/3ds/aes_keys.txt",
+    "Not a valid 3DS game file": "Није исправна датотека 3DS игре"
   }
 }

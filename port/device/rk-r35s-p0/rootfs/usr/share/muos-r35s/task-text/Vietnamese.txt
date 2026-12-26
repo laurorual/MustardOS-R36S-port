@@ -143,3 +143,15 @@ Restart	Khởi động lại
 The kernel could not be switched	Không thể đổi kernel
 Restarting on the other kernel	Đang khởi động lại với kernel kia
 Not enough free space on the card. Free up at least:	Thẻ nhớ không đủ dung lượng trống. Hãy giải phóng ít nhất:
+Preparing the 3DS game	Đang chuẩn bị trò chơi 3DS
+Downloading Pocket Native (about 35 MB)	Đang tải Pocket Native (khoảng 35 MB)
+Only the first time. Needs Wi-Fi	Chỉ lần đầu. Cần Wi-Fi
+Pocket Native could not be installed	Không thể cài đặt Pocket Native
+Unpacking the game	Đang giải nén trò chơi
+Rebuilding the game for this console	Đang chuyển đổi trò chơi cho máy này
+Copying the game	Đang sao chép trò chơi
+Listing its graphics	Đang liệt kê đồ họa của trò chơi
+The game could not be prepared	Không thể chuẩn bị trò chơi
+Ready: the game opens now	Sẵn sàng: trò chơi sẽ mở ngay
+Encrypted: needs MUOS/bios/3ds/aes_keys.txt	Bị mã hóa: cần MUOS/bios/3ds/aes_keys.txt
+Not a valid 3DS game file	Không phải tệp trò chơi 3DS hợp lệ

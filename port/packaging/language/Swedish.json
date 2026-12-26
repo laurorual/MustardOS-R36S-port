@@ -146,6 +146,18 @@
     "The kernel could not be switched": "Kärnan kunde inte bytas",
     "Restarting on the other kernel": "Startar om med den andra kärnan",
     "Not enough free space on the card. Free up at least:": "Inte tillräckligt med ledigt utrymme på kortet. Frigör minst:",
-    "Restore DavStation Configuration": "Återställ DavStation-konfiguration"
+    "Restore DavStation Configuration": "Återställ DavStation-konfiguration",
+    "Preparing the 3DS game": "Förbereder 3DS-spelet",
+    "Downloading Pocket Native (about 35 MB)": "Hämtar Pocket Native (cirka 35 MB)",
+    "Only the first time. Needs Wi-Fi": "Bara första gången. Kräver wifi",
+    "Pocket Native could not be installed": "Pocket Native kunde inte installeras",
+    "Unpacking the game": "Packar upp spelet",
+    "Rebuilding the game for this console": "Anpassar spelet till den här konsolen",
+    "Copying the game": "Kopierar spelet",
+    "Listing its graphics": "Listar spelets grafik",
+    "The game could not be prepared": "Spelet kunde inte förberedas",
+    "Ready: the game opens now": "Klart: spelet öppnas nu",
+    "Encrypted: needs MUOS/bios/3ds/aes_keys.txt": "Krypterat: saknar MUOS/bios/3ds/aes_keys.txt",
+    "Not a valid 3DS game file": "Inte en giltig 3DS-spelfil"
   }
 }

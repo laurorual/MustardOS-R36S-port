@@ -741,6 +741,18 @@
     "The kernel could not be switched": "无法切换内核",
     "Restarting on the other kernel": "正在用另一个内核重启",
     "Not enough free space on the card. Free up at least:": "存储卡可用空间不足。请至少释放：",
-    "Restore DavStation Configuration": "恢复 DavStation 配置"
+    "Restore DavStation Configuration": "恢复 DavStation 配置",
+    "Preparing the 3DS game": "正在准备 3DS 游戏",
+    "Downloading Pocket Native (about 35 MB)": "正在下载 Pocket Native（约 35 MB）",
+    "Only the first time. Needs Wi-Fi": "仅首次需要。需要 Wi-Fi",
+    "Pocket Native could not be installed": "无法安装 Pocket Native",
+    "Unpacking the game": "正在解包游戏",
+    "Rebuilding the game for this console": "正在为本机转换游戏",
+    "Copying the game": "正在复制游戏",
+    "Listing its graphics": "正在列出游戏图形",
+    "The game could not be prepared": "无法准备游戏",
+    "Ready: the game opens now": "就绪：即将打开游戏",
+    "Encrypted: needs MUOS/bios/3ds/aes_keys.txt": "已加密：需要 MUOS/bios/3ds/aes_keys.txt",
+    "Not a valid 3DS game file": "不是有效的 3DS 游戏文件"
   }
 }

@@ -48,6 +48,8 @@ ARCADE|fbneo_libretro.so|Arcade|mu-finalburn neo|performance
 DC|ext-flycast|Sega Dreamcast|ext-flycast-sa|performance
 PSP|ext-ppsspp|Sony PlayStation Portable|ext-ppsspp|performance
 NDS|ext-drastic|Nintendo DS|ext-drastic|performance
+# Decision 107: 3DS games rebuilt on the console by Pocket Native (muos-3ds)
+3DS|ext-pocketnative|Nintendo 3DS|ext-pocketnative|performance
 # M8 item 17: Saturn defaults to dArkOSen's standalone YabaSanshiro
 # (low-res mode, SH2 cache off); the libretro core (Sonic R race ~31 % of
 # full speed, 18.6 of 60 emulated fps) stays selectable. P3 (decision 53):

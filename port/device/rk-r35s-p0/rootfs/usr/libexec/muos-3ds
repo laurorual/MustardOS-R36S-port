@@ -1,0 +1,190 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Nintendo 3DS (decision 107): the games lie in ROMS/3DS (.3ds, .cci, .cia,
+# .zcci, .zcia) and Pocket Native (https://github.com/whovian64/pocket-native,
+# MIT, unmodified) plays them from its own folder, out of the menu's sight:
+# p3 MUOS/port/3ds (engine, builds, saves, settings). Not in the
+# image: the first 3DS game opened downloads the pinned handheld release
+# (SHA256), or takes MUOS/update/pocket-native-handheld*.zip (any release,
+# also to update it; removed after the install). A game is built once, here
+# on the console (3dsrecomp, about half a minute and the time to copy it).
+# Both run on the task screen (muos-3ds-task.sh), which then opens the game.
+#   muos-3ds status ROM    ready | build | install
+#   muos-3ds install       "progress N M" lines
+#   muos-3ds build ROM     "progress N M" and "step TEXT" lines
+#   muos-3ds run ROM       plays it (muos-frontend, in a session)
+# The game file is not kept twice: add copies it into roms/ID.3ds, and a
+# decrypted .3ds/.cci is then replaced by a link to the one in ROMS/3DS (a
+# bind mount while it is needed where the file system has no links). An
+# encrypted, compressed or .cia game keeps the decrypted copy.
+# The last line on stderr says why it failed: "space MB" or a text that the
+# task screen translates.
+# Removals name the folder in full: no variable that could be empty.
+# The folder can't be called pocket-native: engine/migrate takes one of that
+# name for its layout before 0.7.0 and deletes the games built in it.
+set -u
+root=/userdata/MUOS/port/3ds
+ver=0.7.5
+url=https://github.com/whovian64/pocket-native/releases/download/v$ver/pocket-native-handheld-$ver-aarch64.zip
+sha=14a610d716b0715a8cc83f6c03976ceeba80160dcc9fc4d31c11d0a29871c9f1
+part=/mnt/mmc/MUOS/update/.pocket-native.zip.part
+map=$root/config/muos-games.txt # ID<TAB>SIZE<TAB>file, for files that don't tell their title id
+tab=$(printf '\t')
+log() { echo "muos-3ds: $*" >&2; }
+offline() {
+    for z in /mnt/mmc/MUOS/update/pocket-native-handheld*.zip; do
+        [ -f "$z" ] && { printf '%s\n' "$z"; return 0; }
+    done
+    return 1
+}
+size() { stat -c %s "$1" 2>/dev/null || echo 0; }
+card() { [ "$(dd if="$1" bs=1 skip=256 count=4 2>/dev/null)" = NCSD ]; } # a .3ds/.cci, by its content
+title() { # ROM -> its title id
+    if card "$1"; then
+        od -An -tx8 -j 264 -N 8 "$1" | tr -d ' ' | tr a-f A-F
+    else
+        s=$(size "$1")
+        while IFS=$tab read -r i z f; do
+            [ "$z" = "$s" ] && [ "$f" = "${1##*/}" ] && { echo "$i"; return 0; }
+        done 2>/dev/null < "$map"
+        return 1
+    fi
+}
+# decrypted (NCCH flag NoCrypto of the first partition), so it plays as it is
+plain() {
+    card "$1" || return 1
+    p=$(od -An -tu4 -j 288 -N 4 "$1" | tr -d ' ')
+    n=$(od -An -tu1 -j $((p * 512 + 399)) -N 1 "$1" | tr -d ' ')
+    [ $((${n:-0} & 4)) = 4 ]
+}
+bound() { grep -qF " $root/roms/$1.3ds " /proc/mounts; }
+unlink_rom() { ! bound "$1" || umount "$root/roms/$1.3ds"; }
+# roms/ID.3ds shows ROM; a copy there (a game with an update, or one that
+# had to be decrypted) stays
+link() { # ROM ID
+    unlink_rom "$2"
+    [ -L "$root/roms/$2.3ds" ] || [ ! -s "$root/roms/$2.3ds" ] || return 0
+    plain "$1" || return 1
+    mkdir -p "$root/roms"
+    ln -sfn "$1" "$root/roms/$2.3ds" 2>/dev/null ||
+        { : > "$root/roms/$2.3ds" && mount --bind "$1" "$root/roms/$2.3ds"; }
+}
+settings() {
+    mkdir -p "$root/config"
+    # 0.7.5 takes the muOS pad's codes for a TrimUI's: A and B trade places
+    [ -s "$root/config/settings.toml" ] || cat > "$root/config/settings.toml" << 'EOF'
+rom_folder = "/mnt/mmc/ROMS/3DS"
+
+[mapping]
+A = "B"
+B = "A"
+EOF
+}
+recomp() {
+    cd "$root/engine/tools" || return 1
+    # as Pocket Native's own app calls it (frontend/src/manage.rs, recompiler)
+    export RECOMP_DIRECT=1 RECOMP_FAR=1 RECOMP_TARGET=aarch64-linux-gnu RECOMP_A64=1 CC="$PWD/llvm" RECOMP_LD="$PWD/llvm"
+    export RECOMP_CFLAGS='-DRECOMP_FASTMEM -ffreestanding -nostdlibinc -isystem include'
+    exec ./3dsrecomp "$@"
+}
+free_kib() { df -k /userdata | awk 'NR == 2 { print $4 }'; }
+case ${1:-} in
+status)
+    if [ ! -s "$root/engine/pocket-native" ] || offline > /dev/null; then echo install; exit 0; fi
+    id=$(title "${2:?rom}") || { echo build; exit 0; }
+    if [ -s "$root/games/$id/title.so" ] && cmp -s "$root/games/$id/built.txt" "$root/engine/VERSION" &&
+        { [ -s "$root/roms/$id.3ds" ] || plain "$2"; }; then echo ready; else echo build; fi ;;
+install)
+    echo 'progress 0 4'
+    mkdir -p /mnt/mmc/MUOS/update "$root"
+    free=$(free_kib)
+    [ "${free:-0}" -ge 204800 ] || { log 'space 200'; exit 3; }
+    if z=$(offline); then
+        log "offline: $z"
+    else
+        z=$part
+        curl -fsSL --connect-timeout 15 --retry 2 -o "$part" "$url" || { log 'Download failed'; exit 5; }
+        echo 'progress 1 4'
+        [ "$(sha256sum "$part" | cut -d' ' -f1)" = "$sha" ] || { log 'download damaged (SHA256)'; exit 6; }
+    fi
+    echo 'progress 2 4'
+    rm -rf /userdata/MUOS/port/3ds/new.part
+    unzip -oq "$z" 'Pocket Native/engine/*' -d "$root/new.part"
+    [ -s "$root/new.part/Pocket Native/engine/pocket-native" ] || { log "${z##*/} is not a Pocket Native handheld zip"; exit 4; }
+    echo 'progress 3 4'
+    chmod -R 755 "$root/new.part/Pocket Native/engine" 2>/dev/null
+    rm -rf /userdata/MUOS/port/3ds/engine
+    mv "$root/new.part/Pocket Native/engine" "$root/engine" || { log 'could not be put in place'; exit 8; }
+    rm -rf /userdata/MUOS/port/3ds/new.part
+    rm -f /mnt/mmc/MUOS/update/.pocket-native.zip.part /mnt/mmc/MUOS/update/pocket-native-handheld*.zip
+    settings
+    sync
+    log "installed $(cat "$root/engine/VERSION")"
+    echo 'progress 4 4' ;;
+build)
+    rom=${2:?rom} had='' s=$(size "$2") out=$root/build.log
+    settings
+    [ ! -f /mnt/mmc/MUOS/bios/3ds/aes_keys.txt ] || cp /mnt/mmc/MUOS/bios/3ds/aes_keys.txt "$root/aes_keys.txt"
+    if id=$(title "$rom") && [ -s "$root/games/$id/title.so" ] && link "$rom" "$id" && [ -s "$root/roms/$id.3ds" ]; then
+        had=1 # built by another version: its code again, no copy
+        set -- update "$root" "$id"
+    else
+        free=$(free_kib)
+        [ "${free:-0}" -ge $((s / 1024 + 102400)) ] || { log "space $((s / 1048576 + 100))"; exit 3; }
+        [ -z "$id" ] || unlink_rom "$id" # the copy takes its place
+        set -- add "$root" "$rom"
+    fi
+    # the menu runs slowly: 318 s instead of 33 (Super Mario 3D Land)
+    /usr/libexec/muos-governor performance > /dev/null 2>&1
+    (recomp "$@") > "$out" 2>&1 & pid=$!
+    n=0 step='Rebuilding the game for this console'
+    while kill -0 "$pid" 2>/dev/null; do
+        case $(grep '^== ' "$out" | tail -n 1) in
+        *copying*) w=0 step='Copying the game'
+            for f in "$root"/roms/*.part; do [ ! -f "$f" ] || w=$(size "$f"); done
+            n=$((20 + 50 * (w / 1024) / (s / 1024 + 1))) ;;
+        *decrypt* | *decompress*) n=5 step='Unpacking the game' ;;
+        *shaders*) n=75 step='Listing its graphics' ;;
+        *done*) n=95 ;;
+        *) n=10 step='Rebuilding the game for this console' ;;
+        esac
+        printf 'step %s\nprogress %s 100\n' "$step" "$n"
+        sleep 1
+    done
+    wait "$pid"; rc=$?
+    if [ "$rc" != 0 ]; then
+        e=$(sed -n 's/^== failed //p' "$out" | tail -n 1)
+        case $e in
+        *'os error 28'* | *'No space left'*) e="space $((s / 1048576 + 100))" ;;
+        *encrypted* | *aes_keys*) e='Encrypted: needs MUOS/bios/3ds/aes_keys.txt' ;;
+        *'is not a .3ds'* | *'the file stops'*) e='Not a valid 3DS game file' ;;
+        '') e="ended with $rc" ;;
+        esac
+        log "$e"; exit 9
+    fi
+    if [ -z "$had" ]; then
+        new=$(sed -n 's/^== \([0-9A-F]\{16\}\) .*/\1/p' "$out" | head -n 1); id=${new:-$id}
+        case $id in ????????????????) ;; *) log 'no title id'; exit 9 ;; esac
+        if plain "$rom" && [ ! -e "$root/roms/$id.update.3ds" ] && [ ! -e "$root/roms/$id.dlc.cia" ]; then
+            rm -f "/userdata/MUOS/port/3ds/roms/$id.3ds"
+        elif ! card "$rom"; then
+            printf '%s\t%s\t%s\n' "$id" "$s" "${rom##*/}" >> "$map"
+        fi
+        # a save from the folder Pocket Native has in ROMS/Ports by itself
+        for o in '/mnt/mmc/ROMS/Ports/Pocket Native' '/mnt/sdcard/ROMS/Ports/Pocket Native'; do
+            [ -d "$o/saves/$id" ] && [ ! -e "$root/saves/$id" ] || continue
+            mkdir -p "$root/saves" && cp -R "$o/saves/$id" "$root/saves/" && log "saves taken over from $o"
+        done
+    fi
+    sync
+    echo 'progress 100 100' ;;
+run)
+    rom=${2:?rom}
+    id=$(title "$rom") && link "$rom" "$id" || { log "no game file for $rom"; exit 1; }
+    settings
+    trap ':' TERM INT # Fn+Start ends the group: the link is still put away
+    bash "$root/engine/run" "$id"; rc=$?
+    unlink_rom "$id"
+    exit "$rc" ;;
+*) sed -n '12,15p' "$0"; exit 2 ;;
+esac

@@ -146,6 +146,18 @@
     "The kernel could not be switched": "कर्नेल बदला नहीं जा सका",
     "Restarting on the other kernel": "दूसरे कर्नेल पर फिर से शुरू हो रहा है",
     "Not enough free space on the card. Free up at least:": "कार्ड पर पर्याप्त खाली जगह नहीं है। कम से कम इतनी जगह खाली करें:",
-    "Restore DavStation Configuration": "DavStation कॉन्फ़िगरेशन पुनर्स्थापित करें"
+    "Restore DavStation Configuration": "DavStation कॉन्फ़िगरेशन पुनर्स्थापित करें",
+    "Preparing the 3DS game": "3DS गेम तैयार हो रहा है",
+    "Downloading Pocket Native (about 35 MB)": "Pocket Native डाउनलोड हो रहा है (लगभग 35 MB)",
+    "Only the first time. Needs Wi-Fi": "केवल पहली बार। Wi-Fi चाहिए",
+    "Pocket Native could not be installed": "Pocket Native इंस्टॉल नहीं हो सका",
+    "Unpacking the game": "गेम अनपैक हो रहा है",
+    "Rebuilding the game for this console": "गेम इस कंसोल के लिए ढाला जा रहा है",
+    "Copying the game": "गेम कॉपी हो रहा है",
+    "Listing its graphics": "गेम के ग्राफ़िक्स की सूची बन रही है",
+    "The game could not be prepared": "गेम तैयार नहीं हो सका",
+    "Ready: the game opens now": "तैयार: गेम अब खुल रहा है",
+    "Encrypted: needs MUOS/bios/3ds/aes_keys.txt": "एन्क्रिप्टेड: MUOS/bios/3ds/aes_keys.txt चाहिए",
+    "Not a valid 3DS game file": "मान्य 3DS गेम फ़ाइल नहीं है"
   }
 }

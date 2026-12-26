@@ -143,3 +143,15 @@ Restart	راه‌اندازی دوباره
 The kernel could not be switched	تغییر هسته ممکن نشد
 Restarting on the other kernel	راه‌اندازی دوباره با هسته دیگر
 Not enough free space on the card. Free up at least:	فضای خالی کافی روی کارت نیست. دست‌کم این مقدار را آزاد کنید:
+Preparing the 3DS game	در حال آماده‌سازی بازی 3DS
+Downloading Pocket Native (about 35 MB)	در حال دانلود Pocket Native (حدود ۳۵ مگابایت)
+Only the first time. Needs Wi-Fi	فقط بار اول. به Wi-Fi نیاز دارد
+Pocket Native could not be installed	نصب Pocket Native ممکن نشد
+Unpacking the game	در حال باز کردن بازی
+Rebuilding the game for this console	در حال سازگار کردن بازی با این کنسول
+Copying the game	در حال کپی بازی
+Listing its graphics	در حال فهرست کردن گرافیک بازی
+The game could not be prepared	آماده‌سازی بازی ممکن نشد
+Ready: the game opens now	آماده: بازی اکنون باز می‌شود
+Encrypted: needs MUOS/bios/3ds/aes_keys.txt	رمزگذاری‌شده: نیاز به MUOS/bios/3ds/aes_keys.txt
+Not a valid 3DS game file	فایل بازی 3DS معتبر نیست

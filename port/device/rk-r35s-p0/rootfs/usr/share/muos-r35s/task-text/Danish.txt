@@ -143,3 +143,15 @@ Restart	Genstart
 The kernel could not be switched	Kernen kunne ikke skiftes
 Restarting on the other kernel	Genstarter med den anden kerne
 Not enough free space on the card. Free up at least:	Der er ikke nok ledig plads på kortet. Frigør mindst:
+Preparing the 3DS game	Forbereder 3DS-spillet
+Downloading Pocket Native (about 35 MB)	Henter Pocket Native (ca. 35 MB)
+Only the first time. Needs Wi-Fi	Kun første gang. Kræver wi-fi
+Pocket Native could not be installed	Pocket Native kunne ikke installeres
+Unpacking the game	Pakker spillet ud
+Rebuilding the game for this console	Tilpasser spillet til denne konsol
+Copying the game	Kopierer spillet
+Listing its graphics	Finder spillets grafik
+The game could not be prepared	Spillet kunne ikke forberedes
+Ready: the game opens now	Klar: spillet åbner nu
+Encrypted: needs MUOS/bios/3ds/aes_keys.txt	Krypteret: mangler MUOS/bios/3ds/aes_keys.txt
+Not a valid 3DS game file	Ikke en gyldig 3DS-spilfil

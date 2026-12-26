@@ -30,7 +30,7 @@ import sys
 EXTERNAL = {"Nintendo N64": {"ext-mupen64plus-rice", "ext-mupen64plus-gliden64"},
             "Sega Dreamcast": {"ext-flycast", "ext-davcast"}, "Sony PlayStation Portable": {"ext-ppsspp", "ext-davpsp"},
             "Nintendo DS": {"ext-drastic", "ext-dsperate"}, "Sega Saturn": {"ext-yabasanshiro", "ext-yabasanshiro-pirry"},
-            "Sony PlayStation": {"ext-davstation"}}
+            "Sony PlayStation": {"ext-davstation"}, "Nintendo 3DS": {"ext-pocketnative"}}
 # M8 (decision 23): external emulators upstream's coredb has no entry for
 ADD = {"Nintendo DS": {"drastic": {"name": "DraStic (Advanced)", "core": "ext-drastic",
                                    "launcher": "drastic.sh", "control": "modern"},
@@ -43,6 +43,9 @@ ADD = {"Nintendo DS": {"drastic": {"name": "DraStic (Advanced)", "core": "ext-dr
                                      # P3 (decision 82): djparentx's PPSSPP fork (build-ppsspp-sa.sh build dav)
                                      "davpsp": {"name": "DavPSP (DavOS)", "core": "ext-davpsp",
                                                 "launcher": "ppsspp.sh", "control": "modern"}},
+       # decision 107: Pocket Native, downloaded with the first game (muos-3ds)
+       "Nintendo 3DS": {"pocketnative": {"name": "Pocket Native", "core": "ext-pocketnative",
+                                         "launcher": "pocketnative.sh", "control": "modern"}},
        # P3 (decision 93): DavOS's DuckStation fork (build-davstation.sh)
        "Sony PlayStation": {"davstation": {"name": "DavStation (DavOS)", "core": "ext-davstation",
                                            "launcher": "davstation.sh", "control": "modern"}},
@@ -85,7 +88,9 @@ def main(table, path, core_dir=None):
             if len(f) >= 5 and f[4]:
                 want[f[2]] = f[4]
             continue
-        if f[1].startswith("ext-"):
+        if f[1] == "ext-pocketnative":
+            have = True
+        elif f[1].startswith("ext-"):
             em = os.path.join(core_dir or "", "..", "emulator")
             have = any(os.path.isdir(os.path.join(em, d)) for d in (f[1][4:], f[1][4:].split("-")[0]))
         else:

@@ -165,6 +165,17 @@ run_group() { # PRELOAD CMD...
     end_session
     return "$rc"
 }
+# a port, or a 3DS game in Pocket Native
+run_port() { # CMD...
+    foreground external
+    pulse_server
+    /usr/libexec/muos-governor guard > /dev/null 2>&1 & guard=$!
+    # caches that must outlive the boot, /root is in RAM: Pocket Native's
+    # built shaders (minutes at every first start otherwise)
+    mkdir -p /userdata/MUOS/port/cache
+    run_session /opt/muos/log/port.log env XDG_CACHE_HOME=/userdata/MUOS/port/cache "$@"
+    kill "$guard" 2>/dev/null
+}
 end_session() {
     # what the session left behind (a game that outlived its script, a
     # gptokeyb) would keep the display and the pad: SIGTERM, then SIGKILL
@@ -250,6 +261,7 @@ launch_content() {
         *ext-pico8*) ext=pico8 ;; # M12: the user's own official PICO-8
         *ext-frotz*) ext=frotz ;; # M14: upstream ext-frotz.sh (dfrotz in Mustard Terminal)
         *ext-terminal*) ext=terminal ;; # M14: upstream ext-terminal.sh (a script in Mustard Terminal)
+        *ext-pocketnative*) ext=pocketnative ;; # decision 107: 3DS (muos-3ds)
         *ext-video*) ext=video ;; # M17: upstream ext-video.sh (Wasabi, muxmedia)
         *\ lr-*) ext=retroarch ;; # M18: the RetroArch runtime (upstream lr-general.sh)
         *ext-*) say "external launcher $launch not supported yet"; return 1 ;;
@@ -312,14 +324,18 @@ launch_content() {
             foreground muxterm
             run_child /opt/muos/frontend/muxterm --gl -c "$tc/$name.conf" -- "$@" >> /opt/muos/log/frontend.log 2>&1
         elif [ "$ext" = port ]; then
-            foreground external
-            pulse_server
-            /usr/libexec/muos-governor guard > /dev/null 2>&1 & guard=$!
-            # caches that must outlive the boot, /root is in RAM: Pocket
-            # Native's built shaders (minutes at every first start otherwise)
-            mkdir -p /userdata/MUOS/port/cache
-            run_session /opt/muos/log/port.log env XDG_CACHE_HOME=/userdata/MUOS/port/cache bash "$content"
-            kill "$guard" 2>/dev/null
+            run_port bash "$content"
+        elif [ "$ext" = pocketnative ]; then
+            if [ "$(/usr/libexec/muos-3ds status "$content")" = ready ]; then
+                run_port /usr/libexec/muos-3ds run "$content"
+            else
+                # Pocket Native or the game's build missing: the task screen
+                # does it, then opens the game (its record in 3ds-content)
+                say "3DS: not ready, preparing"
+                printf '%s\n' "$name" "$core" "$assign" 0 0 "$launch" "$dir1" "$dir2" "$file" > "$run/3ds-content"
+                printf '%s\n%s\n%s\n' /usr/libexec/muos-3ds-task.sh 'Preparing the 3DS game' explore > "$run/task_autorun"
+                echo task > "$act"
+            fi
         elif [ "$ext" = ppsspp ] && case "$core $launch" in *ext-davpsp*) true ;; *) false ;; esac; then
             run_child /usr/libexec/muos-ppsspp --dav "$content" >> /opt/muos/log/frontend.log 2>&1
         elif [ "$ext" = flycast ] && case "$core $launch" in *ext-davcast*) true ;; *) false ;; esac; then

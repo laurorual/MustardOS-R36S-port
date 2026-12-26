@@ -143,3 +143,15 @@ Restart	Yeniden başlat
 The kernel could not be switched	Çekirdek değiştirilemedi
 Restarting on the other kernel	Diğer çekirdekle yeniden başlatılıyor
 Not enough free space on the card. Free up at least:	Kartta yeterli boş alan yok. En az şu kadar yer açın:
+Preparing the 3DS game	3DS oyunu hazırlanıyor
+Downloading Pocket Native (about 35 MB)	Pocket Native indiriliyor (yaklaşık 35 MB)
+Only the first time. Needs Wi-Fi	Yalnızca ilk seferde. Wi-Fi gerekir
+Pocket Native could not be installed	Pocket Native kurulamadı
+Unpacking the game	Oyun açılıyor (arşiv)
+Rebuilding the game for this console	Oyun bu konsola uyarlanıyor
+Copying the game	Oyun kopyalanıyor
+Listing its graphics	Oyunun grafikleri listeleniyor
+The game could not be prepared	Oyun hazırlanamadı
+Ready: the game opens now	Hazır: oyun şimdi açılıyor
+Encrypted: needs MUOS/bios/3ds/aes_keys.txt	Şifreli: MUOS/bios/3ds/aes_keys.txt gerekli
+Not a valid 3DS game file	Geçerli bir 3DS oyun dosyası değil

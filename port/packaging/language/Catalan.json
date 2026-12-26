@@ -146,6 +146,18 @@
     "The kernel could not be switched": "No s'ha pogut canviar el kernel",
     "Restarting on the other kernel": "S'està reiniciant amb l'altre kernel",
     "Not enough free space on the card. Free up at least:": "No hi ha prou espai lliure a la targeta. Allibera com a mínim:",
-    "Restore DavStation Configuration": "Restaura la configuració de DavStation"
+    "Restore DavStation Configuration": "Restaura la configuració de DavStation",
+    "Preparing the 3DS game": "Preparant el joc de 3DS",
+    "Downloading Pocket Native (about 35 MB)": "Baixant Pocket Native (uns 35 MB)",
+    "Only the first time. Needs Wi-Fi": "Només la primera vegada. Cal Wi-Fi",
+    "Pocket Native could not be installed": "No s'ha pogut instal·lar Pocket Native",
+    "Unpacking the game": "Descomprimint el joc",
+    "Rebuilding the game for this console": "Adaptant el joc a aquesta consola",
+    "Copying the game": "Copiant el joc",
+    "Listing its graphics": "Llistant els gràfics del joc",
+    "The game could not be prepared": "No s'ha pogut preparar el joc",
+    "Ready: the game opens now": "Fet: el joc s'obre ara",
+    "Encrypted: needs MUOS/bios/3ds/aes_keys.txt": "Xifrat: falta MUOS/bios/3ds/aes_keys.txt",
+    "Not a valid 3DS game file": "No és un joc de 3DS vàlid"
   }
 }
