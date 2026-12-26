@@ -11,15 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m21t": {
-      "reason": "Recovery until 2026-12-25 (round 31 passed): m21s + GPU-blended level bar, WirePlumber started again when it ends, normal DAC level after an audio restart",
-      "files": [
-        "dist/firmware/test128-m21t.img.zst",
-        "dist/firmware/test128-m21t.img.zst.sha256",
-        "dist/firmware/test128-m21t.manifest",
-        "build/m3a/test128-m21t.p2.img"
-      ]
-    },
     "test128-m21u": {
       "reason": "Recovery until 2026-12-26 (round 32 passed); the rootfs behind v1.3.3: m21t + Realtek Wi-Fi drivers stop their command thread at shutdown, DavStation messages at half size",
       "files": [
@@ -30,7 +21,7 @@
       ]
     },
     "test128-m21w": {
-      "reason": "RECOVERY since 2026-12-26 (round 33 passed): m21u + jokubasver's PPSSPP 2.0.2 and Flycast v2.7 as the PSP and DC defaults, faster boot, a cache folder and governor fixes for ports",
+      "reason": "Recovery for part of 2026-12-26 (round 33 passed): m21u + jokubasver's PPSSPP 2.0.2 and Flycast v2.7 as the PSP and DC defaults, faster boot, a cache folder and governor fixes for ports",
       "files": [
         "dist/firmware/test128-m21w.img.zst",
         "dist/firmware/test128-m21w.img.zst.sha256",
@@ -39,12 +30,21 @@
       ]
     },
     "test128-m21x": {
-      "reason": "m21w + 3DS games from ROMS/3DS (Pocket Native out of sight), Flycast 2022 and PPSSPP 1.12.3 removed; T3 round 34 pending",
+      "reason": "m21w + 3DS games from ROMS/3DS (Pocket Native out of sight), Flycast 2022 and PPSSPP 1.12.3 removed; round 34 passed, replaced by m21y the same day",
       "files": [
         "dist/firmware/test128-m21x.img.zst",
         "dist/firmware/test128-m21x.img.zst.sha256",
         "dist/firmware/test128-m21x.manifest",
         "build/m3a/test128-m21x.p2.img"
+      ]
+    },
+    "test128-m21y": {
+      "reason": "RECOVERY since 2026-12-26 (round 34 passed): m21x + ROMS/3DS shown as Nintendo 3DS; the rootfs for v1.3.4",
+      "files": [
+        "dist/firmware/test128-m21y.img.zst",
+        "dist/firmware/test128-m21y.img.zst.sha256",
+        "dist/firmware/test128-m21y.manifest",
+        "build/m3a/test128-m21y.p2.img"
       ]
     }
   },

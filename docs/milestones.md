@@ -4,7 +4,7 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
-## 3DS games in ROMS/3DS, two old cores out (2026-12-26, m21x)
+## 3DS games in ROMS/3DS, two old cores out (2026-12-26, m21x, m21y)
 
 **Round 33 on m21w (the user): 7 items, 6 OK**; m21w is the recovery image.
 Item 6: Super Mario 3D Land in `ROMS/Ports/Pocket Native` had no core and no
@@ -25,6 +25,10 @@ way to choose one. Decisions 106 and 107.
   game assigned to Flycast 2022 on test128 (Power Stone 2).
 - **The image build kept files the port no longer ships** (the target tree is
   incremental): `build-image.sh build` now removes them.
+- **Round 34 (the user): 4 of 5 OK**, another 3DS game left for later. Asked
+  for the name "Nintendo 3DS" in the game list: m21y (T2 on the trial root,
+  write-p2, the game started again after a normal start), the recovery image.
+  The old `ROMS/Ports/Pocket Native` was deleted at the user's request.
 
 ## jokubasver's emulators, faster boot, Pocket Native (2026-12-26, m21w)
 

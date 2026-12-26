@@ -11,15 +11,15 @@ in `archive/`); hardware facts:
 ## Current phase
 
 Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
-**v1.3.3 is the latest release** (2026-12-25), **m21w the recovery image**
-(round 33 passed).
+**v1.3.3 is the latest release** (2026-12-25), **m21y the recovery image**
+(round 34 passed).
 
-**Done 2026-12-26 (m21x; milestones "3DS games in ROMS/3DS"):** 3DS games
+**Done 2026-12-26 (m21x, m21y; milestones "3DS games in ROMS/3DS"):** 3DS games
 open from `ROMS/3DS`, with Pocket Native out of sight; Flycast 2022 and PPSSPP
 1.12.3 are gone (decisions 106 and 107).
 
-**Next step:** the user's round 34 (below), then **v1.3.4**: public image,
-notes, publish script (not started).
+**Next step:** **v1.3.4** from m21y's rootfs: public image, English notes,
+publish script (the Portuguese notes are drafted).
 
 **In parallel: the installer app** (decision 105, roadmap; repository
 `/var/home/lauro/dev/MustardOS-R36S-installer`, local only so far). Done: the
@@ -47,7 +47,7 @@ the developer image goes back.
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
   "R36S-V12 2023-08-18 Panel 0"; test128 is in
-  the console and runs **m21x** since 2026-12-26 (write-p2; m21w's p2 is
+  the console and runs **m21y** since 2026-12-26 (write-p2; m21x's p2 is
   in `MUOS/trial/p2-previous.img`; the card was reflashed 2026-12-20, p3 restored from
   `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
@@ -66,8 +66,7 @@ the developer image goes back.
   (DavStation resume state, 8-kart start), `sonicr-race.yss` (pirry auto
   state), `davcast/{ct-race,sa2-run,ps2-fight}.state` (Crazy Taxi race,
   Sonic Adventure 2 run, Power Stone 2 fight; DavCast and Flycast v2.7),
-  `panvk.env`; `ROMS/3DS` (Super Mario 3D Land, built in `MUOS/port/3ds`) and the user's
-  own `ROMS/Ports/Pocket Native`. ROMs for
+  `panvk.env`; `ROMS/3DS` (Super Mario 3D Land, built in `MUOS/port/3ds`). ROMs for
   T2 (more in host `port/roms`): DC Crazy Taxi and Sonic Adventure, Saturn Sonic R, N64 DK64, NES, GBA ROWE, MD Sonic 2, SNES DKC, PSX CTR, N64 SM64, DC Power
   Stone 2, PSP God of War; BIOS in `MUOS/bios`.
 - Wi-Fi dongle 0bda:c820 in the only USB-C port (a hub or an LED
@@ -85,15 +84,15 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21x.img.zst` (raw `22a7fea7…`, p2 `f42b9895…`; `build/m3a/test128-m21x.p2.img`) | m21w + 3DS games from `ROMS/3DS`, without Flycast 2022 and PPSSPP 1.12.3 | on test128 since 2026-12-26 (trial-root T2, then write-p2); round 34 pending |
-| `dist/firmware/test128-m21w.img.zst` (raw `f82cb897…`, p2 `c3587077…`; `build/m3a/test128-m21w.p2.img`) | m21u + jokubasver's PPSSPP 2.0.2 and Flycast v2.7 as defaults, faster boot, a cache folder and governor fixes for ports | on test128 2026-12-26 (trial-root T2, then write-p2); round 33 passed; **recovery since 2026-12-26** |
+| `dist/firmware/test128-m21y.img.zst` (raw `5871ae0e…`, p2 `abb7d23e…`; `build/m3a/test128-m21y.p2.img`) | m21x + `ROMS/3DS` listed as Nintendo 3DS | on test128 since 2026-12-26 (trial-root T2, then write-p2, 3DS checked after a normal start); **recovery since 2026-12-26** |
+| `dist/firmware/test128-m21x.img.zst` (raw `22a7fea7…`, p2 `f42b9895…`; `build/m3a/test128-m21x.p2.img`) | m21w + 3DS games from `ROMS/3DS`, without Flycast 2022 and PPSSPP 1.12.3 | on test128 since 2026-12-26 (trial-root T2, then write-p2); round 34 passed |
+| `dist/firmware/test128-m21w.img.zst` (raw `f82cb897…`, p2 `c3587077…`; `build/m3a/test128-m21w.p2.img`) | m21u + jokubasver's PPSSPP 2.0.2 and Flycast v2.7 as defaults, faster boot, a cache folder and governor fixes for ports | on test128 2026-12-26 (trial-root T2, then write-p2); round 33 passed; recovery until m21y |
 | `dist/firmware/test128-m21u.img.zst` (raw `b26c837a…`, p2 `c6111270…`; `build/m3a/test128-m21u.p2.img`) | m21t + Realtek Wi-Fi drivers that stop their command thread at shutdown (5.10), DavStation messages at half size; the rootfs of **v1.3.3** | on test128 2026-12-24 to 12-26; round 32 passed; recovery until 2026-12-26 |
-| `dist/firmware/test128-m21t.img.zst` (raw `0d3c1c8b…`, p2 `9109595f…`; `build/m3a/test128-m21t.p2.img`) | m21q + DavCast and DavStation v1.0.0 as the Dreamcast and PS1 defaults, OpenBIOS, memory cards copied from the cores, the fixes of rounds 29 and 30 (GPU-blended level bar, WirePlumber restart) | on test128 since 2026-12-24 (trial-root T2, then write-p2); round 31 passed; recovery until 2026-12-25 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.3 public | on GitHub (v1.3.3 = latest, 2026-12-25); local files and source zips deleted | T3 ok |
 
-`port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21t, m21u,
-m21w, m21x; m21t goes when m21x is promoted). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
+`port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21u, m21w,
+m21x, m21y; m21u goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
 v1.3.3 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
@@ -153,16 +152,8 @@ The latest answered: 107 (3DS in `ROMS/3DS`), 106 (Flycast 2022 and PPSSPP
 
 ## T3 queue
 
-Round 34 (m21x, on test128). Menu names in Portuguese (BR).
-1. Explore → 3DS → Super Mario 3D Land: opens directly, with your save (World
-   1); A confirms, sound by ear, Fn opens its menu, Fn+Start goes back.
-2. Play a level or two there: smooth after the first minutes.
-3. Another 3DS game, if you have one: copy it to `ROMS/3DS` and open it. A
-   progress window, then the game opens by itself.
-4. Explore → Ports → Pocket Native → Super Mario 3D Land: opens without asking
-   for a core (that folder can go afterwards: its saves were copied).
-5. Explore → Dreamcast → X on a game → Opções de conteúdo → Núcleo do conteúdo:
-   no Flycast 2022; Power Stone 2 opens in Flycast v2.7. The same in PSP: no
-   PPSSPP 2021.
+Left over from round 34 (the user has no other 3DS game at hand):
+1. Copy another 3DS game to `ROMS/3DS` and open it (Explorar conteúdo →
+   Nintendo 3DS → the game): a progress window, then it opens by itself.
 
 Earlier rounds and results: [milestones.md](milestones.md).
