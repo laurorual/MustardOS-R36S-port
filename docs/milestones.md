@@ -4,6 +4,28 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
+## 3DS games in ROMS/3DS, two old cores out (2026-12-26, m21x)
+
+**Round 33 on m21w (the user): 7 items, 6 OK**; m21w is the recovery image.
+Item 6: Super Mario 3D Land in `ROMS/Ports/Pocket Native` had no core and no
+way to choose one. Decisions 106 and 107.
+- **Ports in a subfolder:** the menu gives a core by the folder's own name and
+  otherwise takes the parent's `core_recursive.cfg`, which Ports lacked. S91
+  now seeds it.
+- **3DS:** `muos-3ds`, `muos-3ds-task.sh`, core "Pocket Native (External)" for
+  the folder 3DS, texts in 31 languages (procedures "3DS games"). T2 through
+  the menu, a picture at each step: from nothing to the title screen in ~45 s
+  (online) and ~40 s (zip in MUOS/update); second start ~2 s; A confirms,
+  sound, Fn+Start; the save made in the Ports folder is there; the game file
+  is not copied twice; a broken file says so and B goes back to the folder;
+  FAT32 in a loop file (bind mount) builds, plays and leaves nothing mounted.
+- **Found on the way:** Pocket Native deletes the games built in a folder
+  called `pocket-native`; ours is `3ds`.
+- **Flycast 2022 and PPSSPP 1.12.3 removed**; `removed-cores-106` moved the one
+  game assigned to Flycast 2022 on test128 (Power Stone 2).
+- **The image build kept files the port no longer ships** (the target tree is
+  incremental): `build-image.sh build` now removes them.
+
 ## jokubasver's emulators, faster boot, Pocket Native (2026-12-26, m21w)
 
 One unattended night. Decisions 102 and 103; benches: emulator-survey
