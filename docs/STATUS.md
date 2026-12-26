@@ -18,8 +18,8 @@ Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
 open from `ROMS/3DS`, with Pocket Native out of sight; Flycast 2022 and PPSSPP
 1.12.3 are gone (decisions 106 and 107).
 
-**Next step:** **v1.3.4** from m21y's rootfs: public image, English notes,
-publish script (the Portuguese notes are drafted).
+**Next step:** **v1.3.4 is built from m21y's rootfs and checked**; the user
+publishes it with `build/release/publish-v1.3.4.sh`.
 
 **In parallel: the installer app** (decision 105, roadmap; repository
 `/var/home/lauro/dev/MustardOS-R36S-installer`, local only so far). Done: the
