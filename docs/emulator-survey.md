@@ -164,6 +164,16 @@ pirry's accounts, web). Leads:
 - GoldenEye 007 as a native AArch64 port (alpha, 2026-09): a game port, not
   an emulator; needs dArkOS's Debian Trixie libraries.
 
+**Found 2026-12-26, not tried yet: Mupen64Plus-pirry**
+(github.com/pirrypirrypirry/Mupen64Plus-pirry-release, first public
+2026-12-24, v1.5.1): a libretro core for the RK3326 from beebono's
+mupen64plus-pow2, GLideN64 on Vulkan at 640x480, a CPU timing step per game
+(~470 games), shader lists, PGO. His numbers, 1512/600 MHz: Quake II 28 to 49
+new frames/s; GoldenEye and Perfect Dark still drop. Before a bench: it needs
+a Vulkan libretro frontend (muxretro only does GLES cores), so RetroArch for
+the test and Vulkan in muxretro to ship it; 5.10 only. Before shipping: his
+repository has the binary and the GPL-2.0 text but no source.
+
 ### DSperate against DraStic (2026-12-23, decision 95): an option
 
 `t2-nds-ab.sh`, CPU held at 1296 MHz, every step's picture checked, CPU %
