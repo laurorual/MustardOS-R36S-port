@@ -26,7 +26,7 @@ Faster PSP and Dreamcast, and the menu comes up about 6 seconds sooner.
   the [FAQ](../FAQ.md).
 - **Two old options are gone:** Flycast 2022 (Dreamcast) and PPSSPP 2021 (PSP).
   Games set to them now open in the default emulator.
-- **Ports in a folder of their own** inside `ROMS/Ports` open again without
+- **Ports in a folder of their own** inside `ROMS/Ports` now open without
   choosing a core.
 - **After closing a port with Fn+Start**, the GPU and the memory stayed at
   their highest clock until the next game and used more battery. Fixed.
