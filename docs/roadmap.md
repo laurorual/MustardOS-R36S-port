@@ -11,14 +11,15 @@ decisions in [decisions.md](decisions.md), the plan up to v1.1.2 in
 **v1.3.3 published 2026-12-25** (GitHub's latest). It matches **MustardOS
 2606.0 Andromeda**, the current stable release (what remains:
 [upstream-gap.md](upstream-gap.md)), on the 5.10 kernel with Vulkan (4.4
-one menu option away), with DavCast, DavStation, DavPSP and pirry's
+one menu option away), with DavCast, DavStation, DavPSP (m21w: jokubasver's
+Flycast and PPSSPP for Dreamcast and PSP) and pirry's
 YabaSanshiro as the defaults for Dreamcast, PS1, PSP and Saturn. Models
 and adapters: [supported-devices.md](supported-devices.md).
 
 | Order | Work | State |
 |---|---|---|
-| 1 | jokubasver's PPSSPP and Flycast against our defaults (P3) | next; needs the R35S on |
-| 2 | Pocket Native compatibility (P3) | to do |
+| 1 | Pocket Native compatibility (P3) | runs; a few checks left |
+| 2 | Faster boot (Other tracks) | userspace: menu 6 s sooner in m21w; loader and kernel to do |
 | – | M21 leftovers (P2) | STATUS "Current phase"; fitted in along the way |
 | – | 2612 Supernova | interrupts the plan when it is released |
 
@@ -61,81 +62,57 @@ the default (decision 100). Done in v1.3.2 and v1.3.3: DavPSP,
 YabaSanshiro-pirry, DavStation, DavCast, and DSperate and arqGBA as options.
 Other survey items (Naomi/Atomiswave, Amiberry, Hatari, VICE, ...) are not
 scheduled; arqPSX is dropped (decision 101). Benches and candidates:
-[emulator-survey.md](emulator-survey.md).
+[emulator-survey.md](emulator-survey.md). Recommended next
+(2026-12-26, for the user to decide): PS2 as an optional download, Naomi and
+Atomiswave on the new Flycast.
 
-### 1. jokubasver's PPSSPP and Flycast against DavPSP and DavCast
+jokubasver's PPSSPP 2.0.2 and Flycast v2.7 are the PSP and Dreamcast
+defaults since m21w (decision 103).
 
-Decision 102, 2026-12-25; not started, waits for the R35S to be on.
-Two builds tuned for the RK3326, merged 2026-12-24, tested by their author
-on an R36S clone (5.10, Vulkan):
-- Recipes and patches: github.com/lcdyk0517/3326_cores_builds, looked at
-  `8dd01806` (no licence file; patches to GPL emulators). Binaries:
-  github.com/lcdyk0517/arkos4clone (commit `19e1247d`),
-  `rootfs/dArkOS/opt/flycastsa/flycast` (sha256 `4ce14eb5...`) and
-  `opt/ppsspp/PPSSPPSDL` (`16e33132...`); settings: `emu-v2.7.cfg`
-  (built-in defaults) and `scripts/ppsspp-defaults/ppsspp.ini`.
-- PPSSPP 2.0.2: GE lists on their own thread, clang ThinLTO + PGO, 30 fps
-  limit per game. His God of War: Chains of Olympus: 72 % without a limit,
-  100 % at 30 fps; ours, DavPSP: 88-93 % at 30 fps.
-- Flycast v2.7: shorter JIT code, ten SH4 registers kept in ARM registers,
-  direct memory access, threaded sound, Vulkan depth and sorting fixes.
-  His Crazy Taxi: 139 % without a limit; ours, DavCast: 96 % in the race.
-- Scenes and clocks differ and he does not compare with DavOS's builds, so
-  none of this proves a gain.
-
-Steps:
-1. T2 with his binaries from p3, nothing installed. Flycast looks close to
-   a drop-in; PPSSPP also needs SDL3, SDL3_ttf, fontconfig and X11 libraries
-   beside it (DavStation ships an SDL3 3.2.0; his is the newer `libSDL3.so.0.4.20`).
-   Check the rotation on Panel 0.
-2. Same scene, clocks and settings on both sides, the screen looked at:
-   `MUOS/t2/gow.ppst` (may not load in 2.0.2: then recreate the scene in
-   both) and `davcast/ct-race.state` (same doubt), Power Stone 2, Sonic
-   Adventure. Dreamcast without a speed limit on both sides. Also picture,
-   sound, temperature. `port/roms/PSP` only has God of War: one or two
-   of Midnight Club: LA Remix, Dante's Inferno, Syphon Filter: Logan's
-   Shadow would help (asked of the user).
-3. A clear win: build from source with the port's additions (buttons, volume
-   bar, quick quit, folders, speed log) and make it the default (decision
-   100). A partial win: port the useful patches to DavPSP or DavCast.
-   Before a default changes: in-game saves carry over, save states checked.
-
-### 2. Pocket Native compatibility
+### 1. Pocket Native compatibility
 
 (User request 2026-12-23, decision 97;
-https://github.com/whovian64/pocket-native, MIT, Rust; v0.7.2 looked at):
-Nintendo 3DS games recompiled to ARM64 ahead of time on the user's PC, not
-an emulator we would build. The author's main test handheld is the R36S on
-ArkOS; muOS is reported working on H700 devices and the Brick Pro. Its
-folder goes to `ROMS/Ports/Pocket Native`, one `.sh` per game. To check on
-our port, with a game of the user's own dump:
-- the `.sh` files show up and start from Ports (subfolder; exFAT/FAT32/EXT4
-  cards; the libraries it expects);
-- screen (KMS or framebuffer, OpenGL ES 3.1 on the Mali-G31 blob, then
-  Vulkan on 5.10), ALSA sound beside PipeWire, evdev buttons and sticks;
-- Fn: a tap opens its menu and Fn+Start quits, against our own Fn hotkeys,
-  volume and brightness; the no-Fn models (L3 + R2, L3 + Start);
-- sleep/wake, memory use (1 GB, swap/zram), the governor, a clean way back
-  to the menu.
-Fix what is ours, report what is theirs upstream; then a FAQ entry and a
-CHANGELOG line. The image ships neither games nor built titles.
+https://github.com/whovian64/pocket-native, MIT, Rust): Nintendo 3DS games
+recompiled to ARM64 ahead of time on the user's PC, not an emulator we would
+build. The image ships neither games nor built titles.
+
+T2 2026-12-26, v0.7.5, Super Mario 3D Land (the R35S, 5.10): its folder in
+`ROMS/Ports/Pocket Native` starts from Explore → Ports unchanged. The first
+start builds 1025 shaders (~3 min). World 1-1, running and jumping: 100 % of
+full speed, 23-24 pictures/s, also with the CPU cut to ~1036 MHz by heat;
+OpenGL ES driver; ~254 MB of memory. Its Fn menu, our volume bar and Fn+Start
+work (quit in ~0.5 s, back to the menu).
+- Ours, fixed: its built shaders were lost at every restart (`/root` is in
+  RAM; ports now get `XDG_CACHE_HOME` on p3: 143 → 12 s to the game after a
+  reboot); the GPU and DDR governors stayed at `performance` after Fn+Start,
+  and it raised the CPU cap (`muos-governor`, `guard`). Sleep and wake in the
+  game: OK, with sound.
+- Theirs, to report (text ready for the user in the local issues file): A
+  and B are swapped, because `muos_button()` takes key 304 as A on every
+  "muOS-Keys" pad; ours sends 305 for A. Until then: its menu → Settings →
+  Controls.
+- Still to check: the sound by ear, its Vulkan driver, the
+  no-Fn models (L3 + R2, L3 + Start), an exFAT card.
 
 ## Other tracks (unscheduled)
 
-- **Faster boot** (user, 2026-12-22: wanted, not a priority now). The
-  menu appears ~23 s after power-on (measured 2026-12-22, procedures
-  "Boot and runtime": loader ~6.0 s, kernel ~1.7 s, init ~15.7 s with
-  S95 4.3 s and S99 5.2 s the largest);
+- **Faster boot** (user, 2026-12-22). The menu appeared ~23 s after
+  power-on (m21j); with m21w ~17 s: loader ~6 s, then the first paint
+  11.0 s after the kernel's start (before: 17.6 s; procedures "Boot and
+  runtime");
   PaperPlaneOS reaches its menu in ~1.7 s on an R36S V30 (0.8 s loader,
   0.9 s Linux to first frame), with a minimal frontend and no udev. A
   muOS-frontend port won't reach that; the aim is to cut what runs
   before the first frame.
-  1. Measure first: done coarsely (above). Still to split: the loader's
-     6 s (boot ROM/DDR init vs U-Boot's logo and SHA256 checks), S95
-     (audio retries?), S99 (frontend start to first paint). Decide the
-     items below by the numbers; the loader is the largest single block.
-  2. Userspace (T2, no bootloader write): start network, Bluetooth,
-     battery and the other non-UI services after the menu's first frame;
+  1. Done 2026-12-26 (userspace, no boot file touched): audio starts beside
+     the other services, the menu's files and the GPU driver are read into
+     the page cache meanwhile, S99's core-assignment check works by content
+     (it re-ran on every boot), `muos-cores` 0.97 → 0.11 s. Still to split:
+     the loader's 6 s (boot ROM/DDR init vs U-Boot's logo and SHA256
+     checks), now the largest single block; then audio (3.5 s: 1 s of zero
+     PCM, WirePlumber's sink), which the menu waits for, and S90 (1.5 s).
+  2. Userspace, what is left (T2, no bootloader write): Bluetooth and the
+     other non-UI services after the menu's first frame;
      skip p3's fsck when it was unmounted cleanly (keep it after a
      power loss; exFAT/FAT dirty bit); avoid a full udev coldplug before
      the UI; trim what S91 rebuilds on every boot.

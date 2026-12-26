@@ -154,6 +154,15 @@ O limite é o calor do chip. Jogue na bateria (carregar enquanto joga
 esquenta o chip e o deixa mais lento); alguns jogos pesados continuam
 lentos. Detalhes em [known-issues](known-issues.md#systems).
 
+**Roda jogos de Nintendo 3DS?**
+Com emulador, não. Mas o [Pocket Native](https://github.com/whovian64/pocket-native)
+(outro projeto) transforma no PC um jogo de 3DS que você mesmo extraiu em um
+jogo nativo. Copie a pasta `Pocket Native` dele para `ROMS/Ports` no cartão e
+abra o jogo em Explore → Ports. Testado com Super Mario 3D Land, em
+velocidade cheia. A primeira abertura prepara os gráficos por uns 3 minutos.
+A e B podem vir trocados: toque em Fn → Settings → Controls para mudar.
+Fn+Start fecha o jogo.
+
 ## Relatar um problema
 
 **Onde peço ajuda?**

@@ -63,9 +63,9 @@ MustardOS team.
 
 ## Systems
 
-- **Heavy systems are limited by heat, not settings:** PSP (God of War
-  at about 90 % speed), Dreamcast (most games full speed, some heavy
-  scenes slow down), Saturn (Sonic R races at 36–60 fps once the console
+- **Heavy systems are limited by heat, not settings:** PSP and
+  Dreamcast (most games run at or near full speed, the heaviest scenes
+  slow down), Saturn (Sonic R races at 36–60 fps once the console
   is hot). Play them on battery; charging while playing heats the
   SoC and slows the CPU.
 - **PlayStation:** the default is DavStation, with its own menu (Fn). muOS's

@@ -444,17 +444,17 @@ init, which runs `/usr/libexec/muos-rc start`:
 | 4b | (frontend) | M13: with `boot/factory_reset` 1 the menu opens MustardOS's first boot (muxinstall); its Install notes the format (`muos-install-task.sh`) and restarts |
 | 5 | S90 | muOS storage binds |
 | 6 | S91 | persistent muOS config, core assignments and per-output volume on p3 (`MUOS/port`); tmpfs views for other muOS paths; logs on p3 `MUOS/log/system` (three previous boots in `system.prev*`) |
-| 7 | S95 | audio (retried up to 3× within 25 s) + muinput; audio failure is non-fatal |
+| 7 | S95 | muinput; audio starts beside the next services (`S95muos-core audio-boot`, retried up to 3× within 25 s, log `/run/muos/core/audio-boot.log`, end marked by `core/audio-done`); audio failure is non-fatal; the menu's program and libraries and the GPU driver are read into the page cache |
 | 8 | S96 | input mapping |
 | 9 | S97 | battery (`mubattery`, `muos-lowbattery`), headphones (`muos-headphone`) |
 | 10 | S98 | user init scripts (p3 `MUOS/init`, only with `user_init=1`) |
-| 11 | S99 | UI frontend loop (+ `muos-hotkey`) |
+| 11 | S99 | UI frontend loop (+ `muos-hotkey`), after `core/audio-done` (46 s at most) |
 
-The menu is on screen about 23 s after power-on (5.10, m21j, measured
-2026-12-22; the kernel's clock counts from power-on on the RK3326): loader
-to kernel ~6.0 s, kernel to init ~1.7 s, `muos-rc` to the first paint
-~15.7 s (S90 1.4, S91 1.8, S95 4.3, S99 5.2 s). `/run/muos-rc.log` times
-are uptime, which starts with the kernel.
+The menu is on screen about 17 s after power-on: loader to kernel ~6.0 s
+(m21j, 2026-12-22), then the first paint 10.9-11.5 s after the kernel's start
+(m21w, 2026-12-26, warm reboots; v1.3.3: 17.6 s). `/run/muos-rc.log` times
+are uptime, which starts with the kernel, and it notes "ui: ready for the
+menu at", "audio at" and "ui: first paint at".
 
 - **Content:** Explore → `ROMS/<system>` → a libretro core in muxretro
   (saves and states on p3 `MUOS/pickles`) or a standalone emulator
@@ -590,6 +590,8 @@ in the script), then
 (`RESUME=1` goes on after a compile error), pinned by `stage-k510.sh pin`;
 `build-openbios.sh` makes DavStation's PS1 BIOS from source (run it before
 `build-davstation.sh`, which packs it);
+`build-flycast-jk.sh image|fetch|build` and `build-ppsspp-jk.sh fetch|build`
+(jokubasver's recipes, clang container);
 `build-davcast.sh fetch|build` (a new PGO profile: `generate`, play on the
 device with `GCOV_PREFIX` set, `pull`, `profile DIR`; `build-dsperate.sh fetch|build`
 the same way (`plain` = no profile; `t2-nds-ab.sh` with a variant called
@@ -597,6 +599,9 @@ the same way (`plain` = no profile; `t2-nds-ab.sh` with a variant called
 A new emulator is tested without a new image: its tree on p3 linked into
 `/opt/muos/share/emulator` (a boot tmpfs), changed `/usr/libexec` scripts
 bind-mounted, then `S99muos-ui stop`/`start`; all gone at a reboot.
+On the charger the thermal governor cuts the CPU at ~83 °C (down to 408
+MHz): use only windows with "cut 0", 1008 MHz as the bench clock, and let the
+console cool first (`T2_COOL`).
 Bench: `t2-emu-bench.sh` (emulators that log their own speed),
 `t2-davcast-ab.sh` and `t2-davstation-ab.sh` (builds and settings on one
 state), `t2-emu-sleep.sh` (volume bar, sleep, wake, quit and resume of a

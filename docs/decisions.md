@@ -372,5 +372,14 @@ overrides an earlier one where they conflict (noted inline).
     DavCast, before Pocket Native. Not now: the R35S is off. Plan: roadmap
     P3.
 
+103. (2026-12-26, the agent, on the user's order to choose the default by the
+    numbers and decide alone about the other) jokubasver's PPSSPP 2.0.2 is
+    the PSP default and his Flycast v2.7 the Dreamcast default: faster than
+    DavPSP and DavCast in every scene measured (emulator-survey). DavPSP and
+    DavCast stay selectable: they are independent engines, so a game that
+    fails in one may work in the other, and they use the same saves and
+    states. The two older builds they replace (PPSSPP 1.20.4, dArkOS's
+    Flycast v2.7) leave the image.
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

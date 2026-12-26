@@ -3,6 +3,29 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
+## v1.3.4 (not released yet)
+
+Faster PSP and Dreamcast, and the menu comes up about 6 seconds sooner.
+
+- **PSP: PPSSPP 2.0.2 with jokubasver's RK3326 work** is the new default: a
+  heavy fight in God of War: Chains of Olympus that ran at 67-84 % of full
+  speed now runs at 100 %. Your saves and save states are kept.
+- **Dreamcast: Flycast v2.7 with jokubasver's RK3326 work** is the new
+  default: Sonic Adventure 2, Power Stone 2 and Crazy Taxi run 8 to 14
+  points faster and show more pictures per second. Saves and save states
+  are kept.
+- **Prefer the previous ones?** DavPSP and DavCast stay selectable: X on the
+  game → Content Options → Content Core. Games with an emulator you chose
+  yourself keep it.
+- **Faster start:** the menu appears about 6 seconds sooner after power-on.
+- **3DS games through Pocket Native** (https://github.com/whovian64/pocket-native):
+  tested with Super Mario 3D Land from Explore → Ports, at full speed. The
+  graphics it prepares at the first start (2 to 3 minutes) are now kept on the
+  card; before, every restart of the console did it again. See the
+  [FAQ](../FAQ.md) for how the buttons are set.
+- **After closing a port with Fn+Start**, the GPU and the memory stayed at
+  their highest clock until the next game and used more battery. Fixed.
+
 ## v1.3.3
 
 djparentx's emulators for the RK3326 in their official 1.0.0 versions, built

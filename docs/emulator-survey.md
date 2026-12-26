@@ -10,21 +10,44 @@ arkos4clone's tree and release notes, the local references
 the emulators' pages and the R36S compatibility lists. r/R36S can't be read
 by the agent (Reddit refuses its tools): the user pastes or links threads.
 
-## Defaults and options (v1.3.3)
+## Defaults and options (since m21w; v1.3.3 had DavPSP and DavCast)
 
 | System | Default | Options | Bench |
 |---|---|---|---|
-| PSP | DavPSP | PPSSPP 1.20.4, 1.12.3, the libretro core | "DavOS's emulators" |
-| Dreamcast | DavCast | Flycast 2022 (libretro), Flycast v2.7 standalone | "DavOS's emulators" |
+| PSP | PPSSPP 2.0.2 (jokubasver) | DavPSP, PPSSPP 1.12.3, the libretro core | "jokubasver's PPSSPP and Flycast" |
+| Dreamcast | Flycast v2.7 (jokubasver) | DavCast, Flycast 2022 (libretro) | "jokubasver's PPSSPP and Flycast" |
 | PS1 | DavStation | pcsx_rearmed, swanstation | "DavOS's emulators" |
 | Saturn | YabaSanshiro-pirry | dArkOSen's YabaSanshiro | below |
 | NDS | DraStic (advanced) | DSperate | "DSperate against DraStic" |
 | N64 | Mupen64Plus standalone, Rice | mupen64plus-next | "N64", "arqN64" |
 | GBA | gpSP | arqGBA, mGBA | "arqGBA" |
 
-**Next to measure (decision 102):** jokubasver's PPSSPP 2.0.2 and Flycast
-v2.7 against DavPSP and DavCast; his numbers, sources and the plan are in
-roadmap P3.
+## jokubasver's PPSSPP and Flycast (2026-12-26, decision 103)
+
+Source: github.com/lcdyk0517/3326_cores_builds `17ad2102` (patches, PGO
+profiles), built here from source by `build-ppsspp-jk.sh` and
+`build-flycast-jk.sh` (clang 22, ThinLTO, the port's SDK). R35S, 5.10,
+Vulkan, CPU held at 1008 MHz, on the charger. Every window is gameplay with
+input, its first and last picture looked at; windows in which the thermal
+governor cut the clock are left out. "Pictures" = frames shown per second.
+
+| Scene | before | jokubasver's |
+|---|---|---|
+| PSP, God of War: Chains of Olympus, fight on the ship | DavPSP 67-84 %, 22.6 pictures | PPSSPP 2.0.2 **100 %, 30.5** |
+| DC, Sonic Adventure 2, running | DavCast 80 %, 24.8 | Flycast v2.7 **94 %, 36.8** |
+| DC, Power Stone 2, four-player fight | DavCast 82 %, 25.0 | **90 %, 53.2** |
+| DC, Crazy Taxi, race | DavCast 87 %, 26.5 | **96 %, 28.8** |
+
+- With every frame drawn: 74 against 86 %, 81 against 84-88 %, 88 against
+  96 % (same order). On OpenGL (the 4.4 kernel's path), Sonic Adventure 2:
+  74 against 91 %.
+- The speed counter was checked against the game's own clock (8.21 s real:
+  6.27 s in DavCast, 7.10 s in Flycast).
+- Settings that won: automatic frame skip 2 (94 % against 84 % without),
+  SH4 at its stock 200 MHz (150 brings nothing), vsync on (costs nothing).
+- Save states load both ways between DavCast and this Flycast; PPSSPP 2.0.2
+  loads the states of DavPSP and 1.12.3.
+- jokubasver has no N64 emulator of his own.
 
 **YabaSanshiro-pirry bench (2026-12-23, R35S, 5.10; the console hot and
 charging, 80–84 °C, clock throttled to 1008 MHz and below in both runs):**
@@ -47,7 +70,7 @@ also writes a new U-Boot at sector 16384 and drops the uInitrd):
 |---|---|---|---|
 | PSP | **DavPSP** (PPSSPP 1.20.4 fork: GE thread, ARM64 JIT, texture cache, SoundTouch) | public, GPL-2.0+: github.com/djparentx/DavPSP v1.0.0 | built (`build-ppsspp-sa.sh build dav`), launcher `muos-ppsspp --dav`, `ext-davpsp` |
 | PS1 | **DavStation** (replaces DuckStation standalone) | public, GPL-3.0: github.com/djparentx/DavStation v1.0.0 | the default since m21r (`build-davstation.sh`, `ext-davstation`; bench below), with OpenBIOS (`build-openbios.sh`); the "GPL-3.0 OR CC-BY-NC-ND" files are used under GPL-3.0 |
-| DC, Naomi, Atomiswave | **DavCast** standalone + a davcast libretro core (replace Flycast) | public, GPL-2.0: github.com/djparentx/Davcast v1.0.0 (Flycast v2.7 fork) | the DC default since m21r (`build-davcast.sh`, `ext-davcast`), own PGO profile (theirs is for GCC 14); bench below |
+| DC, Naomi, Atomiswave | **DavCast** standalone + a davcast libretro core (replace Flycast) | public, GPL-2.0: github.com/djparentx/Davcast v1.0.0 (Flycast v2.7 fork) | the DC default m21r-m21u, now an option (`build-davcast.sh`, `ext-davcast`), own PGO profile (theirs is for GCC 14); bench below |
 | Saturn | yabasanshiro-pirry (kept) | public | the port's default too (above) |
 
 **DavPSP bench (2026-12-22, R35S, 5.10 Vulkan, CPU 1296 / GPU 520 MHz,
@@ -57,7 +80,7 @@ DavPSP **27–28/30 (88–93 %)**, 27.8–28.0 flips/s, 85–86 °C; PPSSPP 1.20
 15.3 flips/s (~51 %) on the same state. PPSSPP 1.12.3 (the default
 until v1.3.2; its own state of the same fight, `gow-2021.ppst`, loaded by
 key): 16–23/30 (53–74 %) by its counter (its flip count, 40/s, is not
-usable). DavPSP is the fastest PSP emulator the port has measured.
+usable). DavPSP was the fastest until 2026-12-26 (above).
 
 **v1.0.0 bench (2026-12-24, R35S, 5.10 Vulkan, CPU 1296 MHz; scenes looked
 at):** emulated speed.
@@ -116,7 +139,7 @@ no mailbox), no tearing. (Snapshot; it needed a real BIOS.) Resume state on quit
 |---|---|---|---|
 | N64 | mupen64plus with **GLideN64** or Glide64mk2 (dArkOSen `n64.sh` offers all three) | community lists: Rice the fastest on RK3326, GLideN64 more accurate and heavier; some games work with one plugin only | a per-game choice for games Rice draws wrongly; not a default change |
 | PS1 | **DuckStation standalone** (dArkOSen, ROCKNIX) | more accurate, heavier | superseded: DavStation is a DuckStation fork |
-| DC | flycast2021 libretro (ROCKNIX's RK3326 default) | no numbers | superseded by DavCast unless it beats it |
+| DC | flycast2021 libretro (ROCKNIX's RK3326 default) | no numbers | superseded |
 | DOS | dosbox-staging / DOSBox-X standalone | none for RK3326 | low priority |
 | Arcade | MAME 2003-Plus, AdvanceMAME beside FBNeo | — | per-game alternative; low priority |
 
@@ -220,8 +243,34 @@ only). New since November, by interest for the port:
 - PS2 (ARMSX2 3.0.3), Dolphin, Azahar: still updated there; the assessment
   below stands (light games at best, 1 GB of RAM).
 - Its Flycast 2022 patch only touches the build. Its PPSSPP and Flycast v2.7
-  changed a lot on 2026-12-24: next section. A MAILBOX present mode for the Vulkan display layer
+  are the port's defaults (above). A MAILBOX present mode for the Vulkan display layer
   (`vulkan-wsi-layer-0002`) is an idea for our FIFO-only one.
+
+## What else is worth porting (repositories read 2026-12-26)
+
+jokubasver's work (lcdyk0517/3326_cores_builds, `17ad2102`), DavOS
+(djparentx) and arkos4clone, compared with what the port has. Nothing here
+was built or measured by us; the order is the recommendation.
+
+| # | What | Why | Cost and doubts |
+|---|---|---|---|
+| 1 | **PS2: ARMSX2 3.0.6 + malisx2 0.8.1** (their build: `build_armsx2.sh`) | the only new console within reach; his R36S: Metal Slug Anthology 100 %, Ratchet & Clank 93-97 % (but ~8 pictures/s), God of War 26 % | a second GPU driver, ~50 MB, a real BIOS, sleep must close it: an optional download on p3 (Extras), not in the image; light 2D games only |
+| 2 | **Naomi and Atomiswave** on the new Flycast v2.7 | the emulator is in the image already and now ~10 points faster | folders, core assignments, BIOS check; needs test ROMs |
+| 3 | **arqGBA 2.6.1** (we ship 2.5 as an option) | same author, active | a pin change and the bench of the three scenes |
+| 4 | **Halo: Combat Evolved** (native port, CC0; DavOS's R36S build is a work in progress) | same class as Pocket Native: goes in Ports, needs the user's own disc | nothing to build here; try its release as a port, then a FAQ line |
+| 5 | **MAILBOX presenting** in the Vulkan display layer (his `vulkan-wsi-layer` patch) | could show more pictures/s in every Vulkan emulator without tearing | touches the driver stack: only with an A/B on PSP and DC |
+
+Not worth it now: **Dolphin** (GameCube/Wii) and **Azahar** (3DS): too heavy
+for 1 GB and four A35 cores (Pocket Native covers 3DS better); **Ymir** and
+Mednafen for Saturn (accuracy, slower than pirry's); his **pcsx_rearmed** and
+**gpSP** forks (DavStation and gpSP are at full speed here); his arqN64 recipe
+(older than the one measured here); DavMP3, Kodi, Ruffle and KrKr2 (not
+emulators of systems the port has, no request for them).
+
+DavOS's kernel moved after our pin (`fec2d9be`): `6fc5ffa6` adds a
+`rockchip,key` driver for the clones' volume buttons (we carry our own
+`/muos-adc-keys` node), `ba197021` restores the MMC card type limits. Take
+them with the next kernel build, not alone.
 
 ## Standalones for systems the port does not have
 

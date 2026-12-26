@@ -4,6 +4,37 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
+## jokubasver's emulators, faster boot, Pocket Native (2026-12-26, m21w)
+
+One unattended night. Decisions 102 and 103; benches: emulator-survey
+"jokubasver's PPSSPP and Flycast".
+- **DavOS's emulators:** no change after our pins (only README/CHANGELOG).
+- **PPSSPP 2.0.2 and Flycast v2.7 (jokubasver)** built from source, the PSP
+  and DC defaults; DavPSP and DavCast stay selectable. Folder defaults move by
+  the migrations `p3-joku-psp` and `p3-joku-dc` (per-game choices untouched);
+  the first PSP start renews `ppsspp.ini` (the old one stays as
+  `ppsspp.ini.v1.20`) and copies the save states of DavPSP and 1.12.3.
+  Flycast keeps its data folder (memory cards, states); its settings are
+  `config/flycast/emu-v2.7.cfg`.
+- **Faster boot:** first paint 17.6 → 10.9-11.5 s after the kernel's start
+  (12.0 s on the very first start with its migrations); audio up at the first
+  attempt in all 12 starts where it was read. No boot file,
+  kernel or bootloader touched. What changed: roadmap "Faster boot".
+- **Pocket Native 0.7.5:** roadmap P3; three faults of ours fixed.
+- **Issue #9** (battery calibration app): analysed in the local issues file.
+- **T2 on the trial root, then write-p2 and a normal start:** both
+  migrations; PSP bench repeated with the image's binary (100 %, 30.5
+  pictures/s, no thermal cut); sleep, wake, sound, volume bar, quit and
+  resume in both emulators; NES, CTR, SM64, DavPSP and DavCast start, sound
+  and quit; on the 4.4 kernel (one-shot trial): menu at 11.8 s, both new
+  emulators on OpenGL, back to Vulkan on 5.10. PPSSPP opened 31 times of 31
+  without the frame probe.
+- **Seen, test only:** `swapstat.so` (t2-swapstat.sh) preloaded into a Vulkan
+  emulator can hang it at the start: Flycast always, PPSSPP once in about ten. The
+  scripts for Flycast delete it first.
+- m21v (the same without the ports' cache folder) was replaced the same
+  night.
+
 ## Dav v1.0.0 — DavCast and DavStation as defaults (2026-12-24, m21r to m21t)
 
 Decisions 99-101; benches in emulator-survey.md. DavPSP needed nothing: the
