@@ -157,7 +157,7 @@ lentos. Detalhes em [known-issues](known-issues.md#systems).
 **Roda jogos de Nintendo 3DS?**
 Alguns, com o [Pocket Native](https://github.com/whovian64/pocket-native)
 (outro projeto, que não é um emulador). Ponha os jogos que você mesmo extraiu
-(`.3ds`, `.cci` ou `.cia`) em `ROMS/3DS` e abra um deles em Explore → 3DS. Na
+(`.3ds`, `.cci` ou `.cia`) em `ROMS/3DS` e abra um deles em Explore → Nintendo 3DS. Na
 primeira vez, o console baixa o Pocket Native (cerca de 35 MB, precisa de
 Wi-Fi) e prepara o jogo, em cerca de um minuto; depois o jogo abre direto. Nos
 primeiros minutos ele também prepara os gráficos e pode engasgar. Testado com

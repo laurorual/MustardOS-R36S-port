@@ -153,7 +153,7 @@ slow. Details in [known-issues](docs/known-issues.md#systems).
 **Can it run Nintendo 3DS games?**
 Some of them, through [Pocket Native](https://github.com/whovian64/pocket-native)
 (a separate project, not an emulator). Put games you dumped yourself (`.3ds`,
-`.cci` or `.cia`) in `ROMS/3DS` and open one from Explore → 3DS. The first
+`.cci` or `.cia`) in `ROMS/3DS` and open one from Explore → Nintendo 3DS. The first
 time, the console downloads Pocket Native (about 35 MB, needs Wi-Fi) and
 prepares the game, in about a minute; after that the game opens directly. In
 its first minutes it also prepares graphics, so it can stutter. Tested with

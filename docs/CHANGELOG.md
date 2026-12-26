@@ -3,7 +3,7 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
-## v1.3.4 (not released yet)
+## v1.3.4
 
 Faster PSP and Dreamcast, and the menu comes up about 6 seconds sooner.
 
@@ -19,11 +19,11 @@ Faster PSP and Dreamcast, and the menu comes up about 6 seconds sooner.
   yourself keep it.
 - **Faster start:** the menu appears about 6 seconds sooner after power-on.
 - **3DS games** through Pocket Native (https://github.com/whovian64/pocket-native):
-  put your games in `ROMS/3DS` and open them like any other. The first one
-  downloads Pocket Native (about 35 MB) and prepares the game in under a
-  minute. Tested with Super Mario 3D Land, at full speed. Already had it in
-  `ROMS/Ports`? That folder keeps working, and its saves are copied over. See
-  the [FAQ](../FAQ.md).
+  put your games in `ROMS/3DS` and open them like any other (Explore →
+  Nintendo 3DS). The first one downloads Pocket Native (about 35 MB) and
+  prepares the game in under a minute. Tested with Super Mario 3D Land, at
+  full speed. Already had it in `ROMS/Ports`? That folder keeps working, and
+  its saves are copied over. See the [FAQ](../FAQ.md).
 - **Two old options are gone:** Flycast 2022 (Dreamcast) and PPSSPP 2021 (PSP).
   Games set to them now open in the default emulator.
 - **Ports in a folder of their own** inside `ROMS/Ports` now open without
