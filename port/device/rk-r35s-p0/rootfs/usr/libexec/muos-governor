@@ -21,6 +21,10 @@
 #   muos-governor GOV    governor + caps
 #   muos-governor cap    caps only (muos-rc, before the first service: the
 #                        kernel boots with the performance governor)
+#   muos-governor guard  caps again every 10 s while a port runs: some raise
+#                        scaling_max_freq to the chip's top (Pocket Native),
+#                        over the user's Danger cap (decision 13: not every
+#                        unit is stable above 1296 MHz)
 cpu=/sys/devices/system/cpu/cpu0/cpufreq
 gpu=/sys/class/devfreq/ff400000.gpu
 caps() {
@@ -44,14 +48,35 @@ caps() {
     printf '%s\n' "$v" > "$gpu/max_freq" 2>/dev/null
 }
 gov=${1:?usage: muos-governor GOV|cap}
-if [ "$gov" = cap ]; then caps; exit 0; fi
 dmc=/sys/class/devfreq/dmc
+# The kernel's own GPU and DDR governors, noted once at boot (muos-rc's
+# "cap", before anything changes them): a port that sets its own and is
+# ended before it puts them back (Pocket Native's engine/power, Fn+Start)
+# left GPU and DDR at their top speed in the menu.
+boot=/run/muos/devfreq.boot
+if [ ! -s "$boot" ]; then
+    mkdir -p /run/muos
+    echo "$(cat "$gpu/governor" 2>/dev/null || echo -) $(cat "$dmc/governor" 2>/dev/null || echo -)" > "$boot"
+fi
+read -r gpu_gov dmc_gov < "$boot"
+if [ "$gov" = cap ]; then caps; exit 0; fi
+if [ "$gov" = guard ]; then
+    while sleep 10; do
+        v=$(head -n1 /opt/muos/config/danger/cpu_max 2>/dev/null)
+        case "$v" in 0) exit 0 ;; ''|*[!0-9]*) v=1296000 ;; esac
+        # (the thermal governor lowers this value too: only a higher one counts)
+        [ "$(cat "$cpu/scaling_max_freq")" -le "$v" ] || caps
+    done
+fi
 saved=/run/muos/dmc_governor
 grep -qw "$gov" "$cpu/scaling_available_governors" 2>/dev/null || gov=ondemand
 [ "$(cat "$cpu/scaling_governor" 2>/dev/null)" = "$gov" ] ||
     printf '%s\n' "$gov" > "$cpu/scaling_governor" || exit 1
 caps
 
+if [ -w "$gpu/governor" ] && [ "$gpu_gov" != - ] && [ "$(cat "$gpu/governor")" != "$gpu_gov" ]; then
+    printf '%s\n' "$gpu_gov" > "$gpu/governor" 2>/dev/null
+fi
 if [ -w "$gpu/min_freq" ]; then
     list=$(tr ' ' '\n' < "$gpu/available_frequencies" | grep . | sort -n)
     # M20: Advanced -> Maximum GPU (upstream module.sh maxgpu): the floor at
@@ -76,6 +101,8 @@ if [ -w "$dmc/governor" ]; then
         printf 'performance\n' > "$dmc/governor"
     elif [ -s "$saved" ]; then
         cat "$saved" > "$dmc/governor" && rm -f "$saved"
+    elif [ "$dmc_gov" != - ] && [ "$(cat "$dmc/governor")" != "$dmc_gov" ]; then
+        printf '%s\n' "$dmc_gov" > "$dmc/governor" 2>/dev/null
     fi
 fi
 # A colour shader's DDR floor (muos-shader-floor) ends with its flag.
