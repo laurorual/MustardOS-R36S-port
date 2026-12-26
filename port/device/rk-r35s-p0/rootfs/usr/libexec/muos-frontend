@@ -315,7 +315,10 @@ launch_content() {
             foreground external
             pulse_server
             /usr/libexec/muos-governor guard > /dev/null 2>&1 & guard=$!
-            run_session /opt/muos/log/port.log bash "$content"
+            # caches that must outlive the boot, /root is in RAM: Pocket
+            # Native's built shaders (minutes at every first start otherwise)
+            mkdir -p /userdata/MUOS/port/cache
+            run_session /opt/muos/log/port.log env XDG_CACHE_HOME=/userdata/MUOS/port/cache bash "$content"
             kill "$guard" 2>/dev/null
         elif [ "$ext" = ppsspp ] && case "$core $launch" in *ext-ppsspp-2021*) true ;; *) false ;; esac; then
             run_child /usr/libexec/muos-ppsspp --2021 "$content" >> /opt/muos/log/frontend.log 2>&1
