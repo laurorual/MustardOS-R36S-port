@@ -12,7 +12,6 @@ ecwolf_libretro.so 2026-08-20
 fake08_libretro.so 2026-06-13
 fbneo_libretro.so 2026-11-28
 fceumm_libretro.so 2026-11-22
-flycast2022_libretro.so 2022-04-06
 flycast_libretro.so 2026-08-14
 gambatte_libretro.so 2026-11-27
 gearboy_libretro.so 2026-11-27

@@ -42,14 +42,7 @@ ARCADE|fbneo_libretro.so|Arcade|mu-finalburn neo|performance
 # run here (the user, 2026-11-20): PSP = standalone PPSSPP (muos-ppsspp).
 # Decision 23 (2026-11-20: the fastest emulator, closed source allowed):
 # NDS = DraStic (muos-drastic); melonDS stays as the libretro choice.
-# PSP = PPSSPP v1.12.3 (dArkOSen's standalone-2021, faster here), v1.20.4
-# stays as the second choice.
-# DC (M8 T3 8: Power Stone 2 slow on Flycast v2.7, flycast_libretro.so,
-# kept as the second choice): dArkOSen's libretro Flycast of April 2022
-# (flycast2022_libretro.so, LOW_END defaults: 320x240, no synchronous
-# rendering, i.e. full game speed with dropped frames instead of slow
-# motion; core 6.5 ms per frame vs 11.6 ms on v2.7). DC and Saturn need
-# their BIOS (MUOS/bios).
+# DC and Saturn need their BIOS (MUOS/bios).
 # Decision 103: jokubasver's Flycast v2.7 and PPSSPP 2.0.2 (faster than
 # DavCast and DavPSP, which stay as the second choices).
 DC|ext-flycast|Sega Dreamcast|ext-flycast-sa|performance

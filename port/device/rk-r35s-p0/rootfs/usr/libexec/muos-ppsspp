@@ -1,15 +1,15 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
-# muos-ppsspp [--2021|--dav] ROM: standalone PPSSPP (PSP), run by
+# muos-ppsspp [--dav] ROM: standalone PPSSPP (PSP), run by
 # muos-frontend for "ext-ppsspp": v2.0.2 with jokubasver's RK3326 patches
 # (build-ppsspp-jk.sh; decision 103: the PSP default, God of War's fight at
 # 100 % and 1008 MHz against 67-84 % on DavPSP). With --dav "ext-davpsp"
-# (DavPSP, the second choice), with --2021 "ext-ppsspp-2021" (v1.12.3,
-# dArkOSen's standalone-2021). Each has its own memory stick (states and
-# ini differ): p3 MUOS/port/ppsspp, .../davpsp, .../ppsspp-2021/ppsspp,
-# and all share PSP/SAVEDATA. 2.0.2 runs beside DavStation's SDL3 (RPATH).
-# Settings and controls: /usr/share/muos-r35s/ppsspp (2021: dArkOS's
-# RG351MP files), copied once; later changes in PPSSPP's own menu stay. As
+# (DavPSP, the second choice). Each has its own memory stick (states and
+# ini differ): p3 MUOS/port/ppsspp and .../davpsp, sharing PSP/SAVEDATA.
+# v1.12.3 (.../ppsspp-2021/ppsspp) left the image with decision 106.
+# 2.0.2 runs beside DavStation's SDL3 (RPATH).
+# Settings and controls: /usr/share/muos-r35s/ppsspp,
+# copied once; later changes in PPSSPP's own menu stay. As
 # dArkOSen's ppsspp.sh, the backend is forced on every start: M19
 # (decision 79) Vulkan on the 5.10 kernel (libmali g29p1; God of War +15 %
 # on 1.12.3, +14 % on 1.20.4), OpenGL on 4.4 (r13p0 has no Vulkan). Both
@@ -33,13 +33,12 @@
 set -u
 name=ppsspp cfg=/userdata/MUOS/port stick=ppsspp ini=ppsspp.ini
 case ${1:-} in
---2021) name=ppsspp-2021 cfg=/userdata/MUOS/port/ppsspp-2021; shift ;;
 --dav) name=davpsp stick=davpsp ini=davpsp.ini; shift ;;
 esac
 emu=/opt/muos/share/emulator/$name
 # T2 hook (t2-psp-fps.sh T2_PSP_EMU): another PPSSPPSDL build to compare
 [ -s /run/muos/ppsspp-emu ] && emu=$(cat /run/muos/ppsspp-emu)
-# M19: per version (/run/muos/ppsspp-2021-emu: the 2021 core's build)
+# M19: per version (/run/muos/davpsp-emu)
 [ -s "/run/muos/$name-emu" ] && emu=$(cat "/run/muos/$name-emu")
 sys=$cfg/$stick/PSP/SYSTEM
 rom=${1:?rom}
@@ -85,13 +84,6 @@ backend='0 (OPENGL)'
 # shellcheck disable=SC1091
 [ -s /run/muos/ppsspp-env ] && . /run/muos/ppsspp-env
 sed -i "/^GraphicsBackend =/c\\GraphicsBackend = $backend" "$sys/$ini"
-# M8 T3 4 (God of War: black sky, no post-processing): v1.12's
-# RenderingMode 0 is non-buffered rendering (dArkOSen's ini); buffered
-# costs ~8 % at a fixed CPU clock (t2-psp-fps.sh). Once for an ini seeded
-# before (the user can still pick non-buffered in PPSSPP's menu).
-if [ "$name" = ppsspp-2021 ] && [ ! -e "$sys/.muos-buffered" ]; then
-    sed -i '/^RenderingMode =/c\RenderingMode = 1' "$sys/ppsspp.ini" && : > "$sys/.muos-buffered"
-fi
 # Round 19 T3: no state on quit, so no auto-load either; m19c's configs
 # (the .muos-autoload marker) go back to AutoLoadSaveState 0 once.
 if [ -e "$sys/.muos-autoload" ]; then

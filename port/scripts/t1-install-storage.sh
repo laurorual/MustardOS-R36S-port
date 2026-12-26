@@ -43,7 +43,7 @@ fresh() { # a first-boot p3 tree in $w/t/data (+ request FS)
     echo 1 > "$d/MUOS/port/config/boot/factory_reset"; echo "Portuguese (BR)" > "$d/MUOS/port/config/settings/general/language"
     echo /usr/share/zoneinfo/America/Sao_Paulo > "$d/MUOS/port/config/localtime"
     : > "$d/MUOS/port/seeded-theme/MustardOS"; echo boot > "$d/MUOS/log/system.log"
-    mkdir -p "$d/MUOS/pickles/coreopt/core"; printf "[options]\nreicast_framerate=normal\n" > "$d/MUOS/pickles/coreopt/core/flycast2022.ini" # the S91 seed
+    mkdir -p "$d/MUOS/pickles/coreopt/core"; printf "[options]\nreicast_framerate=normal\n" > "$d/MUOS/pickles/coreopt/core/flycast.ini" # a core option file
     printf "MUOS-R35S-DATA-V1\n" > "$d/.muos-r35s-data-v1"
     # v1.2.1: muos-seed-share puts the Scrappy stub there before the Install
     mkdir -p "$d/MUOS/application" "$d/MUOS/port/seeded-app"; cp -R /usr/share/muos-r35s/scrappy-stub "$d/MUOS/application/Scrappy"

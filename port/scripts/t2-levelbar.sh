@@ -15,7 +15,7 @@
 #      (SDL2 patch 0004); the bar in it (Godot frt, SDL_GL_SwapWindow)
 #   4. the bar in the official PICO-8 (SDL_RenderPresent), if installed
 #   5. the bar in the standalone emulators with test content on the bench
-#      (Mupen64Plus, PPSSPP 2021, Flycast, DraStic; t2-standalone.sh writes
+#      (Mupen64Plus, PPSSPP, Flycast, DraStic; t2-standalone.sh writes
 #      their frame rate and CPU share to the log)
 # Frame grabs in build/logs/m12/levelbar-*.ppm.
 #   t2-levelbar.sh
@@ -101,7 +101,7 @@ while read -r n core dir file p; do
     say "ok   5: bar in $n; $(grep -a -m1 "^ *[0-9]" "$out/lb-$n.log" | tr -s ' ' | cut -c1-80)"
 done << 'LIST'
 n64 ext-mupen64plus-rice N64 Mario_Kart_64_(USA).z64 mupen64plus
-psp ext-ppsspp-2021 PSP God_of_War_-_Chains_of_Olympus_(USA).iso PPSSPPSDL
+psp ext-ppsspp PSP God_of_War_-_Chains_of_Olympus_(USA).iso PPSSPPSDL
 dc ext-flycast DC Power_Stone_2_(USA).cue flycast
 nds ext-drastic NDS New_Super_Mario_Bros._(USA).nds drastic
 LIST

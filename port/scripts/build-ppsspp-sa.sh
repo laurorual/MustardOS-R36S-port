@@ -15,15 +15,10 @@
 #                              the pinned tarball of build-cores.sh (row
 #                              ppsspp) -> build/m8/ppsspp/tree/opt/muos/
 #                              share/emulator/ppsspp/ (PPSSPPSDL, assets/)
-#   build-ppsspp-sa.sh build 2021   v1.12.3 -> build/m8/ppsspp-2021/tree
-#                              (share/emulator/ppsspp-2021)
 #   build-ppsspp-sa.sh build vk     M19 (5.10 + libmali g29p1): v1.20.4 with
 #                              Vulkan through VK_KHR_display on SDL's
 #                              KMSDRM window (needs an SDL2 built with
 #                              Vulkan) -> build/m8/ppsspp-vk/tree
-#   build-ppsspp-sa.sh build 2021vk M19 T3 round 16: v1.12.3 (its CPU core is
-#                              faster than 1.20's on God of War) with the same
-#                              Vulkan options -> build/m8/ppsspp-2021-vk/tree
 #   build-ppsspp-sa.sh fetch dav    network: DavPSP's diff (below)
 #   build-ppsspp-sa.sh build dav    DavPSP v1.0.0 (djparentx, DavOS's PSP
 #                              default) with the Vulkan options ->
@@ -31,18 +26,6 @@
 set -euo pipefail
 export LC_ALL=C
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
-# VARIANT 2021 (M8 T3 3, the user: test dArkOSen's other PSP emulator):
-# dArkOS's "standalone-2021", tag v1.12.3 + its ppsspp-2021 patches
-# (port/patches/ppsspp-2021: 001-005, 008, 009; 010 is the port's: the
-# emulated RAM through shm_open, v1.12 left a 151 MB file in / per start),
-# same flags. dArkOS's 006 (fix-fmv-stutter: SetupStreams skipped, the
-# old "reads too much" FFmpeg path) is left out (M22 round 11, first
-# suspect of God of War's opening OOM; videos play at full rate without
-# it). 011 is the port's: with FrameSkip 1 (dArkOS's ini) a video drawn
-# from memory can land only in skipped flips; the host frame then never
-# ends (screen frozen) and every DrawPixels upload stays queued (+15 MB/s
-# until the OOM killer, round 12); output is forced after 4 flips
-# without any.
 # VARIANT dav (P3, decision 82: DavOS's emulators first): DavPSP is
 # PPSSPP v1.20.4 (fa50bb19, the ppsspp row) plus djparentx's changes (GE
 # thread, ARM64 JIT, texture cache, SoundTouch time-stretch; dArkOS's
@@ -58,11 +41,6 @@ xc='' xcxx='-fpermissive' xld='' vk=OFF
 [ "$variant" != vk ] || { name=ppsspp-vk vk=ON; }
 fl='-Ofast -D_NDEBUG -march=armv8-a+crc -mtune=cortex-a35 -ftree-vectorize -funsafe-math-optimizations'
 [ "$variant" != dav ] || { name=davpsp vk=ON target=davpsp xcxx="$fl -fpermissive"; }
-# 2021 code predates GCC 14's header clean-ups (strcasecmp, uint8_t)
-case $variant in 2021*) ;; *) false ;; esac && { row=ppsspp2021 name=ppsspp-2021 patches=$repo/port/patches/ppsspp-2021
-    xc='-include strings.h' xcxx='-fpermissive -include cstdint -include strings.h'
-    xld=-no-pie; } # its bundled FFmpeg .a files are not PIC (dArkOS rebuilds them)
-[ "$variant" != 2021vk ] || { name=ppsspp-2021-vk vk=ON; }
 work=$repo/build/phase4 area=$repo/build/m8/$name
 tree=$area/tree dest=opt/muos/share/emulator/$name
 mkdir -p "$area/logs"
@@ -127,5 +105,5 @@ aarch64-buildroot-linux-gnu-strip "$TARGET"'
     rm -rf "$stage"
     (cd "$tree/$dest" && find . -type f | sort | xargs -d '\n' sha256sum > "$area/SHA256SUMS")
     du -sh "$tree/$dest"; grep -c . "$area/SHA256SUMS" ;;
-*) sed -n '3,29p' "$0"; exit 2 ;;
+*) sed -n '3,25p' "$0"; exit 2 ;;
 esac

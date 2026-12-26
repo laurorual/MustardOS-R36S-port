@@ -3,10 +3,9 @@
 # shellcheck disable=SC2016,SC2034
 # T2: Dreamcast (libretro Flycast) speed per core-option set (M8 T3 8:
 # "not playable"). The core is the DC folder's assignment (core.cfg):
-# Flycast v2.7 (flycast) or Flycast 2022 (flycast2022, M8c). Each VARIANT
+# Flycast v2.7 (flycast). Each VARIANT
 # writes pickles/coreopt/core/<core>.ini, starts Power Stone 2 from a test
-# state (p3 MUOS/t2/dc-fight for v2.7: the user's mid-fight state, paused:
-# A = Cancel; MUOS/t2/dc-fight-2022 for 2022: the user's M8c T3 fight),
+# state (p3 MUOS/t2/dc-fight: the user's mid-fight state, paused: A = Cancel),
 # runs SECS seconds and reads muxretro's performance.csv (present Hz,
 # core ms per frame). The user's ini is restored afterwards.
 #   t2-dc-fps.sh [SECS] VARIANT...   variants: see opts() below

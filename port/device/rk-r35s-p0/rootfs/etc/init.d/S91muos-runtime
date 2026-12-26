@@ -127,53 +127,22 @@ case "${1:-}" in
         done
         echo n64-standalone >> "$mig"; sync
     fi
-    # m8-heavy-defaults (decision 23, M8 T3: the fastest emulator): PSP
-    # defaults to PPSSPP v1.12.3 (ext-ppsspp-2021), NDS to DraStic. As
-    # n64-standalone: only the folder seeds and per-game assignments equal
-    # to the old default move.
+    # m8-heavy-defaults (decision 23, M8 T3: the fastest emulator): NDS
+    # defaults to DraStic. As n64-standalone: only the folder seeds and
+    # per-game assignments equal to the old default move.
     if ! grep -qx m8-heavy-defaults "$mig"; then
-        for m in "PSP ext-ppsspp ext-ppsspp ext-ppsspp-2021 ext-ppsspp-2021 ppsspp-2021" \
-                 "NDS melonds_libretro.so mu-melonds ext-drastic ext-drastic drastic"; do
-            # shellcheck disable=SC2086 # one field per word
-            set -- $m
-            [ -d "/opt/muos/share/emulator/$6" ] || continue
-            for f in "$port/info-content/$1"/*.cfg; do
+        if [ -d /opt/muos/share/emulator/drastic ]; then
+            for f in "$port/info-content/NDS"/*.cfg; do
                 [ -f "$f" ] || continue
                 if [ "${f##*/}" = core.cfg ]; then a=1 b=5; else a=2 b=6; fi
-                [ "$(sed -n "${a}p" "$f")" = "$2" ] && [ "$(sed -n "${b}p" "$f")" = "$3" ] || continue
-                sed -i "${a}s/.*/$4/;${b}s/.*/$5/" "$f" && echo "runtime: migrated ${f#"$port"/} -> $4"
+                [ "$(sed -n "${a}p" "$f")" = melonds_libretro.so ] && [ "$(sed -n "${b}p" "$f")" = mu-melonds ] || continue
+                sed -i "${a}s/.*/ext-drastic/;${b}s/.*/ext-drastic/" "$f" && echo "runtime: migrated ${f#"$port"/} -> ext-drastic"
             done
-        done
+        fi
         echo m8-heavy-defaults >> "$mig"; sync
     fi
-    # p3-davpsp (P3, 2026-12-22, the user): PSP defaults to DavPSP
-    # (ext-davpsp, the fastest: God of War 88-93 % vs 53-74 % on 1.12.3).
-    # Only the folder's own assignment moves, and only if it is still the
-    # old default; per-game choices stay.
-    if ! grep -qx p3-davpsp "$mig"; then
-        f=$port/info-content/PSP/core.cfg
-        if [ -d /opt/muos/share/emulator/davpsp ] && [ -f "$f" ] &&
-           [ "$(sed -n 1p "$f")" = ext-ppsspp-2021 ] && [ "$(sed -n 5p "$f")" = ext-ppsspp-2021 ]; then
-            sed -i '1s/.*/ext-davpsp/;5s/.*/ext-davpsp/' "$f" && echo "runtime: migrated info-content/PSP/core.cfg -> ext-davpsp"
-        fi
-        echo p3-davpsp >> "$mig"; sync
-    fi
-    # m8c-dc-2022 (M8 T3 8): DC defaults to dArkOSen's 2022 Flycast; the
-    # same rule (only assignments equal to the old default move).
-    if ! grep -qx m8c-dc-2022 "$mig"; then
-        if [ -f /opt/muos/share/core/flycast2022_libretro.so ]; then
-            for f in "$port/info-content/DC"/*.cfg; do
-                [ -f "$f" ] || continue
-                if [ "${f##*/}" = core.cfg ]; then a=1 b=5; else a=2 b=6; fi
-                [ "$(sed -n "${a}p" "$f")" = flycast_libretro.so ] && [ "$(sed -n "${b}p" "$f")" = mu-flycast ] || continue
-                sed -i "${a}s/.*/flycast2022_libretro.so/;${b}s/.*/mu-flycast 2022/" "$f" && echo "runtime: migrated ${f#"$port"/} -> flycast2022"
-            done
-        fi
-        echo m8c-dc-2022 >> "$mig"; sync
-    fi
     # m8d-saturn-sa (M8 item 17): Saturn defaults to the standalone
-    # YabaSanshiro; as m8c-dc-2022 (only assignments equal to the old
-    # default move).
+    # YabaSanshiro (only assignments equal to the old default move).
     if ! grep -qx m8d-saturn-sa "$mig"; then
         if [ -x /opt/muos/share/emulator/yabasanshiro/yabasanshiro ]; then
             for f in "$port/info-content/SATURN"/*.cfg; do
@@ -185,8 +154,9 @@ case "${1:-}" in
         fi
         echo m8d-saturn-sa >> "$mig"; sync
     fi
-    # p3-pirry (P3, decision 53): Saturn defaults to yabasanshiro-pirry; the
-    # same rule as p3-davpsp.
+    # p3-pirry (P3, decision 53): Saturn defaults to yabasanshiro-pirry. Only
+    # the folder's own assignment moves, and only if it is still the old
+    # default; per-game choices stay.
     if ! grep -qx p3-pirry "$mig"; then
         f=$port/info-content/SATURN/core.cfg
         if [ -d /opt/muos/share/emulator/yabasanshiro-pirry ] && [ -f "$f" ] &&
@@ -195,23 +165,18 @@ case "${1:-}" in
         fi
         echo p3-pirry >> "$mig"; sync
     fi
-    # p3-davcast, p3-davstation (decision 100): Dreamcast defaults to DavCast
-    # 1.0.0 (Crazy Taxi 96 % vs 74-82 % on Flycast 2022), PlayStation to
-    # DavStation 1.0.0 (Tekken 3 96 % vs 81 % on pcsx_rearmed); the same rule
-    # as p3-davpsp.
-    for x in "p3-davcast DC flycast2022_libretro.so davcast" "p3-davstation PSX pcsx_rearmed_libretro.so davstation"; do
-        # shellcheck disable=SC2086 # four words
-        set -- $x
-        grep -qx "$1" "$mig" && continue
-        f=$port/info-content/$2/core.cfg
-        if [ -d "/opt/muos/share/emulator/$4" ] && [ -f "$f" ] && [ "$(sed -n 1p "$f")" = "$3" ]; then
-            sed -i "1s/.*/ext-$4/;5s/.*/ext-$4/" "$f" && echo "runtime: migrated info-content/$2/core.cfg -> ext-$4"
+    # p3-davstation (decision 100): PlayStation defaults to DavStation 1.0.0
+    # (Tekken 3 96 % vs 81 % on pcsx_rearmed); the same rule as p3-pirry.
+    if ! grep -qx p3-davstation "$mig"; then
+        f=$port/info-content/PSX/core.cfg
+        if [ -d /opt/muos/share/emulator/davstation ] && [ -f "$f" ] && [ "$(sed -n 1p "$f")" = pcsx_rearmed_libretro.so ]; then
+            sed -i '1s/.*/ext-davstation/;5s/.*/ext-davstation/' "$f" && echo "runtime: migrated info-content/PSX/core.cfg -> ext-davstation"
         fi
-        echo "$1" >> "$mig"; sync
-    done
+        echo p3-davstation >> "$mig"; sync
+    fi
     # p3-joku-dc, p3-joku-psp (decision 103): jokubasver's Flycast v2.7 and
     # PPSSPP 2.0.2 take over from DavCast and DavPSP; the same rule as
-    # p3-davpsp (the folder's own assignment, only if it is the old default).
+    # p3-pirry (the folder's own assignment, only if it is the old default).
     for x in "p3-joku-dc DC davcast flycast flycast-sa" "p3-joku-psp PSP davpsp ppsspp ppsspp"; do
         # shellcheck disable=SC2086 # five words
         set -- $x
@@ -222,18 +187,20 @@ case "${1:-}" in
         fi
         echo "$1" >> "$mig"; sync
     done
-    # m8d-dc-2022-opts (M8c T3 7: text unreadable at the build's 320x240,
-    # uneven speed): Flycast 2022 at 640x480 with framerate "normal" (one
-    # picture per rendered game frame: full game speed, a steady 30 shown
-    # in Power Stone 2; t2-dc-fps.sh r640n). Keys the user's ini lacks only.
-    if ! grep -qx m8d-dc-2022-opts "$mig"; then
-        o=/mnt/mmc/MUOS/pickles/coreopt/core/flycast2022.ini
-        mkdir -p "${o%/*}"; grep -q '^\[options\]' "$o" 2>/dev/null || echo '[options]' >> "$o"
-        for kv in reicast_internal_resolution=640x480 reicast_framerate=normal; do
-            grep -q "^${kv%%=*}=" "$o" || sed -i "/^\[options\]/a $kv" "$o"
+    # removed-cores-106 (decision 106): PPSSPP 1.12.3 and Flycast 2022 left the
+    # image: every assignment to them, a folder's or a game's, moves to the
+    # system's default.
+    if ! grep -qx removed-cores-106 "$mig"; then
+        for x in "ext-ppsspp-2021 ext-ppsspp ext-ppsspp" "flycast2022_libretro.so ext-flycast ext-flycast-sa"; do
+            # shellcheck disable=SC2086 # three words
+            set -- $x
+            find "$port/info-content" -name '*.cfg' -exec grep -lxF "$1" {} + 2>/dev/null | while IFS= read -r f; do
+                case ${f##*/} in core.cfg | core_recursive.cfg) a=1 b=5 ;; *) a=2 b=6 ;; esac
+                [ "$(sed -n "${a}p" "$f")" = "$1" ] || continue
+                sed -i "${a}s/.*/$2/;${b}s/.*/$3/" "$f" && echo "runtime: migrated ${f#"$port"/} -> $2"
+            done
         done
-        echo "runtime: flycast2022 options $(grep -c '^reicast_' "$o")"
-        echo m8d-dc-2022-opts >> "$mig"; sync
+        echo removed-cores-106 >> "$mig"; sync
     fi
     # m8e-dc-limiter (M8d T3 4: DC still fast in the BIOS/Capcom logos and
     # slow mid-fight): Flycast renders threaded, so only the audio paces its
@@ -241,28 +208,13 @@ case "${1:-}" in
     # off by default: the core ran free in light scenes and its audio queue
     # grew to ~830 ms, then caught up after every heavy patch (t2-coremeter:
     # 108-123 % bursts). On: queue ~30 ms, the user's fight at 100 %. Core
-    # settings of both Flycasts; a value the user set stays.
+    # settings of the Flycast core; a value the user set stays.
     if ! grep -qx m8e-dc-limiter "$mig"; then
-        for c in flycast2022 flycast; do
-            o=/mnt/mmc/MUOS/pickles/settings/core/$c.ini
-            mkdir -p "${o%/*}"; grep -q '^\[settings\]' "$o" 2>/dev/null || echo '[settings]' >> "$o"
-            grep -q '^speed_limiter=' "$o" || sed -i '/^\[settings\]/a speed_limiter=1' "$o"
-        done
+        o=/mnt/mmc/MUOS/pickles/settings/core/flycast.ini
+        mkdir -p "${o%/*}"; grep -q '^\[settings\]' "$o" 2>/dev/null || echo '[settings]' >> "$o"
+        grep -q '^speed_limiter=' "$o" || sed -i '/^\[settings\]/a speed_limiter=1' "$o"
         echo "runtime: flycast speed limiter on"
         echo m8e-dc-limiter >> "$mig"; sync
-    fi
-    # m8f-dc-sync (M8e T3 1: 60 fps shown but felt like heavy frame
-    # skipping): the 2022 core's LOW_END default drops a frame whenever
-    # the GPU is late (Synchronous Rendering off); the user's fix, on +
-    # Anisotropic Filtering off, is the default now. A value set stays.
-    if ! grep -qx m8f-dc-sync "$mig"; then
-        o=/mnt/mmc/MUOS/pickles/coreopt/core/flycast2022.ini
-        mkdir -p "${o%/*}"; grep -q '^\[options\]' "$o" 2>/dev/null || echo '[options]' >> "$o"
-        for kv in reicast_synchronous_rendering=enabled reicast_anisotropic_filtering=disabled; do
-            grep -q "^${kv%%=*}=" "$o" || sed -i "/^\[options\]/a $kv" "$o"
-        done
-        echo "runtime: flycast2022 synchronous rendering"
-        echo m8f-dc-sync >> "$mig"; sync
     fi
     # M3c: default ROM folders + core assignments for installed cores.
     grep -v '^#' /usr/share/muos-r35s/core-assign.txt 2>/dev/null |
@@ -276,6 +228,12 @@ case "${1:-}" in
         esac
         mkdir -p "/mnt/mmc/ROMS/$dir"
         c=$port/info-content/$dir
+        # a port in a folder of its own (ROMS/Ports/NAME/*.sh): the menu gives
+        # a folder without a core its parent's core_recursive.cfg
+        if [ "$core" = external ] && [ ! -e "$c/core_recursive.cfg" ]; then
+            mkdir -p "$c"
+            printf '%s\n%s\n%s\n0\n%s\n' "$core" "$sys" "$sys" "$launch" > "$c/core_recursive.cfg"
+        fi
         [ -e "$c/core.cfg" ] && continue
         mkdir -p "$c"
         printf '%s\n%s\n%s\n0\n%s\n' "$core" "$sys" "$sys" "$launch" > "$c/core.cfg"

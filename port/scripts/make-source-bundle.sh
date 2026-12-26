@@ -28,7 +28,7 @@
 #                        (5e8635b) the libraries, muxfrontend and muxretro
 #                        are built from, with their bundled deps/rcheevos
 #   darkos-patches       christianhaitian/rk3326_core_builds patches used by
-#                        the PPSSPP v1.12.3/YabaSanshiro standalone builds
+#                        the YabaSanshiro standalone build
 #   ppsspp-2.0.2, jokubasver-recipes   P3 (decision 103): PPSSPP's tree with
 #                        its submodules, and the patches and profiles of the
 #                        PPSSPP and Flycast standalone builds

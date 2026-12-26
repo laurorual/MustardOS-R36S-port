@@ -28,7 +28,7 @@ import sys
 
 # external cores the image ships, per system (others in that system dropped)
 EXTERNAL = {"Nintendo N64": {"ext-mupen64plus-rice", "ext-mupen64plus-gliden64"},
-            "Sega Dreamcast": {"ext-flycast", "ext-davcast"}, "Sony PlayStation Portable": {"ext-ppsspp", "ext-ppsspp-2021", "ext-davpsp"},
+            "Sega Dreamcast": {"ext-flycast", "ext-davcast"}, "Sony PlayStation Portable": {"ext-ppsspp", "ext-davpsp"},
             "Nintendo DS": {"ext-drastic", "ext-dsperate"}, "Sega Saturn": {"ext-yabasanshiro", "ext-yabasanshiro-pirry"},
             "Sony PlayStation": {"ext-davstation"}}
 # M8 (decision 23): external emulators upstream's coredb has no entry for
@@ -40,8 +40,6 @@ ADD = {"Nintendo DS": {"drastic": {"name": "DraStic (Advanced)", "core": "ext-dr
        # decision 103: PPSSPP 2.0.2 with jokubasver's patches (build-ppsspp-jk.sh)
        "Sony PlayStation Portable": {"ppsspp": {"name": "PPSSPP v2.0 (jokubasver)", "core": "ext-ppsspp",
                                                 "launcher": "ppsspp.sh", "control": "modern"},
-                                     "ppsspp-2021": {"name": "PPSSPP 2021 (v1.12)", "core": "ext-ppsspp-2021",
-                                                     "launcher": "ppsspp.sh", "control": "modern"},
                                      # P3 (decision 82): djparentx's PPSSPP fork (build-ppsspp-sa.sh build dav)
                                      "davpsp": {"name": "DavPSP (DavOS)", "core": "ext-davpsp",
                                                 "launcher": "ppsspp.sh", "control": "modern"}},
@@ -70,9 +68,7 @@ DROP = {"Nintendo DS": {"drastic - standalone"}, "Sega Dreamcast": {"flycast"}}
 # rewritten by S91 (migration m8g-scummvm-sa).
 RENAME_EXTERNAL = {"ScummVM": ("scummvm", "scummvm-sa", "ScummVM - Standalone")}
 # M8 T3 8: libretro cores upstream's coredb has no entry for
-ADD_LIBRETRO = {"Sega Dreamcast": {"flycast 2022": {"name": "Flycast 2022 (dArkOSen)",
-                                                    "core": "flycast2022_libretro.so"}},
-                # P3 (decision 95): mGBA-like accuracy at gpSP's cost
+ADD_LIBRETRO = {# P3 (decision 95): mGBA-like accuracy at gpSP's cost
                 "Nintendo Game Boy Advance": {"arqgba": {"name": "arqGBA", "core": "arq_gba_libretro.so",
                                                          "bios_required": 0}}}
 

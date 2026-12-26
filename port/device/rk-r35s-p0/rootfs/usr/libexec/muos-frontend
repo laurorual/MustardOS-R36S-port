@@ -320,8 +320,6 @@ launch_content() {
             mkdir -p /userdata/MUOS/port/cache
             run_session /opt/muos/log/port.log env XDG_CACHE_HOME=/userdata/MUOS/port/cache bash "$content"
             kill "$guard" 2>/dev/null
-        elif [ "$ext" = ppsspp ] && case "$core $launch" in *ext-ppsspp-2021*) true ;; *) false ;; esac; then
-            run_child /usr/libexec/muos-ppsspp --2021 "$content" >> /opt/muos/log/frontend.log 2>&1
         elif [ "$ext" = ppsspp ] && case "$core $launch" in *ext-davpsp*) true ;; *) false ;; esac; then
             run_child /usr/libexec/muos-ppsspp --dav "$content" >> /opt/muos/log/frontend.log 2>&1
         elif [ "$ext" = flycast ] && case "$core $launch" in *ext-davcast*) true ;; *) false ;; esac; then

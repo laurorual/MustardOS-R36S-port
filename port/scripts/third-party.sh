@@ -10,8 +10,8 @@ declare -A lic=([picante8]=GPL-3.0 [fake08]="MIT (z8lua MIT)" [snes9x2005]="Snes
   [pcsx_rearmed]=GPL-2.0 [stella2014]=GPL-2.0 [prosystem]=GPL-2.0 [handy]=Zlib [pce_fast]=GPL-2.0 [ngp]=GPL-2.0
   [wswan]=GPL-2.0 [bluemsx]=GPL-2.0 [gearcoleco]=GPL-3.0 [gearsystem]=GPL-3.0 [pokemini]=GPL-3.0
   [fbneo]="FBNeo licence (non-commercial)" [mame2003_plus]="MAME licence (non-commercial)" [mupen64plus_next]=GPL-2.0
-  [dosbox_pure]=GPL-2.0 [flycast]=GPL-2.0 [ppsspp]=GPL-2.0+ [flycast2]=GPL-2.0 [ppsspp2021]=GPL-2.0+
-  [melonds]=GPL-3.0 [flycast2022]=GPL-2.0 [yabasanshiro]=GPL-2.0 [gambatte]=GPL-2.0 [fceumm]=GPL-2.0
+  [dosbox_pure]=GPL-2.0 [flycast]=GPL-2.0 [ppsspp]=GPL-2.0+ [flycast2]=GPL-2.0
+  [melonds]=GPL-3.0 [yabasanshiro]=GPL-2.0 [gambatte]=GPL-2.0 [fceumm]=GPL-2.0
   [prboom]=GPL-2.0 [ecwolf]=GPL-2.0 [nxengine]=GPL-3.0 [tyrquake]=GPL-2.0 [vitaquake2]=GPL-2.0 [atari800]=GPL-2.0
   [a5200]=GPL-2.0 [cap32]=GPL-2.0 [quasi88]=BSD-3-Clause [supergrafx]=GPL-2.0 [pcfx]=GPL-2.0 [vb]=GPL-2.0
   [potator]=Unlicense [gw]=Zlib [vice_x64]=GPL-2.0 [hatari]=GPL-2.0 [neocd]=LGPL-3.0 [np2kai]=MIT [puae2021]=GPL-2.0
@@ -128,7 +128,6 @@ cat <<EOF
 Standalone emulators
 - Mupen64Plus (core, ui-console, audio/input-sdl, rsp-hle, video-rice) and GLideN64, GPL-2.0: https://github.com/mupen64plus, https://github.com/gonetz/GLideN64 (revisions in build-mupen64plus-sa.sh)
 - PPSSPP standalone v2.0.2, GPL-2.0+: https://github.com/hrydgard/ppsspp facf1f401c5fe1cf56c66463352c80ec1f2f7419 with jokubasver's RK3326 patches (https://github.com/lcdyk0517/3326_cores_builds 17ad21027563e70241680686f916829ec00498bd)
-- PPSSPP standalone v1.12.3, GPL-2.0+: https://github.com/hrydgard/ppsspp (built as dArkOS builds it, with its patches)
 - DavPSP v1.0.0, GPL-2.0+ (PPSSPP fork by djparentx; bundles SoundTouch, LGPL-2.1): https://github.com/djparentx/DavPSP e6e36db71eff5ea53ecb7310c4fd7f8f4fe8b895
 - Flycast standalone v2.7, GPL-2.0: https://github.com/flyinghead/flycast with jokubasver's RK3326 patches (3326_cores_builds, as above); SoundTouch b281fda4 (LGPL-2.1)
 - YabaSanshiro standalone, GPL-2.0: https://github.com/christianhaitian/yabasanshiro-standalone c7618d2ecbf77b1e8188fa8af4fa1cfb34833a72 (Boost 1.83.0 static, BSL-1.0)

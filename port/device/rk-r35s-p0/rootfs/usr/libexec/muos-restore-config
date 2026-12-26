@@ -9,10 +9,8 @@
 p=/userdata/MUOS/port
 case "${1:-}" in
 ppsspp)
-    for s in "$p/ppsspp/PSP/SYSTEM" "$p/ppsspp-2021/ppsspp/PSP/SYSTEM"; do
-        rm -f "$s/ppsspp.ini" "$s/controls.ini"
-    done
-    rm -f "$p/davpsp/PSP/SYSTEM/davpsp.ini" "$p/davpsp/PSP/SYSTEM/controls.ini" ;;
+    rm -f "$p/ppsspp/PSP/SYSTEM/ppsspp.ini" "$p/ppsspp/PSP/SYSTEM/controls.ini" \
+        "$p/davpsp/PSP/SYSTEM/davpsp.ini" "$p/davpsp/PSP/SYSTEM/controls.ini" ;;
 drastic) rm -f "$p/drastic/config/drastic.cfg" "$p/drastic/resources/settings.json" "$p/dsperate/dsperate.ini" ;; # and DSperate, the other DS emulator
 # keymapv2.json is generated from input.cfg on the first start
 yabasanshiro) rm -f "$p"/yabasanshiro*/input.cfg "$p"/yabasanshiro*/keymapv2.json "$p/yabasanshiro-pirry/default.config" ;;
