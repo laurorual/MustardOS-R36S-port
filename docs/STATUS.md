@@ -23,16 +23,13 @@ GitHub's digests).
 
 **In parallel: the installer app** (decisions 105 and 108, roadmap; repository
 `/var/home/lauro/dev/MustardOS-R36S-installer`, GitHub
-`laurorual/MustardOS-R36S-Installer`): **tag v0.1.0 pushed 2026-12-26**, its
-draft release waits for the check of the files, then the user publishes it.
-Tested: install, update, go back and model change on a loop device (Linux) and
-in an Android emulator (byte-exact), the last three on the user's phone with
-test128; Windows' card access on a virtual disk in GitHub Actions (its window
-and setup never ran on a real PC: experimental); the app's own update on Linux
-and the phone.
-**Docs written around the app** (READMEs, install guides, FAQ, v1.3.4 notes;
-local commits): after the app's release the user runs
-`build/release/publish-installer-docs.sh` (push + the v1.3.4 release text).
+`laurorual/MustardOS-R36S-Installer`): **v0.1.0 published 2026-12-26**, with
+this repository's docs written around it (READMEs, install guides, FAQ, v1.3.4
+notes). Tested: install, update, go back and model change on a loop device
+(Linux) and in an Android emulator (byte-exact), the last three on the user's
+phone with test128; Windows' card access on a virtual disk in GitHub Actions
+(its window and setup never ran on a real PC: experimental); the app's own
+update on Linux and the phone.
 A phone mounts p1 when the card goes in and leaves empty `Android/` and
 `LOST.DIR/` folders there (harmless; seen on test128).
 

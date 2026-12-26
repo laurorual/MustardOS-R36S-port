@@ -150,13 +150,16 @@ work (quit in ~0.5 s, back to the menu).
   labelled option.
 - **Later model waves:** R50S (other input names), the Y3506 boards, the
   720/1024 panels (a frontend resolution port).
-- **Installer app for PC and Android** (decision 105, in progress): put the
-  card in, press one button, wait. Own repository
+- **Installer app for PC and Android** (decision 105; v0.1.0 published
+  2026-12-26, state: STATUS): own repository
   (`../MustardOS-R36S-installer`), as `muos-update` reads this one's
-  `releases/latest`. The engine, Linux, Windows and Android (USB card readers
-  only: a phone's own slot needs root) are written, and the app updates itself;
-  the first release is next (state: STATUS). After v1: the model found from
-  the original card's DTB, macOS, a signed Windows build.
+  `releases/latest`. Android writes through USB card readers only (a phone's
+  own slot needs root). Next: the model found from the original card's DTB, a
+  signed Windows build, macOS. macOS needs a Mac to test on, a paid Apple
+  Developer account (or "Open Anyway" in Privacy & Security), and a disk
+  backend with a root helper: root alone is refused on `/dev/rdiskN` until the
+  app itself opened it and the user allowed Removable Volumes
+  (developer.apple.com/forums/thread/802650).
 - **Automated builds** and update packages.
 
 ## Approach
