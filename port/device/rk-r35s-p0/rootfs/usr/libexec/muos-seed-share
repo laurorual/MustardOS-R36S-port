@@ -64,4 +64,12 @@ for f in "$share"/info/name/*; do
     [ -e "$store/info/name/${f##*/}" ] && continue
     cp -R "$f" "$store/info/name/" && echo "$(date) info/name/${f##*/} copied" >> "$log"
 done
+# T3 round 34: ROMS/3DS shows as "Nintendo 3DS"; once per card, a name the
+# user gave it stays
+names=$store/info/name/folder.json
+if ! grep -qx name-3ds "$store/port/.migrations" 2>/dev/null; then
+    jq '{"3ds": "Nintendo 3DS", "n3ds": "Nintendo 3DS"} + .' "$names" > "$names.tmp" 2>/dev/null && [ -s "$names.tmp" ] &&
+        mv "$names.tmp" "$names" && echo name-3ds >> "$store/port/.migrations" && echo "$(date) info/name/folder.json: 3DS" >> "$log"
+    rm -f "$names.tmp"
+fi
 sync

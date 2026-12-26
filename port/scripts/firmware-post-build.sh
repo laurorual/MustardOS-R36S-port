@@ -70,6 +70,14 @@ mkdir -p "$1/mnt/sdcard" "$1/mnt/usb"
 # (the exit autosave never resumed); muxretro runs this many frames first
 # (coreinfo savestate_warmup_frames; 3 restored MK64 and DK64 on the device)
 printf 'savestate_warmup_frames = "5"\n' >> "$1/opt/muos/share/emulator/retroarch/info/mupen64plus_next_libretro.info"
+# T3 round 34 (user request): ROMS/3DS shows as "Nintendo 3DS", like the other
+# Nintendo folders; upstream's list has no 3DS (cards that have their own copy
+# of the list: muos-seed-share)
+python3 - "$1/opt/muos/share/info/name/folder.json" << 'PY'
+import json, sys
+d = {'3ds': 'Nintendo 3DS', 'n3ds': 'Nintendo 3DS', **json.load(open(sys.argv[1], encoding='utf-8'))}
+open(sys.argv[1], 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
+PY
 python3 /port/scripts/coredb-governors.py "$1/usr/share/muos-r35s/core-assign.txt" \
     "$1/opt/muos/share/info/manifest/core.json" "$1/opt/muos/share/core"
 d=$1/opt/muos/script/device
