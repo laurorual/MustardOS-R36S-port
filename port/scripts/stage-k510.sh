@@ -14,8 +14,9 @@
 #                                        firmware-post-build.sh packs it
 #                                        into mali32.sqfs
 #   /usr/share/licenses/libmali-g29p1/END_USER_LICENCE_AGREEMENT.txt
-#   /opt/muos/share/emulator/ppsspp      the Vulkan builds (build-ppsspp-sa.sh
-#   /opt/muos/share/emulator/ppsspp-2021 build vk | 2021vk), GLES too
+#   /opt/muos/share/emulator/ppsspp, flycast  jokubasver's builds (decision
+#                                        103: build-ppsspp-jk.sh, build-flycast-jk.sh)
+#   /opt/muos/share/emulator/ppsspp-2021 build-ppsspp-sa.sh build 2021vk (GLES too)
 #   /opt/muos/share/emulator/davpsp      DavPSP (build dav, P3) + a
 #                                        PPSSPPSDL link (muos-ppsspp --dav)
 #   /opt/muos/share/emulator/yabasanshiro-pirry, davstation, davcast, dsperate (P3)
@@ -51,7 +52,8 @@ c "$mali/libmali-bifrost-g31-g29p1.so" "$st/usr/lib/"
 c "$mali32" "$st/usr/lib32/"
 chmod 755 "$st/usr/lib/libmali-bifrost-g31-g29p1.so" "$st/usr/lib32/libmali-bifrost-g31-g24p0-gbm.so"
 c "$mali/END_USER_LICENCE_AGREEMENT.txt" "$st/usr/share/licenses/libmali-g29p1/"
-cp -a --reflink=auto "$repo/build/m8/ppsspp-vk/tree/opt/muos/share/emulator/ppsspp-vk" "$st/opt/muos/share/emulator/ppsspp"
+cp -a --reflink=auto "$repo/build/m8/ppsspp-jk/tree/opt/muos/share/emulator/ppsspp" "$st/opt/muos/share/emulator/"
+cp -a --reflink=auto "$repo/build/m8/flycast-jk/tree/opt/muos/share/emulator/flycast" "$st/opt/muos/share/emulator/"
 cp -a --reflink=auto "$repo/build/m8/ppsspp-2021-vk/tree/opt/muos/share/emulator/ppsspp-2021-vk" "$st/opt/muos/share/emulator/ppsspp-2021"
 cp -a --reflink=auto "$repo/build/m8/davpsp/tree/opt/muos/share/emulator/davpsp" "$st/opt/muos/share/emulator/davpsp"
 ln -s davpsp "$st/opt/muos/share/emulator/davpsp/PPSSPPSDL"
@@ -79,7 +81,7 @@ sys.exit(1 if bad else 0)
 EOF
     exit
 fi
-for t in "lib/modules/$krel" opt/muos/share/emulator/ppsspp opt/muos/share/emulator/ppsspp-2021 opt/muos/share/emulator/davpsp opt/muos/share/emulator/yabasanshiro-pirry opt/muos/share/emulator/davstation opt/muos/share/emulator/davcast opt/muos/share/emulator/dsperate; do
+for t in "lib/modules/$krel" opt/muos/share/emulator/ppsspp opt/muos/share/emulator/flycast opt/muos/share/emulator/ppsspp-2021 opt/muos/share/emulator/davpsp opt/muos/share/emulator/yabasanshiro-pirry opt/muos/share/emulator/davstation opt/muos/share/emulator/davcast opt/muos/share/emulator/dsperate; do
     python3 "$fi" pin-tree "$man" "$st" "$t"
 done
 python3 "$fi" pin-tree "$man" "$st" usr/share/licenses/libmali-g29p1

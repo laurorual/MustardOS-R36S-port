@@ -13953,7 +13953,7 @@
    "path": "/opt/muos/share/emulator/ppsspp/PPSSPPSDL",
    "type": "file",
    "mode": "755",
-   "sha256": "286106a69c6ed5346331bd16161750e304aae7baa9af0e63319eae31d762571f",
+   "sha256": "a36f54ed6cb17cb461afa04fd32c96e2ef3bd23424af3a5d429386c98075b5e9",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/PPSSPPSDL"
   },
   {
@@ -13997,10 +13997,38 @@
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/Roboto_Condensed-Regular.ttf"
   },
   {
+   "path": "/opt/muos/share/emulator/ppsspp/assets/Roboto_SemiCondensed-Bold.ttf",
+   "type": "file",
+   "mode": "644",
+   "sha256": "9546beff853a4463ca5580b94c08417c4ad93b764178fa693a57dd9724c62cc4",
+   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/Roboto_SemiCondensed-Bold.ttf"
+  },
+  {
+   "path": "/opt/muos/share/emulator/ppsspp/assets/Roboto_SemiCondensed-Italic.ttf",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a0be8c6896ca6a3cc80826ef4f1bb6bf1b76f70ac96e175ba14380e91b1d484d",
+   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/Roboto_SemiCondensed-Italic.ttf"
+  },
+  {
+   "path": "/opt/muos/share/emulator/ppsspp/assets/Roboto_SemiCondensed-Light.ttf",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e66b579b05c6369013e6f1709403517d41b0c54126d1d7bbd000ad64b11602cd",
+   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/Roboto_SemiCondensed-Light.ttf"
+  },
+  {
+   "path": "/opt/muos/share/emulator/ppsspp/assets/Roboto_SemiCondensed-Regular.ttf",
+   "type": "file",
+   "mode": "644",
+   "sha256": "59a71a1b097ac011567ab34d8ae5e19c5ddd69eeadfdbf29c0a575ceb2cf70f3",
+   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/Roboto_SemiCondensed-Regular.ttf"
+  },
+  {
    "path": "/opt/muos/share/emulator/ppsspp/assets/adhoc-servers.json",
    "type": "file",
    "mode": "644",
-   "sha256": "7c12f2ec3c4451693d385453f531fa9986e8689067c81a5530ba08a4c1e81512",
+   "sha256": "51b0832f5f3bf99bc220cad58f3077c36e99fdd1bbcf4ef196e51d45408c5448",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/adhoc-servers.json"
   },
   {
@@ -14021,7 +14049,7 @@
    "path": "/opt/muos/share/emulator/ppsspp/assets/compat.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "e0db159acb3a69325bbc4117e508dee1fe21892ff619cb3a11e632793a589da1",
+   "sha256": "10856bbf250a251bff7b09535cd36c6459c855dd0e374c1b701318dd5b0f8167",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/compat.ini"
   },
   {
@@ -14042,21 +14070,21 @@
    "path": "/opt/muos/share/emulator/ppsspp/assets/gamecontrollerdb.txt",
    "type": "file",
    "mode": "644",
-   "sha256": "96b0fbc7e18d1580cc5ccfdcd7c0cd61e451f1dc062ff91634e1327ecc28911f",
+   "sha256": "6a12d3dba357264ce6414714f9fde4c5a073e1f50b32097f6048fbe04faa8c53",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/gamecontrollerdb.txt"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/infra-dns.json",
    "type": "file",
    "mode": "644",
-   "sha256": "a175162ac999a9d412abfbbc33792a3abce4a7fd76fb6acf3550735b6cb2b6a3",
+   "sha256": "ede65ffe82aeb3cd3ab42aabf84b576fbd23700797f9ed76001c4ee5ead0f79d",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/infra-dns.json"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/langregion.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "0b54a77d3e478c432f68f42b00149308bf97e51d1ec3431a4fc50fcff61e26ce",
+   "sha256": "fb7189ff698bdd525885325ceb968b752134ee1d888c9c044b8d341526ed7d90",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/langregion.ini"
   },
   {
@@ -14084,14 +14112,14 @@
    "path": "/opt/muos/share/emulator/ppsspp/assets/sfx_back.wav",
    "type": "file",
    "mode": "644",
-   "sha256": "8e6550b975a34511788dbeaacae47c9be6c89c967052c12342c6cc32f5650e4c",
+   "sha256": "b103d90ef6ac94fde9aa93a1d463c4bb1d0cc127b83607e2531ea4d767dc62cd",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/sfx_back.wav"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/sfx_confirm.wav",
    "type": "file",
    "mode": "644",
-   "sha256": "c2fdb1d1e6e677883f13eb866a1d83b8f67cc94f00aec21163612f61afefb693",
+   "sha256": "597379efda72e2f38324422bb1982c386057515160aa50e9812d84a4d9449dda",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/sfx_confirm.wav"
   },
   {
@@ -14105,21 +14133,21 @@
    "path": "/opt/muos/share/emulator/ppsspp/assets/sfx_select.wav",
    "type": "file",
    "mode": "644",
-   "sha256": "6d108dcae03c5a4ea04136b972c7c202b8b5013f4771791f0cb7348db0051dc1",
+   "sha256": "04341f0e71ec7d4f16a161a8c31363a827ed2da981e65ec7ec9b62513fa7a0b3",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/sfx_select.wav"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/sfx_toggle_off.wav",
    "type": "file",
    "mode": "644",
-   "sha256": "5d3c60e5fd12658ffc562f14331b7d0c962b818bee4a38aa9c928d2f08fb4f6b",
+   "sha256": "0bb97878b1e7cc583604c83591740e9898d21c897ce9b95c140d63a37e20c661",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/sfx_toggle_off.wav"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/sfx_toggle_on.wav",
    "type": "file",
    "mode": "644",
-   "sha256": "f56b389dde4da2ad6f65f3ac136c3d9c1a681aa76c3ca531e984410b261b4810",
+   "sha256": "4792fca5b828490da8909808657f7a4c2aa235f9a6a82f08835eb2563fafbfda",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/sfx_toggle_on.wav"
   },
   {
@@ -14274,315 +14302,322 @@
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/ar_AE.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "93a29acf5f825c392c9a5e0b561244a21db313a2cd2fa099d6111c400409f2ef",
+   "sha256": "ce1d61af100a2de013804fb39e590f22b4779359010307e464d3975ead86c598",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/ar_AE.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/az_AZ.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "6f1d4c0911e65d61c478c1f904b018f8920af891d398d093c36c4a995e51b69f",
+   "sha256": "e1d24bdc87fc07e97680047c848bccd2a4e0214bcf9fb55951a4c4a0cf24146a",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/az_AZ.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/be_BY.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "16be60ed6b5963f17961a62599e45c5c7602dae73dbe9f9c6bdcb14c4c6cf3b4",
+   "sha256": "4e662480e3c9b46d634619e355f2899f7a5b2be6b78f5662a263b2dce6460d3c",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/be_BY.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/bg_BG.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "d4500c3dd4f9bc26c12f077ff698cbbb1539d917c80246ffe98cb2bbaa9c4f6a",
+   "sha256": "30c017cc7de6339ab3295a5d2bc11ba45a1f805f3ff773fa7995e6192c30d940",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/bg_BG.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/ca_ES.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "1ea0777e888ba67669c7826e7a46679459ebdf3e272e0c208697051c0c130bf4",
+   "sha256": "25ba2f09f4d7b18e13084c7add8c00b77dfcfb3f5980c25dac14bd4c68b61fd5",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/ca_ES.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/cz_CZ.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "781329513cdd02918db01154d236ca6f47d95ce444c0383762f10c23cc568395",
+   "sha256": "f821601aee6b727c25ceb1a0e5af198530d41df6d89ce5129df0edff7ed39a06",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/cz_CZ.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/da_DK.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "eb595d4da187eaba1a770470e277b7ed7d7f436c228895ad4c264f77863de50f",
+   "sha256": "365d1efe5482b68772d43d910da161aeef56b5aadaf50bbef370511bcae3a753",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/da_DK.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/de_DE.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "a8b9c10a186052e8d4d8d4238562afef68603b21e28757e93da3fa225f6622e4",
+   "sha256": "9d83fbd8c46067d1297a73dd2536720a0d5d9bc2e4703f753a1fe56f28d25620",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/de_DE.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/dr_ID.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "1c81a0eda36693d8254f65f3314756f74ac9ebee4ba86434febfbd3a14164bd1",
+   "sha256": "c6b76d024c07076d05c9664100bcc02dcf6b0827b36448c7608ad223d8ea497d",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/dr_ID.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/en_US.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "7cf4d007fbb9fd1005c79a16059d02953eea854fe65fc3471291bc2bf8f88da7",
+   "sha256": "c70b49e61553d521d076b38b5a7c2cb81295878a3bbdc86b823eecfe33a0a750",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/en_US.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/es_ES.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "682c0049d92ebb487dc15c7bdd4047bf352172e562b790288789f1a0a6bd34e5",
+   "sha256": "adc966efc16fff5cdc7d76481277684142e29aaf6b2ea13083026da9252479c9",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/es_ES.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/es_LA.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "9e0c0aea0c8e61aa74a1e57edf7dba2e55a534b9ae513b4d76ee8e8063fa42f6",
+   "sha256": "ad4afe591807c4d5846ea2bd1d68d268f487066df05c3735933ecb44643f4ae9",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/es_LA.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/fa_IR.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "65f3afdf8ca395b877cab636f5b43eaca7e35423a7c25272b25dd947c0b7b25b",
+   "sha256": "998624618e24c1ef22ac91ebd2b321bb1f644e53ae17ec4ad5c19f586a2e4abc",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/fa_IR.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/fi_FI.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "838cc305065559cbeb81a9af37d9be9d3f476940fa2f998d9e617fac4b692b40",
+   "sha256": "fe27a08b000b23b0a256cd0893b71ef2f5c2b904bd5a660706987d9f68caeda5",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/fi_FI.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/fr_FR.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "6f384961b22c91ff03dce752d53ff9061e1e374d09ea51294e3af5722ed099f2",
+   "sha256": "22735d77ab42979f1fdc8c1b36b73793a85d05bcb7157825c6da6f48d22113ef",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/fr_FR.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/gl_ES.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "2dadee6e9012fa12dbb05ea67ea058e5e5d2a93a1a4814e7ee8b3b07b614d2b4",
+   "sha256": "d508dac0fd5bc8dc8007bfbb930fcea36cae4d7b721e73b98e47edf09fda3be2",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/gl_ES.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/gr_EL.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "aedaa0b4f5643b100135e40352e7f80c1bd4fcb1818fe0f33d5a22f13918a95b",
+   "sha256": "60421358d77ae41c0c97a1b4b5e3ecb6657ac03b0cc4098f36c94b13e31e1798",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/gr_EL.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/he_IL.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "85d08f4d5bbb08de37db21c95ef68da6d053a95b97bf1d78ca995de15f1b9db8",
+   "sha256": "56f8c842b6d371187b9da725e59a0520c3c34f2e0acd3bf56a82ce7a297361d1",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/he_IL.ini"
-  },
-  {
-   "path": "/opt/muos/share/emulator/ppsspp/assets/lang/he_IL_invert.ini",
-   "type": "file",
-   "mode": "644",
-   "sha256": "d424f9538e9aa332bf81f774258ad3aa05aac3a6212a2b165e1f97491f41ad67",
-   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/he_IL_invert.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/hr_HR.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "99e71438f2409ad669093db48eb93c9279b136551caa46333e37b239426ed91e",
+   "sha256": "f6d907b96e28e9773762a403c3c63e03db1c25930db8f8a2e35f94bdfd56c33d",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/hr_HR.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/hu_HU.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "3ec3bdfb82a11e9b9e7f6ddb0f92ee4d6c0643895399b860db1ebd5904475f8b",
+   "sha256": "e7cb46ae4015d921660a5cd44c51c16ea69ab1a3596046ddbda29a80f9456792",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/hu_HU.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/id_ID.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "8975789472bdc85774446e610b8463f2dfd51ec2c0296f7875285d45786fa54c",
+   "sha256": "10776983164bc8208c479b75475529e7268649467b32980dfa6d0f2fcd8de4d8",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/id_ID.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/it_IT.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "f860c7f73971e41a467ab339ae2dd29bbe7e64260f2bbca616c7b9f2ea2531b7",
+   "sha256": "1d554b238a7bef8c932edad4b7246d7d1b74dcc0c1ab3bed844b748d5977e243",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/it_IT.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/ja_JP.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "db4322a1184b89fa559575858f6f1a40a7ffeec5e52f24352faec5d416c8a487",
+   "sha256": "fca8c980eabaf7be64c6aa31bfd0dab51a33715d747626a4e1c97c9940760aae",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/ja_JP.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/jv_ID.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "b88bbe6727c54d2f0e998ed6ca2537c66dea8679e88d863c4aaadc9245d087ae",
+   "sha256": "66147dd2bb2f60b343f1e8b11d922685fd845a927003813ac0aed3d25bee9964",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/jv_ID.ini"
+  },
+  {
+   "path": "/opt/muos/share/emulator/ppsspp/assets/lang/km_KH.ini",
+   "type": "file",
+   "mode": "644",
+   "sha256": "87f1b928e14876f8f7b0943de588e2cbdf568ddb3fdf386bacbd7bb4f6c941e3",
+   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/km_KH.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/ko_KR.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "8a7202296d6fceac80eda6c2026e9eb03ec4fa65867019b209c0f1e8c883403f",
+   "sha256": "17df80d3f82b9dba0b58f4b6b72c6051d9b69cb0abefc242a32548a0c6905c88",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/ko_KR.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/ku_SO.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "898ba7bdd8e7edd89bd2caa724aed65844013cc4db3007ac36a82ea40763f7eb",
+   "sha256": "af19d1bcb767b51f17a0145d7741c8da56b759227d2e7a48c6bcfca0c401617c",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/ku_SO.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/lo_LA.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "6e3b65e05fc1de775af9b4bdd1b8c0092306d3dbd92bcceeb426b70eff56a310",
+   "sha256": "ca14892beb1cb25f3331c16718bac13b45a9b9bb2a8e42144877b86c454fe994",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/lo_LA.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/lt-LT.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "3fc8a398915d3c02407a6e3344033c9435f84bde797a5502ee4ef9b83edd4c69",
+   "sha256": "042ebcbb561d5f0047b382fd819ead3c255d062195911e699278faa7e26af7b0",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/lt-LT.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/ms_MY.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "134d6b260746404c63c989d18af87e7e85f06a2e4d6f119396a6f42cba39bd41",
+   "sha256": "fcce20bdda26fc9d328f2712bc746bc63f5dbbae6fcb517437ee29daa86b360f",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/ms_MY.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/nl_NL.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "2b3961ef50e2d2280f34c9ad38237e9b8805f2ddab3ab94914b4ca4e5af09608",
+   "sha256": "34e7a1b689c5513282d662321205edcc55a5a7e20ad66d6e7cf79e9f62f98737",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/nl_NL.ini"
+  },
+  {
+   "path": "/opt/muos/share/emulator/ppsspp/assets/lang/nn_NO.ini",
+   "type": "file",
+   "mode": "644",
+   "sha256": "3f1ef9b9bbb2ae06265d0e0b5b306216f19da1255a2aee149db087a53072c73b",
+   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/nn_NO.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/no_NO.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "8db3229d263f2a0dfae72f0f41d37f93c072d5d634fd82a93d528e17249e6b45",
+   "sha256": "92b9c29c417951412b5779d09d52300ac4fc0e2973ae7bced1d62ec169c7e527",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/no_NO.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/pl_PL.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "53f07ce9e325421084d9ea0f18f93afbef18f04f1e04ef379bcae6864d2eb948",
+   "sha256": "35cafa2f890d8084ce7e342a924128ad49f05d54c4726a4f5d5b952da5848a3e",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/pl_PL.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/pt_BR.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "ebc66d179e11572816b0a12071f054d2d6d7563085b1600318f0cffa31130aba",
+   "sha256": "cc5ff353ea4c1acdd786b38bdf27c37ed3a716bf6202f9ddfda0db01f7a944fe",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/pt_BR.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/pt_PT.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "e6455a184ed597f2a7a2d13fe4a66cb94319e7f9e262de85ea46c7b232d616bd",
+   "sha256": "5bcf271653d856641d865904f27223653e3489fddf206f9996ed1d99231b7d7d",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/pt_PT.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/ro_RO.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "f77a4bcd894f6a6a4bd708354398c99ae07a6deba3a289f01d19cb9a29bf774a",
+   "sha256": "e4a4aaacbefc3ebca92190711ca4406a3a12243955d854f478137b27dcc02bdc",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/ro_RO.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/ru_RU.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "ff888b958bc18575235e99da7b64ae86f675489bdc3bc768613496df1ef38603",
+   "sha256": "9cb33439aa223a07b7decf670a23faec1e7ba9fbe6be757eefa5d04b15d84172",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/ru_RU.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/sv_SE.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "f16a989d37a40d1e6a31b46a6f6662fd4445cc8c84acd91f76d2885e63d9290e",
+   "sha256": "e206ac52838653aa9becc95bcd8fb68a33eb3902e87d9b6fe1c095fab8e58db4",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/sv_SE.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/tg_PH.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "4ac1b434340ace2fd12c4aa769fdce68509341d3504f571f7c2808afb55ab469",
+   "sha256": "1fbaf0c90b04073f4ce7d70bf8491ce9d44418f4ae67f63fa0096a883bb6fe42",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/tg_PH.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/th_TH.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "124bcf721f6dfcf192247174a0671ad74dd85058e0ab69c2b1ab5a9f54736e20",
+   "sha256": "613575c0c65ac87e1e7ceadb3dc8d41efe48c90230f7c1702cb396e0a861a64f",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/th_TH.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/tr_TR.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "9587d62507235fd04fe3860aca65a2a2f7ffa7cdf9717bf4ed8ac8c65ef25d38",
+   "sha256": "302ff279cf8061091c4dfb416197dc6c9d2899b7a0278f38ff47c0a6ee09dfca",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/tr_TR.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/uk_UA.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "5783d072cf5a26c077751a6a44f375c57f2b615902f77ffcd07f5894a495c8f3",
+   "sha256": "2af193a02527a05a9ad29b0d4eb00c4e7cb4b69d18979105d130c1e23c003c40",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/uk_UA.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/vi_VN.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "08e680216c935d0055c4fe2ca6970d93c2d848ef91590d48f26ce67c3904b269",
+   "sha256": "73c5dd60bda9841eff422836565b11917fbcb9749a089babc79a3a24255e1231",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/vi_VN.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/zh_CN.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "f45be6e9bf38d6d131456a483a6507dc8d1d328addfbd54f8a3bb70d83cacb4a",
+   "sha256": "fb3c5b1fd597e6ac641931a41693a07c767df4e2f12746853410aff5a28cedc2",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/zh_CN.ini"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/lang/zh_TW.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "0a88c71907f0e622489f24e9209a2a2ef145973eb8f8f7b28edbc00295ebf87a",
+   "sha256": "964c6ec3bf926b322a23ebe7203688e5bdc7a6712cbcc22ce2f803eed499f370",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/lang/zh_TW.ini"
   },
   {
@@ -14832,28 +14867,28 @@
    "path": "/opt/muos/share/emulator/ppsspp/assets/shaders/tex_mmpx.csh",
    "type": "file",
    "mode": "644",
-   "sha256": "be2c95364cc81b84f9ac64d14186c1c8fac2e1e4074d6f36d1ed3a10cd7701a9",
+   "sha256": "d33aac25d15770944a5823e24aabb32730d91c6e0ac3948e9b5eca8488c12b8d",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/shaders/tex_mmpx.csh"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/shaders/tex_mmpx_adv.csh",
    "type": "file",
    "mode": "644",
-   "sha256": "3f5e7b1c189bc0e31c1d5628f10a23a51c63c24cf11f171ad92cacaed8371249",
+   "sha256": "df9f29c81c7adc394066c10c63233f802cbcc20a99d48e87630b939571480fba",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/shaders/tex_mmpx_adv.csh"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/shaders/tex_nnedi3_2x_single.csh",
    "type": "file",
    "mode": "644",
-   "sha256": "1be43bf0c72e33a08c9bba84fdb940b86a27811181fd9ca82cff192734ef1d8d",
+   "sha256": "973757144eba78ca33fb69578bec7a7af095d5d577a2696e79e09ef4c116c746",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/shaders/tex_nnedi3_2x_single.csh"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/shaders/tex_nnedi3_4x_single.csh",
    "type": "file",
    "mode": "644",
-   "sha256": "5aae21ce046033d2584985c8366dd88ad7837203e0d2d7cce7b1d72043255c5d",
+   "sha256": "5826e0b29bb20a0709efcfb610d0c941515918a4c830917a12d906c85c92998f",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/shaders/tex_nnedi3_4x_single.csh"
   },
   {
@@ -14874,21 +14909,21 @@
    "path": "/opt/muos/share/emulator/ppsspp/assets/shaders/tex_nnedi3_mp_nns16_pass1_buffer.csh",
    "type": "file",
    "mode": "644",
-   "sha256": "4a5e4f5ed7f624fce8fb73b0de96e3ad16f92afcac3f257708baf68341421f87",
+   "sha256": "98ae5760de6202a243ffeb78e4cfa859520d88a02d3bdcf08182b114a5f764bc",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/shaders/tex_nnedi3_mp_nns16_pass1_buffer.csh"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/shaders/tex_nnedi3_mp_nns16_pass1_image.csh",
    "type": "file",
    "mode": "644",
-   "sha256": "49c44eda205aa2681c5808dfcce7eb18a1ed8c7ce92c2b7ffaa41cb88a4dc810",
+   "sha256": "0d438029f5c3a6d81f5ace5f7caf68b2e9ce3b7dae0aa2031e312234dab0550f",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/shaders/tex_nnedi3_mp_nns16_pass1_image.csh"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp/assets/shaders/tex_nnedi3_mp_nns16_pass2.csh",
    "type": "file",
    "mode": "644",
-   "sha256": "18a74d5e2259d943e007e7aee1e11c211f90ade9e3cdff84541a65de8bf3f800",
+   "sha256": "ff5ba9d83517557382dc235cbf6750ee4d7b67c46f620db0971c46d98c8388db",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/shaders/tex_nnedi3_mp_nns16_pass2.csh"
   },
   {
@@ -14958,7 +14993,7 @@
    "path": "/opt/muos/share/emulator/ppsspp/assets/shaders/videoAA.fsh",
    "type": "file",
    "mode": "644",
-   "sha256": "40b100fd3734cb00c2ce26ff8599bf1686b469a2c7596b5d651bc2ee7e1ac2db",
+   "sha256": "b755314dc8e2a453550bf7c2e45b8eabd0810925a7550b3d1ce318c051606ffc",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/shaders/videoAA.fsh"
   },
   {
@@ -14977,7 +15012,7 @@
    "path": "/opt/muos/share/emulator/ppsspp/assets/themes/1995.ini",
    "type": "file",
    "mode": "644",
-   "sha256": "a9d946eb6b41be312feaf55a6a44d42b707f87a37e8ff501200daaed585f6a35",
+   "sha256": "30bc4965b997f915f8112be3d94420a5b6f4fd4118f4c4caff4380ddf7c683a8",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/themes/1995.ini"
   },
   {
@@ -15031,7 +15066,7 @@
    "path": "/opt/muos/share/emulator/ppsspp/assets/ui_images/buttons.svg",
    "type": "file",
    "mode": "644",
-   "sha256": "6b15399b77531fa7290b0bb43dc93cc806ca3b63c8f019e56026240984616726",
+   "sha256": "98f8ab08e299ac0f7d64a213f50b1f3dfe79078e810950faf1e2c4b2bff96c41",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/ui_images/buttons.svg"
   },
   {
@@ -15059,7 +15094,7 @@
    "path": "/opt/muos/share/emulator/ppsspp/assets/ui_images/images.svg",
    "type": "file",
    "mode": "644",
-   "sha256": "bf68d1853f1b971f0176a1c1ad55ff393061ddeb4bcf32e556ddc8fa85679cf1",
+   "sha256": "d6316b0cd5905a688d4cca3d2dda5e56501d16168d2f55fa985134538969def2",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/ui_images/images.svg"
   },
   {
@@ -15091,6 +15126,13 @@
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/ui_images/stick_line.png"
   },
   {
+   "path": "/opt/muos/share/emulator/ppsspp/assets/ui_images/xmb_icon.png",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d0ec15e6ece4d59a3858a4a277e248007c5d8ee36fc462dd064ba7c1c1d8f0fa",
+   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/ui_images/xmb_icon.png"
+  },
+  {
    "path": "/opt/muos/share/emulator/ppsspp/assets/upload",
    "type": "dir",
    "mode": "755"
@@ -15101,116 +15143,6 @@
    "mode": "644",
    "sha256": "e4cf1953e7c5972de12a319e49db8897de4f433d2bd9995fda4aadef22438ca1",
    "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/upload/index.html"
-  },
-  {
-   "path": "/opt/muos/share/emulator/ppsspp/assets/vfpu",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_asin_lut65536.dat",
-   "type": "file",
-   "mode": "644",
-   "sha256": "7a046ed71cc700dba4f90ff42e66ebd4b292281d3d2899202c3e370aa7c26ef9",
-   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_asin_lut65536.dat"
-  },
-  {
-   "path": "/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_asin_lut_deltas.dat",
-   "type": "file",
-   "mode": "644",
-   "sha256": "6c6ba37ae631df90b731c6753f500e1bd4455b6435a56d50e3dd8f813b234027",
-   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_asin_lut_deltas.dat"
-  },
-  {
-   "path": "/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_asin_lut_indices.dat",
-   "type": "file",
-   "mode": "644",
-   "sha256": "418dd88590f2a2cfe4d45b27abe5e547a81ecf3ea00c90afec86740d6012d9c8",
-   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_asin_lut_indices.dat"
-  },
-  {
-   "path": "/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_exp2_lut.dat",
-   "type": "file",
-   "mode": "644",
-   "sha256": "fcd6b4f4bb088e70c0c3e0aa0466d8ae9a2bf6b9459ae0a660e7de37a914ea35",
-   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_exp2_lut.dat"
-  },
-  {
-   "path": "/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_exp2_lut65536.dat",
-   "type": "file",
-   "mode": "644",
-   "sha256": "7a0c42d5652c0fa48f457072b02a87f949e747d3f8a04f25bfa861fc2b85b01d",
-   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_exp2_lut65536.dat"
-  },
-  {
-   "path": "/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_log2_lut.dat",
-   "type": "file",
-   "mode": "644",
-   "sha256": "2ce3277fc2eaa9188f7afa341dadfd041447c07482d7aea8c5dbd1a3c869181c",
-   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_log2_lut.dat"
-  },
-  {
-   "path": "/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_log2_lut65536.dat",
-   "type": "file",
-   "mode": "644",
-   "sha256": "f7b0f2726808c5bb7207a2a5c297df437277e95e121b7e46dc8f5cf152bb0dd4",
-   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_log2_lut65536.dat"
-  },
-  {
-   "path": "/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_log2_lut65536_quadratic.dat",
-   "type": "file",
-   "mode": "644",
-   "sha256": "25a0ddddbf33bab98a88f9c95a678fb93d54be17b1d08a1a90131161b42eeec5",
-   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_log2_lut65536_quadratic.dat"
-  },
-  {
-   "path": "/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_rcp_lut.dat",
-   "type": "file",
-   "mode": "644",
-   "sha256": "0aee9fd249988073e4f364cd724cb6f54aa0c57ce0b515a1fe69a65444a92c55",
-   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_rcp_lut.dat"
-  },
-  {
-   "path": "/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_rsqrt_lut.dat",
-   "type": "file",
-   "mode": "644",
-   "sha256": "9ebaa077ce0e70c6e6a706945bd905af681a8cc16d9fedd623b23d59d7794ced",
-   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_rsqrt_lut.dat"
-  },
-  {
-   "path": "/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_sin_lut8192.dat",
-   "type": "file",
-   "mode": "644",
-   "sha256": "1017c38fcc37ced830dc68e5603725526ecadcc23bb0fdf99159622351f61676",
-   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_sin_lut8192.dat"
-  },
-  {
-   "path": "/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_sin_lut_delta.dat",
-   "type": "file",
-   "mode": "644",
-   "sha256": "24bddbb34b59b9a714e3c1f9a0335b3fbbfcedf8d04e71f95adf1b4295fbb13b",
-   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_sin_lut_delta.dat"
-  },
-  {
-   "path": "/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_sin_lut_exceptions.dat",
-   "type": "file",
-   "mode": "644",
-   "sha256": "46d585d103c9265393ed7c79bc4db7d047daf855c52358f4311a54d275e7fb74",
-   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_sin_lut_exceptions.dat"
-  },
-  {
-   "path": "/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_sin_lut_interval_delta.dat",
-   "type": "file",
-   "mode": "644",
-   "sha256": "1506831c116bb5def823fc89c80b8d4fcdd6c938b223855a67709fcfe3fb285b",
-   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_sin_lut_interval_delta.dat"
-  },
-  {
-   "path": "/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_sqrt_lut.dat",
-   "type": "file",
-   "mode": "644",
-   "sha256": "634e81488992fc2a0bfe5eaa3982f8895f7cdbb59595cb1dc6934bddafde86a6",
-   "origin": "build/m19/stage/opt/muos/share/emulator/ppsspp/assets/vfpu/vfpu_sqrt_lut.dat"
   },
   {
    "path": "/opt/muos/share/emulator/ppsspp-2021",
@@ -17321,14 +17253,14 @@
    "type": "file",
    "mode": "644",
    "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
-   "origin": "build/m8f/flycast-sa/tree/opt/muos/share/emulator/flycast/LICENSE"
+   "origin": "build/m19/stage/opt/muos/share/emulator/flycast/LICENSE"
   },
   {
    "path": "/opt/muos/share/emulator/flycast/flycast",
    "type": "file",
    "mode": "755",
-   "sha256": "ad47bbc10fe5a727fbf9d84f0f770c6c4d9580d5679571633cb241f76d5a28f3",
-   "origin": "build/m8f/flycast-sa/tree/opt/muos/share/emulator/flycast/flycast"
+   "sha256": "811fccf95f561d6b705a09b261c8afe69dfb989df05118e30912a3965833797c",
+   "origin": "build/m19/stage/opt/muos/share/emulator/flycast/flycast"
   },
   {
    "path": "/opt/muos/share/core/scummvm_libretro.so",
@@ -22702,15 +22634,8 @@
    "path": "/opt/muos/share/emulator/davcast/davcast",
    "type": "file",
    "mode": "755",
-   "sha256": "2c74806d8a99476858db4d1c9cfa647494d81ebe1cf22394cb0bdfc89633b391",
+   "sha256": "03cf193400eedfc8a6d35b3241088c8a87c46ac3b02e096c3be6611cfc264ee1",
    "origin": "build/m19/stage/opt/muos/share/emulator/davcast/davcast"
-  },
-  {
-   "path": "opt/muos/share/emulator/flycast/flycast",
-   "type": "file",
-   "mode": "755",
-   "sha256": "655d48aa100358acdca26cce5fa88dac16dd236efce095f14a423fe4e2a6d90b",
-   "origin": "build/m8f/flycast-sa/tree/opt/muos/share/emulator/flycast/flycast"
   },
   {
    "path": "/opt/muos/share/emulator/dsperate",

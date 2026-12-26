@@ -1,0 +1,22 @@
+diff --git a/core/emulator.cpp b/core/emulator.cpp
+index 622c3e83..98229aef 100644
+--- a/core/emulator.cpp
++++ b/core/emulator.cpp
+@@ -16,6 +16,7 @@
+     You should have received a copy of the GNU General Public License
+     along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+  */
++#include <cstdlib>
+ #include "emulator.h"
+ #include "types.h"
+ #include "stdclass.h"
+@@ -673,7 +674,8 @@ void Emulator::loadGame(const char *path, LoadProgress *progress)
+ 		// reload settings so that all settings can be overridden
+ 		loadGameSpecificSettings();
+ 		NetworkHandshake::init();
+-		settings.input.fastForwardMode = false;
++		// muOS port: the T2 bench can run without the speed limit
++		settings.input.fastForwardMode = getenv("MUOS_FLYCAST_UNLIMITED") != nullptr;
+ 		EventManager::event(Event::Start);
+ 		if (!settings.content.path.empty())
+ 		{

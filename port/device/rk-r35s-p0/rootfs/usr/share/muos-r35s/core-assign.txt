@@ -50,8 +50,10 @@ ARCADE|fbneo_libretro.so|Arcade|mu-finalburn neo|performance
 # rendering, i.e. full game speed with dropped frames instead of slow
 # motion; core 6.5 ms per frame vs 11.6 ms on v2.7). DC and Saturn need
 # their BIOS (MUOS/bios).
-DC|ext-davcast|Sega Dreamcast|ext-davcast|performance
-PSP|ext-davpsp|Sony PlayStation Portable|ext-davpsp|performance
+# Decision 103: jokubasver's Flycast v2.7 and PPSSPP 2.0.2 (faster than
+# DavCast and DavPSP, which stay as the second choices).
+DC|ext-flycast|Sega Dreamcast|ext-flycast-sa|performance
+PSP|ext-ppsspp|Sony PlayStation Portable|ext-ppsspp|performance
 NDS|ext-drastic|Nintendo DS|ext-drastic|performance
 # M8 item 17: Saturn defaults to dArkOSen's standalone YabaSanshiro
 # (low-res mode, SH2 cache off); the libretro core (Sonic R race ~31 % of

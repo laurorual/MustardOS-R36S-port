@@ -37,7 +37,10 @@ ADD = {"Nintendo DS": {"drastic": {"name": "DraStic (Advanced)", "core": "ext-dr
                        # P3 (decision 95): build-dsperate.sh
                        "dsperate": {"name": "DSperate", "core": "ext-dsperate",
                                     "launcher": "dsperate.sh", "control": "modern"}},
-       "Sony PlayStation Portable": {"ppsspp-2021": {"name": "PPSSPP 2021 (v1.12)", "core": "ext-ppsspp-2021",
+       # decision 103: PPSSPP 2.0.2 with jokubasver's patches (build-ppsspp-jk.sh)
+       "Sony PlayStation Portable": {"ppsspp": {"name": "PPSSPP v2.0 (jokubasver)", "core": "ext-ppsspp",
+                                                "launcher": "ppsspp.sh", "control": "modern"},
+                                     "ppsspp-2021": {"name": "PPSSPP 2021 (v1.12)", "core": "ext-ppsspp-2021",
                                                      "launcher": "ppsspp.sh", "control": "modern"},
                                      # P3 (decision 82): djparentx's PPSSPP fork (build-ppsspp-sa.sh build dav)
                                      "davpsp": {"name": "DavPSP (DavOS)", "core": "ext-davpsp",
@@ -45,8 +48,8 @@ ADD = {"Nintendo DS": {"drastic": {"name": "DraStic (Advanced)", "core": "ext-dr
        # P3 (decision 93): DavOS's DuckStation fork (build-davstation.sh)
        "Sony PlayStation": {"davstation": {"name": "DavStation (DavOS)", "core": "ext-davstation",
                                            "launcher": "davstation.sh", "control": "modern"}},
-       # M8 thermal block T9: dArkOSen's standalone Flycast (build-flycast-sa.sh)
-       "Sega Dreamcast": {"flycast-sa": {"name": "Flycast - Standalone (dArkOSen)", "core": "ext-flycast",
+       # decision 103: Flycast v2.7 with jokubasver's patches (build-flycast-jk.sh)
+       "Sega Dreamcast": {"flycast-sa": {"name": "Flycast v2.7 (jokubasver)", "core": "ext-flycast",
                                          "launcher": "flycast.sh", "control": "modern"},
                           # P3 (decision 82): DavOS's Flycast fork (build-davcast.sh)
                           "davcast": {"name": "DavCast (DavOS)", "core": "ext-davcast",

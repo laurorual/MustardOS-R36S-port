@@ -209,6 +209,19 @@ case "${1:-}" in
         fi
         echo "$1" >> "$mig"; sync
     done
+    # p3-joku-dc, p3-joku-psp (decision 103): jokubasver's Flycast v2.7 and
+    # PPSSPP 2.0.2 take over from DavCast and DavPSP; the same rule as
+    # p3-davpsp (the folder's own assignment, only if it is the old default).
+    for x in "p3-joku-dc DC davcast flycast flycast-sa" "p3-joku-psp PSP davpsp ppsspp ppsspp"; do
+        # shellcheck disable=SC2086 # five words
+        set -- $x
+        grep -qx "$1" "$mig" && continue
+        f=$port/info-content/$2/core.cfg
+        if [ -d "/opt/muos/share/emulator/$4" ] && [ -f "$f" ] && [ "$(sed -n 1p "$f")" = "ext-$3" ]; then
+            sed -i "1s/.*/ext-$4/;5s/.*/ext-$5/" "$f" && echo "runtime: migrated info-content/$2/core.cfg -> ext-$4"
+        fi
+        echo "$1" >> "$mig"; sync
+    done
     # m8d-dc-2022-opts (M8c T3 7: text unreadable at the build's 320x240,
     # uneven speed): Flycast 2022 at 640x480 with framerate "normal" (one
     # picture per rendered game frame: full game speed, a steady 30 shown

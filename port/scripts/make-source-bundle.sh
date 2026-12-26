@@ -28,7 +28,10 @@
 #                        (5e8635b) the libraries, muxfrontend and muxretro
 #                        are built from, with their bundled deps/rcheevos
 #   darkos-patches       christianhaitian/rk3326_core_builds patches used by
-#                        the PPSSPP/Flycast/YabaSanshiro standalone builds
+#                        the PPSSPP v1.12.3/YabaSanshiro standalone builds
+#   ppsspp-2.0.2, jokubasver-recipes   P3 (decision 103): PPSSPP's tree with
+#                        its submodules, and the patches and profiles of the
+#                        PPSSPP and Flycast standalone builds
 #   cores/*.tar.zst      the libretro core, Mupen64Plus, PPSSPP, Flycast,
 #                        Boost and xiph tarballs from the pinned build caches
 #   buildroot-legal-info licence texts and sources of every root-filesystem
@@ -49,6 +52,8 @@ trees=("linux:$b/phase4/linux-base:d8402159c04b1044106b4f27b7ed7c22ed09228f"
        "davstation-dep-openbios:$b/openbios-src:7d8f44d6044c6474ddf41bf8af30e5b3f5c5c91e"
        "davcast:$b/davcast-src/src:4b55f9979d919ec1f0bd45c867763bf73915d8be"
        "davcast-dep-soundtouch:$b/davcast-src/soundtouch:b281fda49645c158c2085e1f2e0c3b82c84379ac"
+       "ppsspp-2.0.2:$b/jb-src/ppsspp:facf1f401c5fe1cf56c66463352c80ec1f2f7419"
+       "jokubasver-recipes:$b/jb-src/recipes:17ad21027563e70241680686f916829ec00498bd"
        "dsperate:$b/dsperate-src/src:6e87946d10732cd6d56b6399bdf4d53029086b42"
        "yaba-dep-zlib:$b/yabasanshiro-sa-deps/zlib:50893291621658f355bc5b4d450a8d06a563053d"
        "yaba-dep-json:$b/yabasanshiro-sa-deps/json:359f98d14065bf4e53eeb274f5987fd08f16e5bf"

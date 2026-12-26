@@ -1,0 +1,78 @@
+diff --git a/core/emulator.cpp b/core/emulator.cpp
+index f703717..5af65e4 100644
+--- a/core/emulator.cpp
++++ b/core/emulator.cpp
+@@ -16,6 +16,7 @@
+     You should have received a copy of the GNU General Public License
+     along with Flycast.  If not, see <https://www.gnu.org/licenses/>.
+  */
++#include <cstdlib>
+ #include "emulator.h"
+ #include "types.h"
+ #include "stdclass.h"
+@@ -672,7 +673,8 @@ void Emulator::loadGame(const char *path, LoadProgress *progress)
+ 		// reload settings so that all settings can be overridden
+ 		loadGameSpecificSettings();
+ 		NetworkHandshake::init();
+-		settings.input.fastForwardMode = false;
++		// muOS port: the T2 bench can run without the speed limit
++		settings.input.fastForwardMode = getenv("MUOS_FLYCAST_UNLIMITED") != nullptr;
+ 		EventManager::event(Event::Start);
+ 		if (!settings.content.path.empty())
+ 		{
+diff --git a/core/ui/mainui.cpp b/core/ui/mainui.cpp
+index b79559c..ed90b1d 100644
+--- a/core/ui/mainui.cpp
++++ b/core/ui/mainui.cpp
+@@ -28,13 +28,42 @@
+ #include "profiler/fc_profiler.h"
+ #include "oslib/i18n.h"
+ 
++#include "hw/sh4/sh4_sched.h"
++
+ #include <chrono>
++#include <cstdio>
++#include <cstdlib>
+ #include <thread>
+ 
+ static bool mainui_enabled;
+ u32 MainFrameCount;
+ static bool forceReinit;
+ 
++// muOS port: the T2 bench reads one line a second (t2-davcast-ab.sh), in the
++// format of DavCast's counters: emulated SH4 cycles against the real clock
++static void speedLog()
++{
++	static const bool enabled = getenv("MUOS_DAVCAST_FPSLOG") != nullptr;
++	if (!enabled)
++		return;
++	using Clock = std::chrono::steady_clock;
++	static Clock::time_point start = Clock::now();
++	static u64 lastCycles;
++	static u32 frames;
++	frames++;
++	const Clock::time_point now = Clock::now();
++	const double ms = std::chrono::duration<double, std::milli>(now - start).count();
++	if (ms < 1000.0)
++		return;
++	const u64 cycles = sh4_sched_now64();
++	if (cycles > lastCycles && lastCycles != 0)
++		fprintf(stderr, "davcfps speed=%.0f%% shown=%.0f\n",
++				(double)(cycles - lastCycles) / (SH4_MAIN_CLOCK * ms / 1000.0) * 100.0, frames * 1000.0 / ms);
++	lastCycles = cycles;
++	frames = 0;
++	start = now;
++}
++
+ bool mainui_rend_frame()
+ {
+ 	FC_PROFILE_SCOPE;
+@@ -76,6 +105,8 @@ bool mainui_rend_frame()
+ 		}
+ 	}
+ 	MainFrameCount++;
++	if (!gui_is_open())
++		speedLog();
+ 
+ 	return true;
+ }

@@ -1,15 +1,16 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
-# muos-flycast [--dav] [--fresh] ROM: standalone Flycast v2.7 (DC; M8 thermal block T9,
-# heavy systems = performance first), as dArkOSen runs it since 2026-11
-# (dreamcast.sh standalone-Flycast, /opt/flycastsa): built by
-# build-flycast-sa.sh, run by muos-frontend for the DC "ext-flycast"
-# assignment. Settings: dArkOSen's emu.cfg (640x480, threaded rendering,
-# auto frame skip 2, per-strip sorting, DSP off) plus auto save state on
-# exit and auto load on start (Fn+Start = SIGTERM = a normal quit).
+# muos-flycast [--dav] [--fresh] ROM: standalone Flycast v2.7 with
+# jokubasver's RK3326 patches (build-flycast-jk.sh; decision 103: the
+# Dreamcast default), run by muos-frontend for the "ext-flycast" assignment.
+# Settings: dArkOSen's emu.cfg (640x480, threaded rendering, per-strip
+# sorting, DSP off) plus auto save state on exit and auto load on start
+# (Fn+Start = SIGTERM = a normal quit), frames skipped only while the
+# console is behind, the SH4 at its own 200 MHz. His build keeps them in emu-v2.7.cfg.
 # Data p3 MUOS/port/flycast: XDG config (emu.cfg, mappings) and data
 # (the BIOS from MUOS/bios/dc, VMU and save states).
-# --dav (P3, decision 82): DavCast v1.0.0, DavOS's Flycast fork (build-davcast.sh,
+# Its Vulkan where there is one (5.10), OpenGL on 4.4, as for DavCast.
+# --dav (P3, decision 82; the second choice since 103): DavCast v1.0.0, DavOS's Flycast fork (build-davcast.sh,
 # "ext-davcast"): the same VMU and save states, its own settings
 # (config-dav): sound through ALSA (its writer thread with time stretch
 # lives there), Vulkan on the 5.10 kernel (+11 % over GLES in Crazy Taxi),
@@ -27,14 +28,19 @@ while :; do
     esac
 done
 emu=/opt/muos/share/emulator/$name
+file=emu.cfg; [ "$name" = davcast ] || file='emu-v2.7.cfg'
 rom=${1:?rom}
 say() { echo "muos-flycast: $*"; }
-cfg=$conf/flycast/emu.cfg
+cfg=$conf/flycast/$file
 mkdir -p "$conf/flycast" "$w/data/flycast" || exit 1
-if [ "$name" = davcast ]; then
+{
     rend=0; [ "$(cat /run/muos/kernel-stack 2>/dev/null)" != k510 ] || rend=4
     new=; [ -s "$cfg" ] || new=1
-    [ -z "$new" ] || sed "s/^backend = .*/backend = alsa/; s/^pvr.rend = .*/pvr.rend = $rend/; s/^FastGDRomLoad = .*/FastGDRomLoad = yes/; s/^Sh4Clock = .*/Sh4Clock = 150/" \
+    own="s/^Sh4Clock = .*/Sh4Clock = 150/"
+    # his: the template's auto frame skip 2 is the fastest (Sonic Adventure 2
+    # 94 % and 37 pictures/s; without any 84 % and 51), no fixed skip on top
+    [ "$name" = davcast ] || own="s/^Sh4Clock = .*/Sh4Clock = 200/; s/^ta.skip = .*/ta.skip = 0/"
+    [ -z "$new" ] || sed "s/^backend = .*/backend = alsa/; s/^pvr.rend = .*/pvr.rend = $rend/; s/^FastGDRomLoad = .*/FastGDRomLoad = yes/; $own" \
         /usr/share/muos-r35s/flycast/emu.cfg > "$cfg"
     # a renderer the user picked stays, except Vulkan where there is none:
     # .vulkan-off notes that 4.4 took it away, and 5.10 gives it back
@@ -50,8 +56,7 @@ if [ "$name" = davcast ]; then
         export MUOS_DAVCAST_FPSLOG=1
         load=$load${MUOS_DAVCAST_CONFIG:+${load:+,}$MUOS_DAVCAST_CONFIG}
     fi
-fi
-[ -s "$cfg" ] || cp /usr/share/muos-r35s/flycast/emu.cfg "$cfg"
+}
 for b in dc_boot.bin dc_flash.bin; do
     [ -e "$w/data/flycast/$b" ] || [ ! -f "/mnt/mmc/MUOS/bios/dc/$b" ] || cp "/mnt/mmc/MUOS/bios/dc/$b" "$w/data/flycast/"
 done
