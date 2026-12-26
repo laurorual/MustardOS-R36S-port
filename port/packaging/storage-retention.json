@@ -49,6 +49,9 @@
     }
   },
   "keep": {
+    "build/davstation-src": "DavStation v1.0.0 source: upstream repository deleted (2026-12-26)",
+    "build/davcast-src": "DavCast v1.0.0 source: upstream repository deleted (2026-12-26)",
+    "build/m3c/cores/cache": "Source tarballs and the DavPSP diff: its upstream repository is deleted (2026-12-26)",
     "build/phase4/private": "SSH client key, known_hosts, Wi-Fi/credential backups (private)",
     "build/phase4/p2-initial": "Applied migration receipts, independent copy and consumed-attempt fences",
     "build/phase4/p2-recovery": "Recovery receipt and rollback/freshness fences",

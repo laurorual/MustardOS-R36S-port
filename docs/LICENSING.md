@@ -106,6 +106,14 @@ the bundle), patches in `port/patches/cores`.
 
 ## Standalone emulators
 
+**Upstreams gone (seen 2026-12-26):** djparentx's DavPSP, DavStation and
+Davcast repositories answer 404. The pinned commits are kept in
+`build/davstation-src`, `build/davcast-src` and
+`build/m3c/cores/cache/davpsp-e6e36db7*.diff` (never clean these up) and in
+every release's source zips; mirrors: pirrypirrypirry/DavStation and
+pirrypirrypirry/Davcast (not compared). devmiyax/yabause is gone too; ours comes
+from other repositories.
+
 | Component | Version / pin | Licence | State |
 |---|---|---|---|
 | Mupen64Plus core, ui-console, audio-sdl, input-sdl, rsp-hle, video-rice; GLideN64 | pins in `build-mupen64plus-sa.sh` | GPL-2.0 | open |

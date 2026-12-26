@@ -110,3 +110,28 @@ must not be sold.** Each release carries its complete source. See
 
 Rootless containers (Buildroot and pinned toolchains):
 [docs/procedures.md](docs/procedures.md).
+
+## Thanks
+
+The **MustardOS team** made the OS that this port is built on: antikk, bitter_bizarro, corey, xonglebongle and [everyone who contributes to it](https://muos.dev). The menu, the look, the tools and the idea are theirs. If you like it, support them at [muos.dev](https://muos.dev).
+
+This port also stands on the work of:
+
+| | |
+|---|---|
+| Kernel and hardware | [christianhaitian](https://github.com/christianhaitian/dArkOS) (dArkOS, 4.4 kernel and U-Boot), [djparentx](https://github.com/djparentx/dArkOSen-R36S) (dArkOSen, DavOS 5.10 kernel), [lcdyk0517](https://github.com/lcdyk0517/arkos4clone) (arkos4clone), [ROCKNIX](https://github.com/ROCKNIX/distribution), and the authors of the USB Wi-Fi drivers: [morrownr](https://github.com/morrownr), [kelebek333](https://github.com/kelebek333), [lwfinger](https://github.com/lwfinger) |
+| PSP | [PPSSPP](https://github.com/hrydgard/ppsspp) (Henrik Rydgård), DavPSP ([djparentx](https://github.com/djparentx)), build by [jokubasver](https://github.com/jokubasver) |
+| PlayStation | [DuckStation](https://github.com/stenzek/duckstation) (stenzek), DavStation ([djparentx](https://github.com/djparentx)), PCSX ReARMed ([notaz](https://github.com/notaz)) |
+| Nintendo 64 | [Mupen64Plus](https://github.com/mupen64plus), [GLideN64](https://github.com/gonetz/GLideN64) (gonetz) |
+| Nintendo DS | DraStic (Exophase), [advanced_drastic](https://github.com/trngaje/advanced_drastic) (trngaje), [DSperate](https://github.com/beebono/DSperate) (beebono), [melonDS](https://github.com/melonDS-emu/melonDS); DraStic layout art: [steward-fu](https://github.com/steward-fu/nds), 河馬, 皓, CrazySiz, 雯瑾文曦, Dana, FlyHoney, 背包胖熊, 小凱, Schmurtz, Totofaki, XK, tGecko, Aemiii91 |
+| Dreamcast | [Flycast](https://github.com/flyinghead/flycast) (flyinghead), DavCast ([djparentx](https://github.com/djparentx)), build by jokubasver |
+| Saturn | Yaba Sanshiro ([devMiyax](https://github.com/devmiyax)), [YabaSanshiro-pirry](https://github.com/pirrypirrypirry/yabasanshiro-pirry) (pirrypirrypirry) |
+| Nintendo 3DS | [Pocket Native](https://github.com/whovian64/pocket-native) (whovian64) |
+| Other systems | [RetroArch / libretro](https://github.com/libretro/RetroArch), [ScummVM](https://github.com/scummvm/scummvm), [FinalBurn Neo](https://github.com/finalburnneo/FBNeo), MAME, [mGBA](https://github.com/mgba-emu/mgba), gpSP, [arqGBA](https://github.com/Arqulation/arqGBA), [Snes9x](https://github.com/snes9xgit/snes9x), [Genesis Plus GX](https://github.com/ekeeke/Genesis-Plus-GX), [PicoDrive](https://github.com/notaz/picodrive), [Gearsystem](https://github.com/drhelius/Gearsystem) (drhelius), [DOSBox Pure](https://github.com/schellingb/dosbox-pure), [fake-08](https://github.com/jtothebell/fake-08), and the authors of every other core |
+| Ports and tools | [PortMaster](https://github.com/PortsMaster/PortMaster-GUI), [Scrappy](https://github.com/saitamasahil/scrappy), [Syncthing](https://github.com/syncthing/syncthing), [ttyd](https://github.com/tsl0922/ttyd), [Buildroot](https://buildroot.org) |
+
+The complete list, with versions and licences: [docs/LICENSING.md](docs/LICENSING.md). Thank
+you as well to everyone who tests other models and reports back. Someone
+missing? Tell us in an [issue](https://github.com/laurorual/MustardOS-R36S-port/issues).
+
+None of these projects makes, approves or supports this port.
