@@ -23,6 +23,12 @@ his PPSSPP 2.0.2 and Flycast v2.7 are the PSP and Dreamcast defaults
 and "Faster boot" (loader and kernel: the user present), or what the user
 picks from emulator-survey "What else is worth porting".
 
+**In parallel: the installer app** (decision 105, roadmap; repository
+`/var/home/lauro/dev/MustardOS-R36S-installer`): stages 0 and 1 in progress
+(short proofs, the engine tested on files). Its card tests with the user
+come after round 33; they put a public image on test128 (no SSH), then the
+developer image goes back.
+
 **M21 leftovers**, fitted in along the way (details: milestones M21):
 - a very large transfer over Wi-Fi (several GB) can pause for minutes and
   go on by itself; the watchdog's ARP check apparently passes meanwhile;
@@ -137,8 +143,8 @@ v1.3.3 as templates; Portuguese notes in `docs/releases/`.
    Recommended: PS2 (ARMSX2 + malisx2) as an optional download, light games
    only; then Naomi and Atomiswave on the new Flycast.
 
-The latest answered: 104 (no battery calibration app in the system), 103
-(jokubasver's builds are the defaults, by the agent on the user's order), 102.
+The latest answered: 105 (the installer app), 104 (no battery calibration app
+in the system), 103 (jokubasver's builds are the defaults).
 
 ## T3 queue
 

@@ -142,28 +142,14 @@ work (quit in ~0.5 s, back to the menu).
   labelled option.
 - **Later model waves:** R50S (other input names), the Y3506 boards, the
   720/1024 panels (a frontend resolution port).
-- **Installer app for PC and Android** (user, 2026-12-26: assess whether
-  it is viable). One app that installs the system on a card and updates
-  an existing one, to make both easier and quicker for users. The image or
-  update comes either way: downloaded by the app (the latest GitHub
-  release) or picked from a file already on the user's device. Not from
-  scratch: fork a similar open project and add our changes. The study
-  answers, before any code:
-  1. Which project to fork, one per platform if none covers both. To look
-     at first (licences and state not checked yet): Raspberry Pi Imager,
-     balenaEtcher (PC); EtchDroid (Android, USB card readers).
-  2. Install: `.img.xz` unpacked while writing, `.sha256` checked, the
-     written card read back; the model chosen in the app (as the first-boot
-     choice, from `supported-devices.json`).
-  3. Update from the card reader: games, saves and settings on p3 stay.
-     Either put the `.p2.img.gz` + `.sha256` in `MUOS/update` (the console
-     installs it with its trial root and fallback; but p3 is ext4 by
-     default, which Windows and Android can't write), or write p2 straight
-     from the app (raw, no fallback: only if it can keep one).
-  4. Android: card readers over USB OTG without root, and whether the
-     phone's own card slot can be used at all.
-  5. Safety: never offer an internal disk; signing and distribution
-     (Windows, macOS, Play Store or APK), and who maintains it.
+- **Installer app for PC and Android** (decision 105, in progress): put the
+  card in, press one button, wait. Own repository
+  (`../MustardOS-R36S-installer`), as `muos-update` reads this one's
+  `releases/latest`. Stages: 0 short proofs (WebKitGTK on NVIDIA/Wayland,
+  a USB card reader on Android), 1 the Rust engine, 2 Linux and Windows,
+  3 Android (USB card readers only: a phone's own slot needs root), 4
+  release. After v1: the model found from the original card's DTB, macOS,
+  a signed Windows build.
 - **Automated builds** and update packages.
 
 ## Approach

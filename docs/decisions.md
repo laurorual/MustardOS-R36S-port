@@ -385,5 +385,12 @@ overrides an earlier one where they conflict (noted inline).
     included, neither in the image nor in Task Toolkit -> Extras: its author
     keeps distributing it as a `.muxapp` (Archive Manager).
 
+105. (2026-12-26) The installer app (roadmap "Installer app for PC and
+    Android") is built: Tauri 2 with a Rust engine, in its own repository
+    `MustardOS-R36S-installer` (GPL-2.0-or-later). One `.img.xz` installs and
+    updates; an update writes p2 only, after saving sector 1 to the end of p2
+    on the PC or phone (the way back), and never a p2 older than the
+    installed one. Windows is experimental (no Windows PC here); macOS later.
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.
