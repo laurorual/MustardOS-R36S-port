@@ -22,7 +22,7 @@ open from `ROMS/3DS`, with Pocket Native out of sight; Flycast 2022 and PPSSPP
 publishes it with `build/release/publish-v1.3.4.sh`.
 
 **In parallel: the installer app** (decision 105, roadmap; repository
-`/var/home/lauro/dev/MustardOS-R36S-installer`, local only so far). Done: the
+`/var/home/lauro/dev/MustardOS-R36S-installer`, GitHub `laurorual/MustardOS-R36S-Installer`, empty until the user runs `scripts/first-publish.sh`). Done: the
 engine (13 tests, and v1.3.2.1/v1.3.3 on cards as files), the Linux card
 access and the window, as an AppImage. Waiting for the user: the test on a
 real block device (`scripts/test-linux-card.sh .cache/images`, asks for the
