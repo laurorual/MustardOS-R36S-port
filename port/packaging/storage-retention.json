@@ -37,6 +37,15 @@
         "dist/firmware/test128-m21w.manifest",
         "build/m3a/test128-m21w.p2.img"
       ]
+    },
+    "test128-m21x": {
+      "reason": "m21w + 3DS games from ROMS/3DS (Pocket Native out of sight), Flycast 2022 and PPSSPP 1.12.3 removed; T3 round 34 pending",
+      "files": [
+        "dist/firmware/test128-m21x.img.zst",
+        "dist/firmware/test128-m21x.img.zst.sha256",
+        "dist/firmware/test128-m21x.manifest",
+        "build/m3a/test128-m21x.p2.img"
+      ]
     }
   },
   "keep": {
