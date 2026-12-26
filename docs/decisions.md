@@ -381,5 +381,9 @@ overrides an earlier one where they conflict (noted inline).
     states. The two older builds they replace (PPSSPP 1.20.4, dArkOS's
     Flycast v2.7) leave the image.
 
+104. (2026-12-26) BrunoNRS's battery calibration app (issue #9) is not
+    included, neither in the image nor in Task Toolkit -> Extras: its author
+    keeps distributing it as a `.muxapp` (Archive Manager).
+
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

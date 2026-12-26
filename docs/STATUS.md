@@ -133,15 +133,12 @@ v1.3.3 as templates; Portuguese notes in `docs/releases/`.
 
 ## Decisions for the user
 
-1. **Battery calibration app (issue #9) in Task Toolkit → Extras?**
-   Recommended: yes, as an optional download pinned to his release, after one
-   full discharge with it; not in the image.
-2. **What to port next** (emulator-survey "What else is worth porting").
+1. **What to port next** (emulator-survey "What else is worth porting").
    Recommended: PS2 (ARMSX2 + malisx2) as an optional download, light games
    only; then Naomi and Atomiswave on the new Flycast.
 
-The latest answered: 103 (jokubasver's builds are the defaults, by the agent
-on the user's order), 102, 101.
+The latest answered: 104 (no battery calibration app in the system), 103
+(jokubasver's builds are the defaults, by the agent on the user's order), 102.
 
 ## T3 queue
 
