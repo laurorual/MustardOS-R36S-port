@@ -121,8 +121,31 @@ case "${1:-}" in
         # DTB: hp-det-gpio active high), muos-headphone flips it
         # (prior until muos-headphone has learned this model's polarity)
         if is_clone; then echo 1 > /opt/muos/device/config/audio/jack_inverted; fi
-        # Audio failure degrades to a silent UI: input (muinput) must still
-        # start, or the autostarted menu would have no controls at all.
+        if [ "$input" = 1 ]; then
+            # M22: muinput profile rk-r35s-clone on the clones
+            profile=rk-r35s-p0
+            if is_clone; then profile=rk-r35s-clone; fi
+            start-stop-daemon -S -b -m -p "$state/input.pid" \
+                -x /opt/muos/frontend/muinput -- --device "$profile" --foreground --rumble-strength 0
+        fi
+        # Faster boot: audio takes ~4 s, nearly all of it waiting (the zero PCM,
+        # WirePlumber's sink), so it starts beside the services after this
+        # one; S99muos-ui waits for audio-done before the menu, which opens
+        # the sound at its start. The same 45 s bound as S95 had.
+        rm -f "$state/audio-done"
+        # (audio-done comes even when the bound ends it)
+        ( setsid -w /usr/libexec/muos-run-bounded 45 "$0" audio-boot > "$state/audio-boot.log" 2>&1
+          touch "$state/audio-done" ) < /dev/null > /dev/null 2>&1 &
+        # ... and the menu's program, its libraries and the graphics driver
+        # (SDL loads it later: 0.8 s from the card) are read into the page
+        # cache while the next services run
+        ( f=/opt/muos/frontend/muxfrontend
+          { echo "$f"; echo /usr/lib/libEGL.so; LD_TRACE_LOADED_OBJECTS=1 "$f" 2>/dev/null | awk '$2 == "=>" && $3 ~ /^\// {print $3}'; } |
+              while IFS= read -r x; do cat "$x"; done > /dev/null 2>&1 ) < /dev/null > /dev/null 2>&1 &
+        touch "$state/ready"
+        ;;
+    audio-boot)
+        # Audio failure degrades to a silent UI: the menu starts all the same.
         audio_rc=0
         if [ "$audio" = 1 ]; then
             export MUOS_AUDIO_LOG_DIR="$state"
@@ -136,7 +159,7 @@ case "${1:-}" in
                 # boots WirePlumber's ALSA device enumerates no profile (empty
                 # EnumProfile, no sink) and upstream S80 gives up after its 3 s
                 # node budget, which left the whole boot silent (M2 T3). The
-                # deadline keeps input startup well inside S95's 45 s bound.
+                # deadline keeps it well inside the 45 s bound.
                 attempt=1 deadline=$(( $(uptime_s) + 25 ))
                 until audio_start; do
                     audio_failure
@@ -151,18 +174,11 @@ case "${1:-}" in
                 done
                 if [ "$audio_rc" = 0 ]; then touch "$state/audio"; fi
                 echo "$attempt" > "$state/audio-attempts"
+                touch "$state/audio-done"
                 audio_snapshot
             fi
             [ "$audio_rc" = 0 ] || echo 'muOS core: audio unavailable, continuing silent' >&2
         fi
-        if [ "$input" = 1 ]; then
-            # M22: muinput profile rk-r35s-clone on the clones
-            profile=rk-r35s-p0
-            if is_clone; then profile=rk-r35s-clone; fi
-            start-stop-daemon -S -b -m -p "$state/input.pid" \
-                -x /opt/muos/frontend/muinput -- --device "$profile" --foreground --rumble-strength 0
-        fi
-        touch "$state/ready"
         exit "$audio_rc"
         ;;
     stop)
@@ -174,7 +190,7 @@ case "${1:-}" in
             "$audio_service" stop
             rm -f "$state/audio"
         fi
-        rm -f "$state/ready"
+        rm -f "$state/ready" "$state/audio-done"
         ;;
     status)
         [ -e "$state/ready" ] || exit 3

@@ -48,14 +48,17 @@ case "${1:-}" in
     # on every boot (~3 s before the first paint). Skip it while the
     # manifests (bundled + user), the script and the output are unchanged
     # since the last run; the Task Toolkit's refresh still runs it.
-    sig=$(find /opt/muos/share/info/manifest /run/muos/storage/info/manifest /opt/muos/script/system/assign.sh \
-        -type f -exec stat -c '%n %s %Y' {} + 2>/dev/null | sort | md5sum | cut -c1-32)
+    # Faster boot: by content, not by date: manifest.json is made anew in RAM
+    # on every boot (muos-cores, M16), so its date never matched again.
+    asig() {
+        find /opt/muos/share/info/manifest /run/muos/storage/info/manifest /opt/muos/script/system/assign.sh \
+            -type f -exec md5sum {} + 2>/dev/null | sort | md5sum | cut -c1-32
+    }
     sigf=/userdata/MUOS/port/assign.sig
-    if [ -s /run/muos/storage/info/manifest/assign.json ] && [ "$(cat "$sigf" 2>/dev/null)" = "$sig" ]; then
+    if [ -s /run/muos/storage/info/manifest/assign.json ] && [ "$(cat "$sigf" 2>/dev/null)" = "$(asig)" ]; then
         echo 'ui: core assignments unchanged'
     elif /opt/muos/script/system/assign.sh > "$state/assign.log" 2>&1; then
-        find /opt/muos/share/info/manifest /run/muos/storage/info/manifest /opt/muos/script/system/assign.sh \
-            -type f -exec stat -c '%n %s %Y' {} + 2>/dev/null | sort | md5sum | cut -c1-32 > "$sigf" 2>/dev/null || :
+        asig > "$sigf" 2>/dev/null || :
     else
         echo 'ui: assign.sh failed'; rm -f "$sigf"
     fi
@@ -80,6 +83,10 @@ case "${1:-}" in
         start-stop-daemon -S -b -m -p "$state/colour.pid" -x /usr/bin/muos-colour -- watch /run/muos/colour
     fi
     /opt/muos/script/init/async/S08sunrise.sh start > /dev/null 2>&1 &
+    # S95's audio, started in the background (done at the latest at its bound)
+    t0=$(cut -d' ' -f1 /proc/uptime)
+    n=0; while [ ! -e /run/muos/core/audio-done ] && [ "$n" -lt 460 ]; do sleep 0.1; n=$((n+1)); done
+    echo "ui: ready for the menu at $t0, audio at $(cut -d' ' -f1 /proc/uptime)"
     audio=dummy; [ ! -e /run/muos/core/audio ] || audio=pipewire
     # M6: no text console on the panel while the UI runs. Whenever the
     # frontend or muxretro drops the display, the kernel shows fb0, and
@@ -92,7 +99,7 @@ case "${1:-}" in
     [ ! -c /dev/fb0 ] || cat /dev/zero > /dev/fb0 2>/dev/null
     start-stop-daemon -S -b -m -p "$state/loop.pid" -x /bin/sh -- "$loop" "$hotkeys" "$audio"
     n=0; while [ "$n" -lt 100 ] && [ ! -s /run/muos/first_paint ]; do sleep 0.1; n=$((n+1)); done
-    [ -s /run/muos/first_paint ] && echo 'ui: first paint' || echo 'ui: no first paint after 10 s'
+    [ -s /run/muos/first_paint ] && echo "ui: first paint at $(cut -d' ' -f1 /proc/uptime)" || echo 'ui: no first paint after 10 s'
     /usr/libexec/muos-rumble-setup event startup > /dev/null 2>&1 & # M4e (needs a motor)
     ;;
  stop)
