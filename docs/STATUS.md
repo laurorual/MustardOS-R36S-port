@@ -11,19 +11,17 @@ in `archive/`); hardware facts:
 ## Current phase
 
 Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
-**v1.3.4 is the latest release** (2026-12-26), **m21za the recovery image**
+**v1.3.4.1 is the latest release** (2026-12-27), **m21za the recovery image**
 (round 36 passed).
 
-**Now: N64 on Mupen64Plus-pirry in Pickles** (decision 109, milestones
-"Mupen64Plus-pirry in Pickles"): rounds 35 and 36 passed, the last on
-**m21za** (on test128). Next: release **v1.3.4.1**
-(decision 111, m21za's rootfs): public image, source zips, notes (English and
-Portuguese) and `build/release/publish-v1.3.4.1.sh` are ready; the user tested
-the public card (round 37) and runs the script. The user sent pirry the request for the source; if it is
-published, add it to the source bundle, LICENSING and THIRD-PARTY.
+**v1.3.4.1 published 2026-12-27** (m21za's rootfs, decision 111; its 8 files
+compared with GitHub's digests): N64 on Mupen64Plus-pirry in Pickles
+(decision 109), the left stick as the D-pad. The user sent pirry the request
+for the source; if it is published, add it to the source bundle, LICENSING
+and THIRD-PARTY.
 
-**v1.3.4 published 2026-12-26** (m21y's rootfs; its 8 files compared with
-GitHub's digests).
+**Now: the installer app v0.1.1** (the user's request, 2026-12-27): a log of the
+last operation in Downloads.
 
 **In parallel: the installer app** (decisions 105 and 108, roadmap; repository
 `/var/home/lauro/dev/MustardOS-R36S-installer`, GitHub
@@ -93,7 +91,7 @@ card, bootloader included (procedures.md).
 | `dist/firmware/test128-m21y.img.zst` (raw `5871ae0e…`, p2 `abb7d23e…`; `build/m3a/test128-m21y.p2.img`) | m21x + `ROMS/3DS` listed as Nintendo 3DS | on test128 since 2026-12-26 (trial-root T2, then write-p2, 3DS checked after a normal start); recovery until m21z |
 | `dist/firmware/test128-m21x.img.zst` (raw `22a7fea7…`, p2 `f42b9895…`; `build/m3a/test128-m21x.p2.img`) | m21w + 3DS games from `ROMS/3DS`, without Flycast 2022 and PPSSPP 1.12.3 | on test128 since 2026-12-26 (trial-root T2, then write-p2); round 34 passed |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
-| v1.0.0-rc2 … v1.3.4 public | on GitHub (v1.3.4 = latest, 2026-12-26); local files and source zips deleted | T3 ok |
+| v1.0.0-rc2 … v1.3.4.1 public | on GitHub (v1.3.4.1 = latest, 2026-12-27); local files and source zips deleted | T3 ok |
 
 `port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21x, m21y,
 m21z, m21za; m21x goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
