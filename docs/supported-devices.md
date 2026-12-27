@@ -50,6 +50,7 @@ Clone names end in "(clone)" in the model selector. Clones were tested only on t
 | Model (as in the selector) | Status | Notes |
 |---|---|---|
 | R36S-V12 2023-08-18 Variant 1 Panel 3 A (clone) | ✅ Tested | Our clone unit, 4.4 kernel (the unit is gone: later versions are not tested on it). |
+| R36S-V12 2023-08-18 Variant 1 Panel 8 A (clone) | 🟢 Works | v1.3.4.1: buttons, sticks, sound and sleep. (issue [#12](https://github.com/laurorual/MustardOS-R36S-port/issues/12)) |
 | G80C-MB V1.1-20250319 Panel 8 (clone) | ⚪ Untested |  |
 | G80C-MB V1.1-20250319 Panel 9 (clone) | ⚪ Untested |  |
 | G80CA-MB V1.2-20250422 Panel 8 (clone) | ⚪ Untested |  |
@@ -57,7 +58,6 @@ Clone names end in "(clone)" in the model selector. Clones were tested only on t
 | G80CA-MB V1.2-20250423 Panel 8 (clone) | ⚪ Untested |  |
 | G80CA-MB V1.2-20250423 Panel 9 (clone) | ⚪ Untested |  |
 | G80CA-MB V1.3-20251212 Panel 8 (clone) | ⚪ Untested |  |
-| R36S-V12 2023-08-18 Variant 1 Panel 8 A (clone) | ⚪ Untested |  |
 | R36S-V12 2023-08-18 Variant 2 Panel 1 (clone) | ⚪ Untested |  |
 | R36S-V12 2023-08-18 Variant 2 Panel 1 A (clone) | ⚪ Untested |  |
 | R36S-V12 2023-08-18 Variant 3 Panel 3 (clone) | ⚪ Untested |  |

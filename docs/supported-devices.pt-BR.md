@@ -50,6 +50,7 @@ No seletor de modelo, os clones terminam em "(clone)". Os clones só foram testa
 | Modelo (como no seletor) | Estado | Observações |
 |---|---|---|
 | R36S-V12 2023-08-18 Variant 1 Panel 3 A (clone) | ✅ Testado | Nosso clone, kernel 4.4 (não temos mais o aparelho: versões novas não foram testadas nele). |
+| R36S-V12 2023-08-18 Variant 1 Panel 8 A (clone) | 🟢 Funciona | v1.3.4.1: botões, analógicos, som e suspensão. (issue [#12](https://github.com/laurorual/MustardOS-R36S-port/issues/12)) |
 | G80C-MB V1.1-20250319 Panel 8 (clone) | ⚪ Não testado |  |
 | G80C-MB V1.1-20250319 Panel 9 (clone) | ⚪ Não testado |  |
 | G80CA-MB V1.2-20250422 Panel 8 (clone) | ⚪ Não testado |  |
@@ -57,7 +58,6 @@ No seletor de modelo, os clones terminam em "(clone)". Os clones só foram testa
 | G80CA-MB V1.2-20250423 Panel 8 (clone) | ⚪ Não testado |  |
 | G80CA-MB V1.2-20250423 Panel 9 (clone) | ⚪ Não testado |  |
 | G80CA-MB V1.3-20251212 Panel 8 (clone) | ⚪ Não testado |  |
-| R36S-V12 2023-08-18 Variant 1 Panel 8 A (clone) | ⚪ Não testado |  |
 | R36S-V12 2023-08-18 Variant 2 Panel 1 (clone) | ⚪ Não testado |  |
 | R36S-V12 2023-08-18 Variant 2 Panel 1 A (clone) | ⚪ Não testado |  |
 | R36S-V12 2023-08-18 Variant 3 Panel 3 (clone) | ⚪ Não testado |  |

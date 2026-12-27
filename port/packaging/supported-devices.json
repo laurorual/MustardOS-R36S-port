@@ -33,6 +33,12 @@
       "en": "Screen and controls work (also on boards marked 2552). Built-in Wi-Fi: found since v1.3.1, connects to a phone hotspot, not yet to the reporter's router.",
       "pt": "Tela e controles funcionam (também em placas marcadas 2552). Wi-Fi interno: detectado desde a v1.3.1, conecta no hotspot do celular, ainda não no roteador de quem relatou."
     },
+    "r36s-v12-2023-08-18-variant-1-panel-8-a": {
+      "status": "works",
+      "issues": [12],
+      "en": "v1.3.4.1: buttons, sticks, sound and sleep.",
+      "pt": "v1.3.4.1: botões, analógicos, som e suspensão."
+    },
     "r36s-v12-2023-08-18-variant-1-panel-3-a": {
       "status": "tested",
       "en": "Our clone unit, 4.4 kernel (the unit is gone: later versions are not tested on it).",

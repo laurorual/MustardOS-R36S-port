@@ -176,6 +176,13 @@ perguntar.
 - **Instalar do zero** apaga tudo o que está no cartão: copie antes
   `MUOS/save` e `MUOS/pickles`.
 
+## Temas sem Wi-Fi
+
+Copie o tema (`.muxthm`) para a pasta `ARCHIVE` do cartão, ao lado de
+`ROMS` e `MUOS` (crie-a se ela não existir: a v1.3.4.1 e as anteriores
+não a criam). Abra-o em Aplicativos → Gerenciador de pacotes e depois
+escolha-o em Configuração → Personalização → Escolher tema.
+
 ## PortMaster e PICO-8
 
 - **PortMaster:** Aplicativos → PortMaster baixa ports de jogos de PC
@@ -183,7 +190,7 @@ perguntar.
   a partir do release oficial (Wi-Fi, cerca de 25 MB; sem Wi-Fi: copie
   antes o `muos.portmaster.zip` dos
   [releases do PortMaster](https://github.com/PortsMaster/PortMaster-GUI/releases)
-  para `MUOS/update`). Os ports instalados aparecem no sistema **Ports**;
+  para `MUOS/update`; crie a pasta se ela não existir). Os ports instalados aparecem no sistema **Ports**;
   Fn+Start fecha um port. O PortMaster, as runtimes e os ports vêm do
   projeto PortMaster e dos seus autores.
 - **PICO-8:** cartuchos (`.p8`, `.p8.png`) em `ROMS/PICO-8` rodam com o

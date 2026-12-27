@@ -174,13 +174,21 @@ downloaded without asking.
 - **Install from scratch** erases everything on the card: copy
   `MUOS/save` and `MUOS/pickles` off it first.
 
+## Themes without Wi-Fi
+
+Copy the theme (`.muxthm`) to the `ARCHIVE` folder on the card, next to
+`ROMS` and `MUOS` (create it if it is not there: v1.3.4.1 and older do
+not make it). Open it in Applications → Archive Manager, then choose it in
+Configuration → Customisation → Theme Picker.
+
 ## PortMaster and PICO-8
 
 - **PortMaster:** Applications → PortMaster downloads PC game ports made
   for Linux handhelds. Its first start installs PortMaster from its
   official release (Wi-Fi, about 25 MB; offline: copy `muos.portmaster.zip`
   from [PortMaster's releases](https://github.com/PortsMaster/PortMaster-GUI/releases)
-  to `MUOS/update` first). Installed ports appear in the **Ports**
+  to `MUOS/update` first; create the folder if it is not there).
+  Installed ports appear in the **Ports**
   system; Fn+Start quits a port. PortMaster, its runtimes and its ports
   come from the PortMaster project and their authors.
 - **PICO-8:** carts (`.p8`, `.p8.png`) in `ROMS/PICO-8` play with the
