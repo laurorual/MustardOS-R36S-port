@@ -161,6 +161,15 @@ user posted the request for the source), 109 (pirry's N64 core in Pickles), 107 
 
 ## T3 queue
 
+Round 37, the public v1.3.4.1 on original32 (its files equal m21za's except the
+developer access, release names and first-boot flag):
+1. Installer app on the PC, card in the reader, Update with the downloaded
+   `dist/firmware/MustardOS-R36S-port-v1.3.4.1.img.xz`: finishes without error.
+2. Start the console: the menu comes up, the system version is v1.3.4.1.
+3. Games, saves and settings are still there.
+4. A Nintendo 64 game opens in Pickles, with the in-game save it had.
+5. A GBA game moves with the left stick.
+
 Left over from round 34 (the user has no other 3DS game at hand):
 1. Copy another 3DS game to `ROMS/3DS` and open it (Explorar conteúdo →
    Nintendo 3DS → the game): a progress window, then it opens by itself.
