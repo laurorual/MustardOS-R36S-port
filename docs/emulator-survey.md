@@ -228,7 +228,30 @@ a change in `gzdoom.ini` does nothing: edit `Doom Engines.sh`.
 
 The GPU is the limit on Vulkan (it draws into 16-bit float pictures and copies
 them; GLES draws straight to the screen, without bloom); the first seconds of a
-level stutter. GLES stays the right choice. Not tried: a mod heavy on the CPU.
+level stutter.
+
+**A mod heavy on the CPU: The Legend of Doom 1.1.0** (free, on Freedoom Phase 2;
+same conditions), fps / CPU:
+
+| Mode | MAP01, the open overworld | MAP02, a dungeon | MAP15 of Freedoom |
+|---|---|---|---|
+| 4.14.2, GLES as PortMaster starts it | 5 / 160 % | - | - |
+| 4.11.3, GLES | 5 / 150 % | 60 / 64 % | 51 / 77 % |
+| 4.14.2, GLES, `+gles_use_mapped_buffer 1` | 13 / 105 % | - | 47-48 / 92 % |
+| 4.11.3, GLES, `+gles_use_mapped_buffer 1` | 14 / 103 % | - | - |
+| 4.11.3, Vulkan, no bloom | 13 / 71 % | 32 / 23 % | 18 / 35 % |
+| 4.11.3, Vulkan, no bloom, 320x240 | 20-21 / 95 % | - | 39 / 53 % |
+
+- Default GLES sends the level's geometry through a copy in main memory
+  (`gles_buffers.cpp`), most likely what holds it back in a huge open map.
+  Vulkan doesn't, and neither does the mapped buffer in GLES,
+  which needs no other version: add it to the GZDoom line of `Doom Engines.sh`
+  (the setting isn't saved in the ini). It costs a little in ordinary levels.
+- The open map is not smooth in any mode. GLES stays the right choice for
+  ordinary levels; Vulkan pays off only in huge maps, at half resolution.
+- The mod starts from the launcher (Mods → The Legend of Doom) only after the
+  `LoDMusicLoops.pk3` line is deleted from its `.doom` file: the launcher hides
+  an entry when any of its files is missing, and the mod's zip lacks that one.
 
 ### Moving the other standalones into Pickles (looked at 2026-12-26)
 

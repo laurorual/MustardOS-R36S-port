@@ -3,7 +3,7 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
-## v1.3.4.1 (not released)
+## v1.3.4.1
 
 - **Nintendo 64: much faster heavy games.** Mupen64Plus-pirry 1.5.1, tuned
   for this console by pirrypirrypirry, is the new default and runs in Pickles:

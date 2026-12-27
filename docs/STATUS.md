@@ -17,8 +17,9 @@ Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
 **Now: N64 on Mupen64Plus-pirry in Pickles** (decision 109, milestones
 "Mupen64Plus-pirry in Pickles"): rounds 35 and 36 passed, the last on
 **m21za** (on test128). Next: release **v1.3.4.1**
-(decision 111; changelog and READMEs written; notes, public image and publish
-script to do). The user sent pirry the request for the source; if it is
+(decision 111, m21za's rootfs): public image, source zips, notes (English and
+Portuguese) and `build/release/publish-v1.3.4.1.sh` are ready; the user tests
+the public card and runs the script. The user sent pirry the request for the source; if it is
 published, add it to the source bundle, LICENSING and THIRD-PARTY.
 
 **v1.3.4 published 2026-12-26** (m21y's rootfs; its 8 files compared with
@@ -96,7 +97,7 @@ card, bootloader included (procedures.md).
 
 `port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21x, m21y,
 m21z, m21za; m21x goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
-v1.3.4 as templates; Portuguese notes in `docs/releases/`.
+v1.3.4.1 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
 
