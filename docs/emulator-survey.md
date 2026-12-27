@@ -208,6 +208,28 @@ Wars, Quake II, Armorines, Forsaken 64 and Daikatana (RetroArch files; the
 player can remap in Pickles), and "no memory pak" for Chameleon Twist 1/2.
 Not measured on battery.
 
+### GZDoom on Vulkan (2026-12-27, m21za, 5.10; asked by a Reddit user)
+
+PortMaster's Doom Engines ships GZDoom 4.14.2 (its default) and 4.11.3, both
+with the Vulkan renderer; its launcher passes `+vid_preferbackend 3` (GLES), so
+a change in `gzdoom.ini` does nothing: edit `Doom Engines.sh`.
+
+- **4.14.2: no.** It asks for `multiDrawIndirect`, which libmali g29p1 on the G31
+  doesn't have ("No Vulkan device found supports the minimum requirements"), and
+  goes on in GLES. Its own renderer never uses it: only the check is in the way.
+- **4.11.3: yes** (log "Vulkan device: Mali-G31"), and slower. 640x480, standing
+  at the start of a Freedoom level, 1296 MHz / GPU 520 MHz, 80-85 C, pictures
+  checked, fps / CPU (100 % = one core):
+
+| Level | GLES | Vulkan | Vulkan, no bloom | Vulkan, no bloom, 320x240 |
+|---|---|---|---|---|
+| Phase 1 E1M1 | 56 / 88 % | 23 / 54 % | 29 / 27 % | 53 / 60 % |
+| Phase 2 MAP15 | 51 / 77 % | - | 18 / 35 % | 39 / 53 % |
+
+The GPU is the limit on Vulkan (it draws into 16-bit float pictures and copies
+them; GLES draws straight to the screen, without bloom); the first seconds of a
+level stutter. GLES stays the right choice. Not tried: a mod heavy on the CPU.
+
 ### Moving the other standalones into Pickles (looked at 2026-12-26)
 
 Pickles draws GL and, since patch 0008, Vulkan cores, so the graphics no

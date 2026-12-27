@@ -11,12 +11,12 @@ in `archive/`); hardware facts:
 ## Current phase
 
 Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
-**v1.3.4 is the latest release** (2026-12-26), **m21z the recovery image**
-(round 35 passed).
+**v1.3.4 is the latest release** (2026-12-26), **m21za the recovery image**
+(round 36 passed).
 
 **Now: N64 on Mupen64Plus-pirry in Pickles** (decision 109, milestones
-"Mupen64Plus-pirry in Pickles"): round 35 passed; its remarks are fixed in
-**m21za**, on test128. After round 36 (T3 queue): release **v1.3.4.1**
+"Mupen64Plus-pirry in Pickles"): rounds 35 and 36 passed, the last on
+**m21za** (on test128). Next: release **v1.3.4.1**
 (decision 111; changelog and READMEs written; notes, public image and publish
 script to do). The user sent pirry the request for the source; if it is
 published, add it to the source bundle, LICENSING and THIRD-PARTY.
@@ -87,8 +87,8 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21za.img.zst` (raw `4c15338e…`, p2 `c3c83325…`; `build/m3a/test128-m21za.p2.img`) | m21z + the N64 core's border crop off, the left stick as the D-pad | on test128 since 2026-12-27 (trial-root T2, then write-p2); round 36 open |
-| `dist/firmware/test128-m21z.img.zst` (raw `b08d605b…`, p2 `ac516b5e…`; `build/m3a/test128-m21z.p2.img`) | m21y + Vulkan cores in Pickles and Mupen64Plus-pirry as the N64 default | on test128 since 2026-12-26 (trial-root T2, then write-p2, 4.4 as a trial boot); round 35 passed: **recovery since 2026-12-27** |
+| `dist/firmware/test128-m21za.img.zst` (raw `4c15338e…`, p2 `c3c83325…`; `build/m3a/test128-m21za.p2.img`) | m21z + the N64 core's border crop off, the left stick as the D-pad | on test128 since 2026-12-27 (trial-root T2, then write-p2); round 36 passed: **recovery since 2026-12-27** |
+| `dist/firmware/test128-m21z.img.zst` (raw `b08d605b…`, p2 `ac516b5e…`; `build/m3a/test128-m21z.p2.img`) | m21y + Vulkan cores in Pickles and Mupen64Plus-pirry as the N64 default | on test128 since 2026-12-26 (trial-root T2, then write-p2, 4.4 as a trial boot); round 35 passed; recovery until m21za |
 | `dist/firmware/test128-m21y.img.zst` (raw `5871ae0e…`, p2 `abb7d23e…`; `build/m3a/test128-m21y.p2.img`) | m21x + `ROMS/3DS` listed as Nintendo 3DS | on test128 since 2026-12-26 (trial-root T2, then write-p2, 3DS checked after a normal start); recovery until m21z |
 | `dist/firmware/test128-m21x.img.zst` (raw `22a7fea7…`, p2 `f42b9895…`; `build/m3a/test128-m21x.p2.img`) | m21w + 3DS games from `ROMS/3DS`, without Flycast 2022 and PPSSPP 1.12.3 | on test128 since 2026-12-26 (trial-root T2, then write-p2); round 34 passed |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
@@ -160,17 +160,8 @@ user posted the request for the source), 109 (pirry's N64 core in Pickles), 107 
 
 ## T3 queue
 
-**Round 36, m21za (on test128):**
-1. Explorar conteúdo → Nintendo N64 → Donkey Kong 64, a story scene (a new
-   game): the bars at the top and bottom stay still through the scene and leave
-   once, when the play begins. In play a thin black frame is normal.
-2. The same in Super Mario 64 and GoldenEye 007: the picture no longer changes
-   its size by itself.
-3. A GBA game: the left stick moves as the D-pad does, and the D-pad still works.
-4. The same in one NES, SNES or Mega Drive game.
-
 Left over from round 34 (the user has no other 3DS game at hand):
-5. Copy another 3DS game to `ROMS/3DS` and open it (Explorar conteúdo →
+1. Copy another 3DS game to `ROMS/3DS` and open it (Explorar conteúdo →
    Nintendo 3DS → the game): a progress window, then it opens by itself.
 
 Earlier rounds and results: [milestones.md](milestones.md).

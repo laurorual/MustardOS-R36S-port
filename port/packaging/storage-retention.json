@@ -30,7 +30,7 @@
       ]
     },
     "test128-m21z": {
-      "reason": "m21y + Mupen64Plus-pirry in Pickles as the N64 default (decision 109); RECOVERY since 2026-12-27 (round 35 passed)",
+      "reason": "m21y + Mupen64Plus-pirry in Pickles as the N64 default (decision 109); Recovery for part of 2026-12-27 (round 35 passed)",
       "files": [
         "dist/firmware/test128-m21z.img.zst",
         "dist/firmware/test128-m21z.img.zst.sha256",
@@ -39,7 +39,7 @@
       ]
     },
     "test128-m21za": {
-      "reason": "m21z + the N64 core's border crop off and the left stick as the D-pad (muxretro patch 0009); the rootfs for v1.3.4.1; T2 passed, on test128, waiting for round 36",
+      "reason": "m21z + the N64 core's border crop off and the left stick as the D-pad (muxretro patch 0009); the rootfs for v1.3.4.1; RECOVERY since 2026-12-27 (round 36 passed)",
       "files": [
         "dist/firmware/test128-m21za.img.zst",
         "dist/firmware/test128-m21za.img.zst.sha256",

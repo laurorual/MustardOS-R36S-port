@@ -35,7 +35,8 @@ Decision 109; numbers: emulator-survey "Mupen64Plus-pirry against Rice".
     stick themselves: a bound stick no longer reaches the core).
   T2 on m21za: DK64's story with and without the crop, stick in GBA and NES,
   Mario 64 still analog, the setting shown and switched off in the menu;
-  trial root, write-p2, normal start.
+  trial root, write-p2, normal start. **Round 36 (2026-12-27, the user): 4 of 4
+  OK**; m21za is the recovery image.
 - **Not tested:** a long play, an exFAT card, SRAM/flash and memory pak saves
   inside a game (checked as bytes only).
 
