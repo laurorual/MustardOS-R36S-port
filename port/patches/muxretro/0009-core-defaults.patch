@@ -1,0 +1,67 @@
+From: muOS R35S port
+Subject: [PATCH] 0009-core-defaults
+
+SPDX-License-Identifier: GPL-3.0
+---
+--- a/frontend/retro/settings/settings.c
++++ b/frontend/retro/settings/settings.c
+@@ -169,6 +169,36 @@
+ // a handheld can supply its own, see coredef_source_target()
+ static const int *active_source_target = default_source_target;
+ 
++// muOS R35S port: the same with the left stick as the D-pad, for the systems whose pad has no
++// stick. Not for cores that read a stick themselves: a bound stick no longer reaches the core.
++// The player can switch it off per port, core or game (Stick as D-pad).
++static const int dpad_stick_source_target[PORT_SOURCE_COUNT] = {8, 0, 9, 1, 10, 11, 12, 13, 14, 15, 2,  3,
++                                                                4, 5, 6, 7, 4,  5,  6,  7,  -1, -1, -1, -1};
++
++static int core_has_no_stick(const char *core_name) {
++    static const char *const cores[] = {
++        "ardens",          "arq_gba",
++        "bluemsx",         "cap32",
++        "fake08",          "fceumm",
++        "gambatte",        "gearcoleco",
++        "gearsystem",      "genesis_plus_gx",
++        "gpsp",            "gw",
++        "handy",           "mednafen_ngp",
++        "mednafen_pce_fast", "mednafen_pcfx",
++        "mednafen_supergrafx", "mednafen_vb",
++        "mednafen_wswan",  "mgba",
++        "nxengine",        "picodrive",
++        "pokemini",        "potator",
++        "prosystem",       "snes9x",
++        "snes9x2005_plus",
++    };
++
++    for (size_t i = 0; i < sizeof(cores) / sizeof(cores[0]); i++)
++        if (strcmp(cores[i], core_name) == 0) return 1;
++
++    return 0;
++}
++
+ static struct session_settings_t default_settings(void) {
+     struct session_settings_t out = defaults;
+     out.speed_limiter = board_is(board_special_pixel_2);
+@@ -1819,7 +1849,9 @@
+     // The starting control map belongs to the core, so it has to be chosen before the defaults
+     // are taken rather than corrected afterwards
+     const int *core_map = core_named ? coredef_source_target(core_name) : NULL;
+-    active_source_target = core_map ? core_map : default_source_target;
++    active_source_target = core_map                                      ? core_map
++                           : core_named && core_has_no_stick(core_name) ? dpad_stick_source_target
++                                                                        : default_source_target;
+ 
+     session_settings = default_settings();
+     active_user_profile_path[0] = '\0';
+--- /dev/null
++++ b/frontend/retro/coredef/mupen64plus_pirry.c
+@@ -0,0 +1,9 @@
++#include "coredef.h"
++
++// The core cuts the black frame off and stretches the rest as soon as it sees one, so a game that
++// goes between a full picture and cinema bars (Donkey Kong 64's story) keeps changing its shape.
++static const struct coredef_option options[] = {
++    {.key = "mupen64plus-randzuschnitt", .value = "off"},
++};
++
++COREDEF_CORE(mupen64plus_pirry, "mupen64plus_pirry", options);

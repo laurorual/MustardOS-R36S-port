@@ -21,9 +21,23 @@ Decision 109; numbers: emulator-survey "Mupen64Plus-pirry against Rice".
   NES, SNES, GBA, MD 60/60; on 4.4 Mario 64 in Rice, NES 60/60 and
   mupen64plus-next. With the same muxretro before the image: sleep and wake
   in a game, fast-forward ~2x, colour filter.
-- **Not tested:** buttons and sound by a person (T3), battery, a long play, an
-  exFAT card, SRAM/flash and memory pak saves inside a game (checked as bytes
-  only).
+- **Round 35 (2026-12-26, the user): 9 of 9 OK**; m21z is the recovery image.
+  Three remarks, answered in **m21za** (muxretro patch 0009):
+  - *N64 buttons* (B jumps, Y punches, A does nothing): the core's own layout,
+    as upstream and dArkOSen; kept (decision 112).
+  - *Black bars coming and going* in Donkey Kong 64: the core's "Crop Black
+    Border" (`mupen64plus-randzuschnitt`, on by default) cuts the game's own
+    cinema bars off and stretches the rest once it sees them. Off by default
+    now: the bars stay as the game draws them (41 lines through the whole
+    story scene, 9 in play), and so does a game's thin black frame.
+  - *Left stick on the GBA*: it is the D-pad by default in 27 cores whose
+    systems have no stick (list in `settings.c`; not for cores that read a
+    stick themselves: a bound stick no longer reaches the core).
+  T2 on m21za: DK64's story with and without the crop, stick in GBA and NES,
+  Mario 64 still analog, the setting shown and switched off in the menu;
+  trial root, write-p2, normal start.
+- **Not tested:** a long play, an exFAT card, SRAM/flash and memory pak saves
+  inside a game (checked as bytes only).
 
 ## 3DS games in ROMS/3DS, two old cores out (2026-12-26, m21x, m21y)
 

@@ -64,7 +64,7 @@ Testado nos aparelhos do próprio port:
 |---|---|
 | Consoles | R35S/R36S **Panel 0** (padrão); clone do R36S **R36S-V12 2023-08-18 Variant 1 Panel 3 A** (no kernel 4.4) |
 | Sistema | Kernel Linux 5.10 com Vulkan (o 4.4 a uma opção do menu); menu do MustardOS, temas, idiomas, sleep, bateria, carregamento, fone, volume e brilho, temperatura de cor, ajustes do LED central, undervolt, atualização online |
-| Jogos | Cerca de 30 cores libretro (do NES ao PlayStation, arcade, DOS, ScummVM) e emuladores standalone para PSP, PlayStation, NDS, N64, Dreamcast e Saturn; PortMaster; Scrappy (busca de capas); PICO-8 (Picante8, ou o seu PICO-8 oficial) |
+| Jogos | Cerca de 30 cores libretro (do NES ao PlayStation, N64, arcade, DOS, ScummVM) e emuladores standalone para PSP, PlayStation, NDS, Dreamcast e Saturn; PortMaster; Scrappy (busca de capas); PICO-8 (Picante8, ou o seu PICO-8 oficial) |
 | Armazenamento | Cartão no slot 1 (sistema e jogos); um segundo cartão no slot 2 para jogos |
 | Wi-Fi | Adaptadores USB com **Realtek RTL8821CU**, **RTL8822BU** ou **RTL8812AU** (a maioria dos R36S não tem Wi-Fi interno) |
 | Cabo | Tethering USB de um celular Android na porta USB-C (Conectividade → Rede cabeada: DHCP ou estático) |
@@ -119,7 +119,7 @@ Este port também se apoia no trabalho de:
 | Kernel e hardware | [christianhaitian](https://github.com/christianhaitian/dArkOS) (dArkOS, kernel 4.4 e U-Boot), [djparentx](https://github.com/djparentx/dArkOSen-R36S) (dArkOSen, kernel DavOS 5.10), [lcdyk0517](https://github.com/lcdyk0517/arkos4clone) (arkos4clone), [ROCKNIX](https://github.com/ROCKNIX/distribution), e os autores dos drivers de Wi-Fi USB: [morrownr](https://github.com/morrownr), [kelebek333](https://github.com/kelebek333), [lwfinger](https://github.com/lwfinger) |
 | PSP | [PPSSPP](https://github.com/hrydgard/ppsspp) (Henrik Rydgård), DavPSP ([djparentx](https://github.com/djparentx)), build de [jokubasver](https://github.com/jokubasver) |
 | PlayStation | [DuckStation](https://github.com/stenzek/duckstation) (stenzek), DavStation ([djparentx](https://github.com/djparentx)), PCSX ReARMed ([notaz](https://github.com/notaz)) |
-| Nintendo 64 | [Mupen64Plus](https://github.com/mupen64plus), [GLideN64](https://github.com/gonetz/GLideN64) (gonetz) |
+| Nintendo 64 | [Mupen64Plus](https://github.com/mupen64plus), [GLideN64](https://github.com/gonetz/GLideN64) (gonetz), [Mupen64Plus-pirry](https://github.com/pirrypirrypirry/Mupen64Plus-pirry-release) (pirrypirrypirry, sobre o trabalho de beebono) |
 | Nintendo DS | DraStic (Exophase), [advanced_drastic](https://github.com/trngaje/advanced_drastic) (trngaje), [DSperate](https://github.com/beebono/DSperate) (beebono), [melonDS](https://github.com/melonDS-emu/melonDS); arte das telas do DraStic: [steward-fu](https://github.com/steward-fu/nds), 河馬, 皓, CrazySiz, 雯瑾文曦, Dana, FlyHoney, 背包胖熊, 小凱, Schmurtz, Totofaki, XK, tGecko, Aemiii91 |
 | Dreamcast | [Flycast](https://github.com/flyinghead/flycast) (flyinghead), DavCast ([djparentx](https://github.com/djparentx)), build de jokubasver |
 | Saturn | Yaba Sanshiro ([devMiyax](https://github.com/devmiyax)), [YabaSanshiro-pirry](https://github.com/pirrypirrypirry/yabasanshiro-pirry) (pirrypirrypirry) |

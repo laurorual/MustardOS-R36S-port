@@ -11,15 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m21w": {
-      "reason": "Recovery for part of 2026-12-26 (round 33 passed): m21u + jokubasver's PPSSPP 2.0.2 and Flycast v2.7 as the PSP and DC defaults, faster boot, a cache folder and governor fixes for ports",
-      "files": [
-        "dist/firmware/test128-m21w.img.zst",
-        "dist/firmware/test128-m21w.img.zst.sha256",
-        "dist/firmware/test128-m21w.manifest",
-        "build/m3a/test128-m21w.p2.img"
-      ]
-    },
     "test128-m21x": {
       "reason": "m21w + 3DS games from ROMS/3DS (Pocket Native out of sight), Flycast 2022 and PPSSPP 1.12.3 removed; round 34 passed, replaced by m21y the same day",
       "files": [
@@ -30,7 +21,7 @@
       ]
     },
     "test128-m21y": {
-      "reason": "RECOVERY since 2026-12-26 (round 34 passed): m21x + ROMS/3DS shown as Nintendo 3DS; the rootfs for v1.3.4",
+      "reason": "Recovery for part of 2026-12-26 (round 34 passed): m21x + ROMS/3DS shown as Nintendo 3DS; the rootfs for v1.3.4",
       "files": [
         "dist/firmware/test128-m21y.img.zst",
         "dist/firmware/test128-m21y.img.zst.sha256",
@@ -39,12 +30,21 @@
       ]
     },
     "test128-m21z": {
-      "reason": "m21y + Mupen64Plus-pirry in Pickles as the N64 default (decision 109); T2 passed, on test128, waiting for round 35",
+      "reason": "m21y + Mupen64Plus-pirry in Pickles as the N64 default (decision 109); RECOVERY since 2026-12-27 (round 35 passed)",
       "files": [
         "dist/firmware/test128-m21z.img.zst",
         "dist/firmware/test128-m21z.img.zst.sha256",
         "dist/firmware/test128-m21z.manifest",
         "build/m3a/test128-m21z.p2.img"
+      ]
+    },
+    "test128-m21za": {
+      "reason": "m21z + the N64 core's border crop off and the left stick as the D-pad (muxretro patch 0009); the rootfs for v1.3.4.1; T2 passed, on test128, waiting for round 36",
+      "files": [
+        "dist/firmware/test128-m21za.img.zst",
+        "dist/firmware/test128-m21za.img.zst.sha256",
+        "dist/firmware/test128-m21za.manifest",
+        "build/m3a/test128-m21za.p2.img"
       ]
     }
   },

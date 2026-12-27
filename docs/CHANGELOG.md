@@ -3,7 +3,7 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
-## v1.3.5 (not released)
+## v1.3.4.1 (not released)
 
 - **Nintendo 64: much faster heavy games.** Mupen64Plus-pirry 1.5.1, tuned
   for this console by pirrypirrypirry, is the new default and runs in Pickles:
@@ -14,6 +14,9 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
   settings per game, cheats.
 - **Your in-game saves come along** the first time you open each game. Save
   states don't: they belong to the emulator that made them.
+- **The left stick works as the D-pad** in the Pickles systems without a stick
+  of their own (Game Boy, GBA, NES, SNES, Mega Drive, PC Engine and others). To
+  switch it off: Fn → Settings → Input → Port 1 → Stick to D-Pad.
 - **Prefer the previous one?** X on the game → Content Options → Content Core
   → Mupen64Plus - Standalone - Rice. Games with an emulator you chose yourself
   keep it, and the 4.4 kernel keeps using Rice.

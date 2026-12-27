@@ -11,15 +11,15 @@ in `archive/`); hardware facts:
 ## Current phase
 
 Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
-**v1.3.4 is the latest release** (2026-12-26), **m21y the recovery image**
-(round 34 passed).
+**v1.3.4 is the latest release** (2026-12-26), **m21z the recovery image**
+(round 35 passed).
 
 **Now: N64 on Mupen64Plus-pirry in Pickles** (decision 109, milestones
-"Mupen64Plus-pirry in Pickles"): done to T2 as **m21z**, on test128; round 35
-(T3 queue) decides whether it becomes recovery and v1.3.5 (changelog written).
-For the release: N64 in the READMEs' games and thanks rows, both languages
-(pirrypirrypirry, beebono); if pirry publishes the source (the user asks,
-decision 110), add it to the source bundle, LICENSING and THIRD-PARTY.
+"Mupen64Plus-pirry in Pickles"): round 35 passed; its remarks are fixed in
+**m21za**, on test128. After round 36 (T3 queue): release **v1.3.4.1**
+(decision 111; changelog and READMEs written; notes, public image and publish
+script to do). The user sent pirry the request for the source; if it is
+published, add it to the source bundle, LICENSING and THIRD-PARTY.
 
 **v1.3.4 published 2026-12-26** (m21y's rootfs; its 8 files compared with
 GitHub's digests).
@@ -50,7 +50,7 @@ A phone mounts p1 when the card goes in and leaves empty `Android/` and
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
   "R36S-V12 2023-08-18 Panel 0"; test128 is in
-  the console and runs **m21z** since 2026-12-26 (write-p2; m21y's p2 is
+  the console and runs **m21za** since 2026-12-27 (write-p2; m21z's p2 is
   in `MUOS/trial/p2-previous.img`; the card was reflashed 2026-12-20, p3 restored from
   `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-81ec4dd51147`,
   DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
@@ -87,15 +87,15 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21z.img.zst` (raw `b08d605b…`, p2 `ac516b5e…`; `build/m3a/test128-m21z.p2.img`) | m21y + Vulkan cores in Pickles and Mupen64Plus-pirry as the N64 default | on test128 since 2026-12-26 (trial-root T2, then write-p2, 4.4 as a trial boot); round 35 open |
-| `dist/firmware/test128-m21y.img.zst` (raw `5871ae0e…`, p2 `abb7d23e…`; `build/m3a/test128-m21y.p2.img`) | m21x + `ROMS/3DS` listed as Nintendo 3DS | on test128 since 2026-12-26 (trial-root T2, then write-p2, 3DS checked after a normal start); **recovery since 2026-12-26** |
+| `dist/firmware/test128-m21za.img.zst` (raw `4c15338e…`, p2 `c3c83325…`; `build/m3a/test128-m21za.p2.img`) | m21z + the N64 core's border crop off, the left stick as the D-pad | on test128 since 2026-12-27 (trial-root T2, then write-p2); round 36 open |
+| `dist/firmware/test128-m21z.img.zst` (raw `b08d605b…`, p2 `ac516b5e…`; `build/m3a/test128-m21z.p2.img`) | m21y + Vulkan cores in Pickles and Mupen64Plus-pirry as the N64 default | on test128 since 2026-12-26 (trial-root T2, then write-p2, 4.4 as a trial boot); round 35 passed: **recovery since 2026-12-27** |
+| `dist/firmware/test128-m21y.img.zst` (raw `5871ae0e…`, p2 `abb7d23e…`; `build/m3a/test128-m21y.p2.img`) | m21x + `ROMS/3DS` listed as Nintendo 3DS | on test128 since 2026-12-26 (trial-root T2, then write-p2, 3DS checked after a normal start); recovery until m21z |
 | `dist/firmware/test128-m21x.img.zst` (raw `22a7fea7…`, p2 `f42b9895…`; `build/m3a/test128-m21x.p2.img`) | m21w + 3DS games from `ROMS/3DS`, without Flycast 2022 and PPSSPP 1.12.3 | on test128 since 2026-12-26 (trial-root T2, then write-p2); round 34 passed |
-| `dist/firmware/test128-m21w.img.zst` (raw `f82cb897…`, p2 `c3587077…`; `build/m3a/test128-m21w.p2.img`) | m21u + jokubasver's PPSSPP 2.0.2 and Flycast v2.7 as defaults, faster boot, a cache folder and governor fixes for ports | on test128 2026-12-26 (trial-root T2, then write-p2); round 33 passed; recovery until m21y |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.4 public | on GitHub (v1.3.4 = latest, 2026-12-26); local files and source zips deleted | T3 ok |
 
-`port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21w, m21x,
-m21y, m21z; m21w goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
+`port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21x, m21y,
+m21z, m21za; m21x goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
 v1.3.4 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
@@ -153,32 +153,24 @@ v1.3.4 as templates; Portuguese notes in `docs/releases/`.
    standalones into Pickles"). Recommended: try Flycast as an experiment only;
    it replaces the standalone if it is as fast.
 
-The latest answered: 110 (it ships in the public image, source or not; the
-user posts the request for the source), 109 (pirry's N64 core in Pickles), 107 (3DS in `ROMS/3DS`), 106 (Flycast 2022 and PPSSPP
+The latest answered: 112 (N64 buttons stay; left stick = D-pad), 111 (the next
+release is v1.3.4.1), 110 (it ships in the public image, source or not; the
+user posted the request for the source), 109 (pirry's N64 core in Pickles), 107 (3DS in `ROMS/3DS`), 106 (Flycast 2022 and PPSSPP
 1.12.3 out), 105 (the installer app).
 
 ## T3 queue
 
-**Round 35, m21z (already on test128, console off; list sent by Telegram
-2026-12-26, the user tests later):**
-1. Explorar conteúdo → Nintendo N64 → Super Mario 64: opens in a few seconds
-   (the first time a little longer) and your file with 5 stars is there.
-2. In the game: sound clean, left stick, A, B, Z = L2, R = R1, right stick =
-   camera (C buttons).
-3. Fn → Estado do jogo → Y (save), play on, Fn → Estado do jogo → A → Carregar:
-   back at the saved point.
-4. Fn+Start, open the game again: it goes on where it stopped.
-5. GoldenEye 007, first level (Dam), a few minutes: smoother than before; no
-   crash, sound without cuts most of the time.
-6. Another heavy one for 10 minutes on battery (Donkey Kong 64, Majora's Mask):
-   no crash, no sudden slowdown.
-7. In a game, Power (sleep), wait a few seconds, Power: it goes on with sound.
-8. X on Mario Kart 64 → Opções de conteúdo → Núcleo do conteúdo: the list has
-   "Mupen64Plus - Pirry" and the standalone Rice, and the choice works.
-9. One NES or SNES and one GBA game: as before.
+**Round 36, m21za (on test128):**
+1. Explorar conteúdo → Nintendo N64 → Donkey Kong 64, a story scene (a new
+   game): the bars at the top and bottom stay still through the scene and leave
+   once, when the play begins. In play a thin black frame is normal.
+2. The same in Super Mario 64 and GoldenEye 007: the picture no longer changes
+   its size by itself.
+3. A GBA game: the left stick moves as the D-pad does, and the D-pad still works.
+4. The same in one NES, SNES or Mega Drive game.
 
 Left over from round 34 (the user has no other 3DS game at hand):
-10. Copy another 3DS game to `ROMS/3DS` and open it (Explorar conteúdo →
+5. Copy another 3DS game to `ROMS/3DS` and open it (Explorar conteúdo →
    Nintendo 3DS → the game): a progress window, then it opens by itself.
 
 Earlier rounds and results: [milestones.md](milestones.md).

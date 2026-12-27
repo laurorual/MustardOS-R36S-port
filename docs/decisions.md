@@ -420,9 +420,15 @@ overrides an earlier one where they conflict (noted inline).
     pirry allows their emulators to be distributed in third-party systems; what
     that doesn't settle (the GPL's source duty) is in LICENSING.
 110. (2026-12-26, the user) Mupen64Plus-pirry ships in the public image from
-    v1.3.5 on, whether or not its source is out by then. The user asks pirry
+    v1.3.4.1 on (decision 111), whether or not its source is out by then. The user asks pirry
     for the source with an issue on the Mupen64Plus-pirry-release repository
     (posted by the user, not by the agent).
+111. (2026-12-27, the user) The next release is v1.3.4.1, not v1.3.5: a small
+    update for the new N64 emulator.
+112. (2026-12-27, the user) The N64 buttons stay as in decision 71 (N64 A = the
+    bottom button B, N64 B = Y), asked again after round 35; in Pickles the
+    console's A does nothing. The left stick is the D-pad by default in the
+    systems without a stick (asked for the GBA).
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

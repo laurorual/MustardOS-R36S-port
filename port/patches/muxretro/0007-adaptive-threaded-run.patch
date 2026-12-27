@@ -16,6 +16,14 @@ SPDX-License-Identifier: GPL-3.0
  // One entry per core file in this directory!
  #define COREDEF_LIST                                                                                                   \
      COREDEF(dosbox_pure)                                                                                               \
+@@ -75,6 +79,7 @@
+     COREDEF(mgba_rumble)                                                                                               \
+     COREDEF(mupen64plus)                                                                                               \
+     COREDEF(mupen64plus_next)                                                                                          \
++    COREDEF(mupen64plus_pirry)                                                                                         \
+     COREDEF(np2kai)                                                                                                    \
+     COREDEF(parallel_n64)                                                                                              \
+     COREDEF(pcsx_rearmed)                                                                                              \
 --- a/frontend/retro/coredef/coredef.c
 +++ b/frontend/retro/coredef/coredef.c
 @@ -53,3 +53,24 @@
