@@ -18,8 +18,8 @@ Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
 "Mupen64Plus-pirry in Pickles"): rounds 35 and 36 passed, the last on
 **m21za** (on test128). Next: release **v1.3.4.1**
 (decision 111, m21za's rootfs): public image, source zips, notes (English and
-Portuguese) and `build/release/publish-v1.3.4.1.sh` are ready; the user tests
-the public card and runs the script. The user sent pirry the request for the source; if it is
+Portuguese) and `build/release/publish-v1.3.4.1.sh` are ready; the user tested
+the public card (round 37) and runs the script. The user sent pirry the request for the source; if it is
 published, add it to the source bundle, LICENSING and THIRD-PARTY.
 
 **v1.3.4 published 2026-12-26** (m21y's rootfs; its 8 files compared with
@@ -58,7 +58,7 @@ A phone mounts p1 when the card goes in and leaves empty `Android/` and
   (the M24 Panfrost trial kernel is gone with the reflash; its
   `MUOS/kernel` files are back from the backup); previous = 4.4
   `Image-c00fe5926868`.
-- **original32 holds the public image** (v1.3.2.1 since 2026-12-24, exFAT;
+- **original32 holds the public image** (v1.3.4.1 since 2026-12-27, exFAT;
   field updates only): never overwrite it. test128 is the only test card.
 - **p3 dev state:** `MUOS/init` (user_init 1): `00-trial-kmods.sh`,
   `50-t2-headphone.sh`, `52-pf-mesa.sh` (acts on `-pf` kernels only),
@@ -161,14 +161,10 @@ user posted the request for the source), 109 (pirry's N64 core in Pickles), 107 
 
 ## T3 queue
 
-Round 37, the public v1.3.4.1 on original32 (its files equal m21za's except the
-developer access, release names and first-boot flag):
-1. Installer app on the PC, card in the reader, Update with the downloaded
-   `dist/firmware/MustardOS-R36S-port-v1.3.4.1.img.xz`: finishes without error.
-2. Start the console: the menu comes up, the system version is v1.3.4.1.
-3. Games, saves and settings are still there.
-4. A Nintendo 64 game opens in Pickles, with the in-game save it had.
-5. A GBA game moves with the left stick.
+Round 37 (the public v1.3.4.1 on original32, updated from the installer app):
+5/5 OK, 2026-12-27; its logs read over the menu's SSH: no errors, disk check
+clean, 5.10 as main. The card had no older N64 save, so the save takeover
+wasn't seen there (T2 on m21z covers it: Super Mario 64).
 
 Left over from round 34 (the user has no other 3DS game at hand):
 1. Copy another 3DS game to `ROMS/3DS` and open it (Explorar conteúdo →
