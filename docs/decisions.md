@@ -429,6 +429,10 @@ overrides an earlier one where they conflict (noted inline).
     bottom button B, N64 B = Y), asked again after round 35; in Pickles the
     console's A does nothing. The left stick is the D-pad by default in the
     systems without a stick (asked for the GBA).
+113. (2026-12-27, the user) The installer app's log keeps the last five
+    operations, not only the last one, the last 24 hours or all of them: the
+    error and the attempts around it, in a file short enough to read. Published
+    as v0.1.2 without another T3 round.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

@@ -20,12 +20,13 @@ compared with GitHub's digests): N64 on Mupen64Plus-pirry in Pickles
 for the source; if it is published, add it to the source bundle, LICENSING
 and THIRD-PARTY.
 
-**Now: the installer app v0.1.1** (the user's request, 2026-12-27): a log of the
-last operation in Downloads, `MustardOS-R36S-Installer-log.txt`. Committed
-(`da91019`), tested on Linux (self-update) and in the Android 15 emulator
-(success, failure, cancel, killed, reinstalled); Windows only compiled, Android
-8 and 9 not tested. The user runs `build/release/publish-installer-v0.1.1.sh draft`,
-tests (T3 queue) and then `publish`.
+**Now: the installer app v0.1.2** (2026-12-27): v0.1.1's log
+(`MustardOS-R36S-Installer-log.txt` in Downloads; round 38 passed) now keeps the
+last five operations (decision 113). Committed (`a03da5f`); tested on Linux (unit
+tests, the app's own update over a log of six); the Android change (the file
+opened to read and write) only compiled, Windows not built yet. The user runs
+`build/release/publish-installer-v0.1.2.sh`: it pushes, waits for GitHub's build
+and publishes. v0.1.1 stays an unpublished draft on GitHub.
 
 **In parallel: the installer app** (decisions 105 and 108, roadmap; repository
 `/var/home/lauro/dev/MustardOS-R36S-installer`, GitHub
@@ -156,20 +157,15 @@ v1.3.4.1 as templates; Portuguese notes in `docs/releases/`.
    standalones into Pickles"). Recommended: try Flycast as an experiment only;
    it replaces the standalone if it is as fast.
 
-The latest answered: 112 (N64 buttons stay; left stick = D-pad), 111 (the next
+The latest answered: 113 (the installer's log keeps five operations), 112 (N64 buttons stay; left stick = D-pad), 111 (the next
 release is v1.3.4.1), 110 (it ships in the public image, source or not; the
 user posted the request for the source), 109 (pirry's N64 core in Pickles), 107 (3DS in `ROMS/3DS`), 106 (Flycast 2022 and PPSSPP
 1.12.3 out), 105 (the installer app).
 
 ## T3 queue
 
-Round 38, the installer app v0.1.1:
-1. PC, `dist/MustardOS-R36S-Installer-x86_64.AppImage` in the app's repository,
-   test128 in the reader: Change the console model → Original → "All done!";
-   Downloads has `MustardOS-R36S-Installer-log.txt`, ending in "Finished: OK".
-2. Phone, the draft's APK over v0.1.0: same operation, same file in Downloads.
-3. Phone: pull the reader during the write (test128 only): the error screen
-   names the log, which ends in "FAILED"; then do item 2 again.
+Round 38 (the installer app v0.1.1 and its log, PC and phone): 3/3 OK,
+2026-12-27.
 
 Round 37 (the public v1.3.4.1 on original32, updated from the installer app):
 5/5 OK, 2026-12-27; its logs read over the menu's SSH: no errors, disk check

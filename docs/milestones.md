@@ -37,6 +37,8 @@ Decision 109; numbers: emulator-survey "Mupen64Plus-pirry against Rice".
   Mario 64 still analog, the setting shown and switched off in the menu;
   trial root, write-p2, normal start. **Round 36 (2026-12-27, the user): 4 of 4
   OK**; m21za is the recovery image.
+- **Round 38 (2026-12-27, the user): 3 of 3 OK**, the installer app v0.1.1 and
+  its log, on the PC and the phone (the reader pulled out during a write too).
 - **Round 37 (2026-12-27, the user): 5 of 5 OK**, the public v1.3.4.1 on
   original32 (exFAT), updated from the installer app; no errors in its logs.
 - **Not tested:** a long play, SRAM/flash and memory pak saves
