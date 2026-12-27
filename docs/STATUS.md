@@ -21,7 +21,11 @@ for the source; if it is published, add it to the source bundle, LICENSING
 and THIRD-PARTY.
 
 **Now: the installer app v0.1.1** (the user's request, 2026-12-27): a log of the
-last operation in Downloads.
+last operation in Downloads, `MustardOS-R36S-Installer-log.txt`. Committed
+(`da91019`), tested on Linux (self-update) and in the Android 15 emulator
+(success, failure, cancel, killed, reinstalled); Windows only compiled, Android
+8 and 9 not tested. The user runs `build/release/publish-installer-v0.1.1.sh draft`,
+tests (T3 queue) and then `publish`.
 
 **In parallel: the installer app** (decisions 105 and 108, roadmap; repository
 `/var/home/lauro/dev/MustardOS-R36S-installer`, GitHub
@@ -158,6 +162,14 @@ user posted the request for the source), 109 (pirry's N64 core in Pickles), 107 
 1.12.3 out), 105 (the installer app).
 
 ## T3 queue
+
+Round 38, the installer app v0.1.1:
+1. PC, `dist/MustardOS-R36S-Installer-x86_64.AppImage` in the app's repository,
+   test128 in the reader: Change the console model → Original → "All done!";
+   Downloads has `MustardOS-R36S-Installer-log.txt`, ending in "Finished: OK".
+2. Phone, the draft's APK over v0.1.0: same operation, same file in Downloads.
+3. Phone: pull the reader during the write (test128 only): the error screen
+   names the log, which ends in "FAILED"; then do item 2 again.
 
 Round 37 (the public v1.3.4.1 on original32, updated from the installer app):
 5/5 OK, 2026-12-27; its logs read over the menu's SSH: no errors, disk check
