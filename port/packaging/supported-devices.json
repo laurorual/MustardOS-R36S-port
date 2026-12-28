@@ -36,14 +36,14 @@
     "r36s-v12-2023-08-18-variant-1-panel-8-a": {
       "status": "works",
       "issues": [12, 13],
-      "en": "v1.3.4.1: buttons, sticks, sound and sleep. The volume buttons need the test fix from issue #13 until the next version.",
-      "pt": "v1.3.4.1: botões, analógicos, som e suspensão. Os botões de volume precisam da correção de teste da issue #13 até a próxima versão."
+      "en": "v1.3.4.1: buttons, sticks, sound and sleep. The volume buttons need v1.3.4.2.",
+      "pt": "v1.3.4.1: botões, analógicos, som e suspensão. Os botões de volume precisam da v1.3.4.2."
     },
     "r36s-v12-2023-08-18-variant-2-panel-1-a": {
       "status": "works",
       "issues": [11],
-      "en": "v1.3.4.1, on a board marked R36S-V20 2025-12-05 2604. The sticks and the volume buttons need the test fix from issue #11 until the next version.",
-      "pt": "v1.3.4.1, em uma placa marcada R36S-V20 2025-12-05 2604. Os analógicos e os botões de volume precisam da correção de teste da issue #11 até a próxima versão."
+      "en": "v1.3.4.1, on a board marked R36S-V20 2025-12-05 2604. The sticks and the volume buttons need v1.3.4.2.",
+      "pt": "v1.3.4.1, em uma placa marcada R36S-V20 2025-12-05 2604. Os analógicos e os botões de volume precisam da v1.3.4.2."
     },
     "r36s-v12-2023-08-18-variant-1-panel-3-a": {
       "status": "tested",

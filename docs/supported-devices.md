@@ -45,13 +45,13 @@ What to expect on each console and adapter: what we tested, what users reported,
 
 ### Clones
 
-Clone names end in "(clone)" in the model selector. On v1.3.4.1 with the 5.10 kernel (the default), clones need a fix for the volume buttons, and some for the sticks: it is in the next version, and until then in the issues of the models below.
+Clone names end in "(clone)" in the model selector. With the 5.10 kernel (the default), the volume buttons of the clones, and the sticks of some models, work from v1.3.4.2 on.
 
 | Model (as in the selector) | Status | Notes |
 |---|---|---|
 | R36S-V12 2023-08-18 Variant 1 Panel 3 A (clone) | ✅ Tested | Our clone unit, 4.4 kernel (the unit is gone: later versions are not tested on it). |
-| R36S-V12 2023-08-18 Variant 1 Panel 8 A (clone) | 🟢 Works | v1.3.4.1: buttons, sticks, sound and sleep. The volume buttons need the test fix from issue #13 until the next version. (issue [#12](https://github.com/laurorual/MustardOS-R36S-port/issues/12), [#13](https://github.com/laurorual/MustardOS-R36S-port/issues/13)) |
-| R36S-V12 2023-08-18 Variant 2 Panel 1 A (clone) | 🟢 Works | v1.3.4.1, on a board marked R36S-V20 2025-12-05 2604. The sticks and the volume buttons need the test fix from issue #11 until the next version. (issue [#11](https://github.com/laurorual/MustardOS-R36S-port/issues/11)) |
+| R36S-V12 2023-08-18 Variant 1 Panel 8 A (clone) | 🟢 Works | v1.3.4.1: buttons, sticks, sound and sleep. The volume buttons need v1.3.4.2. (issue [#12](https://github.com/laurorual/MustardOS-R36S-port/issues/12), [#13](https://github.com/laurorual/MustardOS-R36S-port/issues/13)) |
+| R36S-V12 2023-08-18 Variant 2 Panel 1 A (clone) | 🟢 Works | v1.3.4.1, on a board marked R36S-V20 2025-12-05 2604. The sticks and the volume buttons need v1.3.4.2. (issue [#11](https://github.com/laurorual/MustardOS-R36S-port/issues/11)) |
 | G80C-MB V1.1-20250319 Panel 8 (clone) | ⚪ Untested |  |
 | G80C-MB V1.1-20250319 Panel 9 (clone) | ⚪ Untested |  |
 | G80CA-MB V1.2-20250422 Panel 8 (clone) | ⚪ Untested |  |

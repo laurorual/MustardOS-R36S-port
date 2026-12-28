@@ -3,6 +3,21 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
+## v1.3.4.2
+
+Hotfix: the problems you reported since v1.3.4.1.
+
+- **R36S clones:** the volume buttons work (issue #13), and so do both sticks
+  on the "R36S-V12 Variant 2 Panel 1" models, including boards marked R36S-V20
+  2025-12-05 2604 (issue #11).
+- **A game that closed by itself after a long time:** the system could end a
+  heavy game or port even with memory left, because the free memory was in
+  small pieces. The 5.10 kernel now puts it together again when it is needed.
+- **Information shows the Wi-Fi signal** instead of "Unknown" (issue #15).
+- **The `ARCHIVE` and `MUOS/update` folders are created on the card** (issue
+  #12), so themes, archives and updates can be copied to it right away. Artwork
+  downloads (Scrappy) without Wi-Fi also read their package from `ARCHIVE`.
+
 ## v1.3.4.1
 
 - **Nintendo 64: much faster heavy games.** Mupen64Plus-pirry 1.5.1, tuned

@@ -45,13 +45,13 @@ O que esperar em cada console e adaptador: o que testamos, o que usuários relat
 
 ### Clones
 
-Os nomes de clones terminam em "(clone)" no seletor de modelo. Na v1.3.4.1 com o kernel 5.10 (o padrão), os clones precisam de uma correção para os botões de volume, e alguns para os analógicos: ela vem na próxima versão e, até lá, está nas issues dos modelos abaixo.
+Os nomes de clones terminam em "(clone)" no seletor de modelo. Com o kernel 5.10 (o padrão), os botões de volume dos clones e os analógicos de alguns modelos funcionam a partir da v1.3.4.2.
 
 | Modelo (como no seletor) | Estado | Observações |
 |---|---|---|
 | R36S-V12 2023-08-18 Variant 1 Panel 3 A (clone) | ✅ Testado | Nosso clone, kernel 4.4 (não temos mais o aparelho: versões novas não foram testadas nele). |
-| R36S-V12 2023-08-18 Variant 1 Panel 8 A (clone) | 🟢 Funciona | v1.3.4.1: botões, analógicos, som e suspensão. Os botões de volume precisam da correção de teste da issue #13 até a próxima versão. (issue [#12](https://github.com/laurorual/MustardOS-R36S-port/issues/12), [#13](https://github.com/laurorual/MustardOS-R36S-port/issues/13)) |
-| R36S-V12 2023-08-18 Variant 2 Panel 1 A (clone) | 🟢 Funciona | v1.3.4.1, em uma placa marcada R36S-V20 2025-12-05 2604. Os analógicos e os botões de volume precisam da correção de teste da issue #11 até a próxima versão. (issue [#11](https://github.com/laurorual/MustardOS-R36S-port/issues/11)) |
+| R36S-V12 2023-08-18 Variant 1 Panel 8 A (clone) | 🟢 Funciona | v1.3.4.1: botões, analógicos, som e suspensão. Os botões de volume precisam da v1.3.4.2. (issue [#12](https://github.com/laurorual/MustardOS-R36S-port/issues/12), [#13](https://github.com/laurorual/MustardOS-R36S-port/issues/13)) |
+| R36S-V12 2023-08-18 Variant 2 Panel 1 A (clone) | 🟢 Funciona | v1.3.4.1, em uma placa marcada R36S-V20 2025-12-05 2604. Os analógicos e os botões de volume precisam da v1.3.4.2. (issue [#11](https://github.com/laurorual/MustardOS-R36S-port/issues/11)) |
 | G80C-MB V1.1-20250319 Panel 8 (clone) | ⚪ Não testado |  |
 | G80C-MB V1.1-20250319 Panel 9 (clone) | ⚪ Não testado |  |
 | G80CA-MB V1.2-20250422 Panel 8 (clone) | ⚪ Não testado |  |
