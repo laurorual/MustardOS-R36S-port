@@ -68,9 +68,7 @@ A phone mounts p1 when the card goes in and leaves empty `Android/` and
   `muos-update` from m21za and its old kernel, as users do; m21za's p2 is in
   `MUOS/trial/p2-previous.img`; the card was reflashed 2026-12-20, p3 restored from
   `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-6bb2dce1c8ce`,
-  DTB `panel0-5346aacd6365`; previous = 5.10 `Image-81ec4dd51147` (its
-  modules are gone with m21za's p2: no Wi-Fi if it ever starts); p1 also holds
-  4.4 `Image-c00fe5926868`.
+  DTB `panel0-5346aacd6365`; previous = 4.4 `Image-c00fe5926868`.
 - **original32 holds the public image** (v1.3.4.1 since 2026-12-27, exFAT;
   field updates only): never overwrite it. test128 is the only test card.
 - **p3 dev state:** `MUOS/init` (user_init 1): `00-trial-kmods.sh`,
