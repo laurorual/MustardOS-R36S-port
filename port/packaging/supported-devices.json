@@ -35,9 +35,15 @@
     },
     "r36s-v12-2023-08-18-variant-1-panel-8-a": {
       "status": "works",
-      "issues": [12],
-      "en": "v1.3.4.1: buttons, sticks, sound and sleep.",
-      "pt": "v1.3.4.1: botões, analógicos, som e suspensão."
+      "issues": [12, 13],
+      "en": "v1.3.4.1: buttons, sticks, sound and sleep. The volume buttons need the test fix from issue #13 until the next version.",
+      "pt": "v1.3.4.1: botões, analógicos, som e suspensão. Os botões de volume precisam da correção de teste da issue #13 até a próxima versão."
+    },
+    "r36s-v12-2023-08-18-variant-2-panel-1-a": {
+      "status": "works",
+      "issues": [11],
+      "en": "v1.3.4.1, on a board marked R36S-V20 2025-12-05 2604. The sticks and the volume buttons need the test fix from issue #11 until the next version.",
+      "pt": "v1.3.4.1, em uma placa marcada R36S-V20 2025-12-05 2604. Os analógicos e os botões de volume precisam da correção de teste da issue #11 até a próxima versão."
     },
     "r36s-v12-2023-08-18-variant-1-panel-3-a": {
       "status": "tested",
@@ -46,7 +52,7 @@
     }
   },
   "unsupported": [
-    {"en": "R36S-V20 2025-05-18 (clone; the original card's DTB is `rf3536k3ka.dtb`). The HL-R36H-V20 is another board and works.", "pt": "R36S-V20 2025-05-18 (clone; o DTB do cartão original é `rf3536k3ka.dtb`). O HL-R36H-V20 é outra placa e funciona."},
+    {"en": "R36S-V20 2025-05-18 (clone; the original card's DTB is `rf3536k3ka.dtb`). The HL-R36H-V20 and the R36S-V20 2025-12-05 are other boards and work (the second as Variant 2 Panel 1 A, even though its DTB has the same file name).", "pt": "R36S-V20 2025-05-18 (clone; o DTB do cartão original é `rf3536k3ka.dtb`). O HL-R36H-V20 e o R36S-V20 2025-12-05 são outras placas e funcionam (o segundo como Variant 2 Panel 1 A, embora o DTB dele tenha o mesmo nome de arquivo)."},
     {"en": "Any console with the RK3326-S chip (also marked PX30S), such as the GKD Pixel 2 and the later GameMT E6: this system's bootloader does not start on it.", "pt": "Qualquer console com o chip RK3326-S (também marcado PX30S), como o GKD Pixel 2 e o GameMT E6 mais novo: o bootloader deste sistema não inicia nele."},
     {"en": "Y3506 (\"soysauce\") boards", "pt": "Placas Y3506 (\"soysauce\")"},
     {"en": "R50S", "pt": "R50S"},

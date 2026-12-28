@@ -45,12 +45,13 @@ What to expect on each console and adapter: what we tested, what users reported,
 
 ### Clones
 
-Clone names end in "(clone)" in the model selector. Clones were tested only on the 4.4 kernel; on 5.10 (the default) they are untested.
+Clone names end in "(clone)" in the model selector. On v1.3.4.1 with the 5.10 kernel (the default), clones need a fix for the volume buttons, and some for the sticks: it is in the next version, and until then in the issues of the models below.
 
 | Model (as in the selector) | Status | Notes |
 |---|---|---|
 | R36S-V12 2023-08-18 Variant 1 Panel 3 A (clone) | ✅ Tested | Our clone unit, 4.4 kernel (the unit is gone: later versions are not tested on it). |
-| R36S-V12 2023-08-18 Variant 1 Panel 8 A (clone) | 🟢 Works | v1.3.4.1: buttons, sticks, sound and sleep. (issue [#12](https://github.com/laurorual/MustardOS-R36S-port/issues/12)) |
+| R36S-V12 2023-08-18 Variant 1 Panel 8 A (clone) | 🟢 Works | v1.3.4.1: buttons, sticks, sound and sleep. The volume buttons need the test fix from issue #13 until the next version. (issue [#12](https://github.com/laurorual/MustardOS-R36S-port/issues/12), [#13](https://github.com/laurorual/MustardOS-R36S-port/issues/13)) |
+| R36S-V12 2023-08-18 Variant 2 Panel 1 A (clone) | 🟢 Works | v1.3.4.1, on a board marked R36S-V20 2025-12-05 2604. The sticks and the volume buttons need the test fix from issue #11 until the next version. (issue [#11](https://github.com/laurorual/MustardOS-R36S-port/issues/11)) |
 | G80C-MB V1.1-20250319 Panel 8 (clone) | ⚪ Untested |  |
 | G80C-MB V1.1-20250319 Panel 9 (clone) | ⚪ Untested |  |
 | G80CA-MB V1.2-20250422 Panel 8 (clone) | ⚪ Untested |  |
@@ -59,13 +60,12 @@ Clone names end in "(clone)" in the model selector. Clones were tested only on t
 | G80CA-MB V1.2-20250423 Panel 9 (clone) | ⚪ Untested |  |
 | G80CA-MB V1.3-20251212 Panel 8 (clone) | ⚪ Untested |  |
 | R36S-V12 2023-08-18 Variant 2 Panel 1 (clone) | ⚪ Untested |  |
-| R36S-V12 2023-08-18 Variant 2 Panel 1 A (clone) | ⚪ Untested |  |
 | R36S-V12 2023-08-18 Variant 3 Panel 3 (clone) | ⚪ Untested |  |
 | R36S-V12 2023-08-18 Variant 3 Panel A (clone) | ⚪ Untested |  |
 
 ### Not supported
 
-- R36S-V20 2025-05-18 (clone; the original card's DTB is `rf3536k3ka.dtb`). The HL-R36H-V20 is another board and works.
+- R36S-V20 2025-05-18 (clone; the original card's DTB is `rf3536k3ka.dtb`). The HL-R36H-V20 and the R36S-V20 2025-12-05 are other boards and work (the second as Variant 2 Panel 1 A, even though its DTB has the same file name).
 - Any console with the RK3326-S chip (also marked PX30S), such as the GKD Pixel 2 and the later GameMT E6: this system's bootloader does not start on it.
 - Y3506 ("soysauce") boards
 - R50S
