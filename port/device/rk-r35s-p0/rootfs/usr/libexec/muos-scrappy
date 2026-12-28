@@ -9,7 +9,7 @@
 # API releases/latest: its full Scrappy_v*.muxapp, checked against the
 # asset's published SHA256 digest when the API gives one, and always for
 # the .muxapp's layout); the pinned v8.0.7 (SHA256) when the API does not
-# answer; or offline a full Scrappy_v*.muxapp in MUOS/ARCHIVE (kept;
+# answer; or offline a full Scrappy_v*.muxapp in ARCHIVE or MUOS/ARCHIVE (kept;
 # Archive Manager then lists it as installed). The .muxapp's own
 # mux_launch.sh replaces the stub's, so the stub is gone afterwards and
 # Scrappy updates itself (its OTA update package). Its Skyscraper needs
@@ -24,7 +24,8 @@ api=https://api.github.com/repos/$repo/releases/latest
 # fallback when the API does not answer (rate limit, outage)
 pin_url=https://github.com/$repo/releases/download/v8.0.7/Scrappy_v8.0.7.muxapp
 pin_sha=6174c5ca4bad71da81ef0f916a6828b23c03685100aea1e762582185ddf25707
-archive=/mnt/mmc/MUOS/ARCHIVE
+archive=/mnt/mmc/ARCHIVE
+archive_old=/mnt/mmc/MUOS/ARCHIVE # the path before issue #12
 part=$apps/.Scrappy.muxapp.part
 log() { echo "muos-scrappy: $*" >&2; }
 # The newest release's full .muxapp: "URL SHA256" (SHA256 "-" when the API
@@ -60,7 +61,7 @@ install)
     free=$(df -k /mnt/mmc | awk 'NR == 2 { print $4 }')
     [ "${free:-0}" -ge 204800 ] || { log "less than 200 MB free on the card"; exit 3; }
     zip=
-    for f in "$archive"/Scrappy_v*.muxapp; do
+    for f in "$archive_old"/Scrappy_v*.muxapp "$archive"/Scrappy_v*.muxapp; do
         case $f in *_update.muxapp) continue ;; esac
         [ -f "$f" ] && is_scrappy "$f" && zip=$f
     done

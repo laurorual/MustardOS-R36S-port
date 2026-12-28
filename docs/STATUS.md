@@ -77,8 +77,8 @@ A phone mounts p1 when the card goes in and leaves empty `Android/` and
   T2 (more in host `port/roms`): DC Crazy Taxi and Sonic Adventure, Saturn Sonic R, N64 DK64, NES, GBA ROWE, MD Sonic 2, SNES DKC, PSX CTR, N64 SM64, DC Power
   Stone 2, PSP God of War; BIOS in `MUOS/bios`.
 - Wi-Fi dongle 0bda:c820 in the only USB-C port (a hub or an LED
-  keyboard browns it out). `user_init` = 1 on the dev cards (trial
-  guard `MUOS/init/zz-trial-guard.sh`), time zone −03.
+  keyboard browns it out). `user_init` is 0 on test128 (set it to 1
+  for the trial guard `MUOS/init/zz-trial-guard.sh`), time zone −03.
 - Access, identity, card layout: procedures.md.
 - `build/a4c`: a sparse arkos4clone clone (scripts, clone DTBs). Host
   disk: storage.md.
@@ -104,6 +104,10 @@ v1.3.4.1 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
 
+- **No `ARCHIVE` folder on card 1** (issue #12, up to v1.3.4.1): Archive
+  Manager reads it, nothing created it; `MUOS/update` was missing too. Fixed
+  in the tree (`muos-seed-share`, `muos-scrappy`), T2 passed on test128 with
+  the scripts run by hand (2026-12-27); needs the next image.
 - **WirePlumber ends by itself** ~20 s after the menu comes up (m20b, m21s;
   no message): cause unknown. `muos-headphone` starts it again (from m21t on);
   its log line "is gone" in `MUOS/log/system/headphone.log` counts the cases. If it

@@ -21,6 +21,9 @@ store=/mnt/mmc/MUOS
 state=/userdata/MUOS/port
 log=/userdata/MUOS/log/seed-share.log
 [ -d "$store" ] || exit 0
+# Issue #12: the folders the user copies files into without Wi-Fi: ARCHIVE
+# (Archive Manager; upstream's image has it) and MUOS/update (offline zips)
+mkdir -p "${store%/*}/ARCHIVE" "$store/update"
 mkdir -p "$store/theme" "$store/port/seeded-theme" "$state/profile-state" "$state/news" "$store/info/name"
 for t in "$share"/theme/*/; do
     t=${t%/}; n=${t##*/}
