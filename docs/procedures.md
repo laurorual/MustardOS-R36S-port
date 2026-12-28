@@ -229,7 +229,9 @@ snapshots.
   the menu's Wi-Fi toggle backend: `t2-wifi-radio.sh` (M4c); repeated
   off/on: `t2-wifi-toggle-loop.sh [--inject-c2h] [N]` (M6).
   Liveness while connected (M7, `muos-usb-watchdog`):
-  `t2-wifi-liveness.sh c2h|silent|rxmoving`. Small file ops on p3 under
+  `t2-wifi-liveness.sh c2h|silent|rxmoving`. The clones' input on the
+  R35S (a stand-in keypad): `t2-clone-input.sh`; fragmented memory:
+  `t2-fragmem.c` (cross-compile, `t2-fragmem 80 900`). Small file ops on p3 under
   a network copy, per dirty ratio pair: `t2-io-stall.sh` (M21).
   Connectivity rows without an adapter (button injection, software
   unplug): `t2-wifi-network-row.sh` (M4d).

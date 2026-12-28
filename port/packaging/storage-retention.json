@@ -11,15 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m21x": {
-      "reason": "m21w + 3DS games from ROMS/3DS (Pocket Native out of sight), Flycast 2022 and PPSSPP 1.12.3 removed; round 34 passed, replaced by m21y the same day",
-      "files": [
-        "dist/firmware/test128-m21x.img.zst",
-        "dist/firmware/test128-m21x.img.zst.sha256",
-        "dist/firmware/test128-m21x.manifest",
-        "build/m3a/test128-m21x.p2.img"
-      ]
-    },
     "test128-m21y": {
       "reason": "Recovery for part of 2026-12-26 (round 34 passed): m21x + ROMS/3DS shown as Nintendo 3DS; the rootfs for v1.3.4",
       "files": [
@@ -45,6 +36,15 @@
         "dist/firmware/test128-m21za.img.zst.sha256",
         "dist/firmware/test128-m21za.manifest",
         "build/m3a/test128-m21za.p2.img"
+      ]
+    },
+    "test128-m21zb": {
+      "reason": "m21za + the v1.3.4.2 hotfix: kernel 5.10 with CONFIG_COMPACTION (-DavOS2), clones' volume keys and sticks (#11, #13), Wi-Fi signal (#15), ARCHIVE folder (#12), dmesg -S",
+      "files": [
+        "dist/firmware/test128-m21zb.img.zst",
+        "dist/firmware/test128-m21zb.img.zst.sha256",
+        "dist/firmware/test128-m21zb.manifest",
+        "build/m3a/test128-m21zb.p2.img"
       ]
     }
   },

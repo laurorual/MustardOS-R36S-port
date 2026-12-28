@@ -20,7 +20,15 @@ compared with GitHub's digests): N64 on Mupen64Plus-pirry in Pickles
 for the source; if it is published, add it to the source bundle, LICENSING
 and THIRD-PARTY.
 
-**Now: the installer app v0.1.2** (2026-12-27): v0.1.1's log
+**Now: hotfix v1.3.4.2** (m21zb's rootfs; decision 114): the clones' volume
+buttons and sticks on 5.10 (issues #11 and #13, confirmed by both reporters),
+the 5.10 kernel with `CONFIG_COMPACTION` (release `-DavOS2`; hardware-findings
+"Memory compaction"), the Wi-Fi signal in Information (#15: `/usr/bin/iw`), the
+`ARCHIVE` and `MUOS/update` folders (#12), `dmesg -S` in the network worker and
+watchdog. Notes and publish script in `build/release`; the user publishes after
+round 39. Not confirmed on a clone: the LED part (`muos-led`).
+
+**The installer app v0.1.2** (2026-12-27): v0.1.1's log
 (`MustardOS-R36S-Installer-log.txt` in Downloads; round 38 passed) now keeps the
 last five operations (decision 113). Committed (`a03da5f`); tested on Linux (unit
 tests, the app's own update over a log of six); the Android change (the file
@@ -56,13 +64,13 @@ A phone mounts p1 when the card goes in and leaves empty `Android/` and
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
   "R36S-V12 2023-08-18 Panel 0"; test128 is in
-  the console and runs **m21za** since 2026-12-27 (write-p2; m21z's p2 is
-  in `MUOS/trial/p2-previous.img`; the card was reflashed 2026-12-20, p3 restored from
-  `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-81ec4dd51147`,
-  DTB `panel0-5346aacd6365`; p1 also holds 4.4 `Image-c00fe5926868`
-  (the M24 Panfrost trial kernel is gone with the reflash; its
-  `MUOS/kernel` files are back from the backup); previous = 4.4
-  `Image-c00fe5926868`.
+  the console and runs **m21zb** since 2026-12-28 (installed with
+  `muos-update` from m21za and its old kernel, as users do; m21za's p2 is in
+  `MUOS/trial/p2-previous.img`; the card was reflashed 2026-12-20, p3 restored from
+  `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-6bb2dce1c8ce`,
+  DTB `panel0-5346aacd6365`; previous = 5.10 `Image-81ec4dd51147` (its
+  modules are gone with m21za's p2: no Wi-Fi if it ever starts); p1 also holds
+  4.4 `Image-c00fe5926868`.
 - **original32 holds the public image** (v1.3.4.1 since 2026-12-27, exFAT;
   field updates only): never overwrite it. test128 is the only test card.
 - **p3 dev state:** `MUOS/init` (user_init 1): `00-trial-kmods.sh`,
@@ -93,35 +101,19 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
+| `dist/firmware/test128-m21zb.img.zst` (raw `6b40433d…`, p2 `8184119f…`; `build/m3a/test128-m21zb.p2.img`) | m21za + the v1.3.4.2 hotfix (Current phase) | on test128 since 2026-12-28 (trial-root T2, then `muos-update`); **recovery after round 39** |
 | `dist/firmware/test128-m21za.img.zst` (raw `4c15338e…`, p2 `c3c83325…`; `build/m3a/test128-m21za.p2.img`) | m21z + the N64 core's border crop off, the left stick as the D-pad | on test128 since 2026-12-27 (trial-root T2, then write-p2); round 36 passed: **recovery since 2026-12-27** |
 | `dist/firmware/test128-m21z.img.zst` (raw `b08d605b…`, p2 `ac516b5e…`; `build/m3a/test128-m21z.p2.img`) | m21y + Vulkan cores in Pickles and Mupen64Plus-pirry as the N64 default | on test128 since 2026-12-26 (trial-root T2, then write-p2, 4.4 as a trial boot); round 35 passed; recovery until m21za |
 | `dist/firmware/test128-m21y.img.zst` (raw `5871ae0e…`, p2 `abb7d23e…`; `build/m3a/test128-m21y.p2.img`) | m21x + `ROMS/3DS` listed as Nintendo 3DS | on test128 since 2026-12-26 (trial-root T2, then write-p2, 3DS checked after a normal start); recovery until m21z |
-| `dist/firmware/test128-m21x.img.zst` (raw `22a7fea7…`, p2 `f42b9895…`; `build/m3a/test128-m21x.p2.img`) | m21w + 3DS games from `ROMS/3DS`, without Flycast 2022 and PPSSPP 1.12.3 | on test128 since 2026-12-26 (trial-root T2, then write-p2); round 34 passed |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.4.1 public | on GitHub (v1.3.4.1 = latest, 2026-12-27); local files and source zips deleted | T3 ok |
 
-`port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21x, m21y,
-m21z, m21za; m21x goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
+`port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21y, m21z,
+m21za, m21zb; m21y goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
 v1.3.4.1 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
 
-- **No `ARCHIVE` folder on card 1** (issue #12, up to v1.3.4.1): Archive
-  Manager reads it, nothing created it; `MUOS/update` was missing too. Fixed
-  in the tree (`muos-seed-share`, `muos-scrappy`), T2 passed on test128 with
-  the scripts run by hand (2026-12-27); needs the next image.
-- **Clones on 5.10: volume buttons, and dead sticks on the two Variant 2
-  Panel 1 models** (issues #11 and #13): fixed in the tree (S95 `is_clone`
-  and `stick_mux_pin`, muinput patch 0018), confirmed by both reporters with
-  the test package on v1.3.4.1 (2026-12-28); needs the next image. The LED
-  part (`muos-led`) was not in that package: not confirmed on a clone.
-- **`dmesg` can set off the OOM killer** after hours in a heavy game: it opens
-  /dev/kmsg, an order-3 allocation, and both kernels lack
-  `CONFIG_COMPACTION`. The Wi-Fi watchdog and network worker now use
-  `dmesg -S` (in the tree; T2 `t2-wifi-liveness.sh c2h` passed 2026-12-28).
-  Next kernel: `CONFIG_COMPACTION=y`.
-- **Information shows "Signal: Unknown"** on every model (issue #15): the
-  image has no `iw`; the next version ships it or reads `/proc/net/wireless`.
 - **WirePlumber ends by itself** ~20 s after the menu comes up (m20b, m21s;
   no message): cause unknown. `muos-headphone` starts it again (from m21t on);
   its log line "is gone" in `MUOS/log/system/headphone.log` counts the cases. If it
@@ -181,6 +173,19 @@ user posted the request for the source), 109 (pirry's N64 core in Pickles), 107 
 1.12.3 out), 105 (the installer app).
 
 ## T3 queue
+
+Round 39 (v1.3.4.2, before publishing). On test128:
+1. Informações → Detalhes do dispositivo → Rede: "Sinal" shows a percentage
+   and dBm.
+2. Volume and brightness (Fn + Volume) in the menu and in a game: as before.
+3. Aplicativos → Gerenciador de pacotes opens; the card has an `ARCHIVE` folder.
+4. A heavy game or Power Bomberman for 20 minutes or more: it doesn't close.
+5. Sleep and wake in a game (Power button): it goes on, sound and Wi-Fi back.
+On original32 (public image, exFAT; the two `.p2.img` files of v1.3.4.2 in
+`MUOS/update`):
+6. Aplicativos → Ferramentas de sistema → Instalar atualização do sistema: a
+   progress screen, two restarts, about 10 minutes; then the Wi-Fi connects and
+   a game opens.
 
 Round 38 (the installer app v0.1.1 and its log, PC and phone): 3/3 OK,
 2026-12-27.

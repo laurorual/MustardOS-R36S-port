@@ -14,8 +14,8 @@ MustardOS team.
   [supported-devices.md](supported-devices.md). The rest are experimental.
 - **The 5.10 kernel (the default since v1.3.0)** was tested by us on the
   R35S only; users run it on the R36S Panel 4 and the R36S-V30. On a
-  clone or another model, if something stops working
-  (the volume keys of the 13 clone models are the least tested), run
+  clone or another model, if something stops working (the clones' volume
+  buttons, and some models' sticks, need v1.3.4.2 or later), run
   Applications → Task Toolkit → Switch Kernel to go back to 4.4, and
   please open an issue. On another model the boot logo before the menu may look
   wrong, and the battery figures come from dArkOSen's device tree for

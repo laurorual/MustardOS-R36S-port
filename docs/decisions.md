@@ -433,6 +433,9 @@ overrides an earlier one where they conflict (noted inline).
     operations, not only the last one, the last 24 hours or all of them: the
     error and the attempts around it, in a file short enough to read. Published
     as v0.1.2 without another T3 round.
+114. (2026-12-28, the user) The fixes for the user issues ship as a hotfix as
+    soon as both reporters confirm them (v1.3.4.2), and the kernel's memory
+    compaction is tested first so that it goes into the same version.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

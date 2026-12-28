@@ -23,6 +23,9 @@ case "$img" in
     *.zst) zstd -q -dc --long=27 "$img" | dd of="$work/card.img" bs=1M conv=sparse status=none; img=$work/card.img ;;
 esac
 fail=0
+# After a pipe use `grep > /dev/null`, never `grep -q`: that one leaves at the
+# first match, the writer dies of SIGPIPE and pipefail turns a match into "not
+# found" (2026-12-28: two false FAILs; in absent() it would be a false ok).
 check() { local d=$1; shift; if "$@"; then echo "ok   $d"; else echo "FAIL $d" >&2; fail=1; fi; }
 part() { # N -> start size (sectors)
     sfdisk -d "$img" 2>/dev/null | sed -n "s|^.*[^0-9]$1 : start= *\([0-9]*\), size= *\([0-9]*\),.*|\1 \2|p"
@@ -31,7 +34,7 @@ read -r s2 n2 < <(part 2); read -r s3 n3 < <(part 3)
 dd if="$img" of="$work/p2.img" bs=512 skip="$s2" count="$n2" conv=sparse status=none
 dd if="$img" of="$work/p3.img" bs=512 skip="$s3" count="$n3" conv=sparse status=none
 # shellcheck disable=SC2329 # called through check()
-absent() { ! debugfs -R "stat $1" "$work/p2.img" 2>/dev/null | grep -q '^Inode:'; }
+absent() { ! debugfs -R "stat $1" "$work/p2.img" 2>/dev/null | grep '^Inode:' > /dev/null; }
 for p in /var/lib/muos-network/network.conf /var/lib/muos-network/dropbear_ed25519_host_key \
     /etc/muos-network-authorized_key /root/.ssh/authorized_keys /etc/dropbear/dropbear_ed25519_host_key \
     /var/lib/seedrng/seed.credit /var/lib/seedrng/seed.no-credit; do
@@ -58,7 +61,7 @@ p2_sha() { [ "$(debugfs -R "cat $1" "$work/p2.img" 2>/dev/null | sha256sum | cut
 # shellcheck disable=SC2329
 p2_ls() { debugfs -R "ls -p $1" "$work/p2.img" 2>/dev/null | awk -F/ 'NF > 5 && $6 != "." && $6 != ".." { print $6 }' | sort | tr '\n' ' '; }
 # shellcheck disable=SC2329
-p2_grep() { debugfs -R "cat $1" "$work/p2.img" 2>/dev/null | grep -qF -- "$2"; }
+p2_grep() { debugfs -R "cat $1" "$work/p2.img" 2>/dev/null | grep -F -- "$2" > /dev/null; }
 # v1.1.3 (decision 59 supersedes 38): Bluetooth ships, with the unmodified
 # Realtek files LICENSING.md marks permitted (pinned in wifi-firmware.txt)
 check "Bluetooth firmware rtl_bt/rtl8821c_fw.bin is the pinned 2020 file" \
@@ -108,7 +111,7 @@ sq_ls() { # PACK DIR: its entries, one level
 }
 # shellcheck disable=SC2329
 sq_absent() { # PACK PATH
-    if [ -f "$work/$1.sqfs" ]; then ! unsquashfs -d '' -l "$work/$1.sqfs" "$2" 2>/dev/null | grep -qxF "/$2"
+    if [ -f "$work/$1.sqfs" ]; then ! unsquashfs -d '' -l "$work/$1.sqfs" "$2" 2>/dev/null | grep -xF "/$2" > /dev/null
     else absent "/opt/muos/share/$1/$2"; fi
 }
 check "DraStic r2.5.2.2 is included" \
@@ -152,10 +155,10 @@ models_ok() {
     [ "$n" = "$(grep -v '^#' "$repo/port/packaging/models.txt" | grep -vc '@uboot ')" ] || { echo "     $n model keys" >&2; return 1; }
     # M22: every U-Boot control DTB models.txt names (+ the R35S one) ships
     for f in $(debugfs -R 'cat /usr/share/muos-r35s/boot/models.txt' "$work/p2.img" 2>/dev/null | awk -F '\t' '{print $3}' | sort -u); do
-        debugfs -R "stat /usr/share/muos-r35s/boot/$f" "$work/p2.img" 2>/dev/null | grep -q '^Inode:' || { echo "     no $f" >&2; return 1; }
+        debugfs -R "stat /usr/share/muos-r35s/boot/$f" "$work/p2.img" 2>/dev/null | grep '^Inode:' > /dev/null || { echo "     no $f" >&2; return 1; }
     done
     for f in models.txt select-model.bat select-model.sh select-model.command; do
-        debugfs -R "stat /usr/share/muos-r35s/boot/$f" "$work/p2.img" 2>/dev/null | grep -q '^Inode:' || { echo "     no $f" >&2; return 1; }
+        debugfs -R "stat /usr/share/muos-r35s/boot/$f" "$work/p2.img" 2>/dev/null | grep '^Inode:' > /dev/null || { echo "     no $f" >&2; return 1; }
     done
 }
 check "every model DTB, models.txt and the selectors ship" models_ok
