@@ -10,7 +10,7 @@
 # default: the image build's 5.10 tree and /lib/firmware.
 set -eu
 t=build/m3a/output/target
-M=${1:-$t/lib/modules/5.10.252-DavOS} FW=${2:-$t/lib/firmware}
+M=${1:-$t/lib/modules/5.10.252-DavOS2} FW=${2:-$t/lib/firmware}
 [ -s "$M/modules.dep" ] || { echo "no modules.dep in $M" >&2; exit 1; }
 grep -E "drivers/net/wireless/|drivers/staging/(rtl8188eu|rtl8712)/|^extra/" "$M/modules.dep" | cut -d: -f1 |
 while read -r k; do

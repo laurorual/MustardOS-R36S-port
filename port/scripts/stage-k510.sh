@@ -79,6 +79,18 @@ sys.exit(1 if bad else 0)
 EOF
     exit
 fi
+# only one 5.10 release ships: the pins of an earlier name go
+python3 - "$man" "$krel" <<'EOF'
+import json, sys
+man, krel = sys.argv[1:]
+m = json.load(open(man)); top = '/lib/modules/'
+old = [e for e in m['entries'] if e['path'].startswith(top + '5.10.') and e['path'].split('/')[3] != krel]
+if old:
+    m['entries'] = [e for e in m['entries'] if e not in old]
+    with open(man, 'w') as f:
+        json.dump(m, f, indent=1); f.write('\n')
+    print('unpinned', len(old), 'entries of', ', '.join(sorted({e['path'].split('/')[3] for e in old})))
+EOF
 for t in "lib/modules/$krel" opt/muos/share/emulator/ppsspp opt/muos/share/emulator/flycast opt/muos/share/emulator/davpsp opt/muos/share/emulator/yabasanshiro-pirry opt/muos/share/emulator/davstation opt/muos/share/emulator/davcast opt/muos/share/emulator/dsperate; do
     python3 "$fi" pin-tree "$man" "$st" "$t"
 done

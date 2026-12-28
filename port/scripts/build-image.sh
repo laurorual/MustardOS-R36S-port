@@ -120,7 +120,7 @@ drop_unshipped() {
     python3 -I - "$m3a" "$inputs" << 'PY'
 import json, os, sys
 m3a, inputs = sys.argv[1:]
-mine = ('opt/muos/', 'usr/share/muos-r35s/', 'usr/libexec/muos-')
+mine = ('opt/muos/', 'usr/share/muos-r35s/', 'usr/libexec/muos-', 'lib/modules/5.10.')
 now = {e['path'].lstrip('/') for e in json.load(open(inputs))['entries'] if isinstance(e, dict)}
 top = m3a + '/overlay'
 for d, dirs, files in os.walk(top):

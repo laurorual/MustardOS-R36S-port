@@ -171,7 +171,7 @@ echo "post-build: board/network, info sounds high-passed, coredb governors, leve
 (cd "$1/opt/muos/share/core" && sha256sum ./*_libretro.so | sed 's# \./# #') > "$1/usr/share/muos-r35s/core-sha256.txt"
 # M20: modules added to the pinned set (build-boot.sh extra-modules:
 # usb_f_fs.ko for Direct Link and ADB/MTP) need the module index rebuilt
-k44rel=4.4.189-muos-r35s-p4 k510rel=5.10.252-DavOS
+k44rel=4.4.189-muos-r35s-p4 k510rel=5.10.252-DavOS2
 /m3a/output/host/sbin/depmod -b "$1" $k44rel
 grep -q 'usb_f_fs.ko' "$1/lib/modules/$k44rel/modules.dep" || { echo 'post-build: usb_f_fs missing in modules.dep' >&2; exit 1; }
 grep -q '88x2bu.ko' "$1/lib/modules/$k510rel/modules.dep" || { echo 'post-build: 5.10 modules incomplete' >&2; exit 1; }

@@ -18245,1491 +18245,6 @@
    "origin": "build/m22/colour/tree/usr/bin/muos-colour"
   },
   {
-   "path": "/lib/modules/5.10.252-DavOS",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/modules.alias",
-   "type": "file",
-   "mode": "644",
-   "sha256": "5ea1f213a089e86c74575e583721788ecf05bc31830df1a89e39e45416e2d66d",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/modules.alias"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/modules.alias.bin",
-   "type": "file",
-   "mode": "644",
-   "sha256": "2d1ed2a8cb093b1bc5817a06c49edd10060df266d2a45b1e228b3c25e25d7c89",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/modules.alias.bin"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/modules.builtin",
-   "type": "file",
-   "mode": "644",
-   "sha256": "81f0b9aa2a9b312b306f889beacbc51b7395962f447c60c159170f156beccfd8",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/modules.builtin"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/modules.builtin.alias.bin",
-   "type": "file",
-   "mode": "644",
-   "sha256": "f1975a40156d65a82acb0fd50d6bffedad4cd4643823f67aa4149045fdad159b",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/modules.builtin.alias.bin"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/modules.builtin.bin",
-   "type": "file",
-   "mode": "644",
-   "sha256": "54c2c7c35b894d6247dffa81e5512a581d1c8e42d2983b99f148970db8c4948c",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/modules.builtin.bin"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/modules.builtin.modinfo",
-   "type": "file",
-   "mode": "644",
-   "sha256": "ecdd6e715fd70c90f1043c6b71d4dbfdda5f0839c4be3504b9bf5ee69e40793c",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/modules.builtin.modinfo"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/modules.dep",
-   "type": "file",
-   "mode": "644",
-   "sha256": "3f636a830fed621205585e40f61690fc176ffdaed54daf216524046162107f19",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/modules.dep"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/modules.dep.bin",
-   "type": "file",
-   "mode": "644",
-   "sha256": "794bf1bd37408da7b2e22e4db6812bb2f96582225ffb5bf5365985b59729bc21",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/modules.dep.bin"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/modules.devname",
-   "type": "file",
-   "mode": "644",
-   "sha256": "0b1e60f69a2eb8def1a8ed9e271feb62c0036620876b71fcf2d12b6c662d72d8",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/modules.devname"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/modules.order",
-   "type": "file",
-   "mode": "644",
-   "sha256": "ade90667a1e5f28bf37bb6685d791d1b36656b1ed77ed2ab4c28f47ca4ac1298",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/modules.order"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/modules.softdep",
-   "type": "file",
-   "mode": "644",
-   "sha256": "ac2de753255c506934be29e69261f1485f51ee9cf9c2bf467bcc0c4cf95f8713",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/modules.softdep"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/modules.symbols",
-   "type": "file",
-   "mode": "644",
-   "sha256": "a4fb4f27911c78fd1a6419225cb90318e2cd788ed4a85cd1528e0d4223e34bf6",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/modules.symbols"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/modules.symbols.bin",
-   "type": "file",
-   "mode": "644",
-   "sha256": "6640f11a5c1b9386040dd5fa30bfd011d7ab385c7911766063ec169c50a4bc8f",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/modules.symbols.bin"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/modules.weakdep",
-   "type": "file",
-   "mode": "644",
-   "sha256": "a1fffe1059d8150b5d402b3f284f507025a8d4b5881810cb17b3fda8b8ab9304",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/modules.weakdep"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/extra",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/extra/8188eu.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "684f2d8eb6a198e5df7db25524119ea014e5cbbc3b0711c6cf01bb2f6eb3ab4b",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/extra/8188eu.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/extra/8723bu.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "e78aa06e1cbdec3a3bd0da65540f23cdb0b677380f1c671cc5f75bd211d720db",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/extra/8723bu.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/extra/8723du.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "4d4d180b2c7715064eac9cc1e873f84c3893bcf9e52b376ffd59491d51d94f47",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/extra/8723du.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/extra/8812au.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "348abd0d36dc419c11025feecbbe46a3cd2d018a85171a104000c80e5acbb9c8",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/extra/8812au.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/extra/8821au.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "c2ff6da8ca1bbec97b2593e32ccc0f79a24d6d945e6813e892d98ba004411eda",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/extra/8821au.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/extra/8821cu.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "fb6a2b27d2d8b3f4229777a0112e23b7901fc5f5025be097618413d07037ad30",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/extra/8821cu.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/extra/88x2bu.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "8c41b71f845a26ff4442ba02ec56c61788a7f6fbce3aee3bc65a846b6c7c139f",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/extra/88x2bu.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/extra/rtl8188fu.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "48cf462aef6d5d103e61aa27206fc73ebef8be0d92c5595da54c1000da427876",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/extra/rtl8188fu.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/bfusb.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "fb0193a04c32b258f6e8f2eeea37ab652a0fbb42feef8efffc1fda239ed3704a",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/bfusb.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/btbcm.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "d6d2aba246238e25340129fe310b8fc9df512c5395f1c9a1d2808705fba21cb4",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/btbcm.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/btintel.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "f7b067167dd64a2d50fdb2da0aefd6768a9c37258bd0302e05fed88eac3e9c7b",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/btintel.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/btmrvl.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "1bc2ba3a5ba7edea224a292ddf243f3008089bcb7cbf6ee5825ddec89a1ffad0",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/btmrvl.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/btmrvl_sdio.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "93f9a5e5608b59108e86b13b7a9b0a02332ec5e8e959ca5ac24ccd95de2741ff",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/btmrvl_sdio.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/btrsi.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "0dab82fb5089a520619a8e07d8d1e9d2f6b74cd686eb5afa79e16359db0a6d33",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/btrsi.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/btrtl.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "be83f1e8ee8cbf030a98d68f470385fe27ef4c66ee6c5af543156a47687aad35",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/btrtl.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/btusb.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "6161161551e75dedffa70332f0117a81adb840bf2c89e33e5c576c85cbaa0678",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/btusb.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/hci_uart.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "af9b0fa4e1ca96ca112f3b8782ccf5f64f7763c77ae78086421a32f2c46e108d",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/hci_uart.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/hci_vhci.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "56a44d42ba4cbb5f748d80aaad011fe7ec664850a251713994ff0047cef53716",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/bluetooth/hci_vhci.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/input",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/input/joystick",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/input/joystick/xpad.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "676b340a9fa90af88c2774114c8c03ce085b6290d4980fa8267fb3dc50551833",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/input/joystick/xpad.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/misc",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/misc/eeprom",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/misc/eeprom/eeprom_93cx6.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "1073f3f7cf30aaa35ec78b9c13373bf46569083631707bf36e605a213fe33f6e",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/misc/eeprom/eeprom_93cx6.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/mii.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "9624531f6b9b72b977f153caf6b8cb6ef189c3df50ccd7680ad037957a1c0cd4",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/mii.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/tun.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "a4fd821f059f3a2d063131b6c2c7d4684f178c22dc87fc36b77f69bf4174a66e",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/tun.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/veth.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "513230c220d27d49d686dd568bb030ae75ec3f5751da53774fd605821c9821a9",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/veth.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/phy",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/phy/smsc.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "e7a6f7c636fe4e9b1d9df72a8ecb3df1385489d492b35ce5bebc1c29fbbd2fc6",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/phy/smsc.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/asix.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "8ccdcde30d2c9fc8f190a6cc28d6433a969eea30405c07f31a3548132e1d2a2e",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/asix.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/ax88179_178a.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "588da394d1395ea08eccd9e018413bdc601d9f659e33dbeca3ecf875c46fd4ac",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/ax88179_178a.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/cdc_ether.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "d6c1e0449e24394d1ee3bd9b7422ecd1f7702814d4b16db374ee53d601ed8e2d",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/cdc_ether.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/cdc_ncm.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "df907f12d2da5e85bc053ecd7d4b341db834fc738dd010233a6571ab28a6a5cc",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/cdc_ncm.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/cdc_subset.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "e69d430f69cb06a1759f761d2fa32ee185e832b7195e68183387197c5fbd458f",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/cdc_subset.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/net1080.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "eeaea8312ff2c37e2bfef92b713b54cffe97d588ac7c8a0ef85093bf452c3995",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/net1080.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/r8152.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "02734411ea3002c3496755542420e92b70823856169d7a36488255c363e13465",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/r8152.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/rndis_host.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "ed84ffa445c0d5b8afe27fd07b42efdb36781c579be9d5f4589bfaddac69fee0",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/rndis_host.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/rtl8150.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "50782b0564d152aa8d35bbf71678d201f553a5a7da15a945f0f95360d36e2bb7",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/rtl8150.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/smsc95xx.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "79caf447b0d97f4310c6d609b9c3f51a22d492f9277a93f60b3fd13a9901ef99",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/smsc95xx.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/usbnet.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "f24d24c31113046ad5489278e55718c887cf7b7073591be601663110199d7a16",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/usbnet.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/zaurus.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "a2d8885a4f0fd6b52c58f6b0a18afee23530b2a0b6f0981e2fb71a5542aa3309",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/usb/zaurus.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ath",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ath/ath.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "a6cf5122f6a4c5ecba4c210f8562783fe9b2bfcf5bd81e43283eb9b319d82f47",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ath/ath.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ath/ar5523",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ath/ar5523/ar5523.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "2cdd97f298edfc2ec275571fa868ce86a35a92fe9f36a529ead505fb9ea99c03",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ath/ar5523/ar5523.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ath/ath9k",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ath/ath9k/ath9k.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "0bcfece3ea1e9f0f7ef396245c2167910ed2e943e87210d3a10cb23102b16a11",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ath/ath9k/ath9k.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ath/ath9k/ath9k_common.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "cbf7dc3a5c103bf83042670fc52dcc025ce0b32a3040c8039b6d0ab9e1f44a72",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ath/ath9k/ath9k_common.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ath/ath9k/ath9k_htc.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "109a2399361a11865a000a5780956b0af1e1f7ec18743f4bb2842f0a58fb5b50",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ath/ath9k/ath9k_htc.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ath/ath9k/ath9k_hw.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "970e5e3fdbaae00d9ba3e4f6c1ffd8ac1daba9575d744e359f262e04e21ae253",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ath/ath9k/ath9k_hw.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/broadcom",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/broadcom/brcm80211",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/broadcom/brcm80211/brcmfmac",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/broadcom/brcm80211/brcmfmac/brcmfmac.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "6505b55dd44f1c0368ef31e6265d8f8f0cb2deea95513c9a4c51399adb7aaad1",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/broadcom/brcm80211/brcmfmac/brcmfmac.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/broadcom/brcm80211/brcmutil",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/broadcom/brcm80211/brcmutil/brcmutil.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "80a722321cd4ffba712abfa325b7c1ee57684093123ba55d7aeac1b252c94277",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/broadcom/brcm80211/brcmutil/brcmutil.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/intersil",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/intersil/p54",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/intersil/p54/p54common.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "5feb289270b57398735063b1bfc07859cfb66b47a5f3241d21736299353156b1",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/intersil/p54/p54common.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/intersil/p54/p54usb.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "91e64bf99e8e3186e589793db9a44e196ea3f8f4c2dcfa25cf281a1b3862d7d4",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/intersil/p54/p54usb.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/marvell",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/marvell/libertas",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/marvell/libertas/libertas.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "efa60db25bf69179ccad354d7c021df39d62dbbdea6c17ebe2c9afafbfb1281f",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/marvell/libertas/libertas.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/marvell/libertas/usb8xxx.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "6b84f02cf9eac135452a26814379dc88e2fad5b1c975fd1d166ce60472130741",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/marvell/libertas/usb8xxx.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/marvell/mwifiex",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/marvell/mwifiex/mwifiex.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "f596282e5a42bd4789f159f3fc4ccfb55ee42d63649212a124086838155ce300",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/marvell/mwifiex/mwifiex.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/marvell/mwifiex/mwifiex_usb.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "aa5b37774fa1b482a7be3f287992d61ba56c3460c59ef65c84132e092683f227",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/marvell/mwifiex/mwifiex_usb.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/mediatek",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/mediatek/mt7601u",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/mediatek/mt7601u/mt7601u.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "8a540f1e3f5ac1998e6c1c80be27ccea2aa8152afd24dc0f252ebf4f177538af",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/mediatek/mt7601u/mt7601u.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ralink",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ralink/rt2x00",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ralink/rt2x00/rt2500usb.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "b0164a940101e174757df3c8929705e7fac1679d81e97d059c2a76193991a0c3",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ralink/rt2x00/rt2500usb.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ralink/rt2x00/rt2800lib.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "15e0d41a899bca395c33588b7236d51ef3b3a5c892e1e90836d0deab57d4d175",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ralink/rt2x00/rt2800lib.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ralink/rt2x00/rt2800usb.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "51a0312ad6259be08ed3364ce66d60f5030c31c22ebcb8c633a38758362c7aa8",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ralink/rt2x00/rt2800usb.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ralink/rt2x00/rt2x00lib.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "1fd1f7d0c7e9b0ff9201fec9e47e98a5469825f48cb335c8d323c9c80fe3f2d5",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ralink/rt2x00/rt2x00lib.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ralink/rt2x00/rt2x00usb.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "2fc0e398d519f6bdf5434a51ce8166abc58ea17c9b73328a324f4837ebd8b73a",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ralink/rt2x00/rt2x00usb.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ralink/rt2x00/rt73usb.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "628ea844e91f68a2e8a69dde152282f79190db4f9823349bde8dfa41e0e7c435",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/ralink/rt2x00/rt73usb.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek/rtl818x",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek/rtl818x/rtl8187",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek/rtl818x/rtl8187/rtl8187.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "b3f94e6f04a6a4d714d2404628b075e3c4259f5a94164303fe818a9f0fe4efd6",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek/rtl818x/rtl8187/rtl8187.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek/rtl8xxxu",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "fa9b399362229a3a3d9a283d4cea019f90f578de87b640d4d5f87d0b6e94c1de",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek/rtlwifi",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek/rtlwifi/rtl_usb.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "917aee009c554d04b111ca28a2c3f2dde9c5acdbc3c66f51404c04c32f472c00",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek/rtlwifi/rtl_usb.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek/rtlwifi/rtlwifi.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "1379cfbafbc075520a24154c76a9c416d26033ea87df9d16085f72d115608f04",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek/rtlwifi/rtlwifi.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192c",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192c/rtl8192c-common.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "1dbab5b19195e0e884f25e1f3fda3823b68e73c55ba3987ec7743ae5fdf1fded",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192c/rtl8192c-common.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192cu",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192cu/rtl8192cu.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "f4d76114ea8e91e4ef9b71b939fe6e6ecbe811361f61df55f8ab26f8255ef475",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192cu/rtl8192cu.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/rsi",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/rsi/rsi_91x.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "fe283cee995598f10248b773cffff03e10239e8ad4206d9c6fd15537516d3ab6",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/rsi/rsi_91x.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/rsi/rsi_sdio.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "9b54c6660cad03bd59057fc421dd55a05493ee2f79b43da9e30ade5d63d3f434",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/rsi/rsi_sdio.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/rsi/rsi_usb.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "7219de628ec4af00871659ee1b80a0fc252d8e8064aeea43e7661714036d9d08",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/rsi/rsi_usb.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/zydas",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/zydas/zd1211rw",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/zydas/zd1211rw/zd1211rw.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "86a99b8649c1ea62ac2055c2265ff44c5a62f4a930121078056d5c88afb340af",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/net/wireless/zydas/zd1211rw/zd1211rw.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/spi",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/spi/spidev.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "dcb89731d58b1b50ad3f1ddcb0a0d1b0f2676dd4e74e577f204ca8b41398d5f3",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/spi/spidev.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/staging",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/staging/rtl8188eu",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/staging/rtl8188eu/r8188eu.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "64e7d8021b55a633846b87dc640a9a56ea16f414286836843ced34d6e3a846af",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/staging/rtl8188eu/r8188eu.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/gadget",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/gadget/function",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/gadget/function/usb_f_obex.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "14da212bb50251cb642d35a0d88e8749b41e3530d1cf60950aaf3458dd800a7a",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/usb/gadget/function/usb_f_obex.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/gadget/legacy",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/gadget/legacy/g_ether.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "8d76036e8e96018a67256eb350a64911ae9653a46aa7568909348a0c6d4c7815",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/usb/gadget/legacy/g_ether.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/gadget/legacy/g_mass_storage.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "65db9ffbdc7f8fa32a154c06c022cd3b26e102e2983b4bb5018986c41e644c2f",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/usb/gadget/legacy/g_mass_storage.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/gadget/legacy/g_serial.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "d9c63380c70f93d4902d863c4d80002695fae6ca460e57fc51a17c0c938f0e27",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/usb/gadget/legacy/g_serial.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/gadget/legacy/gadgetfs.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "988d4b6a3b86fae12aecb12c8a66f49d3399eca8cb7807d19b04624c5d2c3b11",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/usb/gadget/legacy/gadgetfs.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/mon",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/mon/usbmon.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "a6dfcac555124c402655eee0b60d14d8d7c88a289bb2a9d8f824bfe8b130b8ac",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/usb/mon/usbmon.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/cp210x.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "86b3a71e879dd1a6d439ad9ed6943d668992c4914cfbf9ba8b97f74a8e824130",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/cp210x.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/ftdi_sio.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "5c82555aa6b0969bccd9d57bf0441f505a09cfd7fec95f520a21796d51df5e0b",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/ftdi_sio.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/keyspan.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "7def486f45127eab337687d6892a9f408faa6b78509ce531d5f39960da1149cd",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/keyspan.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/option.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "01cf3020be1ed826c206dca7a96676b773892e034a722f63c79513a7fc0836f8",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/option.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/oti6858.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "6ed62332246ca8248bca37ac87f840485f334ed963a2f4ac688638c1d6c12ddc",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/oti6858.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/pl2303.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "574b7c12df011d7d444fe1b450f004362bc4678f77ddd66bbbbd4ad9672546b0",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/pl2303.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/qcserial.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "1fb47dd8c6b8ae8b24b292606b717be6c5ed62019cd5334d4be9c238fcdb8cfa",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/qcserial.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/sierra.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "fcc5b7bafc4ab45d1a5302360f8a9de86ea063fd5750f3f48b9de6fab98d94b5",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/sierra.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/usb_wwan.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "be9a17109845869cdb5a27b0eb532205878d33824049fabf1695ed99856dfbf2",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/usb_wwan.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/usbserial.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "779266318c9ede4bc77560d803b0f87370787effd507461c7d325e28920b3603",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/usb/serial/usbserial.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/storage",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/storage/uas.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "ffd2366db270ae35c98c7e60dd1bc93f335376c701179834d0a5ee4f610fedea",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/usb/storage/uas.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/drivers/usb/storage/usb-storage.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "c730e3b74ba6e1bf23cd7bc2634de53bb517b3c54cc676d3d2340993cf96ccfa",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/drivers/usb/storage/usb-storage.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/fs",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/fs/ntfs",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/fs/ntfs/ntfs.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "e3eb3b0b1ffe3582a0dfd3e8f656752015d93a43496ed12feafd93b62d9ceac2",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/fs/ntfs/ntfs.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/fs/xfs",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/fs/xfs/xfs.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "e8a22bab016d35e43ef743d2a530201ed108134f253e0246a5755ad396137227",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/fs/xfs/xfs.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/802",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/802/p8022.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "fb5bdd3176ad28ef1ac204d01ad5c37a732cad6139249899f34549e62a8c2e49",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/802/p8022.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/802/psnap.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "f36c20d63c6b385e9a57a5ff61c1e8ef3860566ff7f826af8c62d64dab82d7ce",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/802/psnap.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/802/stp.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "92089325fafeb4a1880c516733df31c5c74f217ab985416d4a033e34ad92b212",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/802/stp.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/bluetooth",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/bluetooth/hidp",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/bluetooth/hidp/hidp.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "9bcf760e45ef22e034173b274e8d0623a5d7d52e9312091b0aea41b10ef8039a",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/bluetooth/hidp/hidp.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/bluetooth/rfcomm",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/bluetooth/rfcomm/rfcomm.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "aa09d9566786054de6ac22485ce571a0048fd247847a9354b2de00ac26b2c77b",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/bluetooth/rfcomm/rfcomm.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/bridge",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/bridge/bridge.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "4d0f8759d3fac52904fdb95d97b8c54f04f161057a91ef71dd08c33f09f619b4",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/bridge/bridge.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv4",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter/ip_tables.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "d81e008dc6601da4e38d73b5f36f6c3c5046a8f067639a1419500a7a93f3c397",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter/ip_tables.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter/ipt_REJECT.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "165737ab9fc8f764af17ecfd4936f24e9b77ac47aa71287f8719a234d54554f2",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter/ipt_REJECT.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter/iptable_filter.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "7e117c5b1255e79b3a065e83bfa3dcbec1f77535e71a27fb58c2539000647c66",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter/iptable_filter.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter/iptable_mangle.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "5e0cbd8b98757cd4f936874578272269da941e8ea93443b69510b62c52d6202b",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter/iptable_mangle.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter/iptable_nat.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "5ebae73e77281d1b82707cc20bbcab5e3b44027c02c803f32213111600ea6f4d",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter/iptable_nat.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "4d20a45f26cc439feaed1df3c3897fad077717634ee2e9d93c501a5d6cb0bc62",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter/nf_log_ipv4.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "44f1bf993f7031b73031edd0a3a92c0ba98a3cb5cd3536e495e2cd47f91e126a",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter/nf_log_ipv4.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter/nf_reject_ipv4.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "92e38e61ce389a5d73ef41bfc75fb0ad66c320830a6273b37072c523ed118a78",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter/nf_reject_ipv4.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter/nft_reject_ipv4.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "0a77be7f94b576082c6fca220f06ff730458ae50490bdfe859285fdfa38c972c",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/ipv4/netfilter/nft_reject_ipv4.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv6",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv6/ipv6.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "cfddc3f525a9022a23510edce72c446b5594b539a585f24f77fdfa5bd5cb90d4",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/ipv6/ipv6.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv6/netfilter",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv6/netfilter/ip6_tables.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "3077b59dd5bcb9c88dc5f96c57e9765be87a52d3556c3fed0e8074c0f5d54f71",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/ipv6/netfilter/ip6_tables.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv6/netfilter/ip6t_REJECT.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "6aeeac2ccaadb113a9d9004efda088d56e540cc122215d81279fd049fd2b73d6",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/ipv6/netfilter/ip6t_REJECT.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv6/netfilter/ip6table_filter.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "ccfc53fa4f71a8423aee894cbcb2311c7b2ccebead7760217932d079486b304d",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/ipv6/netfilter/ip6table_filter.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv6/netfilter/ip6table_nat.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "0130eef615f1e6d09827b2e5de74f9013ddf1fdf3835ff0dc79912d88d1f57b3",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/ipv6/netfilter/ip6table_nat.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "9d90f3e018f6c70e2149b1596201350d3835851f5474e8cb08eda8b6cb6a13e7",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv6/netfilter/nf_log_ipv6.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "1a5477f185c6916ea182c015b78c9838400fe05999ed77201fe9f5d5dd1f35d2",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/ipv6/netfilter/nf_log_ipv6.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv6/netfilter/nf_reject_ipv6.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "7f8a8dedcce9ba844406296dae5d948f2be3045cb4c72f91d28734fa2a401afb",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/ipv6/netfilter/nf_reject_ipv6.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/ipv6/netfilter/nft_reject_ipv6.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "7e9a249fd041a0c30e9f95e3de0ea38b13bc1523fdd003466cc36bab5ccf0798",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/ipv6/netfilter/nft_reject_ipv6.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/key",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/key/af_key.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "ff5fc163db3073d00d6ae7b5763f52bab15d255414e37e0926aca20280b937c0",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/key/af_key.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/llc",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/llc/llc.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "dae9c990d3e6950aa3172c331e5879292f6026feacf9bce18779d01e7ba50e25",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/llc/llc.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nf_conntrack.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "09fc50a129400295c2a142a8e6df7643240c7a20aae9339d8151871042050f74",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nf_conntrack.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nf_conntrack_ftp.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "7a89e71b70a1047d1ee7084847835ee7deeb8e83f281dd1a28613e564cc786a2",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nf_conntrack_ftp.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nf_conntrack_netlink.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "f65727098e947bb32b4b046e391f867f777ef37d8e59fc6d12344f2e9a65d2fa",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nf_conntrack_netlink.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nf_conntrack_tftp.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "3acd4991ef1eea5c9c45887437687f2a74af75b336bbcfe23c3e04315e6f699e",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nf_conntrack_tftp.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nf_log_common.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "d05a7ffb5f6654e6c3aa78c99375d3c4f1583cfa6146a3b281755b648fb51bf1",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nf_log_common.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nf_nat.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "3b7415e08fb105060906ebf0f064606cdef7441c698551f75d72b8e973f90696",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nf_nat.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nf_nat_ftp.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "56509b7f26efe8ba500e3615414b9511a4cd63311931a96ef3fa8d10ef9d0604",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nf_nat_ftp.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nf_nat_tftp.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "4792a47064057fb29cf9c74daebc992dc0a92704cfee39d8c02915bd0e206d49",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nf_nat_tftp.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nf_tables.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "01f7230d536e94e99f5281eca87987c7c761c352d6dad3a981cdf822ec94b5c5",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nf_tables.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nfnetlink.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "deb1d93ab823bf803482d9266a16a81b2424705216ba325857269584153c67d7",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nfnetlink.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_chain_nat.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "e67e775a2efbd334c5aec56ef16907dbef8475f68f75ae4443e80a5f4cedfa0b",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_chain_nat.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_compat.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "b2539bd962c1d01a54d2df01fc80e84d971b1e427bf7a78c17588571c29737dd",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_compat.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_counter.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "3469070ab805e5f96c2bad6758d2a4d14be9a827b9e1874d4fa4f23d6d07f2a7",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_counter.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_ct.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "4c5dbe3964216e5f8f3c34e8092fa29aeb111814d58008cc55112322d62103e6",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_ct.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_limit.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "bf2836fe6466a933125956597fe1a95d1ad64ed940cc321bb078359a0605ff22",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_limit.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_log.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "c4e816decfd13071a17a595e7c0ab3bcec25346324f4958637a7258cd4c9e720",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_log.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_masq.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "9933f24277975b833bf93a499a39a107ee9102dfbfdffc540c75439296ff195d",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_masq.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_nat.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "5ed4e710ae4f3e8d2f923418fcac49c081999660e56c95ae7c09056be8e30f19",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_nat.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_reject.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "19cd05b3d5fc9a46a2c7d07bab5e5976c552a2f29fe6da837e7f41c97e6f7d5d",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_reject.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_reject_inet.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "295bc6e28888e7878daf64b2edefcd0ad22b9094e6f1fa0f79c125232819b562",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/nft_reject_inet.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/x_tables.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "706754b538446c4685c862821f7a4cd9ce8ac04bf62a3ec3567b595248ce7867",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/x_tables.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_LOG.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "c15fcb51ee5792e7eb99ec4ce61ea74bc837903558289b2909c28b5ed2a7acd8",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_LOG.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_MASQUERADE.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "955c523829363dfb962d8d041523be9a77d37db106cc7f90bedb6144384c404b",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_MASQUERADE.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_REDIRECT.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "8eb25edcf64edd2f52fc6417275f4f1d094cdfbcb05e05abd3a9b4061b50364b",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_REDIRECT.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_addrtype.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "9f5ce3904c228af19fffd0e521ef8b782c2f0063fdae556be758c7c0e33f65bf",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_addrtype.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_comment.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "94484e42bc62917b1eb85fc2f72fc6d394a44355f911e7686442ee80ef1bc8a7",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_comment.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_conntrack.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "3170f18f1854175ccbecd60721582cf2050f96db8171627be86fe058c7167194",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_conntrack.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_limit.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "92cd578e36d7cf82fbf04e778e2c448e8f6264967e48c05b513087d865fee958",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_limit.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_mark.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "25bdc0ffea77fa12dc60329f6fc1bd94df24bca0e6c0071bad99f8a7a9eeae5b",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_mark.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_multiport.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "2804bb85d667eca02e8d941904921b2f1ccb92fc57e5b75958a16e44236bf5a1",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_multiport.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_nat.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "513849074b3e271a5b5dcb0410dc53a6622a8ee9f71c97385b9e99b759726fb3",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_nat.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_state.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "327f5e5632579b8295ec9c7d4cdab900a0769c909b614201c02f01c27d7fb0b9",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_state.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_tcpudp.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "05c19176c2897e3cddb928a9bb4afab0028e9ed11915e29e312063b66de0e72a",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/netfilter/xt_tcpudp.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/wireless",
-   "type": "dir",
-   "mode": "755"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/wireless/lib80211.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "8853744ec066a8714d04a796f36f9e862fc305efaa446be9dd91f5276feb6982",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/wireless/lib80211.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/wireless/lib80211_crypt_ccmp.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "ccba6dd8e2d92678f453a807a6ed35ce8744d07de0863e05199f1818fe913424",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/wireless/lib80211_crypt_ccmp.ko"
-  },
-  {
-   "path": "/lib/modules/5.10.252-DavOS/kernel/net/wireless/lib80211_crypt_wep.ko",
-   "type": "file",
-   "mode": "644",
-   "sha256": "11fa4137bdcb923f4b54da721cf7b24b4e85e9ac64508b91e89896dd38f17773",
-   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS/kernel/net/wireless/lib80211_crypt_wep.ko"
-  },
-  {
    "path": "/usr/share/licenses/libmali-g29p1",
    "type": "dir",
    "mode": "755"
@@ -23461,6 +21976,1491 @@
    "mode": "644",
    "sha256": "255029e5fcf8ee3082ccba72311e4bdcac9b9b56d4d1215ea21cd6f604c5f4d3",
    "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/shaders/GLideN64.monopoly.Vulkan.pipes"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/modules.alias",
+   "type": "file",
+   "mode": "644",
+   "sha256": "5ea1f213a089e86c74575e583721788ecf05bc31830df1a89e39e45416e2d66d",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/modules.alias"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/modules.alias.bin",
+   "type": "file",
+   "mode": "644",
+   "sha256": "2d1ed2a8cb093b1bc5817a06c49edd10060df266d2a45b1e228b3c25e25d7c89",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/modules.alias.bin"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/modules.builtin",
+   "type": "file",
+   "mode": "644",
+   "sha256": "81f0b9aa2a9b312b306f889beacbc51b7395962f447c60c159170f156beccfd8",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/modules.builtin"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/modules.builtin.alias.bin",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f1975a40156d65a82acb0fd50d6bffedad4cd4643823f67aa4149045fdad159b",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/modules.builtin.alias.bin"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/modules.builtin.bin",
+   "type": "file",
+   "mode": "644",
+   "sha256": "54c2c7c35b894d6247dffa81e5512a581d1c8e42d2983b99f148970db8c4948c",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/modules.builtin.bin"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/modules.builtin.modinfo",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ecdd6e715fd70c90f1043c6b71d4dbfdda5f0839c4be3504b9bf5ee69e40793c",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/modules.builtin.modinfo"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/modules.dep",
+   "type": "file",
+   "mode": "644",
+   "sha256": "3f636a830fed621205585e40f61690fc176ffdaed54daf216524046162107f19",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/modules.dep"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/modules.dep.bin",
+   "type": "file",
+   "mode": "644",
+   "sha256": "794bf1bd37408da7b2e22e4db6812bb2f96582225ffb5bf5365985b59729bc21",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/modules.dep.bin"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/modules.devname",
+   "type": "file",
+   "mode": "644",
+   "sha256": "0b1e60f69a2eb8def1a8ed9e271feb62c0036620876b71fcf2d12b6c662d72d8",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/modules.devname"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/modules.order",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ade90667a1e5f28bf37bb6685d791d1b36656b1ed77ed2ab4c28f47ca4ac1298",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/modules.order"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/modules.softdep",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ac2de753255c506934be29e69261f1485f51ee9cf9c2bf467bcc0c4cf95f8713",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/modules.softdep"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/modules.symbols",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a4fb4f27911c78fd1a6419225cb90318e2cd788ed4a85cd1528e0d4223e34bf6",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/modules.symbols"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/modules.symbols.bin",
+   "type": "file",
+   "mode": "644",
+   "sha256": "6640f11a5c1b9386040dd5fa30bfd011d7ab385c7911766063ec169c50a4bc8f",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/modules.symbols.bin"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/modules.weakdep",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a1fffe1059d8150b5d402b3f284f507025a8d4b5881810cb17b3fda8b8ab9304",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/modules.weakdep"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/extra",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/extra/8188eu.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "56fcf87b32c41059ecb04db53ba622d9aa2390211269d1e3e65737e040a7394b",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/extra/8188eu.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/extra/8723bu.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "758ea6953400f12598fa20bc668d38a08e61413c9d8f84edd77bf3613d08e10d",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/extra/8723bu.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/extra/8723du.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "086296350c99028d162b53cc715bd682f6cea51778314c1bb789711d612d447b",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/extra/8723du.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/extra/8812au.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "c4550bbe6a746e6ac5b58c34c4a97715c554061350e70616d5b8f88aa6593eda",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/extra/8812au.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/extra/8821au.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e9f82fa8c4a0678dcbf122406e408f49ed92fe2ce581f1c83d62d6d36bc1d8c3",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/extra/8821au.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/extra/8821cu.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "4d28b2f57944e0f9af6252fb0c3d7aea306de236965ff62ae0a20b11ce542e27",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/extra/8821cu.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/extra/88x2bu.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "7e993a4bcd9fd59e08ad2ec78cabbabc14c3b390a11f15200007123c6fee9d94",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/extra/88x2bu.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/extra/rtl8188fu.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "287100bd588e11a411de7cf1f1579389e3390ca5944aa6106ed63090fce3fc64",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/extra/rtl8188fu.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/bfusb.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "49cccc3dc990d3a2b8c2b48f4834df685490a0f31a2f0a519917c562fd4df79b",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/bfusb.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/btbcm.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "7b6a3393848af69dc0c760922772bfba767eba56608b2bbe46038762e759ea3e",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/btbcm.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/btintel.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "18dde1c6ad34d7df6300982e481e83ff415350271ee1b8ea42049c7a9973d35a",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/btintel.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/btmrvl.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "24f2ca2f0767872377e52f79009fbf5e820d422880dee8d30d6eacb78f10dc62",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/btmrvl.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/btmrvl_sdio.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "70db58f81b1a03e45108e5406dee951078266d229d24331c3ce3aff7312bf2d2",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/btmrvl_sdio.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/btrsi.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "408134e424ea72639773a9566724e8968b38d2643e56324da170369c98183885",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/btrsi.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/btrtl.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "500d302ea92d6414ab25e9132ee1bf4deaf955d8e4a9d328634e6833163da068",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/btrtl.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/btusb.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e2c71c49e153d4574b01848f7cd72337f3f3471d3967c969ad0c1d55e6966673",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/btusb.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/hci_uart.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "1ca1bb580c682b4faa65f5588ca9882ff42dd635873d35fff8352ab878848dc1",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/hci_uart.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/hci_vhci.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d45a17c4061a0fba08214830cf3dc165079530f4dcc40f34dde789fe55171405",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/bluetooth/hci_vhci.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/input",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/input/joystick",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/input/joystick/xpad.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "6f49b62dda0ecf7692cdea2b7f1b59ceef2b10365132228da29d4f9786f29af2",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/input/joystick/xpad.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/misc",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/misc/eeprom",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/misc/eeprom/eeprom_93cx6.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "4536c9c07f76b0b60ba3d69be69b84228b83b7654ff3483f68b37cacd65db4a2",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/misc/eeprom/eeprom_93cx6.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/mii.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "bb638bf7abde0b63c2468316d8c0e1054bb86e1107074a86657733f803578455",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/mii.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/tun.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ea6f38293bdd81a145589e031051ee43b3df262e5fab629650ea2ff997691dfb",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/tun.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/veth.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a375256c771cd0b8e9031f3e3b6903a7755cc5a9abf58cd32f10028dd9ead6fd",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/veth.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/phy",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/phy/smsc.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "56141fe73e8aabaefb6447bb0b3df87d5c55029c1bbaf80f6e9b1e64fe1ec885",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/phy/smsc.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/asix.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "6c93ecf650db0eef2427aeb761945c1f37ef98d970f892bb67686f7c5ee384f6",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/asix.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/ax88179_178a.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "5880e14365d648afb498a728293763dccebb9114db12c523d0a8f6b1e286aac8",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/ax88179_178a.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/cdc_ether.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "51e68215ca9f800bc8d143656a3003aff0700f0407dafccf942df84f26ac7b98",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/cdc_ether.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/cdc_ncm.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "16c89ab15f3c4d633de91678939da228534e25d4b3e361fc02c487bdb805eccf",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/cdc_ncm.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/cdc_subset.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "23dba4efd276c1c6ab55cd92b0be5ceb4812e842d4e95b23608796d22ab44857",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/cdc_subset.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/net1080.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ccbf31e5097e6c616805024e52c42ab3015f607b55b1a74eff46717fbf86414d",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/net1080.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/r8152.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "53bd3dc590b40fbe770cea0febcd720f391b94640c5c09cb16f33613a74520ba",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/r8152.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/rndis_host.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e7ae9c7bedd511663eced56244597a0950e159531e946ab8efee25b7b0f850ad",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/rndis_host.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/rtl8150.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "bff137f106989e78c483f8f3c1c3f2b5ad84fb293558a282ec0daf532d3d7b58",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/rtl8150.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/smsc95xx.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "9c80ac25d8a1c6191a40b414ffbc5b00a3bcef09623e5f0e0ceb18a708c608fb",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/smsc95xx.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/usbnet.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "2aaa9fffe0266a6b6dbf6e5a9d3b95686fcbf02c5960124abb2dd99cac2597ed",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/usbnet.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/zaurus.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "1f7f4b0f1113ace8889cd113b4b8c8fee36f46ddcd92b8962a53b81cf9f78c3f",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/usb/zaurus.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ath",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ath/ath.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d3fa636f311aaa99ce2cf740384575667b5fce5d4a64668592ae1577d8694858",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ath/ath.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ath/ar5523",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ath/ar5523/ar5523.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d6d58bc1eae7f37979b1161e573ec6efb90126f8a989852ba3613fbbae809767",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ath/ar5523/ar5523.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ath/ath9k",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ath/ath9k/ath9k.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "52d6679b70ff70cfbff195a4ff9cc4b47b200bf0977b015656bbebec7acbf541",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ath/ath9k/ath9k.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ath/ath9k/ath9k_common.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ac117b1c3ba06dc5d99e938b9d61361ce97a6f88bda3e689a71c88e519c0b0df",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ath/ath9k/ath9k_common.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ath/ath9k/ath9k_htc.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d48718c85400e7a2b5968bf642fd0d3203d3442860b9fedf78c4ba9ce67b114f",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ath/ath9k/ath9k_htc.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ath/ath9k/ath9k_hw.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "fece52f02a592ffae39191710b6bbba3e53a52d082719ac830a16d112ed0a082",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ath/ath9k/ath9k_hw.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/broadcom",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/broadcom/brcm80211",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/broadcom/brcm80211/brcmfmac",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/broadcom/brcm80211/brcmfmac/brcmfmac.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "028c5215fc020c1a139c199473ef1187825382f9a85d61b470f5db899afc4d51",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/broadcom/brcm80211/brcmfmac/brcmfmac.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/broadcom/brcm80211/brcmutil",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/broadcom/brcm80211/brcmutil/brcmutil.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "3ccc150b959711b671bd65816d6ab8c61f4ef4f0bdbfa1594b646f49ffeee2ac",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/broadcom/brcm80211/brcmutil/brcmutil.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/intersil",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/intersil/p54",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/intersil/p54/p54common.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "6fe3ca1be42b8dd5f27b1f8c893eb529f4931452d87ef634668de47d9c0453a3",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/intersil/p54/p54common.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/intersil/p54/p54usb.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "4923a193246839d14918de666aad1c9b60d4d5e3360bf70740d036ab63762979",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/intersil/p54/p54usb.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/marvell",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/marvell/libertas",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/marvell/libertas/libertas.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e48c7d9adfd4d419e40f61cf7306b80ceba48b86d37868ce39c7247fd00811f9",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/marvell/libertas/libertas.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/marvell/libertas/usb8xxx.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "db4f02d4e416dd76ee90796bf533fc5869b1469d3ba62b0d6a4fca748748c56a",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/marvell/libertas/usb8xxx.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/marvell/mwifiex",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/marvell/mwifiex/mwifiex.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "00fa53eb329a09b81291f69466932da0cfefeab4c6097d9a7f54602b220b5d62",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/marvell/mwifiex/mwifiex.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/marvell/mwifiex/mwifiex_usb.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "1f72fdbf2dd306d569bc0fd4586413fe6bb3a1ad280d5f0ccf930c132d13a920",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/marvell/mwifiex/mwifiex_usb.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/mediatek",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/mediatek/mt7601u",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/mediatek/mt7601u/mt7601u.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "4373fa1bf6df8766bc6ae0ecd0684dd0cbfd25c6468cca23e927c8fb1c5845e0",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/mediatek/mt7601u/mt7601u.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ralink",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ralink/rt2x00",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ralink/rt2x00/rt2500usb.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "512b9279b13ba28fafc38d3d85e5df239a3207ec653824acd7b7830b27466167",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ralink/rt2x00/rt2500usb.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ralink/rt2x00/rt2800lib.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "9bbc489220cff889e68f53208ddef4725c0f3d1a25c898a445b82a0fc055b625",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ralink/rt2x00/rt2800lib.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ralink/rt2x00/rt2800usb.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "62914bb5a68563fe98ee8b0ec2433bc25fefd6a79d3d56b1397ec898509ff716",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ralink/rt2x00/rt2800usb.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ralink/rt2x00/rt2x00lib.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "63ae55c526dc5cbbc9382d51ef7283bec9a0b59012e0291d30718fc6ab7703d6",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ralink/rt2x00/rt2x00lib.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ralink/rt2x00/rt2x00usb.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "02a450da55be480294640efcfd62bdfcaff917433e9f693c8233e159494aa131",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ralink/rt2x00/rt2x00usb.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ralink/rt2x00/rt73usb.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "7d4f23370deb572bba932244f6d972f6a969e11b9c5554d0d76f65fc3e1c35ba",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/ralink/rt2x00/rt73usb.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek/rtl818x",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek/rtl818x/rtl8187",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek/rtl818x/rtl8187/rtl8187.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "710e7ebb8d4244ad039cd87857bc155f16b63e9d052bb5380d21d5e84d802629",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek/rtl818x/rtl8187/rtl8187.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek/rtl8xxxu",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "479dba56c59e0c62ecb0ba2b83ec8cf1bb0a6b082b2a567ddfcf06ecbf695f61",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek/rtlwifi",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek/rtlwifi/rtl_usb.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "abb29ecae20728680ae56b9455c8e8bb78757df7c6825cb64f08e8559f1b7f19",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek/rtlwifi/rtl_usb.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek/rtlwifi/rtlwifi.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "1c75da246a30cf39ca7275e6f486c628efd1f7d36ab72408678452bca3849748",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek/rtlwifi/rtlwifi.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192c",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192c/rtl8192c-common.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "79d358e57745c036ab859373f16156edd688d1ab72dd548250586cf3b04412ff",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192c/rtl8192c-common.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192cu",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192cu/rtl8192cu.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "4d134bd2a0798b42c31c5d741923557c31446d2328d21b01d6c094aca3826a2b",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192cu/rtl8192cu.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/rsi",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/rsi/rsi_91x.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "01f2cac54c2c41d80034693fe4e911671f01ad3479b89c5adde5d59f79d63998",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/rsi/rsi_91x.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/rsi/rsi_sdio.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "12a236ec920a0f3d9f8d64321575e1daabcc9bd4f0702d9dbf87628d73d1ecf5",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/rsi/rsi_sdio.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/rsi/rsi_usb.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "9b59ac9048eb07a303a2dbe1706375990bc89a916dc60cdb6130ff964c2edda9",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/rsi/rsi_usb.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/zydas",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/zydas/zd1211rw",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/zydas/zd1211rw/zd1211rw.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "6791c7940ea073df94ed36feab338b190a21f81023afc404ad3c3ff24c69e9d2",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/net/wireless/zydas/zd1211rw/zd1211rw.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/spi",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/spi/spidev.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "307ffe38b53a70f89b6e0f0c2dac37a80d1019f60b918152fe7c19f708f7ff27",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/spi/spidev.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/staging",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/staging/rtl8188eu",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/staging/rtl8188eu/r8188eu.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "db561e8687b94b6aa40cbd52537784f5bc4513d5f0263dc5ec64c890211287ad",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/staging/rtl8188eu/r8188eu.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/gadget",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/gadget/function",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/gadget/function/usb_f_obex.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "04a8d9a94fa033e7f9699a74eb146a03b0638b9026c06a46ddd8b41f8a317c13",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/gadget/function/usb_f_obex.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/gadget/legacy",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/gadget/legacy/g_ether.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d412765bf822af781d6803af71a7f0ff192a07fec6c9eb47c7dd61c6d723d215",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/gadget/legacy/g_ether.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/gadget/legacy/g_mass_storage.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e45c8e7d0bc8a5603028843334d11b0f5aadce5c8d459f7c4741c211add34ca9",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/gadget/legacy/g_mass_storage.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/gadget/legacy/g_serial.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "af1e588f90ed3aee4012babfa04d4790eb1eee64299b9d6cf0bfeb1f3791e950",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/gadget/legacy/g_serial.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/gadget/legacy/gadgetfs.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "3ce0669d283515409151d8c0257abc405fe2c8c6b723cf0d05d3a91f5333974c",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/gadget/legacy/gadgetfs.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/mon",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/mon/usbmon.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "16d7db39e5e11250943108b4fdf33f732921d669e053bb8e6b4bc925c383cacc",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/mon/usbmon.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/cp210x.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "8d4a820960c8b0b69cebc4048344114201bc5aafaf19221d12a1795ff22da90c",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/cp210x.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/ftdi_sio.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "2153275cedeb477609a56336ef9999fef9f6b7ecdbf14cbbe1782eafd0a2f348",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/ftdi_sio.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/keyspan.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a631fac305af849c0b10ac17e4da5d9be242b2caa131531bb836805364777aa7",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/keyspan.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/option.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "998cef6779f01075483b4a13cae3776e67af0eaccef73bf244aa2f6b9a864c75",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/option.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/oti6858.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "29ce286dd2599f1b77342c4ba8738e42be804adec91a57fe0b1eae4b9b79b081",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/oti6858.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/pl2303.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "8317c151d98054de65deafea4b3e259f42722012464ae2c5908fb875da1a55a0",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/pl2303.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/qcserial.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "bbdd692fb73c9c57ff7306c06400117d27f25d663e27cc516f167ade93de0586",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/qcserial.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/sierra.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "591b4daf1016ff985b8e50de031be667ef3f0eb4011800bac3cc3823b777dc44",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/sierra.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/usb_wwan.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "8646fe2649b916e68a85b1fa7be52259d7c47991d48aee56425db8dd0d866b7a",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/usb_wwan.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/usbserial.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "8e5231f7d9279ad4f09cd75fbad464a9211038a63172ca6c206a67a735907677",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/serial/usbserial.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/storage",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/storage/uas.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "153dc7d3114e3d992ca54c580a2a59d8795c0d13177d1f3ef0fbfc480d4c66ed",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/storage/uas.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/storage/usb-storage.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "cd48cdb0587c1c81b2b97454a5f50d9bb1fcefb9096092c5bfbb9ba34c842c38",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/drivers/usb/storage/usb-storage.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/fs",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/fs/ntfs",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/fs/ntfs/ntfs.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f71e49dc5370defef341e4f7fd7505dae58f4e007205c45dd1f14fa45a8575dc",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/fs/ntfs/ntfs.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/fs/xfs",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/fs/xfs/xfs.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "aaf0b7f1ea15c5977d0303ed10eed2999f57108479799f85047dc461384a01c8",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/fs/xfs/xfs.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/802",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/802/p8022.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ed1b484990fc1f61b3074c12c82a35a65114ba65dbbcf5b81d3f910023b87e00",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/802/p8022.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/802/psnap.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "bec92ac597f4c21ef9f2049cc81768429bb0a050f928b8c70f59ee7ca4b08602",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/802/psnap.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/802/stp.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "77ed3b8bb9be1843936807f70c57707987945127642285538ae08b449fde3241",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/802/stp.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/bluetooth",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/bluetooth/hidp",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/bluetooth/hidp/hidp.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f71a3482cb7e5c0ec5ea5a6697d8d33605ba2cfa46489033c6dfb4f9906a7101",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/bluetooth/hidp/hidp.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/bluetooth/rfcomm",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/bluetooth/rfcomm/rfcomm.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "8cc6433daed6a17c618504eb19c52b3b1efb126eaca12bbbf5224ad82cbccc18",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/bluetooth/rfcomm/rfcomm.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/bridge",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/bridge/bridge.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "be0d5ca65314857559d9ba7f08ac3fe0c012bd33097cd8a38b9794c14aa1d6c6",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/bridge/bridge.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv4",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter/ip_tables.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "13186c3cc8a3456dc1738eb40819ab32b81c88d431e18261742dca32abdc1faf",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter/ip_tables.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter/ipt_REJECT.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "92d419d0237d21e4b64973e2e8d46af1e0884299758fd1e4b9925e0f0f1abafc",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter/ipt_REJECT.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter/iptable_filter.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "09f813371875dd573deb9bc760d0b2e697daf34dfc435b9b01d1eecf898e4691",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter/iptable_filter.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter/iptable_mangle.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "46910be22e8b3cf25d815bdf0fc3846f087d967360792bb6a0a2737c59232603",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter/iptable_mangle.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter/iptable_nat.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b3e3ff5f9afa642b84b6f154852fcf30f766fecf40e212488cb8036b36dc98af",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter/iptable_nat.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "d5990c6733beb1adf87bd0782daaaa717164cb1204ea3d0e9f25a12a582a9ac8",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter/nf_defrag_ipv4.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter/nf_log_ipv4.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "9ec126b54669ef3aed2c38f8894dd15e119eb9c327f3f4e67b151716a1234e17",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter/nf_log_ipv4.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter/nf_reject_ipv4.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "1eb4215b269248707ca880f204897204c053f2adae804f4304fd95343e88bf13",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter/nf_reject_ipv4.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter/nft_reject_ipv4.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "cb460989f595083cc841eee732abd694a57943c2f8b4f835db887a4f18bdd4bc",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/ipv4/netfilter/nft_reject_ipv4.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv6",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/ipv6.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a9c65dab7421e917544c20b147f3312204f547c34ec1652171143812835e5dd0",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/ipv6.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/netfilter",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/netfilter/ip6_tables.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f3fe0d72c3fc2d43f0d300f030402dd609006aed05e2f9c5d49a0c8cf35e40fc",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/netfilter/ip6_tables.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/netfilter/ip6t_REJECT.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "35eef264dc937d054c7b7284afa7aefb315a0b4a5037e936e0043fde266f9ea0",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/netfilter/ip6t_REJECT.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/netfilter/ip6table_filter.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "31ad2eb7fb559129d1f5ae9a13d32c14f543512c5ffd24582bf00030c4342574",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/netfilter/ip6table_filter.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/netfilter/ip6table_nat.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "25309ad3b094f1d3ad3ed6913e99549012d384b73feb82f951df2cde48c9ad51",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/netfilter/ip6table_nat.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "189a1ec10eda41451f5fc6fdedac1bc0076a122bad55149f872d1d1b6cdbf2ef",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/netfilter/nf_defrag_ipv6.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/netfilter/nf_log_ipv6.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "9c0901a8f5bfb2c1ac8111ecd1f05b78980e971e31e8236302e9b67389e79c39",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/netfilter/nf_log_ipv6.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/netfilter/nf_reject_ipv6.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "8175f09e2bea3b299423a94b80a4654d9351f3f07e8efc386505b5d4bfa5c82b",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/netfilter/nf_reject_ipv6.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/netfilter/nft_reject_ipv6.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "78db4427eb337d7239957649a0366eaa6948fc4d54efe9808ed20d6509490395",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/ipv6/netfilter/nft_reject_ipv6.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/key",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/key/af_key.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "998bd79c1a2dcc18bf5f4f4088900401bec6c5d948e8933a1b3bc3c8391a3b50",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/key/af_key.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/llc",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/llc/llc.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "1acc8a875a66fbbfacd77c97e1842a7e607837935a0e5680ebf2da1a40ebfbfc",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/llc/llc.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nf_conntrack.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "6030d532f5f24ea22600da11c713d7ce4a4beeaf153728d506bdccb2b39d015b",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nf_conntrack.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nf_conntrack_ftp.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "13c8de28c56bb06076185bd43303f377244bed3489611822030d0888df63f92a",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nf_conntrack_ftp.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nf_conntrack_netlink.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "132aefb812d013f2a8cc737ffeb70c68ae22081ed19b909688cb0b1071d035e8",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nf_conntrack_netlink.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nf_conntrack_tftp.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "97c1af25098d981730bf951649b95f10c71ff6b3f21dd73f11d0fe623fdf0af5",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nf_conntrack_tftp.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nf_log_common.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "095e0e006bc088b5d192aff8c118f7c21c464586d4aea231d2156de856602504",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nf_log_common.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nf_nat.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "91ab46858a36f65291e0877110dde2ec17b3388ff236cf492a9d323649d8f42d",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nf_nat.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nf_nat_ftp.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "e1f3543dffc290d564a372f63118a7329c2b4647f55888a3e4096e5e9528065e",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nf_nat_ftp.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nf_nat_tftp.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "c0ee98c16cba0b4f36eac1d79de609d7a5e3322a7df297fde06c930b628518fb",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nf_nat_tftp.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nf_tables.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "492e7b542015315c513b58369ef4c7575e22999dba157946ccf71a37a1714d9c",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nf_tables.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nfnetlink.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "778f135e81ccd5e8435c2514014b36a952b30532b81565f1bbaeec18e17dce53",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nfnetlink.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_chain_nat.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "9cd69aace25395313f997ae77baff7513048ed2b6d95c75cfbb309117adafc7d",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_chain_nat.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_compat.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "8fb1e0144caedab76c3d0ddd1194e7c1eb91956c010f1c82ee5102ff5aaa9156",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_compat.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_counter.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "6fc666d8e3985613828d56a92626f87b2373d7e8b1b5068eb5188491dd6cddd6",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_counter.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_ct.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f5bad1735326efd9113acc931c1f2164bac8244d93afb8af2c2f4d400f7a5ba5",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_ct.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_limit.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "1d91fbdaade7044327cb5bd206a131772922c0741320cc5bc003bb3f7697c787",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_limit.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_log.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f3227906013a78350c41929c42c33c373376228f7d3b21e9e8ac97d7c4a928d0",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_log.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_masq.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "0288fafe4b3d141f6a0d414870b3ca1c493954a3d662ee0a16dabf1f61285b02",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_masq.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_nat.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "742d07e51d5c520eae73092dcf366d5dac841995c21e76fbe9c2fb0eb0ae6ac0",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_nat.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_reject.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "1c6eaecf0e49766092f53ce9dcae4f7edf56249039ec025c4ad6c29bb3f23922",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_reject.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_reject_inet.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "4fbb2b59c911b05284e81c80e10833aab2bf40786c74d0da791e9e69f07952a0",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/nft_reject_inet.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/x_tables.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "3c7a448e359c3d2ed0b833ca5d33b079606ecdd82816c8fd8c5a17e5fedbf64f",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/x_tables.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_LOG.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a9c9bada8610b5600dc8a5ddc6fc12df52002a7b1170ceb73c7d3bb7db341d00",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_LOG.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_MASQUERADE.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b1788f54017f67c64f6335fdfc16282cc46d706ee8f4c4b1c0b7b132ca6804a2",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_MASQUERADE.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_REDIRECT.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "fb9136c13f10d57bdc24a0b3b45db9866c6a8d1197a11ab2fcc50399d35bd07b",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_REDIRECT.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_addrtype.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "441d21bfff072cb91821cf27174521fd749795fc118940947204a74180752d0c",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_addrtype.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_comment.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "97a95ac7f6e16e9b181a40f89663bbea58cfb4cdf8beeee19f58d4e837d66dbe",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_comment.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_conntrack.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "b80f90f7ca3eca9515dc18867f7bb45ef8f347ee6d16c0a891a8dce719484d6d",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_conntrack.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_limit.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a32963ffa31ba03803faf42d2335260cda8c8a181e87443e318b9981f4bd2d53",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_limit.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_mark.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "a285ada93dc4cd88f52f0c11c2903ddb4e49ac0ca4f70665836ed00b9c25cf72",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_mark.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_multiport.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "2a87417620f2f2860ba40ae54c8d5848eeabc1f96dcfa97a77714de2ee32101d",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_multiport.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_nat.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "57651b8a1437deb54cea32f5cdfac6648e50948032f4853ef9c93794760f206b",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_nat.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_state.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "00ccfbb586ff826cc6f46fb5777264c5f0b6c9d6d7ff18ce052fda767c484f87",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_state.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_tcpudp.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "ff94ba68c8fea8a6bf1dcbabdf9bbebed51b2b4722f4284dee541e72b42839e2",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/netfilter/xt_tcpudp.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/wireless",
+   "type": "dir",
+   "mode": "755"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/wireless/lib80211.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f79387856d62605e68b3b43fb9e8d7cf2826be76d435b7e1aa659d1e1cf0df61",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/wireless/lib80211.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/wireless/lib80211_crypt_ccmp.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "c6b81dd6e3a8fe9a58b4066e7ce74749710de707ba4073486eccc3e618d8c25d",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/wireless/lib80211_crypt_ccmp.ko"
+  },
+  {
+   "path": "/lib/modules/5.10.252-DavOS2/kernel/net/wireless/lib80211_crypt_wep.ko",
+   "type": "file",
+   "mode": "644",
+   "sha256": "f6a15bb8ac40718df6f68e442913e73040eaa47dbde53c06fb36ce285e01f5a2",
+   "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/wireless/lib80211_crypt_wep.ko"
   }
  ],
  "remove": [

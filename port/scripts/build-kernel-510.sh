@@ -16,6 +16,12 @@
 # port/patches/kernel-5.10/*.patch are applied in place in the clone
 # (reset to the pin first when the patch set or the pin changes); a new
 # pin also regenerates the .config.
+# On top of it our own options (kernel_opts): CONFIG_COMPACTION, without
+# which a request for 32 KB in one piece ends the largest program when free
+# memory is in small pieces (2026-12-28). It changes struct task_struct and
+# struct zone, so modules of a build without it must never load: a release
+# name of its own (-DavOS2, was -DavOS). Any later option that changes such
+# structures needs a new name too.
 # M24 (decision 80): K510_VARIANT=panfrost builds the same tree with the
 # Mali kbase off and DRM Panfrost on (release suffix -pf; build/m24/kbuild,
 # build/m24/out), a trial kernel for the GPU driver evaluation only.
@@ -32,6 +38,7 @@ panfrost) out=$repo/build/m24/out kb=$repo/build/m24/kbuild ;;
 *) echo "K510_VARIANT=$variant?" >&2; exit 2 ;;
 esac
 kernel_pin=fec2d9be5a199a98f0297063ebad8041851e083e # DavOS-5.10, 2026-12-05
+kernel_opts='-e COMPACTION --set-str LOCALVERSION -DavOS2'
 # Out-of-tree USB Wi-Fi drivers (GPL-2.0), the vendor drivers the 4.4
 # image builds in its tree (hardware-findings "USB Wi-Fi drivers"):
 # folder, repository, pin, module. 8821cu is the bench dongle (SSH) and
@@ -95,24 +102,28 @@ build)
         echo "$want" > "$stamp"
         echo "kernel: $kernel_pin + $(git -C "$tree" diff --name-only | grep -c .) patched file(s)"
     fi
-    [ "$(cat "$kb/.pin" 2>/dev/null)" = "$kernel_pin" ] || rm -f "$kb/.config"
+    [ "$(cat "$kb/.pin" 2>/dev/null)" = "$kernel_pin $kernel_opts" ] || rm -f "$kb/.config"
     podman run --rm --network=none --cap-drop=all --security-opt=no-new-privileges \
         --userns=keep-id --memory=8g --pids-limit=4096 --tmpfs /tmp:rw,nosuid,nodev,size=2g \
         -v "$sdk:/sdk:ro,z" -v "$area/linux-5.10:/src:ro,z" -v "$kb:/kbuild:rw,z" \
         -v "$area/wifi:/wifi-src:ro,z" -v "$repo/port/patches:/patches:ro,z" -v "$area/wbuild:/wbuild:rw,z" -v "$out:/out:rw,z" \
-        -e VARIANT="$variant" -e WIFI="$(echo "$wifi_drivers" | awk '{print $1 ":" $4}')" \
+        -e VARIANT="$variant" -e PIN="$kernel_pin $kernel_opts" -e OPTS="$kernel_opts" -e WIFI="$(echo "$wifi_drivers" | awk '{print $1 ":" $4}')" \
         "$iid" bash -euc '
         export ARCH=arm64 CROSS_COMPILE=/sdk/bin/aarch64-buildroot-linux-gnu- KBUILD_BUILD_USER=muos KBUILD_BUILD_HOST=r35s-port
-        export KBUILD_BUILD_TIMESTAMP="2026-12-16"
+        export KBUILD_BUILD_TIMESTAMP="2026-12-28"
         cd /src
         if [ ! -f /kbuild/.config ]; then
             make O=/kbuild rockchip_linux_defconfig rk3326_linux.config davos.config > /kbuild/config.log
+            # shellcheck disable=SC2086 # words
+            ./scripts/config --file /kbuild/.config $OPTS
+            make O=/kbuild olddefconfig >> /kbuild/config.log
+            grep -q "^CONFIG_COMPACTION=y" /kbuild/.config
             if [ "$VARIANT" = panfrost ]; then
-                ./scripts/config --file /kbuild/.config -d MALI_BIFROST -e DRM_PANFROST -d DRM_PANFROST_DEBUGFS --set-str LOCALVERSION -DavOS-pf
+                ./scripts/config --file /kbuild/.config -d MALI_BIFROST -e DRM_PANFROST -d DRM_PANFROST_DEBUGFS --set-str LOCALVERSION -DavOS2-pf
                 make O=/kbuild olddefconfig >> /kbuild/config.log
                 grep -q "^CONFIG_DRM_PANFROST=y" /kbuild/.config && ! grep -q "^CONFIG_MALI_BIFROST=y" /kbuild/.config
             fi
-            echo '"$kernel_pin"' > /kbuild/.pin
+            echo "$PIN" > /kbuild/.pin
         fi
         make O=/kbuild -j"$(nproc)" Image modules > /kbuild/build.log 2>&1 || { tail -40 /kbuild/build.log; exit 1; }
         krel=$(cat /kbuild/include/config/kernel.release)
@@ -132,7 +143,7 @@ build)
         rm -f $stage/lib/modules/$krel/build $stage/lib/modules/$krel/source
         depmod -b $stage $krel
         cp /kbuild/arch/arm64/boot/Image /out/Image; cp /kbuild/.config /out/config
-        tar -C $stage --owner=0 --group=0 --sort=name --mtime=2026-12-16 -czf /out/modules-$krel.tar.gz lib
+        tar -C $stage --owner=0 --group=0 --sort=name --mtime=2026-12-28 -czf /out/modules-$krel.tar.gz lib
         echo "$krel" > /out/krel
         cd /out && sha256sum Image config modules-$krel.tar.gz > SHA256SUMS
         echo "built $krel Image $(stat -c %s Image) bytes, $(tar -tzf modules-$krel.tar.gz | grep -c "\.ko$") modules"'

@@ -1242,6 +1242,17 @@ The open problems behind each "partial" are in STATUS.
   values over 10 bits / 1.8 V) get the same keys as an `adc-keys` node.
   PSP God of War beach state on the image builds: 4.4 GLES 12.3, 5.10
   Vulkan 13.8 frames/s (Vulkan frames need `T2_FLIPS=1`).
+- **Memory compaction (2026-12-28):** without `CONFIG_COMPACTION` (4.4, and
+  5.10 up to release `-DavOS`) an order-3 request (32 KB in one piece, e.g.
+  every open of /dev/kmsg: `dmesg` without `-S`) starts the OOM killer when
+  the free memory is in small pieces; it ended Power Bomberman after 18 min
+  with > 90 MB free. `t2-fragmem 80 900` (80 MB of 4 KB holes, then 900
+  such requests): `-DavOS` ended the large program in 3 of 3 runs after
+  609–715 requests; with the option (`-DavOS2`) 900 of 900 were served in 3
+  of 3, at most 9.9 ms for one. The option changes `task_struct` and
+  `struct zone` and modversions are off, hence the new release name: modules
+  of one build must never load in the other. 4.4 stays without it (its
+  Module.symvers is pinned).
 - **Battery effective resistance (2026-11-14):** ~197 mΩ from 1-min load
   steps, ~217 mΩ at charge start (DT `bat_res` says 100).
 - **RTC wake from power-off:** an alarm in `/sys/class/rtc/rtc0/wakealarm`
