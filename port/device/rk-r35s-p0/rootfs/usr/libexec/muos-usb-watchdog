@@ -64,7 +64,7 @@ tick=0 rx_last='' quiet=0 live_next=0
 wifi_dead() {
     if [ ! -e "$net/ready" ] || [ ! -s "$net/address" ]; then quiet=0 rx_last=''; return 1; fi
     ifc=$(cat "$net/interface" 2>/dev/null || echo wlan0)
-    if dmesg | awk '/muos-network: radio up/ { f = 0 } /c2h_handler_rtl8821c: \[ERROR\]/ { f = 1 } END { exit !f }'; then
+    if dmesg -S | awk '/muos-network: radio up/ { f = 0 } /c2h_handler_rtl8821c: \[ERROR\]/ { f = 1 } END { exit !f }'; then
         why='driver firmware errors (C2H) while connected'; return 0
     fi
     rxf=${MUOS_WIFI_LIVE_RX:-/sys/class/net/$ifc/statistics/rx_packets}
