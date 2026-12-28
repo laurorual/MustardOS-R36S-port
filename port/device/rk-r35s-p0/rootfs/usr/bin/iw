@@ -1,0 +1,11 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Not the real iw (the image has none): only `iw dev IFACE link`, from
+# wpa_supplicant, for the two places of muOS that read it: Information's
+# Signal row (muxdetail, issue #15) and the web page (script/web/detail.sh).
+[ "$1 $3 $#" = 'dev link 3' ] || { echo "iw: only 'iw dev IFACE link' here" >&2; exit 1; }
+wpa_cli -i "$2" status 2>/dev/null | grep -qx 'wpa_state=COMPLETED' || { echo 'Not connected.'; exit 0; }
+{ wpa_cli -i "$2" status; wpa_cli -i "$2" signal_poll; } 2>/dev/null | awk -F= '
+    { v = substr($0, length($1) + 2) }
+    $1 == "bssid" { b = v } $1 == "ssid" { s = v } $1 == "freq" { f = v } $1 == "RSSI" && v < 0 { r = v }
+    END { print "Connected to " b; print "\tSSID: " s; if (f) print "\tfreq: " f; if (r) print "\tsignal: " r " dBm" }'
