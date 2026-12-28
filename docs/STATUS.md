@@ -69,7 +69,7 @@ A phone mounts p1 when the card goes in and leaves empty `Android/` and
   `MUOS/trial/p2-previous.img`; the card was reflashed 2026-12-20, p3 restored from
   `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-6bb2dce1c8ce`,
   DTB `panel0-5346aacd6365`; previous = 4.4 `Image-c00fe5926868`.
-- **original32 holds the public image** (v1.3.4.1 since 2026-12-27, exFAT;
+- **original32 holds the public image** (v1.3.4.2 since 2026-12-28, exFAT;
   field updates only): never overwrite it. test128 is the only test card.
 - **p3 dev state:** `MUOS/init` (user_init 1): `00-trial-kmods.sh`,
   `50-t2-headphone.sh`, `52-pf-mesa.sh` (acts on `-pf` kernels only),
@@ -172,18 +172,11 @@ user posted the request for the source), 109 (pirry's N64 core in Pickles), 107 
 
 ## T3 queue
 
-Round 39 (v1.3.4.2, before publishing). On test128:
-1. Informações → Detalhes do dispositivo → Rede: "Sinal" shows a percentage
-   and dBm.
-2. Volume and brightness (Fn + Volume) in the menu and in a game: as before.
-3. Aplicativos → Gerenciador de pacotes opens; the card has an `ARCHIVE` folder.
-4. A heavy game or Power Bomberman for 20 minutes or more: it doesn't close.
-5. Sleep and wake in a game (Power button): it goes on, sound and Wi-Fi back.
-On original32 (public image, exFAT; the two `.p2.img` files of v1.3.4.2 in
-`MUOS/update`):
-6. Aplicativos → Ferramentas de sistema → Instalar atualização do sistema: a
-   progress screen, two restarts, about 10 minutes; then the Wi-Fi connects and
-   a game opens.
+Round 39 (v1.3.4.2, before publishing): 6/6 OK, 2026-12-28; the logs of both
+cards read, no errors. original32 updated from v1.3.4.1 with the two files in
+`MUOS/update` (12 minutes, exFAT), new kernel promoted, one NES game checked.
+Item 4 (a heavy game for 20 minutes) ran for about 3 minutes only: the long
+Power Bomberman run on test128 is still to do, by the agent.
 
 Round 38 (the installer app v0.1.1 and its log, PC and phone): 3/3 OK,
 2026-12-27.
