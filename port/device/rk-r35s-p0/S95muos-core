@@ -57,10 +57,22 @@ audio_snapshot() {
     } > /opt/muos/log/audio-codec.txt 2>&1 || :
 }
 # M22: rg351v clones have no odroidgo3-keys; their volume keys are rk_keys'
-# "rk29-keypad"
+# "rk29-keypad" on 4.4 and our DTB node's adc-keys, "muos-adc-keys", on 5.10
+# (issue #13: only the first was known, 5.10 took the R35S profile)
 is_clone() {
     ! grep -q '^N: Name="odroidgo3-keys"$' /proc/bus/input/devices &&
-        grep -q '^N: Name="rk29-keypad"$' /proc/bus/input/devices
+        grep -qE '^N: Name="(rk29-keypad|muos-adc-keys)"$' /proc/bus/input/devices
+}
+# Issue #11: our U-Boot leaves G2_B4 as UART2 TX (its debug port), held high.
+# On the two "Variant 2 Panel 1" clones it enables the stick multiplexer, and
+# 5.10's GPIO driver doesn't take a pin back from another function (4.4's
+# does): the sticks were off. Before muinput opens the pad, which then
+# calibrates the centres.
+stick_mux_pin() {
+    dt=/proc/device-tree
+    [ "$(od -An -tx1 $dt/odroidgo3-joypad/amux-en-gpios 2>/dev/null | tr -d ' \n')" = \
+        "$(od -An -tx1 $dt/pinctrl/gpio2@ff260000/phandle 2>/dev/null | tr -d ' \n')0000000c00000001" ] || return 0
+    [ $(($(devmem 0xff14002c 32) & 15)) = 0 ] || devmem 0xff14002c 32 0x000f0000 || :
 }
 uptime_s() { cut -d. -f1 /proc/uptime; }
 # M22: the booted DTB's native panel mode in Hz (6 decimals), from its
@@ -125,6 +137,8 @@ case "${1:-}" in
             # M22: muinput profile rk-r35s-clone on the clones
             profile=rk-r35s-p0
             if is_clone; then profile=rk-r35s-clone; fi
+            ! grep -q '^N: Name="muos-adc-keys"$' /proc/bus/input/devices || profile=rk-r35s-clone510
+            stick_mux_pin
             start-stop-daemon -S -b -m -p "$state/input.pid" \
                 -x /opt/muos/frontend/muinput -- --device "$profile" --foreground --rumble-strength 0
         fi

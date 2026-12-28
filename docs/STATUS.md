@@ -49,6 +49,8 @@ A phone mounts p1 when the card goes in and leaves empty `Android/` and
   MUOS/port/bluetooth/<MAC>` (a ':' on exFAT); cosmetic, no pairing lost;
 - USB Function (MTP, ADB) on 5.10: never tested (stable on 4.4).
 
+- Side project, own repository: Power Bomberman port, github.com/laurorual/Power-Bomberman-PortMaster-Edition (state in its `docs/`).
+
 ## Device and bench
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
@@ -108,6 +110,18 @@ v1.3.4.1 as templates; Portuguese notes in `docs/releases/`.
   Manager reads it, nothing created it; `MUOS/update` was missing too. Fixed
   in the tree (`muos-seed-share`, `muos-scrappy`), T2 passed on test128 with
   the scripts run by hand (2026-12-27); needs the next image.
+- **Clones on 5.10: volume buttons, and dead sticks on the two Variant 2
+  Panel 1 models** (issues #11 and #13): fixed in the tree (S95 `is_clone`
+  and `stick_mux_pin`, muinput patch 0018), confirmed by both reporters with
+  the test package on v1.3.4.1 (2026-12-28); needs the next image. The LED
+  part (`muos-led`) was not in that package: not confirmed on a clone.
+- **`dmesg` can set off the OOM killer** after hours in a heavy game: it opens
+  /dev/kmsg, an order-3 allocation, and both kernels lack
+  `CONFIG_COMPACTION`. The Wi-Fi watchdog and network worker now use
+  `dmesg -S` (in the tree; T2 `t2-wifi-liveness.sh c2h` passed 2026-12-28).
+  Next kernel: `CONFIG_COMPACTION=y`.
+- **Information shows "Signal: Unknown"** on every model (issue #15): the
+  image has no `iw`; the next version ships it or reads `/proc/net/wireless`.
 - **WirePlumber ends by itself** ~20 s after the menu comes up (m20b, m21s;
   no message): cause unknown. `muos-headphone` starts it again (from m21t on);
   its log line "is gone" in `MUOS/log/system/headphone.log` counts the cases. If it

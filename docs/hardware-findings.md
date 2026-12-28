@@ -1015,7 +1015,13 @@ The open problems behind each "partial" are in STATUS.
   - *Sticks:* the clone DTBs set `amux-channel-mapping = <2 3 1 0>`
     (all 13), which this kernel's odroidgo3-joypad ignores: left stick on
     ABS_RY/RX, right stick on -ABS_X/-ABS_Y. muinput `rk-r35s-clone`
-    (layout_r35s_clone) maps them back (T3: OK).
+    (layout_r35s_clone) maps them back (T3: OK). 5.10's driver follows the
+    mapping: there the axes are the R35S's (issue #13).
+  - *G2_B4 (2026-12-28):* the stick multiplexer's enable (active low) on the
+    two Variant 2 Panel 1 models is also UART2 TX m1, which our U-Boot leaves
+    selected. 4.4 sets a pin's mux to GPIO when a driver uses it; 5.10 does
+    not, so the enable stays high and all four axes float together (issue #11).
+    GRF 0xff14002c bits 3:0 (write mask in the upper half): 2 = UART, 0 = GPIO.
   - *Speaker:* the stock DTB has `spk-ctl-gpios` G3_A7 and the internal
     class-D (no `use-ext-amplifier`); dArkOSen's Variant 1 Panel 3 A sets
     `use-ext-amplifier`, which left this unit silent. Without it the
