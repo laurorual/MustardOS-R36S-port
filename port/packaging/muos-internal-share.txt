@@ -12,6 +12,8 @@ e73697495e92a0eaba13c6e17d571c6a02956d99 share/theme/Orange
 ae91e505a6a599a9c02548c7ab1653b2e9fbf7d6 share/profile
 14e7a3e64bec185eeca77598d775af5891a2f20d share/lookup
 99e6802c702615a1897740474dee220a8d7a0322 share/info/name
+# the files the menu hides (saves, patches, logs); a single file, not a tree
+5b694cc7de5d4ceb6adaca0ca3440fbea7231055 share/info/skip.ini
 942c0d848a97ce85a2e7c266240e9a8d14919f0c share/media
 7ed40f000cbbf1732c98b7aff14be42dd4c98788 share/task
 f00c5bdbe3ae12fba833bb27d13a45662a94d3ea share/font/internal

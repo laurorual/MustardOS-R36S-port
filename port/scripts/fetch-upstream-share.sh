@@ -27,7 +27,8 @@ rev=$(awk '$1 == "refs/muos/internal" {print $2}' "$repo/docs/upstream-revisions
 dst=$repo/build/upstream/internal
 list=$repo/port/packaging/muos-internal-share.txt
 patterns() {
-    sed -n 's|^[0-9a-f]\{40\} \(.*\)$|/\1/|p' "$list"
+    # a trailing / for the folders, none for a single file (*.ini)
+    sed -n 's|^[0-9a-f]\{40\} \(.*\)$|/\1/|p' "$list" | sed 's|\.ini/$|.ini|'
     # theme variants other than 640x480, video walls and previews of others
     printf '%s\n' '!/share/theme/*/[0-9]*x[0-9]*/' '/share/theme/*/640x480/' '!*.mp4' \
         '!/share/media/factory.mp3' '!/share/font/JetBrainsMono/JetBrainsLxgwNerdMono-Medium.ttf'
@@ -102,7 +103,7 @@ verify)
         case "$want" in ''|'#'*) continue ;; esac
         have=$(git -C "$dst" rev-parse "$rev:$path")
         [ "$have" = "$want" ] || { echo "MISMATCH $path $have != $want"; bad=1; }
-        [ -d "$dst/$path" ] || { echo "MISSING $path"; bad=1; }
+        [ -e "$dst/$path" ] || { echo "MISSING $path"; bad=1; }
     done < "$list"
     [ "$bad" = 0 ] && echo "verified $(grep -c '^[0-9a-f]' "$list") trees at $rev" ;;
 stage)
@@ -110,6 +111,10 @@ stage)
     "$0" verify > /dev/null
     while read -r want path; do
         case "$want" in ''|'#'*) continue ;; esac
+        if [ -f "$dst/$path" ]; then
+            install -D -m 644 "$dst/$path" "$out/opt/muos/$path"
+            continue
+        fi
         mkdir -p "$out/opt/muos/$path"
         cp -a --reflink=auto "$dst/$path/." "$out/opt/muos/$path/"
     done < "$list"

@@ -3,6 +3,12 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
+## Next version
+
+- **Save files no longer show up as games** (issue #11): the menu hides saves,
+  save states, patches and logs that sit next to the games, as MustardOS does.
+  The list is `MUOS/info/skip.ini` on the card, and you can edit it.
+
 ## v1.3.4.2
 
 Hotfix: the problems you reported since v1.3.4.1.

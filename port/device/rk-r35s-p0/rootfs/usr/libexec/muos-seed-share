@@ -67,6 +67,10 @@ for f in "$share"/info/name/*; do
     [ -e "$store/info/name/${f##*/}" ] && continue
     cp -R "$f" "$store/info/name/" && echo "$(date) info/name/${f##*/} copied" >> "$log"
 done
+# the list of files the menu hides (saves, patches, logs): the user can edit
+# the card's copy; the search and the Web Dashboard read only that one
+[ -e "$store/info/skip.ini" ] || [ ! -e "$share/info/skip.ini" ] ||
+    { cp "$share/info/skip.ini" "$store/info/skip.ini" && echo "$(date) info/skip.ini copied" >> "$log"; }
 # T3 round 34: ROMS/3DS shows as "Nintendo 3DS"; once per card, a name the
 # user gave it stays
 names=$store/info/name/folder.json
