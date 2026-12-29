@@ -1079,11 +1079,19 @@ The open problems behind each "partial" are in STATUS.
   starts at 100 %.
 - **Charging while switched off, the % (issue #19, 2026-12-29):** the RK817
   charges by itself while off (neither kernel touches the charger at
-  shutdown), but its coulomb counter can't be trusted for that time. An
-  R36S-V20 2025-12-05: 30 min off, 4138 mV / 613 mA in -> 4194 mV / 277 mA,
-  counter 3086 -> 3088 mAh (stands still; OFF_CNT always 0). The R35S's runs
-  but counts too much (+1810 mAh with room for ~180). OFF_CNT there steps
-  about once per 9 min, not per minute.
+  shutdown) and its coulomb counter runs. R35S, 46 min off from 70 %
+  (984 mA in): stored 1748, counter 2517 mAh (+769) and 324 mA still going
+  in at "100 %", so it reads somewhat high; after a night it is far past
+  the FCC (+1810 mAh with room for ~180). The driver took the counter only
+  when it had moved by more than 10 % of the FCC ("halt") and else wrote
+  the stored capacity back over it: a short charge was lost. An R36S-V20
+  2025-12-05 (FCC 3500, limit 350 mAh): 30 min off, 613 -> 277 mA in, 89 %
+  before and after. `nac=` in `battery-history.log` is the value taken, not
+  the raw counter; that is `now_cap=` in dmesg ("muos-gauge: stored").
+  Fixed by kernel-5.10 0007 / kernel 0016 (a gain above 1 % counts): R35S,
+  5.10, 10.9 min off, 2027 -> 2204 mAh, 79 -> 86 %.
+  OFF_CNT steps about once per 9 min, not per minute (5 after 46 min), and
+  stays 0 on that R36S.
 - **Missed USB disconnect (M4e T3):** a dongle unplugged while Wi-Fi ran
   produced no "USB disconnect" (dwc2, otg port 1-1, runtime PM off) until
   a port reset 15 s later; the first unplug of the same session was

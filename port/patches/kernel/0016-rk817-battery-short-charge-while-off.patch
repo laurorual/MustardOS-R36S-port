@@ -1,0 +1,32 @@
+From: muOS R35S port
+Subject: [PATCH] rk817 battery: count a short charge while switched off
+
+A charge while off that raised the coulomb counter by less than 10 % of
+the FCC (the "halt" limit) was dropped: the stored capacity was written
+back over the counter and the stored SOC shown. Issue #19 (R36S-V20, FCC
+3500 mAh): 30 min on the charger while off, voltage up and current halved,
+89 % before and after. A counter more than 1 % of the FCC above the stored
+capacity now adds its gain to the SOC; only a charge raises it while off.
+
+--- a/drivers/power/rk817_battery.c
++++ b/drivers/power/rk817_battery.c
+@@ -1733,6 +1733,19 @@
+ 		pre_soc = battery->fcc > 0 ?
+ 			  now_cap * 100 * 1000 / battery->fcc : 0;
+ 		goto finish;
++	} else if (now_cap - pre_cap > battery->fcc / 100) {
++		/* muOS R35S port: a charge while off that stays under the
++		 * halt limit (10% of the FCC) was dropped: the stored cap was
++		 * written back over the counter (issue #19: 30 min on the
++		 * charger, about +220 of 3500 mAh by the current, 89% before
++		 * and after). Only a charge raises the counter while off. */
++		BAT_INFO("muos-gauge: charged while off: cap %d -> %d\n",
++			 pre_cap, now_cap);
++		pre_soc += (now_cap - pre_cap) * 1000 / battery->fcc * 100;
++		if (pre_soc > 100 * 1000)
++			pre_soc = 100 * 1000;
++		pre_cap = now_cap > battery->fcc ? battery->fcc : now_cap;
++		goto finish;
+ 	} else if (battery->is_initialized) {
+ 		/* uboot initialized */
+ 		BAT_INFO("initialized yet..\n");

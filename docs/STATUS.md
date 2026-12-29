@@ -38,15 +38,19 @@ file: a phone is for T3). Waits for round 40 and the hold below, then the user
 publishes with `build/release/publish-v1.3.4.3.sh`.
 
 **On hold by the user (2026-12-29):** v1.3.4.3 isn't published until #19's charging
-while switched off is understood. The reporter's logs: it charges, but the % does
-not follow (hardware-findings "Charging while switched off"). R35S test still to
-do: about 70 %, charger in, shut down, 45 min, on; then read
-`MUOS/log/battery-history.log`.
+while switched off is understood. **Cause found (R35S, 46 min off on the charger):** the
+counter runs while off, but the driver dropped a gain under 10 % of the capacity.
+Patches (kernel-5.10 0007, kernel 0016; Images `8447404329a2`, `3ec6a3fe9b72`)
+**confirmed on the R35S on 5.10:** 10.9 min off on the charger, counter 2027 -> 2204 mAh
+(under the old 250 limit), 79 -> 86 %. 4.4: boots, keeps the % over a restart; the
+charge while off not tried there (same code). Not in v1.3.4.3 yet: the user decides,
+now that it works. To include: pin the new Images in `firmware-image.sh`, rebuild the
+images and the bundle. The shipped Images are in `build/m23-gauge` (`build/m19/out` and
+`build/m3b/boot` hold the new ones); test128 runs the shipped kernel.
 
 **#17 closed as not ours (2026-12-29):** with DDR v2.12 the reporter's board still
 finds 768 MB: most likely what it has (hardware-findings "Memory"). No bootloader
-change for users. test128 still starts with v2.12 (`t2-ddr.sh restore` puts the
-shipped v1.10 back, with the user there; to do after the battery test).
+change for users. test128 is back on the shipped v1.10 (2026-12-29).
 
 **Next (decision 115):** **2612 Supernova**, which starts with a plan in Plan mode
 at high effort (decision 116: enter Plan mode and remind the user to set the
