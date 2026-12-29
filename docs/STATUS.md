@@ -49,7 +49,7 @@ the three memory clocks (as v1.10, same speed), 6 restarts, 3 sleep cycles, NES,
 N64, PS1, PSP; on 4.4 672 MB and a sleep cycle. The user's cold
 start passed, and so did the reporter's package (`port/packaging/issue-17-ddr` ->
 `dist/more-memory-test.zip`, for a spare card): from v1.10 it wrote v2.12,
-restarted, 720 MB without errors. To be posted in #17 by the user. If it works
+restarted, 720 MB without errors. Posted in #17 on 2026-12-29. If it works
 there: the DDR goes into the images' start-up area, which neither `muos-update`
 nor the app's Update writes (only a new install).
 
