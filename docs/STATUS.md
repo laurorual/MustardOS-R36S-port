@@ -26,23 +26,22 @@ core's source comes "soon", and asked to keep the "pirry" tag in its name (we
 do). When it is out: check that it matches v1.5.1, then add it to the source
 bundle, LICENSING and THIRD-PARTY.
 
-**Ready for the next version** (committed, not in an image yet; CHANGELOG "Next
-version"): `skip.ini`, saves and patches hidden from the game lists (#11); the
-volume bar with SDL3-on-SDL2 ports, Super Smash Bros. Melee black (#16): both
-levelbar libraries pinned, checked on the R35S by bind mount with 10 programs.
-The battery screen for boards that the charger starts (#11, `muos-charge`):
-checked on both kernels with the charger start simulated (the R35S does not
-start by it); the real one is for the reporter to confirm.
-Information's Design Capacity follows the user's Battery Capacity (#15): the
-script checked on the R35S by hand, the screen itself not yet in an image.
-To do with it: **Fn+Start ends a port's launch script together with the game**,
-so its last lines (swap off, `pm_finish`) never run and a game that is still
-saving gets SIGTERM/SIGKILL from `end_session`; let the script finish by itself
-first (all but the leader and its `tee`), SIGKILL after 3 s as now.
+**v1.3.4.3 is prepared, not published** (decision 115; m21zc's rootfs, commit
+`59ce088`): every recent user issue but #17. The battery screen for boards that
+the charger starts (#11/#19, confirmed by the reporter on 2026-12-29 with the
+test package; his log of a charge to 100 % is still to come); SDL3 ports under
+the volume bar (#16, confirmed); save files hidden from the lists (#11); Design
+Capacity follows the setting (#15); Fn+Start lets a port's script end by itself;
+`muos-scrappy tether` adds `usb0` to Scrappy's list (#18, seen only as an edited
+file: a phone is for T3). Waits for round 40, then the user publishes with
+`build/release/publish-v1.3.4.3.sh`.
 
-**Next:** 2612 Supernova is out (2026-12-27), so by decision 54 it is the next
-milestone (Decisions for the user, 3); then the PortMaster submission of Power
-Bomberman (the user, with help) and P3, "What to port next".
+**Next (decision 115):** the test for #17 (a newer DDR blob: the R35S first, with
+the user there, then the reporter); then **2612 Supernova**, which starts with a
+plan in Plan mode at high effort (decision 116: enter Plan mode and remind the
+user to set the effort). Issues opened during Supernova wait for its release.
+Later: the PortMaster submission of Power Bomberman (the user, with help) and P3,
+"What to port next".
 
 **The installer app v0.1.2** (2026-12-27): v0.1.1's log
 (`MustardOS-R36S-Installer-log.txt` in Downloads; round 38 passed) now keeps the
@@ -179,19 +178,23 @@ v1.3.4.2 as templates; Portuguese notes in `docs/releases/`.
 2. **A second emulator in Pickles?** (emulator-survey "Moving the other
    standalones into Pickles"). Recommended: try Flycast as an experiment only;
    it replaces the standalone if it is as fast.
-3. **2612 Supernova now?** Recommended: first a small hotfix with what is
-   ready (Current phase), then Supernova as the next milestone.
-4. **A newer memory set-up program (DDR blob) for clones** (issue #17: 768 of
-   1024 MB found). A bootloader change; hardware-findings "Memory".
-   Recommended: not in the hotfix; try rkbin's v2.12 on the R35S with the user
-   there, then with the reporter.
 
-The latest answered: 113 (the installer's log keeps five operations), 112 (N64 buttons stay; left stick = D-pad), 111 (the next
+The latest answered: 116 and 115 (the order of work, above), 113 (the installer's log keeps five operations), 112 (N64 buttons stay; left stick = D-pad), 111 (the next
 release is v1.3.4.1), 110 (it ships in the public image, source or not; the
 user posted the request for the source), 109 (pirry's N64 core in Pickles), 107 (3DS in `ROMS/3DS`), 106 (Flycast 2022 and PPSSPP
 1.12.3 out), 105 (the installer app).
 
 ## T3 queue
+
+**Round 40 (v1.3.4.3, before publishing): open.** 1 and 2 on test128 (m21zc), 3 on
+original32 with the public update files:
+1. Scrappy over a phone: take the Wi-Fi adapter out, plug the phone in, turn on USB
+   tethering; Aplicativos → Scrappy (it installs itself first): no "Network not
+   connected", artwork downloads.
+2. A port (Hoopervania or Power Bomberman): play a little, Fn+Start: back to the
+   menu in 2-3 s; open it again: the progress is there.
+3. original32: update to v1.3.4.3 with the installer app; a game, a port and the
+   game lists (no save files in them).
 
 Round 39 (v1.3.4.2, before publishing): 6/6 OK, 2026-12-28; the logs of both
 cards read, no errors. original32 updated from v1.3.4.1 with the two files in

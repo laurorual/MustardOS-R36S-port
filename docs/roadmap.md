@@ -21,7 +21,8 @@ and adapters: [supported-devices.md](supported-devices.md).
 | 2 | 3DS through Pocket Native (P3) | plays from `ROMS/3DS`; a few checks left |
 | 3 | Faster boot (Other tracks) | userspace: menu 6 s sooner in m21w; loader and kernel to do |
 | – | M21 leftovers (P2) | STATUS "Current phase"; fitted in along the way |
-| next | 2612 Supernova | **released** (images of 2026-12-26/27, first patch 2026-12-28): interrupts the plan |
+| now | Test for issue #17: a newer DDR blob (decision 115) | after v1.3.4.3; the R35S first, with the user there |
+| next | 2612 Supernova | **released** (images of 2026-12-26/27, first patch 2026-12-28): interrupts the plan; starts with a plan in Plan mode (decision 116) |
 
 ## Rules of the plan (decision 54)
 
@@ -216,3 +217,4 @@ it doesn't reopen the GPU driver question by itself.
 | P3 | v1.3.4 | jokubasver's PPSSPP and Flycast as defaults, 3DS games from `ROMS/3DS`, menu 6 s sooner |
 | P3 | v1.3.4.1 | Mupen64Plus-pirry as the N64 default, the left stick as the D-pad |
 | – | v1.3.4.2 | hotfix: clone volume keys and sticks on 5.10, memory compaction, Wi-Fi signal, card folders |
+| – | v1.3.4.3 | hotfix: battery screen when the charger starts the console, SDL3 ports, save files hidden, battery capacity, ports' clean end, Scrappy over USB tethering |

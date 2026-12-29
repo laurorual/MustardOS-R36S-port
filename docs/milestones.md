@@ -4,6 +4,29 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
+## Hotfix v1.3.4.3 (prepared 2026-12-29, m21zc)
+
+Decision 115: every recent user issue but #17, then the test for #17.
+- **Battery screen when the charger starts the console** (#11, #19):
+  `muos-charge` + `muxcharge`; confirmed by the reporter (R36S-V20 2025-12-05)
+  with the test package. The system runs behind it; after a shutdown with the
+  cable in the console is really off, so nothing is shown.
+- **SDL3-on-SDL2 ports** under the volume bar (#16), **`skip.ini`** (#11),
+  **Design Capacity** (#15).
+- **Fn+Start on a port:** `muos-standalone-quit` signals everything in the
+  session but the launch script and its `tee`; the script then has 5 s to end by
+  itself. A launcher that became the program (`exec`) is ended as before.
+- **Scrappy over USB tethering** (#18): `muos-scrappy tether` adds `usb0` and
+  `usb1` to its interface list, after an install and before each start.
+- **T2 on m21zc** (trial root, pictures checked): Design Capacity 3000 after
+  the setting; five save files hidden in a PSP folder; battery screen (start
+  simulated), Start to the menu; four made-up sessions (a game that saves, one
+  that ignores SIGTERM, a script that never ends, an `exec` launcher);
+  Hoopervania and Power Bomberman ended in 1.7 and 2.6 s, the latter's zram
+  removed by its own script; Scrappy 8 opens with the edited file; NES, N64, PS1
+  and PSP games start and quit.
+- **Not tested:** Scrappy with a phone (round 40).
+
 ## Hotfix v1.3.4.2 (2026-12-28, m21zb)
 
 Decision 114: the kernel fix first, then one hotfix with every problem
