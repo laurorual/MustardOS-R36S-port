@@ -29,7 +29,8 @@ bundle, LICENSING and THIRD-PARTY.
 **v1.3.4.3 is prepared, not published** (decision 115; m21zc's rootfs, commit
 `59ce088`): every recent user issue but #17. The battery screen for boards that
 the charger starts (#11/#19, confirmed by the reporter on 2026-12-29 with the
-test package; his log of a charge to 100 % is still to come); SDL3 ports under
+test package; but he then found 89 % before and after 45 min
+switched off on the charger: open, his `battery-history.log` asked for); SDL3 ports under
 the volume bar (#16, confirmed); save files hidden from the lists (#11); Design
 Capacity follows the setting (#15); Fn+Start lets a port's script end by itself;
 `muos-scrappy tether` adds `usb0` to Scrappy's list (#18, seen only as an edited
