@@ -29,8 +29,9 @@ Decision 115: every recent user issue but #17, then the test for #17.
   0016): the gauge driver wrote the stored capacity back over the counter when
   the gain was under 10 % of the FCC. R35S on 5.10: 10.9 min off on the charger,
   2027 -> 2204 mAh, 79 -> 86 %. On 4.4 only the start and a restart.
-- **Not tested:** Scrappy with a phone (round 40); the gauge fix on the
-  reporter's R36S-V20.
+- **Round 40 (the user): passed** on test128 and original32 (the public update,
+  by the installer app): Scrappy with a phone, Fn+Start, a game and a port.
+- **Not tested:** the gauge fix on the reporter's R36S-V20.
 
 ## Hotfix v1.3.4.2 (2026-12-28, m21zb)
 

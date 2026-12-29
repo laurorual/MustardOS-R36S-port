@@ -11,8 +11,8 @@ in `archive/`); hardware facts:
 ## Current phase
 
 Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
-**v1.3.4.2 is the latest release** (2026-12-28), **m21zb the recovery image**
-(round 39 passed).
+**v1.3.4.2 is the latest release** (2026-12-28), **m21zd the recovery image**
+(round 40 passed).
 
 **v1.3.4.2 published 2026-12-28** (m21zb's rootfs, decision 114; its 8 files
 compared with GitHub's digests; details in milestones): the clones' volume
@@ -34,7 +34,7 @@ Capacity follows the setting (#15); Fn+Start lets a port's script end by itself;
 `muos-scrappy tether` adds `usb0` to Scrappy's list (#18, seen only as an edited
 file: a phone is for T3); a short charge while switched off counts (#19: 79 -> 86 %
 after 10.9 min on the R35S, 5.10; on 4.4 only started; not seen on the reporter's
-R36S-V20). Waits for round 40, then the user publishes with
+R36S-V20). Round 40 passed on 2026-12-29: the user publishes with
 `build/release/publish-v1.3.4.3.sh`; reply for #19 in `build/release/reply-19.md`,
 to post after that. Kernels of m21zc and older: `build/m23-gauge`.
 
@@ -83,12 +83,12 @@ A phone mounts p1 when the card goes in and leaves empty `Android/` and
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
   "R36S-V12 2023-08-18 Panel 0"; test128 is in
-  the console and runs **m21zc** since 2026-12-29 (installed with
-  `muos-update` from m21zb, as users do; m21zb's p2 is in
+  the console and runs **m21zd** since 2026-12-29 (installed with
+  `muos-update`, as users do; the p2 before it is in
   `MUOS/trial/p2-previous.img`; the card was reflashed 2026-12-20, p3 restored from
   `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-8447404329a2`,
   DTB `panel0-5346aacd6365`; previous = 5.10 `Image-6bb2dce1c8ce`.
-- **original32 holds the public image** (v1.3.4.2 since 2026-12-28, exFAT;
+- **original32 holds the public image** (v1.3.4.3 since 2026-12-29, exFAT;
   field updates only): never overwrite it. test128 is the only test card.
 - **p3 dev state:** `MUOS/init` (user_init 1): `00-trial-kmods.sh`,
   `50-t2-headphone.sh`, `52-pf-mesa.sh` (acts on `-pf` kernels only),
@@ -118,15 +118,14 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21zd.img.zst` (raw `f2b30cd0…`, p2 `f7d2d711…`; `build/m3a/test128-m21zd.p2.img`) | m21zc + the gauge fix (Current phase) | on test128 since 2026-12-29 (trial-root T2, then `muos-update`); round 40 open |
+| `dist/firmware/test128-m21zd.img.zst` (raw `f2b30cd0…`, p2 `f7d2d711…`; `build/m3a/test128-m21zd.p2.img`) | m21zc + the gauge fix (Current phase) | on test128 since 2026-12-29 (trial-root T2, then `muos-update`); round 40 passed: **recovery since 2026-12-29** |
 | `dist/firmware/test128-m21zc.img.zst` (raw `9565a825…`, p2 `eeda401d…`; `build/m3a/test128-m21zc.p2.img`) | m21zb + the v1.3.4.3 hotfix (Current phase) | on test128 2026-12-29 (trial-root T2, then `muos-update`); replaced by m21zd |
-| `dist/firmware/test128-m21zb.img.zst` (raw `6b40433d…`, p2 `8184119f…`; `build/m3a/test128-m21zb.p2.img`) | m21za + the v1.3.4.2 hotfix (Current phase) | on test128 2026-12-28 to 29; round 39 passed: **recovery since 2026-12-28** |
-| `dist/firmware/test128-m21za.img.zst` (raw `4c15338e…`, p2 `c3c83325…`; `build/m3a/test128-m21za.p2.img`) | m21z + the N64 core's border crop off, the left stick as the D-pad | on test128 since 2026-12-27 (trial-root T2, then write-p2); round 36 passed; recovery until m21zb |
+| `dist/firmware/test128-m21zb.img.zst` (raw `6b40433d…`, p2 `8184119f…`; `build/m3a/test128-m21zb.p2.img`) | m21za + the v1.3.4.2 hotfix (Current phase) | on test128 2026-12-28 to 29; round 39 passed; recovery until m21zd |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.4.2 public | on GitHub (v1.3.4.2 = latest, 2026-12-28); local files and source zips deleted | T3 ok |
 
-`port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21z, m21za,
-m21zb, m21zc; m21z goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
+`port/packaging/storage-retention.json`: 4 of 5 versions (M2, m21zb,
+m21zc, m21zd; m21zb goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
 v1.3.4.2 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
@@ -191,17 +190,13 @@ user posted the request for the source), 109 (pirry's N64 core in Pickles), 107 
 
 ## T3 queue
 
-**Round 40 (v1.3.4.3, before publishing): open.** 1 and 2 on test128 (m21zd), 3 on
-original32 with the public update files:
-1. Scrappy over a phone: take the Wi-Fi adapter out, plug the phone in, turn on USB
-   tethering; Aplicativos → Scrappy (it installs itself first): no "Network not
-   connected", artwork downloads.
-2. A port (Hoopervania or Power Bomberman): play a little, Fn+Start: back to the
-   menu in 2-3 s; open it again: the progress is there.
-3. original32: copy `MustardOS-R36S-port-v1.3.4.3.p2.img.gz` and `.p2.img.sha256` from
-   `dist/firmware` to `MUOS/update` (the app offers only published versions),
-   Aplicativos → Ferramentas de sistema → Instalar atualização do sistema; then
-   a game, a port and the game lists (no save files in them).
+Round 40 (v1.3.4.3, before publishing): 3/3 OK, 2026-12-29: Scrappy over a phone's
+USB tethering and Fn+Start on a port on test128; original32 updated from v1.3.4.2 with
+the installer app (much faster than on the console, the user's preference), a game and
+a port opened. Its card read over the menu's SSH: p2 equals the release but for what the
+first start creates (seedrng, `crond.reboot`), p3 clean, no errors, the new kernel taken
+over on the second start. The user never saw save files in the lists, so that change was
+seen only in T2.
 
 Round 39 (v1.3.4.2, before publishing): 6/6 OK, 2026-12-28; the logs of both
 cards read, no errors. original32 updated from v1.3.4.1 with the two files in
