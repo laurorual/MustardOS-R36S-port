@@ -25,6 +25,15 @@ clone: the LED part (`muos-led`).
 core's source; if it is published, add it to the source bundle, LICENSING and
 THIRD-PARTY.
 
+**Ready for the next version** (committed, not in an image yet; CHANGELOG "Next
+version"): `skip.ini`, saves and patches hidden from the game lists (#11); the
+volume bar with SDL3-on-SDL2 ports, Super Smash Bros. Melee black (#16): both
+levelbar libraries pinned, checked on the R35S by bind mount with 10 programs.
+To do with it: **Fn+Start ends a port's launch script together with the game**,
+so its last lines (swap off, `pm_finish`) never run and a game that is still
+saving gets SIGTERM/SIGKILL from `end_session`; let the script finish by itself
+first (all but the leader and its `tee`), SIGKILL after 3 s as now.
+
 **Next:** the PortMaster submission of Power Bomberman (the user, with help);
 then P3, "What to port next" (Decisions for the user).
 
