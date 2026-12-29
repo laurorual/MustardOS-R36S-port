@@ -193,8 +193,10 @@ original32 with the public update files:
    connected", artwork downloads.
 2. A port (Hoopervania or Power Bomberman): play a little, Fn+Start: back to the
    menu in 2-3 s; open it again: the progress is there.
-3. original32: update to v1.3.4.3 with the installer app; a game, a port and the
-   game lists (no save files in them).
+3. original32: copy `MustardOS-R36S-port-v1.3.4.3.p2.img.gz` and `.p2.img.sha256` from
+   `dist/firmware` to `MUOS/update` (the app offers only published versions),
+   Aplicativos → Ferramentas de sistema → Instalar atualização do sistema; then
+   a game, a port and the game lists (no save files in them).
 
 Round 39 (v1.3.4.2, before publishing): 6/6 OK, 2026-12-28; the logs of both
 cards read, no errors. original32 updated from v1.3.4.1 with the two files in
