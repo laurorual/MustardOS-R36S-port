@@ -26,27 +26,17 @@ core's source comes "soon", and asked to keep the "pirry" tag in its name (we
 do). When it is out: check that it matches v1.5.1, then add it to the source
 bundle, LICENSING and THIRD-PARTY.
 
-**v1.3.4.3 is prepared, not published** (decision 115; m21zc's rootfs, commit
-`59ce088`): every recent user issue but #17. The battery screen for boards that
-the charger starts (#11/#19, confirmed by the reporter on 2026-12-29 with the
-test package; but he then found 89 % before and after 45 min
-switched off on the charger: open, his `battery-history.log` asked for); SDL3 ports under
+**v1.3.4.3 is prepared, not published** (decisions 115, 117; m21zd's rootfs, commit
+`704cc53`): every recent user issue but #17. The battery screen for boards that
+the charger starts (#11/#19, confirmed by the reporter on 2026-12-29); SDL3 ports under
 the volume bar (#16, confirmed); save files hidden from the lists (#11); Design
 Capacity follows the setting (#15); Fn+Start lets a port's script end by itself;
 `muos-scrappy tether` adds `usb0` to Scrappy's list (#18, seen only as an edited
-file: a phone is for T3). Waits for round 40 and the hold below, then the user
-publishes with `build/release/publish-v1.3.4.3.sh`.
-
-**On hold by the user (2026-12-29):** v1.3.4.3 isn't published until #19's charging
-while switched off is understood. **Cause found (R35S, 46 min off on the charger):** the
-counter runs while off, but the driver dropped a gain under 10 % of the capacity.
-Patches (kernel-5.10 0007, kernel 0016; Images `8447404329a2`, `3ec6a3fe9b72`)
-**confirmed on the R35S on 5.10:** 10.9 min off on the charger, counter 2027 -> 2204 mAh
-(under the old 250 limit), 79 -> 86 %. 4.4: boots, keeps the % over a restart; the
-charge while off not tried there (same code). Not in v1.3.4.3 yet: the user decides,
-now that it works. To include: pin the new Images in `firmware-image.sh`, rebuild the
-images and the bundle. The shipped Images are in `build/m23-gauge` (`build/m19/out` and
-`build/m3b/boot` hold the new ones); test128 runs the shipped kernel.
+file: a phone is for T3); a short charge while switched off counts (#19: 79 -> 86 %
+after 10.9 min on the R35S, 5.10; on 4.4 only started; not seen on the reporter's
+R36S-V20). Waits for round 40, then the user publishes with
+`build/release/publish-v1.3.4.3.sh`; reply for #19 in `build/release/reply-19.md`,
+to post after that. Kernels of m21zc and older: `build/m23-gauge`.
 
 **#17 closed as not ours (2026-12-29):** with DDR v2.12 the reporter's board still
 finds 768 MB: most likely what it has (hardware-findings "Memory"). No bootloader
@@ -96,8 +86,8 @@ A phone mounts p1 when the card goes in and leaves empty `Android/` and
   the console and runs **m21zc** since 2026-12-29 (installed with
   `muos-update` from m21zb, as users do; m21zb's p2 is in
   `MUOS/trial/p2-previous.img`; the card was reflashed 2026-12-20, p3 restored from
-  `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-6bb2dce1c8ce`,
-  DTB `panel0-5346aacd6365`; previous = 4.4 `Image-c00fe5926868`.
+  `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-8447404329a2`,
+  DTB `panel0-5346aacd6365`; previous = 5.10 `Image-6bb2dce1c8ce`.
 - **original32 holds the public image** (v1.3.4.2 since 2026-12-28, exFAT;
   field updates only): never overwrite it. test128 is the only test card.
 - **p3 dev state:** `MUOS/init` (user_init 1): `00-trial-kmods.sh`,
@@ -128,10 +118,10 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21zc.img.zst` (raw `9565a825…`, p2 `eeda401d…`; `build/m3a/test128-m21zc.p2.img`) | m21zb + the v1.3.4.3 hotfix (Current phase) | on test128 since 2026-12-29 (trial-root T2, then `muos-update`); round 40 open |
+| `dist/firmware/test128-m21zd.img.zst` (raw `f2b30cd0…`, p2 `f7d2d711…`; `build/m3a/test128-m21zd.p2.img`) | m21zc + the gauge fix (Current phase) | on test128 since 2026-12-29 (trial-root T2, then `muos-update`); round 40 open |
+| `dist/firmware/test128-m21zc.img.zst` (raw `9565a825…`, p2 `eeda401d…`; `build/m3a/test128-m21zc.p2.img`) | m21zb + the v1.3.4.3 hotfix (Current phase) | on test128 2026-12-29 (trial-root T2, then `muos-update`); replaced by m21zd |
 | `dist/firmware/test128-m21zb.img.zst` (raw `6b40433d…`, p2 `8184119f…`; `build/m3a/test128-m21zb.p2.img`) | m21za + the v1.3.4.2 hotfix (Current phase) | on test128 2026-12-28 to 29; round 39 passed: **recovery since 2026-12-28** |
 | `dist/firmware/test128-m21za.img.zst` (raw `4c15338e…`, p2 `c3c83325…`; `build/m3a/test128-m21za.p2.img`) | m21z + the N64 core's border crop off, the left stick as the D-pad | on test128 since 2026-12-27 (trial-root T2, then write-p2); round 36 passed; recovery until m21zb |
-| `dist/firmware/test128-m21z.img.zst` (raw `b08d605b…`, p2 `ac516b5e…`; `build/m3a/test128-m21z.p2.img`) | m21y + Vulkan cores in Pickles and Mupen64Plus-pirry as the N64 default | on test128 since 2026-12-26 (trial-root T2, then write-p2, 4.4 as a trial boot); round 35 passed; recovery until m21za |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.4.2 public | on GitHub (v1.3.4.2 = latest, 2026-12-28); local files and source zips deleted | T3 ok |
 
@@ -201,7 +191,7 @@ user posted the request for the source), 109 (pirry's N64 core in Pickles), 107 
 
 ## T3 queue
 
-**Round 40 (v1.3.4.3, before publishing): open.** 1 and 2 on test128 (m21zc), 3 on
+**Round 40 (v1.3.4.3, before publishing): open.** 1 and 2 on test128 (m21zd), 3 on
 original32 with the public update files:
 1. Scrappy over a phone: take the Wi-Fi adapter out, plug the phone in, turn on USB
    tethering; Aplicativos → Scrappy (it installs itself first): no "Network not
