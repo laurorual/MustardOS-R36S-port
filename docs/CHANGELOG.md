@@ -16,6 +16,9 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
   show the battery instead of starting the whole system. The screen goes dark
   after a few seconds; press Start to go on to the menu, or unplug the charger
   to turn the console off.
+- **Information shows the battery capacity you chose** in Configuration →
+  Power → Battery Capacity (issue #15); it kept showing the model's standard
+  value. After changing it, restart the console to see it there.
 
 ## v1.3.4.2
 

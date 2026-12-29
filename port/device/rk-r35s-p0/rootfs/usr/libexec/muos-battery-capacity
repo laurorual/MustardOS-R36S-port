@@ -18,6 +18,8 @@
 #                                  integrated every 20 s; capacity = charged mAh
 #                                  / (1 - start SOC). Later charges average in.
 #   muos-battery-capacity status   setting, learned, in use, design (mAh)
+#   muos-battery-capacity size     the capacity Information shows (issue #15):
+#                                  the setting, else the DTB's; apply stores it
 #
 # Learned value: p3 MUOS/battery/learned (kept across p2 updates; a new
 # battery: delete it or pick a value). Log: /opt/muos/log/battery-port.log.
@@ -27,6 +29,7 @@ cfg=${MUOS_CONFIG_DIR:-/opt/muos/config}/settings/power/battery_capacity
 store=${MUOS_BATTERY_STORE:-/mnt/mmc/MUOS/battery}
 learned=$store/learned
 auto=${MUOS_RUN_DIR:-/run/muos}/battery-capacity.auto
+vars=${MUOS_VARCTL:-/opt/muos/frontend/muvarctl}
 interval=${MUOS_CAPACITY_INTERVAL:-20} res=${MUOS_BATTERY_RES_MOHM:-200}
 # The port DTBs' OCV table (mV at 0, 5, ... 100 %)
 ocv_table='3400 3442 3494 3537 3574 3604 3633 3666 3697 3726 3760 3790 3812 3842 3886 3928 3955 3990 4036 4105 4177'
@@ -44,7 +47,15 @@ ocv_soc() {
         for (i = 2; i <= NF; i++) if (v < $i) { printf "%d\n", (i - 2) * 5 + 5 * (v - $(i - 1)) / ($i - $(i - 1)); exit } }'
 }
 
+size() { s=$(setting); [ "$s" -gt 0 ] || s=$(design); echo "$s"; }
+# Information -> Design Capacity reads the device setting battery/size
+store_size() {
+    [ -x "$vars" ] && z=$(size) || return 0
+    [ "$z" = "$("$vars" get device battery/size)" ] || "$vars" set device battery/size "$z" || :
+}
+
 apply() {
+    store_size
     a=$(learned_mah); [ "$a" -gt 0 ] || a=$(design)
     mkdir -p "${auto%/*}" && echo "$a" > "$auto"
     t=$(setting); [ "$t" -gt 0 ] || t=$a
@@ -114,5 +125,6 @@ case "${1:-}" in
     watch) apply; watch ;;
     status) printf 'setting %s learned %s in-use %s design %s\n' "$(setting)" "$(learned_mah)" \
         "$(( $(num "$bat/charge_full") / 1000 ))" "$(design)" ;;
-    *) sed -n '10,24p' "$0" >&2; exit 2 ;;
+    size) size ;;
+    *) sed -n '10,26p' "$0" >&2; exit 2 ;;
 esac

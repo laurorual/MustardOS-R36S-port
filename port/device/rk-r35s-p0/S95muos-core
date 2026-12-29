@@ -125,8 +125,9 @@ case "${1:-}" in
         hz=$(panel_refresh) && [ "$hz" != "$("$vars" get device screen/refresh)" ] &&
             "$vars" set device screen/refresh "$hz" || :
         # M22: the design capacity System Details shows (the R35S 3140 mAh
-        # in the rootfs; the booted DTB's battery node, e.g. a clone's 3124)
-        mah=$(($(cat /sys/class/power_supply/battery/charge_full_design 2>/dev/null || echo 0) / 1000))
+        # in the rootfs; the booted DTB's battery node, e.g. a clone's 3124),
+        # or the user's own (Power -> Battery Capacity, issue #15)
+        mah=$(/usr/libexec/muos-battery-capacity size 2>/dev/null || echo 0)
         [ "$mah" -lt 1000 ] || [ "$mah" = "$("$vars" get device battery/size)" ] ||
             "$vars" set device battery/size "$mah" || :
         # M22: the clones' jack switch reads the other way round (their stock
