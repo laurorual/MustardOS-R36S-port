@@ -4,7 +4,7 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
-## Hotfix v1.3.4.3 (prepared 2026-12-29, m21zc; m21zd with the gauge fix)
+## Hotfix v1.3.4.3 (published 2026-12-29, m21zd)
 
 Decision 115: every recent user issue but #17, then the test for #17.
 - **Battery screen when the charger starts the console** (#11, #19):

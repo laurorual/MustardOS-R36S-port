@@ -8,7 +8,7 @@ decisions in [decisions.md](decisions.md), the plan up to v1.1.2 in
 
 ## Where we are
 
-**v1.3.4.2 published 2026-12-28** (GitHub's latest). It matches **MustardOS
+**v1.3.4.3 published 2026-12-29** (GitHub's latest). It matches **MustardOS
 2606.0 Andromeda**, the current stable release (what remains:
 [upstream-gap.md](upstream-gap.md)), on the 5.10 kernel with Vulkan (4.4
 one menu option away), with jokubasver's Flycast and PPSSPP, DavStation and

@@ -11,32 +11,21 @@ in `archive/`); hardware facts:
 ## Current phase
 
 Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
-**v1.3.4.2 is the latest release** (2026-12-28), **m21zd the recovery image**
+**v1.3.4.3 is the latest release** (2026-12-29), **m21zd the recovery image**
 (round 40 passed).
-
-**v1.3.4.2 published 2026-12-28** (m21zb's rootfs, decision 114; its 8 files
-compared with GitHub's digests; details in milestones): the clones' volume
-buttons and sticks on 5.10 (#11, #13), the 5.10 kernel with memory compaction
-(`-DavOS2`), the Wi-Fi signal in Information (#15), the `ARCHIVE` and
-`MUOS/update` folders (#12). The reporters were told. Not confirmed on a
-clone: the LED part (`muos-led`).
 
 **Still open from v1.3.4.1:** pirry answered on 2026-12-29 that the N64
 core's source comes "soon", and asked to keep the "pirry" tag in its name (we
 do). When it is out: check that it matches v1.5.1, then add it to the source
 bundle, LICENSING and THIRD-PARTY.
 
-**v1.3.4.3 is prepared, not published** (decisions 115, 117; m21zd's rootfs, commit
-`704cc53`): every recent user issue but #17. The battery screen for boards that
-the charger starts (#11/#19, confirmed by the reporter on 2026-12-29); SDL3 ports under
-the volume bar (#16, confirmed); save files hidden from the lists (#11); Design
-Capacity follows the setting (#15); Fn+Start lets a port's script end by itself;
-`muos-scrappy tether` adds `usb0` to Scrappy's list (#18, seen only as an edited
-file: a phone is for T3); a short charge while switched off counts (#19: 79 -> 86 %
-after 10.9 min on the R35S, 5.10; on 4.4 only started; not seen on the reporter's
-R36S-V20). Round 40 passed on 2026-12-29: the user publishes with
-`build/release/publish-v1.3.4.3.sh`; reply for #19 in `build/release/reply-19.md`,
-to post after that. Kernels of m21zc and older: `build/m23-gauge`.
+**v1.3.4.3 published 2026-12-29** (m21zd's rootfs, tag `704cc53`, decisions 115 and 117;
+its 8 files compared with GitHub's digests; details in milestones): every recent user
+issue but #17. The reporters were told; #15 and #18 closed. **#19 stays open:** cbox93 is asked
+to repeat a charge with the console off (fixed on the R35S with 5.10: 79 -> 86 % after
+10.9 min; on 4.4 only started; not seen on their R36S-V20). Supernova waits for that answer
+(decision 115). Not confirmed on a clone: the LED part of v1.3.4.2 (`muos-led`). Kernels of
+m21zc and older: `build/m23-gauge`.
 
 **#17 closed as not ours (2026-12-29):** with DDR v2.12 the reporter's board still
 finds 768 MB: most likely what it has (hardware-findings "Memory"). No bootloader
@@ -122,11 +111,11 @@ card, bootloader included (procedures.md).
 | `dist/firmware/test128-m21zc.img.zst` (raw `9565a825…`, p2 `eeda401d…`; `build/m3a/test128-m21zc.p2.img`) | m21zb + the v1.3.4.3 hotfix (Current phase) | on test128 2026-12-29 (trial-root T2, then `muos-update`); replaced by m21zd |
 | `dist/firmware/test128-m21zb.img.zst` (raw `6b40433d…`, p2 `8184119f…`; `build/m3a/test128-m21zb.p2.img`) | m21za + the v1.3.4.2 hotfix (Current phase) | on test128 2026-12-28 to 29; round 39 passed; recovery until m21zd |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
-| v1.0.0-rc2 … v1.3.4.2 public | on GitHub (v1.3.4.2 = latest, 2026-12-28); local files and source zips deleted | T3 ok |
+| v1.0.0-rc2 … v1.3.4.3 public | on GitHub (v1.3.4.3 = latest, 2026-12-29); local files and source zips deleted | T3 ok |
 
 `port/packaging/storage-retention.json`: 4 of 5 versions (M2, m21zb,
 m21zc, m21zd; m21zb goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
-v1.3.4.2 as templates; Portuguese notes in `docs/releases/`.
+v1.3.4.3 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
 
