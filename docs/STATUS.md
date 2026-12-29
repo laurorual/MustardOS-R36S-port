@@ -29,6 +29,9 @@ THIRD-PARTY.
 version"): `skip.ini`, saves and patches hidden from the game lists (#11); the
 volume bar with SDL3-on-SDL2 ports, Super Smash Bros. Melee black (#16): both
 levelbar libraries pinned, checked on the R35S by bind mount with 10 programs.
+The battery screen for boards that the charger starts (#11, `muos-charge`):
+checked on both kernels with the charger start simulated (the R35S does not
+start by it); the real one is for the reporter to confirm.
 To do with it: **Fn+Start ends a port's launch script together with the game**,
 so its last lines (swap off, `pm_finish`) never run and a game that is still
 saving gets SIGTERM/SIGKILL from `end_session`; let the script finish by itself

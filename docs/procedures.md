@@ -486,6 +486,12 @@ menu at", "audio at" and "ui: first paint at".
   first (hardware-findings "5.10 cut-off"). One line per boot and per
   clean stop (RTC date, %, mV, mA, the kernel's boot decision) in p3
   `MUOS/log/battery-history.log`. T1: `t1-lowbattery.sh`.
+- **Started by the charger** (issue #11; not on the R35S): `muos-frontend`
+  asks `muos-charge wanted` once per boot, before the hotkeys, and opens
+  `muxcharge` (dark after about 20 s; Start: the menu; cable out: poweroff).
+  Not on a trial boot, a restart or the first boot. To see it on the bench:
+  a user init script that creates `/run/muos/charge-test`. The answer is in
+  `MUOS/log/system/frontend-loop.log` ("power-on source=").
 - **Clock (M4d):** the RK817 RTC keeps UTC while off; the kernel sets the
   clock from it at boot. After each DHCP/static address, `muos-clock sync`
   runs one `ntpd -q` (pool from config `clock/pool`, at most every 6 h of

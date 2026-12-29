@@ -448,6 +448,22 @@ launch_content() {
 }
 
 say "loop start hotkeys=${1:-1} audio=$SDL_AUDIODRIVER"
+# Issue #11: started by the charger, not by the Power key: the battery
+# screen first (once per boot, before the hotkeys: they would sleep).
+if [ ! -e "$run/charge-done" ]; then
+    : > "$run/charge-done"
+    w=$(/usr/libexec/muos-charge wanted); wanted=$?
+    say "$w"
+    if [ "$wanted" = 0 ]; then
+        foreground muxcharge
+        if run_child /usr/libexec/muos-charge run >> /opt/muos/log/frontend.log 2>&1; then
+            say "battery screen: on to the menu"
+        else
+            say "battery screen: the charger is out, powering off"
+            sync; poweroff; exit 0
+        fi
+    fi
+fi
 # muos-hotkey owns muhotkey and handles the power/idle hotkeys (sleep).
 [ "${1:-1}" != 1 ] || { /usr/libexec/muos-hotkey >> /opt/muos/log/hotkey.log 2>&1 & hotkey=$!; }
 [ -s "$act" ] || echo launcher > "$act"

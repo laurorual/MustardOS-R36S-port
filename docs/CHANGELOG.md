@@ -11,6 +11,11 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
 - **Save files no longer show up as games** (issue #11): the menu hides saves,
   save states, patches and logs that sit next to the games, as MustardOS does.
   The list is `MUOS/info/skip.ini` on the card, and you can edit it.
+- **A battery screen when the charger starts the console** (issue #11): some
+  R36S boards turn on when you plug in the charger while they are off. They now
+  show the battery instead of starting the whole system. The screen goes dark
+  after a few seconds; press Start to go on to the menu, or unplug the charger
+  to turn the console off.
 
 ## v1.3.4.2
 

@@ -1,0 +1,36 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Battery screen for a start by the charger (upstream script/device/charge.sh
+# with the port's way to know it; issue #11). Some boards (R36S-V20
+# 2025-12-05) start when the charger is plugged in while they are off, and
+# this port's U-Boot has no charge screen. The R35S does not start then.
+#   muos-charge wanted   0 when the charger started the console; prints why
+#   muos-charge run      muxcharge until Start (0: go on to the menu) or
+#                        until the cable is out (1: power off)
+# The PMIC's power-on source comes from the kernel log ("rk808 0-0020:
+# source: on=0x80"): bit 7 the Power key, bit 6 the charger. It survives a
+# restart, which the kernel tells from a real start in boot_mode.
+# MUOS_CHARGE_{SOURCE,BOOT,ONLINE}: values for tests; /run/muos/charge-test
+# forces "wanted".
+src() { dmesg | sed -n 's/.*rk808 .*source: on=0x\([0-9a-fA-F]*\).*/\1/p' | tail -n 1; }
+case "${1:-}" in
+wanted)
+    s=${MUOS_CHARGE_SOURCE-$(src)}
+    b=${MUOS_CHARGE_BOOT-$(cat /sys/kernel/boot_mode 2>/dev/null)}
+    c=${MUOS_CHARGE_ONLINE-$(cat "$(cat /opt/muos/device/config/battery/charger 2>/dev/null)" 2>/dev/null)}
+    echo "power-on source=${s:-unknown} boot=${b:-unknown} charger=${c:-unknown}"
+    [ -x /opt/muos/frontend/muxcharge ] || exit 1
+    [ ! -e /run/muos/charge-test ] || exit 0
+    case $s in ''|*[!0-9a-fA-F]*) exit 1 ;; esac
+    [ $(( 0x$s & 0xc0 )) = 64 ] && [ "$b" = coldboot ] && [ "$c" = 1 ] || exit 1
+    # not over the first boot, nor a trial boot (it must reach the menu)
+    [ "$(cat /opt/muos/config/boot/factory_reset 2>/dev/null)" != 1 ] || exit 1
+    ! grep -q 'muos_slot=trial' /proc/cmdline || exit 1 ;;
+run)
+    rm -f /tmp/charger_exit
+    /usr/libexec/muos-governor powersave > /dev/null 2>&1
+    /opt/muos/frontend/muxcharge
+    # a screen that failed leaves no answer: the menu
+    [ "$(cat /tmp/charger_exit 2>/dev/null)" != 1 ] ;;
+*) sed -n '7,9p' "$0"; exit 2 ;;
+esac

@@ -10,6 +10,7 @@
 # mulink (their _SRC/_CFLAGS from the upstream Makefile, libc only).
 # M20 (decision 62): also mulookup (search by custom names), muxmessage
 # (progress screens of log.sh/service.sh) and muremap (controller mapping).
+# v1.3.5: also muxcharge, the battery screen of a start by the charger.
 # M16: upstream's tool muverify (Core Management's signature and SHA256
 # checks; libcrypto from the SDK instead of upstream's static copy).
 TEST_IMAGE ?= 1
@@ -24,7 +25,7 @@ MODSRC = $(addprefix module/,$(addsuffix .c,$(MODULES))) $(wildcard module/ui/*.
 VARIANT = $(if $(filter 0,$(TEST_IMAGE)),-release)
 OBJ = ../frontend-objects$(VARIANT)
 BIN = ../frontend-bin$(VARIANT)
-EXES = muxfrontend muhotkey mubattery mucredits mulookup muxmessage muremap
+EXES = muxfrontend muhotkey mubattery mucredits mulookup muxmessage muremap muxcharge
 DAEMONS = mudns muweb mulink
 mulink_SRC = common/platform/usb_link.c
 muweb_SRC = common/base/totp.c common/content/lookup.c common/content/core/state_preview.c common/storage/mount.c vendor/miniz/miniz.c

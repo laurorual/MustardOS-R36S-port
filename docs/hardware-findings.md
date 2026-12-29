@@ -1053,7 +1053,10 @@ The open problems behind each "partial" are in STATUS.
     Plugging the charger into a powered-off R35S lights the LED and does not
     start it (user, 2026-12-29); an R36S-V20 2025-12-05 2604 starts and boots
     to the menu (reported in #11). The kernel logs what started the PMIC:
-    `rk808 0-0020: source: on=0x80` is the Power key.
+    `rk808 0-0020: source: on=0x80` is the Power key (bit 6, 0x40, should be
+    the charger: not seen yet). The value survives a restart, where
+    `/sys/kernel/boot_mode` says `normal` instead of `coldboot`; both kernels
+    have both. `muos-charge` uses them for the battery screen.
 - **Counter past the FCC after charging while off (2026-11-30, kernel
   patch 0014):** a night on the charger, console off: stored 2256 mAh,
   counter 4066 at boot (FCC 2434), OCV 4161 mV. The halt path took the

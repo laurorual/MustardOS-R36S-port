@@ -16778,6 +16778,13 @@
    "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/mulookup"
   },
   {
+   "path": "/opt/muos/frontend/muxcharge",
+   "type": "file",
+   "mode": "755",
+   "sha256": "1f20ed78bb4a286ac716ad8d281f7fcdf7904216291e384271ce148c0720d7eb",
+   "origin": "build/m4c/frontend-libs/release/opt/muos/frontend/muxcharge"
+  },
+  {
    "path": "/opt/muos/frontend/muxmessage",
    "type": "file",
    "mode": "755",

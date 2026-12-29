@@ -33,7 +33,8 @@ were wrongly in this list and now work.
 ## Replaced by the port
 
 init (`S99muos.sh` → the port's `init.d`), suspend (`muos-suspend`), the
-charge screen (charging fake sleep and battery splash), the boot guard
+charge screen's start (`muos-charge` runs upstream's `muxcharge` when the
+charger started the console; awake, the charging fake sleep), the boot guard
 (crash-loop brake and boot-slot fallback), firmware updates (the port's
 update tasks), the standalone launchers (`ext-*` → `muos-<emulator>`),
 bootlogo management (not wanted).
