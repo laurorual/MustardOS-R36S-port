@@ -21,7 +21,7 @@ and adapters: [supported-devices.md](supported-devices.md).
 | 2 | 3DS through Pocket Native (P3) | plays from `ROMS/3DS`; a few checks left |
 | 3 | Faster boot (Other tracks) | userspace: menu 6 s sooner in m21w; loader and kernel to do |
 | – | M21 leftovers (P2) | STATUS "Current phase"; fitted in along the way |
-| – | 2612 Supernova | interrupts the plan when it is released |
+| next | 2612 Supernova | **released** (images of 2026-12-26/27, first patch 2026-12-28): interrupts the plan |
 
 ## Rules of the plan (decision 54)
 
@@ -31,7 +31,9 @@ and adapters: [supported-devices.md](supported-devices.md).
   2612 Supernova), porting it becomes the next milestone (frontend and
   internal re-pinned, the port's patches rebased, its new features as P1
   items); then the plan resumes. Upstream's main branch between releases
-  is not a target. Checked 2026-12-25: 2606.0 is still the latest release.
+  is not a target. 2612 Supernova is out since 2026-12-27; releases are in the
+  repository `MustardOS/release` (`internal` and `frontend` still show 2606.0 as
+  the latest); its images are built from internal `3b415fa0b`.
   What is coming: upstream-gap "Upstream after the pin".
 - **p2 budget:** the root partition is 1 GiB and updates can't resize it;
   the cores and standalone emulators are packed (decision 86), ~336 MB free

@@ -43,7 +43,7 @@ bootlogo management (not wanted).
 
 Arrives with the next stable release (roadmap interrupt rule):
 
-- **2612 Supernova** (in progress on muos.dev): performance levels
+- **2612 Supernova** (released 2026-12-27, internal `3b415fa0b` + the patch `d6fe7afd8`; this list is from before the release): performance levels
   instead of governors (`mucpu`), animated launch splashes, Blank and
   user-video screensavers, Pickles/Wasabi hotkeys without MENU,
   WebP/QOI/TGA overlays, ADB and MTP USB functions, dashboard upload

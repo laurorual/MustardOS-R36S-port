@@ -40,8 +40,9 @@ so its last lines (swap off, `pm_finish`) never run and a game that is still
 saving gets SIGTERM/SIGKILL from `end_session`; let the script finish by itself
 first (all but the leader and its `tee`), SIGKILL after 3 s as now.
 
-**Next:** the PortMaster submission of Power Bomberman (the user, with help);
-then P3, "What to port next" (Decisions for the user).
+**Next:** 2612 Supernova is out (2026-12-27), so by decision 54 it is the next
+milestone (Decisions for the user, 3); then the PortMaster submission of Power
+Bomberman (the user, with help) and P3, "What to port next".
 
 **The installer app v0.1.2** (2026-12-27): v0.1.1's log
 (`MustardOS-R36S-Installer-log.txt` in Downloads; round 38 passed) now keeps the
@@ -178,6 +179,12 @@ v1.3.4.2 as templates; Portuguese notes in `docs/releases/`.
 2. **A second emulator in Pickles?** (emulator-survey "Moving the other
    standalones into Pickles"). Recommended: try Flycast as an experiment only;
    it replaces the standalone if it is as fast.
+3. **2612 Supernova now?** Recommended: first a small hotfix with what is
+   ready (Current phase), then Supernova as the next milestone.
+4. **A newer memory set-up program (DDR blob) for clones** (issue #17: 768 of
+   1024 MB found). A bootloader change; hardware-findings "Memory".
+   Recommended: not in the hotfix; try rkbin's v2.12 on the R35S with the user
+   there, then with the reporter.
 
 The latest answered: 113 (the installer's log keeps five operations), 112 (N64 buttons stay; left stick = D-pad), 111 (the next
 release is v1.3.4.1), 110 (it ships in the public image, source or not; the

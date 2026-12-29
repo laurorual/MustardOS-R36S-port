@@ -56,6 +56,13 @@ The open problems behind each "partial" are in STATUS.
     916904 kB on the monitor.
   - RAM banks are 0x00200000–0x08400000 and 0x0a200000–0x40000000.
   - (phase4-linux-diagnostic.md, phase4-memory-monitor.md)
+  - U-Boot takes the size from PMU os_reg2/3 (0xff010208, 0xff01020c), written by
+    the DDR blob. The R35S: 0x000062B1, DDR3, 1024 MB. An R36S-V20 2025-12-05
+    2604 (issue #17): 0x4000C2B0, LPDDR3 with the "3/4 of the rows" flag (bit
+    30) = 768 MB, MemTotal 703 MB. Its chip is marked XINYUWEI XY6C256M32…,
+    by its name 256M x 32 = 1 GB, and ArkOS 2.0 shows 975 MB there: our blob
+    (v1.10, 2018) most likely misreads it. The blob also sets the controller up,
+    so clearing the flag in U-Boot is not a fix. rkbin has v2.12.
 
 - **Other R36S models (M10, dArkOSen `boot/dtb` at 28f5427,
   `dtb-survey.sh`):** 53 model folders (`boot.ini` names the DTB; 2602
