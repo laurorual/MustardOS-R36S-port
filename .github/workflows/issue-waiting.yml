@@ -1,0 +1,89 @@
+# Closes issues whose reporter doesn't answer (user decision, 2026-12-28).
+#   - The owner comments: the issue gets "waiting for reply". Anyone else
+#     comments, or the issue is reopened: the label goes away.
+#   - Once a day, open issues with that label: a reminder 5 days after the
+#     owner's last comment, closed after 7 days and at least 2 days after the
+#     reminder. "keep open" exempts an issue from all of this.
+# "Run workflow" does the daily check by hand; by default it only prints.
+# Event data is read from the event file with jq, never expanded into the
+# script, so issue titles and bodies cannot inject shell code.
+name: Issues waiting for a reply
+
+on:
+  issue_comment:
+    types: [created]
+  issues:
+    types: [reopened]
+  schedule:
+    - cron: "17 12 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only print what would be done
+        type: boolean
+        default: true
+
+permissions:
+  issues: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  WAITING: waiting for reply
+  KEEP: keep open
+
+jobs:
+  label:
+    if: >-
+      (github.event_name == 'issue_comment' || github.event_name == 'issues') &&
+      !github.event.issue.pull_request &&
+      github.event.sender.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Set or remove the label
+        run: |
+          set -euo pipefail
+          ev=$GITHUB_EVENT_PATH
+          num=$(jq -r '.issue.number' "$ev")
+          has() { jq -e --arg l "$1" 'any(.issue.labels[]; .name == $l)' "$ev" > /dev/null; }
+          if [ "$GITHUB_EVENT_NAME" = issue_comment ] && [ "$(jq -r '.sender.login' "$ev")" = "$GITHUB_REPOSITORY_OWNER" ]; then
+            if [ "$(jq -r '.issue.state' "$ev")" = open ] && ! has "$KEEP"; then
+              gh issue edit "$num" --add-label "$WAITING"
+            fi
+          elif has "$WAITING"; then
+            gh issue edit "$num" --remove-label "$WAITING"
+          fi
+
+  check:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Remind and close
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          mark='<!-- waiting-reminder -->'
+          act() { if [ "$DRY_RUN" = true ]; then echo "  would run: gh issue $1 $2"; else gh issue "$@"; fi; }
+          gh issue list --state open --label "$WAITING" --limit 200 --json number,labels \
+            --jq '.[] | select(all(.labels[]; .name != env.KEEP)) | .number' > numbers
+          while read -r num; do
+            # Who wrote last (bots aside), how many days ago, and the age of a reminder sent since then (-1: none)
+            read -r who days reminded < <(gh api --paginate --slurp "repos/$GH_REPO/issues/$num/comments?per_page=100" |
+              jq -r --arg mark "$mark" 'add // [] | ([.[] | select(.user.type != "Bot")] | last) as $h
+                | def age: (now - (.created_at | fromdateiso8601)) / 86400 | floor;
+                  if $h == null then "- 0 -1" else
+                    ([.[] | select(.user.type == "Bot" and .created_at > $h.created_at and (.body | contains($mark)))] | last) as $r
+                    | "\($h.user.login) \($h | age) \(if $r then ($r | age) else -1 end)" end')
+            echo "#$num: last comment by $who, $days days ago, reminder $reminded"
+            if [ "$who" != "$GITHUB_REPOSITORY_OWNER" ]; then
+              act edit "$num" --remove-label "$WAITING"
+            elif [ "$days" -ge 5 ] && [ "$reminded" -lt 0 ]; then
+              act comment "$num" --body "Hi! Just a reminder: could you take a look at the last message here when you have a moment? If there is no answer, this issue will be closed in 2 days. You can still reply after that.
+          $mark"
+            elif [ "$days" -ge 7 ] && [ "$reminded" -ge 2 ]; then
+              act close "$num" --reason "not planned" --comment "Closing this one because there was no answer for a week. If the problem is still there, just reply here or open a new issue, and we'll take another look. Thank you!"
+            fi
+          done < numbers
