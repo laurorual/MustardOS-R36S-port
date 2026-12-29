@@ -1050,6 +1050,10 @@ The open problems behind each "partial" are in STATUS.
     SD spec; a 64 GB FAT32 card runs at SDR104 (round 10/11, 2026-12-01).
   - *Off on the charger:* only the charger LED (red); no charge screen, as
     on the R35S (the port's U-Boot has no `DM_CHARGE_DISPLAY`).
+    Plugging the charger into a powered-off R35S lights the LED and does not
+    start it (user, 2026-12-29); an R36S-V20 2025-12-05 2604 starts and boots
+    to the menu (reported in #11). The kernel logs what started the PMIC:
+    `rk808 0-0020: source: on=0x80` is the Power key.
 - **Counter past the FCC after charging while off (2026-11-30, kernel
   patch 0014):** a night on the charger, console off: stored 2256 mAh,
   counter 4066 at boot (FCC 2434), OCV 4161 mV. The halt path took the
