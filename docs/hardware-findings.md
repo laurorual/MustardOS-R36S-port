@@ -1800,7 +1800,9 @@ The open problems behind each "partial" are in STATUS.
   library exports dlsym (an aarch64 trampoline tail-jumps to libc's, so
   dlsym(RTLD_NEXT) keeps its caller) and returns its wrappers for the
   three swap functions; SDL's own EGL swap is skipped inside an SDL
-  wrapper. Drawn only when the program presents (Sopwith's title screen
+  wrapper. One process can hold two libraries with the same names (an
+  SDL3 on top of SDL2, issue #16): each library has its own wrapper and real
+  function; with one shared slot SDL2 got SDL3's window and showed nothing. Drawn only when the program presents (Sopwith's title screen
   and PortMaster's menu redraw on input only). T2 hooks:
   `/run/muos/levelbar-grab` (next frame to `levelbar-grab.ppm`),
   `/run/muos/levelbar-debug` (swaps/s to `levelbar-debug.log`).

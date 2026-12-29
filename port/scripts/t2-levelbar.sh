@@ -59,6 +59,7 @@ r 'pgrep -f pugwash' > /dev/null && fail "2: PortMaster's GUI still running afte
 r "$restore"
 # 3. TurboTableTennis: cursor plane, bar
 r 'grep -q " /sys/kernel/debug " /proc/mounts || mount -t debugfs none /sys/kernel/debug'
+if r '[ -f /mnt/mmc/ROMS/Ports/TurboTableTennis.sh ]'; then
 port/scripts/t2-standalone.sh port-ttt external Ports TurboTableTennis.sh frt_3.5.2 30 >> "$log" 2>&1 < /dev/null &
 t=$!
 ok=; for _ in $(seq 90); do r 'pidof frt_3.5.2' > /dev/null && { ok=1; break; }; sleep 1; done
@@ -69,6 +70,9 @@ r 'sed -n "/win2-0/,/win2-1/p" /sys/kernel/debug/dri/0/summary | grep -q "win2-0
 grab ttt none || fail "3: no bar in TurboTableTennis"
 say "ok   3: TurboTableTennis: no cursor plane, bar (frt)"
 wait "$t" || fail "3: t2-standalone"
+else
+    say "skip 3: no TurboTableTennis"
+fi
 # back in the menu before the next launch
 for _ in $(seq 20); do r 'pidof muxfrontend' > /dev/null && break; sleep 1; done
 sleep 3

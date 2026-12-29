@@ -27,7 +27,11 @@
 // exports dlsym, returns the wrapper for the three swap functions on a
 // library handle and passes everything else to libc's dlsym with a tail
 // jump (an aarch64 or ARM trampoline, so dlsym(RTLD_NEXT) keeps its
-// caller). v1.1.3 (T3 round 6): also built for armhf, /usr/lib32, for the
+// caller). One process can hold two libraries with the same function names
+// (issue #16: Smash Bros. Melee links an SDL3 that runs on the system's SDL2,
+// which it looks up): each library found gets its own wrapper and keeps its
+// own real function (HOOKS below).
+// v1.1.3 (T3 round 6): also built for armhf, /usr/lib32, for the
 // 32-bit ports (GameMaker's gmloader); the launchers preload both and each
 // loader skips the other's ELF class.
 // T2: while /run/muos/levelbar-grab exists, the next frame (with the bar)
@@ -65,9 +69,10 @@ static struct level {
 static int shown_kind, shown_pct;
 static uint64_t shown_at, polled_at;
 static int visible, grab_pending, nodraw;
-// set while an SDL wrapper runs the real function: SDL swaps through the
-// eglSwapBuffers it looked up with dlsym (the wrapper), already drawn then
-static __thread int in_sdl;
+// set while a wrapper that has drawn (or had nothing to draw) runs the real
+// function: SDL swaps through the eglSwapBuffers it looked up with dlsym, and
+// an SDL3 on SDL2 through SDL2's swap (both wrappers here), already drawn then
+static __thread int drawn;
 
 static uint64_t now_ms(void) {
     struct timespec ts;
@@ -297,9 +302,24 @@ static int layout(const int W, const int H, rect_t *r, uint32_t *c) {
 // ---- dlsym --------------------------------------------------------------
 void *levelbar_real_dlsym __attribute__((visibility("hidden")));
 static void *(*real_dlsym)(void *, const char *);
-static void *sdl_lib, *egl_lib; // the handles the hooked functions came from
-static int (*real_gl_swap)(void *), (*real_present)(void *); // SDL2: void, SDL3: bool
-static unsigned (*real_egl_swap)(void *, void *);
+static void *sdl_lib, *egl_lib; // the last handles the hooked functions came from (for sym())
+// The real functions. Slot 0 is the one a program (or library) is linked to, found after this
+// library; 1.. are those looked up with dlsym, one for each library. No slot left: no bar.
+enum { GL_SWAP, PRESENT, EGL_SWAP, HOOK_KINDS };
+#define HOOKS 4
+static const char *const hook_name[HOOK_KINDS] = {"SDL_GL_SwapWindow", "SDL_RenderPresent", "eglSwapBuffers"};
+static struct hook { void *real, *lib; } hooks[HOOK_KINDS][HOOKS];
+static int gl_swap(int slot, void *window), present(int slot, void *renderer); // SDL2: void, SDL3: bool
+static unsigned egl_swap(int slot, void *dpy, void *surface);
+#define WRAPPERS(n) \
+    static int gl_swap_##n(void *w) { return gl_swap(n, w); } \
+    static int present_##n(void *r) { return present(n, r); } \
+    static unsigned egl_swap_##n(void *d, void *s) { return egl_swap(n, d, s); }
+WRAPPERS(1) WRAPPERS(2) WRAPPERS(3)
+static void *const wrapper[HOOK_KINDS][HOOKS] = {
+    {NULL, (void *) gl_swap_1, (void *) gl_swap_2, (void *) gl_swap_3},
+    {NULL, (void *) present_1, (void *) present_2, (void *) present_3},
+    {NULL, (void *) egl_swap_1, (void *) egl_swap_2, (void *) egl_swap_3}};
 int SDL_GL_SwapWindow(void *window);
 int SDL_RenderPresent(void *renderer);
 unsigned eglSwapBuffers(void *dpy, void *surface);
@@ -320,24 +340,21 @@ static void load_dlsym(void) {
 __attribute__((visibility("hidden"))) void *levelbar_dlsym_hook(void *handle, const char *name) {
     load_dlsym();
     if (!real_dlsym || !name || handle == RTLD_NEXT || handle == RTLD_DEFAULT) return NULL;
-    if (strcmp(name, "SDL_GL_SwapWindow") && strcmp(name, "SDL_RenderPresent") && strcmp(name, "eglSwapBuffers"))
-        return NULL;
+    int kind = 0;
+    while (kind < HOOK_KINDS && strcmp(name, hook_name[kind])) kind++;
+    if (kind == HOOK_KINDS) return NULL;
     void *p = real_dlsym(handle, name);
-    if (!p) return NULL;
-    if (!strcmp(name, "eglSwapBuffers")) {
-        if (p == (void *) eglSwapBuffers) return NULL;
-        egl_lib = handle;
-        *(void **) &real_egl_swap = p;
-        return (void *) eglSwapBuffers;
+    if (!p || p == (void *) SDL_GL_SwapWindow || p == (void *) SDL_RenderPresent || p == (void *) eglSwapBuffers)
+        return NULL;
+    *(kind == EGL_SWAP ? &egl_lib : &sdl_lib) = handle;
+    for (int i = 1; i < HOOKS; i++) {
+        struct hook *h = &hooks[kind][i];
+        if (h->real && h->real != p) continue;
+        h->lib = handle;
+        h->real = p;
+        return wrapper[kind][i];
     }
-    if (p == (void *) SDL_GL_SwapWindow || p == (void *) SDL_RenderPresent) return NULL;
-    sdl_lib = handle;
-    if (name[4] == 'G') {
-        *(void **) &real_gl_swap = p;
-        return (void *) SDL_GL_SwapWindow;
-    }
-    *(void **) &real_present = p;
-    return (void *) SDL_RenderPresent;
+    return NULL;
 }
 
 #if defined(__aarch64__)
@@ -394,6 +411,21 @@ static void *next_sym(void *lib, const char *name) {
     if (!real_dlsym) return NULL;
     void *p = lib ? real_dlsym(lib, name) : NULL;
     return p ? p : real_dlsym(RTLD_NEXT, name);
+}
+
+// The hook of a wrapper with its real function.
+static struct hook *hook_of(const int kind, const int slot) {
+    struct hook *h = &hooks[kind][slot];
+    if (h->real) return h;
+    Dl_info in;
+    void *p = next_sym(NULL, hook_name[kind]);
+    if (!p) { // linked by a library that was loaded RTLD_LOCAL: the one looked up, if any
+        *h = hooks[kind][1];
+        return h;
+    }
+    if (dladdr(p, &in) && in.dli_fname) h->lib = dlopen(in.dli_fname, RTLD_NOW | RTLD_NOLOAD);
+    h->real = p;
+    return h;
 }
 
 static void *sym(const char *name) {
@@ -879,46 +911,71 @@ static void said(const char *hook) {
     }
 }
 
-int SDL_GL_SwapWindow(void *window) {
-    static void (*drawable)(void *, int *, int *);
-    if (!real_gl_swap) *(void **) &real_gl_swap = next_sym(NULL, "SDL_GL_SwapWindow");
-    if (!drawable) *(void **) &drawable = next_sym(sdl_lib, "SDL_GL_GetDrawableSize");
-    if (!drawable) *(void **) &drawable = next_sym(sdl_lib, "SDL_GetWindowSizeInPixels"); // SDL3 (DavStation)
-    said("SDL_GL_SwapWindow");
-    poll_levels();
-    if ((visible || grab_pending) && drawable) {
-        int w = 0, h = 0;
-        drawable(window, &w, &h);
-        if (visible && !nodraw && !gl_draw_bar(w, h)) gl_draw(w, h);
-        if (grab_pending) gl_grab(w, h);
+// The bar (and the T2 grab) on the current context's window; 0 = size unknown.
+static int gl_bar(const int w, const int h) {
+    if (w <= 0 || h <= 0) return 0;
+    if (visible && !nodraw && !gl_draw_bar(w, h)) gl_draw(w, h);
+    if (grab_pending) gl_grab(w, h);
+    return 1;
+}
+
+static int gl_swap(const int slot, void *window) {
+    static void (*drawable[HOOKS])(void *, int *, int *);
+    const struct hook *h = hook_of(GL_SWAP, slot);
+    int done = 1;
+    if (!drawn) {
+        said("SDL_GL_SwapWindow");
+        poll_levels();
+        if (visible || grab_pending) {
+            void **d = (void **) &drawable[slot];
+            if (!*d && h->lib && real_dlsym) *d = real_dlsym(h->lib, "SDL_GL_GetDrawableSize");
+            if (!*d && h->lib && real_dlsym) *d = real_dlsym(h->lib, "SDL_GetWindowSizeInPixels"); // SDL3
+            if (!*d) *d = next_sym(NULL, "SDL_GL_GetDrawableSize");
+            int W = 0, H = 0;
+            if (drawable[slot]) drawable[slot](window, &W, &H);
+            done = gl_bar(W, H);
+        }
     }
-    in_sdl++;
-    const int r = real_gl_swap ? real_gl_swap(window) : 0;
-    in_sdl--;
+    int (*real)(void *);
+    *(void **) &real = h->real;
+    drawn += done;
+    const int r = real ? real(window) : 0;
+    drawn -= done;
     return r;
 }
+int SDL_GL_SwapWindow(void *window) { return gl_swap(0, window); }
 
 #define EGL_HEIGHT 0x3056
 #define EGL_WIDTH  0x3057
-unsigned eglSwapBuffers(void *dpy, void *surface) {
+static unsigned egl_swap(const int slot, void *dpy, void *surface) {
     static unsigned (*query)(void *, void *, int, int *);
-    if (!real_egl_swap) *(void **) &real_egl_swap = next_sym(NULL, "eglSwapBuffers");
-    if (!query) *(void **) &query = next_sym(egl_lib, "eglQuerySurface");
-    if (in_sdl) return real_egl_swap ? real_egl_swap(dpy, surface) : 0;
-    said("eglSwapBuffers");
-    poll_levels();
-    if ((visible || grab_pending) && query) {
-        int w = 0, h = 0;
-        if (query(dpy, surface, EGL_WIDTH, &w) && query(dpy, surface, EGL_HEIGHT, &h)) {
-            if (visible && !nodraw && !gl_draw_bar(w, h)) gl_draw(w, h);
-            if (grab_pending) gl_grab(w, h);
+    const struct hook *h = hook_of(EGL_SWAP, slot);
+    int done = 1;
+    if (!drawn) {
+        said("eglSwapBuffers");
+        poll_levels();
+        if (visible || grab_pending) {
+            if (!query) *(void **) &query = next_sym(h->lib, "eglQuerySurface");
+            int W = 0, H = 0;
+            done = query && query(dpy, surface, EGL_WIDTH, &W) && query(dpy, surface, EGL_HEIGHT, &H) && gl_bar(W, H);
         }
     }
-    return real_egl_swap ? real_egl_swap(dpy, surface) : 0;
+    unsigned (*real)(void *, void *);
+    *(void **) &real = h->real;
+    drawn += done;
+    const unsigned r = real ? real(dpy, surface) : 0;
+    drawn -= done;
+    return r;
 }
+unsigned eglSwapBuffers(void *dpy, void *surface) { return egl_swap(0, dpy, surface); }
 
 // ---- SDL renderer path ----------------------------------------------------
 typedef struct { int x, y, w, h; } SDL_Rect;
+// One set for each library (slot); ren_slot = the wrapper at work.
+static __thread int ren_slot;
+#define sdl sdl_of[ren_slot]
+#define st st_of[ren_slot]
+#define REN_LIB hooks[PRESENT][ren_slot].lib
 static struct {
     int ok;
     void *(*GetRenderTarget)(void *);
@@ -937,11 +994,11 @@ static struct {
     void (*RenderGetLogicalSize)(void *, int *, int *);
     int (*RenderSetLogicalSize)(void *, int, int);
     int (*RenderFillRect)(void *, const SDL_Rect *);
-} sdl;
+} sdl_of[HOOKS];
 
 static int sdl_load(void) {
     if (sdl.ok) return sdl.ok > 0;
-#define L(f) (*(void **) &sdl.f = next_sym(sdl_lib, "SDL_" #f))
+#define L(f) (*(void **) &sdl.f = next_sym(REN_LIB, "SDL_" #f))
     L(GetRenderTarget); L(GetRendererOutputSize); L(GetRenderDrawColor); L(SetRenderDrawColor);
     L(GetRenderDrawBlendMode); L(SetRenderDrawBlendMode); L(RenderGetViewport); L(RenderSetViewport);
     L(RenderGetClipRect); L(RenderSetClipRect); L(RenderIsClipEnabled); L(RenderGetScale);
@@ -966,7 +1023,7 @@ static struct {
     int (*RenderCopy)(void *, void *, const SDL_Rect *, const SDL_Rect *);
     void *ren, *tex[2][4], *bar_tex[2];
     unsigned gen[2][4], bar_gen[2];
-} st;
+} st_of[HOOKS];
 
 static void sdl_fill(void *ren, const rect_t r, const uint32_t rgb, const int a) {
     if (r.w <= 0 || r.h <= 0 || a <= 0) return;
@@ -978,7 +1035,7 @@ static void sdl_fill(void *ren, const rect_t r, const uint32_t rgb, const int a)
 static int sdl_draw_bar(void *ren, const int W, const int H) {
     if (!assets_load()) return 0;
     if (!st.ok) {
-#define L(f) (*(void **) &st.f = next_sym(sdl_lib, "SDL_" #f))
+#define L(f) (*(void **) &st.f = next_sym(REN_LIB, "SDL_" #f))
         L(CreateTexture); L(UpdateTexture); L(SetTextureBlendMode); L(SetTextureAlphaMod); L(RenderCopy);
 #undef L
         st.ok = st.CreateTexture && st.UpdateTexture && st.SetTextureBlendMode && st.SetTextureAlphaMod &&
@@ -1040,12 +1097,12 @@ static int sdl_draw_bar(void *ren, const int W, const int H) {
     return 1;
 }
 
-static void sdl_draw(void *ren) {
+static int sdl_draw(void *ren) { // 0 = not possible here
     int W = 0, H = 0, lw = 0, lh = 0, mode = 0, clip_on;
     if (!sdl_load() || sdl.GetRenderTarget(ren) || sdl.GetRendererOutputSize(ren, &W, &H) || W <= 0 || H <= 0) {
         dbg("renderer skipped (load %d target %p size %dx%d)", sdl.ok, sdl.ok > 0 ? sdl.GetRenderTarget(ren) : NULL,
             W, H);
-        return;
+        return 0;
     }
     uint8_t cr, cg, cb, ca;
     SDL_Rect vp, clip;
@@ -1090,11 +1147,12 @@ static void sdl_draw(void *ren) {
     if (clip_on) sdl.RenderSetClipRect(ren, &clip);
     sdl.SetRenderDrawBlendMode(ren, mode);
     sdl.SetRenderDrawColor(ren, cr, cg, cb, ca);
+    return 1;
 }
 
 static void sdl_grab(void *ren) {
     int (*read)(void *, const SDL_Rect *, uint32_t, void *, int);
-    *(void **) &read = next_sym(sdl_lib, "SDL_RenderReadPixels");
+    *(void **) &read = next_sym(REN_LIB, "SDL_RenderReadPixels");
     int w = 0, h = 0;
     if (!read || !sdl_load() || sdl.GetRendererOutputSize(ren, &w, &h) || w <= 0 || h <= 0) return;
     unsigned char *px = malloc((size_t) w * h * 4);
@@ -1114,17 +1172,27 @@ static void sdl_grab(void *ren) {
     free(px);
 }
 
-int SDL_RenderPresent(void *renderer) {
-    if (!real_present) *(void **) &real_present = next_sym(NULL, "SDL_RenderPresent");
-    said("SDL_RenderPresent");
-    poll_levels();
-    if (visible && !nodraw) sdl_draw(renderer);
-    if (grab_pending) sdl_grab(renderer);
-    in_sdl++;
-    const int r = real_present ? real_present(renderer) : 0;
-    in_sdl--;
+static int present(const int slot, void *renderer) {
+    const struct hook *h = hook_of(PRESENT, slot);
+    int done = 1;
+    if (!drawn) {
+        said("SDL_RenderPresent");
+        poll_levels();
+        ren_slot = slot;
+        if (visible && !nodraw) done = sdl_draw(renderer);
+        if (grab_pending && done) sdl_grab(renderer);
+    }
+    int (*real)(void *);
+    *(void **) &real = h->real;
+    drawn += done;
+    const int r = real ? real(renderer) : 0;
+    drawn -= done;
     return r;
 }
+int SDL_RenderPresent(void *renderer) { return present(0, renderer); }
+
+#undef sdl
+#undef st
 
 #ifdef LEVELBAR_VULKAN
 // M19: the Vulkan layer (aarch64 build only)
