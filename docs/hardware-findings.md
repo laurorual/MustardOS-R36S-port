@@ -1074,6 +1074,13 @@ The open problems behind each "partial" are in STATUS.
   96 %: the OCV table reads 96 % at the ~4.16 V a full cell rests at.
   0014: a counter at or past the FCC with the voltage estimate ≥ 90 %
   starts at 100 %.
+- **Charging while switched off, the % (issue #19, 2026-12-29):** the RK817
+  charges by itself while off (neither kernel touches the charger at
+  shutdown), but its coulomb counter can't be trusted for that time. An
+  R36S-V20 2025-12-05: 30 min off, 4138 mV / 613 mA in -> 4194 mV / 277 mA,
+  counter 3086 -> 3088 mAh (stands still; OFF_CNT always 0). The R35S's runs
+  but counts too much (+1810 mAh with room for ~180). OFF_CNT there steps
+  about once per 9 min, not per minute.
 - **Missed USB disconnect (M4e T3):** a dongle unplugged while Wi-Fi ran
   produced no "USB disconnect" (dwc2, otg port 1-1, runtime PM off) until
   a port reset 15 s later; the first unplug of the same session was

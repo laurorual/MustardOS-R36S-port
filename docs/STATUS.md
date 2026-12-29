@@ -38,13 +38,16 @@ file: a phone is for T3). Waits for round 40 and the hold below, then the user
 publishes with `build/release/publish-v1.3.4.3.sh`.
 
 **On hold by the user (2026-12-29):** v1.3.4.3 isn't published until #19's charging
-while switched off is understood. R35S test: about 70 %, charger in, shut down,
-45 min, on; then `MUOS/log/battery-history.log`.
+while switched off is understood. The reporter's logs: it charges, but the % does
+not follow (hardware-findings "Charging while switched off"). R35S test still to
+do: about 70 %, charger in, shut down, 45 min, on; then read
+`MUOS/log/battery-history.log`.
 
-**#17 test, ready to write:** `t2-ddr.sh` (rkbin's DDR v2.12 next to our
-miniloader v1.12; the packing with v1.10 gives the shipped file byte for byte).
-Baseline on v1.10: 714 MB, 0 errors, 0.67 GB/s, all three memory clocks. The
-write waits for the user to be there.
+**#17 test:** test128 starts with rkbin's DDR **v2.12** since 2026-12-29
+(`t2-ddr.sh`; `restore` puts v1.10 back). T2 passed: 1 GB, 0 errors in 714 MB over
+the three memory clocks (as v1.10, same speed), 6 restarts, 3 sleep cycles, NES,
+N64, PS1, PSP; on 4.4 672 MB and a sleep cycle. To do: a cold start; the
+package for the reporter (`port/packaging/issue-17-ddr`, for a spare card).
 
 **Next (decision 115):** the test for #17 (a newer DDR blob: the R35S first, with
 the user there, then the reporter); then **2612 Supernova**, which starts with a
