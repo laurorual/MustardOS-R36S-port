@@ -21,9 +21,10 @@ buttons and sticks on 5.10 (#11, #13), the 5.10 kernel with memory compaction
 `MUOS/update` folders (#12). The reporters were told. Not confirmed on a
 clone: the LED part (`muos-led`).
 
-**Still open from v1.3.4.1:** the user sent pirry the request for the N64
-core's source; if it is published, add it to the source bundle, LICENSING and
-THIRD-PARTY.
+**Still open from v1.3.4.1:** pirry answered on 2026-12-29 that the N64
+core's source comes "soon", and asked to keep the "pirry" tag in its name (we
+do). When it is out: check that it matches v1.5.1, then add it to the source
+bundle, LICENSING and THIRD-PARTY.
 
 **Ready for the next version** (committed, not in an image yet; CHANGELOG "Next
 version"): `skip.ini`, saves and patches hidden from the game lists (#11); the
