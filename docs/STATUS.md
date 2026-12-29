@@ -46,8 +46,12 @@ do: about 70 %, charger in, shut down, 45 min, on; then read
 **#17 test:** test128 starts with rkbin's DDR **v2.12** since 2026-12-29
 (`t2-ddr.sh`; `restore` puts v1.10 back). T2 passed: 1 GB, 0 errors in 714 MB over
 the three memory clocks (as v1.10, same speed), 6 restarts, 3 sleep cycles, NES,
-N64, PS1, PSP; on 4.4 672 MB and a sleep cycle. To do: a cold start; the
-package for the reporter (`port/packaging/issue-17-ddr`, for a spare card).
+N64, PS1, PSP; on 4.4 672 MB and a sleep cycle. The user's cold
+start passed, and so did the reporter's package (`port/packaging/issue-17-ddr` ->
+`dist/more-memory-test.zip`, for a spare card): from v1.10 it wrote v2.12,
+restarted, 720 MB without errors. To be posted in #17 by the user. If it works
+there: the DDR goes into the images' start-up area, which neither `muos-update`
+nor the app's Update writes (only a new install).
 
 **Next (decision 115):** the test for #17 (a newer DDR blob: the R35S first, with
 the user there, then the reporter); then **2612 Supernova**, which starts with a

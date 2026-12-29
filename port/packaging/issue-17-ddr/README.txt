@@ -10,7 +10,7 @@ won't start from this card: just write the card again.
 3. On the console: Configuration, highlight General (don't open it), press X,
    choose I Understand and set User Init Scripts to Enabled.
 4. Restart. The console restarts once more by itself.
-5. In the menu, wait 2 minutes. Look at the memory in Information, Device Details.
+5. In the menu, wait 3 minutes without starting a game. Look at the memory in Information, Device Details.
 6. Send the file MUOS/log/issue17-ddr.log from the card.
 
 If the screen stays black for more than 2 minutes: turn it off, put your
