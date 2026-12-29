@@ -3,7 +3,9 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
-## Next version
+## v1.3.4.3
+
+Hotfix: the problems you reported since v1.3.4.2.
 
 - **Super Smash Bros. Melee (PortMaster) shows its picture** (issue #16): the
   volume and brightness bar kept it off the screen. Other ports built the same
@@ -19,6 +21,10 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
 - **Information shows the battery capacity you chose** in Configuration →
   Power → Battery Capacity (issue #15); it kept showing the model's standard
   value. After changing it, restart the console to see it there.
+- **Closing a port with Fn+Start lets it finish properly:** the game gets time
+  to save, and the port's own cleanup after the game runs too.
+- **Scrappy works over a phone's USB tethering** (issue #18): it said that there
+  was no network connection.
 
 ## v1.3.4.2
 

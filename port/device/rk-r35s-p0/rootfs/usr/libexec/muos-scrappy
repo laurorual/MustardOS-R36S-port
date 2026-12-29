@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # v1.2.1: Scrappy (saitamasahil/scrappy, MIT; an artwork scraper built on
 # LOVE and a bundled Skyscraper) as on muOS: its .muxapp unpacked into
-# MUOS/application/Scrappy on p3, unmodified. Not in the image: Applications
+# MUOS/application/Scrappy on p3, unmodified but for "tether" below. Not in the image: Applications
 # -> Scrappy is a stub muos-seed-share puts there once
 # (/usr/share/muos-r35s/scrappy-stub); it opens Task Toolkit -> Extras ->
 # Install Scrappy, which runs "install" below: the newest release (GitHub
@@ -16,6 +16,12 @@
 # libgomp.so.1 (the image's /usr/lib, build-libgomp.sh).
 #   muos-scrappy status    installed | missing
 #   muos-scrappy install   fetch, check, unpack; "progress N M" lines
+#   muos-scrappy tether    accept a phone's USB tethering as a connection
+#                          (issue #18): Scrappy's helpers/wifi.lua knows only
+#                          wlan0/eth0/wlan1/eth1/wlp1s0, not usb0. Run after
+#                          an install and before each start (muos-frontend;
+#                          its own updates bring the file back); nothing to
+#                          do once Scrappy lists usb0 itself.
 set -eu
 apps=/mnt/mmc/MUOS/application
 app=$apps/Scrappy
@@ -51,6 +57,12 @@ is_scrappy() {
     printf '%s\n' "$l" | grep -q ' Scrappy/mux_launch.sh$' &&
         printf '%s\n' "$l" | grep -q ' Scrappy/.scrappy/main.lua$' &&
         printf '%s\n' "$l" | grep -q ' Scrappy/.scrappy/bin/Skyscraper.aarch64$'
+}
+tether() {
+    w=$app/.scrappy/helpers/wifi.lua
+    [ -f "$w" ] && ! grep -q '"usb0"' "$w" && grep -q '^local INTERFACES = {"wlan0".*"}' "$w" || return 0
+    sed '/^local INTERFACES = {/s/"}/", "usb0", "usb1"}/' "$w" > "$w.part" && [ -s "$w.part" ] && mv "$w.part" "$w" &&
+        log "wifi.lua: usb0 and usb1 added"
 }
 case ${1:-status} in
 status)
@@ -97,9 +109,11 @@ install)
     else
         mkdir -p /opt/muos/update/installed && : > "/opt/muos/update/installed/${zip##*/}.done"
     fi
+    tether || :
     sync
     installed || { log "incomplete after unzip"; exit 8; }
     log "installed from ${zip##*/}"
     echo "progress 4 4" ;;
-*) sed -n '17,18p' "$0"; exit 2 ;;
+tether) tether ;;
+*) sed -n 's/^#   \(muos-scrappy .*\)/\1/p' "$0"; exit 2 ;;
 esac

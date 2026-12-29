@@ -49,16 +49,45 @@ lock=/run/muos/standalone-quit.pid
 if [ -s "$lock" ] && kill -0 "$(cat "$lock")" 2>/dev/null; then say "already running"; exit 0; fi
 echo $$ > "$lock"
 trap 'rm -f "$lock"' EXIT
-# M11: a port or application session (muos-session): SIGTERM to its whole
-# process group (the port, gptokeyb, its runtime), SIGKILL to what is left
-# after 3 s. The group, not its leader: the port's bash script dies at once
-# while a game can ignore SIGTERM (SDL Sopwith, M11 T2).
+# M11: a port or application session (muos-session). Its launch script goes
+# on after the game (swap off, settings copied back, PortMaster's
+# pm_finish), so it is not signalled with the game, which used to cut those
+# lines: SIGTERM to everything else in the process group (the game, gptokeyb,
+# its runtime) but the script's logger, SIGKILL after 3 s (a game can ignore
+# SIGTERM: SDL Sopwith, M11 T2); then the script has 5 s to end by itself
+# before the whole group is ended, as it is at once when the leader is no
+# shell (an application's launcher that became the program).
+members() { # PGID: the group's live processes but the leader and tee
+    cat /proc/[0-9]*/stat 2>/dev/null | awk -v g="$1" '{
+        c = $0; sub(/^[0-9]+ \(/, "", c); r = c; sub(/\) [A-Za-z] .*$/, "", c); sub(/.*\) /, "", r)
+        split(r, a, " "); if (a[3] == g && $1 != g && a[1] != "Z" && c != "tee") printf "%s ", $1 }'
+}
 s=$(cat /run/muos/session 2>/dev/null || :)
 if [ -n "$s" ] && kill -0 -"$s" 2>/dev/null; then
     t0=$(cut -d' ' -f1 /proc/uptime)
     dim
-    kill -TERM -"$s" 2>/dev/null
-    wait_gone -"$s" 30 || { say "session $s still running, SIGKILL"; kill -KILL -"$s" 2>/dev/null; wait_gone -"$s" 10; }
+    case $(readlink "/proc/$s/exe" 2>/dev/null) in
+    */bash | */sh | */dash | */busybox)
+        m=$(members "$s")
+        if [ -n "$m" ]; then
+            # shellcheck disable=SC2086
+            kill -TERM $m 2>/dev/null
+            n=0
+            while [ "$n" -lt 15 ]; do
+                l=
+                for p in $m; do gone "$p" || l="$l $p"; done
+                [ -n "$l" ] || break
+                sleep 0.2; n=$((n + 1))
+            done
+            # shellcheck disable=SC2086
+            [ -z "$l" ] || { say "session $s:$l still running, SIGKILL"; kill -KILL $l 2>/dev/null; }
+            wait_gone "$s" 50 || say "session $s: its script did not end by itself"
+        fi ;;
+    esac
+    if ! gone -"$s"; then
+        kill -TERM -"$s" 2>/dev/null
+        wait_gone -"$s" 30 || { say "session $s still running, SIGKILL"; kill -KILL -"$s" 2>/dev/null; wait_gone -"$s" 10; }
+    fi
     say "session $s quit $t0 -> $(cut -d' ' -f1 /proc/uptime)"
     restore
     exit 0

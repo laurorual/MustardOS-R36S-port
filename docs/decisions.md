@@ -436,6 +436,14 @@ overrides an earlier one where they conflict (noted inline).
 114. (2026-12-28, the user) The fixes for the user issues ship as a hotfix as
     soon as both reporters confirm them (v1.3.4.2), and the kernel's memory
     compaction is tested first so that it goes into the same version.
+115. (2026-12-29, the user) The order of work: first a hotfix with the fixes for
+    all the recent user issues but #17; then a test for #17 (a newer DDR blob);
+    then 2612 Supernova, once the reporter of #19 confirms the battery screen.
+    New issues opened while Supernova is being ported wait until it is released.
+116. (2026-12-29, the user) The Supernova port starts with a plan made in Plan
+    mode at high effort, because it is a large job: no porting work before the
+    user approved that plan. The agent enters Plan mode; the effort is set by
+    the user, so remind them first.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

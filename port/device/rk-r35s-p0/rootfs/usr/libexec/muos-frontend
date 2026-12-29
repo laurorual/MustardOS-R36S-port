@@ -218,6 +218,8 @@ launch_app() {
     audio_check
     foreground "${a##*/}"
     say "app ${a##*/}"
+    # issue #18: Scrappy over a phone's USB tethering
+    [ "${a##*/}" != Scrappy ] || /usr/libexec/muos-scrappy tether 2>&1 || :
     run_session /opt/muos/log/app.log "$a/mux_launch.sh" "$a"
     say "app ${a##*/} exit rc=$?"
     # v1.2.1: an app that crashed (PortMaster's language screen, clone
