@@ -33,6 +33,8 @@ MustardOS team.
   system runs behind it, so it uses a little more than a console that is
   off. After a shutdown with the charger in, the console is really off:
   no battery appears, only the red charge LED.
+- **Battery % after charging while off:** it can show 100 % a little before
+  the battery is really full (the chip counts somewhat too much).
 - Bluetooth of other Realtek adapters (untested): the
   RTL8723BU/DU, RTL8821AU, RTL8822BU and RTL8761A firmware is included;
   the common RTL8761B ("Bluetooth 5.0") dongles are not supported by

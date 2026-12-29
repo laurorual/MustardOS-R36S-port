@@ -41,7 +41,7 @@ base_p2_sectors=1048576 base_p3_start=1310720 p3_start=2359296 p3_sectors=209715
 m2_image=780935823cb8c86e4330c8c8157ebb4005fb5580e68e72c4b0c4e480bab42d2f
 m2_dtb=496bbe3591f8619f059ebc384277ecdd17fd41f956aef40de20afb46b92d5b49
 r35s_uboot_dtb=82e2a6156de99493a41dd32186936573283e6dacbc6e1858dbe9b53a49df42fb # base p1's U-Boot control DTB
-k510_image=6bb2dce1c8ced598965ce62a3326aab7e4c35070d059d7153e26158bc99bb12c # 5.10.252-DavOS2 fec2d9b + kernel-5.10 0001-0006 + CONFIG_COMPACTION
+k510_image=8447404329a2e3f3b68b92b0e4981151d725c53312b9f02457e2bae2365128ed # 5.10.252-DavOS2 fec2d9b + kernel-5.10 0001-0007 + CONFIG_COMPACTION
 private=(/var/lib/muos-network/dropbear_ed25519_host_key /var/lib/muos-network/network.conf
     /etc/muos-network-authorized_key)
 

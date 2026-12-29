@@ -4,7 +4,7 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
-## Hotfix v1.3.4.3 (prepared 2026-12-29, m21zc)
+## Hotfix v1.3.4.3 (prepared 2026-12-29, m21zc; m21zd with the gauge fix)
 
 Decision 115: every recent user issue but #17, then the test for #17.
 - **Battery screen when the charger starts the console** (#11, #19):
@@ -25,7 +25,12 @@ Decision 115: every recent user issue but #17, then the test for #17.
   Hoopervania and Power Bomberman ended in 1.7 and 2.6 s, the latter's zram
   removed by its own script; Scrappy 8 opens with the edited file; NES, N64, PS1
   and PSP games start and quit.
-- **Not tested:** Scrappy with a phone (round 40).
+- **Charge while switched off** (#19, decision 117; kernel-5.10 0007, kernel
+  0016): the gauge driver wrote the stored capacity back over the counter when
+  the gain was under 10 % of the FCC. R35S on 5.10: 10.9 min off on the charger,
+  2027 -> 2204 mAh, 79 -> 86 %. On 4.4 only the start and a restart.
+- **Not tested:** Scrappy with a phone (round 40); the gauge fix on the
+  reporter's R36S-V20.
 
 ## Hotfix v1.3.4.2 (2026-12-28, m21zb)
 

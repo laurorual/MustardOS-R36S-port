@@ -444,6 +444,9 @@ overrides an earlier one where they conflict (noted inline).
     mode at high effort, because it is a large job: no porting work before the
     user approved that plan. The agent enters Plan mode; the effort is set by
     the user, so remind them first.
+117. (2026-12-29, the user) v1.3.4.3 waited until the charge while switched off
+    (#19) was understood and the fix confirmed on the R35S; then the fix goes
+    into it and the images are built again.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

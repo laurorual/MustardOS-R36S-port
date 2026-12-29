@@ -18,6 +18,9 @@ Hotfix: the problems you reported since v1.3.4.2.
   show the battery instead of starting the whole system. The screen goes dark
   after a few seconds; press Start to go on to the menu, or unplug the charger
   to turn the console off.
+- **The battery percentage follows a charge while the console is off** (issue
+  #19): a charge of less than about 10 % was not counted, so the console came
+  back with the old number although the battery had charged.
 - **Information shows the battery capacity you chose** in Configuration →
   Power → Battery Capacity (issue #15); it kept showing the model's standard
   value. After changing it, restart the console to see it there.
