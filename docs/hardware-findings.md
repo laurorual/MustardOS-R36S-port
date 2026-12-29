@@ -59,13 +59,16 @@ The open problems behind each "partial" are in STATUS.
   - U-Boot takes the size from PMU os_reg2/3 (0xff010208, 0xff01020c), written by
     the DDR blob. The R35S: 0x000062B1, DDR3, 1024 MB. An R36S-V20 2025-12-05
     2604 (issue #17): 0x4000C2B0, LPDDR3 with the "3/4 of the rows" flag (bit
-    30) = 768 MB, MemTotal 703 MB. Its chip is marked XINYUWEI XY6C256M32…,
-    by its name 256M x 32 = 1 GB, and ArkOS 2.0 shows 975 MB there: our blob
-    (v1.10, 2018) most likely misreads it. The blob also sets the controller up,
-    so clearing the flag in U-Boot is not a fix. rkbin has v2.12
-    (`rk3326_ddr_333MHz_v2.12.bin`, 2025-09-11). Its change notes (RK3326_EN.md):
-    v2.10 fixes LPDDR3 boards that sometimes don't start, v2.11 DDR4 boards that
-    sometimes lose 1/4 or 1/2 of their memory; nothing names LPDDR3's 3/4.
+    30) = 768 MB, MemTotal 703 MB. **Most likely the real size
+    (2026-12-29):** the DDR blob probes the rows, and rkbin's v2.12 (2025) finds
+    the same on that board as our v1.10 (2018): 0x4000C280, 480 MB tested without
+    errors. The chip is marked XINYUWEI XY6C256M32 (1 GB by its name) and
+    ArkOS 2.0 (K36) shows 975 MB there, but that number is known from other clones
+    with less: an XF40H shows 975 MB on its stock firmware and 730 MB on AURKNIX
+    (arkos4clone #459; also #453, #33: "fake 1 GB"). arkos4clone ships the same v2.12.
+    v2.12 works on the R35S too (T2 on both kernels); its change notes: v2.10
+    fixes LPDDR3 boards that sometimes don't start, v2.11 DDR4 boards that
+    sometimes lose memory. Worth a try only for a board that doesn't start.
 
 - **Other R36S models (M10, dArkOSen `boot/dtb` at 28f5427,
   `dtb-survey.sh`):** 53 model folders (`boot.ini` names the DTB; 2602

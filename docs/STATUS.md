@@ -43,20 +43,14 @@ not follow (hardware-findings "Charging while switched off"). R35S test still to
 do: about 70 %, charger in, shut down, 45 min, on; then read
 `MUOS/log/battery-history.log`.
 
-**#17 test:** test128 starts with rkbin's DDR **v2.12** since 2026-12-29
-(`t2-ddr.sh`; `restore` puts v1.10 back). T2 passed: 1 GB, 0 errors in 714 MB over
-the three memory clocks (as v1.10, same speed), 6 restarts, 3 sleep cycles, NES,
-N64, PS1, PSP; on 4.4 672 MB and a sleep cycle. The user's cold
-start passed, and so did the reporter's package (`port/packaging/issue-17-ddr` ->
-`dist/more-memory-test.zip`, for a spare card): from v1.10 it wrote v2.12,
-restarted, 720 MB without errors. Posted in #17 on 2026-12-29. If it works
-there: the DDR goes into the images' start-up area, which neither `muos-update`
-nor the app's Update writes (only a new install).
+**#17 closed as not ours (2026-12-29):** with DDR v2.12 the reporter's board still
+finds 768 MB: most likely what it has (hardware-findings "Memory"). No bootloader
+change for users. test128 still starts with v2.12 (`t2-ddr.sh restore` puts the
+shipped v1.10 back, with the user there; to do after the battery test).
 
-**Next (decision 115):** the test for #17 (a newer DDR blob: the R35S first, with
-the user there, then the reporter); then **2612 Supernova**, which starts with a
-plan in Plan mode at high effort (decision 116: enter Plan mode and remind the
-user to set the effort). Issues opened during Supernova wait for its release.
+**Next (decision 115):** **2612 Supernova**, which starts with a plan in Plan mode
+at high effort (decision 116: enter Plan mode and remind the user to set the
+effort). Issues opened during Supernova wait for its release.
 Later: the PortMaster submission of Power Bomberman (the user, with help) and P3,
 "What to port next".
 

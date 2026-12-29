@@ -26,9 +26,9 @@ MustardOS team.
   plugged in. If headphones were plugged in then, the speaker stays
   silent: unplug them and run Applications → Task Toolkit → Diagnostics
   → Recheck Headphone Jack.
-- **Less memory than the board has:** an R36S-V20 2025-12-05 with 1 GB
-  shows about 700 MB (issue #17): the start-up program misreads its
-  memory chip. Being worked on.
+- **Less than 1 GB of memory on some clones:** boards sold as 1 GB can
+  have 768 MB, and MustardOS then shows about 700 MB (issue #17). The
+  firmware some of them come with shows about 975 MB all the same.
 - **Battery screen when the charger starts the console** (v1.3.4.3): the
   system runs behind it, so it uses a little more than a console that is
   off. After a shutdown with the charger in, the console is really off:
