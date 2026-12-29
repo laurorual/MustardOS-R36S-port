@@ -11,8 +11,8 @@ in `archive/`); hardware facts:
 ## Current phase
 
 Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
-**v1.3.4.1 is the latest release** (2026-12-27), **m21za the recovery image**
-(round 36 passed).
+**v1.3.4.1 is the latest release** (2026-12-27), **m21zb the recovery image**
+(round 39 passed).
 
 **v1.3.4.1 published 2026-12-27** (m21za's rootfs, decision 111; its 8 files
 compared with GitHub's digests): N64 on Mupen64Plus-pirry in Pickles
@@ -25,8 +25,8 @@ buttons and sticks on 5.10 (issues #11 and #13, confirmed by both reporters),
 the 5.10 kernel with `CONFIG_COMPACTION` (release `-DavOS2`; hardware-findings
 "Memory compaction"), the Wi-Fi signal in Information (#15: `/usr/bin/iw`), the
 `ARCHIVE` and `MUOS/update` folders (#12), `dmesg -S` in the network worker and
-watchdog. Notes and publish script in `build/release`; the user publishes after
-round 39. Not confirmed on a clone: the LED part (`muos-led`).
+watchdog. Notes and publish script in `build/release`; round 39
+passed: the user publishes. Not confirmed on a clone: the LED part (`muos-led`).
 
 **The installer app v0.1.2** (2026-12-27): v0.1.1's log
 (`MustardOS-R36S-Installer-log.txt` in Downloads; round 38 passed) now keeps the
@@ -99,8 +99,8 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21zb.img.zst` (raw `6b40433d…`, p2 `8184119f…`; `build/m3a/test128-m21zb.p2.img`) | m21za + the v1.3.4.2 hotfix (Current phase) | on test128 since 2026-12-28 (trial-root T2, then `muos-update`); **recovery after round 39** |
-| `dist/firmware/test128-m21za.img.zst` (raw `4c15338e…`, p2 `c3c83325…`; `build/m3a/test128-m21za.p2.img`) | m21z + the N64 core's border crop off, the left stick as the D-pad | on test128 since 2026-12-27 (trial-root T2, then write-p2); round 36 passed: **recovery since 2026-12-27** |
+| `dist/firmware/test128-m21zb.img.zst` (raw `6b40433d…`, p2 `8184119f…`; `build/m3a/test128-m21zb.p2.img`) | m21za + the v1.3.4.2 hotfix (Current phase) | on test128 since 2026-12-28 (trial-root T2, then `muos-update`); round 39 passed: **recovery since 2026-12-28** |
+| `dist/firmware/test128-m21za.img.zst` (raw `4c15338e…`, p2 `c3c83325…`; `build/m3a/test128-m21za.p2.img`) | m21z + the N64 core's border crop off, the left stick as the D-pad | on test128 since 2026-12-27 (trial-root T2, then write-p2); round 36 passed; recovery until m21zb |
 | `dist/firmware/test128-m21z.img.zst` (raw `b08d605b…`, p2 `ac516b5e…`; `build/m3a/test128-m21z.p2.img`) | m21y + Vulkan cores in Pickles and Mupen64Plus-pirry as the N64 default | on test128 since 2026-12-26 (trial-root T2, then write-p2, 4.4 as a trial boot); round 35 passed; recovery until m21za |
 | `dist/firmware/test128-m21y.img.zst` (raw `5871ae0e…`, p2 `abb7d23e…`; `build/m3a/test128-m21y.p2.img`) | m21x + `ROMS/3DS` listed as Nintendo 3DS | on test128 since 2026-12-26 (trial-root T2, then write-p2, 3DS checked after a normal start); recovery until m21z |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
@@ -175,8 +175,9 @@ user posted the request for the source), 109 (pirry's N64 core in Pickles), 107 
 Round 39 (v1.3.4.2, before publishing): 6/6 OK, 2026-12-28; the logs of both
 cards read, no errors. original32 updated from v1.3.4.1 with the two files in
 `MUOS/update` (12 minutes, exFAT), new kernel promoted, one NES game checked.
-Item 4 (a heavy game for 20 minutes) ran for about 3 minutes only: the long
-Power Bomberman run on test128 is still to do, by the agent.
+Item 4 (the long game) by the agent on test128: Power Bomberman, 31 min of
+battles with a plain `dmesg` every 30 s (64 times): mean 29.6 fps, no OOM kill,
+memory in use level (707 -> 720 MB), at most 87 C.
 
 Round 38 (the installer app v0.1.1 and its log, PC and phone): 3/3 OK,
 2026-12-27.

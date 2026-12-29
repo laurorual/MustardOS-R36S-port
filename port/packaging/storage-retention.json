@@ -30,7 +30,7 @@
       ]
     },
     "test128-m21za": {
-      "reason": "m21z + the N64 core's border crop off and the left stick as the D-pad (muxretro patch 0009); the rootfs for v1.3.4.1; RECOVERY since 2026-12-27 (round 36 passed)",
+      "reason": "m21z + the N64 core's border crop off and the left stick as the D-pad (muxretro patch 0009); the rootfs for v1.3.4.1; Recovery 2026-12-27 to 28 (round 36 passed)",
       "files": [
         "dist/firmware/test128-m21za.img.zst",
         "dist/firmware/test128-m21za.img.zst.sha256",
@@ -39,7 +39,7 @@
       ]
     },
     "test128-m21zb": {
-      "reason": "m21za + the v1.3.4.2 hotfix: kernel 5.10 with CONFIG_COMPACTION (-DavOS2), clones' volume keys and sticks (#11, #13), Wi-Fi signal (#15), ARCHIVE folder (#12), dmesg -S",
+      "reason": "m21za + the v1.3.4.2 hotfix: kernel 5.10 with CONFIG_COMPACTION (-DavOS2), clones' volume keys and sticks (#11, #13), Wi-Fi signal (#15), ARCHIVE folder (#12), dmesg -S; the rootfs for v1.3.4.2; RECOVERY since 2026-12-28 (round 39 passed)",
       "files": [
         "dist/firmware/test128-m21zb.img.zst",
         "dist/firmware/test128-m21zb.img.zst.sha256",
