@@ -4,6 +4,26 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
+## Hotfix v1.3.4.2 (2026-12-28, m21zb)
+
+Decision 114: the kernel fix first, then one hotfix with every problem
+reported since v1.3.4.1. Published 2026-12-28.
+- **Clones on 5.10** (#11, #13): a muinput profile of their own (volume keys
+  from "muos-adc-keys") and the stick multiplexer's pin on the two "Variant 2
+  Panel 1" models. Confirmed by both reporters with test packages; the R35S
+  runs only `t2-clone-input.sh` (an imitation of the clone's inputs).
+- **Kernel with `CONFIG_COMPACTION`** (hardware-findings "Memory compaction"):
+  `t2-fragmem` 3 of 3 alive, 0 of 3 on the old kernel; same speed, 4 of 4
+  sleep cycles, 4.4 and back.
+- **Wi-Fi signal** (#15, `/usr/bin/iw`), **`ARCHIVE` and `MUOS/update`** (#12).
+- **T2 on m21zb:** trial root, then the real update path (`muos-update` from
+  v1.3.4.1, about 6 minutes, new kernel promoted); PSP, PS1, N64, NES and
+  Dreamcast games, the menu screens.
+- **Round 39 (the user): passed** on test128 and original32 (the public
+  v1.3.4.2, updated from v1.3.4.1); no errors in the logs. The long game by the
+  agent: Power Bomberman, 31 min of battles, mean 29.6 fps, no OOM kill.
+- **Not tested:** the LED part on a clone.
+
 ## Mupen64Plus-pirry in Pickles, the N64 default (2026-12-26, m21z)
 
 Decision 109; numbers: emulator-survey "Mupen64Plus-pirry against Rice".

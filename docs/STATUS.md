@@ -11,30 +11,29 @@ in `archive/`); hardware facts:
 ## Current phase
 
 Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
-**v1.3.4.1 is the latest release** (2026-12-27), **m21zb the recovery image**
+**v1.3.4.2 is the latest release** (2026-12-28), **m21zb the recovery image**
 (round 39 passed).
 
-**v1.3.4.1 published 2026-12-27** (m21za's rootfs, decision 111; its 8 files
-compared with GitHub's digests): N64 on Mupen64Plus-pirry in Pickles
-(decision 109), the left stick as the D-pad. The user sent pirry the request
-for the source; if it is published, add it to the source bundle, LICENSING
-and THIRD-PARTY.
+**v1.3.4.2 published 2026-12-28** (m21zb's rootfs, decision 114; its 8 files
+compared with GitHub's digests; details in milestones): the clones' volume
+buttons and sticks on 5.10 (#11, #13), the 5.10 kernel with memory compaction
+(`-DavOS2`), the Wi-Fi signal in Information (#15), the `ARCHIVE` and
+`MUOS/update` folders (#12). The reporters were told. Not confirmed on a
+clone: the LED part (`muos-led`).
 
-**Now: hotfix v1.3.4.2** (m21zb's rootfs; decision 114): the clones' volume
-buttons and sticks on 5.10 (issues #11 and #13, confirmed by both reporters),
-the 5.10 kernel with `CONFIG_COMPACTION` (release `-DavOS2`; hardware-findings
-"Memory compaction"), the Wi-Fi signal in Information (#15: `/usr/bin/iw`), the
-`ARCHIVE` and `MUOS/update` folders (#12), `dmesg -S` in the network worker and
-watchdog. Notes and publish script in `build/release`; round 39
-passed: the user publishes. Not confirmed on a clone: the LED part (`muos-led`).
+**Still open from v1.3.4.1:** the user sent pirry the request for the N64
+core's source; if it is published, add it to the source bundle, LICENSING and
+THIRD-PARTY.
+
+**Next:** the PortMaster submission of Power Bomberman (the user, with help);
+then P3, "What to port next" (Decisions for the user).
 
 **The installer app v0.1.2** (2026-12-27): v0.1.1's log
 (`MustardOS-R36S-Installer-log.txt` in Downloads; round 38 passed) now keeps the
 last five operations (decision 113). Committed (`a03da5f`); tested on Linux (unit
 tests, the app's own update over a log of six); the Android change (the file
-opened to read and write) only compiled, Windows not built yet. The user runs
-`build/release/publish-installer-v0.1.2.sh`: it pushes, waits for GitHub's build
-and publishes. v0.1.1 stays an unpublished draft on GitHub.
+opened to read and write) only compiled. Published 2026-12-27 (GitHub's
+latest).
 
 **In parallel: the installer app** (decisions 105 and 108, roadmap; repository
 `/var/home/lauro/dev/MustardOS-R36S-installer`, GitHub
@@ -104,11 +103,11 @@ card, bootloader included (procedures.md).
 | `dist/firmware/test128-m21z.img.zst` (raw `b08d605b…`, p2 `ac516b5e…`; `build/m3a/test128-m21z.p2.img`) | m21y + Vulkan cores in Pickles and Mupen64Plus-pirry as the N64 default | on test128 since 2026-12-26 (trial-root T2, then write-p2, 4.4 as a trial boot); round 35 passed; recovery until m21za |
 | `dist/firmware/test128-m21y.img.zst` (raw `5871ae0e…`, p2 `abb7d23e…`; `build/m3a/test128-m21y.p2.img`) | m21x + `ROMS/3DS` listed as Nintendo 3DS | on test128 since 2026-12-26 (trial-root T2, then write-p2, 3DS checked after a normal start); recovery until m21z |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
-| v1.0.0-rc2 … v1.3.4.1 public | on GitHub (v1.3.4.1 = latest, 2026-12-27); local files and source zips deleted | T3 ok |
+| v1.0.0-rc2 … v1.3.4.2 public | on GitHub (v1.3.4.2 = latest, 2026-12-28); local files and source zips deleted | T3 ok |
 
 `port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21y, m21z,
 m21za, m21zb; m21y goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
-v1.3.4.1 as templates; Portuguese notes in `docs/releases/`.
+v1.3.4.2 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
 

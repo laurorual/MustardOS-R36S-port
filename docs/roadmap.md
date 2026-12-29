@@ -8,7 +8,7 @@ decisions in [decisions.md](decisions.md), the plan up to v1.1.2 in
 
 ## Where we are
 
-**v1.3.4.1 published 2026-12-27** (GitHub's latest). It matches **MustardOS
+**v1.3.4.2 published 2026-12-28** (GitHub's latest). It matches **MustardOS
 2606.0 Andromeda**, the current stable release (what remains:
 [upstream-gap.md](upstream-gap.md)), on the 5.10 kernel with Vulkan (4.4
 one menu option away), with jokubasver's Flycast and PPSSPP, DavStation and
@@ -213,3 +213,4 @@ it doesn't reopen the GPU driver question by itself.
 | P3 | v1.3.3 | DavCast and DavStation 1.0.0 as defaults |
 | P3 | v1.3.4 | jokubasver's PPSSPP and Flycast as defaults, 3DS games from `ROMS/3DS`, menu 6 s sooner |
 | P3 | v1.3.4.1 | Mupen64Plus-pirry as the N64 default, the left stick as the D-pad |
+| – | v1.3.4.2 | hotfix: clone volume keys and sticks on 5.10, memory compaction, Wi-Fi signal, card folders |
