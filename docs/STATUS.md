@@ -34,8 +34,17 @@ switched off on the charger: open, his `battery-history.log` asked for); SDL3 po
 the volume bar (#16, confirmed); save files hidden from the lists (#11); Design
 Capacity follows the setting (#15); Fn+Start lets a port's script end by itself;
 `muos-scrappy tether` adds `usb0` to Scrappy's list (#18, seen only as an edited
-file: a phone is for T3). Waits for round 40, then the user publishes with
-`build/release/publish-v1.3.4.3.sh`.
+file: a phone is for T3). Waits for round 40 and the hold below, then the user
+publishes with `build/release/publish-v1.3.4.3.sh`.
+
+**On hold by the user (2026-12-29):** v1.3.4.3 isn't published until #19's charging
+while switched off is understood. R35S test: about 70 %, charger in, shut down,
+45 min, on; then `MUOS/log/battery-history.log`.
+
+**#17 test, ready to write:** `t2-ddr.sh` (rkbin's DDR v2.12 next to our
+miniloader v1.12; the packing with v1.10 gives the shipped file byte for byte).
+Baseline on v1.10: 714 MB, 0 errors, 0.67 GB/s, all three memory clocks. The
+write waits for the user to be there.
 
 **Next (decision 115):** the test for #17 (a newer DDR blob: the R35S first, with
 the user there, then the reporter); then **2612 Supernova**, which starts with a
