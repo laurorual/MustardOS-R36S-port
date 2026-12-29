@@ -62,7 +62,10 @@ The open problems behind each "partial" are in STATUS.
     30) = 768 MB, MemTotal 703 MB. Its chip is marked XINYUWEI XY6C256M32…,
     by its name 256M x 32 = 1 GB, and ArkOS 2.0 shows 975 MB there: our blob
     (v1.10, 2018) most likely misreads it. The blob also sets the controller up,
-    so clearing the flag in U-Boot is not a fix. rkbin has v2.12.
+    so clearing the flag in U-Boot is not a fix. rkbin has v2.12
+    (`rk3326_ddr_333MHz_v2.12.bin`, 2025-09-11). Its change notes (RK3326_EN.md):
+    v2.10 fixes LPDDR3 boards that sometimes don't start, v2.11 DDR4 boards that
+    sometimes lose 1/4 or 1/2 of their memory; nothing names LPDDR3's 3/4.
 
 - **Other R36S models (M10, dArkOSen `boot/dtb` at 28f5427,
   `dtb-survey.sh`):** 53 model folders (`boot.ini` names the DTB; 2602

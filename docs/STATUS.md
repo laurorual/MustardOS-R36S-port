@@ -78,8 +78,8 @@ A phone mounts p1 when the card goes in and leaves empty `Android/` and
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
   "R36S-V12 2023-08-18 Panel 0"; test128 is in
-  the console and runs **m21zb** since 2026-12-28 (installed with
-  `muos-update` from m21za and its old kernel, as users do; m21za's p2 is in
+  the console and runs **m21zc** since 2026-12-29 (installed with
+  `muos-update` from m21zb, as users do; m21zb's p2 is in
   `MUOS/trial/p2-previous.img`; the card was reflashed 2026-12-20, p3 restored from
   `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-6bb2dce1c8ce`,
   DTB `panel0-5346aacd6365`; previous = 4.4 `Image-c00fe5926868`.
@@ -113,15 +113,15 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m21zb.img.zst` (raw `6b40433d…`, p2 `8184119f…`; `build/m3a/test128-m21zb.p2.img`) | m21za + the v1.3.4.2 hotfix (Current phase) | on test128 since 2026-12-28 (trial-root T2, then `muos-update`); round 39 passed: **recovery since 2026-12-28** |
+| `dist/firmware/test128-m21zc.img.zst` (raw `9565a825…`, p2 `eeda401d…`; `build/m3a/test128-m21zc.p2.img`) | m21zb + the v1.3.4.3 hotfix (Current phase) | on test128 since 2026-12-29 (trial-root T2, then `muos-update`); round 40 open |
+| `dist/firmware/test128-m21zb.img.zst` (raw `6b40433d…`, p2 `8184119f…`; `build/m3a/test128-m21zb.p2.img`) | m21za + the v1.3.4.2 hotfix (Current phase) | on test128 2026-12-28 to 29; round 39 passed: **recovery since 2026-12-28** |
 | `dist/firmware/test128-m21za.img.zst` (raw `4c15338e…`, p2 `c3c83325…`; `build/m3a/test128-m21za.p2.img`) | m21z + the N64 core's border crop off, the left stick as the D-pad | on test128 since 2026-12-27 (trial-root T2, then write-p2); round 36 passed; recovery until m21zb |
 | `dist/firmware/test128-m21z.img.zst` (raw `b08d605b…`, p2 `ac516b5e…`; `build/m3a/test128-m21z.p2.img`) | m21y + Vulkan cores in Pickles and Mupen64Plus-pirry as the N64 default | on test128 since 2026-12-26 (trial-root T2, then write-p2, 4.4 as a trial boot); round 35 passed; recovery until m21za |
-| `dist/firmware/test128-m21y.img.zst` (raw `5871ae0e…`, p2 `abb7d23e…`; `build/m3a/test128-m21y.p2.img`) | m21x + `ROMS/3DS` listed as Nintendo 3DS | on test128 since 2026-12-26 (trial-root T2, then write-p2, 3DS checked after a normal start); recovery until m21z |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.4.2 public | on GitHub (v1.3.4.2 = latest, 2026-12-28); local files and source zips deleted | T3 ok |
 
-`port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21y, m21z,
-m21za, m21zb; m21y goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
+`port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21z, m21za,
+m21zb, m21zc; m21z goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
 v1.3.4.2 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
