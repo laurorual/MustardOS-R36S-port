@@ -23,17 +23,33 @@ bundle, LICENSING and THIRD-PARTY.
 its 8 files compared with GitHub's digests; details in milestones): every recent user
 issue but #17. The reporters were told; #15 and #18 closed. **#19 stays open:** cbox93 is asked
 to repeat a charge with the console off (fixed on the R35S with 5.10: 79 -> 86 % after
-10.9 min; on 4.4 only started; not seen on their R36S-V20). Supernova waits for that answer
-(decision 115). Not confirmed on a clone: the LED part of v1.3.4.2 (`muos-led`). Kernels of
+10.9 min; on 4.4 only started; not seen on their R36S-V20). The port
+of Supernova doesn't wait for it (decision 118). Not confirmed on a clone: the LED part of v1.3.4.2 (`muos-led`). Kernels of
 m21zc and older: `build/m23-gauge`.
 
 **#17 closed as not ours (2026-12-29):** with DDR v2.12 the reporter's board still
 finds 768 MB: most likely what it has (hardware-findings "Memory"). No bootloader
 change for users. test128 is back on the shipped v1.10 (2026-12-29).
 
-**Next (decision 115):** **2612 Supernova**, which starts with a plan in Plan mode
-at high effort (decision 116: enter Plan mode and remind the user to set the
-effort). Issues opened during Supernova wait for its release.
+**Now: M25, 2612 Supernova -> v2.0.0** (decisions 115 to 121; plan approved
+2026-12-29). Pins: frontend `95a0250522`, internal `d6fe7afd8c`, in
+`build/m25/upstream` (refs stays at 2606); moved once, to the newest official 2612
+patch, before the final image. Steps, each with its commits:
+1. **Proof of concept** (go / no-go): baseline on m21zd; frontend, Pickles, Wasabi,
+   reader and muinput built with SDL2 and SDL3; menu and games on test128.
+2. Input profile (R35S, 13 clones, Fn stand-in), board and device config.
+3. Screen patches: reapply, redo on `mux/`, replace by capabilities, or drop.
+4. Pickles: Vulkan (upstream's or ours), level bar, speed patches, pirry; cores
+   keep their versions (save states).
+5. Scripts: launch loop, new binary paths, performance levels, share lists.
+6. New features (menu styles, Chutney, hooks, savers, dashboard, language pack).
+7. Update: settings backed up, options/levels/init scripts/themes migrated.
+8. Newest patch, licences, docs, images, T3.
+
+Tests: T2 by trial root; no system slower than v1.3.4.3, nor the menu; the button
+tests of all models weigh more (no beta). Expected T3: menu styles, a game per
+system, volume bar, reader, sleep, headphones, an update with a full card.
+Issues opened during M25 wait for its release.
 Later: the PortMaster submission of Power Bomberman (the user, with help) and P3,
 "What to port next".
 

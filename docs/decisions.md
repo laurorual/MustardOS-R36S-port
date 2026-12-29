@@ -447,6 +447,14 @@ overrides an earlier one where they conflict (noted inline).
 117. (2026-12-29, the user) v1.3.4.3 waited until the charge while switched off
     (#19) was understood and the fix confirmed on the R35S; then the fix goes
     into it and the images are built again.
+118. (2026-12-29, the user) The plan of the Supernova port (M25) is approved,
+    without waiting for the #19 reporter. It ships straight as a stable
+    release, no public beta.
+119. (2026-12-29, the user) Core Management goes, as upstream removed it; cores
+    already downloaded keep working.
+120. (2026-12-29, the user) Syncthing, which upstream removed, stays as an extra
+    (Task Toolkit -> Extras), with the existing users' settings kept.
+121. (2026-12-29, the user) The Supernova port is v2.0.0.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

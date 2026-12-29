@@ -22,7 +22,7 @@ and adapters: [supported-devices.md](supported-devices.md).
 | 3 | Faster boot (Other tracks) | userspace: menu 6 s sooner in m21w; loader and kernel to do |
 | – | M21 leftovers (P2) | STATUS "Current phase"; fitted in along the way |
 | – | Test for issue #17: a newer DDR blob (decision 115) | done 2026-12-29: the board has 768 MB, no change |
-| next | 2612 Supernova | **released** (images of 2026-12-26/27, first patch 2026-12-28): interrupts the plan; starts with a plan in Plan mode (decision 116) |
+| next | 2612 Supernova | **released** (images of 2026-12-26/27, first patch 2026-12-28): interrupts the plan; **M25, in progress** (plan approved 2026-12-29, decisions 118-121): v2.0.0 |
 
 ## Rules of the plan (decision 54)
 
