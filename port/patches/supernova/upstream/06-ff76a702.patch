@@ -1,0 +1,74 @@
+Upstream: MustardOS/frontend ff76a702 (main, after the pin)
+Date: Tue, 29 Dec 2026 01:45:29 +1000
+Subject: [PATCH] Added the builtin application names to the translation list
+
+---
+ common/display/language.c      |  6 ++++++
+ common/display/language.h      | 10 ++++++++++
+ common/generated/language.json |  8 +++++++-
+ 3 files changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/common/display/language.c b/common/display/language.c
+index 5533b1a7..720285e1 100755
+--- a/common/display/language.c
++++ b/common/display/language.c
+@@ -424,6 +424,12 @@ static const lang_field lang_fields[] = {
+     {"muxapp", LANG_OFF(muxapp.load_app), lang_specific, "Loading application"},
+     {"muxapp", LANG_OFF(muxapp.no_app), lang_specific, "No Applications Found"},
+     {"muxapp", LANG_OFF(muxapp.none_hint), lang_specific, "Applications install from archives through the Archive Manager."},
++    {"muxapp", LANG_OFF(muxapp.name.archive), lang_specific, "Archive Manager"},
++    {"muxapp", LANG_OFF(muxapp.name.terminal), lang_specific, "Mustard Terminal"},
++    {"muxapp", LANG_OFF(muxapp.name.task), lang_specific, "Task Toolkit"},
++    {"muxapp", LANG_OFF(muxapp.grid.archive), lang_specific, "Archive"},
++    {"muxapp", LANG_OFF(muxapp.grid.terminal), lang_specific, "Terminal"},
++    {"muxapp", LANG_OFF(muxapp.grid.task), lang_specific, "Toolkit"},
+     {"muxapp", LANG_OFF(muxapp.help.archive), lang_specific, "Install applications, updates, themes and other packages you have copied onto your device."},
+     {"muxapp", LANG_OFF(muxapp.help.terminal), lang_specific, "Open a command-line terminal with a controller-friendly on-screen keyboard."},
+     {"muxapp", LANG_OFF(muxapp.help.task), lang_specific, "Run the bundled maintenance scripts, covering diagnostics, clearing caches and mounting storage."},
+diff --git a/common/display/language.h b/common/display/language.h
+index 3b2a3192..6f1d5a90 100755
+--- a/common/display/language.h
++++ b/common/display/language.h
+@@ -294,6 +294,16 @@ struct mux_lang {
+         char no_app[MAX_BUFFER_SIZE];
+         char none_hint[MAX_BUFFER_SIZE];
+         char overview[MAX_BUFFER_SIZE];
++        struct {
++            char archive[MAX_BUFFER_SIZE];
++            char terminal[MAX_BUFFER_SIZE];
++            char task[MAX_BUFFER_SIZE];
++        } name;
++        struct {
++            char archive[MAX_BUFFER_SIZE];
++            char terminal[MAX_BUFFER_SIZE];
++            char task[MAX_BUFFER_SIZE];
++        } grid;
+         struct {
+             char archive[MAX_BUFFER_SIZE];
+             char terminal[MAX_BUFFER_SIZE];
+diff --git a/common/generated/language.json b/common/generated/language.json
+index e311c485..e7d0af49 100755
+--- a/common/generated/language.json
++++ b/common/generated/language.json
+@@ -1213,14 +1213,20 @@
+   },
+   "muxapp": {
+     "Applications install from archives through the Archive Manager.": "Applications install from archives through the Archive Manager.",
++    "Archive": "Archive",
++    "Archive Manager": "Archive Manager",
+     "Everything on your device that is not typically a game. Tools, utilities, ports and the odd bit of fun.\n\nPress A to launch one, and MENU to read what the highlighted application does.": "Everything on your device that is not typically a game. Tools, utilities, ports and the odd bit of fun.\n\nPress A to launch one, and MENU to read what the highlighted application does.",
+     "Install applications, updates, themes and other packages you have copied onto your device.": "Install applications, updates, themes and other packages you have copied onto your device.",
+     "Loading application": "Loading application",
++    "Mustard Terminal": "Mustard Terminal",
+     "No Applications Found": "No Applications Found",
+     "Open a command-line terminal with a controller-friendly on-screen keyboard.": "Open a command-line terminal with a controller-friendly on-screen keyboard.",
+     "Run the bundled maintenance scripts, covering diagnostics, clearing caches and mounting storage.": "Run the bundled maintenance scripts, covering diagnostics, clearing caches and mounting storage.",
++    "Task Toolkit": "Task Toolkit",
++    "Terminal": "Terminal",
+     "Third Party Application": "Third Party Application",
+-    "This application did not come with MustardOS, so we cannot vouch for how it behaves or help when it misbehaves.\n\nPlease take any problems with it to its creator.\n\nThis is only mentioned once!": "This application did not come with MustardOS, so we cannot vouch for how it behaves or help when it misbehaves.\n\nPlease take any problems with it to its creator.\n\nThis is only mentioned once!"
++    "This application did not come with MustardOS, so we cannot vouch for how it behaves or help when it misbehaves.\n\nPlease take any problems with it to its creator.\n\nThis is only mentioned once!": "This application did not come with MustardOS, so we cannot vouch for how it behaves or help when it misbehaves.\n\nPlease take any problems with it to its creator.\n\nThis is only mentioned once!",
++    "Toolkit": "Toolkit"
+   },
+   "muxappcon": {
+     "Application Option": "Application Option",

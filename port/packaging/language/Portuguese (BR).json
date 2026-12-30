@@ -46,7 +46,12 @@
     "Install applications, updates, themes and other packages you have copied onto your device.": "Instale aplicativos, atualizações, temas e outros pacotes que você copiou para o aparelho.",
     "Open a command-line terminal with a controller-friendly on-screen keyboard.": "Abra um terminal de linha de comando com um teclado na tela feito para os botões.",
     "Run the bundled maintenance scripts, covering diagnostics, clearing caches and mounting storage.": "Execute os scripts de manutenção: diagnósticos, limpeza de caches e montagem de armazenamento.",
-    "This application did not come with MustardOS, so we cannot vouch for how it behaves or help when it misbehaves.\n\nPlease take any problems with it to its creator.\n\nThis is only mentioned once!": "Este aplicativo não veio com o MustardOS, então não podemos garantir como ele se comporta nem ajudar quando ele falha.\n\nLeve qualquer problema a quem o criou.\n\nEste aviso só aparece uma vez!"
+    "This application did not come with MustardOS, so we cannot vouch for how it behaves or help when it misbehaves.\n\nPlease take any problems with it to its creator.\n\nThis is only mentioned once!": "Este aplicativo não veio com o MustardOS, então não podemos garantir como ele se comporta nem ajudar quando ele falha.\n\nLeve qualquer problema a quem o criou.\n\nEste aviso só aparece uma vez!",
+    "Archive Manager": "Gerenciador de arquivos",
+    "Mustard Terminal": "Mustard Terminal",
+    "Task Toolkit": "Kit de ferramentas",
+    "Archive": "Arquivos",
+    "Toolkit": "Ferramentas"
   },
   "muxconnect": {
     "Turns the Wi-Fi radio on or off.\n\nOff saves battery and keeps the adapter idle until turned back on. Unavailable while no Wi-Fi adapter is plugged in.": "Liga ou desliga o rádio Wi-Fi.\n\nDesligado economiza bateria e deixa o adaptador inativo até ser ligado de novo. Indisponível enquanto nenhum adaptador Wi-Fi estiver conectado.",

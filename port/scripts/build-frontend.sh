@@ -26,7 +26,7 @@ cmd=${1:-build}; sdl=${2:-2}; [ "$cmd" != mkpatch ] || sdl=2
 src=$area/src-sdl$sdl stamp=$area/src-sdl$sdl.patches
 mkdir -p "$area/ext" "$area/ccache" "$repo/build/logs"
 
-want() { echo "$(cat /dev/null "$patches"/*.patch | sha256sum | cut -d' ' -f1)-$pin"; }
+want() { echo "$(cat /dev/null "$patches"/upstream/*.patch "$patches"/*.patch | sha256sum | cut -d' ' -f1)-$pin"; }
 prepare() {
     local want p
     want=$(want)
@@ -37,7 +37,13 @@ prepare() {
     rm -rf "$src" "$stamp"
     mkdir -p "$src"
     git -C "$up" archive HEAD | tar -x -C "$src"
-    git -C "$src" init -q && git -C "$src" add -A && git -C "$src" -c user.name=port -c user.email=port@localhost commit -qm pin
+    git -C "$src" init -q
+    # upstream's later fixes, until a release has them: part of the base, so
+    # the port's patches and mkpatch are written against them
+    for p in "$patches"/upstream/*.patch; do
+        git -C "$src" apply --whitespace=nowarn "$p" || { echo "patch failed: $p" >&2; rm -rf "$src"; exit 1; }
+    done
+    git -C "$src" add -A && git -C "$src" -c user.name=port -c user.email=port@localhost commit -qm pin
     for p in "$patches"/*.patch; do
         git -C "$src" apply --whitespace=nowarn "$p" || { echo "patch failed: $p" >&2; rm -rf "$src"; exit 1; }
     done

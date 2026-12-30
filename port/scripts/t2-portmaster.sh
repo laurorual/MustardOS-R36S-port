@@ -34,13 +34,15 @@ for p in sdlsopwith turbotabletennis 2048 nonny duelingdragons; do
 done
 say "ok   2: ports installed: $(r 'ls /mnt/mmc/ROMS/Ports | tr "\n" "|"')"
 # NAME SCRIPT PROCESS
+loops() { r 'grep -c "^/dev/loop[0-9]* [^ ]* squashfs " /proc/mounts'; } # the image has its own (cores, emulators, Mali)
+loops0=$(loops)
 while read -r n s p; do
     s=${s//_/ }
     port/scripts/t2-standalone.sh "port-$n" external Ports "$s" "$p" 30 >> "$log" 2>&1 < /dev/null || fail "3: $n (t2-standalone)"
     sleep 4
     left=$(r 'pidof '"$p"' gptokeyb gptokeyb2 || :')
     [ -z "$left" ] || fail "3: $n left processes: $left"
-    r 'grep -q "^/dev/loop[0-9]* [^ ]* squashfs " /proc/mounts' && fail "3: $n left a runtime mounted"
+    [ "$(loops)" = "$loops0" ] || fail "3: $n left a runtime mounted"
     say "ok   3: $n ran, quit, nothing left"
 done <<'EOF'
 sopwith SDL_Sopwith.sh sopwith

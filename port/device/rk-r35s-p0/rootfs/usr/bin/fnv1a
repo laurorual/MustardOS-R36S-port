@@ -1,0 +1,13 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# The FNV-1a hash (32 bits) of a text, as the frontend's fnv_hash_str: it
+# names the volume file of each sound output (share/volume). Upstream's
+# rootfs has a program for it.
+#   fnv1a TEXT
+printf %s "$1" | od -An -v -tu1 | {
+    h=2166136261
+    while read -r l; do
+        for b in $l; do h=$(( ((h ^ b) * 16777619) & 4294967295 )); done
+    done
+    printf '%08x\n' "$h"
+}

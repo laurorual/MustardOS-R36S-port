@@ -3,6 +3,19 @@ Port, settings: rows of hardware the console lacks stay in the list as
 capacity, centre LED and undervolt rows; clock caps lowest first; colour
 temperature in ten steps each way.
 
+diff --git a/module/muxcustom.c b/module/muxcustom.c
+index a324d01..e54e96b 100755
+--- a/module/muxcustom.c
++++ b/module/muxcustom.c
+@@ -1427,6 +1427,8 @@ static void init_navigation_group(void) {
+         HIDE_OPTION_ITEM(custom, theme_resolution);
+         HIDE_OPTION_ITEM(custom, theme_scaling);
+     }
++    // The R35S port keeps its boot logo in the boot files: nothing to choose without the partition's mount.
++    if (!dir_exist(device.storage.boot.mount)) HIDE_OPTION_ITEM(custom, logo);
+     if (!capable(cap_layout) && !capable(cap_colour)) HIDE_OPTION_ITEM(custom, theme_adjust);
+     if (!capable(cap_layout)) {
+         HIDE_OPTION_ITEM(custom, header_height);
 diff --git a/module/muxdanger.c b/module/muxdanger.c
 index 83f90bb..9a95c53 100755
 --- a/module/muxdanger.c

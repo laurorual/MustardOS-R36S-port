@@ -1,0 +1,523 @@
+Upstream: MustardOS/frontend 51bbf7df (main, after the pin)
+Date: Tue, 29 Dec 2026 00:40:02 +1000
+Subject: [PATCH] Fixed network scanning progress bar and optimised connection
+ speed
+
+---
+ common/display/language.c      |   1 +
+ common/display/language.h      |   1 +
+ common/generated/language.json |   1 +
+ common/ui/nav.c                | 113 ++++++++++++++-------------------
+ common/ui/nav.h                |   4 ++
+ common/ui/task_progress.c      |  19 ++----
+ module/muxnetprofile.c         |  41 +++++++++++-
+ module/muxnetscan.c            |   6 +-
+ module/muxshare.c              |  33 ++++++++--
+ module/muxshare.h              |   2 +
+ 10 files changed, 130 insertions(+), 91 deletions(-)
+ mode change 100644 => 100755 common/generated/language.json
+
+diff --git a/common/display/language.c b/common/display/language.c
+index 95952825..5533b1a7 100755
+--- a/common/display/language.c
++++ b/common/display/language.c
+@@ -1713,6 +1713,7 @@ static const lang_field lang_fields[] = {
+     {"muxnetprofile", LANG_OFF(muxnetprofile.subnet), lang_specific, "Subnet CIDR"},
+     {"muxnetprofile", LANG_OFF(muxnetprofile.connect_try), lang_specific, "Joining Wi-Fi..."},
+     {"muxnetprofile", LANG_OFF(muxnetprofile.connect_deny), lang_specific, "Disconnect the active Wi-Fi network first"},
++    {"muxnetprofile", LANG_OFF(muxnetprofile.outer_space), lang_specific, "This starts or ends with a space"},
+     {"muxnetprofile", LANG_OFF(muxnetprofile.password), lang_specific, "Password"},
+     {"muxnetprofile", LANG_OFF(muxnetprofile.no_password), lang_specific, "No password detected"},
+     {"muxnetprofile", LANG_OFF(muxnetprofile.dns), lang_specific, "DNS Server"},
+diff --git a/common/display/language.h b/common/display/language.h
+index 33a2dc18..3b2a3192 100755
+--- a/common/display/language.h
++++ b/common/display/language.h
+@@ -1744,6 +1744,7 @@ struct mux_lang {
+         char subnet[MAX_BUFFER_SIZE];
+         char connect_try[MAX_BUFFER_SIZE];
+         char connect_deny[MAX_BUFFER_SIZE];
++        char outer_space[MAX_BUFFER_SIZE];
+         char password[MAX_BUFFER_SIZE];
+         char no_password[MAX_BUFFER_SIZE];
+         char dns[MAX_BUFFER_SIZE];
+diff --git a/common/generated/language.json b/common/generated/language.json
+old mode 100644
+new mode 100755
+index 630ad330..e311c485
+--- a/common/generated/language.json
++++ b/common/generated/language.json
+@@ -2505,6 +2505,7 @@
+     "The router address for this network.\n\nOnly needed when the type is set to Static.": "The router address for this network.\n\nOnly needed when the type is set to Static.",
+     "The server used to look up names on the network.\n\nOnly needed when the type is set to Static.": "The server used to look up names on the network.\n\nOnly needed when the type is set to Static.",
+     "The subnet size, written as either an IP Address or CIDR range.\n\nOnly needed when the type is set to Static.": "The subnet size, written as either an IP Address or CIDR range.\n\nOnly needed when the type is set to Static.",
++    "This starts or ends with a space": "This starts or ends with a space",
+     "Timed Out": "Timed Out",
+     "Unavailable": "Unavailable",
+     "Validating": "Validating",
+diff --git a/common/ui/nav.c b/common/ui/nav.c
+index d18fc1f9..c9abdfd6 100755
+--- a/common/ui/nav.c
++++ b/common/ui/nav.c
+@@ -27,16 +27,16 @@ mux_timer_t *timer_update_progress;
+ static int progress_bar_last_value = -1;
+ 
+ static mux_timer_t *timer_bounce_progress = NULL;
+-static int bounce_pos = 0;
+-static int bounce_direction = 1;
+-
+ static char bounce_base_message[MAX_BUFFER_SIZE];
+ static int bounce_timeout = 0;
+ static time_t bounce_start = 0;
+ static int bounce_last_remaining = -1;
+ 
+-#define BOUNCE_SEGMENT_WIDTH 15
+-#define BOUNCE_STEP          2
++#define SWEEP_RANGE     1000
++#define SWEEP_WIDTH     200
++#define SWEEP_BOUNCE_MS 700
++#define SWEEP_LOOP_MS   1500
++#define COUNTDOWN_MS    250
+ 
+ static void help_panel_y_cb(void *item, const int32_t y) {
+     mux_look_shift_y(item, y, MUX_BODY);
+@@ -797,6 +797,33 @@ int map_drop_down_to_value(const int selected_index, const int *options, const i
+     return def_value;
+ }
+ 
++static void sweep_bar(void *bar, const int32_t head) {
++    mux_bar_set_start(bar, MUX_MAX(head - SWEEP_WIDTH, 0));
++    mux_bar_set(bar, MUX_MIN(head, SWEEP_RANGE));
++}
++
++void progress_sweep_start(mux_item_t *bar, const int bounce) {
++    if (mux_motion_find(bar, sweep_bar)) return;
++
++    mux_bar_set_span(bar, MUX_BAR_BETWEEN);
++    mux_bar_set_limits(bar, 0, SWEEP_RANGE);
++
++    mux_motion_start(&(mux_motion_t) {.target = bar,
++                                      .apply = sweep_bar,
++                                      .from = bounce ? SWEEP_WIDTH : 0,
++                                      .to = bounce ? SWEEP_RANGE : SWEEP_RANGE + SWEEP_WIDTH,
++                                      .time = bounce ? SWEEP_BOUNCE_MS : SWEEP_LOOP_MS,
++                                      .back_time = bounce ? SWEEP_BOUNCE_MS : 0,
++                                      .times = MUX_FOREVER});
++}
++
++void progress_sweep_stop(mux_item_t *bar) {
++    if (!mux_motion_stop(bar, sweep_bar)) return;
++
++    mux_bar_set_span(bar, MUX_BAR_FROM_START);
++    mux_bar_set_limits(bar, 0, 100);
++}
++
+ void show_progress_bar(char *message) {
+     progress_bar_value = 0;
+     progress_bar_last_value = INT_MIN;
+@@ -810,36 +837,16 @@ void update_progress_bar(mux_timer_t *timer) {
+     (void) timer;
+ 
+     const int indeterminate = progress_bar_value == PROGRESS_INDETERMINATE;
+-    const int was_indeterminate = progress_bar_last_value == PROGRESS_INDETERMINATE;
+ 
+-    if (!indeterminate && progress_bar_last_value == progress_bar_value) return;
+-
+-    if (indeterminate != was_indeterminate) {
+-        mux_bar_set_span(ui_bar_progress, indeterminate ? MUX_BAR_BETWEEN : MUX_BAR_FROM_START);
+-
+-        if (indeterminate) {
+-            bounce_pos = 0;
+-            bounce_direction = 1;
+-        }
+-    }
++    if (progress_bar_last_value == progress_bar_value) return;
+ 
+     progress_bar_last_value = progress_bar_value;
+ 
+     if (indeterminate) {
+-        bounce_pos += bounce_direction * BOUNCE_STEP;
+-
+-        if (bounce_pos >= 100 - BOUNCE_SEGMENT_WIDTH) {
+-            bounce_pos = 100 - BOUNCE_SEGMENT_WIDTH;
+-            bounce_direction = -1;
+-        } else if (bounce_pos <= 0) {
+-            bounce_pos = 0;
+-            bounce_direction = 1;
+-        }
+-
+-        mux_bar_set_start(ui_bar_progress, bounce_pos);
+-        mux_bar_set(ui_bar_progress, bounce_pos + BOUNCE_SEGMENT_WIDTH);
++        progress_sweep_start(ui_bar_progress, 1);
+         mux_text_set(ui_lbl_progress, progress_bar_message);
+     } else {
++        progress_sweep_stop(ui_bar_progress);
+         mux_bar_set(ui_bar_progress, progress_bar_value);
+ 
+         char buf[256];
+@@ -859,38 +866,22 @@ void hide_progress_bar(void) {
+         timer_update_progress = NULL;
+     }
+ 
+-    mux_bar_set_span(ui_bar_progress, MUX_BAR_FROM_START);
++    progress_sweep_stop(ui_bar_progress);
+     mux_hide(ui_pnl_progress);
+ }
+ 
+ static void update_bounce_progress_bar(mux_timer_t *timer) {
+     (void) timer;
+ 
+-    bounce_pos += bounce_direction * BOUNCE_STEP;
+-
+-    if (bounce_pos >= 100 - BOUNCE_SEGMENT_WIDTH) {
+-        bounce_pos = 100 - BOUNCE_SEGMENT_WIDTH;
+-        bounce_direction = -1;
+-    } else if (bounce_pos <= 0) {
+-        bounce_pos = 0;
+-        bounce_direction = 1;
+-    }
+-
+-    mux_bar_set_start(ui_bar_progress, bounce_pos);
+-    mux_bar_set(ui_bar_progress, bounce_pos + BOUNCE_SEGMENT_WIDTH);
+-
+-    if (bounce_timeout > 0) {
+-        const int elapsed = (int) (time(NULL) - bounce_start);
+-        const int remaining = bounce_timeout - elapsed > 0 ? bounce_timeout - elapsed : 0;
++    const int elapsed = (int) (time(NULL) - bounce_start);
++    const int remaining = bounce_timeout - elapsed > 0 ? bounce_timeout - elapsed : 0;
++    if (remaining == bounce_last_remaining) return;
+ 
+-        if (remaining != bounce_last_remaining) {
+-            bounce_last_remaining = remaining;
++    bounce_last_remaining = remaining;
+ 
+-            char buf[MAX_BUFFER_SIZE];
+-            snprintf(buf, sizeof(buf), "%s (%ds)", bounce_base_message, remaining);
+-            mux_text_set(ui_lbl_progress, buf);
+-        }
+-    }
++    char buf[MAX_BUFFER_SIZE];
++    snprintf(buf, sizeof(buf), "%s (%ds)", bounce_base_message, remaining);
++    mux_text_set(ui_lbl_progress, buf);
+ }
+ 
+ void show_bounce_progress_bar(const char *message, const int timeout_seconds) {
+@@ -900,26 +891,16 @@ void show_bounce_progress_bar(const char *message, const int timeout_seconds) {
+     bounce_last_remaining = -1;
+ 
+     if (bounce_timeout > 0) {
+-        char buf[MAX_BUFFER_SIZE];
+-        snprintf(buf, sizeof(buf), "%s (%ds)", bounce_base_message, bounce_timeout);
+-        mux_text_set(ui_lbl_progress, buf);
+-        bounce_last_remaining = bounce_timeout;
++        update_bounce_progress_bar(NULL);
++        timer_bounce_progress = mux_timer_new(COUNTDOWN_MS, update_bounce_progress_bar, NULL);
+     } else {
+         mux_text_set(ui_lbl_progress, bounce_base_message);
+     }
+ 
+-    mux_bar_set_span(ui_bar_progress, MUX_BAR_BETWEEN);
+-
+-    bounce_pos = 0;
+-    bounce_direction = 1;
+-
+-    mux_bar_set_start(ui_bar_progress, 0);
+-    mux_bar_set(ui_bar_progress, BOUNCE_SEGMENT_WIDTH);
++    progress_sweep_start(ui_bar_progress, 1);
+ 
+     mux_show(ui_pnl_progress);
+     mux_to_front(ui_pnl_progress);
+-
+-    timer_bounce_progress = mux_timer_new(TIMER_REFRESH, update_bounce_progress_bar, NULL);
+ }
+ 
+ void hide_bounce_progress_bar(void) {
+@@ -930,7 +911,7 @@ void hide_bounce_progress_bar(void) {
+ 
+     bounce_timeout = 0;
+ 
+-    mux_bar_set_span(ui_bar_progress, MUX_BAR_FROM_START);
++    progress_sweep_stop(ui_bar_progress);
+     mux_hide(ui_pnl_progress);
+ }
+ 
+diff --git a/common/ui/nav.h b/common/ui/nav.h
+index 550849d0..6682ad60 100755
+--- a/common/ui/nav.h
++++ b/common/ui/nav.h
+@@ -92,6 +92,10 @@ void update_progress_bar(mux_timer_t *timer);
+ 
+ void hide_progress_bar(void);
+ 
++void progress_sweep_start(mux_item_t *bar, int bounce);
++
++void progress_sweep_stop(mux_item_t *bar);
++
+ void show_bounce_progress_bar(const char *message, int timeout_seconds);
+ 
+ void hide_bounce_progress_bar(void);
+diff --git a/common/ui/task_progress.c b/common/ui/task_progress.c
+index d6be6c6a..a9070b3d 100755
+--- a/common/ui/task_progress.c
++++ b/common/ui/task_progress.c
+@@ -6,14 +6,12 @@
+ #include <common/platform/audio.h>
+ #include <common/platform/device.h>
+ #include <common/ui/modal.h>
++#include <common/ui/nav.h>
+ #include <common/display/language.h>
+ #include <common/ui/common.h>
+ #include <common/ui/footer.h>
+ #include <common/ui/glyph.h>
+ 
+-#define BOUNCE_WIDTH    20
+-#define BOUNCE_CYCLE_MS 1500
+-
+ static struct theme_config *theme_ref = NULL;
+ 
+ static mux_item_t *dim = NULL;
+@@ -27,7 +25,6 @@ static mux_item_t *nav_glyph = NULL;
+ static mux_item_t *nav_label = NULL;
+ 
+ static int active = 0;
+-static int bounce_pos = 0;
+ 
+ static mux_dialogue cancel_dlg;
+ static int cancel_asking = 0;
+@@ -164,7 +161,6 @@ void task_progress_show(void) {
+     if (!panel) return;
+ 
+     active = 1;
+-    bounce_pos = 0;
+     cancel_asking = 0;
+     offered = nav_offers_none;
+ 
+@@ -183,6 +179,7 @@ void task_progress_hide(void) {
+     if (!panel) return;
+ 
+     close_cancel_ask();
++    progress_sweep_stop(bar);
+ 
+     active = 0;
+     modal_release();
+@@ -301,6 +298,7 @@ void task_progress_tick(void) {
+     switch (st->state) {
+         case task_state_complete:
+             mux_text_set(lbl_status, st->message[0] ? st->message : lang.generic.completed);
++            progress_sweep_stop(bar);
+             mux_hide(bar);
+             set_nav(nav_btn_b, lang.generic.close);
+             return;
+@@ -311,6 +309,7 @@ void task_progress_tick(void) {
+                             : st->message[0] ? st->message
+                                              : lang.generic.failed
+             );
++            progress_sweep_stop(bar);
+             mux_hide(bar);
+             set_nav(
+                 task_exec_can_retry() ? nav_btn_a : nav_btn_b,
+@@ -333,18 +332,12 @@ void task_progress_tick(void) {
+ 
+     if (st->determinate && st->max > 0) {
+         const long percent = st->value * 100 / st->max;
+-        mux_bar_set_span(bar, MUX_BAR_FROM_START);
+-        mux_bar_set_start(bar, 0);
++        progress_sweep_stop(bar);
+         mux_bar_set(bar, (int32_t) (percent < 0 ? 0 : percent > 100 ? 100 : percent));
+         return;
+     }
+ 
+-    const long head = (100 + BOUNCE_WIDTH) * (long) (st->elapsed_ms % BOUNCE_CYCLE_MS) / BOUNCE_CYCLE_MS;
+-    bounce_pos = (int) (head > BOUNCE_WIDTH ? head - BOUNCE_WIDTH : 0);
+-
+-    mux_bar_set_span(bar, MUX_BAR_BETWEEN);
+-    mux_bar_set_start(bar, bounce_pos);
+-    mux_bar_set(bar, (int32_t) (head < 100 ? head : 100));
++    progress_sweep_start(bar, 0);
+ }
+ 
+ int task_progress_handle_a(void) {
+diff --git a/module/muxnetprofile.c b/module/muxnetprofile.c
+index d2ac5c51..28e1dcaa 100755
+--- a/module/muxnetprofile.c
++++ b/module/muxnetprofile.c
+@@ -110,7 +110,7 @@ static int profile_is_active(void) {
+     if (read_wpa_status_value("wpa_state", state)) {
+         if (strcmp(state, "COMPLETED") == 0) {
+             char ssid[MAX_BUFFER_SIZE];
+-            return read_wpa_status_value("ssid", ssid) && profile_matches_connected_ssid(current_profile, ssid);
++            return read_connected_ssid(ssid) && profile_matches_connected_ssid(current_profile, ssid);
+         }
+ 
+         return 0;
+@@ -717,6 +717,39 @@ static void list_nav_next(const int steps) {
+     list_nav_move(steps, +1);
+ }
+ 
++static void warn_outer_space(const char *text) {
++    const size_t length = strlen(text);
++    if (length > 0 && (text[0] == ' ' || text[length - 1] == ' '))
++        toast_message(lang.muxnetprofile.outer_space, tst_wait_l);
++}
++
++static void use_scanned_ssid(char *ssid, const size_t size) {
++    FILE *file = fopen(NET_SCAN_FILE, "r");
++    if (!file) return;
++
++    char wanted[MAX_BUFFER_SIZE];
++    snprintf(wanted, sizeof(wanted), "%s", ssid);
++    net_trim(wanted);
++
++    char line[40];
++    char found[40] = "";
++    while (fgets(line, sizeof(line), file)) {
++        str_remchar(line, '\n');
++        if (strcmp(line, ssid) == 0) {
++            found[0] = '\0';
++            break;
++        }
++
++        char bare[40];
++        snprintf(bare, sizeof(bare), "%s", line);
++        net_trim(bare);
++        if (!*found && *bare && strcmp(bare, wanted) == 0) snprintf(found, sizeof(found), "%s", line);
++    }
++    fclose(file);
++
++    if (*found) snprintf(ssid, size, "%s", found);
++}
++
+ static void handle_keyboard_ok_press(void) {
+     key_show = 0;
+     const mux_item_t *e_focused = mux_get_focused(ui_group);
+@@ -728,7 +761,10 @@ static void handle_keyboard_ok_press(void) {
+     } else if (e_focused == ui_lbl_identifier_network) {
+         const char *old_ssid = mux_text_get(ui_val_identifier_network);
+         const char *cur_profile = mux_text_get(ui_val_profile_name_network);
+-        const char *new_ssid = mux_field_get(ui_txt_entry_network);
++        char new_ssid[MAX_BUFFER_SIZE];
++        snprintf(new_ssid, sizeof(new_ssid), "%s", mux_field_get(ui_txt_entry_network));
++        use_scanned_ssid(new_ssid, sizeof(new_ssid));
++        warn_outer_space(new_ssid);
+ 
+         if (!cur_profile || !*cur_profile || strcmp(cur_profile, old_ssid) == 0)
+             mux_text_set(ui_val_profile_name_network, new_ssid);
+@@ -736,6 +772,7 @@ static void handle_keyboard_ok_press(void) {
+     } else if (e_focused == ui_lbl_password_network) {
+         const char *typed = mux_field_get(ui_txt_entry_network);
+         snprintf(pending_password, sizeof(pending_password), "%s", typed ? typed : "");
++        warn_outer_space(pending_password);
+         mux_text_set(ui_val_password_network, *pending_password ? PASS_ENCODE : "");
+     } else if (e_focused == ui_lbl_address_network) {
+         mux_text_set(ui_val_address_network, mux_field_get(ui_txt_entry_network));
+diff --git a/module/muxnetscan.c b/module/muxnetscan.c
+index 0f4d6b98..47d19c16 100755
+--- a/module/muxnetscan.c
++++ b/module/muxnetscan.c
+@@ -16,7 +16,7 @@ static void show_help(void) {
+ static void populate_network_items(void) {
+     reset_ui_groups();
+ 
+-    const char *scan_file = "/tmp/net_scan";
++    const char *scan_file = NET_SCAN_FILE;
+     FILE *file = fopen(scan_file, "r");
+     if (!file) return;
+ 
+@@ -65,7 +65,7 @@ static void net_scan_poll_task(mux_timer_t *t) {
+     }
+ 
+     struct stat st;
+-    const int file_ready = stat("/tmp/net_scan", &st) == 0;
++    const int file_ready = stat(NET_SCAN_FILE, &st) == 0;
+     const int elapsed = (int) (time(NULL) - scan_start);
+     const int timed_out = elapsed >= SCANNER_TIMEOUT;
+ 
+@@ -84,7 +84,7 @@ static void net_scan_poll_task(mux_timer_t *t) {
+ }
+ 
+ static void create_network_items(void) {
+-    remove("/tmp/net_scan");
++    remove(NET_SCAN_FILE);
+ 
+     scan_start = time(NULL);
+     scan_pending = 1;
+diff --git a/module/muxshare.c b/module/muxshare.c
+index ae914819..47081c26 100755
+--- a/module/muxshare.c
++++ b/module/muxshare.c
+@@ -282,9 +282,6 @@ void header_and_footer_setup(void) {
+     process_visual_element(vis_headertitle, ui_lbl_title);
+ 
+     mux_text_set(ui_lbl_message, "");
+-
+-    crash_ui_check(&theme, &lang, mux_get_overlay(), &msgbox_active);
+-    power_loss_ui_check(&theme, &lang, mux_get_overlay(), &msgbox_active);
+ }
+ 
+ void overlay_display(void) {
+@@ -1840,11 +1837,8 @@ int read_wpa_status_value(const char *key, char *value) {
+     int found = 0;
+     char *save = NULL;
+     for (char *line = strtok_r(status, "\r\n", &save); line; line = strtok_r(NULL, "\r\n", &save)) {
+-        net_trim(line);
+-
+         if (strncmp(line, key, key_len) == 0 && line[key_len] == '=') {
+             snprintf(value, MAX_BUFFER_SIZE, "%s", line + key_len + 1);
+-            net_trim(value);
+             found = *value;
+             break;
+         }
+@@ -1854,6 +1848,28 @@ int read_wpa_status_value(const char *key, char *value) {
+     return found;
+ }
+ 
++static void decode_wpa_text(char *text) {
++    static const char escapes[] = "nrte";
++    static const char values[] = "\n\r\t\033";
++    char *out = text;
++
++    for (const char *in = text; *in; in++) {
++        unsigned int byte;
++
++        if (*in != '\\' || !in[1]) {
++            *out++ = *in;
++        } else if (in[1] == 'x' && sscanf(in + 2, "%2x", &byte) == 1) {
++            *out++ = (char) byte;
++            in += 3;
++        } else {
++            const char *escape = strchr(escapes, *++in);
++            *out++ = escape ? values[escape - escapes] : *in;
++        }
++    }
++
++    *out = '\0';
++}
++
+ int read_connected_ssid(char *ssid) {
+     ssid[0] = '\0';
+ 
+@@ -1861,7 +1877,10 @@ int read_connected_ssid(char *ssid) {
+     if (!read_wpa_status_value("wpa_state", state)) return 0;
+     if (strcmp(state, "COMPLETED") != 0) return 0;
+ 
+-    return read_wpa_status_value("ssid", ssid);
++    if (!read_wpa_status_value("ssid", ssid)) return 0;
++
++    decode_wpa_text(ssid);
++    return *ssid != '\0';
+ }
+ 
+ int profile_matches_connected_ssid(const char *profile_name, const char *ssid) {
+diff --git a/module/muxshare.h b/module/muxshare.h
+index 7aafd7ee..65eb1701 100755
+--- a/module/muxshare.h
++++ b/module/muxshare.h
+@@ -242,6 +242,8 @@ void create_marker_assignment(
+     enum gen_type method
+ );
+ 
++#define NET_SCAN_FILE "/tmp/net_scan"
++
+ void net_trim(char *value);
+ 
+ int read_wpa_status_value(const char *key, char *value);
