@@ -13,7 +13,8 @@ New from MustardOS:
 - **24 main menu styles** and a layout editor for the main menu, Explore,
   Collection and History (Configuration → Customisation), custom colours, and
   an animated background in the MustardOS theme.
-- **Chutney, a reader** for books, comics and text files.
+- **Chutney, a reader** for books, comics and text files (PDF, EPUB, CBZ, TXT):
+  put them in `ROMS/BOOKS`.
 - **More screensavers and launch splashes**, your own videos among them.
 - **Performance levels** instead of CPU governors: one choice per system,
   folder or game sets the processor, graphics and memory together.

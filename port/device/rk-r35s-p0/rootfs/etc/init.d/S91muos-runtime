@@ -261,6 +261,7 @@ case "${1:-}" in
         [ -n "$dir" ] || continue
         case $core in
             ext-video) [ -x /opt/muos/frontend/module/muxmedia ] || continue ;; # M17: Wasabi
+            ext-reader) [ -x /opt/muos/frontend/module/muxreader ] || continue ;; # M25: Chutney
             ext-pocketnative) ;; # 3DS: the first game installs it (muos-3ds)
             ext-*) e=${core#ext-}; [ -d "/opt/muos/share/emulator/${e%%-*}" ] || continue ;;
             external) ;; # M11: ports (PortMaster)

@@ -11,67 +11,37 @@ in `archive/`); hardware facts:
 ## Current phase
 
 Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
-**v1.3.4.3 is the latest release** (2026-12-29), **m21zd the recovery image**
-(round 40 passed).
+**v1.3.4.3 is GitHub's latest release** (2026-12-29); **m21zd stays the recovery
+image** until M25's T3 passes.
+
+**Now: M25, 2612 Supernova -> v2.0.0: all eight steps done to T2, waits for the
+T3 (below) and then for the user to publish** (decisions 115 to 121; results in
+milestones "M25"). Everything is committed on `main`, nothing is pushed.
+- Test images: `test128-m25d` (developer) and `MustardOS-R36S-port-v2.0.0`
+  (public), both in "Images". Publishing: `build/release/publish-v2.0.0.sh`, run
+  by the user after the T3 (it pushes `main`, tags and uploads).
+- Before publishing: look once more for a newer official 2612 patch
+  (`MustardOS/release`; the newest was `d6fe7afd8` on 2026-12-30). A newer one
+  doesn't hold v2.0.0 back unless it fixes something users would hit.
+- After publishing: m25d becomes the recovery image, m21zb goes; tell the
+  reporters of open issues; delete the local public files.
+- How trials work: `build-frontend.sh build 2` -> `stage-supernova.sh 2` ->
+  `build-image.sh prepare; build; image NAME` -> `t2-supernova-root.sh image
+  NAME`, `boot`; a plain reboot returns to p2. Edit the frontend in
+  `build/m25/src-sdl2`, then `build-frontend.sh mkpatch`.
 
 **Still open from v1.3.4.1:** pirry answered on 2026-12-29 that the N64
 core's source comes "soon", and asked to keep the "pirry" tag in its name (we
 do). When it is out: check that it matches v1.5.1, then add it to the source
 bundle, LICENSING and THIRD-PARTY.
 
-**v1.3.4.3 published 2026-12-29** (m21zd's rootfs, tag `704cc53`, decisions 115 and 117;
-its 8 files compared with GitHub's digests; details in milestones): every recent user
-issue but #17. The reporters were told; #15 and #18 closed. **#19 stays open:** cbox93 is asked
-to repeat a charge with the console off (fixed on the R35S with 5.10: 79 -> 86 % after
-10.9 min; on 4.4 only started; not seen on their R36S-V20). The port
-of Supernova doesn't wait for it (decision 118). Not confirmed on a clone: the LED part of v1.3.4.2 (`muos-led`). Kernels of
-m21zc and older: `build/m23-gauge`.
+**Issue #19 stays open:** cbox93 is asked to repeat a charge with the console off
+(fixed on the R35S with 5.10; on 4.4 only started; not seen on their
+R36S-V20). Not confirmed on a clone: the LED part of v1.3.4.2 (`muos-led`).
+Kernels of m21zc and older: `build/m23-gauge`.
 
-**#17 closed as not ours (2026-12-29):** with DDR v2.12 the reporter's board still
-finds 768 MB: most likely what it has (hardware-findings "Memory"). No bootloader
-change for users. test128 is back on the shipped v1.10 (2026-12-29).
-
-**Now: M25, 2612 Supernova -> v2.0.0** (decisions 115 to 121; plan approved
-2026-12-29). Pins: frontend `95a0250522`, internal `d6fe7afd8c`, in
-`build/m25/upstream` (refs stays at 2606); moved once, to the newest official 2612
-patch, before the final image. Steps, each with its commits:
-1. **Proof of concept: passed (2026-12-29), SDL2 chosen.** Menu, buttons and NES,
-   SNES, GBA, PS1, N64 run at full speed on test128 (trial root,
-   `t2-supernova-root.sh`); idle menu 0 % CPU (v1.3.4.3: 8 %). SDL3 was a tie (2D
-   and PS1 2 to 6 points of a core less, the N64 race 78 % against 69 %), so SDL2, as
-   planned. N64 costs a little more than on v1.3.4.3 (69 % against 65 %): step 4.
-2. Input profile (R35S, 13 clones, Fn stand-in), board and device config.
-   **In progress.** Done: patches 0002 and 0003, the new device keys in
-   `rootfs/opt/muos/device/config`, `t2-clone-input.sh` (5.10) and
-   `t1-model-input.py` over the 37 shipped DTBs (take them from the console's
-   `/usr/share/muos-r35s/boot` with `dtb-variants.txt`; `build/m22/models` is stale).
-   Left: compare the device keys with `roux/device/{common,rk-g350-v}/settings.json`
-   key by key (`board/hotkey`, `storage/*/dev`, `gpu/*`), the Fn stand-in on the
-   console, volume and brightness bars, sleep on the trial root.
-3. Screen patches: reapply, redo on `mux/`, replace by capabilities, or drop.
-4. Pickles: Vulkan (upstream's or ours), level bar, speed patches, pirry; cores
-   keep their versions (save states).
-5. Scripts: launch loop, new binary paths, performance levels, share lists.
-6. New features (menu styles, Chutney, hooks, savers, dashboard, language pack).
-7. Update: settings backed up, options/levels/init scripts/themes migrated. Also:
-   `config/system/used_reset` to 0 (2606 leaves it at 1: a false power loss warning at
-   the first start); `danger/cpu_max` 0 now means the default, not the top clock.
-8. Newest patch, licences, docs, images, T3.
-
-How the trial works: `build-frontend.sh build 2` -> `stage-supernova.sh 2` ->
-`t2-supernova-root.sh make 2`, `boot`; a plain reboot returns to m21zd. The p3
-settings of before the first trial are in `MUOS/t2/pre-m25.tar` (`back` restores
-them). Edit the frontend in `build/m25/src-sdl2`, then `build-frontend.sh mkpatch`.
-`t2-shots.sh` presses keys and shows the screens; `t2-m25-ab.sh LABEL` measures against
-`build/logs/m25/m21zd.txt`. Seen so far: texts missing in pt-BR (step 6); Pickles
-skips repeated pictures, so fewer flips in a still scene are no slowdown.
-
-Tests: T2 by trial root; no system slower than v1.3.4.3, nor the menu; the button
-tests of all models weigh more (no beta). Expected T3: menu styles, a game per
-system, volume bar, reader, sleep, headphones, an update with a full card.
-Issues opened during M25 wait for its release.
-Later: the PortMaster submission of Power Bomberman (the user, with help) and P3,
-"What to port next".
+Next milestone: P3, "What to port next" (Decisions for the user, 1). Later: the
+PortMaster submission of Power Bomberman (the user, with help).
 
 **The installer app v0.1.2** (2026-12-27): v0.1.1's log
 (`MustardOS-R36S-Installer-log.txt` in Downloads; round 38 passed) now keeps the
@@ -143,14 +113,15 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
+| `dist/firmware/test128-m25d.img.zst` (raw `2994060f…`, p2 `678ee5a2…`; `build/m3a/test128-m25d.p2.img`) | 2612 Supernova, the rootfs of v2.0.0 | on test128 since 2026-12-30; waits for round 41 |
 | `dist/firmware/test128-m21zd.img.zst` (raw `f2b30cd0…`, p2 `f7d2d711…`; `build/m3a/test128-m21zd.p2.img`) | m21zc + the gauge fix (Current phase) | on test128 since 2026-12-29 (trial-root T2, then `muos-update`); round 40 passed: **recovery since 2026-12-29** |
 | `dist/firmware/test128-m21zc.img.zst` (raw `9565a825…`, p2 `eeda401d…`; `build/m3a/test128-m21zc.p2.img`) | m21zb + the v1.3.4.3 hotfix (Current phase) | on test128 2026-12-29 (trial-root T2, then `muos-update`); replaced by m21zd |
 | `dist/firmware/test128-m21zb.img.zst` (raw `6b40433d…`, p2 `8184119f…`; `build/m3a/test128-m21zb.p2.img`) | m21za + the v1.3.4.2 hotfix (Current phase) | on test128 2026-12-28 to 29; round 39 passed; recovery until m21zd |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.4.3 public | on GitHub (v1.3.4.3 = latest, 2026-12-29); local files and source zips deleted | T3 ok |
 
-`port/packaging/storage-retention.json`: 4 of 5 versions (M2, m21zb,
-m21zc, m21zd; m21zb goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
+`port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21zb,
+m21zc, m21zd, m25d; m21zb goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
 v1.3.4.3 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
@@ -215,28 +186,27 @@ user posted the request for the source), 109 (pirry's N64 core in Pickles), 107 
 
 ## T3 queue
 
-Round 40 (v1.3.4.3, before publishing): 3/3 OK, 2026-12-29: Scrappy over a phone's
-USB tethering and Fn+Start on a port on test128; original32 updated from v1.3.4.2 with
-the installer app (much faster than on the console, the user's preference), a game and
-a port opened. Its card read over the menu's SSH: p2 equals the release but for what the
-first start creates (seedrng, `crond.reboot`), p3 clean, no errors, the new kernel taken
-over on the second start. The user never saw save files in the lists, so that change was
-seen only in T2.
+**Round 41 (v2.0.0, before publishing).** test128 is in the console with m25d,
+as an update from v1.3.4.3 left it; volume 25. Menu in Portuguese.
+1. Menu: walk through every main item; Configuração → Personalização → Estilo do
+   menu principal: try two or three styles. Smooth, no wrong texts.
+2. One game per system you use, from Explorar: starts, sound, buttons, Fn menu,
+   Fn+Start back to the menu; an old save state still loads.
+3. In a game: volume and brightness buttons show the bar; the power button sleeps
+   and wakes it, in the menu too.
+4. Select on a game → Desempenho: pick another level, play, put it back.
+5. Headphones (jack, and USB-C if at hand): sound moves there and back.
+6. Bluetooth: Configuração → Conectividade → Bluetooth, a headset or controller.
+7. A second card in slot 2: its games appear in Explorar and open.
+8. Configuração → Conectividade → Serviços web → Painel Web: open the address on a
+   phone, type the code shown, upload and delete a small file.
+9. Chutney: open a PDF, EPUB or CBZ.
+10. Aplicativos: PortMaster (a port), Scrappy, one of the Extras.
+11. USB Function with a PC (charger unplugged): MTP shows the card. Then Disabled.
+12. **original32**: update it from v1.3.4.3 with the installer app and the public
+    files (as on the last rounds); games, saves and settings are there.
 
-Round 39 (v1.3.4.2, before publishing): 6/6 OK, 2026-12-28; the logs of both
-cards read, no errors. original32 updated from v1.3.4.1 with the two files in
-`MUOS/update` (12 minutes, exFAT), new kernel promoted, one NES game checked.
-Item 4 (the long game) by the agent on test128: Power Bomberman, 31 min of
-battles with a plain `dmesg` every 30 s (64 times): mean 29.6 fps, no OOM kill,
-memory in use level (707 -> 720 MB), at most 87 C.
-
-Round 38 (the installer app v0.1.1 and its log, PC and phone): 3/3 OK,
-2026-12-27.
-
-Round 37 (the public v1.3.4.1 on original32, updated from the installer app):
-5/5 OK, 2026-12-27; its logs read over the menu's SSH: no errors, disk check
-clean, 5.10 as main. The card had no older N64 save, so the save takeover
-wasn't seen there (T2 on m21z covers it: Super Mario 64).
+Round 40 (v1.3.4.3): 3/3 OK, 2026-12-29; rounds 37 to 39 OK too (milestones).
 
 Left over from round 34 (the user has no other 3DS game at hand):
 1. Copy another 3DS game to `ROMS/3DS` and open it (Explorar conteúdo →
