@@ -50,7 +50,7 @@
     "This application did not come with MustardOS, so we cannot vouch for how it behaves or help when it misbehaves.\n\nPlease take any problems with it to its creator.\n\nThis is only mentioned once!": "Este aplicativo não veio com o MustardOS, então não podemos garantir como ele se comporta nem ajudar quando ele falha.\n\nLeve qualquer problema a quem o criou.\n\nEste aviso só aparece uma vez!",
     "Archive Manager": "Gerenciador de arquivos",
     "Mustard Terminal": "Mustard Terminal",
-    "Task Toolkit": "Kit de ferramentas",
+    "Task Toolkit": "Ferramentas de sistema",
     "Archive": "Arquivos",
     "Toolkit": "Ferramentas"
   },
@@ -370,6 +370,7 @@
     "Whether changes made through the Web Dashboard need a code.\n\nDisabled, anyone on your network can manage files, save from Editors and Tools, change History and Collections, and control Wasabi and Pickles without a code. Enabled, changes require the code from Web Dashboard Code.": "Define se as alterações feitas pelo Painel Web exigem um código.\n\nDesativada, qualquer pessoa na sua rede pode gerenciar arquivos, salvar a partir de Editores e Ferramentas, alterar o Histórico e as Coleções e controlar o Wasabi e o Pickles sem um código. Ativada, as alterações exigem o código definido em Código do Painel Web."
   },
   "muxtask": {
+    "Task Toolkit": "Ferramentas de sistema",
     "Clear Tasks": "Tarefas de limpeza",
     "Diagnostics": "Diagnósticos",
     "Grid Mode Toggles": "Alternar modo grade",
