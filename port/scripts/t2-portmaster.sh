@@ -6,7 +6,7 @@
 #      present; status = installed
 #   2. harbourmaster CLI installs the test ports (SDL2: sdlsopwith;
 #      Godot frt runtime squashfs: turbotabletennis; libretro via the
-#      retroarch shim: 2048; v1.1.2 T3: nonny (its libtiff needs the
+#      system's RetroArch: 2048; v1.1.2 T3: nonny (its libtiff needs the
 #      root's libzstd), duelingdragons (GameMaker, gmloadernext))
 #   3. each port through the frontend's content handoff, 30 s, Fn+Start,
 #      back to the menu (t2-standalone.sh); no leftover processes or
@@ -28,7 +28,7 @@ if [ "$(r '/usr/libexec/muos-portmaster status')" = missing ]; then
 fi
 st=$(r '/usr/libexec/muos-portmaster status'); case $st in installed*) ;; *) fail "1: $st" ;; esac
 say "ok   1: $st"
-for p in sdlsopwith turbotabletennis 2048 nonny duelingdragons; do
+[ -n "${T2_PM_ONLY:-}" ] || for p in sdlsopwith turbotabletennis 2048 nonny duelingdragons; do
     r "eval \"\$(/usr/libexec/muos-portmaster hm-env)\"; cd $pm && HOME=/root PYSDL2_DLL_PATH=/usr/lib python3 ./harbourmaster --quiet install $p.zip" >> "$log" 2>&1 ||
         fail "2: harbourmaster install $p"
 done
@@ -37,6 +37,8 @@ say "ok   2: ports installed: $(r 'ls /mnt/mmc/ROMS/Ports | tr "\n" "|"')"
 loops() { r 'grep -c "^/dev/loop[0-9]* [^ ]* squashfs " /proc/mounts'; } # the image has its own (cores, emulators, Mali)
 loops0=$(loops)
 while read -r n s p; do
+    # T2_PM_ONLY: names of step 3 to run (all by default)
+    case " ${T2_PM_ONLY:-$n} " in *" $n "*) ;; *) continue ;; esac
     s=${s//_/ }
     port/scripts/t2-standalone.sh "port-$n" external Ports "$s" "$p" 30 >> "$log" 2>&1 < /dev/null || fail "3: $n (t2-standalone)"
     sleep 4
@@ -47,7 +49,7 @@ while read -r n s p; do
 done <<'EOF'
 sopwith SDL_Sopwith.sh sopwith
 ttt TurboTableTennis.sh frt_3.5.2
-2048 2048.sh muxretro
+2048 2048.sh retroarch
 nonny Nonny.sh nonny
 dd Dueling_Dragons.sh gmloadernext.aarch64
 EOF
