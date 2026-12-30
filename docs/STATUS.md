@@ -41,6 +41,13 @@ patch, before the final image. Steps, each with its commits:
    and PS1 2 to 6 points of a core less, the N64 race 78 % against 69 %), so SDL2, as
    planned. N64 costs a little more than on v1.3.4.3 (69 % against 65 %): step 4.
 2. Input profile (R35S, 13 clones, Fn stand-in), board and device config.
+   **In progress.** Done: patches 0002 and 0003, the new device keys in
+   `rootfs/opt/muos/device/config`, `t2-clone-input.sh` (5.10) and
+   `t1-model-input.py` over the 37 shipped DTBs (take them from the console's
+   `/usr/share/muos-r35s/boot` with `dtb-variants.txt`; `build/m22/models` is stale).
+   Left: compare the device keys with `roux/device/{common,rk-g350-v}/settings.json`
+   key by key (`board/hotkey`, `storage/*/dev`, `gpu/*`), the Fn stand-in on the
+   console, volume and brightness bars, sleep on the trial root.
 3. Screen patches: reapply, redo on `mux/`, replace by capabilities, or drop.
 4. Pickles: Vulkan (upstream's or ours), level bar, speed patches, pirry; cores
    keep their versions (save states).
@@ -50,6 +57,14 @@ patch, before the final image. Steps, each with its commits:
    `config/system/used_reset` to 0 (2606 leaves it at 1: a false power loss warning at
    the first start); `danger/cpu_max` 0 now means the default, not the top clock.
 8. Newest patch, licences, docs, images, T3.
+
+How the trial works: `build-frontend.sh build 2` -> `stage-supernova.sh 2` ->
+`t2-supernova-root.sh make 2`, `boot`; a plain reboot returns to m21zd. The p3
+settings of before the first trial are in `MUOS/t2/pre-m25.tar` (`back` restores
+them). Edit the frontend in `build/m25/src-sdl2`, then `build-frontend.sh mkpatch`.
+`t2-shots.sh` presses keys and shows the screens; `t2-m25-ab.sh LABEL` measures against
+`build/logs/m25/m21zd.txt`. Seen so far: texts missing in pt-BR (step 6); Pickles
+skips repeated pictures, so fewer flips in a still scene are no slowdown.
 
 Tests: T2 by trial root; no system slower than v1.3.4.3, nor the menu; the button
 tests of all models weigh more (no beta). Expected T3: menu styles, a game per
