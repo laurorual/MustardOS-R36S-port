@@ -126,6 +126,13 @@ case "${1:-}" in
         esac
         echo m25-2612 >> "$mig"; sync
     fi
+    # mdns-on (T3 round 41): the port shipped Local DNS off, so muos.local
+    # never opened anything; on, as upstream (web/service.sh runs it only
+    # while a web service is on).
+    if ! grep -qx mdns-on "$mig"; then
+        printf '1\n' > "$port/config/web/mdns" && echo 'runtime: web/mdns -> 1'
+        echo mdns-on >> "$mig"; sync
+    fi
     # battery-visible: the Phase 3 profile hid the status-bar battery
     # (visual/battery 3); upstream default is 2 (icon + percent).
     if ! grep -qx battery-visible "$mig"; then
@@ -263,6 +270,7 @@ case "${1:-}" in
             ext-video) [ -x /opt/muos/frontend/module/muxmedia ] || continue ;; # M17: Wasabi
             ext-reader) [ -x /opt/muos/frontend/module/muxreader ] || continue ;; # M25: Chutney
             ext-pocketnative) ;; # 3DS: the first game installs it (muos-3ds)
+            ext-openbor*) [ -d /opt/muos/share/emulator/openbor ] || continue ;; # Extras
             ext-*) e=${core#ext-}; [ -d "/opt/muos/share/emulator/${e%%-*}" ] || continue ;;
             external) ;; # M11: ports (PortMaster)
             *) [ -f "/opt/muos/share/core/$core" ] || continue ;;

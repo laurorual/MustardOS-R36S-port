@@ -20,7 +20,7 @@ set -euo pipefail
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 work=$repo/build/phase4 area=$repo/build/m8/yabasanshiro-pirry
 tree=$area/tree dest=opt/muos/share/emulator/yabasanshiro-pirry
-src=$repo/build/yabasanshiro-pirry-src src_commit=4b7b7721ad9de6039281390762372f364a1f30a6 # v1.6.4
+src=$repo/build/yabasanshiro-pirry-src src_commit=381d4ad9e7118c928231513413318fe18fae138b # v1.6.4 + PR 8
 eigen=$repo/build/yabasanshiro-sa-src/yabause/src/retro_arena/nanogui-sdl/ext/eigen
 eigen_commit=c34a9130bc585b288703bd9716d7efae194974e2
 png=$repo/build/m8/dl/libpng-1.6.37.tar.gz

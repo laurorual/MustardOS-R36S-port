@@ -162,3 +162,4 @@ Syncthing is not running	Syncthing не запущено
 Syncthing is now on	Syncthing увімкнено
 Syncthing is now off	Syncthing вимкнено
 Done	Готово
+Installed: its games open from Explore Content	Встановлено: ігри відкриваються в розділі «Огляд вмісту»

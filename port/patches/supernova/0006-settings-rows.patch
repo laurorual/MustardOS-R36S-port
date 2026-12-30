@@ -4,7 +4,7 @@ capacity, centre LED and undervolt rows; clock caps lowest first; colour
 temperature in ten steps each way.
 
 diff --git a/module/muxcustom.c b/module/muxcustom.c
-index a324d01..e54e96b 100755
+index 24fc7d9..07ecc0c 100755
 --- a/module/muxcustom.c
 +++ b/module/muxcustom.c
 @@ -1427,6 +1427,8 @@ static void init_navigation_group(void) {
@@ -486,10 +486,10 @@ index bd4acce..ca88ba5 100755
      char *battery_pct = generate_number_string(0, 100, 1, NULL, "%", NULL, 1);
      apply_theme_list_drop_down(&theme, ui_lbl_battery_power, ui_dro_battery_power, battery_pct);
 diff --git a/module/muxshare.c b/module/muxshare.c
-index 6632ad2..201d481 100755
+index 47081c2..df4fa3f 100755
 --- a/module/muxshare.c
 +++ b/module/muxshare.c
-@@ -763,6 +763,20 @@ static void ensure_group_focus(mux_focus_list_t *group) {
+@@ -760,6 +760,20 @@ static void ensure_group_focus(mux_focus_list_t *group) {
      mux_focus_next(group);
  }
  
@@ -511,7 +511,7 @@ index 6632ad2..201d481 100755
      mux_item_t **options, mux_item_t **values, mux_item_t **glyphs, mux_item_t **panels, const int count
  ) {
 diff --git a/module/muxshare.h b/module/muxshare.h
-index 7aafd7e..5fad7a5 100755
+index 65eb170..e8d32d7 100755
 --- a/module/muxshare.h
 +++ b/module/muxshare.h
 @@ -188,6 +188,12 @@ int launch_flag(int mode, int held);
@@ -793,7 +793,7 @@ index 83bec24..3c94751 100755
      overlay_display();
  }
 diff --git a/module/ui/ui_muxshare.h b/module/ui/ui_muxshare.h
-index 8b211f7..717a7d8 100755
+index 8b211f7..74692ac 100755
 --- a/module/ui/ui_muxshare.h
 +++ b/module/ui/ui_muxshare.h
 @@ -266,7 +266,16 @@
@@ -830,6 +830,14 @@ index 8b211f7..717a7d8 100755
      POWER(shutdown, "shutdown")                                                                                        \
      POWER(sleep_mode, "sleep_mode")                                                                                    \
      POWER(battery, "battery")                                                                                          \
+@@ -809,4 +827,6 @@
+     WEBSERV(spare_extra, "spare_extra")                                                                                \
+     WEBSERV(spare_final, "spare_final")                                                                                \
+     WEBSERV(spare_more, "spare_more")                                                                                  \
+-    WEBSERV(spare_last, "spare_last")
++    WEBSERV(spare_last, "spare_last")                                                                                  \
++    WEBSERV(spare_address, "spare_address")                                                                           \
++    WEBSERV(spare_local, "spare_local")
 diff --git a/module/ui/ui_muxtweakgen.c b/module/ui/ui_muxtweakgen.c
 index 99b2c96..db696c3 100755
 --- a/module/ui/ui_muxtweakgen.c

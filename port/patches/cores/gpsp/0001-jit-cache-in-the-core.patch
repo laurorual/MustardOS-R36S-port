@@ -1,0 +1,45 @@
+--- a/memmap.c
++++ b/memmap.c
+@@ -100,6 +100,33 @@
+ 
+ 	#include <sys/mman.h>
+ 
++#if defined(ARM64_ARCH) && defined(__linux__)
++
++	// muOS R35S port: the search below finds no room when the frontend's
++	// threads took it (64 MB malloc arenas on both sides of the core; 1 start
++	// in 6 on the console), and the game runs in the slow interpreter. The
++	// core's own zeroed data is always in branch range: the block goes there.
++	#include "common.h"
++
++	static u8 jit_space[ROM_TRANSLATION_CACHE_SIZE + RAM_TRANSLATION_CACHE_SIZE]
++		__attribute__((aligned(65536)));
++
++	void *map_jit_block(unsigned size) {
++		void *p;
++		if (size > sizeof(jit_space) || !_VALIDATE_BLOCK_FN(jit_space, size))
++			return 0;
++		p = mmap(jit_space, size, PROT_READ|PROT_WRITE|PROT_EXEC,
++		         MAP_ANON|MAP_PRIVATE|MAP_FIXED, -1, 0);
++		return p == MAP_FAILED ? 0 : p;
++	}
++
++	void unmap_jit_block(void *bufptr, unsigned size) {
++		// back to plain zeroed data, the address range stays the core's
++		mmap(bufptr, size, PROT_READ|PROT_WRITE, MAP_ANON|MAP_PRIVATE|MAP_FIXED, -1, 0);
++	}
++
++#else
++
+ 	// Posix implementation
+ 	void *map_jit_block(unsigned size) {
+ 		unsigned i;
+@@ -134,6 +161,8 @@
+ 		munmap(bufptr, size);
+ 	}
+ 
++#endif /* ARM64 Linux */
++
+ #endif /* WIN32 */
+ 
+ #endif /* MMAP_JIT_CACHE */

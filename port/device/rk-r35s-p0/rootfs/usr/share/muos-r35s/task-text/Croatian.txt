@@ -162,3 +162,4 @@ Syncthing is not running	Syncthing nije pokrenut
 Syncthing is now on	Syncthing je uključen
 Syncthing is now off	Syncthing je isključen
 Done	Gotovo
+Installed: its games open from Explore Content	Instalirano: igre se otvaraju iz Istraži sadržaj

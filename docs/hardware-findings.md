@@ -1393,6 +1393,19 @@ The open problems behind each "partial" are in STATUS.
 - **Host:** the native host is muOS `muxretro`, not RetroArch. Port patches
   0003, 0006–0012 and 0015 are in the lineage; 0013 and 0014 are
   experimental. (phase4-muxretro-integration.md, phase4-nes-performance.md)
+- **gpSP's JIT** (2026-12-30): its cache must be within reach of the core's
+  code; the core took any `mmap` address and fell back to the interpreter when
+  another heap (64 MB malloc arenas) was in the way (2 of 12 starts). Patch
+  `cores/gpsp/0001` keeps the cache inside the core's own image.
+- **SDL_LockSurface in SDL 2 returns 0 for success**: 2612's code tests it the
+  SDL 3 way (true = success), so the SDL2 build skipped the volume bar's icons.
+- **picante8 `70ed664c` can't open carts in the old ":c:" format** (Celeste):
+  held at `86236842` until MustardOS/picante8 pull request 1 is merged; test
+  Celeste before taking a newer pin (`t2-pico8.sh` has only a text cart).
+- **Vulkan pictures are XBGR8888 on the plane**, GL ones XRGB8888: a KMS grab
+  must ask GETFB2 for the format (`muos-kmsgrab`).
+- **`.local` names:** phones and computers without an own mDNS service ask from
+  an ordinary port and expect a unicast answer there; `mudns` answered 5353 only.
 - **NES (FCEUmm), M2 measurement:**
   - Real game, Super Mario Bros. 3 (MMC3): 59.9 fps, vsync-locked to the
     59.94 Hz panel. Core 5.9–7.1 ms per frame at 1296 MHz, under

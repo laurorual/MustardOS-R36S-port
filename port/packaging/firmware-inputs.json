@@ -4664,7 +4664,7 @@
    "path": "/opt/muos/share/core/gpsp_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "ad2b70fe515fb035e4098d2f6fc6cc361d82f439bc742a262f12b43da0b0473a",
+   "sha256": "7cd36475bfbdbaf9a4def8cb4263429a592936e5b127ee203c506dcc3b8c42c6",
    "origin": "build/m3c/cores/out/gpsp_libretro.so"
   },
   {
@@ -6302,7 +6302,7 @@
    "path": "/opt/muos/share/emulator/drastic/libs/muos-drastic-pad.so",
    "type": "file",
    "mode": "644",
-   "sha256": "5e539225e8e32b97f335d87f72cdab92b91554eab82175ba11cfeb4f6aaf7e2c",
+   "sha256": "8203f5971daf6949d7ee21b824120f744aa77de3d85971abb437b4349131b476",
    "origin": "build/m8/advdrastic/tree/opt/muos/share/emulator/drastic/libs/muos-drastic-pad.so"
   },
   {
@@ -7792,7 +7792,7 @@
    "path": "/usr/bin/muos-kmsgrab",
    "type": "file",
    "mode": "755",
-   "sha256": "c2762364e37c12474c74963c43d8e60e48cd985e1d307e3fed36489ac07f12ee",
+   "sha256": "b4ba7e9ff541de4b72b0098e70e8d48515197159d14eeeb53699abbdfac838df",
    "origin": "build/m15/kmsgrab/tree/usr/bin/muos-kmsgrab"
   },
   {
@@ -10599,21 +10599,21 @@
    "type": "file",
    "mode": "644",
    "sha256": "81d2e2140695d3a3c76c1fa48b8fc34abfee067f6197812c3e842612be5c3ff6",
-   "origin": "build/m19/stage/opt/muos/share/emulator/yabasanshiro-pirry/LICENSE"
+   "origin": "build/m8/yabasanshiro-pirry/tree/opt/muos/share/emulator/yabasanshiro-pirry/LICENSE"
   },
   {
    "path": "/opt/muos/share/emulator/yabasanshiro-pirry/THIRD-PARTY-NOTICES.md",
    "type": "file",
    "mode": "644",
    "sha256": "07f5ccd483982d243ee0cf65f085433db4cfe49d56420fbd02518ab86b317202",
-   "origin": "build/m19/stage/opt/muos/share/emulator/yabasanshiro-pirry/THIRD-PARTY-NOTICES.md"
+   "origin": "build/m8/yabasanshiro-pirry/tree/opt/muos/share/emulator/yabasanshiro-pirry/THIRD-PARTY-NOTICES.md"
   },
   {
    "path": "/opt/muos/share/emulator/yabasanshiro-pirry/yabasanshiro",
    "type": "file",
    "mode": "755",
-   "sha256": "e10e51c8c2aebe861a93c5e17eba936e8499f0f95b3623127312ebd450791a0e",
-   "origin": "build/m19/stage/opt/muos/share/emulator/yabasanshiro-pirry/yabasanshiro"
+   "sha256": "8cf76df744b1df6206dd119a6a599286721237572b62acb4a40888626b32ec08",
+   "origin": "build/m8/yabasanshiro-pirry/tree/opt/muos/share/emulator/yabasanshiro-pirry/yabasanshiro"
   },
   {
    "path": "/opt/muos/share/emulator/davstation",
@@ -11379,7 +11379,7 @@
    "path": "/opt/muos/share/core/arq_gba_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "4d1e677f3bb2f1a969df5c8ba550f4bf48ec3a54a9bcd12e23dc1ee7f0e636ad",
+   "sha256": "5c739f4bd8d0a3aead0ea008c9b5185dea665d75e08e7ae5cab843153712aaf8",
    "origin": "build/m3c/cores/out/arq_gba_libretro.so"
   },
   {

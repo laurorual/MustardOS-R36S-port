@@ -152,9 +152,9 @@ MustardOS team.
   Proxy Settings, a static IP address on Wi-Fi (Wired Network's was
   tested).
 - **Web Dashboard:** `http://muos.local` needs a computer or phone that
-  resolves `.local` names (mDNS: Linux, macOS, recent Windows; most
-  Android browsers do not). Otherwise open `http://` plus the console's
-  address (Connectivity → Wi-Fi shows it).
+  resolves `.local` names (mDNS: Linux, macOS, Windows 10 and later, iPhone,
+  Android 12 and later). Otherwise open the address with numbers that the
+  Web Services screen shows next to the service.
 - Updating through Wi-Fi or the Task Toolkit replaces the system
   partition and the kernel; a new boot loader (rare) needs a full reflash.
 - **An update on the console needs free space on the card** (one with the

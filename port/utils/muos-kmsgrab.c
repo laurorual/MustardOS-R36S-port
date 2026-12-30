@@ -8,7 +8,8 @@
 // Installed as /opt/muos/frontend/mufbset too: "mufbset -g FILE" is the
 // call upstream's web/screen.sh (Remote View) makes; every other mufbset
 // option fails (exit 1), as before when the tool was missing.
-// Formats: 32 bpp XRGB/ARGB8888 and 16 bpp RGB565 (the VOP's).
+// Formats: 32 bpp XRGB/ARGB8888, XBGR/ABGR8888 (Vulkan swapchains, e.g.
+// DavStation; told apart with GETFB2, kernel 5.7+) and 16 bpp RGB565.
 #define _GNU_SOURCE
 #include <errno.h>
 #include <fcntl.h>
@@ -19,6 +20,7 @@
 #include <string.h>
 #include <sys/mman.h>
 #include <unistd.h>
+#include <drm_fourcc.h>
 #include <xf86drm.h>
 #include <xf86drmMode.h>
 
@@ -44,6 +46,13 @@ static int grab(const char *out) {
     if (!fb || !fb->handle) { fprintf(stderr, "muos-kmsgrab: framebuffer %u not readable\n", fb_id); close(fd); return 1; }
     const uint32_t w = fb->width, h = fb->height, pitch = fb->pitch, bpp = fb->bpp;
     if (bpp != 32 && bpp != 16) { fprintf(stderr, "muos-kmsgrab: %u bpp not supported\n", bpp); return 1; }
+    // red in the low byte? GETFB has no format; without GETFB2 it is XRGB
+    int rb = 2;
+    drmModeFB2Ptr fb2 = drmModeGetFB2(fd, fb_id);
+    if (fb2) {
+        if (fb2->pixel_format == DRM_FORMAT_XBGR8888 || fb2->pixel_format == DRM_FORMAT_ABGR8888) rb = 0;
+        drmModeFreeFB2(fb2);
+    }
     int dfd = -1;
     if (drmPrimeHandleToFD(fd, fb->handle, O_RDONLY | O_CLOEXEC, &dfd) != 0) {
         perror("muos-kmsgrab: dma-buf export"); return 1;
@@ -60,8 +69,8 @@ static int grab(const char *out) {
         memcpy(row, map + (size_t) y * pitch, pitch);
         uint8_t *o = rgb + (size_t) y * w * 3;
         for (uint32_t x = 0; x < w; x++) {
-            if (bpp == 32) { // little-endian XRGB8888: B G R X
-                o[x * 3] = row[x * 4 + 2]; o[x * 3 + 1] = row[x * 4 + 1]; o[x * 3 + 2] = row[x * 4];
+            if (bpp == 32) { // little-endian: B G R X, or R G B X (rb 0)
+                o[x * 3] = row[x * 4 + rb]; o[x * 3 + 1] = row[x * 4 + 1]; o[x * 3 + 2] = row[x * 4 + 2 - rb];
             } else { // RGB565
                 const uint16_t v = (uint16_t) (row[x * 2] | row[x * 2 + 1] << 8);
                 const uint8_t r = v >> 11, g = (v >> 5) & 63, b = v & 31;

@@ -165,6 +165,11 @@
     "Syncthing is not running": "Syncthing no s'està executant",
     "Syncthing is now on": "Syncthing està activat",
     "Syncthing is now off": "Syncthing està desactivat",
-    "Done": "Fet"
+    "Done": "Fet",
+    "Installed: its games open from Explore Content": "Instal·lat: els jocs s'obren des d'Explora el contingut"
+  },
+  "muxwebserv": {
+    "The address to use on a computer or phone on the same network as this device.\n\nWeb Dashboard and Virtual Terminal: type it in a browser. SSH and SFTP: it is the host to enter in the app, with the port and login shown on this screen.\n\nIf the .local address does not open, use the IP address.": "L'adreça que cal fer servir en un ordinador o telèfon de la mateixa xarxa que aquest dispositiu.\n\nTauler web i Terminal virtual: escriviu-la en un navegador. SSH i SFTP: és l'amfitrió (host) que cal posar a l'aplicació, amb el port i l'inici de sessió que es mostren en aquesta pantalla.\n\nSi l'adreça .local no s'obre, feu servir l'adreça IP.",
+    "What to enter as username and password in the SSH or SFTP app. It is the same on every device and is not changed here.": "El que cal posar com a usuari i contrasenya a l'aplicació de SSH o SFTP. És igual a tots els dispositius i no es canvia aquí."
   }
 }

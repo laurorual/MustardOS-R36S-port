@@ -30,6 +30,20 @@ quit() {
 }
 trap quit TERM INT HUP
 run_child() { "$@" & child=$!; wait "$child"; rc=$?; child=; return "$rc"; }
+# T3 round 41: an emulator that hangs before its first picture is started once
+# more (muos-start-guard)
+run_guarded() {
+    for again in 1 0; do
+        rm -f "$run/start-hung"
+        "$@" & child=$!
+        /usr/libexec/muos-start-guard "$child" & start_guard=$!
+        wait "$child"; rc=$?; child=
+        kill "$start_guard" 2>/dev/null; wait "$start_guard" 2>/dev/null
+        [ "$again" = 1 ] && [ -e "$run/start-hung" ] || break
+        say "$1 hung at its start: once more"
+    done
+    return "$rc"
+}
 foreground() { muvarctl set system foreground_process "$1" >/dev/null 2>&1 || :; }
 # Performance level (M25; a governor name before), as upstream launch.sh and
 # SET_DEFAULT_GOVERNOR: the content's request (/run/muos/governor, from muOS
@@ -424,7 +438,9 @@ launch_content() {
             run_child /usr/libexec/muos-ppsspp --dav "$content" >> /opt/muos/log/frontend.log 2>&1
         elif [ "$ext" = flycast ] && case "$core $launch" in *ext-davcast*) true ;; *) false ;; esac; then
             run_child /usr/libexec/muos-flycast --dav ${fresh:+"$fresh"} "$content" >> /opt/muos/log/frontend.log 2>&1
-        elif [ "$ext" = davstation ] || [ "$ext" = dsperate ]; then
+        elif [ "$ext" = davstation ]; then
+            run_guarded /usr/libexec/muos-davstation ${fresh:+"$fresh"} "$content" >> /opt/muos/log/frontend.log 2>&1
+        elif [ "$ext" = dsperate ]; then
             run_child "/usr/libexec/muos-$ext" ${fresh:+"$fresh"} "$content" >> /opt/muos/log/frontend.log 2>&1
         elif [ "$ext" = yabasanshiro ] && case "$core $launch" in *ext-yabasanshiro-pirry*) true ;; *) false ;; esac; then
             run_child /usr/libexec/muos-yabasanshiro --pirry ${fresh:+"$fresh"} "$content" >> /opt/muos/log/frontend.log 2>&1

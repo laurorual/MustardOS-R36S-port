@@ -162,3 +162,4 @@ Syncthing is not running	Níl Syncthing ag rith
 Syncthing is now on	Tá Syncthing ar siúl anois
 Syncthing is now off	Tá Syncthing múchta anois
 Done	Déanta
+Installed: its games open from Explore Content	Suiteáilte: osclaítear a chluichí ó Taiscéal Ábhar

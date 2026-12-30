@@ -364,7 +364,7 @@ was built or measured by us; the order is the recommendation.
 |---|---|---|---|
 | 1 | **PS2: ARMSX2 3.0.6 + malisx2 0.8.1** (their build: `build_armsx2.sh`) | the only new console within reach; his R36S: Metal Slug Anthology 100 %, Ratchet & Clank 93-97 % (but ~8 pictures/s), God of War 26 % | a second GPU driver, ~50 MB, a real BIOS, sleep must close it: an optional download on p3 (Extras), not in the image; light 2D games only |
 | 2 | **Naomi and Atomiswave** on the new Flycast v2.7 | the emulator is in the image already and now ~10 points faster | folders, core assignments, BIOS check; needs test ROMs |
-| 3 | **arqGBA 2.6.1** (we ship 2.5 as an option) | same author, active | a pin change and the bench of the three scenes |
+| 3 | **arqGBA**: done 2026-12-30, 2.7 (`1ff6b70f`): same picture as 2.5 from the same state, 7 % less CPU (Metroid Fusion) | | |
 | 4 | **Halo: Combat Evolved** (native port, CC0; DavOS's R36S build is a work in progress) | same class as Pocket Native: goes in Ports, needs the user's own disc | nothing to build here; try its release as a port, then a FAQ line |
 | 5 | **MAILBOX presenting** in the Vulkan display layer (his `vulkan-wsi-layer` patch) | could show more pictures/s in every Vulkan emulator without tearing | touches the driver stack: only with an A/B on PSP and DC |
 

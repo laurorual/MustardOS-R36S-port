@@ -1,0 +1,36 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# T3 round 41: DavStation's first start of a game stayed black for ever once
+# (Vulkan was up, no picture, SIGTERM had no effect); the second start was
+# fine. muos-frontend runs this beside the emulator and starts it once more
+# when it was ended here (/run/muos/start-hung).
+#   muos-start-guard PID   (PID: the emulator, a launcher that exec'ed it)
+# Hung = after 10 s (almost) no pictures since the start (the display's
+# interrupts), and for 3 s none and no work; a start that works all the time
+# (shaders being built) gets 30 s. What each thread waits in goes to stdout
+# (frontend.log) first.
+pid=${1:?PID}
+say() { echo "muos-start-guard: $*"; }
+pictures() { awk '/vop/ { for (i = 2; i < NF && $i ~ /^[0-9]+$/; i++) n += $i } END { print n + 0 }' /proc/interrupts; }
+ticks() { sed 's/.*) //' "/proc/$pid/stat" 2>/dev/null | awk '{ print $12 + $13 }'; } # 100 per second
+state() { sed 's/.*) //' "/proc/$pid/stat" 2>/dev/null | cut -c1; }
+sleep 1
+first=$(pictures) n=1
+while [ "$n" -lt 40 ]; do
+    p=$(pictures) t=$(ticks)
+    sleep 3
+    s=$(state)
+    case $s in '' | Z) exit 0 ;; T) continue ;; esac # ended; stopped by the sleep
+    n=$((n + 3)) p2=$(pictures) t2=$(ticks)
+    [ $((p2 - first)) -lt 60 ] || exit 0 # it draws
+    [ "$n" -ge 10 ] && [ "$p2" = "$p" ] || continue
+    [ $((t2 - t)) -lt 30 ] || [ "$n" -ge 30 ] || continue
+    say "no picture $n s after the start ($((t2 - t)) ticks in 3 s): ending $pid"
+    for d in /proc/"$pid"/task/*; do
+        echo "  ${d##*/} $(cat "$d/comm" 2>/dev/null) $(sed 's/.*) //' "$d/stat" 2>/dev/null | cut -c1) $(cat "$d/wchan" 2>/dev/null) [$(cat "$d/syscall" 2>/dev/null)]"
+    done
+    grep 'r-xp' "/proc/$pid/maps" 2>/dev/null | awk '{ print "  " $1, $6 }'
+    : > /run/muos/start-hung
+    kill -KILL "$pid"
+    exit 0
+done

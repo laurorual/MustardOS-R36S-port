@@ -50,6 +50,16 @@ ADD = {
         "mupen64plus - standalone - glide": ext("Mupen64Plus - Standalone - Glide", "ext-mupen64plus-gliden64",
                                                    "mupen64plus.sh", control="modern")},
     "ScummVM": {"scummvm-sa": ext("ScummVM - Standalone", "ext-scummvm", "scummvm.sh")},
+    # T3 round 41: Extras of 2606 that 2612 replaced by cores this port does
+    # not have (AnyBOR, LibReXRoar) or left out; the first game installs them
+    "OpenBOR": {f"openbor v{v} - standalone": ext(f"OpenBOR v{v} - Standalone", f"ext-openbor{v}", "openbor.sh")
+                for v in ("7530", "7142", "6412", "4432")},
+    "Dragon and Tandy": {"xroar": ext("XRoar (CoCo 2)", "ext-xroar", "xroar.sh"),
+                         "xroar - coco 3": ext("XRoar (CoCo 3)", "coco3", "xroar.sh"),
+                         "xroar - dragon 64": ext("XRoar (Dragon 64)", "dragon64", "xroar.sh")},
+    "Crisp Game Lib": {"crisp": ext("Crisp Game Lib", "ext-crisp", "crisp.sh")},
+    "Book Reader": {"mreader landscape": ext("mReader (Landscape)", "ext-mreader-landscape", "mreader.sh"),
+                    "mreader portrait": ext("mReader (Portrait)", "ext-mreader-portrait", "mreader.sh")},
 }
 ADD_LIBRETRO = {
     "Nintendo N64": {"mupen64plus-pirry": {"name": "Mupen64Plus - Pirry", "core": "mupen64plus_pirry_libretro.so",
@@ -57,7 +67,9 @@ ADD_LIBRETRO = {
 }
 # systems no manifest of upstream defines for this device
 SYSTEMS = {"Nintendo 3DS": ("Nintendo", {"catalogue": "Nintendo 3DS", "lookup": 0, "default": "pocketnative",
-                                         "friendly": ["nintendo3ds", "n3ds", "3ds"], "bios": []})}
+                                         "friendly": ["nintendo3ds", "n3ds", "3ds"], "bios": []}),
+           "Crisp Game Lib": ("Game Engine", {"catalogue": "Crisp Game Lib Portable", "lookup": 0,
+                                              "default": "crisp", "friendly": ["cglpsdl2", "crisp"], "bios": []})}
 
 
 def main(roux, internal, table, core_dir, out):

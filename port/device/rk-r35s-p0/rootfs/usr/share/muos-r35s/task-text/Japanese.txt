@@ -162,3 +162,4 @@ Syncthing is not running	Syncthingは動作していません
 Syncthing is now on	Syncthingをオンにしました
 Syncthing is now off	Syncthingをオフにしました
 Done	完了
+Installed: its games open from Explore Content	インストール済み：ゲームはコンテンツ探索から開きます

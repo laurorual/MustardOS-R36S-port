@@ -162,3 +162,4 @@ Syncthing is not running	Syncthing körs inte
 Syncthing is now on	Syncthing är nu på
 Syncthing is now off	Syncthing är nu av
 Done	Klart
+Installed: its games open from Explore Content	Installerat: spelen öppnas från Utforska innehåll

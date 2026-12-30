@@ -36,6 +36,7 @@ for d in file:saves state:states; do
     done
 done
 mkdir -p "$store/theme" "$store/port/seeded-theme" "$state/profile-state" "$state/news" "$store/info/name"
+# -L: MustardOS/active.txt is a link on the read-only root (stage-supernova.sh)
 for t in "$share"/theme/*/; do
     t=${t%/}; n=${t##*/}
     [ "$n" = override ] && continue
@@ -45,7 +46,7 @@ for t in "$share"/theme/*/; do
     old=$store/theme/$n
     if [ -d "$old" ] && [ -s "$t/version.txt" ] && ! cmp -s "$t/version.txt" "$old/version.txt"; then
         mkdir -p "$store/port/theme-old"; rm -rf "${store:?}/port/theme-old/$n" "${old:?}.tmp"
-        if cp -R "$t" "$old.tmp"; then
+        if cp -RL "$t" "$old.tmp"; then
             [ ! -f "$old/active.txt" ] || cp "$old/active.txt" "$old.tmp/active.txt"
             mv "$old" "$store/port/theme-old/$n" && mv "$old.tmp" "$old" &&
                 echo "$(date) theme $n: $(cat "$store/port/theme-old/$n/version.txt" 2>/dev/null) -> $(cat "$t/version.txt")" >> "$log"
@@ -55,7 +56,7 @@ for t in "$share"/theme/*/; do
     fi
     [ -e "$store/port/seeded-theme/$n" ] && continue
     if [ ! -e "$store/theme/$n" ]; then
-        cp -R "$t" "$store/theme/$n.tmp" && mv "$store/theme/$n.tmp" "$store/theme/$n" || {
+        cp -RL "$t" "$store/theme/$n.tmp" && mv "$store/theme/$n.tmp" "$store/theme/$n" || {
             rm -rf "${store:?}/theme/$n.tmp"; echo "$(date) theme $n: copy failed" >> "$log"; continue; }
         echo "$(date) theme $n copied" >> "$log"
     fi

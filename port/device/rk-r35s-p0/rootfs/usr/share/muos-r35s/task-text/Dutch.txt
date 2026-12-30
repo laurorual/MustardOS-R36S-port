@@ -162,3 +162,4 @@ Syncthing is not running	Syncthing draait niet
 Syncthing is now on	Syncthing staat nu aan
 Syncthing is now off	Syncthing staat nu uit
 Done	Klaar
+Installed: its games open from Explore Content	Geïnstalleerd: de spellen openen via Inhoud verkennen

@@ -162,3 +162,4 @@ Syncthing is not running	Syncthing لا يعمل
 Syncthing is now on	تم تشغيل Syncthing
 Syncthing is now off	تم إيقاف Syncthing
 Done	تم
+Installed: its games open from Explore Content	تم التثبيت: تُفتح الألعاب من استكشاف المحتوى

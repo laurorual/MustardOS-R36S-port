@@ -130,14 +130,19 @@ restart (not a power-off) an RTL8821CU sometimes fails to start: unplug
 it and plug it back. If it still finds nothing, open an issue and attach
 `MUOS/log/network-last.log` from the card (see below).
 
-**Where do I find the console's IP address, to copy games over Wi-Fi?**
-Information → Device Details → **IP Address** (in the Network section),
-with the console connected to Wi-Fi. To copy files, turn on
-Configuration → Connectivity → Web Services → **Secure File Transfer**
-and, in an SFTP app on a PC or phone on the same network, use that
-number as the address (something like `192.168.1.50`), port **2022**, user
-**muos**, password **muos**. `muos.local` doesn't work in most Android
-apps: use the number.
+**How do I copy games over Wi-Fi? Which address do I use?**
+Everything is in Configuration → Connectivity → Web Services, with the console
+connected to Wi-Fi. Turn a service on: the list shows its address, and the
+service's own screen also shows the `.local` address, the port, the username and
+the password. The PC or phone must be on the same network.
+- **Web Dashboard** (the easiest): type the address in a browser, something like
+  `http://192.168.1.50` or `http://muos.local`. To upload or delete files it asks
+  for the code under Connectivity → Web Dashboard Code.
+- **Secure File Transfer**: in an SFTP app (FileZilla, WinSCP...), server
+  `192.168.1.50`, port **2022**, username **muos**, password **muos**.
+- **Secure Shell (SSH)**: `ssh root@192.168.1.50`, password **root**.
+
+If `muos.local` doesn't open (some older Android phones), use the numbers.
 
 **Can I use my phone's internet instead of Wi-Fi?**
 Yes, with an Android phone: plug it into the USB-C port and turn on

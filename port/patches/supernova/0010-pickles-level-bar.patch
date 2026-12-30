@@ -7,6 +7,7 @@ pause menu's Wi-Fi glyph follows the radio after a sleep.
 
 SPDX-License-Identifier: GPL-3.0
 ---
+
 diff --git a/retro/input/hotkeys.c b/retro/input/hotkeys.c
 index 92d39ed..2fa7b0f 100755
 --- a/retro/input/hotkeys.c
@@ -52,10 +53,10 @@ index 92d39ed..2fa7b0f 100755
      }
 diff --git a/retro/input/level_osd.c b/retro/input/level_osd.c
 new file mode 100644
-index 0000000..9ebbde5
+index 0000000..45b391d
 --- /dev/null
 +++ b/retro/input/level_osd.c
-@@ -0,0 +1,442 @@
+@@ -0,0 +1,438 @@
 +#include <unistd.h>
 +#include <stdio.h>
 +#include <stdlib.h>
@@ -116,15 +117,13 @@ index 0000000..9ebbde5
 +
 +    const uint32_t rgb = theme.bar.icon & 0xFFFFFFu;
 +    const int opa = theme.bar.icon_alpha;
-+    if (SDL_LockSurface(s)) {
-+        for (int y = 0; y < s->h; y++) {
-+            uint32_t *row = (uint32_t *) ((uint8_t *) s->pixels + y * s->pitch);
-+            for (int x = 0; x < s->w; x++) {
-+                const uint32_t a = (row[x] >> 24) * (uint32_t) opa / 255u;
-+                row[x] = a << 24 | rgb;
-+            }
++    /* a converted surface needs no lock (and SDL2 and SDL3 differ in what the lock returns) */
++    for (int y = 0; y < s->h; y++) {
++        uint32_t *row = (uint32_t *) ((uint8_t *) s->pixels + y * s->pitch);
++        for (int x = 0; x < s->w; x++) {
++            const uint32_t a = (row[x] >> 24) * (uint32_t) opa / 255u;
++            row[x] = a << 24 | rgb;
 +        }
-+        SDL_UnlockSurface(s);
 +    }
 +    return s;
 +}
@@ -466,10 +465,8 @@ index 0000000..9ebbde5
 +                if (gap < 0) gap = 0;
 +                const int gx = gap, gy = (ph - g->h) / 2;
 +                const int w = gx + g->w > pw ? pw - gx : g->w, h = gy + g->h > ph ? ph - gy : g->h;
-+                if (gy >= 0 && w > 0 && h > 0 && SDL_LockSurface(g)) {
++                if (gy >= 0 && w > 0 && h > 0)
 +                    over(px, pw * 4, gx, gy, w, h, 0, 255, (const uint32_t *) g->pixels, g->pitch / 4);
-+                    SDL_UnlockSurface(g);
-+                }
 +                SDL_FreeSurface(g);
 +            }
 +            if (gap < 0) gap = 0;
@@ -532,7 +529,7 @@ index 0000000..a4c54aa
 + * muos-levelbar.so (ports, applications, standalone emulators). 1 = ok. */
 +int level_osd_export(const char *dir);
 diff --git a/retro/ui/ui_pause.c b/retro/ui/ui_pause.c
-index 73320a2..d07a085 100755
+index f74ebc8..3546627 100755
 --- a/retro/ui/ui_pause.c
 +++ b/retro/ui/ui_pause.c
 @@ -888,6 +888,9 @@ static void restore_header_chrome(void) {

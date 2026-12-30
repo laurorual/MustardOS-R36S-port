@@ -2114,7 +2114,8 @@
     "Syncthing is not running": "Syncthing 未執行",
     "Syncthing is now on": "Syncthing 已開啟",
     "Syncthing is now off": "Syncthing 已關閉",
-    "Done": "完成"
+    "Done": "完成",
+    "Installed: its games open from Explore Content": "已安裝：請在「瀏覽內容」中開啟遊戲"
   },
   "muxterm": {
     "Mustard Terminal": "Mustard 終端"
@@ -2385,6 +2386,8 @@
     "Web Dashboard": "網頁控制檯",
     "Web Port": "Web埠",
     "Web Services": "Web服務",
-    "Whether this service runs.\n\nEach one costs a little battery and memory while it is on, so leave off what you do not use.": "此服務是否執行。\n\n每個服務在開啟時都會消耗一點電量和記憶體，因此不用的請關閉。"
+    "Whether this service runs.\n\nEach one costs a little battery and memory while it is on, so leave off what you do not use.": "此服務是否執行。\n\n每個服務在開啟時都會消耗一點電量和記憶體，因此不用的請關閉。",
+    "The address to use on a computer or phone on the same network as this device.\n\nWeb Dashboard and Virtual Terminal: type it in a browser. SSH and SFTP: it is the host to enter in the app, with the port and login shown on this screen.\n\nIf the .local address does not open, use the IP address.": "在與本裝置同一網路的電腦或手機上使用的位址。\n\nWeb 面板和虛擬終端機：在瀏覽器中輸入。SSH 和 SFTP：這是要在應用程式中填寫的主機，並使用本畫面顯示的連接埠和登入資訊。\n\n如果 .local 位址打不開，請使用 IP 位址。",
+    "What to enter as username and password in the SSH or SFTP app. It is the same on every device and is not changed here.": "在 SSH 或 SFTP 應用程式中填寫的使用者名稱和密碼。所有裝置都相同，且不能在此變更。"
   }
 }

@@ -21,6 +21,8 @@ New from MustardOS:
 - **The Web Dashboard manages the card**: upload, download, rename and delete
   files, see the screen and press buttons from a browser. It asks for the code
   shown on the console.
+- **The Web Services screens say where to go**: each service (SSH, SFTP, Web
+  Dashboard, Virtual Terminal) shows its address, port and login.
 - **Device Link** (Direct Link until now), **settings profiles**, **hooks**
   (your own scripts at the start of the system or of a game) and new
   **diagnostic reports** in the Task Toolkit.
@@ -29,6 +31,16 @@ New from MustardOS:
 
 Better on this console:
 
+- **`http://muos.local` opens the Web Dashboard** from phones and computers on
+  the same Wi-Fi while a web service is on; it never answered most of them.
+- **DraStic: a tap of Fn opens its menu.** Fn with a volume button still changes
+  the brightness.
+- **GBA (gpSP) always runs at full speed**: about one start in six silently ran
+  the slow way.
+- A PlayStation game that stays black at its start (DavStation, seen once) is
+  ended and started again by itself.
+- Screenshots of PlayStation games have the right colours.
+- Newer emulators: arqGBA 2.7 (GBA) and YabaSanshiro-pirry (Saturn).
 - **The menu rests completely** when nothing moves: 0 % of the processor
   instead of 8 %.
 - Installed Extras (mReader, OpenBOR and others) open right after the

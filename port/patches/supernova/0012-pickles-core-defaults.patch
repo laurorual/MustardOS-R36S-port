@@ -22,6 +22,21 @@ index 0000000..4176e06
 +};
 +
 +COREDEF_CORE(mupen64plus_pirry, "mupen64plus_pirry", options);
+diff --git a/retro/coreinfo/cores.c b/retro/coreinfo/cores.c
+index f4f08cc..232a1ae 100755
+--- a/retro/coreinfo/cores.c
++++ b/retro/coreinfo/cores.c
+@@ -30,7 +30,9 @@ const struct coreinfo_core coreinfo_cores[] = {
+      .netplay = coreinfo_rule_blocked},
+     {"mame2010", NO_SAVE_STATES},
+     {"minivmac", NO_SAVE_STATES},
+-    {"mupen64plus_next", .state_warmup_frames = 1},
++    {"mupen64plus_next", .state_warmup_frames = 5},
++    {"mupen64plus_pirry", .run_ahead = coreinfo_rule_unsupported, .netplay = coreinfo_rule_unsupported,
++     .state_warmup_frames = 5},
+     {"nxengine", NO_SAVE_STATES},
+     {"openlara", NO_SAVE_STATES},
+     {"picante8", .run_ahead = coreinfo_rule_unsupported, .netplay = coreinfo_rule_unsupported},
 diff --git a/retro/settings/settings.c b/retro/settings/settings.c
 index ed16a35..958ad73 100755
 --- a/retro/settings/settings.c

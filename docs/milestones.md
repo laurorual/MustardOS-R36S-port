@@ -48,8 +48,33 @@ newest official patch, checked again on 2026-12-30), `build/m25/upstream`.
 - **Found on the way:** `ROMS/BOOKS` for Chutney (there was no folder for it).
   SDL Sopwith (PortMaster) stays black with SDL's PipeWire driver, on v1.3.4.3
   as well: STATUS "Open problems".
-- **Not tested:** a second card, headphones, Bluetooth and USB Function with a
-  PC on 2612 (T3); Device Link with a second console; any other model.
+- **T3 round 41** (2026-12-30, m25e): 3 to 6, 8, 9 and 11 OK (headphones,
+  Bluetooth, sleep, dashboard, Chutney, MTP on 5.10); 7 (second card) and 12
+  (original32) still to do. After a sleep a USB-C headphone plays on the
+  speaker for a few seconds: stays so (the user).
+- **Fixed after it (m25f):**
+  - Alternative Theme: any choice failed (a theme's `active.txt` was on the
+    read-only root); it is a setting on p3 now.
+  - N64 pirry: the auto state is loaded after 5 warm-up frames (rejected before).
+  - Volume and brightness icons in Pickles, all standalones and ports.
+  - DraStic: a tap of Fn opens its menu (`muos-drastic-pad`).
+  - DavStation's black first start: not reproduced in 15 starts; a guard
+    (`muos-start-guard`) logs, ends and restarts a start without a picture.
+  - OpenBOR, XRoar, Crisp Game Lib and mReader are offered as cores again and
+    their install tasks say where the games go. Crisp comes without games, as
+    in MustardOS (it reads `.js` games from a `games` folder).
+  - gpSP's JIT, Bluetooth pairings through Install on exFAT, screenshots with
+    red and blue swapped under Vulkan, log lines repeated for ever.
+- **muos.local and addresses** (asked by the user): `mudns` runs while a web
+  service is on and answers ordinary (unicast) queries; the Web Services list
+  and pages show address, port and login. T2: a PC opened
+  `http://muos.local/`, and a query from an ordinary port is answered.
+- **Emulator updates** (2026-12-30): taken arqGBA 2.7 and YabaSanshiro-pirry
+  `381d4ad9`. Picante8 `70ed664c` held back (hardware-findings). No change
+  upstream in DavPSP, DavStation, DSperate, DraStic, PPSSPP, Flycast,
+  Mupen64Plus-pirry, Pocket Native, ScummVM, RetroArch.
+- **Not tested:** a second card on 2612 (T3); Device Link with a second
+  console; any other model.
 
 ## Hotfix v1.3.4.3 (published 2026-12-29, m21zd)
 

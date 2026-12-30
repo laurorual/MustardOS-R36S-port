@@ -162,3 +162,4 @@ Syncthing is not running	Syncthing non è in esecuzione
 Syncthing is now on	Syncthing è attivo
 Syncthing is now off	Syncthing è disattivato
 Done	Fatto
+Installed: its games open from Explore Content	Installato: i giochi si aprono da Esplora contenuti

@@ -165,6 +165,11 @@
     "Syncthing is not running": "Níl Syncthing ag rith",
     "Syncthing is now on": "Tá Syncthing ar siúl anois",
     "Syncthing is now off": "Tá Syncthing múchta anois",
-    "Done": "Déanta"
+    "Done": "Déanta",
+    "Installed: its games open from Explore Content": "Suiteáilte: osclaítear a chluichí ó Taiscéal Ábhar"
+  },
+  "muxwebserv": {
+    "The address to use on a computer or phone on the same network as this device.\n\nWeb Dashboard and Virtual Terminal: type it in a browser. SSH and SFTP: it is the host to enter in the app, with the port and login shown on this screen.\n\nIf the .local address does not open, use the IP address.": "An seoladh le húsáid ar ríomhaire nó ar fhón ar an líonra céanna leis an ngléas seo.\n\nDeais Ghréasáin agus Teirminéal Fíorúil: clóscríobh i mbrabhsálaí é. SSH agus SFTP: is é an t-óstach le cur isteach san aip é, leis an bport agus an logáil isteach ar an scáileán seo.\n\nMura n-osclaíonn an seoladh .local, úsáid an seoladh IP.",
+    "What to enter as username and password in the SSH or SFTP app. It is the same on every device and is not changed here.": "An t-ainm úsáideora agus an pasfhocal le cur isteach san aip SSH nó SFTP. Tá siad mar an gcéanna ar gach gléas agus ní athraítear anseo iad."
   }
 }

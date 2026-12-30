@@ -84,7 +84,7 @@ nestopia https://github.com/libretro/nestopia 349bc90ce4963b73120104590b3d6d893c
 mesen https://github.com/libretro/Mesen db07fcfce64cb09e95b4c61bff39d94c457eeddb 7c432f8b2409af5d51156095358f8c16b637c14486c8d9bfefe15046beb1b45a Libretro/mesen_libretro.so GPL-3.0
 swanstation https://github.com/libretro/swanstation 631f0fb31b809e0f889d7c551fe695788e39c1d3 0d13998b9f1ef78e00c963ad4240d235c9f982450d11e543c4f123184ac0eac0 b/swanstation_libretro.so GPL-3.0
 arqn64 https://github.com/Arqulation/arqN64 88239f407d94553fd067ec7e863e2712631d5125 5385cf38929055b4837fcae3a466b3f48adc679a6e798ba3d4c6cd39ad50e943 b/arq_n64_libretro.so GPL-2.0
-arqgba https://github.com/Arqulation/arqGBA 17e84e839598033c006921d174bb0e72e33852bc 61e4581f8e5ceb2048806895ea30367620573e154ee3e2cd5bc93a3d32678dd0 b/arq_gba_libretro.so GPL-2.0
+arqgba https://github.com/Arqulation/arqGBA 1ff6b70fbf8ae12488145645adfe6c52b964b881 6ab64010d58c9da0912b9fd3b6262af161d13cacc22ed4caaa3d42ee9755dbd3 b/arq_gba_libretro.so GPL-2.0
 gearboy https://github.com/drhelius/Gearboy d931cc2af9e66bc96c14c06789d129d8cec61367 8636971a9de27e936e332dacc108dccfefbbe9296a21fdcfdcb7df60e22aecf6 platforms/libretro/gearboy_libretro.so GPL-3.0
 EOF
 }

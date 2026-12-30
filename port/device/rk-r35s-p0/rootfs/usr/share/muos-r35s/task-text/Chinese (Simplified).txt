@@ -162,3 +162,4 @@ Syncthing is not running	Syncthing 未运行
 Syncthing is now on	Syncthing 已开启
 Syncthing is now off	Syncthing 已关闭
 Done	完成
+Installed: its games open from Explore Content	已安装：请在“浏览内容”中打开游戏

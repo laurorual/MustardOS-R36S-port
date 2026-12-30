@@ -162,3 +162,4 @@ Syncthing is not running	Syncthing नहीं चल रहा है
 Syncthing is now on	Syncthing अब चालू है
 Syncthing is now off	Syncthing अब बंद है
 Done	पूरा हुआ
+Installed: its games open from Explore Content	इंस्टॉल हो गया: इसके गेम सामग्री खोजें से खुलते हैं

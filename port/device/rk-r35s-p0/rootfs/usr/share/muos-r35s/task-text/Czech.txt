@@ -162,3 +162,4 @@ Syncthing is not running	Syncthing neběží
 Syncthing is now on	Syncthing je zapnutý
 Syncthing is now off	Syncthing je vypnutý
 Done	Hotovo
+Installed: its games open from Explore Content	Nainstalováno: hry se otevírají v Procházet obsah

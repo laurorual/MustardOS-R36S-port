@@ -165,6 +165,11 @@
     "Syncthing is not running": "Syncthing kjører ikke",
     "Syncthing is now on": "Syncthing er nå på",
     "Syncthing is now off": "Syncthing er nå av",
-    "Done": "Ferdig"
+    "Done": "Ferdig",
+    "Installed: its games open from Explore Content": "Installert: spillene åpnes fra Utforsk innhold"
+  },
+  "muxwebserv": {
+    "The address to use on a computer or phone on the same network as this device.\n\nWeb Dashboard and Virtual Terminal: type it in a browser. SSH and SFTP: it is the host to enter in the app, with the port and login shown on this screen.\n\nIf the .local address does not open, use the IP address.": "Adressen for en datamaskin eller telefon på samme nettverk som denne enheten.\n\nNettpanel og virtuell terminal: skriv den i en nettleser. SSH og SFTP: det er verten du oppgir i appen, sammen med porten og innloggingen på denne skjermen.\n\nHvis .local-adressen ikke åpnes, bruk IP-adressen.",
+    "What to enter as username and password in the SSH or SFTP app. It is the same on every device and is not changed here.": "Brukernavn og passord for SSH- eller SFTP-appen. De er like på alle enheter og endres ikke her."
   }
 }

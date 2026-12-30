@@ -29,5 +29,5 @@ if [ "$(/usr/libexec/muos-extra status "$NAME")" != installed ]; then
 	TASK_ERROR "extra_failed" "$(T 'Could not be installed') ($(tail -n 1 /run/muos/extra-install.err 2>/dev/null | sed 's/^muos-extra: //'))"
 	exit 1
 fi
-TASK_COMPLETE "$(T 'Installed: open it from Applications')"
+TASK_COMPLETE "$(T 'Installed')"
 exit 0

@@ -162,3 +162,4 @@ Syncthing is not running	Syncthing no s'està executant
 Syncthing is now on	Syncthing està activat
 Syncthing is now off	Syncthing està desactivat
 Done	Fet
+Installed: its games open from Explore Content	Instal·lat: els jocs s'obren des d'Explora el contingut

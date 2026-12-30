@@ -73,7 +73,7 @@ the bundle), patches in `port/patches/cores`.
 | Core | Upstream @ commit | Licence | State |
 |---|---|---|---|
 | snes9x2005 | libretro/snes9x2005 `a79dfe90` | Snes9x licence (NC) | open |
-| gpsp | libretro/gpsp `5819380c` | GPL-2.0 | open |
+| gpsp | libretro/gpsp `5819380c` + `port/patches/cores/gpsp` (the JIT cache inside the core) | GPL-2.0 | open |
 | picodrive | libretro/picodrive `1890c293` | PicoDrive licence (NC) | open |
 | pcsx_rearmed | libretro/pcsx_rearmed `7b0e8f8f` | GPL-2.0 | open |
 | stella2014 | libretro/stella2014-libretro `7d1361e4` | GPL-2.0 | open |
@@ -83,7 +83,7 @@ the bundle), patches in `port/patches/cores`.
 | prboom, ecwolf, nxengine, tyrquake, vitaquake2, atari800, a5200, cap32, supergrafx, pcfx, vb, vice_x64, hatari, puae2021 (M16) | pinned in `build-cores.sh` | GPL-2.0 (nxengine GPL-3.0) | open |
 | quasi88 (BSD-3-Clause), potator (Unlicense), gw (Zlib), neocd (LGPL-3.0), np2kai (MIT) (M16) | pinned in `build-cores.sh` (np2kai with `port/patches/cores/np2kai`) | as listed | open |
 | tic80 (MIT), ardens (MIT), vircon32 (BSD-3-Clause), chailove (MIT), mgba (MPL-2.0), swanstation (GPL-3.0), gearboy (GPL-3.0) (M16 batch 2) | pinned in `build-cores.sh` | as listed | open |
-| arqGBA v2.5 (P3) | Arqulation/arqGBA `17e84e83` with its submodule arqulators | GPL-2.0; parts MPL-2.0 (mGBA) and MIT (SameBoy) | open |
+| arqGBA v2.7 (P3) | Arqulation/arqGBA `1ff6b70f` with its submodule arqulators | GPL-2.0; parts MPL-2.0 (mGBA) and MIT (SameBoy) | open |
 | Genesis Plus GX, Snes9x (M16 batch 2) | pinned in `build-cores.sh` | non-commercial (their own licences) | open (NC, see conditions) |
 | PrBoom `prboom.wad`, ECWolf `ecwolf.pk3`, Cave Story data (M16) | internal `550cc58f` init/MUOS/bios (hash-checked in `build-image.sh`) | GPL-2.0 (the two engine files); Cave Story: freeware by Studio Pixel, redistributed as by libretro and MustardOS | open (engine files); community practice (Cave Story) |
 | bluemsx | libretro/blueMSX-libretro `e3086eb5` | GPL-2.0 | open |
@@ -123,7 +123,7 @@ from other repositories.
 | DavPSP v1.0.0 (djparentx's PPSSPP 1.20.4 fork, P3) | djparentx/DavPSP `e6e36db7` (tag v1.0.0), built from the ppsspp tarball + its v1.20.4..v1.0.0 diff (`build-ppsspp-sa.sh build dav`); bundles SoundTouch | GPL-2.0+; SoundTouch LGPL-2.1 (`SOUNDTOUCH-COPYING.TXT` beside the binary) | open |
 | Flycast standalone v2.7 (jokubasver's build, decision 103) | flycast2 tarball + the `flycast-v2.7*` patches and PGO profile of lcdyk0517/3326_cores_builds `17ad2102` (as PPSSPP above) + `port/patches/flycast-jk`; static SoundTouch `b281fda4` (LGPL-2.1; relinkable from the source bundle) | GPL-2.0 | open |
 | YabaSanshiro standalone | christianhaitian/yabasanshiro-standalone `c7618d2e` + dArkOS patches + `port/patches/yabasanshiro-sa`; Boost 1.83.0 static | GPL-2.0; Boost BSL-1.0 | open |
-| YabaSanshiro-pirry 1.6.4 (P3) | pirrypirrypirry/yabasanshiro-pirry `4b7b7721` + `port/patches/yabasanshiro-pirry`; Musashi, rcheevos, pugixml, json, stb MIT; nanogui BSD-3; NanoVG, zlib zlib; Eigen MPL-2.0; Entypo font CC BY-SA 4.0 | GPL-2.0-or-later | open |
+| YabaSanshiro-pirry 1.6.4 (P3) | pirrypirrypirry/yabasanshiro-pirry `381d4ad9` + `port/patches/yabasanshiro-pirry`; Musashi, rcheevos, pugixml, json, stb MIT; nanogui BSD-3; NanoVG, zlib zlib; Eigen MPL-2.0; Entypo font CC BY-SA 4.0 | GPL-2.0-or-later | open |
 | DavStation v1.0.0 (DuckStation fork by djparentx, P3) | djparentx/DavStation `269e2b65` (tag v1.0.0) + `port/patches/davstation`; OpenBIOS (PCSX-Redux, pcsx-redux/nugget `7d8f44d6`, MIT, `OPENBIOS-LICENSE` beside the binary) built by `build-openbios.sh`; files "GPL-3.0 OR CC-BY-NC-ND-4.0" are used under GPL-3.0; private libs: SDL 3.2.0 (zlib), SoundTouch (LGPL-2.1, shared), shaderc and SPIRV-Cross (Apache-2.0); static cpuinfo, libwebp, libbacktrace (BSD); others in `resources/thirdparty.html` | GPL-3.0 | open |
 | DavCast v1.0.0 (Flycast fork by djparentx, P3) | djparentx/Davcast `4b55f997` (tag v1.0.0) + `port/patches/davcast` (`pgo.tar.gz` is our own profile); static SoundTouch `b281fda4` (LGPL-2.1; relinkable from the source bundle) | GPL-2.0 | open |
 | DSperate v4.6.0 (P3) | beebono/DSperate `6e87946d`; its analog controls database (no licence) is blanked in our build; bundles FAAD2 (GPL-2.0-or-later), libslirp (BSD-3-Clause), rcheevos (MIT) and FreeBIOS (`LICENSE.freebios` beside the binary); `port/patches/dsperate/pgo.tar.gz` is our own profile | GPL-3.0 | open |

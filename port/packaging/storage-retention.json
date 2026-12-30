@@ -11,15 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m21zb": {
-      "reason": "m21za + the v1.3.4.2 hotfix: kernel 5.10 with CONFIG_COMPACTION (-DavOS2), clones' volume keys and sticks (#11, #13), Wi-Fi signal (#15), ARCHIVE folder (#12), dmesg -S; the rootfs for v1.3.4.2; Recovery 2026-12-28 to 29 (round 39 passed)",
-      "files": [
-        "dist/firmware/test128-m21zb.img.zst",
-        "dist/firmware/test128-m21zb.img.zst.sha256",
-        "dist/firmware/test128-m21zb.manifest",
-        "build/m3a/test128-m21zb.p2.img"
-      ]
-    },
     "test128-m21zc": {
       "reason": "m21zb + the v1.3.4.3 hotfix: battery screen when the charger starts the console (#11, #19), SDL3 ports under the volume bar (#16), skip.ini (#11), Design Capacity (#15), ports' clean end on Fn+Start, Scrappy over USB tethering (#18); the rootfs for v1.3.4.3; replaced by m21zd",
       "files": [
@@ -45,6 +36,15 @@
         "dist/firmware/test128-m25e.img.zst.sha256",
         "dist/firmware/test128-m25e.manifest",
         "build/m3a/test128-m25e.p2.img"
+      ]
+    },
+    "test128-m25f": {
+      "reason": "m25e + the fixes of round 41 (icons, N64 resume, DraStic menu, muos.local, arqGBA 2.7); the rootfs for v2.0.0; waits for round 42",
+      "files": [
+        "dist/firmware/test128-m25f.img.zst",
+        "dist/firmware/test128-m25f.img.zst.sha256",
+        "dist/firmware/test128-m25f.manifest",
+        "build/m3a/test128-m25f.p2.img"
       ]
     }
   },

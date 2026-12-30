@@ -165,6 +165,11 @@
     "Syncthing is not running": "Syncthing در حال اجرا نیست",
     "Syncthing is now on": "Syncthing روشن شد",
     "Syncthing is now off": "Syncthing خاموش شد",
-    "Done": "انجام شد"
+    "Done": "انجام شد",
+    "Installed: its games open from Explore Content": "نصب شد: بازی‌ها از کاوش محتوا باز می‌شوند"
+  },
+  "muxwebserv": {
+    "The address to use on a computer or phone on the same network as this device.\n\nWeb Dashboard and Virtual Terminal: type it in a browser. SSH and SFTP: it is the host to enter in the app, with the port and login shown on this screen.\n\nIf the .local address does not open, use the IP address.": "نشانی‌ای که در رایانه یا گوشیِ متصل به همین شبکه استفاده می‌کنید.\n\nداشبورد وب و پایانهٔ مجازی: آن را در مرورگر وارد کنید. ‏SSH و SFTP: میزبانی است که همراه با درگاه و اطلاعات ورودِ همین صفحه در برنامه وارد می‌کنید.\n\nاگر نشانی ‎.local باز نشد، از نشانی IP استفاده کنید.",
+    "What to enter as username and password in the SSH or SFTP app. It is the same on every device and is not changed here.": "نام کاربری و گذرواژه‌ای که در برنامهٔ SSH یا SFTP وارد می‌کنید. در همهٔ دستگاه‌ها یکسان است و اینجا تغییر نمی‌کند."
   }
 }

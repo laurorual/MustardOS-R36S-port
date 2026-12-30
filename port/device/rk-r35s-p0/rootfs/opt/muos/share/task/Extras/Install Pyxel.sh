@@ -25,5 +25,6 @@ if [ "$(/usr/libexec/muos-pyxel status)" != installed ]; then
 	exit 1
 fi
 TASK_PROGRESS 1 1
-TASK_COMPLETE "$(T 'Installed')"
+mkdir -p /mnt/mmc/ROMS/PYXEL
+TASK_COMPLETE "$(T 'Installed: its games open from Explore Content') (ROMS/PYXEL)"
 exit 0

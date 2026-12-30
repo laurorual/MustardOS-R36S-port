@@ -162,3 +162,4 @@ Syncthing is not running	Syncthing nie działa
 Syncthing is now on	Syncthing jest włączony
 Syncthing is now off	Syncthing jest wyłączony
 Done	Gotowe
+Installed: its games open from Explore Content	Zainstalowano: gry otworzysz w Przeglądaj zawartość

@@ -13,6 +13,11 @@
  * and the table of layouts, at the addresses of the one build the image
  * ships (build-drastic.sh pins it; SHA-256 ffa77841...). Any other build is
  * recognised by its segment sizes and leaves the events alone.
+ *
+ * Round 41: Fn alone, pressed and let go, opens DraStic's menu, as in the
+ * other emulators: the hook only knows Fn+X, so an X is added before Fn's
+ * release. Its input loop takes every waiting event at once and looks at the
+ * result once a frame, so the two releases wait a little.
  */
 #define _GNU_SOURCE
 #include <SDL2/SDL_events.h>
@@ -33,6 +38,11 @@
 
 #define PRESS 16000 /* of 32767; released below RELEASE */
 #define RELEASE 12000
+
+#define BUTTON_X 2 /* the pad of muinput, the same on every model */
+#define BUTTON_FN 10
+#define TAP_MS 600 /* longer is a held Fn (the brightness keys, a change of mind) */
+#define STEP_MS 60
 
 static const char *hook;
 
@@ -71,6 +81,50 @@ static Uint8 direction(Uint8 now, int value, Uint8 negative, Uint8 positive)
     return 0;
 }
 
+/* Fn's tap: what is still to come of X down, X up, Fn up */
+static int tap_step;
+static Uint32 tap_at;
+static SDL_JoystickID tap_pad;
+
+static int tap_event(SDL_Event *event)
+{
+    if (!tap_step || (tap_step > 1 && !SDL_TICKS_PASSED(SDL_GetTicks(), tap_at))) return 0;
+    memset(event, 0, sizeof *event);
+    event->jbutton.type = tap_step == 1 ? SDL_JOYBUTTONDOWN : SDL_JOYBUTTONUP;
+    event->jbutton.state = tap_step == 1 ? SDL_PRESSED : SDL_RELEASED;
+    event->jbutton.button = tap_step == 3 ? BUTTON_FN : BUTTON_X;
+    event->jbutton.timestamp = SDL_GetTicks();
+    event->jbutton.which = tap_pad;
+    tap_at = SDL_GetTicks() + STEP_MS;
+    tap_step = tap_step == 3 ? 0 : tap_step + 1;
+    return 1;
+}
+
+/* 1: this release of Fn ends a tap, the X goes first */
+static int tap_ends(const SDL_Event *event)
+{
+    static Uint32 since;
+    static int alone;
+    const int fn = (event->type == SDL_JOYBUTTONDOWN || event->type == SDL_JOYBUTTONUP) &&
+                   event->jbutton.button == BUTTON_FN;
+    if (fn && event->type == SDL_JOYBUTTONDOWN) {
+        alone = 1;
+        since = SDL_GetTicks();
+    } else if (fn) {
+        const int tap = alone && !tap_step && SDL_GetTicks() - since < TAP_MS;
+        alone = 0;
+        if (!tap) return 0;
+        tap_pad = event->jbutton.which;
+        tap_step = 1;
+        return 1;
+    } else if (event->type == SDL_JOYBUTTONDOWN || event->type == SDL_JOYHATMOTION) {
+        alone = 0;
+    } else if (event->type == SDL_JOYDEVICEREMOVED) {
+        alone = tap_step = 0;
+    }
+    return 0;
+}
+
 int SDL_PollEvent(SDL_Event *event)
 {
     static int (*next)(SDL_Event *);
@@ -88,6 +142,7 @@ int SDL_PollEvent(SDL_Event *event)
         dl_iterate_phdr(find_hook, &hook);
     }
     if (!event || !hook) return next(event);
+    if (tap_event(event)) return 1;
 
     hat = pad;
     if ((x || y) && !turned()) hat |= x | y;
@@ -100,6 +155,7 @@ int SDL_PollEvent(SDL_Event *event)
         return 1;
     }
     if (!next(event)) return 0;
+    if (tap_ends(event)) return tap_event(event);
     if (event->type == SDL_JOYAXISMOTION && event->jaxis.axis <= 1) {
         which = event->jaxis.which;
         if (event->jaxis.axis == 0) x = direction(x, event->jaxis.value, SDL_HAT_LEFT, SDL_HAT_RIGHT);

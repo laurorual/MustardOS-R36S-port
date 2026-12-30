@@ -162,3 +162,4 @@ Syncthing is not running	Syncthing không chạy
 Syncthing is now on	Syncthing đã bật
 Syncthing is now off	Syncthing đã tắt
 Done	Xong
+Installed: its games open from Explore Content	Đã cài đặt: trò chơi mở từ Khám phá nội dung

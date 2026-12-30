@@ -2036,7 +2036,8 @@
     "Syncthing is not running": "Syncthingは動作していません",
     "Syncthing is now on": "Syncthingをオンにしました",
     "Syncthing is now off": "Syncthingをオフにしました",
-    "Done": "完了"
+    "Done": "完了",
+    "Installed: its games open from Explore Content": "インストール済み：ゲームはコンテンツ探索から開きます"
   },
   "muxterm": {
     "Black": "黒",
@@ -2233,6 +2234,8 @@
     "Username": "ユーザー名",
     "Web Dashboard": "Web ダッシュボード",
     "Web Port": "Web ポート",
-    "Web Services": "Web サービス"
+    "Web Services": "Web サービス",
+    "The address to use on a computer or phone on the same network as this device.\n\nWeb Dashboard and Virtual Terminal: type it in a browser. SSH and SFTP: it is the host to enter in the app, with the port and login shown on this screen.\n\nIf the .local address does not open, use the IP address.": "この端末と同じネットワークにあるパソコンやスマートフォンで使うアドレスです。\n\nWeb ダッシュボードと仮想ターミナル：ブラウザーに入力します。SSH と SFTP：この画面のポートとログイン情報と一緒に、アプリに入力するホストです。\n\n.local のアドレスが開かない場合は、IP アドレスを使ってください。",
+    "What to enter as username and password in the SSH or SFTP app. It is the same on every device and is not changed here.": "SSH または SFTP アプリに入力するユーザー名とパスワードです。すべての端末で同じで、ここでは変更できません。"
   }
 }

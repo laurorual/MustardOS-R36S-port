@@ -162,3 +162,4 @@ Syncthing is not running	Syncthing nu rulează
 Syncthing is now on	Syncthing este pornit
 Syncthing is now off	Syncthing este oprit
 Done	Gata
+Installed: its games open from Explore Content	Instalat: jocurile se deschid din Explorează conținutul

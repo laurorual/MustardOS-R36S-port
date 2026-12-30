@@ -1,7 +1,55 @@
 Port, Connectivity: the Wi-Fi radio switch and the Wired Network row and
 editor (USB Ethernet, a phone's tethering), Wi-Fi power saving, the focus back
 on Wi-Fi Network, and the interface in use re-read while the menu runs.
+Web Services (T3 round 41): each service shows its address and login, and
+mudns answers simple resolvers directly (RFC 6762, 6.7).
 
+diff --git a/common/display/language.c b/common/display/language.c
+index 720285e..e9b7fcb 100755
+--- a/common/display/language.c
++++ b/common/display/language.c
+@@ -3991,6 +3991,8 @@ static const lang_field lang_fields[] = {
+     {"muxwebserv", LANG_OFF(muxwebserv.help.live_fps), lang_specific, "How many pictures a second Live Remote View sends, from 5 to 60 in steps of 5.\n\nHigher is smoother but uses more processing on the device and more of your network, and the device may not reach the rate it is asked for. 15 is the default."},
+     {"muxwebserv", LANG_OFF(muxwebserv.help.live_quality), lang_specific, "How sharp each Live Remote View picture is, from 20 to 100 in steps of 5.\n\nHigher is clearer but sends more data for every picture. 70 is the default."},
+     {"muxwebserv", LANG_OFF(muxwebserv.help.remote_privacy), lang_specific, "Whether Remote View protects what is on the screen.\n\nEnabled, Remote View needs the code from Web Dashboard Code and never captures private screens such as Web Dashboard Code, passcodes and passwords. Disabled, anyone on your network can open Remote View without unlocking and every screen is captured, including the Web Dashboard Code, which lets them unlock the dashboard too."},
++    {"muxwebserv", LANG_OFF(muxwebserv.help.address), lang_specific, "The address to use on a computer or phone on the same network as this device.\n\nWeb Dashboard and Virtual Terminal: type it in a browser. SSH and SFTP: it is the host to enter in the app, with the port and login shown on this screen.\n\nIf the .local address does not open, use the IP address."},
++    {"muxwebserv", LANG_OFF(muxwebserv.help.login), lang_specific, "What to enter as username and password in the SSH or SFTP app. It is the same on every device and is not changed here."},
+ 
+     {"generic", LANG_OFF(content_switch.title), lang_generic, "Content Switch"},
+     {"generic", LANG_OFF(content_switch.empty), lang_generic, "No Pickles or Wasabi Content Found"},
+diff --git a/common/display/language.h b/common/display/language.h
+index 6f1d5a9..e3c0972 100755
+--- a/common/display/language.h
++++ b/common/display/language.h
+@@ -4279,6 +4279,8 @@ struct mux_lang {
+             char remote_sound[MAX_BUFFER_SIZE];
+             char live_fps[MAX_BUFFER_SIZE];
+             char live_quality[MAX_BUFFER_SIZE];
++            char address[MAX_BUFFER_SIZE];
++            char login[MAX_BUFFER_SIZE];
+         } help;
+     } muxwebserv;
+ 
+diff --git a/common/generated/language.json b/common/generated/language.json
+index e7d0af4..786680d 100755
+--- a/common/generated/language.json
++++ b/common/generated/language.json
+@@ -4626,6 +4626,7 @@
+     "Service": "Service",
+     "Set an optional Virtual Terminal login name. Leave both login fields blank for direct access.": "Set an optional Virtual Terminal login name. Leave both login fields blank for direct access.",
+     "Set an optional Virtual Terminal password. Leave both login fields blank for direct access.": "Set an optional Virtual Terminal password. Leave both login fields blank for direct access.",
++    "The address to use on a computer or phone on the same network as this device.\n\nWeb Dashboard and Virtual Terminal: type it in a browser. SSH and SFTP: it is the host to enter in the app, with the port and login shown on this screen.\n\nIf the .local address does not open, use the IP address.": "The address to use on a computer or phone on the same network as this device.\n\nWeb Dashboard and Virtual Terminal: type it in a browser. SSH and SFTP: it is the host to enter in the app, with the port and login shown on this screen.\n\nIf the .local address does not open, use the IP address.",
+     "The address used before .local in a browser.\n\nFor example, muos becomes muos.local. This does not alter the device hostname.": "The address used before .local in a browser.\n\nFor example, muos becomes muos.local. This does not alter the device hostname.",
+     "The network port this service listens on.\n\nThe default suits almost everyone. Change it only if something else is already using that port.": "The network port this service listens on.\n\nThe default suits almost everyone. Change it only if something else is already using that port.",
+     "The port used to reach this service from a web browser.\n\nChange it only if something else is already using that port.": "The port used to reach this service from a web browser.\n\nChange it only if something else is already using that port.",
+@@ -4634,6 +4635,7 @@
+     "Virtual Terminal": "Virtual Terminal",
+     "Web Dashboard": "Web Dashboard",
+     "Web Port": "Web Port",
++    "What to enter as username and password in the SSH or SFTP app. It is the same on every device and is not changed here.": "What to enter as username and password in the SSH or SFTP app. It is the same on every device and is not changed here.",
+     "Whether Remote View protects what is on the screen.\n\nEnabled, Remote View needs the code from Web Dashboard Code and never captures private screens such as Web Dashboard Code, passcodes and passwords. Disabled, anyone on your network can open Remote View without unlocking and every screen is captured, including the Web Dashboard Code, which lets them unlock the dashboard too.": "Whether Remote View protects what is on the screen.\n\nEnabled, Remote View needs the code from Web Dashboard Code and never captures private screens such as Web Dashboard Code, passcodes and passwords. Disabled, anyone on your network can open Remote View without unlocking and every screen is captured, including the Web Dashboard Code, which lets them unlock the dashboard too.",
+     "Whether Remote View shows buttons, volume and brightness controls that work the device from the browser. Enabled with Sticks also adds the analogue sticks, on devices that have them, and lets a game controller connected to the browser move them.\n\nThey need Authentication and the code from Web Dashboard Code, because anyone using them can do anything you can do with the device in your hands. With Authentication and Remote View Privacy both disabled, they are open to anyone on your network, but only while Remote View is set to Live.": "Whether Remote View shows buttons, volume and brightness controls that work the device from the browser. Enabled with Sticks also adds the analogue sticks, on devices that have them, and lets a game controller connected to the browser move them.\n\nThey need Authentication and the code from Web Dashboard Code, because anyone using them can do anything you can do with the device in your hands. With Authentication and Remote View Privacy both disabled, they are open to anyone on your network, but only while Remote View is set to Live.",
+     "Whether changes made through the Web Dashboard need a code.\n\nDisabled, anyone on your network can manage files, save from Editors and Tools, change History and Collections, and control Wasabi and Pickles without a code. Enabled, changes require the code from Web Dashboard Code.": "Whether changes made through the Web Dashboard need a code.\n\nDisabled, anyone on your network can manage files, save from Editors and Tools, change History and Collections, and control Wasabi and Pickles without a code. Enabled, changes require the code from Web Dashboard Code.",
 diff --git a/common/platform/sysinfo.c b/common/platform/sysinfo.c
 index 0a8dff2..0cf50f4 100755
 --- a/common/platform/sysinfo.c
@@ -43,6 +91,33 @@ index 0a8dff2..0cf50f4 100755
 +    refresh_network_interface();
      if (device.network.interface[0] && scan_ipv4_address(device.network.interface, output, output_size)) return 1;
      if (scan_ipv4_address(NULL, output, output_size)) return 1;
+ 
+diff --git a/module/mudns.c b/module/mudns.c
+index 9181ef2..98ea79f 100755
+--- a/module/mudns.c
++++ b/module/mudns.c
+@@ -492,7 +492,12 @@ static void send_response(
+ ) {
+     struct server *server = context->server;
+     int result;
+-    if (query_class & MDNS_UNICAST_RESPONSE) {
++    /* RFC 6762 6.7: a question from another port than 5353 comes from a simple resolver (Android's,
++       some apps'), which never sees an answer sent to the group. */
++    const in_port_t from_port = from->sa_family == AF_INET ? ((const struct sockaddr_in *) from)->sin_port
++                                                           : ((const struct sockaddr_in6 *) from)->sin6_port;
++    const int unicast = (query_class & MDNS_UNICAST_RESPONSE) || from_port != htons(MDNS_PORT);
++    if (unicast) {
+         result = mdns_query_answer_unicast(
+             context->endpoint->socket, from, addrlen, server->send_buffer, sizeof(server->send_buffer), query_id,
+             (mdns_record_type_t) query_type, query_name.str, query_name.length, answer, NULL, 0, additional,
+@@ -509,7 +514,7 @@ static void send_response(
+     else if (server->verbose)
+         fprintf(
+             stderr, "mudns: answered %.*s via %s\n", (int) query_name.length, query_name.str,
+-            (query_class & MDNS_UNICAST_RESPONSE) ? "unicast" : "multicast"
++            unicast ? "unicast" : "multicast"
+         );
+ }
  
 diff --git a/module/muxconnect.c b/module/muxconnect.c
 index 17f4850..01412e9 100755
@@ -485,7 +560,7 @@ index 74534dd..773643d 100755
      NETADV_ELEMENTS
  #undef NETADV
 diff --git a/module/muxnetprofile.c b/module/muxnetprofile.c
-index d2ac5c5..7ac7ff1 100755
+index 28e1dca..632c379 100755
 --- a/module/muxnetprofile.c
 +++ b/module/muxnetprofile.c
 @@ -12,6 +12,29 @@ enum { ui_count_dynamic = E_SIZE(NETWORK_ELEMENTS) };
@@ -667,7 +742,7 @@ index d2ac5c5..7ac7ff1 100755
      }
  
      refresh_config = 1;
-@@ -841,6 +893,9 @@ int handle_navigate(void) {
+@@ -878,6 +930,9 @@ int handle_navigate(void) {
          ui_count_static =
              is_static ? (wired_mode ? UI_WIRED_DHCP : UI_DHCP) : (wired_mode ? UI_WIRED_STATIC : UI_STATIC);
          toggle_static_panels(is_static);
@@ -677,7 +752,7 @@ index d2ac5c5..7ac7ff1 100755
  
          return 1;
      }
-@@ -867,6 +922,9 @@ static int wired_config_valid(void) {
+@@ -904,6 +959,9 @@ static int wired_config_valid(void) {
      const char *gateway = mux_text_get(ui_val_gateway_network);
      const char *dns = mux_text_get(ui_val_dns_network);
  
@@ -687,7 +762,7 @@ index d2ac5c5..7ac7ff1 100755
      return *address && *subnet && *gateway && *dns;
  }
  
-@@ -894,7 +952,8 @@ static void handle_profile_save(void) {
+@@ -931,7 +989,8 @@ static void handle_profile_save(void) {
          connect_settle_ticks = 0;
          set_connect_value(lang.muxnetprofile.status.waiting_ip);
          set_status_value(lang.muxnetprofile.status.internet_checking);
@@ -697,7 +772,7 @@ index d2ac5c5..7ac7ff1 100755
          return;
      }
  
-@@ -1253,7 +1312,8 @@ static int save_changes(void) {
+@@ -1290,7 +1349,8 @@ static int save_changes(void) {
  
      if (wired_mode) {
          if (!wired_config_valid() || !save_network_config()) return 0;
@@ -707,7 +782,7 @@ index d2ac5c5..7ac7ff1 100755
      } else if (!save_profile_ini() || (viewing_active_profile && !save_network_config())) {
          return 0;
      }
-@@ -1265,11 +1325,14 @@ static int save_changes(void) {
+@@ -1302,11 +1362,14 @@ static int save_changes(void) {
  static void leave(const int save) {
      if (save && !save_changes()) {
          play_sound(snd_error);
@@ -724,7 +799,7 @@ index d2ac5c5..7ac7ff1 100755
      mux_input_stop();
  }
  
-@@ -1281,7 +1344,7 @@ static void handle_a(void) {
+@@ -1318,7 +1381,7 @@ static void handle_a(void) {
          if (opt == mux_confirm_yep) {
              do_forget_profile();
  
@@ -733,7 +808,7 @@ index d2ac5c5..7ac7ff1 100755
  
              mux_input_stop();
          }
-@@ -1550,7 +1613,7 @@ static void init_elements(void) {
+@@ -1587,7 +1650,7 @@ static void init_elements(void) {
          nav_show(nav_btn_y, 0);
      }
  
@@ -742,7 +817,7 @@ index d2ac5c5..7ac7ff1 100755
  
  #define NETWORK(NAME, UDATA) mux_set_data(ui_lbl_##NAME##_network, UDATA);
      NETWORK_ELEMENTS
-@@ -1594,7 +1657,8 @@ int muxnetprofile_main(void) {
+@@ -1631,7 +1694,8 @@ int muxnetprofile_main(void) {
      last_status[0] = '\0';
  
      init_module(__func__);
@@ -766,6 +841,253 @@ index da11169..e8b7a08 100755
      mux_input_stop();
  }
  
+diff --git a/module/muxwebserv.c b/module/muxwebserv.c
+index 7a6ac8f..9433395 100755
+--- a/module/muxwebserv.c
++++ b/module/muxwebserv.c
+@@ -1,4 +1,5 @@
+ #include "muxshare.h"
++#include <common/platform/sysinfo.h>
+ #include <common/ui/orientation.h>
+ #include "ui/ui_muxwebserv.h"
+ 
+@@ -44,6 +45,9 @@ static int editing_live_quality;
+ static int quality_row_index = -1;
+ static int editing_remote_sound;
+ static int sound_row_index = -1;
++static int port_row_index = -1;
++static int username_row_index = -1;
++static int password_row_index = -1;
+ static char editing_port[6];
+ static char editing_username[33];
+ static char editing_password[129];
+@@ -132,6 +136,64 @@ static int service_has_local_name(const enum web_service service) {
+     return service == web_service_mdns;
+ }
+ 
++/* R35S port: what to type where, on the screen itself. SSH and SFTP have a fixed login: root/root
++   and muos/muos (the SFTP jail). */
++static int service_fixed_login(const enum web_service service) {
++    return service == web_service_sshd || service == web_service_sftp;
++}
++
++static const char *service_fixed_user(const enum web_service service) {
++    return service == web_service_sshd ? "root" : "muos";
++}
++
++/* The browser's services as a link, the others as the host to enter in an app. */
++static void format_address(
++    const enum web_service service, const char *host, const char *port, const int with_port, char *out,
++    const size_t out_size
++) {
++    const int browser = service == web_service_landing || service == web_service_ttyd;
++    const char *shown = port && *port ? port : service_default_port(service);
++    const int show_port = browser ? strcmp(shown, "80") != 0 : with_port;
++    snprintf(out, out_size, "%s%s%s%s", browser ? "http://" : "", host, show_port ? ":" : "", show_port ? shown : "");
++}
++
++static int service_ip_address(
++    const enum web_service service, const char *port, const int with_port, char *out, const size_t out_size
++) {
++    char address[64];
++    out[0] = '\0';
++    if (!get_any_ipv4_address(address, sizeof(address)) || !address[0]) return 0;
++    format_address(service, address, port, with_port, out, out_size);
++    return 1;
++}
++
++static void service_local_address(
++    const enum web_service service, const char *port, const int with_port, char *out, const size_t out_size
++) {
++    /* mudns answers for muos-2 when another device already is muos */
++    char *name = file_exist(RUN_PATH "mdns_name") ? read_line_char_from(RUN_PATH "mdns_name", 1) : NULL;
++    char host[80];
++    snprintf(
++        host, sizeof(host), "%s.local",
++        name && *name               ? name
++        : config.web.mdns_name[0] ? config.web.mdns_name
++                                    : "muos"
++    );
++    free(name);
++    format_address(service, host, port, with_port, out, out_size);
++}
++
++/* The list: where a running service is reached. */
++static const char *service_summary(const enum web_service service, char *out, const size_t out_size) {
++    const int16_t *enabled = service_enabled(service);
++    if (!enabled || !*enabled) return lang.generic.disabled;
++    if (service == web_service_mdns) {
++        service_local_address(service, NULL, 0, out, out_size);
++        return out;
++    }
++    return service_ip_address(service, service_port(service), 1, out, out_size) ? out : lang.generic.enabled;
++}
++
+ static void set_row_visible(const int index, const int visible) {
+     mux_item_t *objects[] = {
+         ui_objects[index], ui_objects_value[index], ui_objects_glyph[index], ui_objects_panel[index]
+@@ -184,14 +246,11 @@ static void show_main_view(void) {
+     editing_field = web_field_none;
+ 
+     mux_text_set(ui_lbl_title, lang.muxconnect.services);
+-    set_row(0, lang.muxwebserv.mdns, "mdns", config.web.mdns ? lang.generic.enabled : lang.generic.disabled, "mdns");
+-    set_row(
+-        1, lang.muxwebserv.landing, "landing", config.web.landing ? lang.generic.enabled : lang.generic.disabled,
+-        "landing"
+-    );
+-    set_row(2, lang.muxwebserv.sshd, "sshd", config.web.sshd ? lang.generic.enabled : lang.generic.disabled, "sshd");
+-    set_row(3, lang.muxwebserv.sftp, "sftp", config.web.sftp ? lang.generic.enabled : lang.generic.disabled, "sftp");
+-    set_row(4, lang.muxwebserv.ttyd, "ttyd", config.web.ttyd ? lang.generic.enabled : lang.generic.disabled, "ttyd");
++    char value[128];
++    for (int service = 0; service < web_service_count; service++) {
++        const char *key = service_key(service);
++        set_row(service, service_title(service), key, service_summary(service, value, sizeof(value)), key);
++    }
+ 
+     setup_service_nav();
+     rebuild_groups(web_service_count, main_service_index);
+@@ -297,7 +356,7 @@ static int step_value(const int value, const int direction, const int minimum, c
+     return next;
+ }
+ 
+-static void build_detail_rows(const enum web_service service, const int focus_remote) {
++static void build_detail_rows(const enum web_service service, const int focus) {
+     set_row(
+         0, lang.muxwebserv.service, "enabled", editing_enabled ? lang.generic.enabled : lang.generic.disabled, "enabled"
+     );
+@@ -308,14 +367,36 @@ static void build_detail_rows(const enum web_service service, const int focus_re
+         snprintf(local_address, sizeof(local_address), "%s.local", editing_local_name);
+         set_row(count++, lang.muxwebserv.local_name, "local_name", local_address, "local_name");
+     }
++    if (service_port(service)) {
++        char address[128];
++        if (!service_ip_address(service, editing_port, 0, address, sizeof(address)))
++            snprintf(address, sizeof(address), "%s", lang.muxwebcode.no_address);
++        set_row(count++, lang.muxwebcode.ip_address, "local_name", address, "address");
++        if (config.web.mdns) {
++            service_local_address(service, editing_port, 0, address, sizeof(address));
++            set_row(count++, lang.muxwebcode.local_address, "local_name", address, "address");
++        }
++    }
++
++    port_row_index = -1;
+     if (service_port(service)) {
+         const int web_port = service == web_service_landing;
++        port_row_index = count;
+         set_row(
+             count++, web_port ? lang.muxwebserv.web_port : lang.muxwebserv.port, "port", editing_port,
+             web_port ? "web_port" : "port"
+         );
+     }
++    username_row_index = -1;
++    password_row_index = -1;
++    if (service_fixed_login(service)) {
++        const char *user = service_fixed_user(service);
++        set_row(count++, lang.muxwebserv.username, "username", user, "login");
++        set_row(count++, lang.muxwebserv.password, "password", user, "login");
++    }
+     if (service_has_login(service)) {
++        username_row_index = count;
++        password_row_index = count + 1;
+         set_row(
+             count++, lang.muxwebserv.username, "username",
+             editing_username[0] ? editing_username : lang.muxwebserv.not_set, "username"
+@@ -375,7 +456,7 @@ static void build_detail_rows(const enum web_service service, const int focus_re
+     }
+ 
+     setup_service_nav();
+-    rebuild_groups(count, focus_remote ? remote_row_index : 0);
++    rebuild_groups(count, focus);
+ }
+ 
+ static void show_detail_view(const enum web_service service) {
+@@ -527,6 +608,8 @@ static void show_help(void) {
+     const struct help_msg help_messages[] = {
+         {"enabled", lang.muxwebserv.help.service},
+         {"port", lang.muxwebserv.help.port},
++        {"address", lang.muxwebserv.help.address},
++        {"login", lang.muxwebserv.help.login},
+         {"web_port", lang.muxwebserv.help.web_port},
+         {"username", lang.muxwebserv.help.username},
+         {"password", lang.muxwebserv.help.password},
+@@ -564,7 +647,7 @@ static void cycle_remote_view(const int direction) {
+     fields_modified = service_changed();
+ 
+     if (was_live != (editing_remote_view == 6)) {
+-        build_detail_rows(selected_service, 1);
++        build_detail_rows(selected_service, remote_row_index);
+         return;
+     }
+     mux_text_set(ui_objects_value[remote_row_index], remote_view_name(editing_remote_view));
+@@ -654,15 +737,19 @@ static void handle_keyboard_ok_press(void) {
+         }
+         case web_field_port:
+             snprintf(editing_port, sizeof(editing_port), "%s", text);
+-            mux_text_set(ui_objects_value[1], editing_port);
+             break;
+         case web_field_username:
+             snprintf(editing_username, sizeof(editing_username), "%s", text);
+-            mux_text_set(ui_objects_value[2], editing_username[0] ? editing_username : lang.muxwebserv.not_set);
++            mux_text_set(
++                ui_objects_value[username_row_index],
++                editing_username[0] ? editing_username : lang.muxwebserv.not_set
++            );
+             break;
+         case web_field_password:
+             snprintf(editing_password, sizeof(editing_password), "%s", text);
+-            mux_text_set(ui_objects_value[3], editing_password[0] ? "********" : lang.muxwebserv.not_set);
++            mux_text_set(
++                ui_objects_value[password_row_index], editing_password[0] ? "********" : lang.muxwebserv.not_set
++            );
+             break;
+         default:
+             break;
+@@ -674,6 +761,8 @@ static void handle_keyboard_ok_press(void) {
+     mux_focus_list_watch(ui_group, NULL);
+     osk_hide(ui_pnl_entry_webserv);
+     key_show = 0;
++    /* the addresses carry the port too */
++    if (editing_field == web_field_port) build_detail_rows(selected_service, port_row_index);
+     editing_field = web_field_none;
+     fields_modified = service_changed();
+ }
+@@ -787,14 +876,24 @@ static void handle_confirm(void) {
+         return;
+     }
+ 
+-    if (service_port(selected_service) && current_item_index == 1) {
++    if (port_row_index >= 0 && current_item_index == port_row_index) {
+         open_editor(web_field_port);
+         return;
+     }
+ 
+-    if (service_has_login(selected_service)) {
+-        open_editor(current_item_index == 2 ? web_field_username : web_field_password);
++    if (username_row_index >= 0 && current_item_index == username_row_index) {
++        open_editor(web_field_username);
++        return;
++    }
++
++    if (password_row_index >= 0 && current_item_index == password_row_index) {
++        open_editor(web_field_password);
++        return;
+     }
++
++    /* an address or a fixed login: what it is for */
++    play_sound(snd_info_open);
++    show_help();
+ }
+ 
+ static void leave(const int save) {
+@@ -928,6 +1027,8 @@ static void init_navigation_group(void) {
+     INIT_VALUE_ITEM(-1, webserv, spare_final, "", "landing", "");
+     INIT_VALUE_ITEM(-1, webserv, spare_more, "", "landing", "");
+     INIT_VALUE_ITEM(-1, webserv, spare_last, "", "landing", "");
++    INIT_VALUE_ITEM(-1, webserv, spare_address, "", "landing", "");
++    INIT_VALUE_ITEM(-1, webserv, spare_local, "", "landing", "");
+ 
+     show_main_view();
+ }
 diff --git a/module/ui/ui_muxconnect.c b/module/ui/ui_muxconnect.c
 index 8094bc1..0b50c31 100755
 --- a/module/ui/ui_muxconnect.c

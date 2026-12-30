@@ -165,6 +165,11 @@
     "Syncthing is not running": "Syncthing nu rulează",
     "Syncthing is now on": "Syncthing este pornit",
     "Syncthing is now off": "Syncthing este oprit",
-    "Done": "Gata"
+    "Done": "Gata",
+    "Installed: its games open from Explore Content": "Instalat: jocurile se deschid din Explorează conținutul"
+  },
+  "muxwebserv": {
+    "The address to use on a computer or phone on the same network as this device.\n\nWeb Dashboard and Virtual Terminal: type it in a browser. SSH and SFTP: it is the host to enter in the app, with the port and login shown on this screen.\n\nIf the .local address does not open, use the IP address.": "Adresa de folosit pe un computer sau telefon din aceeași rețea cu acest dispozitiv.\n\nPanoul web și terminalul virtual: scrieți-o în browser. SSH și SFTP: este gazda (host) de introdus în aplicație, cu portul și datele de conectare de pe acest ecran.\n\nDacă adresa .local nu se deschide, folosiți adresa IP.",
+    "What to enter as username and password in the SSH or SFTP app. It is the same on every device and is not changed here.": "Numele de utilizator și parola pentru aplicația SSH sau SFTP. Sunt aceleași pe toate dispozitivele și nu se schimbă aici."
   }
 }

@@ -162,3 +162,4 @@ Syncthing is not running	Syncthing이 실행 중이 아닙니다
 Syncthing is now on	Syncthing이 켜졌습니다
 Syncthing is now off	Syncthing이 꺼졌습니다
 Done	완료
+Installed: its games open from Explore Content	설치됨: 게임은 콘텐츠 탐색에서 열립니다

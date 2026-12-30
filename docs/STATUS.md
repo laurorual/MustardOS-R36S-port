@@ -14,16 +14,17 @@ Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
 **v1.3.4.3 is GitHub's latest release** (2026-12-29); **m21zd stays the recovery
 image** until M25's T3 passes.
 
-**Now: M25, 2612 Supernova -> v2.0.0: all eight steps done to T2, waits for the
-T3 (below) and then for the user to publish** (decisions 115 to 121; results in
+**Now: M25, 2612 Supernova -> v2.0.0: round 41 passed but for two items the user
+still has to do; its findings are fixed in m25f, which waits for the short round
+42 (below) and then for the user to publish** (decisions 115 to 121; results in
 milestones "M25"). Everything is committed on `main`, nothing is pushed.
-- Test images: `test128-m25e` (developer) and `MustardOS-R36S-port-v2.0.0`
+- Test images: `test128-m25f` (developer) and `MustardOS-R36S-port-v2.0.0`
   (public), both in "Images". Publishing: `build/release/publish-v2.0.0.sh`, run
   by the user after the T3 (it pushes `main`, tags and uploads).
 - Before publishing: look once more for a newer official 2612 patch
   (`MustardOS/release`; the newest was `d6fe7afd8` on 2026-12-30). A newer one
   doesn't hold v2.0.0 back unless it fixes something users would hit.
-- After publishing: m25e becomes the recovery image, m21zb goes; tell the
+- After publishing: m25f becomes the recovery image, m21zb goes; tell the
   reporters of open issues; delete the local public files.
 - How trials work: `build-frontend.sh build 2` -> `stage-supernova.sh 2` ->
   `build-image.sh prepare; build; image NAME` -> `t2-supernova-root.sh image
@@ -54,10 +55,7 @@ phone leaves empty `Android/` and `LOST.DIR/` folders on p1 (harmless).
 - a very large transfer over Wi-Fi (several GB) can pause for minutes and
   go on by itself; the watchdog's ARP check apparently passes meanwhile;
 - kbase logs 14 "Failed to map memory on GPU" lines once per boot, at the
-  first game: no visible effect; trace which allocation;
-- Bluetooth's copy-back at Install: `cp: can't create directory
-  MUOS/port/bluetooth/<MAC>` (a ':' on exFAT); cosmetic, no pairing lost;
-- USB Function (MTP, ADB) on 5.10: never tested (stable on 4.4).
+  first game: no visible effect; trace which allocation.
 
 - Side project, own repository: Power Bomberman port, github.com/laurorual/Power-Bomberman-PortMaster-Edition (state in its `docs/`).
 
@@ -65,7 +63,7 @@ phone leaves empty `Android/` and `LOST.DIR/` folders on p1 (harmless).
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 is in the console and runs **m25e**
+  "R36S-V12 2023-08-18 Panel 0"; test128 is in the console and runs **m25f**
   since 2026-12-30 (installed with `muos-update` from v1.3.4.3; p3 was then
   formatted by the installer, twice, and put back from a
   backup, the games from the host and the PortMaster ports by harbourmaster): main = 5.10
@@ -102,15 +100,16 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m25e.img.zst` (raw `dd164127…`, p2 `f8bbdbba…`; `build/m3a/test128-m25e.p2.img`) | 2612 Supernova, the rootfs of v2.0.0 | on test128 since 2026-12-30; waits for round 41 |
+| `dist/firmware/test128-m25f.img.zst` (raw `a58403b3…`, p2 `c4abeae6…`; `build/m3a/test128-m25f.p2.img`) | m25e + the fixes of round 41, the rootfs of v2.0.0 | on test128 since 2026-12-30; waits for round 42 |
+| `dist/firmware/test128-m25e.img.zst` | 2612 Supernova as round 41 tested it | replaced by m25f |
 | `dist/firmware/test128-m21zd.img.zst` (raw `f2b30cd0…`, p2 `f7d2d711…`; `build/m3a/test128-m21zd.p2.img`) | m21zc + the gauge fix (Current phase) | on test128 since 2026-12-29 (trial-root T2, then `muos-update`); round 40 passed: **recovery since 2026-12-29** |
-| `dist/firmware/test128-m21z{b,c}.img.zst` | the rootfs of v1.3.4.2 and an earlier v1.3.4.3 | replaced by m21zd |
-| `MustardOS-R36S-port-v2.0.0` public, `dist/firmware` and `build/release` (source zips) | the same tree as m25e | ready to publish, not published |
+| `dist/firmware/test128-m21zc.img.zst` | the rootfs of an earlier v1.3.4.3 | replaced by m21zd |
+| `MustardOS-R36S-port-v2.0.0` public, `dist/firmware` and `build/release` (source zips) | the same tree as m25f | ready to publish, not published |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.4.3 public | on GitHub (v1.3.4.3 = latest, 2026-12-29); local files and source zips deleted | T3 ok |
 
-`port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21zb,
-m21zc, m21zd, m25e; m21zb goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
+`port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21zc,
+m21zd, m25e, m25f; m21zc goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
 v1.3.4.3 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
@@ -133,6 +132,15 @@ v1.3.4.3 as templates; Portuguese notes in `docs/releases/`.
   watchdog; the next 6 were fine, and so were 3 of 3 through the menu's
   path. None in round 27 (the user).
   Cause open; watch for user reports.
+- **DavStation's black first start** (round 41, Tekken 3, once): not reproduced in
+  15 starts. `muos-start-guard` ends such a start, writes what its threads wait
+  for to `frontend.log` and starts it again: look there when it is reported.
+- **Fn + Volume (brightness) opens the pause menu** in DavStation, PPSSPP and
+  DavPSP, whose menu key is Fn; as before 2612, no complaint yet.
+- **Install Java** needs the FreeJ2ME core, which a new card can't get any more
+  (Core Management is gone): only cards that have the core gain from it.
+- **Picante8** stays at `86236842` (hardware-findings): take a newer one when
+  MustardOS/picante8 pull request 1 is in.
 - **Heavy systems:** held by heat, not the clock cap; best on battery.
   Saturn's Sonic R: 36-60 fps in a race (pirry).
 - **Audio:** occasional PipeWire sink stall (self-healed before each
@@ -141,8 +149,7 @@ v1.3.4.3 as templates; Portuguese notes in `docs/releases/`.
   volume on his console; the vfp-16 test build showed no picture; what he
   selected is unknown (hardware-findings "Panel 4 timing variants").
 - **Untested in the menu:** Direct Link, Proxy Settings, a static
-  address on Wi-Fi (Wired Network's is tested). USB Function: MTP and ADB stable on 4.4 (the user,
-  2026-12-05 and later; confirmed 2026-12-20), not yet tested on 5.10.
+  address on Wi-Fi (Wired Network's is tested). ADB on 5.10 (MTP works: round 41).
 - **Hardware:** the R35S headphone jack contact (deprioritized); DDR
   devfreq not synced to the VOP.
 - **Trial root:** p3 can't be unmounted at shutdown while it runs.
@@ -172,25 +179,23 @@ log): decisions.md.
 
 ## T3 queue
 
-**Round 41 (v2.0.0, before publishing).** test128 is in the console with m25e,
-as an update from v1.3.4.3 left it; volume 25. Menu in Portuguese.
-1. Menu: walk through every main item; Configuração → Personalização → Estilo do
-   menu principal: try two or three styles. Smooth, no wrong texts.
-2. One game per system you use, from Explorar: starts, sound, buttons, Fn menu,
-   Fn+Start back to the menu; an old save state still loads.
-3. In a game: volume and brightness buttons show the bar; the power button sleeps
-   and wakes it, in the menu too.
-4. X on a game → Desempenho: pick another level, play, put it back.
-5. Headphones (jack, and USB-C if at hand): sound moves there and back.
-6. Bluetooth: Configuração → Conectividade → Bluetooth, a headset or controller.
-7. A second card in slot 2: its games appear in Explorar and open.
-8. Configuração → Conectividade → Serviços web → Painel Web: open the address on a
-   phone, type the code shown, upload and delete a small file.
-9. Chutney: copy a PDF, EPUB or CBZ to `ROMS/BOOKS` and open it from Explorar.
-10. Aplicativos: PortMaster (a port), Scrappy, one of the Extras.
-11. USB Function with a PC (charger unplugged): MTP shows the card. Then Disabled.
-12. **original32**: update it from v1.3.4.3 with the installer app and the public
-    files (as on the last rounds); games, saves and settings are there.
+**Round 42 (v2.0.0, before publishing).** test128 is in the console with m25f;
+menu in Portuguese.
+1. Configuração → Personalização → Tema → Tema alternativo: choose one; the menu
+   takes it. Put `muOS` back.
+2. Explorar conteúdo → Nintendo 64 → a game: play, Fn+Start, open it again: it goes
+   on at the same spot. Volume and Fn+Volume: the bar has its icon.
+3. Explorar conteúdo → Nintendo DS → a game: a short tap of Fn opens DraStic's
+   menu, B closes it.
+4. Configuração → Conectividade → Serviços web: turn Painel Web on, open
+   `http://muos.local` on the phone and on the PC; then the address with numbers.
+   The SSH and SFTP screens show address, port, user and password.
+5. A second card in slot 2: its games appear in Explorar conteúdo and open.
+6. **original32**: update it from v1.3.4.3 with the installer app and the new
+   public files; games, saves and settings are there.
+
+Round 41 (m25e, 2026-12-30): OK but for 7 and 12, now 5 and 6 above; findings
+fixed (milestones "M25").
 
 Round 40 (v1.3.4.3): 3/3 OK, 2026-12-29; rounds 37 to 39 OK too (milestones).
 

@@ -135,14 +135,20 @@ um reinício (não um desligar) o RTL8821CU às vezes não inicia: tire e
 coloque de novo. Se continuar sem redes, abra uma issue e anexe o
 `MUOS/log/network-last.log` do cartão (veja abaixo).
 
-**Onde encontro o endereço IP do console, para copiar jogos pelo Wi-Fi?**
-Informações → Detalhes do dispositivo → **Endereço IP** (na seção Rede),
-com o console conectado ao Wi-Fi. Para copiar arquivos, ative
-Configuração → Conectividade → Serviços web → **Arquivos via SFTP** e,
-num app de SFTP no PC ou celular na mesma rede, use esse número como
-endereço (algo como `192.168.1.50`), porta **2022**, usuário **muos**,
-senha **muos**. `muos.local` não funciona na maioria dos apps de
-Android: use o número.
+**Como copio jogos pelo Wi-Fi? Que endereço eu uso?**
+Tudo fica em Configuração → Conectividade → Serviços web, com o console
+conectado ao Wi-Fi. Ative um serviço: a lista mostra o endereço dele, e a
+tela do serviço mostra também o endereço `.local`, a porta, o usuário e a
+senha. O PC ou o celular precisa estar na mesma rede.
+- **Painel Web** (o mais simples): digite o endereço no navegador, algo
+  como `http://192.168.1.50` ou `http://muos.local`. Para enviar ou apagar
+  arquivos, ele pede o código de Conectividade → Código do Painel Web.
+- **Arquivos via SFTP**: num app de SFTP (FileZilla, WinSCP...), servidor
+  `192.168.1.50`, porta **2022**, usuário **muos**, senha **muos**.
+- **Shell seguro (SSH)**: `ssh root@192.168.1.50`, senha **root**.
+
+Se `muos.local` não abrir (alguns celulares Android mais antigos), use o
+número.
 
 **Dá para usar a internet do celular em vez do Wi-Fi?**
 Sim, com um celular Android: ligue-o na porta USB-C e ative o

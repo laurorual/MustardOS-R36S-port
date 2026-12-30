@@ -165,6 +165,11 @@
     "Syncthing is not running": "Syncthing не работи",
     "Syncthing is now on": "Syncthing е включен",
     "Syncthing is now off": "Syncthing е изключен",
-    "Done": "Готово"
+    "Done": "Готово",
+    "Installed: its games open from Explore Content": "Инсталирано: игрите се отварят от Разглеждане на съдържание"
+  },
+  "muxwebserv": {
+    "The address to use on a computer or phone on the same network as this device.\n\nWeb Dashboard and Virtual Terminal: type it in a browser. SSH and SFTP: it is the host to enter in the app, with the port and login shown on this screen.\n\nIf the .local address does not open, use the IP address.": "Адресът за компютър или телефон в същата мрежа като това устройство.\n\nУеб табло и виртуален терминал: въведете го в браузър. SSH и SFTP: това е хостът, който се въвежда в приложението, заедно с порта и данните за вход на този екран.\n\nАко адресът .local не се отваря, използвайте IP адреса.",
+    "What to enter as username and password in the SSH or SFTP app. It is the same on every device and is not changed here.": "Потребителското име и паролата за приложението за SSH или SFTP. Те са еднакви на всички устройства и не се променят тук."
   }
 }

@@ -162,3 +162,4 @@ Syncthing is not running	Syncthing در حال اجرا نیست
 Syncthing is now on	Syncthing روشن شد
 Syncthing is now off	Syncthing خاموش شد
 Done	انجام شد
+Installed: its games open from Explore Content	نصب شد: بازی‌ها از کاوش محتوا باز می‌شوند

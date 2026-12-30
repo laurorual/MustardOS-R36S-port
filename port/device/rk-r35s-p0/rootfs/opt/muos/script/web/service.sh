@@ -34,8 +34,23 @@ syncthing() {
     "$helper" start web-syncthing /opt/muos/bin/syncthing serve --home=/run/muos/storage/syncthing \
         --no-port-probing --gui-address="0.0.0.0:$p" --no-browser --no-upgrade > /dev/null 2>&1
 }
+is_on() { [ "$(cat "$cfg/$1" 2>/dev/null)" = 1 ]; }
+# T3 round 41: Local DNS (muos.local) is on by default, but answers only
+# while there is something to open at that name. "apply mdns" also refreshes
+# the dashboard's links.
+local_dns() {
+    if is_on mdns && { is_on landing || is_on sshd || is_on sftp || is_on ttyd; }; then
+        "$up" apply mdns
+    else
+        "$helper" stop-group web-mdns
+        rm -f /run/muos/mdns_name /run/muos/landing/state/devices.json
+    fi > /dev/null 2>&1
+}
 apply_extra() {
-    for k in $extra; do "$up" apply "$k" > /dev/null 2>&1; done
+    local_dns
+    for k in landing ttyd; do
+        if is_on "$k"; then "$up" apply "$k"; else "$helper" stop-group "web-$k"; fi > /dev/null 2>&1
+    done
     syncthing > /dev/null 2>&1
 }
 stop_extra() {
@@ -47,8 +62,13 @@ stop_extra() {
 case "${1:-}" in
     apply)
         case "${2:-}" in
-            sshd|sftp) exec /usr/libexec/muos-network/worker service "$2" ;;
+            sshd|sftp) /usr/libexec/muos-network/worker service "$2"; rc=$?; local_dns; exit $rc ;;
             syncthing) syncthing; exit $? ;;
+            mdns) local_dns ;;
+            landing|ttyd)
+                "$up" apply "$2"; rc=$?
+                is_on "$2" || local_dns
+                exit $rc ;;
             *) exec "$up" apply "${2:-}" ;;
         esac ;;
     extra) apply_extra ;;

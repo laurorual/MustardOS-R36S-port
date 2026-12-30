@@ -15,3 +15,8 @@ arqn64/ (P3, decision 95; built for the bench, not in the image):
 0001-gles-request-without-preferred-context.patch, own: muxretro does not
 answer GET_PREFERRED_HW_RENDER, so the core asks it for a GLES context
 instead of opening its own, which left muxretro's picture as noise.
+
+gpsp/ (T3 round 41): 0001-jit-cache-in-the-core.patch, own: the memory for
+the translated code is part of the core's own data, always in branch range;
+the search near the core failed in about 1 start in 6 (the frontend's
+threads had taken the room) and the game ran in the interpreter.

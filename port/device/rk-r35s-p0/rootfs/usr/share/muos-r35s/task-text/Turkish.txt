@@ -162,3 +162,4 @@ Syncthing is not running	Syncthing çalışmıyor
 Syncthing is now on	Syncthing açıldı
 Syncthing is now off	Syncthing kapatıldı
 Done	Bitti
+Installed: its games open from Explore Content	Yüklendi: oyunlar İçeriği Keşfet bölümünden açılır

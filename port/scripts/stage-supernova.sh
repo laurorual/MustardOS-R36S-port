@@ -85,7 +85,8 @@ import json, sys
 d = {'3ds': 'Nintendo 3DS', 'n3ds': 'Nintendo 3DS', **json.load(open(sys.argv[1], encoding='utf-8'))}
 open(sys.argv[1], 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
 PY
-# M7: mupen64plus-next takes a state only after its first frames
+# M7: mupen64plus-next takes a state only after its first frames (Pickles
+# has its own table since 2612, retro/coreinfo/cores.c; this is RetroArch's)
 printf 'savestate_warmup_frames = "5"\n' >> "$m/share/emulator/retroarch/info/mupen64plus_next_libretro.info"
 
 # the languages: the 2612 pack, the 2606 one where it is still in English, and
@@ -101,6 +102,13 @@ mkdir -p "$m/capability" "$m/bin"; echo 0 > "$m/capability/system_update" # .mux
 # the port's own files
 cp -aL --reflink=auto "$port/." "$st/"
 c "$new/script/var/func.sh" "$m/script/var/func.sh" # upstream's loader again: it covers what the port's one offered
+# Scrappy calls SETUP_STAGE_OVERLAY, which 2612's loader has no more
+sed -i 's#^\. "$MUOS_VAR_ROOT/storage.sh"$#&\n. "$MUOS_VAR_ROOT/stage.sh"#' "$m/script/var/func.sh"
+grep -q 'stage.sh' "$m/script/var/func.sh"
+# T3 round 41: Theme Alternate of the built-in theme is written into its own
+# folder, on the read-only root: the choice lives with the settings on p3
+echo muOS | cmp -s - "$m/config/theme/alternate"
+ln -sfn /opt/muos/config/theme/alternate "$m/share/theme/MustardOS/active.txt"
 printf '%s\n' "sdl=$sdl frontend=$(git -C build/m25/src-sdl2 rev-parse --short HEAD 2>/dev/null) built=$(date -u +%FT%TZ)" > "$m/supernova"
 # Settings Profile -> reset: the port's defaults, not upstream's
 python3 -I - "$m" << 'PY'

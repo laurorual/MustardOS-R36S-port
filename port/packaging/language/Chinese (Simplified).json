@@ -592,7 +592,9 @@
     "Secure File Transfer": "安全文件传输",
     "Secure Shell": "安全外壳 (SSH)",
     "Use 1 to 63 letters, numbers, or hyphens": "请使用 1 到 63 个字母、数字或连字符",
-    "Web Dashboard": "网页控制台"
+    "Web Dashboard": "网页控制台",
+    "The address to use on a computer or phone on the same network as this device.\n\nWeb Dashboard and Virtual Terminal: type it in a browser. SSH and SFTP: it is the host to enter in the app, with the port and login shown on this screen.\n\nIf the .local address does not open, use the IP address.": "在与本设备同一网络的电脑或手机上使用的地址。\n\nWeb 面板和虚拟终端：在浏览器中输入。SSH 和 SFTP：这是要在应用中填写的主机，并使用本屏幕显示的端口和登录信息。\n\n如果 .local 地址打不开，请使用 IP 地址。",
+    "What to enter as username and password in the SSH or SFTP app. It is the same on every device and is not changed here.": "在 SSH 或 SFTP 应用中填写的用户名和密码。所有设备都相同，且不能在此更改。"
   },
   "muxtask": {
     "Clear Tasks": "清理任务",
@@ -760,6 +762,7 @@
     "Syncthing is not running": "Syncthing 未运行",
     "Syncthing is now on": "Syncthing 已开启",
     "Syncthing is now off": "Syncthing 已关闭",
-    "Done": "完成"
+    "Done": "完成",
+    "Installed: its games open from Explore Content": "已安装：请在“浏览内容”中打开游戏"
   }
 }
