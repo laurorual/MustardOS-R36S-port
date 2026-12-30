@@ -97,6 +97,18 @@ mkdir -p "$m/capability" "$m/bin"
 cp -aL --reflink=auto "$port/." "$st/"
 c "$new/script/var/func.sh" "$m/script/var/func.sh" # upstream's loader again: it covers what the port's one offered
 printf '%s\n' "sdl=$sdl frontend=$(git -C build/m25/src-sdl2 rev-parse --short HEAD 2>/dev/null) built=$(date -u +%FT%TZ)" > "$m/supernova"
+# Settings Profile -> reset: the port's defaults, not upstream's
+python3 -I - "$m" << 'PY'
+import os, sys
+c, f = sys.argv[1] + '/config/', sys.argv[1] + '/share/profile/system/default.conf'
+out = []
+for l in open(f, encoding='utf-8'):
+    k, eq, v = l.rstrip('\n').partition('=')
+    if eq and os.path.isfile(c + k):
+        l = f'{k}={open(c + k, encoding="utf-8").read().strip()}\n'
+    out.append(l)
+open(f, 'w', encoding='utf-8').writelines(out)
+PY
 find "$m" -name .gitkeep -delete
 [ "${2:-}" != notar ] || { du -sh "$st"; exit 0; }
 tar -C "$st" --owner=0 --group=0 -cf - . | zstd -q -T0 -8 -f -o "$st.tar.zst"

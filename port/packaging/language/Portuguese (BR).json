@@ -39,7 +39,8 @@
     "No help information found.": "Nenhuma informação de ajuda encontrada.",
     "That content is no longer there": "Esse conteúdo não está mais lá",
     "The active theme cannot be removed": "O tema ativo não pode ser removido",
-    "This is disabled in kiosk mode": "Desativado no modo quiosque"
+    "This is disabled in kiosk mode": "Desativado no modo quiosque",
+    "Change": "Mudar"
   },
   "muxapp": {
     "This application did not come with MustardOS, so we cannot vouch for how it behaves or help when it misbehaves.\n\nPlease take any problems with it to whoever wrote it.\n\nThis is only mentioned once!": "Este aplicativo não veio com o MustardOS, então não podemos garantir como ele se comporta nem ajudar quando ele apresentar problemas.\n\nLeve qualquer problema a quem o criou.\n\nEste aviso aparece só uma vez!",
