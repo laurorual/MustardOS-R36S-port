@@ -15,11 +15,13 @@
 #      (SDL2 patch 0004); the bar in it (Godot frt, SDL_GL_SwapWindow)
 #   4. the bar in the official PICO-8 (SDL_RenderPresent), if installed
 #   5. the bar in the standalone emulators with test content on the bench
-#      (Mupen64Plus, PPSSPP, Flycast, DraStic; t2-standalone.sh writes
+#      (Mupen64Plus, PPSSPP, DraStic; not Flycast: it
+#      hangs with swapstat's preload, look at its bar with t2-fbgrab; t2-standalone.sh writes
 #      their frame rate and CPU share to the log)
 # Frame grabs in build/logs/m12/levelbar-*.ppm.
-#   t2-levelbar.sh
+#   t2-levelbar.sh ["psp dc"]   (only these of step 5)
 set -uo pipefail
+only=${1:-}
 cd "$(dirname "$0")/../.." || exit 1
 dev=port/scripts/device.sh
 out=build/logs/m12; log=$out/t2-levelbar.log; mkdir -p "$out"; : > "$log"
@@ -37,10 +39,17 @@ grab() {
        touch /run/muos/levelbar-grab; [ '"$2"' = none ] || /usr/libexec/muos-press '"$2"'
        for _ in $(seq 20); do [ -e /run/muos/levelbar-grab ] || break; sleep 0.2; done
        /opt/muos/script/device/audio.sh U' || return 1
+    # a Vulkan picture (PPSSPP, Flycast) never passes the preload's grab: the
+    # screen itself, with the bar up
+    r '[ -s /run/muos/levelbar-grab.ppm ]' || r 'rm -f /run/muos/levelbar-grab*; sleep 1
+       /opt/muos/script/device/audio.sh D; sleep 0.4; /run/t2-fbgrab /run/muos/levelbar-grab.ppm > /dev/null
+       /opt/muos/script/device/audio.sh U' || return 1
     r 'cat /run/muos/levelbar-grab.ppm' > "$out/levelbar-$1.ppm" || return 1
     r 'cat /run/muos/levelbar/levelbar.conf' > "$out/levelbar.conf" || return 1
     python3 port/scripts/t2-levelbar-check.py "$out/levelbar-$1.ppm" "$out/levelbar.conf"
 }
+"$dev" push build/m7/t2-fbgrab /run > /dev/null; r 'chmod 755 /run/t2-fbgrab'
+if [ -z "$only" ]; then
 # 1. + 2. PortMaster's GUI
 r "cp $db /run/t2-retro.txt && grep -v ',muOS-Keys,' /run/t2-retro.txt > $db" || fail "1: store"
 r 'printf %s /opt/muos/share/application/PortMaster > /run/muos/application; echo app > /run/muos/action
@@ -89,8 +98,10 @@ if r '[ -f /mnt/mmc/MUOS/bios/pico8/pico8_64 ]'; then
 else
     say "skip 4: no official PICO-8"
 fi
+fi # only
 # 5. standalone emulators: NAME CORE DIR FILE (_ = space) PROCESS
 while read -r n core dir file p; do
+    case " ${only:-$n} " in *" $n "*) ;; *) continue ;; esac
     file=${file//_/ }
     r "[ -f '/mnt/mmc/ROMS/$dir/$file' ]" || { say "skip 5: $n (no $dir/$file)"; continue; }
     for _ in $(seq 20); do r 'pidof muxfrontend' > /dev/null && break; sleep 1; done
@@ -106,7 +117,6 @@ while read -r n core dir file p; do
 done << 'LIST'
 n64 ext-mupen64plus-rice N64 Mario_Kart_64_(USA).z64 mupen64plus
 psp ext-ppsspp PSP God_of_War_-_Chains_of_Olympus_(USA).iso PPSSPPSDL
-dc ext-flycast DC Power_Stone_2_(USA).cue flycast
 nds ext-drastic NDS New_Super_Mario_Bros._(USA).nds drastic
 LIST
 say PASS
