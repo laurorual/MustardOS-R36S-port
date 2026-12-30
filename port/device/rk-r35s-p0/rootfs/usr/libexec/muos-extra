@@ -18,7 +18,7 @@
 #   PATH  the folder in MustardOS/internal, TREE its git tree id at the pin,
 #   DEST  where it goes, relative to /userdata/MUOS, SKIP space-separated
 #   glob patterns of files left out (relative to PATH)
-import fnmatch, hashlib, http.client, json, os, shutil, sys, threading, urllib.parse, urllib.request
+import fnmatch, hashlib, http.client, json, os, shutil, subprocess, sys, threading, urllib.parse, urllib.request
 
 REPO = 'MustardOS/internal'
 COMMIT = '550cc58f9cd3449a17f53ca55efcdc6c473b5a89'
@@ -193,6 +193,13 @@ def install(name):
     return 0
 
 
+def relink(dest):
+    # M25: the merged /opt/muos/share/emulator lists the new folder at once
+    # (before, only from the next start on)
+    if dest.startswith('port/emulator/'):
+        subprocess.run(['/usr/libexec/muos-cores', 'refresh'], stdout=subprocess.DEVNULL, check=False)
+
+
 def main():
     a = sys.argv[1:]
     if a == ['list']:
@@ -205,10 +212,13 @@ def main():
             sys.exit(f'muos-extra: no extra named {a[1]}')
         _, tree, dest, _ = cat[a[1]]
         if a[0] == 'install':
-            return install(a[1])
+            r = install(a[1])
+            relink(dest)
+            return r
         if a[0] == 'remove':
             remove(dest, a[1])
             os.sync()
+            relink(dest)
             return 0
         print('installed' if installed(tree, dest, a[1]) else 'missing')
         return 0

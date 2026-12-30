@@ -642,6 +642,9 @@ while :; do
     esac
     rm -f "$run/safe_quit"
     [ "$action" != launcher ] || clear_requests
+    # M25: 2612's muxfrontend knows Applications as "app" (upstream's
+    # frontend.sh: DEVICE_FRONTEND_EXEC "app"); "appmenu" is the loop's name
+    [ "$action" != appmenu ] || echo app > "$act"
     t0=$(cut -d. -f1 /proc/uptime)
     foreground muxfrontend
     say "muxfrontend action=$action"
