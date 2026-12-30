@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # M19 developer tool (never shipped): modules for a trial kernel whose
 # /lib/modules/<release> is not on the read-only p2 (the 5.10 candidates).
-# Installed as p3 MUOS/init/00-trial-kmods.sh and run by S98 (user init,
+# Installed as p3 MUOS/hook/startup/00-trial-kmods.sh and run by S98 (user init,
 # settings/advanced/user_init = 1) before zz-trial-guard.sh. When the
 # running kernel has no module folder on p2 but p3 has
 # MUOS/kernel/lib/modules/<release>, that folder is bind-mounted over
@@ -15,7 +15,7 @@
 # On the 4.4 kernel it does nothing. Log: MUOS/log/trial-kmods.log
 #
 #   install (host): device.sh push port/scripts/trial-kmods.sh /run &&
-#     device.sh run 'cp /run/trial-kmods.sh /userdata/MUOS/init/00-trial-kmods.sh'
+#     device.sh run 'cp /run/trial-kmods.sh /userdata/MUOS/hook/startup/00-trial-kmods.sh'
 r=$(uname -r) src=/userdata/MUOS/kernel/lib/modules log=/userdata/MUOS/log/trial-kmods.log
 [ ! -d "/lib/modules/$r" ] && [ -d "$src/$r" ] || exit 0
 {

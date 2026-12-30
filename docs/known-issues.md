@@ -129,6 +129,13 @@ MustardOS team.
 
 ## System
 
+- **The MustardOS theme's main menu has a moving background** (v2.0.0). It uses
+  about a third of one processor core while the main menu is open: to save
+  battery, set Configuration → Customisation → Video Wallpaper to Static.
+- **Some texts of the new tasks are in English** (their questions and
+  results), whatever the menu's language.
+- **RetroArch asks for Fn+Start twice** to close a game: the first press only
+  shows its own notice.
 - **Sound:** rarely, sound stops in the menu until the next game starts
   (the system repairs it before each game). 200 % volume (overdrive)
   distorts, as in MustardOS.
@@ -140,7 +147,7 @@ MustardOS team.
   the copy ends. Copy big games on a PC, or don't play during a copy.
   A very large transfer over Wi-Fi (several GB) can also pause for a few
   minutes and then go on by itself; under investigation.
-- Menus not yet tested on this port: Direct Link (cable only: two
+- Menus not yet tested on this port: Device Link (cable only: two
   USB-Ethernet adapters; never connect two R36S USB-C ports directly),
   Proxy Settings, a static IP address on Wi-Fi (Wired Network's was
   tested).

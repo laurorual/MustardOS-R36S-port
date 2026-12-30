@@ -14,7 +14,7 @@
 #                            PSX "CTR - Crash Team Racing (USA).cue"): its
 #                            states and saves are backed up to p3 first
 #   t2-discharge.sh log-start   idle variant (M4a night run): no game; the
-#                            logger is a p3 user init script (MUOS/init,
+#                            logger is a p3 user init script (MUOS/hook/startup,
 #                            settings/advanced/user_init = 1), so it
 #                            restarts after every reboot; extra columns:
 #                            boot id, the gauge's coulomb counter (mAh),
@@ -65,7 +65,7 @@ while :; do
     sync
     sleep 54 9>&- # the lock stays with this shell: log-stop kills only it
 done'
-init=/userdata/MUOS/init/zz-discharge-log.sh
+init=/userdata/MUOS/hook/startup/zz-discharge-log.sh
 ui=/opt/muos/config/settings/advanced/user_init
 
 # The pickles of a played game (states, SRAM) by DIR and ROM name.
@@ -107,7 +107,7 @@ log-start)
         fail 'battery not discharging: unplug the charger first'
     r "pgrep -f '[m]uos-discharge-log|[z]z-discharge-log' >/dev/null" && fail 'a discharge log is already running'
     # no game, no volume change: drop what an older game run left to restore
-    r "mkdir -p $keep /userdata/MUOS/init; rm -f $csv $keep/resume.ini.before $keep/volume.before $keep/game $keep/game-before.tar; cat $ui > $keep/user_init.before 2>/dev/null || echo 0 > $keep/user_init.before"
+    r "mkdir -p $keep /userdata/MUOS/hook/startup; rm -f $csv $keep/resume.ini.before $keep/volume.before $keep/game $keep/game-before.tar; cat $ui > $keep/user_init.before 2>/dev/null || echo 0 > $keep/user_init.before"
     printf '%s\n' "$plogger" | r "cat > $init.tmp && mv $init.tmp $init && echo 1 > $ui && sync"
     r "setsid sh $init < /dev/null > /dev/null 2>&1 &"
     sleep 9

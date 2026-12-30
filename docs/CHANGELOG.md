@@ -3,6 +3,54 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
+## v2.0.0
+
+**MustardOS 2612 Supernova**, the new stable MustardOS, on this port. Games,
+saves, save states, settings, play time and downloaded cores stay.
+
+New from MustardOS:
+
+- **24 main menu styles** and a layout editor for the main menu, Explore,
+  Collection and History (Configuration → Customisation), custom colours, and
+  an animated background in the MustardOS theme.
+- **Chutney, a reader** for books, comics and text files.
+- **More screensavers and launch splashes**, your own videos among them.
+- **Performance levels** instead of CPU governors: one choice per system,
+  folder or game sets the processor, graphics and memory together.
+- **The Web Dashboard manages the card**: upload, download, rename and delete
+  files, see the screen and press buttons from a browser. It asks for the code
+  shown on the console.
+- **Device Link** (Direct Link until now), **settings profiles**, **hooks**
+  (your own scripts at the start of the system or of a game) and new
+  **diagnostic reports** in the Task Toolkit.
+- **Import RetroArch Saves to Pickles** in the Task Toolkit.
+- Texts of the new screens in Brazilian Portuguese, the Web Dashboard included.
+
+Better on this console:
+
+- **The menu rests completely** when nothing moves: 0 % of the processor
+  instead of 8 %.
+- Installed Extras (mReader, OpenBOR and others) open right after the
+  installation, without a restart.
+- RetroArch keeps its saves in `MUOS/save`, where a reinstall can't delete
+  them; the ones it kept elsewhere are moved there.
+- MustardOS's own update files (`.muxupd`), made for other consoles, are
+  refused instead of half installed.
+
+Changed:
+
+- **Core Management is gone**, as in MustardOS. Cores you downloaded with it
+  keep working.
+- **Community News is gone**, as in MustardOS.
+- **Syncthing** is no longer a web service of MustardOS: it stays in this port,
+  under Task Toolkit → Extras, with your settings.
+- The themes that come with the system are the new versions. Your changes to
+  the old ones are kept in `MUOS/port/theme-old`; your own themes stay.
+- Scripts in `MUOS/init` are copied to `MUOS/hook/startup`, where MustardOS
+  runs them now.
+- A copy of the settings of before the update is in
+  `MUOS/port/backup-2606.tar.gz`.
+
 ## v1.3.4.3
 
 Hotfix: the problems you reported since v1.3.4.2.

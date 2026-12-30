@@ -62,7 +62,7 @@ Tested on the port's own devices:
 | | |
 |---|---|
 | Consoles | R35S/R36S **Panel 0** (default); R36S clone **R36S-V12 2023-08-18 Variant 1 Panel 3 A** (on the 4.4 kernel) |
-| System | Linux 5.10 kernel with Vulkan (4.4 one menu option away); MustardOS menu, themes, languages, sleep, battery, charging, headphones, volume and brightness, colour temperature, centre LED settings, undervolt, online update |
+| System | MustardOS **2612 Supernova** on a Linux 5.10 kernel with Vulkan (4.4 one menu option away); menu styles, themes, languages, sleep, battery, charging, headphones, volume and brightness, colour temperature, centre LED settings, undervolt, online update |
 | Games | About 30 libretro cores (NES to PlayStation, N64, arcade, DOS, ScummVM) and standalone emulators for PSP, PlayStation, NDS, Dreamcast and Saturn; PortMaster; Scrappy (artwork scraper); PICO-8 (Picante8, or your own official PICO-8) |
 | Storage | Card in slot 1 (system and games); a second card in slot 2 for games |
 | Wi-Fi | USB adapters with **Realtek RTL8821CU**, **RTL8822BU** or **RTL8812AU** (most R36S have no internal Wi-Fi) |
@@ -77,7 +77,7 @@ Experimental (not tested, feedback welcome):
 - **Other USB Wi-Fi chips:** Realtek RTL8188EU/FTV, RTL8192CU, RTL8723BU,
   RTL8723DU, RTL8821AU, RTL8192SU (4.4 kernel only), RTL8723AU, RTL8187; MediaTek MT7601U;
   Ralink RT5370 and RT73 families; Atheros AR9271 (5.10 kernel only). Bluetooth of other Realtek adapters.
-- USB Ethernet adapters (Connectivity → Wired Network) and Direct Link;
+- USB Ethernet adapters (Connectivity → Wired Network) and Device Link;
   USB Function (MTP, ADB) on the 5.10 kernel (stable on 4.4).
 
 > **USB-C (OTG) port caution:** this port always puts out 5 V (the

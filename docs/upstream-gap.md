@@ -1,8 +1,8 @@
 # Upstream gap
 
 What the current stable MustardOS has and the port lacks, against the
-pin (frontend `5e8635b`, internal `550cc58` = **2606.0 Andromeda**,
-`upstream-revisions.txt`). The full inventory of 2026-11-28, closed by
+pin (**2612 Supernova** with its patch `d6fe7afd8`: frontend `95a0250522`,
+internal `d6fe7afd8c`, `upstream-revisions.txt`; v2.0.0, M25). The full 2606 inventory of 2026-11-28, closed by
 M14–M20 (v1.1.3), is in
 [archive/upstream-gap-2026-11.md](archive/upstream-gap-2026-11.md).
 
@@ -10,10 +10,10 @@ M14–M20 (v1.1.3), is in
 
 - **Never tested on the port** (compiled in, no T2/T3): Pickles Netplay,
   RetroAchievements, cheats, run-ahead, macros/turbo, text manuals;
-  screensavers, launch splashes, passcode, kiosk, Community News; Proxy
-  Settings and a static IP on Wi-Fi; Direct Link with a second console; USB
-  Function (MTP/ADB) on the 5.10 kernel (stable on 4.4). (Theme downloader: the user downloaded and
-  applied themes, 2026-12-18.)
+  launch splashes, passcode, kiosk, Proxy
+  Settings and a static IP on Wi-Fi; Device Link with a second console; USB
+  Function (MTP/ADB) with a PC on the 5.10 kernel (its programs start and stop
+  there; stable on 4.4).
 - **Not taken:** `fixdisk.sh` (the port's S89 checks the card);
   Connect on Wake off (the port's sleep unbinds the Wi-Fi dongle and
   always reconnects; changing it needs the sleep path reworked); Hebrew
@@ -39,18 +39,19 @@ charger started the console; awake, the charging fake sleep), the boot guard
 update tasks), the standalone launchers (`ext-*` → `muos-<emulator>`),
 bootlogo management (not wanted).
 
+## Taken from upstream's main after the pin
+
+Seven fixes under the port's patches (`port/patches/supernova/upstream/`): the
+music volume in Customisation, box art flicker, the network scan bar, the crash
+alert, fonts of the language themes, translatable application names, contrast.
+
 ## Upstream after the pin
 
-Arrives with the next stable release (roadmap interrupt rule):
+Arrives with the next stable release (roadmap interrupt rule). State of
+2026-12-30: main has 11 (frontend) and 10 (internal) commits after the patch
+`d6fe7afd8`, no newer 2612 patch:
 
-- **2612 Supernova** (released 2026-12-27, internal `3b415fa0b` + the patch `d6fe7afd8`; this list is from before the release): performance levels
-  instead of governors (`mucpu`), animated launch splashes, Blank and
-  user-video screensavers, Pickles/Wasabi hotkeys without MENU,
-  WebP/QOI/TGA overlays, ADB and MTP USB functions, dashboard upload
-  progress, RetroArch save import, Direct Link renamed Device Link,
-  Community News removed; the frontend ported to SDL3 with an SDL2
-  fallback (2026-12-17), which the port will have to absorb.
-- main (2026-11-25): the Chutney reader, the muaudio daemon, JSON theme
-  layouts and main-menu styles, lower idle/sleep power.
-- muos.dev roadmap: dashboard translations, Bluetooth PIN pairing, Game
-  Boy link on one screen.
+- frontend `439c6fd5be`: C and Z buttons in Pickles, stick inversion, new devices;
+- internal: Wi-Fi speed (`7d30669b`) and ADB (`7500ace0`) fixes: not needed, the
+  port has its own network worker and USB Function;
+- muos.dev roadmap: Bluetooth PIN pairing, Game Boy link on one screen.

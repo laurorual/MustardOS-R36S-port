@@ -233,7 +233,7 @@ snapshots.
 4. To go back: the same with `p2-previous.img` and its `.sha256`.
 - Unattended: re-arming must happen on the main root (on the trial root
   `/` is the read-only loop image). A p3 user-init guard
-  (`MUOS/init/zz-trial-guard.sh`, `user_init=1`) reboots a trial root or
+  (`MUOS/hook/startup/zz-trial-guard.sh`, on v1.3.4.3 `MUOS/init`; `user_init=1`) reboots a trial root or
   trial kernel that has no Wi-Fi after 6 min (both fall back).
 - Robustness T2 for Wi-Fi: `port/scripts/t2-wifi-robust.sh` (menu SSH
   vs UI kill, simulated unplug/replug); sleep: `t2-sleep-cycle.sh`;
@@ -459,7 +459,7 @@ init, which runs `/usr/libexec/muos-rc start`:
 | 7 | S95 | muinput; audio starts beside the next services (`S95muos-core audio-boot`, retried up to 3× within 25 s, log `/run/muos/core/audio-boot.log`, end marked by `core/audio-done`); audio failure is non-fatal; the menu's program and libraries and the GPU driver are read into the page cache |
 | 8 | S96 | input mapping |
 | 9 | S97 | battery (`mubattery`, `muos-lowbattery`), headphones (`muos-headphone`) |
-| 10 | S98 | user init scripts (p3 `MUOS/init`, only with `user_init=1`) |
+| 10 | S98 | user hook scripts (p3 `MUOS/hook/startup`, only with `user_init=1`; before v2.0.0 `MUOS/init`, copied once) |
 | 11 | S99 | UI frontend loop (+ `muos-hotkey`), after `core/audio-done` (46 s at most) |
 
 The menu is on screen about 17 s after power-on: loader to kernel ~6.0 s
@@ -508,11 +508,12 @@ menu at", "audio at" and "ui: first paint at".
   `interactive` on 5.10 (decision 83), `schedutil` on 4.4. Games, per system
   from `core-assign.txt`: `performance` for 32X, PSX and the heavy systems
   (SoC ~82 °C after minutes, throttling starts near 85 °C), `schedutil` for
-  the light ones; per folder or game: muOS Content Options → Governor.
+  the light ones; per folder or game: Content Options → Performance (2612's
+  levels, `efficient` to `extreme`, read by `muos-governor`).
   Volume/brightness keys boost CPU/GPU floors for 2 s (`muos-boost`). The
   port DTS carries the stock OPPs to 1512 MHz; the CPU stays at
   1296 MHz unless config `danger/cpu_max` (menu: Danger → Processor
-  Maximum; 0 = highest) says otherwise (`muos-governor`, `muos-rc`).
+  Maximum; 0 = Default since 2612, the highest before: migrated) says otherwise (`muos-governor`, `muos-rc`).
 - **Wi-Fi and SSH (M4a):** muOS's Connectivity menu (Wi-Fi Network:
   X scans, a profile connects; Web Services: SSH/SFTP) drives
   `usr/libexec/muos-network/worker` through adapters at upstream's script
@@ -521,10 +522,11 @@ menu at", "audio at" and "ui: first paint at".
   No network configured → the radio stays off. `worker status` shows
   radio, wpa state, address, active profile and SSH services; logs in
   `/run/muos/network/private/` (never print `network.conf`).
-- **User init scripts:** p3 `MUOS/init/*.sh` run at boot (S98) when
-  `settings/advanced/user_init` is 1 (upstream feature, default off).
+- **User hook scripts:** p3 `MUOS/hook/startup/*.sh` run at boot (S98) when
+  `settings/advanced/user_init` is 1 (upstream feature, default off); 2612's
+  other moments (`hook/content_start`, `hook/content_finish`, …) by `system/hook.sh`.
 - **Unattended discharge log:** `t2-discharge.sh log-start` (idle, no
-  game) installs `MUOS/init/zz-discharge-log.sh` and sets `user_init=1`,
+  game) installs `MUOS/hook/startup/zz-discharge-log.sh` and sets `user_init=1`,
   so the log (`MUOS/log/discharge.csv`, one line a minute incl. the
   gauge's coulomb counter `cc_mah`) survives reboots; `status`, `report`
   (after recharging), `log-stop`.

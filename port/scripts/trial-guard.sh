@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
 # Unattended guard for trial boots (developer tool, never shipped).
-# Installed as p3 MUOS/init/zz-trial-guard.sh and run by S98 (user init,
+# Installed as p3 MUOS/hook/startup/zz-trial-guard.sh and run by S98 (user init,
 # settings/advanced/user_init = 1). On a trial kernel (muos_slot=trial)
 # or a trial root, if wlan0 has no IPv4 address after GUARD_SECS (360),
 # it keeps looking for 120 s more (M21: a T2 dwc2 rebind or sleep cycle at
@@ -10,7 +10,7 @@
 # one-shot). On a main boot it does nothing.
 #
 #   install (host):  device.sh push port/scripts/trial-guard.sh /run &&
-#     device.sh run 'cp /run/trial-guard.sh /userdata/MUOS/init/zz-trial-guard.sh &&
+#     device.sh run 'cp /run/trial-guard.sh /userdata/MUOS/hook/startup/zz-trial-guard.sh &&
 #       echo 1 > /opt/muos/config/settings/advanced/user_init'
 #   remove: rm the file, user_init back to 0.
 log=/userdata/MUOS/log/trial-guard.log
