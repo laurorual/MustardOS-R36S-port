@@ -72,6 +72,11 @@ rm -f "$m"/share/hotkey/{bright,volume,rk-volume,rgb,rgb-40v,sleep-lid,dpad_togg
 # p1 is mounted read-only on purpose
 sed -i 's#^\(\t\t\)ro | ro,\*) DIAG_FINDING#\1ro | ro,*) [ "$MOUNT" = /boot ] || DIAG_FINDING#' "$m/share/task/Diagnostics/Storage Report.sh"
 grep -q '"$MOUNT" = /boot' "$m/share/task/Diagnostics/Storage Report.sh"
+# MustardOS's own system updates (.muxupd) write their files over the root
+# of another device: refused ("cannot be installed on this system"); the
+# port's come by Install Firmware Update
+sed -i 's#^\t\*\.muxthm | \*\.muxalt) ARCHIVE_CAPABILITY=theme ;;#\t*.muxupd) ARCHIVE_CAPABILITY=system_update ;;\n&#' "$m/script/mux/extract.sh"
+grep -q 'ARCHIVE_CAPABILITY=system_update' "$m/script/mux/extract.sh"
 rm -rf "$m/share/info/config" "$m/share/info/content"; mkdir -p "$m"/share/info/{config,content,manifest}
 c build/m25/core-manifest "$m/share/info/manifest/core"
 # T3 round 34: ROMS/3DS is "Nintendo 3DS", like the other Nintendo folders
@@ -91,7 +96,7 @@ port/scripts/language-pack.py build/m25/lang/new.muxzip build/upstream/language/
 c "$new/config" "$m/config"
 c "$new/kiosk" "$m/kiosk"
 c "$new/LICENSE" "$m/LICENSE"
-mkdir -p "$m/capability" "$m/bin"
+mkdir -p "$m/capability" "$m/bin"; echo 0 > "$m/capability/system_update" # .muxupd, above
 
 # the port's own files
 cp -aL --reflink=auto "$port/." "$st/"
