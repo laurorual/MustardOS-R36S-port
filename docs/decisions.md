@@ -457,6 +457,9 @@ overrides an earlier one where they conflict (noted inline).
 121. (2026-12-29, the user) The Supernova port is v2.0.0.
 122. (2026-12-30, the user) v2.0.0 waits for MustardOS 2612 Release 2: the port is
     rebased on it before publishing. There is no hurry to publish.
+123. (2026-12-30, the user, round 43) One Flycast in Pickles: the slower one, the
+    libretro Flycast, leaves the image. Flycast VL stays; games assigned to the other
+    move to it (migration `removed-cores-123`). The default stays Flycast v2.7.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

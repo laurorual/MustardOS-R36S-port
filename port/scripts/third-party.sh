@@ -21,7 +21,8 @@ declare -A lic=([picante8]=GPL-3.0 [fake08]="MIT (z8lua MIT)" [snes9x2005]="Snes
   [easyrpg]="GPL-3.0 (inside it: liblcf, fmt, libxmp and pixman MIT, ICU Unicode-3.0, inih, Ogg, Vorbis, Opus, Opusfile and SpeexDSP BSD, mpg123 LGPL-2.1)")
 # M16: built by build-cores.sh but not in the image (Nestopia 58 fps, Mesen crashes,
 # arqN64 slower than Mupen64Plus: emulator-survey)
-declare -A unshipped=([nestopia]=1 [mesen]=1 [arqn64]=1)
+# flycast2: decision 123, only the source of the standalone Flycast v2.7
+declare -A unshipped=([nestopia]=1 [mesen]=1 [arqn64]=1 [flycast2]=1)
 rev() { awk -v p="$1" '$1 == p {print $2}' "$repo/docs/upstream-revisions.txt"; }
 {
 cat <<EOF

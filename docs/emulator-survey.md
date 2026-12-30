@@ -15,7 +15,7 @@ by the agent (Reddit refuses its tools): the user pastes or links threads.
 | System | Default | Options | Bench |
 |---|---|---|---|
 | PSP | PPSSPP 2.0.2 (jokubasver) | DavPSP, the libretro core | "jokubasver's PPSSPP and Flycast" |
-| Dreamcast | Flycast v2.7 (jokubasver) | DavCast | "jokubasver's PPSSPP and Flycast" |
+| Dreamcast | Flycast v2.7 (jokubasver) | DavCast, Flycast VL (Pickles) | "jokubasver's PPSSPP and Flycast" |
 | PS1 | DavStation | pcsx_rearmed, swanstation | "DavOS's emulators" |
 | Saturn | YabaSanshiro-pirry | dArkOSen's YabaSanshiro | below |
 | NDS | DraStic (advanced) | DSperate | "DSperate against DraStic" |
@@ -98,8 +98,8 @@ at):** emulated speed.
 **Flycast VL (2026-12-30, m25g with the core added, Pickles, CPU at performance):** MustardOS Release 2's
 second Dreamcast core, Flycast of 2021-10 with its threaded drawing. Crazy Taxi attract
 demo, sound produced against 44100 Hz (`t2-core-ab.sh`, pictures checked): **71–85 %**,
-about 20 pictures/s, against 30–49 % for the libretro Flycast in the image. The standalone
-Flycast v2.7 stays the default.
+about 20 pictures/s, against 30–49 % for the libretro Flycast, which left the image
+(decision 123). The standalone Flycast v2.7 stays the default.
 
 DavCast's own sound tempo agrees with its counter (0.97). VSync off is no
 gain (84 against 90 %). DavStation's official "software renderer for

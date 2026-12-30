@@ -5026,13 +5026,6 @@
    "origin": "build/m7/mupen64plus/tree/opt/muos/share/emulator/mupen64plus/plugins/mupen64plus-video-rice.so"
   },
   {
-   "path": "/opt/muos/share/core/flycast_libretro.so",
-   "type": "file",
-   "mode": "755",
-   "sha256": "9ecb8a4b2921406ff267e4a9c9aff1737fd2488d2c83fe794f86877296b43dbd",
-   "origin": "build/m3c/cores/out/flycast_libretro.so"
-  },
-  {
    "path": "/opt/muos/share/core/melonds_libretro.so",
    "type": "file",
    "mode": "755",
@@ -7596,7 +7589,7 @@
    "path": "/opt/muos/share/core/prboom_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "291ec497df98067c9d420186cf76ad8a33c2fe151fa007e0130988d00804dec7",
+   "sha256": "d60af93c3b8bcb40d5e62da92a86c131bc2c722b511cd030a0319bea3ce07498",
    "origin": "build/m3c/cores/out/prboom_libretro.so"
   },
   {
@@ -14512,7 +14505,7 @@
    "path": "/opt/muos/share/core/easyrpg_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "e2b5703143d9a56ec01d0cbc089719f9944e969daa86f4f254587177a80c3dd9",
+   "sha256": "b7b9b4426d2d7d87cdbed5804c56782a5b079d47ed76aca78dc85afbca8046c8",
    "origin": "build/m3c/cores/out/easyrpg_libretro.so"
   }
  ],

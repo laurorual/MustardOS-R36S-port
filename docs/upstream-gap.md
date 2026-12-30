@@ -52,7 +52,8 @@ Theme updates (Theme Download) are in, but MustardOS's list has no versions yet
 (2026-12-30), so nothing is offered.
 
 Its new cores are in the image: **SuperWhizKid** (Bit Corporation Gamate) and **Flycast
-VL** (Dreamcast; bench in emulator-survey).
+VL** (Dreamcast; bench in emulator-survey). Its other Flycast is left out: slower
+(decision 123).
 
 ## Upstream, not needed
 

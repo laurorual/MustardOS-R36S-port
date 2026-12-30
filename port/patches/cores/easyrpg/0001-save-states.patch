@@ -1,0 +1,656 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 7e0fbc3..a8a4a5b 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -345,6 +345,8 @@ add_library(${PROJECT_NAME} OBJECT
+ 	src/scene_name.h
+ 	src/scene_order.cpp
+ 	src/scene_order.h
++	src/save_state.cpp
++	src/save_state.h
+ 	src/scene_save.cpp
+ 	src/scene_save.h
+ 	src/scene_shop.cpp
+diff --git a/src/game_interpreter.cpp b/src/game_interpreter.cpp
+index f81384e..32d114b 100644
+--- a/src/game_interpreter.cpp
++++ b/src/game_interpreter.cpp
+@@ -57,6 +57,7 @@
+ #include "sprite_character.h"
+ #include "scene_gameover.h"
+ #include "scene_map.h"
++#include "save_state.h"
+ #include "scene_save.h"
+ #include "scene_settings.h"
+ #include "scene.h"
+@@ -963,6 +964,7 @@ bool Game_Interpreter::CommandShowMessage(lcf::rpg::EventCommand const& com) { /
+ 	if (!Game_Message::CanShowMessage(main_flag)) {
+ 		return false;
+ 	}
++	SaveState::BeforeBlocking();
+ 
+ 	PendingMessage pm(Game_Message::CommandCodeInserter);
+ 	pm.SetIsEventMessage(true);
+@@ -1069,6 +1071,7 @@ bool Game_Interpreter::CommandShowChoices(lcf::rpg::EventCommand const& com) { /
+ 	if (!Game_Message::CanShowMessage(main_flag)) {
+ 		return false;
+ 	}
++	SaveState::BeforeBlocking();
+ 
+ 	PendingMessage pm(Game_Message::CommandCodeInserter);
+ 	pm.SetIsEventMessage(true);
+@@ -1100,6 +1103,7 @@ bool Game_Interpreter::CommandInputNumber(lcf::rpg::EventCommand const& com) { /
+ 	if (!Game_Message::CanShowMessage(main_flag)) {
+ 		return false;
+ 	}
++	SaveState::BeforeBlocking();
+ 
+ 	PendingMessage pm(Game_Message::CommandCodeInserter);
+ 	pm.SetIsEventMessage(true);
+@@ -1780,6 +1784,9 @@ bool Game_Interpreter::CommandChangeExp(lcf::rpg::EventCommand const& com) { //
+ 	if (show_msg && !Game_Message::CanShowMessage(true)) {
+ 		return false;
+ 	}
++	if (show_msg) {
++		SaveState::BeforeBlocking();
++	}
+ 	int value = OperateValue(
+ 		com.parameters[2],
+ 		com.parameters[3],
+@@ -1810,6 +1817,9 @@ bool Game_Interpreter::CommandChangeLevel(lcf::rpg::EventCommand const& com) { /
+ 	if (show_msg && !Game_Message::CanShowMessage(true)) {
+ 		return false;
+ 	}
++	if (show_msg) {
++		SaveState::BeforeBlocking();
++	}
+ 
+ 	int value = OperateValue(
+ 		com.parameters[2],
+@@ -4213,6 +4223,9 @@ bool Game_Interpreter::CommandChangeClass(lcf::rpg::EventCommand const& com) { /
+ 	if (show_msg && !Game_Message::CanShowMessage(true)) {
+ 		return false;
+ 	}
++	if (show_msg) {
++		SaveState::BeforeBlocking();
++	}
+ 
+ 	PendingMessage pm(Game_Message::CommandCodeInserter);
+ 	pm.SetEnableFace(false);
+diff --git a/src/game_interpreter_map.cpp b/src/game_interpreter_map.cpp
+index 150d7e8..360bc5f 100644
+--- a/src/game_interpreter_map.cpp
++++ b/src/game_interpreter_map.cpp
+@@ -59,6 +59,7 @@
+ #include "graphics.h"
+ #include "input.h"
+ #include "main_data.h"
++#include "save_state.h"
+ #include "output.h"
+ #include "player.h"
+ #include "util_macro.h"
+@@ -288,6 +289,7 @@ bool Game_Interpreter_Map::CommandEnemyEncounter(lcf::rpg::EventCommand const& c
+ 	if (Game_Message::IsMessageActive()) {
+ 		return false;
+ 	}
++	SaveState::BeforeBlocking();
+ 
+ 	auto& frame = GetFrame();
+ 	auto& index = frame.current_command;
+@@ -391,6 +393,7 @@ bool Game_Interpreter_Map::CommandOpenShop(lcf::rpg::EventCommand const& com) {
+ 	if (Game_Message::IsMessageActive()) {
+ 		return false;
+ 	}
++	SaveState::BeforeBlocking();
+ 
+ 	auto& frame = GetFrame();
+ 	auto& index = frame.current_command;
+@@ -464,6 +467,7 @@ bool Game_Interpreter_Map::CommandShowInn(lcf::rpg::EventCommand const& com) { /
+ 			return false;
+ 		}
+ 
++		SaveState::BeforeBlocking();
+ 		// Skip prompt.
+ 		_async_op = ContinuationShowInnStart(com.indent, 0, inn_price);
+ 		return true;
+@@ -474,6 +478,7 @@ bool Game_Interpreter_Map::CommandShowInn(lcf::rpg::EventCommand const& com) { /
+ 	if (main_flag && !Game_Message::CanShowMessage(main_flag)) {
+ 		return false;
+ 	}
++	SaveState::BeforeBlocking();
+ 
+ 	PendingMessage pm(Game_Message::CommandCodeInserter);
+ 	pm.SetFromForegroundInterpreter(main_flag);
+@@ -570,6 +575,7 @@ bool Game_Interpreter_Map::CommandEnterHeroName(lcf::rpg::EventCommand const& co
+ 	if (Game_Message::IsMessageActive()) {
+ 		return false;
+ 	}
++	SaveState::BeforeBlocking();
+ 
+ 	auto& frame = GetFrame();
+ 	auto& index = frame.current_command;
+diff --git a/src/game_player.cpp b/src/game_player.cpp
+index e52f73f..af9b568 100644
+--- a/src/game_player.cpp
++++ b/src/game_player.cpp
+@@ -27,6 +27,7 @@
+ #include "game_pictures.h"
+ #include "input.h"
+ #include "main_data.h"
++#include "save_state.h"
+ #include "options.h"
+ #include "player.h"
+ #include "util_macro.h"
+@@ -304,6 +305,7 @@ void Game_Player::UpdateNextMovementAction() {
+ 
+ 		BattleArgs args;
+ 		if (Game_Map::PrepareEncounter(args)) {
++			SaveState::BeforeBlocking();
+ 			Scene::instance->SetRequestedScene(Scene_Battle::Create(std::move(args)));
+ 			return;
+ 		}
+diff --git a/src/platform/libretro/ui.cpp b/src/platform/libretro/ui.cpp
+index 822c2c6..76d5331 100644
+--- a/src/platform/libretro/ui.cpp
++++ b/src/platform/libretro/ui.cpp
+@@ -29,6 +29,7 @@
+ #include "options.h"
+ #include "output.h"
+ #include "player.h"
++#include "save_state.h"
+ #include "scene.h"
+ #include "utils.h"
+ 
+@@ -425,6 +426,7 @@ RETRO_API void retro_reset(void) {
+  */
+ 
+ RETRO_API void retro_run() {
++	SaveState::Update();
+ 	Player::MainLoop();
+ 
+ 	if (!DisplayUi) {
+@@ -469,6 +471,7 @@ RETRO_API bool retro_load_game(const struct retro_game_info* game) {
+ 	}
+ 	FileFinder::SetGameFilesystem(fs);
+ 
++	SaveState::Reset();
+ 	init_easy_rpg();
+ 
+ 	Player::Run();
+@@ -487,6 +490,11 @@ RETRO_API void retro_unload_game() {
+ 
+ 	if (!LibretroUi::player_exit_called) {
+ 		// Shutdown requested by the frontend and not via Title scene
++		// The scenes go first: a battle needs the party for its clean-up
++		if (Scene::instance) {
++			Scene::PopUntil(Scene::Null);
++			Scene::old_instances.clear();
++		}
+ 		Player::Exit();
+ 	}
+ 
+@@ -504,20 +512,17 @@ RETRO_API void retro_unload_game() {
+  * value, to ensure that the frontend can allocate a save state buffer once.
+  */
+ RETRO_API size_t retro_serialize_size() {
+-	// no-op
+-	return 0;
++	return SaveState::size;
+ }
+ 
+ /* Serializes internal state. If failed, or size is lower than
+  * retro_serialize_size(), it should return false, true otherwise. */
+ RETRO_API bool retro_serialize(void *data, size_t size) {
+-	// no-op
+-	return false;
++	return SaveState::Write(data, size);
+ }
+ 
+ RETRO_API bool retro_unserialize(const void *data, size_t size) {
+-	// no-op
+-	return false;
++	return SaveState::Read(data, size);
+ }
+ 
+ RETRO_API void retro_cheat_reset(void) {
+diff --git a/src/player.cpp b/src/player.cpp
+index 6890858..ba3f4a8 100644
+--- a/src/player.cpp
++++ b/src/player.cpp
+@@ -1187,8 +1187,16 @@ static void OnMapSaveFileReady(FileRequestResult*, lcf::rpg::Save save) {
+ void Player::LoadSavegame(const std::string& save_name, int save_id) {
+ 	Output::Debug("Loading Save {}", save_name);
+ 
+-	bool load_on_map = Scene::instance->type == Scene::Map;
++	auto save_stream = FileFinder::Save().OpenInputStream(save_name);
++	if (!save_stream) {
++		Output::Error("Error loading {}", save_name);
++		return;
++	}
++
++	LoadSavegame(save_stream, save_id, Scene::instance->type == Scene::Map);
++}
+ 
++void Player::LoadSavegame(std::istream& save_stream, int save_id, bool load_on_map) {
+ 	if (!load_on_map) {
+ 		Main_Data::game_system->BgmFade(800);
+ 		// We erase the screen now before loading the saved game. This prevents an issue where
+@@ -1202,12 +1210,6 @@ void Player::LoadSavegame(const std::string& save_name, int save_id) {
+ 		static_cast<Scene_Title*>(title_scene.get())->OnGameStart();
+ 	}
+ 
+-	auto save_stream = FileFinder::Save().OpenInputStream(save_name);
+-	if (!save_stream) {
+-		Output::Error("Error loading {}", save_name);
+-		return;
+-	}
+-
+ 	std::unique_ptr<lcf::rpg::Save> save = lcf::LSD_Reader::Load(save_stream, encoding);
+ 
+ 	if (!save.get()) {
+diff --git a/src/player.h b/src/player.h
+index f6785f1..38fcbf8 100644
+--- a/src/player.h
++++ b/src/player.h
+@@ -175,6 +175,9 @@ namespace Player {
+ 	 */
+ 	void LoadSavegame(const std::string& save_file, int save_id = 0);
+ 
++	/** Same, from an open stream (save states). */
++	void LoadSavegame(std::istream& save_stream, int save_id, bool load_on_map);
++
+ 	/**
+ 	 * Starts a new game
+ 	 */
+diff --git a/src/save_state.cpp b/src/save_state.cpp
+new file mode 100644
+index 0000000..29bd815
+--- /dev/null
++++ b/src/save_state.cpp
+@@ -0,0 +1,178 @@
++/*
++ * This file is part of EasyRPG Player (muOS R35S port addition).
++ *
++ * EasyRPG Player is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation, either version 3 of the License, or
++ * (at your option) any later version.
++ */
++
++#include "save_state.h"
++#include "game_battle.h"
++#include "game_message.h"
++#include "game_player.h"
++#include "game_system.h"
++#include "main_data.h"
++#include "output.h"
++#include "player.h"
++#include "scene.h"
++#include "scene_save.h"
++
++#include <algorithm>
++#include <cstdint>
++#include <cstring>
++#include <sstream>
++#include <string>
++#include <zlib.h>
++
++namespace {
++	struct Header {
++		char magic[8];
++		uint32_t packed;
++		uint32_t raw; // 0: no game was running (title screen)
++	};
++	constexpr char magic[8] = {'E', 'R', 'P', 'G', 'S', 'T', '0', '1'};
++	constexpr uint32_t max_raw = 64 * 1024 * 1024;
++	constexpr int refresh_frames = 20 * 60;
++
++	// Both: the translation's folder name, a line end, the save
++	std::string copy;    // the last save that can be continued from
++	std::string pending; // a state to load once the title screen is there
++	int copy_age = 0;
++
++	bool InGame() {
++		return Scene::Find(Scene::Map) != nullptr;
++	}
++
++	/** Can a save made between two frames be continued from? */
++	bool IsSafe() {
++		if (!InGame() || Scene::Find(Scene::Battle) || Scene::IsAsyncPending()
++				|| Game_Message::IsMessageActive() || Main_Data::game_player->IsPendingTeleport()) {
++			return false;
++		}
++		for (auto type: { Scene::Shop, Scene::Name, Scene::Gameover, Scene::Teleport }) {
++			if (Scene::Find(type)) {
++				return false;
++			}
++		}
++		return !Scene::Find(Scene::Map)->HasAsyncContinuation()
++			&& !Scene::instance->HasAsyncContinuation()
++			&& !Scene::instance->HasRequestedScene();
++	}
++
++	void MakeCopy() {
++		std::ostringstream os(std::ios::binary);
++		if (Scene_Save::SaveCopy(os)) {
++			copy = Player::translation.GetCurrentLanguage().lang_dir + "\n" + os.str();
++			copy_age = 0;
++		}
++	}
++}
++
++void SaveState::Reset() {
++	copy.clear();
++	pending.clear();
++	copy_age = 0;
++}
++
++void SaveState::BeforeBlocking() {
++	if (InGame() && !Scene::Find(Scene::Battle)) {
++		MakeCopy();
++	}
++}
++
++void SaveState::Update() {
++	if (!Scene::instance || !pending.empty()) {
++		return;
++	}
++
++	if (!InGame()) {
++		copy.clear();
++	} else if (++copy_age >= refresh_frames && IsSafe()) {
++		MakeCopy();
++	}
++}
++
++bool SaveState::IsWaiting() {
++	return !pending.empty();
++}
++
++std::string SaveState::Language() {
++	return pending.substr(0, pending.find('\n'));
++}
++
++bool SaveState::Load() {
++	if (pending.empty()) {
++		return false;
++	}
++	copy = std::move(pending); // still the state to keep until the map runs
++	pending.clear();
++	copy_age = 0;
++	std::istringstream is(copy.substr(copy.find('\n') + 1), std::ios::binary);
++	Player::LoadSavegame(is, std::max(1, Main_Data::game_system->GetSaveSlot()), false);
++	return true;
++}
++
++bool SaveState::Write(void* data, size_t len) {
++	if (len < size) {
++		return false;
++	}
++
++	// Not loaded yet (saved again during the logos): hand it back
++	const std::string* raw = &pending;
++	if (pending.empty()) {
++		if (!Scene::instance || !InGame()) {
++			copy.clear();
++		} else if (IsSafe()) {
++			MakeCopy();
++		}
++		raw = &copy;
++	}
++
++	Header head = {};
++	std::memcpy(head.magic, magic, sizeof(magic));
++	std::memset(data, 0, len);
++	auto* out = static_cast<Bytef*>(data) + sizeof(head);
++	if (!raw->empty()) {
++		uLongf packed = len - sizeof(head);
++		if (compress2(out, &packed, reinterpret_cast<const Bytef*>(raw->data()), raw->size(), Z_BEST_SPEED) != Z_OK) {
++			Output::Debug("Save state: {} bytes don't fit", raw->size());
++			return false;
++		}
++		head.packed = packed;
++		head.raw = raw->size();
++	}
++	std::memcpy(data, &head, sizeof(head));
++	Output::Debug("Save state: {} bytes, {} packed", head.raw, head.packed);
++	return true;
++}
++
++bool SaveState::Read(const void* data, size_t len) {
++	Header head;
++	if (len < sizeof(head)) {
++		return false;
++	}
++	std::memcpy(&head, data, sizeof(head));
++	if (std::memcmp(head.magic, magic, sizeof(magic)) != 0 || head.packed > len - sizeof(head) || head.raw > max_raw) {
++		return false;
++	}
++
++	std::string raw(head.raw, '\0');
++	if (head.raw > 0) {
++		uLongf got = head.raw;
++		if (uncompress(reinterpret_cast<Bytef*>(&raw[0]), &got,
++				static_cast<const Bytef*>(data) + sizeof(head), head.packed) != Z_OK || got != head.raw) {
++			return false;
++		}
++	}
++
++	if (!raw.empty() && raw.find('\n') == std::string::npos) {
++		return false;
++	}
++
++	pending = std::move(raw);
++	if (Scene::instance && InGame()) {
++		Player::reset_flag = true; // back to the title screen, it loads from there
++	}
++	return true;
++}
+diff --git a/src/save_state.h b/src/save_state.h
+new file mode 100644
+index 0000000..f9499b3
+--- /dev/null
++++ b/src/save_state.h
+@@ -0,0 +1,48 @@
++/*
++ * This file is part of EasyRPG Player (muOS R35S port addition).
++ *
++ * EasyRPG Player is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation, either version 3 of the License, or
++ * (at your option) any later version.
++ */
++
++#ifndef EP_SAVE_STATE_H
++#define EP_SAVE_STATE_H
++
++#include <cstddef>
++#include <string>
++
++/**
++ * Save states for the libretro frontend, made of the player's own save
++ * format. A save holds the map and the running events but no message box,
++ * battle or shop: for those a copy is kept from just before the command
++ * that opens them, and that command runs again after loading.
++ */
++namespace SaveState {
++	/** Size of a state: fixed, the frontend wants a constant one. */
++	constexpr size_t size = 1024 * 1024;
++
++	/** Forget everything (a game was opened). */
++	void Reset();
++
++	/** Keep a copy now: something a save can't hold is about to open. */
++	void BeforeBlocking();
++
++	/** Once per frame: refreshes the copy. */
++	void Update();
++
++	/** @returns true if a state waits for the title screen (the logos are skipped) */
++	bool IsWaiting();
++
++	/** @returns the translation the waiting state was made with ("": none) */
++	std::string Language();
++
++	/** From the title screen: loads the waiting state, false if there is none. */
++	bool Load();
++
++	bool Write(void* data, size_t len);
++	bool Read(const void* data, size_t len);
++}
++
++#endif
+diff --git a/src/scene.cpp b/src/scene.cpp
+index 11986cd..29ad7d2 100644
+--- a/src/scene.cpp
++++ b/src/scene.cpp
+@@ -33,6 +33,7 @@
+ #include "game_dynrpg.h"
+ #include "scene_language.h"
+ #include "scene_settings.h"
++#include "save_state.h"
+ #include "scene_title.h"
+ #include "game_map.h"
+ 
+@@ -377,7 +378,11 @@ void Scene::PushTitleScene(bool pop_stack_top) {
+ 		return;
+ 	}
+ 
+-	if (!Player::startup_language.empty()) {
++	if (SaveState::IsWaiting()) {
++		if (!SaveState::Language().empty()) {
++			Player::translation.SelectLanguage(SaveState::Language());
++		}
++	} else if (!Player::startup_language.empty()) {
+ 		Player::translation.SelectLanguage(Player::startup_language);
+ 	} else if (Player::translation.HasTranslations()) {
+ 		if (Player::player_config.lang_select_on_start.Get() == ConfigEnum::StartupLangSelect::Always
+diff --git a/src/scene.h b/src/scene.h
+index 51d077b..043981a 100644
+--- a/src/scene.h
++++ b/src/scene.h
+@@ -134,6 +134,9 @@ public:
+ 	 */
+ 	void OnFinishAsync();
+ 
++	/** @returns true if the scene waits to go on with an interrupted update */
++	bool HasAsyncContinuation() const { return static_cast<bool>(async_continuation); }
++
+ 	/** @returns true if an async operation that would block the main loop is pending */
+ 	static bool IsAsyncPending();
+ 
+diff --git a/src/scene_logo.cpp b/src/scene_logo.cpp
+index 8ae699c..5600dd7 100644
+--- a/src/scene_logo.cpp
++++ b/src/scene_logo.cpp
+@@ -16,6 +16,7 @@
+  */
+ 
+ // Headers
++#include "save_state.h"
+ #include "scene_logo.h"
+ #include "async_handler.h"
+ #include "bitmap.h"
+@@ -87,6 +88,8 @@ void Scene_Logo::vUpdate() {
+ 	// other logos do not invoke the slow CreateGameObjects: display them longer
+ 	bool frame_limit_reached = (frame_counter == (current_logo_index == 0 ? 60 : 90));
+ 
++	skip_logos |= SaveState::IsWaiting();
++
+ 	if (skip_logos ||
+ 		frame_limit_reached ||
+ 		Input::IsTriggered(Input::DECISION) ||
+diff --git a/src/scene_save.cpp b/src/scene_save.cpp
+index 588638e..32651c1 100644
+--- a/src/scene_save.cpp
++++ b/src/scene_save.cpp
+@@ -90,7 +90,17 @@ bool Scene_Save::Save(const FilesystemView& fs, int slot_id, bool prepare_save)
+ 	return Save(save_stream, slot_id, prepare_save);
+ }
+ 
++static bool WriteSave(std::ostream& os, int slot_id, bool prepare_save, bool copy);
++
+ bool Scene_Save::Save(std::ostream& os, int slot_id, bool prepare_save) {
++	return WriteSave(os, slot_id, prepare_save, false);
++}
++
++bool Scene_Save::SaveCopy(std::ostream& os) {
++	return WriteSave(os, 0, true, true);
++}
++
++static bool WriteSave(std::ostream& os, int slot_id, bool prepare_save, bool copy) {
+ 	lcf::rpg::Save save;
+ 	auto& title = save.title;
+ 	// TODO: Maybe find a better place to setup the save file?
+@@ -122,7 +132,9 @@ bool Scene_Save::Save(std::ostream& os, int slot_id, bool prepare_save) {
+ 		title.hero_name = ToString(actor->GetName());
+ 	}
+ 
+-	Main_Data::game_system->SetSaveSlot(slot_id);
++	if (!copy) {
++		Main_Data::game_system->SetSaveSlot(slot_id);
++	}
+ 	save.party_location = Main_Data::game_player->GetSaveData();
+ 	Game_Map::PrepareSave(save);
+ 
+@@ -131,7 +143,9 @@ bool Scene_Save::Save(std::ostream& os, int slot_id, bool prepare_save) {
+ 		int codepage = Tr::HasActiveTranslation() ? 65001 : 0;
+ 
+ 		lcf::LSD_Reader::PrepareSave(save, PLAYER_SAVEGAME_VERSION, codepage);
+-		Main_Data::game_system->IncSaveCount();
++		if (!copy) {
++			Main_Data::game_system->IncSaveCount();
++		}
+ 	}
+ 
+ 	save.targets = Main_Data::game_targets->GetSaveData();
+@@ -156,9 +170,11 @@ bool Scene_Save::Save(std::ostream& os, int slot_id, bool prepare_save) {
+ 	auto lcf_engine = Player::IsRPG2k3() ? lcf::EngineVersion::e2k3 : lcf::EngineVersion::e2k;
+ 	bool res = lcf::LSD_Reader::Save(os, save, lcf_engine, Player::encoding);
+ 
+-	Main_Data::game_dynrpg->Save(slot_id);
++	if (!copy) {
++		Main_Data::game_dynrpg->Save(slot_id);
+ 
+-	AsyncHandler::SaveFilesystem();
++		AsyncHandler::SaveFilesystem();
++	}
+ 
+ 	return res;
+ }
+diff --git a/src/scene_save.h b/src/scene_save.h
+index 9fa5b2a..dbf2bcb 100644
+--- a/src/scene_save.h
++++ b/src/scene_save.h
+@@ -42,6 +42,8 @@ public:
+ 	static std::string GetSaveFilename(const FilesystemView& tree, int slot_id);
+ 	static bool Save(const FilesystemView& tree, int slot_id, bool prepare_save = true);
+ 	static bool Save(std::ostream& os, int slot_id, bool prepare_save = true);
++	/** Writes a save without counting it as one of the player (save states). */
++	static bool SaveCopy(std::ostream& os);
+ };
+ 
+ #endif
+diff --git a/src/scene_title.cpp b/src/scene_title.cpp
+index 2b4ebf6..b7de6f9 100644
+--- a/src/scene_title.cpp
++++ b/src/scene_title.cpp
+@@ -37,6 +37,7 @@
+ #include "meta.h"
+ #include "output.h"
+ #include "player.h"
++#include "save_state.h"
+ #include "translation.h"
+ #include "scene_battle.h"
+ #include "scene_import.h"
+@@ -134,6 +135,10 @@ void Scene_Title::vUpdate() {
+ 		return;
+ 	}
+ 
++	if (SaveState::Load()) {
++		return;
++	}
++
+ 	if (!Check2k3ShowTitle() || Player::game_config.new_game.Get()) {
+ 		Player::SetupNewGame();
+ 		if (Player::debug_flag && Player::hide_title_flag) {

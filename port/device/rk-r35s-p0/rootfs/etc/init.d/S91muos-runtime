@@ -248,6 +248,16 @@ case "${1:-}" in
         done
         echo removed-cores-106 >> "$mig"; sync
     fi
+    # removed-cores-123 (decision 123): the libretro Flycast left the image,
+    # Flycast VL is the faster one in Pickles: assignments move to it.
+    if ! grep -qx removed-cores-123 "$mig"; then
+        find "$port/info-content" -name '*.cfg' -exec grep -lxF flycast_libretro.so {} + 2>/dev/null | while IFS= read -r f; do
+            case ${f##*/} in core.cfg | core_recursive.cfg) a=1 b=5 ;; *) a=2 b=6 ;; esac
+            [ "$(sed -n "${a}p" "$f")" = flycast_libretro.so ] || continue
+            sed -i "${a}s/.*/flycastvl_libretro.so/;${b}s/.*/mu-flycastvl/" "$f" && echo "runtime: migrated ${f#"$port"/} -> flycastvl"
+        done
+        echo removed-cores-123 >> "$mig"; sync
+    fi
     # m8e-dc-limiter (M8d T3 4: DC still fast in the BIOS/Capcom logos and
     # slow mid-fight): Flycast renders threaded, so only the audio paces its
     # emulation thread, and muxretro's Speed Limiter (audio backpressure) is

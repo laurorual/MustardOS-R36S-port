@@ -65,6 +65,9 @@ ADD_LIBRETRO = {
     "Nintendo N64": {"mupen64plus-pirry": {"name": "Mupen64Plus - Pirry", "core": "mupen64plus_pirry_libretro.so",
                                            "config": "Mupen64Plus-Next", "bios_required": 0}},
 }
+# upstream's cores the image leaves out: (system, core): the one that takes
+# over as the default. Decision 123: the libretro Flycast, slower than Flycast VL
+DROP = {("Sega Dreamcast", "flycast"): "flycastvl", ("Sega Atomiswave Naomi", "flycast"): "flycastvl"}
 # systems no manifest of upstream defines for this device
 SYSTEMS = {"Nintendo 3DS": ("Nintendo", {"catalogue": "Nintendo 3DS", "lookup": 0, "default": "pocketnative",
                                          "friendly": ["nintendo3ds", "n3ds", "3ds"], "bios": []}),
@@ -98,6 +101,12 @@ def main(roux, internal, table, core_dir, out):
     for section, extra in (("external", ADD), ("libretro", ADD_LIBRETRO)):
         for system, entries in extra.items():
             db[system][section].update(entries)
+    for (system, key), other in DROP.items():
+        del db[system]["libretro"][key]
+        if other not in db[system]["libretro"]:
+            sys.exit(f"core-manifests: {system}: no {other}")
+        if db[system].get("default") == key:
+            db[system]["default"] = other
 
     for line in open(table, encoding="utf-8"):
         if line.startswith("#") or not line.strip():

@@ -23,9 +23,18 @@ index 0000000..4176e06
 +
 +COREDEF_CORE(mupen64plus_pirry, "mupen64plus_pirry", options);
 diff --git a/retro/coreinfo/cores.c b/retro/coreinfo/cores.c
-index 5ff7c35..3e4b2db 100755
+index 5ff7c35..501860a 100755
 --- a/retro/coreinfo/cores.c
 +++ b/retro/coreinfo/cores.c
+@@ -11,7 +11,7 @@ const struct coreinfo_core coreinfo_cores[] = {
+     {"daphne", NO_SAVE_STATES},
+     {"dosbox_core", NO_SAVE_STATES},
+     {"dosbox_svn", NO_SAVE_STATES},
+-    {"easyrpg", NO_SAVE_STATES},
++    {"easyrpg", .run_ahead = coreinfo_rule_blocked, .netplay = coreinfo_rule_blocked},
+     {"emux_chip8", NO_SAVE_STATES},
+     {"emux_gb", NO_SAVE_STATES},
+     {"emux_nes", NO_SAVE_STATES},
 @@ -29,7 +29,9 @@ const struct coreinfo_core coreinfo_cores[] = {
       .netplay = coreinfo_rule_blocked},
      {"mame2010", NO_SAVE_STATES},

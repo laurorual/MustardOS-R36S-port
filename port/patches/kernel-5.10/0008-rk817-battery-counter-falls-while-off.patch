@@ -1,0 +1,77 @@
+From: muOS R35S port
+Subject: [PATCH] rk817 battery: keep the SOC when the counter falls while off
+
+With the console off the coulomb counter can fall without the battery
+losing charge. Issue #19 (R36S-V20): 6.6 h off, 3000 -> 1895 mAh, 100 ->
+63 % shown, 4.11 V under 326 mA before and after. The halt path took the
+counter. It now keeps the stored SOC unless the voltage fell too, and a
+cell resting at 4.15 V or more at boot, not charging, starts at 100 %
+(charged while off with the counter low: 62 % shown at 4.19 V).
+
+--- a/drivers/power/supply/rk817_battery.c
++++ b/drivers/power/supply/rk817_battery.c
+@@ -1574,6 +1574,8 @@
+  * (100): with it a boot on the charger at 1.6 A read 33% on a ~4%
+  * battery. */
+ #define MUOS_EST_RES_MOHM 200
++/* Every known R35S/R36S DTB charges to 4200 mV. */
++#define MUOS_FULL_REST_MV 4150
+ static int rk817_bat_est_soc(struct rk817_battery_device *battery)
+ {
+ 	int vol = rk817_bat_get_battery_voltage(battery);
+@@ -1632,6 +1634,19 @@
+ 			 pre_cap, now_cap);
+ 		if (now_cap < 0)
+ 			now_cap = 0;
++		/* muOS R35S port: with the console off the counter can fall
++		 * by itself (issue #19, R36S-V20: about 167 mA counted over
++		 * 6.6 h off, 3000 -> 1895 mAh, and 63% shown on a cell still
++		 * at 4.17 V). The stored values are seconds old at a power
++		 * off, so a counter that fell while off is only taken when
++		 * the voltage fell too. */
++		if (battery->pwroff_min > 0 && now_cap < pre_cap &&
++		    est_soc >= pre_soc - 10 * 1000) {
++			BAT_INFO("muos-gauge: counter fell while off (%d -> %d), voltage says %d: kept dsoc %d\n",
++				 pre_cap, now_cap, est_soc, pre_soc);
++			rk817_bat_init_coulomb_cap(battery, pre_cap);
++			goto finish;
++		}
+ 		/* muOS R35S port: charging while off runs the counter past
+ 		 * the FCC (2026-11-30: stored 2256, now 4066, FCC 2434, OCV
+ 		 * 4161 mV after a night on the charger); boot sanity then
+@@ -1817,6 +1832,7 @@
+ 	int vsoc = rk817_bat_vol2soc(battery, vol);
+ 	int esoc = rk817_bat_est_soc(battery);
+ 	int rsoc = rk817_bat_get_rsoc(battery);
++	int cur = rk817_bat_get_avg_current(battery);
+ 	int cap;
+ 
+ 	BAT_INFO("muos-gauge: boot first=%d off=%dmin halt=%d init=%d ocv=%d force=%d dsoc=%d rsoc=%d vsoc=%d esoc=%d v=%d i=%d nac=%d fcc=%d\n",
+@@ -1825,6 +1841,19 @@
+ 		 battery->is_ocv_calib, battery->is_force_calib,
+ 		 battery->dsoc, rsoc, vsoc, esoc, vol,
+ 		 rk817_bat_get_avg_current(battery), battery->nac, battery->fcc);
++	/* muOS R35S port: a cell that rests at its charge voltage is full,
++	 * whatever the counter says (issue #19: charged while off, the charger
++	 * done, 62% shown at 4.19 V). A partly charged one falls below this
++	 * within seconds of unplugging (88%: 4.09 V). Not while charging or
++	 * under a high load, where the correction is too coarse. */
++	if (battery->dsoc < 90 * 1000 && cur < 0 && cur > -500 &&
++	    vol - cur * MUOS_EST_RES_MOHM / 1000 >= MUOS_FULL_REST_MV) {
++		BAT_INFO("muos-gauge: %d mV at %d mA is a full battery: dsoc %d -> 100000\n",
++			 vol, cur, battery->dsoc);
++		rk817_bat_init_coulomb_cap(battery, battery->fcc);
++		battery->dsoc = 100 * 1000;
++		goto save;
++	}
+ 	/* muOS R35S port: both far from the current-corrected voltage (0%
+ 	 * shown on a full battery, 2026-11-14): take the voltage. */
+ 	if (abs(battery->dsoc - esoc) > 40 * 1000 &&
+@@ -1849,6 +1878,7 @@
+ 		battery->dsoc = 100 * 1000;
+ 	else if (battery->dsoc < 0)
+ 		battery->dsoc = 0;
++save:
+ 	battery->rsoc = rk817_bat_get_rsoc(battery);
+ 	rk817_bat_save_dsoc(battery, battery->dsoc);
+ 	rk817_bat_save_cap(battery, battery->remain_cap / 1000);

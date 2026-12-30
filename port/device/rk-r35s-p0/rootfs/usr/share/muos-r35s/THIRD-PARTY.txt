@@ -110,7 +110,6 @@ Libretro cores
 - dosbox_pure, GPL-2.0: https://github.com/libretro/dosbox-pure e39497e7c2a32c67c26e6598dd14f6d58c384bfd
 - flycast, GPL-2.0: https://github.com/libretro/flycast 328a768ab56b84623974b935b20d5a518265ba4e
 - ppsspp, GPL-2.0+: https://github.com/hrydgard/ppsspp fa50bb1976065c4f8b1b47af227d367fe9771555
-- flycast2, GPL-2.0: https://github.com/flyinghead/flycast 5aa091fde632fb332c8d8c34e280d62dc951954c
 - melonds, GPL-3.0: https://github.com/libretro/melonds 4081e8358e66f1ea11879560be6b813dfeaab75a
 - yabasanshiro, GPL-2.0: https://github.com/libretro/yabause 09ed8e5b2e97e7a848ea2514545c34c7b809e399
 - gambatte, GPL-2.0: https://github.com/libretro/gambatte-libretro b14881d382d251c75dcf465ccc9e0f1e1bb39ca9

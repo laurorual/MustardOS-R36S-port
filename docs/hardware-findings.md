@@ -1091,7 +1091,19 @@ The open problems behind each "partial" are in STATUS.
   Fixed by kernel-5.10 0007 / kernel 0016 (a gain above 1 % counts): R35S,
   5.10, 10.9 min off, 2027 -> 2204 mAh, 79 -> 86 %.
   OFF_CNT steps about once per 9 min, not per minute (5 after 46 min), and
-  stays 0 on that R36S.
+  stays 0 with the charger in (that R36S; unplugged it counts, next item).
+- **The counter can fall while switched off (issue #19, 2026-12-30, the
+  same R36S-V20, from its log):** 6.6 h off, nothing plugged: 3000 -> 1895
+  mAh (~167 mA) with the same voltage before and after (4.11 V at -0.3 A):
+  the cell was full, 63 % was shown. The halt path took the counter. Falls
+  under 10 % of the FCC were always ignored; after 10.7 h off the counter
+  was below 0 and the stored % was kept. Kernel 0017 / 5.10 0008: a counter
+  that fell while off counts only if the voltage fell too, and a cell at
+  >= 4.15 V (load-corrected) at boot, not charging, starts at 100 %.
+  The R35S does it too: 32 min off on 2026-12-30, ~177 mAh gone by itself (~330 mA)
+  at the same voltage; the new driver kept its 70 %.
+  `OFF_CNT` runs at 1/9 of real time there and on the R35S (44 for 397 min, 71 for
+  642, 5 for 46, 4 for 36).
 - **Missed USB disconnect (M4e T3):** a dongle unplugged while Wi-Fi ran
   produced no "USB disconnect" (dwc2, otg port 1-1, runtime PM off) until
   a port reset 15 s later; the first unplug of the same session was

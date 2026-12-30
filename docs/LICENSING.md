@@ -97,7 +97,7 @@ the bundle), patches in `port/patches/cores`.
 | mupen64plus_next | libretro/mupen64plus-libretro-nx `15bada85` | GPL-2.0 | open |
 | dosbox_pure | libretro/dosbox-pure `e39497e7` | GPL-2.0 | open |
 | flycast (parallel_dc) | libretro/flycast `328a768a`, libretro/parallel-dc `4c293f30` | GPL-2.0 | open |
-| flycast2 (v2.7) | flyinghead/flycast `5aa091fd` | GPL-2.0 | open |
+| flycast2 (v2.7; since m25j only as the standalone's source) | flyinghead/flycast `5aa091fd` | GPL-2.0 | open |
 | ppsspp | hrydgard/ppsspp `fa50bb19` (v1.20.4) | GPL-2.0+ (bundled FFmpeg LGPL) | open |
 | melonds | libretro/melonds `4081e835` | GPL-3.0 | open |
 | yabasanshiro | libretro/yabause `09ed8e5b` | GPL-2.0 | open |

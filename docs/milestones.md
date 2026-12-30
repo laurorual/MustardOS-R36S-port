@@ -116,6 +116,35 @@ newest official patch, checked again on 2026-12-30), `build/m25/upstream`.
   test (60.0 fps, none late), theme list and a theme download, a Wi-Fi scan, the
   RetroArch save import, a Gamate game (PaddleMate, built from the core's examples), Doom,
   EasyRPG, Tekken 3, GoldenEye, PPSSPP and Hoopervania with the bar, one sleep in a game.
+- **Round 43 (the user, m25i, 2026-12-30):** 1 to 3 and 5 to 11 OK, 12 waits for a
+  second card. 4 failed: Doom started at its title after Fn+Start. Asked for: save
+  states in EasyRPG, one Flycast in Pickles (decision 123).
+- **m25j, the answers to round 43:**
+  - Doom: the state was saved and loaded, but PrBoom's pending "start the title loop"
+    (`advancedemo`) replaced it on the next tic. `cores/prboom/0002`.
+  - EasyRPG has save states (`cores/easyrpg/0001`), made of its own save format: the
+    map, running events and pictures. What a save can't hold (message, choice, battle,
+    shop, inn, name entry) goes back to just before the command that opened it. Also the
+    translation in use; the logos are skipped. 1 MiB fixed, about 5 KB used in the test
+    game. Pickles' `coreinfo` allows them.
+  - The libretro Flycast left the image (`DROP` in `core-manifests.py`, migration
+    `removed-cores-123`); Naomi and Atomiswave default to Flycast VL.
+  - The battery counter that falls while off (#19): kernel 0017, 5.10 0008.
+  - Found on the way: Fn+Start did not leave **RetroArch** at the first press.
+    Release 2's `retroarch.cfg` says `confirm_quit`, our 1.22.2 only knows
+    `quit_press_twice` (default on, its notice is hidden): set in
+    `retroarch.device.cfg`. The other names 1.22.2 doesn't know change nothing we use.
+  - EasyRPG crashed when it was closed in a battle (upstream's own bug: the battle was
+    freed after the party); the scenes now go first.
+- **T2/T1 of m25j** (pictures checked): Doom goes on where it was left and plays; EasyRPG
+  on the console: same place after Fn+Start, on another map too, quick save and load
+  inside the game; on the host: a save in a shop and in a battle goes back into them. The
+  Dreamcast list has Flycast VL, Flycast v2.7 and DavCast; the migration on made-up files.
+  Gauge: on 5.10 a real power-off of 32 min with the counter lowered kept 70 % (the old
+  driver: 39 %); on 4.4 a normal start and a game only.
+- **PortMaster "does not update" (#20): not our fault.** The download in the reporter's photos is
+  the port pictures; stable is still 2026.06.23. The beta channel installs 2026.12.16-1557
+  and its new menu works here (also the install step on exFAT).
 - **Not tested:** MustardOS's theme updates (its list has no versions yet);
   a second card on 2612 (T3); Device Link with a second
   console; any other model.
