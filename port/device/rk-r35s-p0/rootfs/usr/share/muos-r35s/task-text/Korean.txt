@@ -47,10 +47,10 @@ Installing the update: do not power off	업데이트 설치 중: 전원을 끄�
 About 5 minutes, then it restarts	약 5분 후 재시작
 The update could not be installed	업데이트를 설치할 수 없습니다
 Update installed: restarting	업데이트 설치됨: 재시작 중
-Run Dot and Junk File Cleanup	다른 시스템이 남긴 숨김 파일과 불필요한 파일을 삭제합니다
-Export collection list, including boxart if found, to a file called "collection.html" at the root of SD1	찾은 표지와 함께 컬렉션 목록을 SD1 루트의 "collection.html" 파일로 내보냅니다
+Removes hidden files and folders left behind by other computers, such as .DS_Store, ._ files, Thumbs.db, desktop.ini and System Volume Information, from SD1, SD2 and USB storage. Your content and saves are not touched.	다른 시스템이 남긴 숨김 파일과 불필요한 파일을 삭제합니다
+Creates a web page called collection.html at the root of SD1 listing every item in your collections, with box art where it can be found. The active theme can supply its own page design.	찾은 표지와 함께 컬렉션 목록을 SD1 루트의 "collection.html" 파일로 내보냅니다
 Install a firmware update copied to MUOS/update on the card (NAME.p2.img.gz and its .sha256). It shows its progress and restarts the device twice (about 10 minutes); your games, saves and settings stay. Needs the charger or 30 % battery.	카드의 MUOS/update에 복사한 업데이트(NAME.p2.img.gz와 .sha256)를 설치합니다. 진행 상황을 표시하고 기기를 두 번 재시작합니다(약 10분). 게임, 저장 데이터, 설정은 유지됩니다. 충전기 또는 30 % 배터리가 필요합니다.
-Show the introduction on every menu again, as it appeared the first time you used the device.	처음 사용할 때처럼 모든 메뉴에서 소개를 다시 보여줍니다.
+Shows the introduction on every menu again, as it appeared the first time you used the device.	처음 사용할 때처럼 모든 메뉴에서 소개를 다시 보여줍니다.
 Run Diagnostics - A ZIP file will be generated on SD1 to send to the MustardOS crew!	SD1에 진단 ZIP 파일을 만듭니다. 이 포트는 MustardOS 팀이 지원하지 않습니다: 포트의 GitHub issue에 첨부하세요.
 Installing PortMaster	PortMaster 설치 중
 Downloading PortMaster (about 25 MB)	PortMaster 다운로드 중 (약 25MB)
@@ -92,9 +92,6 @@ PortMaster restored	PortMaster 복원됨
 Configuration restored	설정 복원됨
 Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.	PortMaster를 다시 설치합니다(Wi-Fi 또는 MUOS/update의 muos.portmaster.zip 필요). 포트와 세이브는 유지됩니다.
 Restore the emulator's default settings and controls. Saves and save states stay.	에뮬레이터의 기본 설정과 조작을 복원합니다. 세이브와 상태 저장은 유지됩니다.
-Syncthing Tasks	Syncthing 작업
-Manual Syncthing Scan	Syncthing 수동 스캔
-Toggle Syncthing Auto-Scan	Syncthing 자동 스캔 전환
 Mount USB External Storage	외부 USB 저장소 마운트
 Eject USB External Storage	외부 USB 저장소 꺼내기
 Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb	USB 포트에 연결된 USB 저장소(exFAT, FAT32, ext4)를 /mnt/usb에 마운트합니다
@@ -112,7 +109,7 @@ Migration Tasks	마이그레이션 작업
 Import RetroArch Saves to Pickles	RetroArch 세이브를 Pickles로 가져오기
 Restore RetroArch Configuration	RetroArch 설정 복원
 Copy compatible RetroArch save games and optional save states into Pickles. Existing Pickles saves are never replaced and the RetroArch originals are left untouched.	호환되는 RetroArch 세이브와 선택적으로 상태 저장을 Pickles로 복사합니다. Pickles 세이브는 교체되지 않으며 RetroArch 원본은 그대로 남습니다.
-Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.	RetroArch의 기본 전역 설정과 단축키(retroarch.cfg)를 복원합니다. 시스템별 설정은 바뀌지 않습니다.
+Restores the default RetroArch global settings and hotkeys in retroarch.cfg. Per-system core overrides are not changed.	RetroArch의 기본 전역 설정과 단축키(retroarch.cfg)를 복원합니다. 시스템별 설정은 바뀌지 않습니다.
 Install Java	Java 설치
 Download the Java runtime J2ME games need (about 36 MB) to the card (needs Wi-Fi).	J2ME 게임에 필요한 Java(약 36MB)를 카드에 다운로드합니다(Wi-Fi 필요).
 Installed	설치됨
@@ -155,3 +152,13 @@ The game could not be prepared	게임을 준비할 수 없습니다
 Ready: the game opens now	준비 완료: 게임을 실행합니다
 Encrypted: needs MUOS/bios/3ds/aes_keys.txt	암호화됨: MUOS/bios/3ds/aes_keys.txt 필요
 Not a valid 3DS game file	올바른 3DS 게임 파일이 아닙니다
+Refresh Core Definitions	코어 정의 새로 고침
+Wi-Fi Capture	Wi-Fi 기록
+Turn Syncthing On or Off	Syncthing 켜기 또는 끄기
+Syncthing Scan	Syncthing 검사
+Syncthing copies saves and other folders between your devices by itself. Turning it on downloads it once (about 12 MB, needs Wi-Fi).	Syncthing은 세이브와 다른 폴더를 기기 간에 자동으로 복사합니다. 켜면 한 번 다운로드합니다(약 12MB, Wi-Fi 필요).
+Look for changes in all Syncthing folders now.	지금 모든 Syncthing 폴더의 변경 사항을 찾습니다.
+Syncthing is not running	Syncthing이 실행 중이 아닙니다
+Syncthing is now on	Syncthing이 켜졌습니다
+Syncthing is now off	Syncthing이 꺼졌습니다
+Done	완료

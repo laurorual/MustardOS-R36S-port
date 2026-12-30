@@ -9,11 +9,12 @@
 #   - audio/max from settings/advanced/overdrive (1 = 200 %, as upstream);
 #     the device config is S91's tmpfs copy, so the boot needs it too
 #   - the saved brightness (device/bright.sh, the port's)
-#   - the menu's CPU governor (muos-governor, as SET_DEFAULT_GOVERNOR; M19:
-#     /run/muos/menu-governor, else the device default),
-#     only while no content runs; it also applies the Danger CPU/GPU
-#     speed caps (M7; in a game they apply at the next content start)
-# Hotkeys come from the port's own JSON (S99 loop). M20: the Danger
+#   - Power -> Default Performance (muos-governor default), only while no
+#     content runs; it also applies the Danger CPU/GPU speed caps (M7; in a
+#     game they apply at the next content start)
+#   - the screenshot combination (M25: General -> Screenshot Hotkey, share/
+#     hotkey/<board/hotkey>.ini) into S91's writable screenshot.json;
+#     muhotkey starts again only when it changed. M20: the Danger
 # kernel/storage/core settings (muos-danger) and swap.sh, boot and save.
 #   tweak.sh          after a save (frontend)
 #   tweak.sh boot     audio/max only (S97 start)
@@ -47,12 +48,18 @@ t=disabled; [ "$(get $cfg/settings/advanced/thermal 1)" = 0 ] || t=enabled
 for z in /sys/class/thermal/thermal_zone*/mode; do
     [ -w "$z" ] && [ "$(cat "$z")" != "$t" ] && echo "$t" > "$z" && say "thermal ${z%/mode} $t"
 done
+hk=/opt/muos/share/hotkey
+n=$(get $cfg/settings/hotkey/screenshot 1)
+c=$(sed -n "s/^$n=//p" "$hk/$(get $dev/board/hotkey rk).ini" 2>/dev/null)
+if [ -n "$c" ] && j=$(jq --argjson c "$c" '.SCREENSHOT.inputs = $c' "$hk/screenshot.json" 2>/dev/null) && [ -n "$j" ] &&
+    [ "$j" != "$(cat "$hk/screenshot.json")" ]; then
+    printf '%s\n' "$j" > "$hk/screenshot.json" && say "screenshot hotkey $c"
+    pkill -x muhotkey 2>/dev/null || : # muos-hotkey starts it again
+fi
 [ "${1:-}" != boot ] || exit 0
 b=$(get $cfg/settings/general/brightness)
 case "$b" in ''|*[!0-9]*) ;; *) /opt/muos/script/device/bright.sh "$b" > /dev/null 2>&1 || say "brightness $b failed" ;; esac
 if ! pidof muxretro > /dev/null 2>&1; then
-    # M19 (decision 83): the menu's governor (muos-frontend menu_governor)
-    g=$(cat /run/muos/menu-governor 2>/dev/null); [ -n "$g" ] || g=$(get $dev/cpu/default schedutil)
-    /usr/libexec/muos-governor "$g" > /dev/null 2>&1 || say 'governor failed'
+    /usr/libexec/muos-governor default > /dev/null 2>&1 || say 'governor failed'
 fi
 say applied

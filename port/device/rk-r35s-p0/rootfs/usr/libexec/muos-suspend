@@ -110,6 +110,8 @@ stop_game_wake() {
     [ -s "$run/game-wake.pid" ] && kill -- "-$(cat "$run/game-wake.pid")" 2>/dev/null
     rm -f "$run/game-wake.pid" "$run/game-wake"
 }
+# M25: user scripts in MUOS/hook/sleep and /awake
+hook() { [ ! -d "/run/muos/storage/hook/$1" ] || /opt/muos/script/system/hook.sh "$1" < /dev/null > /dev/null 2>&1 9>&- || :; }
 stop_watcher() {
     [ -s "$run/net-deferred.pid" ] && kill "$(cat "$run/net-deferred.pid")" 2>/dev/null
     rm -f "$run/net-deferred.pid"
@@ -139,7 +141,8 @@ fi
 stop_watcher # a new one starts at the wake if a game still runs
 save_retro
 track_event suspend
-saved_gov=$(cat "$gov")
+saved_gov=$(cat /run/muos/governor.request 2>/dev/null || cat "$gov")
+hook sleep
 
 net_down() {
     /etc/init.d/S41muos-network stop >/dev/null 2>&1
@@ -252,7 +255,7 @@ mask=7; [ "$defer" = 1 ] && mask=e
 if [ "$defer" = 1 ]; then
     ( sleep 5; [ -e "$deferred" ] && /usr/libexec/muos-cpu-pin f $retro $sa ) 9>&- &
 fi
-( track_event resume ) 9>&- &
+( track_event resume; hook awake ) 9>&- &
 if [ "$defer" = 1 ]; then
     game=${retro:-$sa}
     (

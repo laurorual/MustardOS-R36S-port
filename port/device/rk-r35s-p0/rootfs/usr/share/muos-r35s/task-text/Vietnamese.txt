@@ -47,10 +47,10 @@ Installing the update: do not power off	Đang cài bản cập nhật: đừng t
 About 5 minutes, then it restarts	Khoảng 5 phút, sau đó khởi động lại
 The update could not be installed	Không thể cài đặt bản cập nhật
 Update installed: restarting	Đã cài bản cập nhật: đang khởi động lại
-Run Dot and Junk File Cleanup	Xóa tệp ẩn và tệp rác do hệ thống khác để lại
-Export collection list, including boxart if found, to a file called "collection.html" at the root of SD1	Xuất danh sách bộ sưu tập, kèm ảnh bìa tìm thấy, ra tệp "collection.html" ở thư mục gốc SD1
+Removes hidden files and folders left behind by other computers, such as .DS_Store, ._ files, Thumbs.db, desktop.ini and System Volume Information, from SD1, SD2 and USB storage. Your content and saves are not touched.	Xóa tệp ẩn và tệp rác do hệ thống khác để lại
+Creates a web page called collection.html at the root of SD1 listing every item in your collections, with box art where it can be found. The active theme can supply its own page design.	Xuất danh sách bộ sưu tập, kèm ảnh bìa tìm thấy, ra tệp "collection.html" ở thư mục gốc SD1
 Install a firmware update copied to MUOS/update on the card (NAME.p2.img.gz and its .sha256). It shows its progress and restarts the device twice (about 10 minutes); your games, saves and settings stay. Needs the charger or 30 % battery.	Cài bản cập nhật đã chép vào MUOS/update trên thẻ (NAME.p2.img.gz và tệp .sha256). Hiển thị tiến trình và khởi động lại máy hai lần (khoảng 10 phút); trò chơi, bản lưu và cài đặt được giữ. Cần cắm sạc hoặc còn 30 % pin.
-Show the introduction on every menu again, as it appeared the first time you used the device.	Hiển thị lại phần giới thiệu ở mỗi menu như lần đầu sử dụng.
+Shows the introduction on every menu again, as it appeared the first time you used the device.	Hiển thị lại phần giới thiệu ở mỗi menu như lần đầu sử dụng.
 Run Diagnostics - A ZIP file will be generated on SD1 to send to the MustardOS crew!	Tạo tệp ZIP chẩn đoán trên SD1. Bản port này không được nhóm MustardOS hỗ trợ: hãy đính kèm vào một issue trên GitHub của port.
 Installing PortMaster	Đang cài PortMaster
 Downloading PortMaster (about 25 MB)	Đang tải PortMaster (khoảng 25 MB)
@@ -92,9 +92,6 @@ PortMaster restored	Đã khôi phục PortMaster
 Configuration restored	Đã khôi phục cấu hình
 Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.	Cài lại PortMaster (cần Wi-Fi hoặc muos.portmaster.zip trong MUOS/update). Các port và bản lưu của chúng được giữ nguyên.
 Restore the emulator's default settings and controls. Saves and save states stay.	Khôi phục cài đặt và điều khiển mặc định của trình giả lập. Bản lưu và trạng thái được giữ nguyên.
-Syncthing Tasks	Tác vụ Syncthing
-Manual Syncthing Scan	Quét Syncthing thủ công
-Toggle Syncthing Auto-Scan	Bật/tắt quét tự động Syncthing
 Mount USB External Storage	Gắn bộ nhớ USB ngoài
 Eject USB External Storage	Đẩy bộ nhớ USB ngoài
 Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb	Gắn bộ nhớ USB cắm vào cổng USB (exFAT, FAT32 hoặc ext4) vào /mnt/usb
@@ -112,7 +109,7 @@ Migration Tasks	Tác vụ chuyển đổi
 Import RetroArch Saves to Pickles	Nhập bản lưu RetroArch vào Pickles
 Restore RetroArch Configuration	Khôi phục cấu hình RetroArch
 Copy compatible RetroArch save games and optional save states into Pickles. Existing Pickles saves are never replaced and the RetroArch originals are left untouched.	Sao chép các bản lưu RetroArch tương thích và tùy chọn trạng thái vào Pickles. Bản lưu Pickles không bao giờ bị thay và bản gốc RetroArch được giữ nguyên.
-Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.	Khôi phục cài đặt chung và phím tắt mặc định của RetroArch (retroarch.cfg). Cài đặt theo hệ máy không thay đổi.
+Restores the default RetroArch global settings and hotkeys in retroarch.cfg. Per-system core overrides are not changed.	Khôi phục cài đặt chung và phím tắt mặc định của RetroArch (retroarch.cfg). Cài đặt theo hệ máy không thay đổi.
 Install Java	Cài đặt Java
 Download the Java runtime J2ME games need (about 36 MB) to the card (needs Wi-Fi).	Tải Java mà trò chơi J2ME cần (khoảng 36 MB) về thẻ (cần Wi-Fi).
 Installed	Đã cài đặt
@@ -155,3 +152,13 @@ The game could not be prepared	Không thể chuẩn bị trò chơi
 Ready: the game opens now	Sẵn sàng: trò chơi sẽ mở ngay
 Encrypted: needs MUOS/bios/3ds/aes_keys.txt	Bị mã hóa: cần MUOS/bios/3ds/aes_keys.txt
 Not a valid 3DS game file	Không phải tệp trò chơi 3DS hợp lệ
+Refresh Core Definitions	Làm mới định nghĩa core
+Wi-Fi Capture	Ghi lại Wi-Fi
+Turn Syncthing On or Off	Bật hoặc tắt Syncthing
+Syncthing Scan	Quét Syncthing
+Syncthing copies saves and other folders between your devices by itself. Turning it on downloads it once (about 12 MB, needs Wi-Fi).	Syncthing tự sao chép tệp lưu và các thư mục khác giữa các thiết bị của bạn. Khi bật, nó được tải xuống một lần (khoảng 12 MB, cần Wi-Fi).
+Look for changes in all Syncthing folders now.	Tìm thay đổi trong mọi thư mục Syncthing ngay bây giờ.
+Syncthing is not running	Syncthing không chạy
+Syncthing is now on	Syncthing đã bật
+Syncthing is now off	Syncthing đã tắt
+Done	Xong

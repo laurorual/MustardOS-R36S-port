@@ -31,10 +31,10 @@ quit() {
 trap quit TERM INT HUP
 run_child() { "$@" & child=$!; wait "$child"; rc=$?; child=; return "$rc"; }
 foreground() { muvarctl set system foreground_process "$1" >/dev/null 2>&1 || :; }
-# CPU governor, as upstream launch.sh / SET_DEFAULT_GOVERNOR: the content's
-# request (/run/muos/governor, from muOS core.gov) while it runs, the device
-# default (device/config/cpu/default) in the frontend. muos-governor also
-# moves the GPU floor, deep CPU idle and DDR with it (upstream SYNC_*).
+# Performance level (M25; a governor name before), as upstream launch.sh and
+# SET_DEFAULT_GOVERNOR: the content's request (/run/muos/governor, from muOS
+# core.gov) while it runs, else Power -> Default Performance. muos-governor
+# also moves the GPU floor, deep CPU idle and DDR with it (upstream SYNC_*).
 set_governor() {
     if /usr/libexec/muos-governor "$1"; then
         say "governor $1 (dmc $(cat /sys/class/devfreq/dmc/governor 2>/dev/null))"
@@ -43,20 +43,57 @@ set_governor() {
     fi
 }
 # (a colour shader's GPU floor, muos-shader-floor, ends with the content)
-default_governor() { rm -f /run/muos/shader.gpufloor /run/muos/shader.seq; set_governor "$(cat /opt/muos/device/config/cpu/default 2>/dev/null || echo schedutil)"; }
+default_governor() { rm -f /run/muos/shader.gpufloor /run/muos/shader.seq /run/muos/menu-governor; set_governor default; }
+# the content's own request, else the default
+content_governor() {
+    default=1
+    if [ -s "$run/governor" ]; then
+        g=$(head -n1 "$run/governor")
+        [ -z "$g" ] || [ "$g" = default ] || default=0
+    fi
+    if [ "$default" = 1 ]; then default_governor; else rm -f /run/muos/menu-governor; set_governor "$g"; fi
+}
 # M19 (decision 83): the menu's own governor, set whenever the menu comes
 # back: interactive on the 5.10 kernel (schedutil ramps on the menu's
 # pollers: ~38 mA more in the idle menu, hardware-findings "Menu idle on
-# 5.10"), the device default on 4.4. Content without a governor of its own
-# keeps the device default (default_governor). /run/muos/menu-governor
-# tells the frontend's turbo restore (frontend patch 0018); muhotkey's
-# idle governor restores what was running.
+# 5.10"), the device default on 4.4. /run/muos/menu-governor tells the
+# "automatic" level which governor to use (supernova patch 0008,
+# cpu_profile.c); content starts without it.
 menu_governor() {
     rm -f /run/muos/shader.gpufloor /run/muos/shader.seq
     g=$(cat /opt/muos/device/config/cpu/default 2>/dev/null || echo schedutil)
     [ "$(cat /run/muos/kernel-stack 2>/dev/null)" != k510 ] || g=interactive
     printf '%s\n' "$g" > /run/muos/menu-governor
-    set_governor "$g"
+    set_governor default
+}
+# M25: user scripts in MUOS/hook/EVENT (Advanced -> User Hook Scripts; hook.sh
+# checks the setting and gives a waiting event 10 s per script)
+hook() { [ ! -d "/run/muos/storage/hook/$1" ] || /opt/muos/script/system/hook.sh "$@" < /dev/null > /dev/null 2>&1 || :; }
+# M25: Custom -> Launch Splash: the frontend writes the picture, "still" and
+# the time (upstream launch.sh); musplash shows it on the KMS console
+launch_splash() {
+    [ -s "$run/splash" ] || return 0
+    { read -r s_img; read -r s_still; read -r s_time; } < "$run/splash"
+    s_play=1; [ "$s_still" != 1 ] || s_play=0
+    say "splash $s_img ($s_time)"
+    sh -c '. /opt/muos/script/var/theme.sh; SHOW_SPLASH content "" 0 "$1" "$2" "$3"' splash "$s_img" "$s_play" "${s_time:-0}" \
+        < /dev/null >> /opt/muos/log/frontend.log 2>&1 || say "splash not shown"
+}
+# M25: Pickles' and Wasabi's "Switch Content" (upstream launch.sh): the
+# content ends with 64 and names the next one; muswitch writes its launch
+# record, the loop starts it. A failure is told by the content that returns.
+switch_content() { # RC
+    next=$(head -n1 "$run/content_switch" 2>/dev/null || :)
+    rm -f "$run/content_switch"
+    if [ "$1" = 64 ] && [ -n "$next" ]; then
+        if /opt/muos/frontend/tool/muswitch "$next" >> /opt/muos/log/frontend.log 2>&1 && [ -s "$rom" ]; then
+            : > "$run/content_switch_pending"; say "switch to $next"
+        else
+            : > "$run/content_switch_failed"; say "switch to $next failed"
+        fi
+    elif [ "$switched" = 1 ] && [ "$1" != 0 ]; then
+        : > "$run/content_switch_failed"
+    fi
 }
 
 # Per-launch request files the frontend writes for launch.sh (governor,
@@ -65,7 +102,7 @@ menu_governor() {
 clear_requests() {
     for f in governor controller filter retroarch shader overlay_options auto_core \
              auto_governor auto_retroarch overlay overlay.filter overlay.shader overlay.options \
-             splash content_switch; do
+             splash; do
         rm -f "$run/$f"
     done
     rm -f /tmp/ra_no_load /tmp/ra_autoload_once.cfg
@@ -212,17 +249,20 @@ launch_app() {
     echo appmenu > "$act"
     case $a in /*) ;; *) say "app: no folder ($a)"; clear_requests; return 0 ;; esac
     [ -x "$a/mux_launch.sh" ] || { say "app: no launcher in $a"; clear_requests; return 0; }
-    if [ -s "$run/governor" ]; then set_governor "$(head -n1 "$run/governor")"; else default_governor; fi
+    content_governor
     sdl_env
     level_assets
     clear_requests
     audio_check
     foreground "${a##*/}"
     say "app ${a##*/}"
+    TRACK_RUNTIME=app "$track" "${a##*/}" app "application/${a##*/}" start >> /opt/muos/log/frontend.log 2>&1 || :
     # issue #18: Scrappy over a phone's USB tethering
     [ "${a##*/}" != Scrappy ] || /usr/libexec/muos-scrappy tether 2>&1 || :
     run_session /opt/muos/log/app.log "$a/mux_launch.sh" "$a"
-    say "app ${a##*/} exit rc=$?"
+    r=$?
+    say "app ${a##*/} exit rc=$r"
+    TRACK_EXIT=$r "$track" "${a##*/}" app "application/${a##*/}" stop >> /opt/muos/log/frontend.log 2>&1 || :
     # v1.2.1: an app that crashed (PortMaster's language screen, clone
     # T3: "no sound until a reboot", not reproduced) is checked on its way
     # back, not only at the next launch
@@ -238,6 +278,8 @@ launch_content() {
         read -r launch; read -r dir1; read -r dir2; read -r file
     } < "$rom"
     rm -f "$rom"
+    switched=0; [ ! -e "$run/content_switch_pending" ] || { switched=1; rm -f "$run/content_switch_pending"; }
+    rm -f "$run/content_switch"
     content="$dir1$dir2/$file"
     say "content name=$name core=$core assign=$assign launch=$launch file=$content"
     # M25: a game inside an archive (upstream launch.sh): unpacked into the
@@ -286,21 +328,39 @@ launch_content() {
         *ext-frotz*) ext=frotz ;; # M14: upstream ext-frotz.sh (dfrotz in Mustard Terminal)
         *ext-terminal*) ext=terminal ;; # M14: upstream ext-terminal.sh (a script in Mustard Terminal)
         *ext-pocketnative*) ext=pocketnative ;; # decision 107: 3DS (muos-3ds)
+        *ext-reader*) ext=reader ;; # M25: Chutney, 2612's own reader
         *ext-video*) ext=video ;; # M17: upstream ext-video.sh (Wasabi, muxmedia)
         *\ lr-*) ext=retroarch ;; # M18: the RetroArch runtime (upstream lr-general.sh)
         *ext-*) say "external launcher $launch not supported yet"; return 1 ;;
     esac
+    # M25: the user's own launcher (upstream launch.sh: by content, launch
+    # tag or folder name) in place of everything above
+    over=
+    for o in "$name" "$launch" "${dir2##*/}"; do
+        [ -n "$o" ] && [ -f "$run/storage/info/override/$o.sh" ] || continue
+        over=$run/storage/info/override/$o.sh ext=override; break
+    done
     [ -n "$ext" ] || [ -f "/opt/muos/share/core/$core" ] || { say "missing core $core"; return 1; }
     fresh=; [ ! -e /tmp/ra_no_load ] || fresh=--fresh
-    if [ -s "$run/governor" ]; then set_governor "$(head -n1 "$run/governor")"; else default_governor; fi
+    launch_splash
+    content_governor
     case $ext in port | pico8) sdl_env ;; esac
     [ -z "$ext" ] || level_assets
-    clear_requests
+    # muxretro looks at the splash request (its own power effect waits for it)
+    if [ -n "$ext" ]; then clear_requests; else mv -f "$run/splash" "$run/splash.keep" 2>/dev/null; clear_requests; mv -f "$run/splash.keep" "$run/splash" 2>/dev/null; fi
     audio_check
+    hook content_start "$name" "$core" "$content"
     if [ -n "$ext" ]; then
         foreground "$ext"
-        TRACK_SYSTEM=$assign "$track" "$name" "$core" "$content" start >> /opt/muos/log/frontend.log 2>&1 || :
-        if [ "$ext" = mupen64plus ]; then
+        runtime=external; [ "$ext" != retroarch ] || runtime=retroarch
+        TRACK_SYSTEM=$assign TRACK_RUNTIME=$runtime "$track" "$name" "$core" "$content" start >> /opt/muos/log/frontend.log 2>&1 || :
+        if [ "$ext" = override ]; then
+            say "override launcher $over"
+            run_group "$levelbar" env PICKLES_SYSTEM="$assign" /bin/sh "$over" "$name" "$core" "$content"
+        elif [ "$ext" = reader ]; then
+            foreground muxreader
+            run_child /opt/muos/frontend/module/muxreader "$content" >> /opt/muos/log/frontend.log 2>&1
+        elif [ "$ext" = mupen64plus ]; then
             variant=$core; case "$variant" in ext-*) ;; *) variant=$launch ;; esac
             run_child /usr/libexec/muos-mupen64plus "$variant" "$content" "${file%.*}" \
                 >> /opt/muos/log/frontend.log 2>&1
@@ -374,6 +434,8 @@ launch_content() {
         rc=$?
         say "$ext exit rc=$rc"
         TRACK_EXIT=$rc "$track" "$name" "$core" "$content" stop >> /opt/muos/log/frontend.log 2>&1 || :
+        hook content_finish "$name" "$core" "$content" "$rc"
+        switch_content "$rc"
         menu_governor
         sync
         return 0
@@ -453,13 +515,16 @@ launch_content() {
     pre=; [ ! -e "$run/perf-capture" ] || [ ! -f "$run/coremeter.so" ] || pre=$run/coremeter.so
     # M4f: Activity (playtime), as upstream launch.sh (mutrack honours
     # settings/advanced/activity itself; missing = on, the frontend default).
-    TRACK_SYSTEM=$assign "$track" "$name" "$core" "$content" start >> /opt/muos/log/frontend.log 2>&1 || :
+    TRACK_SYSTEM=$assign TRACK_RUNTIME=pickles "$track" "$name" "$core" "$content" start >> /opt/muos/log/frontend.log 2>&1 || :
     # shellcheck disable=SC2086  # $fresh is empty or one flag
-    run_child env LD_PRELOAD="$pre" /opt/muos/frontend/module/muxretro "/opt/muos/share/core/$core" "$content" $fresh \
+    run_child env LD_PRELOAD="$pre" PICKLES_SYSTEM="$assign" /opt/muos/frontend/module/muxretro "/opt/muos/share/core/$core" "$content" $fresh \
         >> /opt/muos/log/frontend.log 2>&1
     rc=$?
+    rm -f "$run/splash"
     say "muxretro exit rc=$rc"
     TRACK_EXIT=$rc "$track" "$name" "$core" "$content" stop >> /opt/muos/log/frontend.log 2>&1 || :
+    hook content_finish "$name" "$core" "$content" "$rc"
+    switch_content "$rc"
     menu_governor
     sync
 }
@@ -524,6 +589,12 @@ case "$(cat /opt/muos/config/settings/general/startup 2>/dev/null)" in
             say "startup: last content"
         fi ;;
 esac
+# M25: the play history of 2606 into 2612's daily and per-runtime records
+# (upstream frontend.sh; a no-op once it is done)
+t=$run/storage/info/track
+if [ -e "$t/playtime_data.json" ] || [ ! -e "$t/.runtime_backfill_v1" ] || [ ! -e "$t/daily.json" ]; then
+    (nice -n 19 "$track" migrate >> /opt/muos/log/frontend.log 2>&1 &)
+fi
 fast=0
 while :; do
     if [ -s "$rom" ]; then

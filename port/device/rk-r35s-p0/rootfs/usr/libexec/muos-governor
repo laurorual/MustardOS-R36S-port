@@ -14,11 +14,13 @@
 # idles at its 1008 MHz floor through per-frame bursts and dmc_ondemand
 # switches DDR clocks mid-game; both cost vsync misses.
 # M7: also the speed caps of the Danger screen (upstream governor.sh):
-# config danger/cpu_max and danger/gpu_max in kHz/Hz, 0 = the highest OPP.
-# The DTB carries the stock OPPs up to 1512 MHz; without a value the CPU
-# stays at the port's tested 1296 MHz (decision 13: opt-in, the image
-# default is 1296000).
-#   muos-governor GOV    governor + caps
+# config danger/cpu_max and danger/gpu_max in kHz/Hz. The DTB carries the
+# stock OPPs up to 1512 MHz; without a value, or with 0 (M25: "Default" in
+# 2612, the highest OPP before), the CPU stays at the port's tested 1296 MHz
+# (decision 13: opt-in) and the GPU has its highest OPP.
+#   muos-governor GOV    performance level or governor, + caps ("default" =
+#                        Power -> Default Performance)
+#   muos-governor again  what the last call set (muos-suspend's wake)
 #   muos-governor cap    caps only (muos-rc, before the first service: the
 #                        kernel boots with the performance governor)
 #   muos-governor guard  caps again every 10 s while a port runs: some raise
@@ -30,7 +32,7 @@ gpu=/sys/class/devfreq/ff400000.gpu
 caps() {
     v=$(head -n1 /opt/muos/config/danger/cpu_max 2>/dev/null)
     top=$(tr ' ' '\n' < "$cpu/scaling_available_frequencies" 2>/dev/null | grep . | sort -n | tail -n1)
-    case "$v" in ''|*[!0-9]*) v=1296000 ;; 0) v=$top ;; esac
+    case "$v" in ''|0|*[!0-9]*) v=1296000 ;; esac
     [ -z "$top" ] || [ "$v" -le "$top" ] || v=$top
     # A lower cap is refused while the floor is above it: muos-boost (run by
     # tweak.sh's bright.sh just before) holds scaling_min at the old max.
@@ -55,7 +57,9 @@ gov=${1:?usage: muos-governor GOV|cap}
 # inside a part of the allowed clocks), the rest below follows as before. The
 # menu's interactive (5.10) is no level: automatic's clocks, then that
 # governor.
-level=''; raw=''
+level=''; raw='' request=/run/muos/governor.request
+[ "$gov" != again ] || gov=$(cat "$request" 2>/dev/null || echo default)
+case "$gov" in cap|guard) ;; *) mkdir -p /run/muos; printf '%s\n' "$gov" > "$request" ;; esac
 [ "$gov" != default ] || { gov=$(head -n1 /opt/muos/config/settings/power/gov_default 2>/dev/null); gov=${gov:-automatic}; }
 case "$gov" in
     automatic|powersave|efficient|balanced|responsive|turbo|extreme|performance|schedutil) level=$gov ;;
@@ -77,7 +81,7 @@ if [ "$gov" = cap ]; then caps; exit 0; fi
 if [ "$gov" = guard ]; then
     while sleep 10; do
         v=$(head -n1 /opt/muos/config/danger/cpu_max 2>/dev/null)
-        case "$v" in 0) exit 0 ;; ''|*[!0-9]*) v=1296000 ;; esac
+        case "$v" in ''|0|*[!0-9]*) v=1296000 ;; esac
         # (the thermal governor lowers this value too: only a higher one counts)
         [ "$(cat "$cpu/scaling_max_freq")" -le "$v" ] || caps
     done

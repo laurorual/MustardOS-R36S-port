@@ -47,10 +47,10 @@ Installing the update: do not power off	Instalowanie aktualizacji: nie wyłącza
 About 5 minutes, then it restarts	Około 5 minut, potem ponowne uruchomienie
 The update could not be installed	Nie udało się zainstalować aktualizacji
 Update installed: restarting	Aktualizacja zainstalowana: ponowne uruchamianie
-Run Dot and Junk File Cleanup	Usuwa ukryte i zbędne pliki pozostawione przez inne systemy
-Export collection list, including boxart if found, to a file called "collection.html" at the root of SD1	Eksportuje listę kolekcji, ze znalezionymi okładkami, do pliku "collection.html" w katalogu głównym SD1
+Removes hidden files and folders left behind by other computers, such as .DS_Store, ._ files, Thumbs.db, desktop.ini and System Volume Information, from SD1, SD2 and USB storage. Your content and saves are not touched.	Usuwa ukryte i zbędne pliki pozostawione przez inne systemy
+Creates a web page called collection.html at the root of SD1 listing every item in your collections, with box art where it can be found. The active theme can supply its own page design.	Eksportuje listę kolekcji, ze znalezionymi okładkami, do pliku "collection.html" w katalogu głównym SD1
 Install a firmware update copied to MUOS/update on the card (NAME.p2.img.gz and its .sha256). It shows its progress and restarts the device twice (about 10 minutes); your games, saves and settings stay. Needs the charger or 30 % battery.	Instaluje aktualizację skopiowaną do MUOS/update na karcie (NAME.p2.img.gz i jej .sha256). Pokazuje postęp i dwukrotnie uruchamia urządzenie ponownie (około 10 minut); gry, zapisy i ustawienia zostają. Wymaga ładowarki lub 30 % baterii.
-Show the introduction on every menu again, as it appeared the first time you used the device.	Ponownie pokazuje wprowadzenie w każdym menu, jak przy pierwszym użyciu urządzenia.
+Shows the introduction on every menu again, as it appeared the first time you used the device.	Ponownie pokazuje wprowadzenie w każdym menu, jak przy pierwszym użyciu urządzenia.
 Run Diagnostics - A ZIP file will be generated on SD1 to send to the MustardOS crew!	Tworzy plik ZIP z diagnostyką na SD1. Ten port nie jest wspierany przez zespół MustardOS: dołącz go do issue na GitHubie portu.
 Installing PortMaster	Instalowanie PortMaster
 Downloading PortMaster (about 25 MB)	Pobieranie PortMaster (około 25 MB)
@@ -92,9 +92,6 @@ PortMaster restored	PortMaster przywrócony
 Configuration restored	Konfiguracja przywrócona
 Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.	Instaluje ponownie PortMaster (wymaga Wi-Fi lub muos.portmaster.zip w MUOS/update). Twoje porty i ich zapisy pozostają.
 Restore the emulator's default settings and controls. Saves and save states stay.	Przywraca domyślne ustawienia i sterowanie emulatora. Zapisy i stany gry pozostają.
-Syncthing Tasks	Zadania Syncthing
-Manual Syncthing Scan	Ręczne skanowanie Syncthing
-Toggle Syncthing Auto-Scan	Przełącz automatyczne skanowanie Syncthing
 Mount USB External Storage	Zamontuj zewnętrzną pamięć USB
 Eject USB External Storage	Wysuń zewnętrzną pamięć USB
 Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb	Montuje pamięć USB podłączoną do portu USB (exFAT, FAT32 lub ext4) w /mnt/usb
@@ -112,7 +109,7 @@ Migration Tasks	Zadania migracji
 Import RetroArch Saves to Pickles	Importuj zapisy RetroArch do Pickles
 Restore RetroArch Configuration	Przywróć konfigurację RetroArch
 Copy compatible RetroArch save games and optional save states into Pickles. Existing Pickles saves are never replaced and the RetroArch originals are left untouched.	Kopiuje zgodne zapisy RetroArch i opcjonalnie stany do Pickles. Zapisy Pickles nigdy nie są zastępowane, a oryginały RetroArch pozostają nietknięte.
-Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.	Przywraca domyślne ustawienia globalne i skróty RetroArch (retroarch.cfg). Ustawienia dla systemów pozostają bez zmian.
+Restores the default RetroArch global settings and hotkeys in retroarch.cfg. Per-system core overrides are not changed.	Przywraca domyślne ustawienia globalne i skróty RetroArch (retroarch.cfg). Ustawienia dla systemów pozostają bez zmian.
 Install Java	Zainstaluj Javę
 Download the Java runtime J2ME games need (about 36 MB) to the card (needs Wi-Fi).	Pobiera Javę potrzebną grom J2ME (około 36 MB) na kartę (wymaga Wi-Fi).
 Installed	Zainstalowano
@@ -155,3 +152,13 @@ The game could not be prepared	Nie udało się przygotować gry
 Ready: the game opens now	Gotowe: gra zaraz się otworzy
 Encrypted: needs MUOS/bios/3ds/aes_keys.txt	Zaszyfrowana: brak MUOS/bios/3ds/aes_keys.txt
 Not a valid 3DS game file	To nie jest prawidłowy plik gry 3DS
+Refresh Core Definitions	Odśwież definicje rdzeni
+Wi-Fi Capture	Zapis Wi-Fi
+Turn Syncthing On or Off	Włącz lub wyłącz Syncthing
+Syncthing Scan	Skanowanie Syncthing
+Syncthing copies saves and other folders between your devices by itself. Turning it on downloads it once (about 12 MB, needs Wi-Fi).	Syncthing sam kopiuje zapisy gier i inne foldery między urządzeniami. Po włączeniu pobiera się raz (około 12 MB, wymaga Wi-Fi).
+Look for changes in all Syncthing folders now.	Szuka teraz zmian we wszystkich folderach Syncthing.
+Syncthing is not running	Syncthing nie działa
+Syncthing is now on	Syncthing jest włączony
+Syncthing is now off	Syncthing jest wyłączony
+Done	Gotowe

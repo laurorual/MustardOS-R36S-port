@@ -10,6 +10,8 @@
 #   p3 MUOS/port/gamecontrollerdb -> /opt/muos/share/info/gamecontrollerdb
 #                                 (Input Remap, M4e.1)
 #   tmpfs copy                 -> /opt/muos/device/config  (sdl_map etc.)
+#   tmpfs copy                 -> /opt/muos/share/hotkey (M25: tweak.sh writes
+#                                 the chosen screenshot combination)
 #   tmpfs copy                 -> /usr/share/wireplumber, /root
 #   tmpfs copy                 -> /etc/asound.conf, /usr/share/alsa/alsa.conf
 #                                 seeded from the muOS templates in
@@ -79,6 +81,7 @@ case "${1:-}" in
     # always the image's. The frontend accepts themes by it (else every
     # 2606 theme fell back to the internal one).
     # M7: so is system/build (the port commit, build-image.sh).
+    oldver=$(cat "$port/config/system/version" 2>/dev/null)
     for f in version build; do
         [ -e "/opt/muos/config/system/$f" ] || continue
         cmp -s "/opt/muos/config/system/$f" "$port/config/system/$f" 2>/dev/null || {
@@ -95,9 +98,33 @@ case "${1:-}" in
     done
     # One-shot fixes of values earlier port images seeded wrong (each runs
     # once per card, then the user's choice wins).
+    mig=$port/.migrations; touch "$mig"
+    # m25-2612: the first start of MustardOS 2612 on a 2606 card. The settings
+    # of before are kept in MUOS/port/backup-2606.tar.gz; most keep their
+    # meaning (both config.c compared). What changed: danger/cpu_max 0 was the
+    # highest clock and is "Default" now; MUOS/init became MUOS/hook/startup
+    # (copied: the scripts stay where they were); old governor names are read
+    # as performance levels. Bundled themes: muos-seed-share.
+    if ! grep -qx m25-2612 "$mig"; then
+        case $oldver in ''|2612*) ;; *)
+            b=$port/backup-2606.tar
+            if [ ! -e "$b.gz" ]; then
+                (cd "$port" && tar -cf "$b" config volume info-content info-config) && gzip -f "$b" &&
+                    echo "runtime: settings of $oldver saved" || rm -f "$b" "$b.gz"
+            fi
+            f=$port/config/danger/cpu_max
+            [ "$(cat "$f" 2>/dev/null)" != 0 ] || { echo 1512000 > "$f"; echo 'runtime: danger/cpu_max 0 -> 1512000'; }
+            echo 0 > "$port/config/system/used_reset"
+            h=/mnt/mmc/MUOS/hook/startup
+            for f in /mnt/mmc/MUOS/init/*.sh; do
+                [ -f "$f" ] && [ ! -e "$h/${f##*/}" ] || continue
+                mkdir -p "$h" && cp "$f" "$h/" && echo "runtime: init script ${f##*/} -> hook/startup"
+            done ;;
+        esac
+        echo m25-2612 >> "$mig"; sync
+    fi
     # battery-visible: the Phase 3 profile hid the status-bar battery
     # (visual/battery 3); upstream default is 2 (icon + percent).
-    mig=$port/.migrations; touch "$mig"
     if ! grep -qx battery-visible "$mig"; then
         if [ "$(cat "$port/config/visual/battery" 2>/dev/null)" = 3 ]; then
             printf '2\n' > "$port/config/visual/battery"; echo 'runtime: migrated visual/battery 3 -> 2'
@@ -401,6 +428,8 @@ case "${1:-}" in
     # pad not configured)
     mkdir -p "$rw/home/.config"
     bind "$rw/device-config" /opt/muos/device/config
+    cp -a /opt/muos/share/hotkey "$rw/hotkey"
+    bind "$rw/hotkey" /opt/muos/share/hotkey
     bind "$rw/wireplumber" /usr/share/wireplumber
     bind "$rw/home" /root
     for file in /etc/asound.conf /usr/share/alsa/alsa.conf; do

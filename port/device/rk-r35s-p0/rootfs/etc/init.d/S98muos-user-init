@@ -1,23 +1,18 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
-# muOS "User Init Scripts" (Advanced settings, settings/advanced/user_init):
-# as upstream internal/script/system/user_init.sh, every MUOS/init/*.sh on
-# p3 (/run/muos/storage/init) is started in the background at boot; the
-# list goes to p3 MUOS/log/user_init.log. Off by default (upstream too).
-export PATH=/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin
-dir=/run/muos/storage/init
-log=/userdata/MUOS/log/user_init.log
+# M25: muOS "User Hook Scripts" (Advanced settings, settings/advanced/
+# user_init, off by default as upstream): MUOS/hook/startup/*.sh start in the
+# background at boot, MUOS/hook/shutdown/*.sh run before the storage goes (at
+# most 10 s each). The other events come from muos-frontend (content_start,
+# content_finish), muos-suspend (sleep, awake) and muos-network. Log: p3
+# MUOS/log/hook.log (upstream script/system/hook.sh).
+export PATH=/opt/muos/frontend/tool:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin
+hook=/opt/muos/script/system/hook.sh
+[ "$(cat /opt/muos/config/settings/advanced/user_init 2>/dev/null)" = 1 ] || exit 0
 case "${1:-}" in
- start)
-    [ "$(cat /opt/muos/config/settings/advanced/user_init 2>/dev/null)" = 1 ] || exit 0
-    [ -d "$dir" ] || exit 0
-    : > "$log"
-    for s in "$dir"/*.sh; do
-        [ -f "$s" ] || continue
-        echo "[$(date '+%F %T')] $s" >> "$log"
-        setsid sh "$s" < /dev/null > /dev/null 2>&1 &
-    done
-    echo "user-init: $(grep -c . "$log") script(s)" ;;
- stop|status) : ;;
+ start) setsid "$hook" startup < /dev/null > /dev/null 2>&1 & ;;
+ stop) timeout 30 "$hook" shutdown < /dev/null > /dev/null 2>&1 ;;
+ status) : ;;
  *) echo 'Usage: S98muos-user-init start|stop|status' >&2; exit 2 ;;
 esac
+exit 0

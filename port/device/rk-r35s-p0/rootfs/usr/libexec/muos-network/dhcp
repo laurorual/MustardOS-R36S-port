@@ -6,8 +6,11 @@
 state=/run/muos/network
 # M15: the Ethernet adapter (ether) keeps its own address file
 addr=${MUOS_DHCP_ADDRESS:-$state/address}
+# M25: user scripts in MUOS/hook/network_connect and /network_disconnect
+hook() { [ ! -d "/run/muos/storage/hook/$1" ] || (setsid /opt/muos/script/system/hook.sh "$1" < /dev/null > /dev/null 2>&1 &); }
 case "${1:-}" in
     deconfig)
+        [ ! -s "$addr" ] || hook network_disconnect
         ifconfig "$interface" 0.0.0.0
         rm -f "$addr"; [ -z "${MUOS_DHCP_ADDRESS:-}" ] || rm -f "${addr%-address}-lease" ;;
     bound|renew)
@@ -19,6 +22,7 @@ case "${1:-}" in
         if [ -n "${dns:-}" ]; then
             for d in $dns; do echo "nameserver $d"; done > /tmp/resolv.conf.tmp && mv /tmp/resolv.conf.tmp /tmp/resolv.conf
         fi
+        [ -s "$addr" ] || hook network_connect
         printf '%s\n' "$ip" > "$addr.tmp" && mv "$addr.tmp" "$addr"
         # M21 round 23: the wired lease for the Wired Network editor's
         # static fields (address, prefix length, router, DNS)

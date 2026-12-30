@@ -47,10 +47,10 @@ Installing the update: do not power off	अपडेट इंस्टॉल �
 About 5 minutes, then it restarts	लगभग 5 मिनट, फिर पुनः आरंभ
 The update could not be installed	अपडेट इंस्टॉल नहीं हो सका
 Update installed: restarting	अपडेट इंस्टॉल हुआ: पुनः आरंभ
-Run Dot and Junk File Cleanup	अन्य सिस्टम की छोड़ी गई छिपी और बेकार फ़ाइलें हटाता है
-Export collection list, including boxart if found, to a file called "collection.html" at the root of SD1	संग्रह सूची, मिले कवर सहित, SD1 के रूट में "collection.html" फ़ाइल में निर्यात करता है
+Removes hidden files and folders left behind by other computers, such as .DS_Store, ._ files, Thumbs.db, desktop.ini and System Volume Information, from SD1, SD2 and USB storage. Your content and saves are not touched.	अन्य सिस्टम की छोड़ी गई छिपी और बेकार फ़ाइलें हटाता है
+Creates a web page called collection.html at the root of SD1 listing every item in your collections, with box art where it can be found. The active theme can supply its own page design.	संग्रह सूची, मिले कवर सहित, SD1 के रूट में "collection.html" फ़ाइल में निर्यात करता है
 Install a firmware update copied to MUOS/update on the card (NAME.p2.img.gz and its .sha256). It shows its progress and restarts the device twice (about 10 minutes); your games, saves and settings stay. Needs the charger or 30 % battery.	कार्ड के MUOS/update में कॉपी किया गया अपडेट (NAME.p2.img.gz और उसकी .sha256) इंस्टॉल करता है। यह प्रगति दिखाता है और डिवाइस को दो बार पुनः आरंभ करता है (लगभग 10 मिनट); गेम, सेव और सेटिंग्स बनी रहती हैं। चार्जर या 30 % बैटरी चाहिए।
-Show the introduction on every menu again, as it appeared the first time you used the device.	हर मेनू पर परिचय फिर से दिखाता है, जैसे पहली बार उपयोग पर।
+Shows the introduction on every menu again, as it appeared the first time you used the device.	हर मेनू पर परिचय फिर से दिखाता है, जैसे पहली बार उपयोग पर।
 Run Diagnostics - A ZIP file will be generated on SD1 to send to the MustardOS crew!	SD1 पर निदान ZIP फ़ाइल बनाता है। यह पोर्ट MustardOS टीम द्वारा समर्थित नहीं है: इसे पोर्ट के GitHub पर एक issue में संलग्न करें।
 Installing PortMaster	PortMaster इंस्टॉल हो रहा है
 Downloading PortMaster (about 25 MB)	PortMaster डाउनलोड हो रहा है (लगभग 25 MB)
@@ -92,9 +92,6 @@ PortMaster restored	PortMaster पुनर्स्थापित हुआ
 Configuration restored	कॉन्फ़िगरेशन पुनर्स्थापित हुआ
 Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.	PortMaster को फिर से इंस्टॉल करता है (Wi-Fi या MUOS/update में muos.portmaster.zip चाहिए)। आपके पोर्ट और उनके सेव बने रहते हैं।
 Restore the emulator's default settings and controls. Saves and save states stay.	एमुलेटर की डिफ़ॉल्ट सेटिंग्स और कंट्रोल पुनर्स्थापित करता है। सेव और सेव स्टेट बने रहते हैं।
-Syncthing Tasks	Syncthing कार्य
-Manual Syncthing Scan	Syncthing मैन्युअल स्कैन
-Toggle Syncthing Auto-Scan	Syncthing ऑटो-स्कैन चालू/बंद करें
 Mount USB External Storage	बाहरी USB स्टोरेज माउंट करें
 Eject USB External Storage	बाहरी USB स्टोरेज निकालें
 Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb	USB पोर्ट से जुड़े USB स्टोरेज (exFAT, FAT32 या ext4) को /mnt/usb पर माउंट करता है
@@ -112,7 +109,7 @@ Migration Tasks	माइग्रेशन कार्य
 Import RetroArch Saves to Pickles	RetroArch सेव Pickles में आयात करें
 Restore RetroArch Configuration	RetroArch कॉन्फ़िगरेशन पुनर्स्थापित करें
 Copy compatible RetroArch save games and optional save states into Pickles. Existing Pickles saves are never replaced and the RetroArch originals are left untouched.	संगत RetroArch सेव और वैकल्पिक सेव स्टेट Pickles में कॉपी करता है। Pickles के सेव कभी नहीं बदले जाते और RetroArch के मूल बने रहते हैं।
-Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.	RetroArch की डिफ़ॉल्ट वैश्विक सेटिंग्स और हॉटकी (retroarch.cfg) पुनर्स्थापित करता है। प्रति-सिस्टम सेटिंग्स नहीं बदलतीं।
+Restores the default RetroArch global settings and hotkeys in retroarch.cfg. Per-system core overrides are not changed.	RetroArch की डिफ़ॉल्ट वैश्विक सेटिंग्स और हॉटकी (retroarch.cfg) पुनर्स्थापित करता है। प्रति-सिस्टम सेटिंग्स नहीं बदलतीं।
 Install Java	Java इंस्टॉल करें
 Download the Java runtime J2ME games need (about 36 MB) to the card (needs Wi-Fi).	J2ME गेम के लिए आवश्यक Java (लगभग 36 MB) कार्ड पर डाउनलोड करता है (Wi-Fi चाहिए)।
 Installed	इंस्टॉल हो गया
@@ -155,3 +152,13 @@ The game could not be prepared	गेम तैयार नहीं हो स
 Ready: the game opens now	तैयार: गेम अब खुल रहा है
 Encrypted: needs MUOS/bios/3ds/aes_keys.txt	एन्क्रिप्टेड: MUOS/bios/3ds/aes_keys.txt चाहिए
 Not a valid 3DS game file	मान्य 3DS गेम फ़ाइल नहीं है
+Refresh Core Definitions	कोर परिभाषाएँ ताज़ा करें
+Wi-Fi Capture	वाई-फ़ाई रिकॉर्डिंग
+Turn Syncthing On or Off	Syncthing चालू या बंद करें
+Syncthing Scan	Syncthing स्कैन
+Syncthing copies saves and other folders between your devices by itself. Turning it on downloads it once (about 12 MB, needs Wi-Fi).	Syncthing आपके उपकरणों के बीच सेव और दूसरे फ़ोल्डर अपने आप कॉपी करता है। चालू करने पर यह एक बार डाउनलोड होता है (लगभग 12 MB, वाई-फ़ाई चाहिए)।
+Look for changes in all Syncthing folders now.	अभी सभी Syncthing फ़ोल्डरों में बदलाव खोजता है।
+Syncthing is not running	Syncthing नहीं चल रहा है
+Syncthing is now on	Syncthing अब चालू है
+Syncthing is now off	Syncthing अब बंद है
+Done	पूरा हुआ

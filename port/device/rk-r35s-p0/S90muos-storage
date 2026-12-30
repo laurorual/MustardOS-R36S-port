@@ -49,7 +49,9 @@ bind_path() {
 # slot 2 when it is mounted and has MUOS/<location> (Storage -> migrate),
 # else from p3.
 sd2=/mnt/sdcard
-locations='application bios init info/manifest info/track music pickles save theme wasabi info/catalogue info/name info/launch info/collection info/history info/override network profile screenshot syncthing package/catalogue package/config'
+# M25: chutney, colour, hook, info/layout and lab are 2612's; init is 2606's
+# user script folder (copied to hook/startup by S91)
+locations='application bios chutney colour hook info/layout init lab info/manifest info/track music pickles save theme wasabi info/catalogue info/name info/launch info/collection info/history info/override network profile screenshot syncthing package/catalogue package/config'
 source_of() { # LOC -> "BACKEND|SRC"
     if mounted "$sd2" && [ -d "$sd2/MUOS/$1" ] && [ ! -L "$sd2/MUOS/$1" ]; then echo "SDCARD|$sd2/MUOS/$1"
     else echo "ROM|$rom/MUOS/$1"; fi
@@ -78,7 +80,7 @@ status_storage() {
     mounted "$rom" && same "$data" "$rom" || return 1
     while IFS='|' read -r key _ src; do
         case "$key" in
-            catalogue|name|launch|manifest|collection|history|track|override) dest="$store/info/$key" ;;
+            catalogue|name|launch|layout|manifest|collection|history|track|override) dest="$store/info/$key" ;;
             package) dest="$store/package/catalogue" ;;
             *) dest="$store/$key" ;;
         esac

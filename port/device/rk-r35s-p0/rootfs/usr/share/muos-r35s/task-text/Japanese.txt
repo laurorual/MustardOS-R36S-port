@@ -47,10 +47,10 @@ Installing the update: do not power off	アップデートをインストール�
 About 5 minutes, then it restarts	約5分後に再起動します
 The update could not be installed	アップデートをインストールできませんでした
 Update installed: restarting	アップデートをインストールしました: 再起動中
-Run Dot and Junk File Cleanup	他のシステムが残した隠しファイルや不要ファイルを削除します
-Export collection list, including boxart if found, to a file called "collection.html" at the root of SD1	見つかったボックスアートを含むコレクション一覧を、SD1のルートの "collection.html" に書き出します
+Removes hidden files and folders left behind by other computers, such as .DS_Store, ._ files, Thumbs.db, desktop.ini and System Volume Information, from SD1, SD2 and USB storage. Your content and saves are not touched.	他のシステムが残した隠しファイルや不要ファイルを削除します
+Creates a web page called collection.html at the root of SD1 listing every item in your collections, with box art where it can be found. The active theme can supply its own page design.	見つかったボックスアートを含むコレクション一覧を、SD1のルートの "collection.html" に書き出します
 Install a firmware update copied to MUOS/update on the card (NAME.p2.img.gz and its .sha256). It shows its progress and restarts the device twice (about 10 minutes); your games, saves and settings stay. Needs the charger or 30 % battery.	カードの MUOS/update にコピーしたアップデート(NAME.p2.img.gz と .sha256)をインストールします。進行状況を表示し、本体を2回再起動します(約10分)。ゲーム、セーブ、設定はそのまま残ります。充電器か30 %以上のバッテリーが必要です。
-Show the introduction on every menu again, as it appeared the first time you used the device.	初めて使ったときのように、各メニューでイントロをもう一度表示します。
+Shows the introduction on every menu again, as it appeared the first time you used the device.	初めて使ったときのように、各メニューでイントロをもう一度表示します。
 Run Diagnostics - A ZIP file will be generated on SD1 to send to the MustardOS crew!	SD1に診断用ZIPファイルを作成します。このポートはMustardOSチームのサポート対象外です: ポートのGitHubのissueに添付してください。
 Installing PortMaster	PortMaster をインストール中
 Downloading PortMaster (about 25 MB)	PortMaster をダウンロード中（約 25 MB）
@@ -92,9 +92,6 @@ PortMaster restored	PortMaster を復元しました
 Configuration restored	設定を復元しました
 Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.	PortMaster を再インストールします（Wi-Fi または MUOS/update の muos.portmaster.zip が必要）。ポートとそのセーブは残ります。
 Restore the emulator's default settings and controls. Saves and save states stay.	エミュレーターの既定の設定と操作を復元します。セーブとステートは残ります。
-Syncthing Tasks	Syncthing タスク
-Manual Syncthing Scan	Syncthing を手動スキャン
-Toggle Syncthing Auto-Scan	Syncthing の自動スキャンを切り替え
 Mount USB External Storage	外部 USB ストレージをマウント
 Eject USB External Storage	外部 USB ストレージを取り出す
 Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb	USB ポートの USB ストレージ（exFAT、FAT32、ext4）を /mnt/usb にマウントします
@@ -112,7 +109,7 @@ Migration Tasks	移行タスク
 Import RetroArch Saves to Pickles	RetroArch のセーブを Pickles に取り込む
 Restore RetroArch Configuration	RetroArch の設定を復元
 Copy compatible RetroArch save games and optional save states into Pickles. Existing Pickles saves are never replaced and the RetroArch originals are left untouched.	互換性のある RetroArch のセーブと、必要ならステートを Pickles にコピーします。Pickles のセーブは置き換えず、RetroArch の元データもそのまま残ります。
-Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.	RetroArch の既定の全体設定とホットキー（retroarch.cfg）を復元します。システムごとの設定は変わりません。
+Restores the default RetroArch global settings and hotkeys in retroarch.cfg. Per-system core overrides are not changed.	RetroArch の既定の全体設定とホットキー（retroarch.cfg）を復元します。システムごとの設定は変わりません。
 Install Java	Java をインストール
 Download the Java runtime J2ME games need (about 36 MB) to the card (needs Wi-Fi).	J2ME ゲームに必要な Java（約 36 MB）をカードにダウンロードします（Wi-Fi が必要）。
 Installed	インストールしました
@@ -155,3 +152,13 @@ The game could not be prepared	ゲームを準備できませんでした
 Ready: the game opens now	準備完了：ゲームを開きます
 Encrypted: needs MUOS/bios/3ds/aes_keys.txt	暗号化済み：MUOS/bios/3ds/aes_keys.txtが必要
 Not a valid 3DS game file	有効な3DSゲームファイルではありません
+Refresh Core Definitions	コア定義を更新
+Wi-Fi Capture	Wi-Fiの記録
+Turn Syncthing On or Off	Syncthingのオン/オフ
+Syncthing Scan	Syncthingのスキャン
+Syncthing copies saves and other folders between your devices by itself. Turning it on downloads it once (about 12 MB, needs Wi-Fi).	Syncthingはセーブやその他のフォルダーを端末間で自動的にコピーします。オンにすると一度だけダウンロードします(約12MB、Wi-Fiが必要)。
+Look for changes in all Syncthing folders now.	すべてのSyncthingフォルダーの変更を今すぐ探します。
+Syncthing is not running	Syncthingは動作していません
+Syncthing is now on	Syncthingをオンにしました
+Syncthing is now off	Syncthingをオフにしました
+Done	完了

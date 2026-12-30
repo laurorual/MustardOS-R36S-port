@@ -24,7 +24,7 @@ set -e; p=/userdata/MUOS/port img=/userdata/MUOS/trial/rootfs.img d=/run/m25-roo
 [ -e /userdata/MUOS/t2/pre-m25.tar ] || tar -C $p -cf /userdata/MUOS/t2/pre-m25.tar config volume info-content info-config
 dd if="$(/usr/libexec/muos-boot-disk)p2" of=$img bs=4M 2>/dev/null
 mkdir -p $d; mount -o loop,rw $img $d; trap "umount $d 2>/dev/null || :" EXIT
-rm -rf $d/opt/muos/frontend $d/opt/muos/script $d/opt/muos/share/info/manifest/core.json
+rm -rf $d/opt/muos/frontend $d/opt/muos/script $d/opt/muos/share/info/manifest/core.json $d/opt/muos/share/theme $d/opt/muos/share/language $d/opt/muos/share/task
 zstd -dc $tar | tar -xpof - -C $d; rm -f $tar
 rm -f $d/etc/muos-root-trial; cat $d/opt/muos/supernova; df -h $d | tail -n1; sync' ;;
 boot)
@@ -36,6 +36,6 @@ back)
     "$dev" run 'set -e; b=/userdata/MUOS/t2/pre-m25.tar; [ -e $b ]; /etc/init.d/S99muos-ui stop
 cd /userdata/MUOS/port; tar -tf $b | grep -v "/$" | sort > /run/keep
 find config volume info-content info-config -type f | sort | grep -vxFf /run/keep | while read -r f; do rm -f "$f"; done
-tar -xpf $b; sync'; "$dev" reboot ;;
+tar -xpf $b; sed -i "/^m25-/d" .migrations; o=/userdata/MUOS/port/theme-old; [ ! -d $o ] || for t in $o/*/; do n=$(basename "$t"); rm -rf "/userdata/MUOS/theme/$n"; mv "$t" "/userdata/MUOS/theme/$n"; done; sync'; "$dev" reboot ;;
 *) sed -n '4,13p' "$0"; exit 2 ;;
 esac

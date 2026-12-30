@@ -47,10 +47,10 @@ Installing the update: do not power off	Instaliranje ažuriranja: ne isključujt
 About 5 minutes, then it restarts	Oko 5 minuta, zatim ponovno pokretanje
 The update could not be installed	Ažuriranje nije moglo da se instalira
 Update installed: restarting	Ažuriranje instalirano: ponovno pokretanje
-Run Dot and Junk File Cleanup	Uklanja skrivene i nepotrebne datoteke drugih sistema
-Export collection list, including boxart if found, to a file called "collection.html" at the root of SD1	Izvozi listu kolekcije, sa pronađenim omotima, u datoteku "collection.html" u korenu SD1
+Removes hidden files and folders left behind by other computers, such as .DS_Store, ._ files, Thumbs.db, desktop.ini and System Volume Information, from SD1, SD2 and USB storage. Your content and saves are not touched.	Uklanja skrivene i nepotrebne datoteke drugih sistema
+Creates a web page called collection.html at the root of SD1 listing every item in your collections, with box art where it can be found. The active theme can supply its own page design.	Izvozi listu kolekcije, sa pronađenim omotima, u datoteku "collection.html" u korenu SD1
 Install a firmware update copied to MUOS/update on the card (NAME.p2.img.gz and its .sha256). It shows its progress and restarts the device twice (about 10 minutes); your games, saves and settings stay. Needs the charger or 30 % battery.	Instalira ažuriranje kopirano u MUOS/update na kartici (NAME.p2.img.gz i njegov .sha256). Prikazuje napredak i dvaput ponovo pokreće uređaj (oko 10 minuta); igre, sačuvane pozicije i podešavanja ostaju. Potreban je punjač ili 30 % baterije.
-Show the introduction on every menu again, as it appeared the first time you used the device.	Ponovo prikazuje uvod u svakom meniju, kao pri prvoj upotrebi uređaja.
+Shows the introduction on every menu again, as it appeared the first time you used the device.	Ponovo prikazuje uvod u svakom meniju, kao pri prvoj upotrebi uređaja.
 Run Diagnostics - A ZIP file will be generated on SD1 to send to the MustardOS crew!	Pravi dijagnostički ZIP na SD1. Ovaj port ne podržava tim MustardOS-a: priložite ga uz issue na GitHub-u porta.
 Installing PortMaster	Instaliranje PortMastera
 Downloading PortMaster (about 25 MB)	Preuzimanje PortMastera (oko 25 MB)
@@ -92,9 +92,6 @@ PortMaster restored	PortMaster враћен
 Configuration restored	Конфигурација враћена
 Reinstall PortMaster (needs Wi-Fi, or muos.portmaster.zip in MUOS/update). Your ports and their saves stay.	Поново инсталира PortMaster (потребан је Wi-Fi или muos.portmaster.zip у MUOS/update). Ваши портови и њихова снимања остају.
 Restore the emulator's default settings and controls. Saves and save states stay.	Враћа подразумевана подешавања и контроле емулатора. Снимања и стања остају.
-Syncthing Tasks	Syncthing задаци
-Manual Syncthing Scan	Ручно скенирање Syncthing-а
-Toggle Syncthing Auto-Scan	Укључи/искључи аутоматско скенирање Syncthing-а
 Mount USB External Storage	Монтирај спољни USB простор
 Eject USB External Storage	Избаци спољни USB простор
 Mount the USB storage connected to the USB port (exFAT, FAT32 or ext4) at /mnt/usb	Монтира USB простор повезан на USB прикључак (exFAT, FAT32 или ext4) у /mnt/usb
@@ -112,7 +109,7 @@ Migration Tasks	Задаци миграције
 Import RetroArch Saves to Pickles	Увези RetroArch снимања у Pickles
 Restore RetroArch Configuration	Врати конфигурацију RetroArch-а
 Copy compatible RetroArch save games and optional save states into Pickles. Existing Pickles saves are never replaced and the RetroArch originals are left untouched.	Копира компатибилна RetroArch снимања и по жељи стања у Pickles. Pickles снимања се никад не замењују, а RetroArch оригинали остају.
-Restore the default RetroArch global settings and hotkeys (retroarch.cfg). Per-system core overrides will not be modified.	Враћа подразумевана глобална подешавања и пречице RetroArch-а (retroarch.cfg). Подешавања по систему се не мењају.
+Restores the default RetroArch global settings and hotkeys in retroarch.cfg. Per-system core overrides are not changed.	Враћа подразумевана глобална подешавања и пречице RetroArch-а (retroarch.cfg). Подешавања по систему се не мењају.
 Install Java	Инсталирај Javu
 Download the Java runtime J2ME games need (about 36 MB) to the card (needs Wi-Fi).	Преузима Javu потребну за J2ME игре (око 36 MB) на картицу (потребан је Wi-Fi).
 Installed	Инсталирано
@@ -155,3 +152,13 @@ The game could not be prepared	Игра није могла да се припр
 Ready: the game opens now	Спремно: игра се сада отвара
 Encrypted: needs MUOS/bios/3ds/aes_keys.txt	Шифровано: недостаје MUOS/bios/3ds/aes_keys.txt
 Not a valid 3DS game file	Није исправна датотека 3DS игре
+Refresh Core Definitions	Освежи дефиниције језгара
+Wi-Fi Capture	Снимање Wi-Fi-ја
+Turn Syncthing On or Off	Укључи или искључи Syncthing
+Syncthing Scan	Syncthing скенирање
+Syncthing copies saves and other folders between your devices by itself. Turning it on downloads it once (about 12 MB, needs Wi-Fi).	Syncthing сам копира сачуване игре и друге фасцикле између ваших уређаја. При укључивању се једном преузима (око 12 MB, потребан је Wi-Fi).
+Look for changes in all Syncthing folders now.	Сада тражи промене у свим Syncthing фасциклама.
+Syncthing is not running	Syncthing није покренут
+Syncthing is now on	Syncthing је укључен
+Syncthing is now off	Syncthing је искључен
+Done	Готово
