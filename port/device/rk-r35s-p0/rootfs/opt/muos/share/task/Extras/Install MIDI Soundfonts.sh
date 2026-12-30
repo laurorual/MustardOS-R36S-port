@@ -1,6 +1,6 @@
 #!/bin/sh
 # HELP: Download MustardOS's MIDI soundfonts (about 128 MB) to MUOS/soundfont on the card (needs Wi-Fi), for MIDI music in games and the menu. Your own soundfonts there stay.
-# ICON: download
+# ICON: update
 # EXECUTION_MODE: progress
 # CAN_CANCEL: 0
 # PROTOCOL_VERSION: 1

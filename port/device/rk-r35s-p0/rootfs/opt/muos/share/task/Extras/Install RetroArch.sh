@@ -1,6 +1,6 @@
 #!/bin/sh
 # HELP: Download RetroArch's data (menus, controller and shader files, about 110 MB) to the card (needs Wi-Fi). Then open it from Applications.
-# ICON: download
+# ICON: update
 # EXECUTION_MODE: progress
 # CAN_CANCEL: 0
 # PROTOCOL_VERSION: 1

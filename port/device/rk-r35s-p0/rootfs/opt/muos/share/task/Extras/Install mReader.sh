@@ -1,6 +1,6 @@
 #!/bin/sh
 # HELP: Download this MustardOS emulator to the card (needs Wi-Fi). Its games then open from Explore Content.
-# ICON: download
+# ICON: update
 # EXECUTION_MODE: progress
 # CAN_CANCEL: 0
 # PROTOCOL_VERSION: 1

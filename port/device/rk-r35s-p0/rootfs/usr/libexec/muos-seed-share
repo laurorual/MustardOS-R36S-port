@@ -24,6 +24,17 @@ log=/userdata/MUOS/log/seed-share.log
 # Issue #12: the folders the user copies files into without Wi-Fi: ARCHIVE
 # (Archive Manager; upstream's image has it) and MUOS/update (offline zips)
 mkdir -p "${store%/*}/ARCHIVE" "$store/update"
+# M25: RetroArch ignores its save folders when they don't exist and saves
+# inside its own data folder, which a reinstall deletes: make them, and move
+# what is there already
+for d in file:saves state:states; do
+    [ ! -d "$store/save/${d%%:*}" ] || continue
+    mkdir -p "$store/save/${d%%:*}" || continue
+    for f in "$state/emulator/retroarch/${d#*:}"/*; do
+        [ -e "$f" ] || continue
+        mv "$f" "$store/save/${d%%:*}/" && echo "$(date) RetroArch ${d#*:}/${f##*/} -> MUOS/save/${d%%:*}" >> "$log"
+    done
+done
 mkdir -p "$store/theme" "$store/port/seeded-theme" "$state/profile-state" "$state/news" "$store/info/name"
 for t in "$share"/theme/*/; do
     t=${t%/}; n=${t##*/}

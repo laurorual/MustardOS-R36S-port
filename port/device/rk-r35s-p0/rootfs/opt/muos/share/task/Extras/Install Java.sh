@@ -1,6 +1,6 @@
 #!/bin/sh
 # HELP: Download the Java runtime J2ME games need (about 36 MB) to the card (needs Wi-Fi).
-# ICON: download
+# ICON: update
 # EXECUTION_MODE: progress
 # CAN_CANCEL: 0
 # PROTOCOL_VERSION: 1

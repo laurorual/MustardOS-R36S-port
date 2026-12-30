@@ -1,6 +1,6 @@
 #!/bin/sh
 # HELP: Download Scrappy (about 55 MB, from its GitHub releases) to the card (needs Wi-Fi). It then opens from Applications, where it scrapes box art for your games.
-# ICON: download
+# ICON: update
 # EXECUTION_MODE: progress
 # CAN_CANCEL: 0
 # PROTOCOL_VERSION: 1
