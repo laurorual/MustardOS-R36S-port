@@ -1,0 +1,461 @@
+From: muOS R35S port
+Subject: [PATCH] 0009-pickles-speed
+
+Pickles on the RK3326: PCSX ReARMed on its own thread, the adaptive threaded
+run (decision 74), the GPU floor for colour shaders, slow frames in the
+performance capture, waits a core does on its own skipped while frames run in
+a batch, --level-assets for muos-levelbar.so.
+
+SPDX-License-Identifier: GPL-3.0
+---
+diff --git a/retro/Makefile b/retro/Makefile
+index c65063c..c332fa8 100755
+--- a/retro/Makefile
++++ b/retro/Makefile
+@@ -5,25 +5,25 @@ LIB_DIR := $(BIN_DIR)/lib
+ TARGET  := $(BIN_DIR)/module/muxretro
+ 
+ CFLAGS  := $(BASE_CFLAGS) $(STRICT_CFLAGS) -DRC_CLIENT_SUPPORTS_HASH $(PIE_CFLAGS) -pthread
+-LDFLAGS := $(COMMON_LIBS) -lcurl $(RETRO_EXTERNAL_LDFLAGS) $(BIN_LDFLAGS) $(RETRO_ARCH_LDFLAGS) -ldl -pthread -Wl,--export-dynamic-symbol=eglGetProcAddress \
++LDFLAGS := $(COMMON_LIBS) -lcurl -lEGL $(RETRO_EXTERNAL_LDFLAGS) $(BIN_LDFLAGS) $(RETRO_ARCH_LDFLAGS) -ldl -pthread -Wl,--export-dynamic-symbol=eglGetProcAddress \
+ 	-Wl,--export-dynamic-symbol=time -Wl,--export-dynamic-symbol=gettimeofday \
+-	-Wl,--export-dynamic-symbol=clock_gettime
++	-Wl,--export-dynamic-symbol=clock_gettime -Wl,--export-dynamic-symbol=clock_nanosleep
+ 
+ LDLIBS  := -L$(LIB_DIR) -lui -lmuxcom -lmuxshare -lplutosvg
+ 
+ INCLUDES := -I. -I.. -I../module -I../module/ui -I../vendor -Icore
+ 
+ SRC := $(wildcard coredef/*.c) $(wildcard coreinfo/*.c) \
+-       core/main.c core/startup.c core/core.c core/clock.c core/environment.c core/run_thread.c core/runahead.c core/perf.c core/perf_interface.c \
++       core/main.c core/startup.c core/core.c core/clock.c core/environment.c core/run_thread.c core/core_clock.c core/runahead.c core/perf.c core/perf_interface.c \
+        core/governor_boost.c core/power.c core/power_protocol.c core/remote.c \
+        video/video.c video/geometry.c video/interframe_blend.c video/gl_dispatch.c video/colour.c video/preset_browser.c video/preset_catalogue.c video/overlay_bridge.c video/overlay_library.c video/frame_pacer.c \
+        video/ui_display.c video/ui_colfilter.c video/ui_shader.c video/ui_shaderadjust.c video/ui_viewport.c \
+        video/ui_viewportadjust.c video/ui_viewportcrop.c video/ui_overlay.c video/ui_vignette.c \
+        video/ui_overlayimage.c video/ui_overlayadjust.c video/ui_overlaycrop.c \
+-       video/image_writer.c video/ui_videosettings.c video/ui_imagecorrections.c video/hw_render.c video/egl_proc.c \
++       video/image_writer.c video/ui_videosettings.c video/ui_imagecorrections.c video/hw_render.c video/hw_vulkan.c video/egl_proc.c \
+        video/vulkan.c video/filters/filters.c \
+        audio/audio.c audio/ui_soundsettings.c \
+-       input/input_bridge.c input/rumble.c input/hotkeys.c input/ui_hotkeys.c \
++       input/input_bridge.c input/rumble.c input/hotkeys.c input/ui_hotkeys.c input/level_osd.c \
+        input/ui_inputsettings.c input/ui_controlleroptions.c input/ui_inputport.c \
+        input/ui_buttonmapping.c input/nav_repeat.c input/core_input_meta.c \
+        input/deck.c input/kbm.c \
+diff --git a/retro/core/core_clock.c b/retro/core/core_clock.c
+new file mode 100644
+index 0000000..7d8277f
+--- /dev/null
++++ b/retro/core/core_clock.c
+@@ -0,0 +1,39 @@
++#include <dlfcn.h>
++#include <errno.h>
++#include <stdatomic.h>
++#include <string.h>
++#include <time.h>
++#include <common/base/function_pointer.h>
++#include "core_clock.h"
++
++// muOS R35S port: Mupen64Plus-pirry paces itself inside retro_run (an absolute clock_nanosleep per
++// frame) and never asks whether the frontend is fast-forwarding, so extra frames took real time.
++// The core's calls resolve here first; its waits are skipped while frames run in a batch.
++static atomic_int unpaced;
++
++void core_clock_set_unpaced(const int skip) {
++    atomic_store_explicit(&unpaced, skip, memory_order_relaxed);
++}
++
++static int called_by_core(const void *caller) {
++    Dl_info info;
++    return dladdr(caller, &info) && info.dli_fname && strstr(info.dli_fname, "_libretro.so");
++}
++
++__attribute__((used, visibility("default"))) int
++clock_nanosleep(const clockid_t clock, const int flags, const struct timespec *request, struct timespec *remain) {
++    typedef int (*sleep_t)(clockid_t, int, const struct timespec *, struct timespec *);
++    static _Atomic(sleep_t) real;
++
++    if ((flags & TIMER_ABSTIME) && atomic_load_explicit(&unpaced, memory_order_relaxed)
++        && called_by_core(__builtin_return_address(0)))
++        return 0;
++
++    sleep_t call = atomic_load(&real);
++    if (!call) {
++        MUOS_FUNCTION_ASSIGN(call, dlsym(RTLD_NEXT, "clock_nanosleep"));
++        if (!call) return ENOSYS;
++        atomic_store(&real, call);
++    }
++    return call(clock, flags, request, remain);
++}
+diff --git a/retro/core/core_clock.h b/retro/core/core_clock.h
+new file mode 100644
+index 0000000..4c92a47
+--- /dev/null
++++ b/retro/core/core_clock.h
+@@ -0,0 +1,4 @@
++#pragma once
++
++// Skip the waits a core does on its own (fast-forward, audio priming).
++void core_clock_set_unpaced(int skip);
+diff --git a/retro/core/main.c b/retro/core/main.c
+index 3de3292..992dc72 100755
+--- a/retro/core/main.c
++++ b/retro/core/main.c
+@@ -40,6 +40,10 @@
+ #include "../input/deck.h"
+ #include "../input/hotkeys.h"
+ #include "../input/kbm.h"
++#include "../input/level_osd.h"
++#include "core_clock.h"
++#include <common/display/theme_base.h>
++#include <common/display/theme.h>
+ #include "remote.h"
+ #include "muxretro.h"
+ #include "../ui/options.h"
+@@ -95,6 +99,9 @@ static double counter_ticks_to_ms = 0.0;
+ static int active_core_is_flycast = 0;
+ static int active_core_freezes_children = 0;
+ static int active_core_threaded_run = 0;
++// muOS R35S port (decision 74): an allowlisted core still on one thread that may move to
++// the run thread (run_thread_adaptive_due)
++static int adaptive_core_threaded_run = 0;
+ static int async_run_pending = 0;
+ static int children_frozen = 0;
+ static int children_lost_reported = 0;
+@@ -510,6 +517,7 @@ static unsigned run_core_batch(const unsigned frames) {
+     unsigned ran = 0;
+ 
+     if (frames == 1) frame_pacer_maybe_wait();
++    core_clock_set_unpaced(frames > 1);
+ 
+     for (unsigned i = 0; i < frames; i++) {
+         const int is_last = i + 1 == frames || environment_av_info_pending();
+@@ -551,6 +559,7 @@ static unsigned run_core_batch(const unsigned frames) {
+         if (is_last) break;
+     }
+ 
++    core_clock_set_unpaced(0);
+     rumble_bridge_commit();
+     hw_render_bridge_flush_core_commands();
+     hw_render_bridge_context_restore();
+@@ -843,6 +852,7 @@ void core_prime_audio(void) {
+     video_bridge_set_frame_skip(1);
+ 
+     unsigned primed = 0;
++    core_clock_set_unpaced(1);
+     hw_render_bridge_context_save();
+     while (primed < max_frames && audio_bridge_queued_ms() < audio_bridge_prefill_target_ms()) {
+         input_bridge_begin_run();
+@@ -855,6 +865,7 @@ void core_prime_audio(void) {
+         audio_bridge_flush_sample_fifo();
+         primed++;
+     }
++    core_clock_set_unpaced(0);
+     rumble_bridge_commit();
+     hw_render_bridge_context_restore();
+ 
+@@ -930,6 +941,17 @@ int main(const int argc, char *argv[]) {
+         printf("muxretro interface 1\n");
+         return EXIT_SUCCESS;
+     }
++    /* muOS R35S port (v1.1.1): the in-game level bar of the active theme as
++     * files for muos-levelbar.so; no display, input or instance lock. */
++    if (argc == 3 && strcmp(argv[1], "--level-assets") == 0) {
++        load_device(&device);
++        load_config(&config);
++        snprintf(mux_module, sizeof(mux_module), "%s", "muxretro");
++        theme_base = get_theme_base();
++        load_theme(&theme, &config, &device);
++        return level_osd_export(argv[2]) ? EXIT_SUCCESS : EXIT_FAILURE;
++    }
++
+     startup_options startup;
+     if (!startup_options_parse(argc, argv, &startup)) {
+         if (startup.unknown_option) fprintf(stderr, "Unknown option: %s\n", startup.unknown_option);
+@@ -1120,6 +1142,9 @@ int main(const int argc, char *argv[]) {
+     active_core_threaded_run = core_name_available && coredef_threaded_run(loaded_core_name)
+                                && (!hw_render_bridge_active() || hw_render_bridge_threadable()) && run_thread_start();
+     if (active_core_threaded_run) LOG_INFO(mux_module, "Core runs on its own thread, overlapped with presenting");
++    adaptive_core_threaded_run = !active_core_threaded_run && core_name_available
++                                 && coredef_threaded_adaptive(loaded_core_name) && !hw_render_bridge_active();
++    if (adaptive_core_threaded_run) LOG_INFO(mux_module, "Core starts on one thread (adaptive threaded run)");
+ 
+     audio_bridge_set_latency_floor(active_core_is_ppsspp ? PPSSPP_AUDIO_LATENCY_FLOOR_MS : 0);
+     audio_bridge_open(av_info.timing.sample_rate > 0 ? av_info.timing.sample_rate : 48000.0);
+@@ -1668,6 +1693,17 @@ int main(const int argc, char *argv[]) {
+ 
+         if (core_ran) pace_core_output(frame_start, core_frames, speed_multiplier);
+         perf_frame_complete(core_ran);
++        if (adaptive_core_threaded_run) {
++            const int counted = core_ran && core_frames == 1 && speed_multiplier > 0.9999 && speed_multiplier < 1.0001
++                                && !netplay_active && !present_held && !pause_menu_is_active();
++            if (run_thread_adaptive_due(counted, target_fps)) {
++                adaptive_core_threaded_run = 0;
++                if (!hw_render_bridge_active() && run_thread_start()) {
++                    active_core_threaded_run = 1;
++                    LOG_INFO(mux_module, "Core moved to its own thread (missed vsyncs or a colour shader)");
++                }
++            }
++        }
+     }
+ 
+     core_async_finish();
+diff --git a/retro/core/muxretro.h b/retro/core/muxretro.h
+index 0096a0a..8afdf7a 100755
+--- a/retro/core/muxretro.h
++++ b/retro/core/muxretro.h
+@@ -18,6 +18,12 @@ double run_thread_wait(void);
+ 
+ int run_thread_marshal(unsigned cmd, void *data, bool *result);
+ 
++// muOS R35S port (decision 74): call once per main-loop pass of an adaptive core still on
++// one thread; COUNTED is a plain gameplay frame (one core frame, normal speed, no menu or
++// netplay). Returns 1 when the core should move to the run thread: a colour shader is live,
++// or 6 frames of a 5 s window ran over 1.2 frame periods (after the first 3 s).
++int run_thread_adaptive_due(int counted, double target_hz);
++
+ void video_bridge_set_staging(int staging);
+ 
+ void video_bridge_commit_staged(void);
+diff --git a/retro/core/perf.c b/retro/core/perf.c
+index 82816cb..00cb7cc 100755
+--- a/retro/core/perf.c
++++ b/retro/core/perf.c
+@@ -48,6 +48,17 @@ static perf_series series[perf_stage_count];
+ static perf_series netplay_series[netplay_metric_count];
+ static perf_series cheevo_series[cheevo_metric_count];
+ static uint64_t frame_start;
++
++/* muOS R35S port: per-frame stage totals, kept for the slow frames only
++ * (dumped as "slow_frames"), to attribute a missed vsync to a stage. */
++#define SLOW_FRAME_MS 20.0
++#define SLOW_FRAME_ROWS 256
++static float frame_stage_ms[perf_stage_count];
++static struct {
++    uint32_t ticks;
++    float stage_ms[perf_stage_count];
++} slow_rows[SLOW_FRAME_ROWS];
++static unsigned slow_next, slow_count;
+ static uint64_t input_change_start;
+ static uint64_t last_present;
+ static unsigned batch_iterations;
+@@ -122,6 +133,7 @@ static double elapsed_ms(const uint64_t start) {
+ }
+ 
+ static void push(perf_series *s, const double ms) {
++    if (s >= series && s < series + perf_stage_count) frame_stage_ms[s - series] += (float) ms;
+     if (s->count == PERF_HISTORY) {
+         s->sum -= s->samples[s->next];
+     } else {
+@@ -159,6 +171,7 @@ static perf_quantiles quantiles(const perf_series *s) {
+ 
+ static void reset(void) {
+     memset(series, 0, sizeof(series));
++    slow_next = slow_count = 0;
+     memset(netplay_series, 0, sizeof(netplay_series));
+     memset(cheevo_series, 0, sizeof(cheevo_series));
+     frame_start = SDL_GetPerformanceCounter();
+@@ -326,6 +339,12 @@ void perf_frame_complete(const int record) {
+         } else {
+             push(&series[perf_stage_frame], frame_ms);
+             frames_observed++;
++            if (frame_ms > SLOW_FRAME_MS) {
++                slow_rows[slow_next].ticks = SDL_GetTicks();
++                memcpy(slow_rows[slow_next].stage_ms, frame_stage_ms, sizeof(frame_stage_ms));
++                slow_next = (slow_next + 1) % SLOW_FRAME_ROWS;
++                if (slow_count < SLOW_FRAME_ROWS) slow_count++;
++            }
+             const unsigned bucket = frame_ms < 12.0   ? 0
+                                     : frame_ms < 15.0 ? 1
+                                     : frame_ms < 18.5 ? 2
+@@ -346,6 +365,7 @@ void perf_frame_complete(const int record) {
+     }
+     if (record && exclude_current_frame) excluded_interaction_frames++;
+     exclude_current_frame = 0;
++    memset(frame_stage_ms, 0, sizeof(frame_stage_ms));
+     frame_start = now;
+ }
+ 
+@@ -634,6 +654,17 @@ int perf_export_trace(const char *path) {
+         );
+     }
+ 
++    /* muOS R35S port: slow frames (> 20 ms): SDL ticks at the frame end,
++     * then every stage with time in that frame as name=ms. */
++    fprintf(f, "\nslow_frames now=%u\n", (unsigned) SDL_GetTicks());
++    for (unsigned r = 0; r < slow_count; r++) {
++        const unsigned at = (slow_next + SLOW_FRAME_ROWS - slow_count + r) % SLOW_FRAME_ROWS;
++        fprintf(f, "%u", slow_rows[at].ticks);
++        for (int i = 0; i < perf_stage_count; i++)
++            if (slow_rows[at].stage_ms[i] >= 0.05f) fprintf(f, " %s=%.2f", names[i], slow_rows[at].stage_ms[i]);
++        fputc('\n', f);
++    }
++
+     fputs("\nframe_interval_ms\n", f);
+     const perf_series *frames = &series[perf_stage_frame];
+     const unsigned oldest = frames->count == PERF_HISTORY ? frames->next : 0;
+diff --git a/retro/core/run_thread.c b/retro/core/run_thread.c
+index 1d119c3..04434c7 100755
+--- a/retro/core/run_thread.c
++++ b/retro/core/run_thread.c
+@@ -166,3 +166,41 @@ int run_thread_marshal(const unsigned cmd, void *data, bool *result) {
+ 
+     return 1;
+ }
++
++// muOS R35S port (decision 74): when an adaptive core moves to the run thread. On one
++// thread the core, the colour pass and the page flip (which waits ~7.5 ms for the GPU's
++// frame) run in series: Pokemon R.O.W.E. on gpSP with a colour shader missed 8 % of
++// vsyncs (58.3 fps); overlapped it held 60.0 fps.
++int colour_shader_floor_active(void);
++
++#define ADAPTIVE_ARM_MS 3000.0
++#define ADAPTIVE_WINDOW_MS 5000.0
++#define ADAPTIVE_LATE_PERIODS 1.2
++#define ADAPTIVE_LATE_FRAMES 6
++#define ADAPTIVE_GAP_MS 100.0
++
++int run_thread_adaptive_due(const int counted, const double target_hz) {
++    static double armed_at, window_start, prev;
++    static int prev_counted;
++    static unsigned late;
++
++    const double now = now_ms();
++    if (armed_at == 0.0) armed_at = now + ADAPTIVE_ARM_MS;
++
++    if (colour_shader_floor_active()) return 1;
++
++    int due = 0;
++    if (counted && prev_counted && target_hz > 0.0 && now >= armed_at) {
++        if (window_start == 0.0 || now - window_start >= ADAPTIVE_WINDOW_MS) {
++            window_start = now;
++            late = 0;
++        }
++        const double frame_ms = now - prev;
++        if (frame_ms < ADAPTIVE_GAP_MS && frame_ms > 1000.0 / target_hz * ADAPTIVE_LATE_PERIODS) late++;
++        due = late >= ADAPTIVE_LATE_FRAMES;
++    }
++
++    prev = now;
++    prev_counted = counted;
++    return due;
++}
+diff --git a/retro/coredef/coredef.c b/retro/coredef/coredef.c
+index 2593577..77f2438 100755
+--- a/retro/coredef/coredef.c
++++ b/retro/coredef/coredef.c
+@@ -53,3 +53,24 @@ const int *coredef_source_target(const char *core_name) {
+ 
+     return NULL;
+ }
++
++// muOS R35S port (decision 74): the adaptive threaded run's allowlist. Each core here
++// renders in software and calls no libco itself (checked in the port's pinned sources,
++// 2026-12-02): retro_run may then run on the worker or, for catch-up batches, on the
++// main thread. A core whose frame nears the 16.7 ms budget with the present (SNES chips,
++// 32X/Sega CD, arcade, PSX, GBA with a colour shader) gains the overlap; light cores
++// never trigger it and keep their lower latency.
++static const char *const threaded_adaptive[] = {
++    "fbneo",          "genesis_plus_gx",     "gpsp",         "mame2003_plus", "mednafen_pce_fast",
++    "mednafen_pcfx",  "mednafen_supergrafx", "mgba",         "neocd",         "picodrive",
++    "prosystem",      "snes9x",              "snes9x2005",   "snes9x2005_plus",
++};
++
++int coredef_threaded_adaptive(const char *core_name) {
++    if (!core_name || !*core_name) return 0;
++
++    for (size_t i = 0; i < sizeof(threaded_adaptive) / sizeof(threaded_adaptive[0]); i++)
++        if (strcmp(threaded_adaptive[i], core_name) == 0) return 1;
++
++    return 0;
++}
+diff --git a/retro/coredef/coredef.h b/retro/coredef/coredef.h
+index 63420a1..f8b11ab 100755
+--- a/retro/coredef/coredef.h
++++ b/retro/coredef/coredef.h
+@@ -47,6 +47,10 @@ int coredef_freeze_children(const char *core_name);
+ 
+ int coredef_threaded_run(const char *core_name);
+ 
++// muOS R35S port (decision 74): cores that may move to the run thread mid-session when
++// they miss vsyncs or a colour shader is live (software rendering, no libco of their own).
++int coredef_threaded_adaptive(const char *core_name);
++
+ // One entry per core file in this directory!
+ #define COREDEF_LIST                                                                                                   \
+     COREDEF(dosbox_pure)                                                                                               \
+@@ -75,6 +79,7 @@ int coredef_threaded_run(const char *core_name);
+     COREDEF(mgba_rumble)                                                                                               \
+     COREDEF(mupen64plus)                                                                                               \
+     COREDEF(mupen64plus_next)                                                                                          \
++    COREDEF(mupen64plus_pirry)                                                                                         \
+     COREDEF(np2kai)                                                                                                    \
+     COREDEF(pcsx_rearmed)                                                                                              \
+     COREDEF(picante8)                                                                                                  \
+diff --git a/retro/coredef/pcsx_rearmed.c b/retro/coredef/pcsx_rearmed.c
+index 607b7da..06dfdfd 100755
+--- a/retro/coredef/pcsx_rearmed.c
++++ b/retro/coredef/pcsx_rearmed.c
+@@ -9,4 +9,7 @@ static const struct coredef_option options[] = {
+     {.key = "pcsx_rearmed_spu_thread", .value = "enabled"},
+ };
+ 
+-COREDEF_CORE(pcsx_rearmed, "pcsx_rearmed", options);
++// muOS R35S port (M3d step 4): run the core on its own thread, overlapped with presenting
++// (as upstream does for swanstation). On the RK3326 CTR's heavy scenes missed 35-108 vsyncs
++// per minute on one thread, 8-12 overlapped, at a cost of about one frame of latency.
++COREDEF_CORE_THREADED(pcsx_rearmed, "pcsx_rearmed", options);
+diff --git a/retro/video/colour.c b/retro/video/colour.c
+index 6c8aaa7..0312b57 100755
+--- a/retro/video/colour.c
++++ b/retro/video/colour.c
+@@ -6,6 +6,7 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <sys/stat.h>
++#include <unistd.h>
+ #include <GLES2/gl2.h>
+ #include <common/config/config.h>
+ #include <common/display/language.h>
+@@ -1490,6 +1491,24 @@ void colour_shader_params_reset(void) {
+     shader_params_store_session();
+ }
+ 
++// muOS R35S port (T3 round 2): a colour shader at 640x480 needs the Mali's
++// top OPP under schedutil (400 MHz: 17.8 ms frames on NES, the audio queue
++// ran dry); the port's helper raises the GPU floor while one is live.
++static int shader_floor_last = -1;
++
++// muOS R35S port (decision 74): a colour shader is live (the adaptive threaded run).
++int colour_shader_floor_active(void) {
++    return shader_floor_last == 1;
++}
++
++static void shader_gpu_floor_sync(const int on) {
++    if (on == shader_floor_last) return;
++    shader_floor_last = on;
++    if (access("/usr/libexec/muos-shader-floor", X_OK) != 0) return;
++    if (system(on ? "/usr/libexec/muos-shader-floor on &" : "/usr/libexec/muos-shader-floor off &") != 0)
++        LOG_WARN(mux_module, "Colour: shader GPU floor helper failed");
++}
++
+ static void ensure_shader_program(void) {
+     const int index = preset_effects_enabled() ? session_settings.colour_shader : 0;
+     if (index == shader_loaded_index) return;
+@@ -1889,6 +1908,7 @@ static void colour_render_pass_internal(
+     shader_contract_preparation_copy = 0;
+     const int area_scale = area_scale_needed(tex, src_rect, dest_rect, request_area_scale);
+     if (!colour_pass_needed() && !area_scale) {
++        shader_gpu_floor_sync(0);
+         SDL_RenderTexture(renderer, tex, MU_FRECT(src_rect), MU_FRECT(dest_rect));
+         shader_contract_render_operations = 1;
+         shader_contract_pixels =
+@@ -1910,6 +1930,7 @@ static void colour_render_pass_internal(
+ 
+     ensure_shader_program();
+     const int use_shader = shader_prog != 0;
++    shader_gpu_floor_sync(use_shader);
+ 
+     SDL_Texture *prev_target = SDL_GetRenderTarget(renderer);
+     SDL_Texture *gl_src = tex;

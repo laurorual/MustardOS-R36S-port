@@ -1,0 +1,1287 @@
+From: muOS R35S port
+Subject: [PATCH] 0011-pickles-vulkan
+
+Vulkan cores on images shared with GL (dma-heap) instead of upstream's
+bridge, which copies each frame through the CPU: Mario Kart 64 in
+Mupen64Plus-pirry 59-68 % CPU against 65-77 %, and colour shaders, overlays
+and the threaded run work. Upstream's bridge stays for a kernel without the
+heap.
+
+SPDX-License-Identifier: GPL-3.0
+---
+diff --git a/retro/video/hw_render.c b/retro/video/hw_render.c
+index 247cea3..3fe5c90 100755
+--- a/retro/video/hw_render.c
++++ b/retro/video/hw_render.c
+@@ -13,6 +13,7 @@
+ #include "filters/filters.h"
+ #include "gl_dispatch.h"
+ #include "hw_render.h"
++#include "hw_vulkan.h"
+ #include "vulkan.h"
+ #include "overlay_bridge.h"
+ #include "../core/governor_boost.h"
+@@ -87,6 +88,12 @@ static int flip_needed = 1;
+ static int active = 0;
+ static int context_ready = 0;
+ 
++// muOS R35S port: a Vulkan core on shared images (hw_vulkan.c) instead of upstream's vulkan.c,
++// which either copies each frame through the CPU or takes the display from GL. It touches no GL
++// state, so the context switches below do nothing for it, and its frames arrive as textures
++// instead of an FBO. Without the kernel's dma-heap, upstream's bridge is used.
++static int vulkan = 0;
++
+ #define HW_TARGET_COUNT_MAX       3
+ #define HW_BUFFER_MAX_EXTRA_BYTES (16u * 1024u * 1024u)
+ 
+@@ -133,6 +140,7 @@ typedef struct {
+ } quad_restore_state_t;
+ 
+ static quad_restore_state_t cached_quad_restore;
++static GLuint display_texture = 0;
+ 
+ static GLint target_filter_param(void) {
+     return texture_filter_wants_linear_sample(session_settings.texture_filter) ? GL_LINEAR : GL_NEAREST;
+@@ -312,6 +320,7 @@ int hw_render_bridge_preferred(unsigned *context_type) {
+ 
+ int hw_render_bridge_buffer_count(void) {
+     if (vk_bridge_active()) return vk_bridge_sync_count();
++    if (vulkan) return hw_vulkan_texture_count();
+     return active && fbo[0] ? target_count : 0;
+ }
+ 
+@@ -360,7 +369,20 @@ static int context_requirements(
+ }
+ 
+ int hw_render_bridge_negotiate(struct retro_hw_render_callback *cb) {
+-    if (cb && cb->context_type == RETRO_HW_CONTEXT_VULKAN) return vk_bridge_negotiate(cb);
++    if (cb && cb->context_type == RETRO_HW_CONTEXT_VULKAN) {
++        if (!hw_vulkan_available()) return vk_bridge_negotiate(cb);
++        gl = gl_dispatch_acquire("hw_render", gl_dispatch_hardware);
++        if (!gl) return 0;
++
++        core_context_reset = cb->context_reset;
++        core_context_destroy = cb->context_destroy;
++        flip_needed = 0;
++        vulkan = 1;
++        active = 1;
++        snprintf(backend_desc, sizeof(backend_desc), "Vulkan (shared images)");
++        LOG_INFO(mux_module, "hw_render: accepted a Vulkan request");
++        return 1;
++    }
+     if (!cb) return 0;
+ 
+     int profile = 0, major = 0, minor = 0;
+@@ -483,6 +505,38 @@ static void ensure_program(void) {
+     u_swap = gl->GetUniformLocation(prog, "u_swap");
+ }
+ 
++static void run_context_reset(void) {
++    context_ready = 1;
++    if (!core_context_reset) return;
++
++    governor_boost_begin("GL context reset");
++    const Uint64 reset_started = SDL_GetPerformanceCounter();
++    core_context_reset();
++    const Uint64 reset_finished = SDL_GetPerformanceCounter();
++    const Uint64 frequency = SDL_GetPerformanceFrequency();
++    const double reset_ms =
++        frequency > 0 ? (double) (reset_finished - reset_started) * 1000.0 / (double) frequency : 0.0;
++    LOG_INFO(mux_module, "hw_render: core context reset took %.2f ms", reset_ms);
++    governor_boost_end();
++}
++
++// The Vulkan device outlives a change of the maximum size: only the shared images are remade,
++// so the core keeps its context.
++static void configure_vulkan(const unsigned max_width, const unsigned max_height) {
++    if (!hw_vulkan_start(max_width, max_height, target_filter_param())) {
++        LOG_ERROR(mux_module, "hw_render: Vulkan failed - disabling hardware render");
++        active = 0;
++        return;
++    }
++
++    target_w = (int) max_width;
++    target_h = (int) max_height;
++    frame_valid_w = max_width;
++    frame_valid_h = max_height;
++    ensure_program();
++    if (!context_ready) run_context_reset();
++}
++
+ static void destroy_target(void) {
+     for (int i = 0; i < HW_TARGET_COUNT_MAX; i++) {
+         if (fbo[i]) {
+@@ -523,6 +577,11 @@ void hw_render_bridge_configure(const unsigned max_width, const unsigned max_hei
+     if (!active || max_width == 0 || max_height == 0) return;
+     if (!fresh_targets_needed && (int) max_width == target_w && (int) max_height == target_h) return;
+ 
++    if (vulkan) {
++        configure_vulkan(max_width, max_height);
++        return;
++    }
++
+     const int first_time = fbo[0] == 0;
+     hw_render_bridge_context_save();
+ 
+@@ -640,19 +699,8 @@ void hw_render_bridge_configure(const unsigned max_width, const unsigned max_hei
+     );
+ 
+     // Tell the core to rebuild against the new framebuffer, not just the first time we make one!
+-    context_ready = 1;
+     fresh_targets_needed = 0;
+-    if (core_context_reset) {
+-        governor_boost_begin("GL context reset");
+-        const Uint64 reset_started = SDL_GetPerformanceCounter();
+-        core_context_reset();
+-        const Uint64 reset_finished = SDL_GetPerformanceCounter();
+-        const Uint64 frequency = SDL_GetPerformanceFrequency();
+-        const double reset_ms =
+-            frequency > 0 ? (double) (reset_finished - reset_started) * 1000.0 / (double) frequency : 0.0;
+-        LOG_INFO(mux_module, "hw_render: core context reset took %.2f ms", reset_ms);
+-        governor_boost_end();
+-    }
++    run_context_reset();
+ 
+     hw_render_bridge_context_restore();
+     fresh_targets_needed = 0;
+@@ -663,6 +711,11 @@ void hw_render_bridge_apply_filter(void) {
+         vk_bridge_apply_filter();
+         return;
+     }
++    if (vulkan) {
++        hw_vulkan_set_filter(target_filter_param());
++        cached_quad_restore.valid = 0;
++        return;
++    }
+     if (!active || !gl || !colour_tex[0]) return;
+ 
+     hw_render_bridge_enter_core_call();
+@@ -702,7 +755,7 @@ void hw_render_bridge_notify_frame(const unsigned width, const unsigned height)
+         vk_bridge_notify_frame(width, height);
+         return;
+     }
+-    if (width == 0 || height == 0) return;
++    if (vulkan || width == 0 || height == 0) return;
+ 
+     if (target_count > 1 && !target_queried) {
+         LOG_WARN(mux_module, "hw_render: core cached its framebuffer; pinning to one render target");
+@@ -905,7 +958,7 @@ static void leave_core_gl(void) {
+ }
+ 
+ void hw_render_bridge_flush_core_commands(void) {
+-    if (vk_bridge_active()) return;
++    if (vulkan || vk_bridge_active()) return;
+     if (!active || !gl || !owns_context()) return;
+     const uint64_t start = perf_begin();
+     gl->Flush();
+@@ -913,7 +966,7 @@ void hw_render_bridge_flush_core_commands(void) {
+ }
+ 
+ void hw_render_bridge_context_save(void) {
+-    if (vk_bridge_active()) return;
++    if (vulkan || vk_bridge_active()) return;
+     if (!active || !gl) return;
+     if (threaded_started) fresh_targets_needed = 1;
+     if (context_scope_depth++ > 0) return;
+@@ -930,7 +983,7 @@ void hw_render_bridge_context_save(void) {
+ }
+ 
+ void hw_render_bridge_context_restore(void) {
+-    if (vk_bridge_active()) return;
++    if (vulkan || vk_bridge_active()) return;
+     if (context_scope_depth > 0 && --context_scope_depth > 0) return;
+     if (!active || !gl) return;
+     if (!owns_context() && !sdl_state.valid) return;
+@@ -939,13 +992,13 @@ void hw_render_bridge_context_restore(void) {
+ }
+ 
+ void hw_render_bridge_enter_core_call(void) {
+-    if (vk_bridge_active()) return;
++    if (vulkan || vk_bridge_active()) return;
+     if (!active || !gl) return;
+     enter_core_gl();
+ }
+ 
+ void hw_render_bridge_exit_core_call(void) {
+-    if (vk_bridge_active()) return;
++    if (vulkan || vk_bridge_active()) return;
+     if (!active || !gl) return;
+     if (!owns_context() && !sdl_state.valid) return;
+ 
+@@ -994,6 +1047,7 @@ static void probe_surfaceless(void) {
+ }
+ 
+ int hw_render_bridge_threadable(void) {
++    if (vulkan) return active && context_ready;
+     if (vk_bridge_active()) return 0;
+     if (!active || !context_ready || !gl || !owns_context() || target_count < 2) return 0;
+     probe_surfaceless();
+@@ -1001,7 +1055,7 @@ int hw_render_bridge_threadable(void) {
+ }
+ 
+ void hw_render_bridge_threaded_prepare(void) {
+-    if (vk_bridge_active()) return;
++    if (vulkan || vk_bridge_active()) return;
+     if (!active || target_w <= 0 || target_h <= 0) return;
+     if (threaded_started && !fresh_targets_needed) return;
+ 
+@@ -1011,25 +1065,25 @@ void hw_render_bridge_threaded_prepare(void) {
+ }
+ 
+ void hw_render_bridge_worker_begin(void) {
+-    if (vk_bridge_active()) return;
++    if (vulkan || vk_bridge_active()) return;
+     if (!surfaceless_ok) return;
+     worker_bound = egl_make_current(egl_display, EGL_NO_SURFACE, EGL_NO_SURFACE, (EGLContext) core_ctx) == EGL_TRUE;
+ }
+ 
+ void hw_render_bridge_worker_suspend(void) {
+-    if (vk_bridge_active()) return;
++    if (vulkan || vk_bridge_active()) return;
+     if (!worker_bound) return;
+     egl_make_current(egl_display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
+ }
+ 
+ void hw_render_bridge_worker_resume(void) {
+-    if (vk_bridge_active()) return;
++    if (vulkan || vk_bridge_active()) return;
+     if (!worker_bound) return;
+     egl_make_current(egl_display, EGL_NO_SURFACE, EGL_NO_SURFACE, (EGLContext) core_ctx);
+ }
+ 
+ void hw_render_bridge_worker_end(void) {
+-    if (vk_bridge_active()) return;
++    if (vulkan || vk_bridge_active()) return;
+     if (!worker_bound) return;
+     const uint64_t start = perf_begin();
+     gl->Finish();
+@@ -1100,7 +1154,7 @@ static void draw_hw_quad(
+     gl->Disable(GL_BLEND);
+     gl->Viewport(0, 0, vp_w, vp_h);
+     gl->UseProgram(prog);
+-    gl->BindTexture(GL_TEXTURE_2D, colour_tex[display_index]);
++    gl->BindTexture(GL_TEXTURE_2D, display_texture);
+     if (u_tex >= 0) gl->Uniform1i(u_tex, 0);
+     if (u_swap >= 0) gl->Uniform1i(u_swap, swap_channels);
+ 
+@@ -1187,8 +1241,9 @@ void hw_render_bridge_draw(SDL_Renderer *renderer, const SDL_Rect *dest_rect, co
+         vk_bridge_draw(renderer, dest_rect, src_rect);
+         return;
+     }
+-    if (!active || !context_ready || !colour_tex[display_index] || target_w == 0 || target_h == 0) return;
+-    if (!prog) return;
++    if (!active || !context_ready || target_w == 0 || target_h == 0) return;
++    display_texture = vulkan ? hw_vulkan_acquire_texture(&frame_valid_w, &frame_valid_h) : colour_tex[display_index];
++    if (!display_texture || !prog) return;
+ 
+     SDL_FlushRenderer(renderer);
+ 
+@@ -1271,7 +1326,7 @@ void hw_render_bridge_draw(SDL_Renderer *renderer, const SDL_Rect *dest_rect, co
+ 
+     const int swap_target_channels = cur_target && target_format == SDL_PIXELFORMAT_ARGB8888;
+     const int cache_restore_state =
+-        owns_context() && !cur_target && display_video_fast_path_allowed() && !overlay_bridge_active();
++        (vulkan || owns_context()) && !cur_target && display_video_fast_path_allowed() && !overlay_bridge_active();
+     draw_hw_quad(
+         ndc_left, ndc_right, ndc_top, ndc_bottom, u0, u1, v_at_top, v_at_bottom, out_w, out_h, swap_target_channels,
+         cache_restore_state
+@@ -1283,12 +1338,14 @@ void hw_render_bridge_prepare_core_unload(void) {
+         vk_bridge_prepare_core_unload();
+         return;
+     }
++    if (vulkan) hw_vulkan_wait_idle();
+     if (active && context_ready && core_context_destroy) {
+         hw_render_bridge_enter_core_call();
+         core_context_destroy();
+         hw_render_bridge_exit_core_call();
+         core_context_destroy = NULL;
+     }
++    if (vulkan) hw_vulkan_release_core();
+ }
+ 
+ void hw_render_bridge_shutdown(void) {
+@@ -1305,7 +1362,8 @@ void hw_render_bridge_shutdown(void) {
+ 
+     hw_render_bridge_prepare_core_unload();
+ 
+-    if (active) enter_core_gl();
++    if (vulkan) hw_vulkan_shutdown();
++    if (active && !vulkan) enter_core_gl();
+ 
+     destroy_target();
+ 
+@@ -1316,7 +1374,7 @@ void hw_render_bridge_shutdown(void) {
+     prog_ready = 0;
+     a_pos = a_uv = u_tex = u_swap = -1;
+ 
+-    if (active) leave_core_gl();
++    if (active && !vulkan) leave_core_gl();
+ 
+     if (filter_src_tex) {
+         SDL_DestroyTexture(filter_src_tex);
+@@ -1348,6 +1406,7 @@ void hw_render_bridge_shutdown(void) {
+     fresh_targets_needed = 0;
+     egl_display = EGL_NO_DISPLAY;
+     es3_available = 0;
++    vulkan = 0;
+     active = 0;
+     context_ready = 0;
+ 
+@@ -1356,10 +1415,20 @@ void hw_render_bridge_shutdown(void) {
+ }
+ 
+ int hw_render_bridge_set_negotiation_interface(const struct retro_hw_render_context_negotiation_interface *iface) {
++    if (vulkan) {
++        hw_vulkan_set_negotiation(iface);
++        return 1;
++    }
+     return vk_bridge_set_negotiation_interface(iface);
+ }
+ 
+ int hw_render_bridge_get_interface(const struct retro_hw_render_interface **iface) {
++    if (vulkan) {
++        const struct retro_hw_render_interface *render = hw_vulkan_interface();
++        if (!iface || !render) return 0;
++        *iface = render;
++        return 1;
++    }
+     return vk_bridge_get_interface(iface);
+ }
+ 
+@@ -1370,3 +1439,7 @@ int hw_render_bridge_direct_active(void) {
+ void hw_render_bridge_notify_dropped_frame(void) {
+     if (vk_bridge_active()) vk_bridge_notify_dropped_frame();
+ }
++
++int hw_render_bridge_is_vulkan(void) {
++    return active && vulkan;
++}
+diff --git a/retro/video/hw_render.h b/retro/video/hw_render.h
+index da3b19b..31a5c32 100755
+--- a/retro/video/hw_render.h
++++ b/retro/video/hw_render.h
+@@ -14,6 +14,8 @@ int hw_render_bridge_preferred(unsigned *context_type);
+ 
+ int hw_render_bridge_owns_context(void);
+ 
++int hw_render_bridge_is_vulkan(void);
++
+ int hw_render_bridge_buffer_count(void);
+ 
+ int hw_render_bridge_set_negotiation_interface(const struct retro_hw_render_context_negotiation_interface *iface);
+diff --git a/retro/video/hw_vulkan.c b/retro/video/hw_vulkan.c
+new file mode 100644
+index 0000000..3947176
+--- /dev/null
++++ b/retro/video/hw_vulkan.c
+@@ -0,0 +1,850 @@
++#define VK_NO_PROTOTYPES
++#include <vulkan/vulkan.h>
++#include <dlfcn.h>
++#include <errno.h>
++#include <fcntl.h>
++#include <pthread.h>
++#include <stdatomic.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/ioctl.h>
++#include <unistd.h>
++#include <EGL/egl.h>
++#include <EGL/eglext.h>
++#include <common/compat/sdl.h>
++#include <common/base/function_pointer.h>
++#include <common/platform/display.h>
++#include <common/runtime/init.h>
++#include <common/runtime/log.h>
++#include "../core/muxretro.h"
++#include "gl_dispatch.h"
++#include "hw_vulkan.h"
++#include "../core/libretro_vulkan.h"
++
++// The blob reports success for vkGetMemoryFdKHR but hands back fd -1, so the shared memory comes
++// from the kernel's dma-heap and is imported by both APIs.
++#define HEAP_PATH "/dev/dma_heap/system-uncached"
++struct heap_request {
++    uint64_t len;
++    uint32_t fd;
++    uint32_t fd_flags;
++    uint64_t heap_flags;
++};
++#define HEAP_ALLOC _IOWR('H', 0, struct heap_request)
++
++#define FOURCC_AB24    0x34324241
++#define MODIFIER_AFBC  0x0800000000000051ull // 16x16, YTR, sparse: what Mali renders fastest
++#define MODIFIER_PLAIN 0ull
++
++// Submissions in flight, as a swapchain of three. A slot more than "in flight + on screen + being
++// written" keeps a finished frame at hand whatever the GPU's lag.
++#define SYNC_COUNT  3
++#define SLOT_COUNT  5
++#define MAX_SUBMITS 16
++#define MAX_QUEUES  4
++
++typedef struct {
++    VkImage image;
++    VkDeviceMemory memory;
++    EGLImageKHR egl;
++    GLuint texture;
++    unsigned width;
++    unsigned height;
++    uint64_t serial;
++    int written;
++} vk_slot_t;
++
++typedef struct {
++    VkFence fence;
++    VkCommandBuffer cmd;
++    uint64_t serial;
++    int pending;
++} vk_sync_t;
++
++#define INSTANCE_FUNCTIONS(X)                                                                                          \
++    X(vkDestroyInstance)                                                                                               \
++    X(vkEnumeratePhysicalDevices)                                                                                      \
++    X(vkEnumerateDeviceExtensionProperties)                                                                            \
++    X(vkGetPhysicalDeviceProperties)                                                                                   \
++    X(vkGetPhysicalDeviceQueueFamilyProperties)                                                                        \
++    X(vkCreateDevice)                                                                                                  \
++    X(vkGetDeviceProcAddr)
++
++#define DEVICE_FUNCTIONS(X)                                                                                            \
++    X(vkDestroyDevice)                                                                                                 \
++    X(vkGetDeviceQueue)                                                                                                \
++    X(vkDeviceWaitIdle)                                                                                                \
++    X(vkCreateImage)                                                                                                   \
++    X(vkDestroyImage)                                                                                                  \
++    X(vkGetImageMemoryRequirements)                                                                                    \
++    X(vkGetImageSubresourceLayout)                                                                                     \
++    X(vkGetMemoryFdPropertiesKHR)                                                                                      \
++    X(vkAllocateMemory)                                                                                                \
++    X(vkFreeMemory)                                                                                                    \
++    X(vkBindImageMemory)                                                                                               \
++    X(vkCreateCommandPool)                                                                                             \
++    X(vkDestroyCommandPool)                                                                                            \
++    X(vkAllocateCommandBuffers)                                                                                        \
++    X(vkBeginCommandBuffer)                                                                                            \
++    X(vkEndCommandBuffer)                                                                                              \
++    X(vkCmdPipelineBarrier)                                                                                            \
++    X(vkCmdCopyImage)                                                                                                  \
++    X(vkCmdBlitImage)                                                                                                  \
++    X(vkCreateFence)                                                                                                   \
++    X(vkDestroyFence)                                                                                                  \
++    X(vkResetFences)                                                                                                   \
++    X(vkWaitForFences)                                                                                                 \
++    X(vkGetFenceStatus)                                                                                                \
++    X(vkQueueSubmit)
++
++#define DECLARE(name) static PFN_##name name;
++INSTANCE_FUNCTIONS(DECLARE)
++DEVICE_FUNCTIONS(DECLARE)
++#undef DECLARE
++
++static const char *const device_extensions[] = {
++    VK_KHR_EXTERNAL_MEMORY_FD_EXTENSION_NAME,
++    VK_EXT_EXTERNAL_MEMORY_DMA_BUF_EXTENSION_NAME,
++    VK_EXT_IMAGE_DRM_FORMAT_MODIFIER_EXTENSION_NAME,
++    VK_KHR_GLOBAL_PRIORITY_EXTENSION_NAME,
++};
++#define DEVICE_EXTENSION_COUNT (sizeof(device_extensions) / sizeof(device_extensions[0]))
++
++static void *loader;
++static PFN_vkGetInstanceProcAddr get_instance_proc;
++static PFN_vkCreateInstance create_instance_entry;
++static VkInstance instance;
++static struct retro_vulkan_context context;
++static VkCommandPool command_pool;
++static const struct retro_hw_render_context_negotiation_interface_vulkan *negotiation;
++static struct retro_hw_render_interface_vulkan interface;
++
++static PFNEGLCREATEIMAGEKHRPROC egl_create_image;
++static PFNEGLDESTROYIMAGEKHRPROC egl_destroy_image;
++static void(GL_APIENTRY *gl_image_target_texture)(GLenum target, void *image);
++static const gl_dispatch_t *gl;
++
++static vk_slot_t slots[SLOT_COUNT];
++static vk_sync_t syncs[SYNC_COUNT];
++static unsigned slot_width, slot_height;
++static unsigned sync_index;
++static uint64_t next_serial = 1;
++static uint64_t done_serial;
++static int drawn_slot = -1;
++static int slots_ready;
++static int device_lost;
++
++// Guards the slots' bookkeeping (core thread writes, main thread draws) and the VkQueue.
++static pthread_mutex_t slot_lock = PTHREAD_MUTEX_INITIALIZER;
++static pthread_mutex_t queue_lock = PTHREAD_MUTEX_INITIALIZER;
++
++static const struct retro_vulkan_image *core_image;
++static VkSemaphore core_waits[MAX_SUBMITS];
++static uint32_t core_wait_count;
++static VkCommandBuffer core_commands[MAX_SUBMITS];
++static uint32_t core_command_count;
++static VkSemaphore core_signal;
++static atomic_int core_submitted;
++
++int hw_vulkan_available(void) {
++    if (loader) return 1;
++
++    if (access(HEAP_PATH, R_OK | W_OK) != 0) {
++        LOG_WARN(mux_module, "hw_vulkan: no %s (this kernel has no Vulkan driver)", HEAP_PATH);
++        return 0;
++    }
++
++    // The volume bar's layer draws at vkQueuePresentKHR, which never happens here.
++    setenv("MUOS_LEVELBAR_VK_DISABLE", "1", 1);
++
++    void *library = dlopen("libvulkan.so.1", RTLD_NOW | RTLD_LOCAL);
++    if (!library) {
++        LOG_WARN(mux_module, "hw_vulkan: %s", dlerror());
++        return 0;
++    }
++
++    MUOS_FUNCTION_ASSIGN(get_instance_proc, dlsym(library, "vkGetInstanceProcAddr"));
++    MUOS_FUNCTION_ASSIGN(create_instance_entry, get_instance_proc ? get_instance_proc(NULL, "vkCreateInstance") : NULL);
++    MUOS_FUNCTION_ASSIGN(egl_create_image, SDL_GL_GetProcAddress("eglCreateImageKHR"));
++    MUOS_FUNCTION_ASSIGN(egl_destroy_image, SDL_GL_GetProcAddress("eglDestroyImageKHR"));
++    MUOS_FUNCTION_ASSIGN(gl_image_target_texture, SDL_GL_GetProcAddress("glEGLImageTargetTexture2DOES"));
++    gl = gl_dispatch_acquire("hw_vulkan", gl_dispatch_hardware);
++
++    if (!create_instance_entry || !egl_create_image || !egl_destroy_image || !gl_image_target_texture || !gl) {
++        LOG_WARN(mux_module, "hw_vulkan: the driver cannot share images between Vulkan and GL");
++        dlclose(library);
++        return 0;
++    }
++
++    loader = library;
++    return 1;
++}
++
++void hw_vulkan_set_negotiation(const struct retro_hw_render_context_negotiation_interface *iface) {
++    negotiation = NULL;
++    if (!iface || iface->interface_type != RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_VULKAN) return;
++    negotiation = (const struct retro_hw_render_context_negotiation_interface_vulkan *) iface;
++}
++
++static VkInstance create_instance_wrapper(void *opaque, const VkInstanceCreateInfo *info) {
++    (void) opaque;
++    VkInstance created = VK_NULL_HANDLE;
++    const VkResult result = create_instance_entry(info, NULL, &created);
++    if (result != VK_SUCCESS) LOG_ERROR(mux_module, "hw_vulkan: vkCreateInstance failed (%d)", result);
++    return result == VK_SUCCESS ? created : VK_NULL_HANDLE;
++}
++
++static VkDevice create_device_wrapper(VkPhysicalDevice gpu, void *opaque, const VkDeviceCreateInfo *info) {
++    (void) opaque;
++    VkDeviceCreateInfo merged = *info;
++    const char **names = malloc((info->enabledExtensionCount + DEVICE_EXTENSION_COUNT) * sizeof(*names));
++    if (!names) return VK_NULL_HANDLE;
++
++    uint32_t count = info->enabledExtensionCount;
++    if (count) memcpy(names, info->ppEnabledExtensionNames, count * sizeof(*names));
++    for (size_t i = 0; i < DEVICE_EXTENSION_COUNT; i++) {
++        int present = 0;
++        for (uint32_t k = 0; k < info->enabledExtensionCount && !present; k++)
++            present = strcmp(names[k], device_extensions[i]) == 0;
++        if (!present) names[count++] = device_extensions[i];
++    }
++    merged.enabledExtensionCount = count;
++    merged.ppEnabledExtensionNames = names;
++
++    // The page flip waits for GL's own small job. At equal priority that job queues behind the
++    // core's next frame (GoldenEye: 14-35 ms per flip), so the core's queues get the low one.
++    static const VkDeviceQueueGlobalPriorityCreateInfoKHR low = {
++        .sType = VK_STRUCTURE_TYPE_DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO_KHR,
++        .globalPriority = VK_QUEUE_GLOBAL_PRIORITY_LOW_KHR,
++    };
++    VkDeviceQueueCreateInfo queues[MAX_QUEUES];
++    if (info->queueCreateInfoCount <= MAX_QUEUES) {
++        for (uint32_t i = 0; i < info->queueCreateInfoCount; i++) {
++            queues[i] = info->pQueueCreateInfos[i];
++            if (!queues[i].pNext) queues[i].pNext = &low;
++        }
++        merged.pQueueCreateInfos = queues;
++    }
++
++    VkDevice device = VK_NULL_HANDLE;
++    const VkResult result = vkCreateDevice(gpu, &merged, NULL, &device);
++    if (result != VK_SUCCESS) LOG_ERROR(mux_module, "hw_vulkan: vkCreateDevice failed (%d)", result);
++    free(names);
++    return result == VK_SUCCESS ? device : VK_NULL_HANDLE;
++}
++
++static int create_default_device(const VkPhysicalDevice gpu) {
++    VkQueueFamilyProperties families[8];
++    uint32_t count = 8;
++    vkGetPhysicalDeviceQueueFamilyProperties(gpu, &count, families);
++
++    const VkQueueFlags wanted = VK_QUEUE_GRAPHICS_BIT | VK_QUEUE_COMPUTE_BIT;
++    uint32_t family = 0;
++    while (family < count && (families[family].queueFlags & wanted) != wanted)
++        family++;
++    if (family == count) return 0;
++
++    const float priority = 1.0f;
++    const VkDeviceQueueCreateInfo queue = {
++        .sType = VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO,
++        .queueFamilyIndex = family,
++        .queueCount = 1,
++        .pQueuePriorities = &priority,
++    };
++    const VkDeviceCreateInfo info = {
++        .sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO,
++        .queueCreateInfoCount = 1,
++        .pQueueCreateInfos = &queue,
++    };
++
++    context.gpu = gpu;
++    context.device = create_device_wrapper(gpu, NULL, &info);
++    context.queue_family_index = family;
++    context.queue = VK_NULL_HANDLE;
++    return context.device != VK_NULL_HANDLE;
++}
++
++static void set_image(
++    void *handle, const struct retro_vulkan_image *image, const uint32_t count, const VkSemaphore *semaphores,
++    const uint32_t src_queue_family
++) {
++    (void) handle;
++    (void) src_queue_family; // the GPU has a single queue family
++    core_image = image;
++    core_wait_count = count < MAX_SUBMITS ? count : MAX_SUBMITS;
++    if (core_wait_count) memcpy(core_waits, semaphores, core_wait_count * sizeof(*core_waits));
++}
++
++static uint32_t get_sync_index(void *handle) {
++    (void) handle;
++    return sync_index;
++}
++
++static uint32_t get_sync_index_mask(void *handle) {
++    (void) handle;
++    return (1u << SYNC_COUNT) - 1u;
++}
++
++static void set_command_buffers(void *handle, const uint32_t count, const VkCommandBuffer *commands) {
++    (void) handle;
++    core_command_count = count < MAX_SUBMITS ? count : MAX_SUBMITS;
++    if (core_command_count) memcpy(core_commands, commands, core_command_count * sizeof(*core_commands));
++}
++
++static void wait_sync_index(void *handle) {
++    (void) handle; // advance_sync() already waited for this index
++}
++
++static void lock_queue(void *handle) {
++    (void) handle;
++    pthread_mutex_lock(&queue_lock);
++    atomic_store(&core_submitted, 1);
++}
++
++static void unlock_queue(void *handle) {
++    (void) handle;
++    pthread_mutex_unlock(&queue_lock);
++}
++
++static void set_signal_semaphore(void *handle, const VkSemaphore semaphore) {
++    (void) handle;
++    core_signal = semaphore;
++}
++
++const struct retro_hw_render_interface *hw_vulkan_interface(void) {
++    return context.device ? (const struct retro_hw_render_interface *) &interface : NULL;
++}
++
++static int create_device(void) {
++    static const VkApplicationInfo own_application = {
++        .sType = VK_STRUCTURE_TYPE_APPLICATION_INFO,
++        .pApplicationName = "muxretro",
++        .apiVersion = VK_API_VERSION_1_1,
++    };
++    const VkApplicationInfo *application =
++        negotiation && negotiation->get_application_info ? negotiation->get_application_info() : NULL;
++    if (!application) application = &own_application;
++
++    const int v2 = negotiation && negotiation->interface_version >= 2;
++    if (v2 && negotiation->create_instance) {
++        instance = negotiation->create_instance(get_instance_proc, application, create_instance_wrapper, NULL);
++    } else {
++        VkApplicationInfo raised = *application;
++        if (raised.apiVersion < VK_API_VERSION_1_1) raised.apiVersion = VK_API_VERSION_1_1;
++        const VkInstanceCreateInfo info = {
++            .sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO, .pApplicationInfo = &raised
++        };
++        instance = create_instance_wrapper(NULL, &info);
++    }
++    if (!instance) return 0;
++
++#define LOAD(name)                                                                                                     \
++    MUOS_FUNCTION_ASSIGN(name, get_instance_proc(instance, #name));                                                    \
++    if (!name) return 0;
++    INSTANCE_FUNCTIONS(LOAD)
++#undef LOAD
++
++    uint32_t count = 1;
++    VkPhysicalDevice gpu = VK_NULL_HANDLE;
++    vkEnumeratePhysicalDevices(instance, &count, &gpu);
++    if (!count || !gpu) {
++        LOG_ERROR(mux_module, "hw_vulkan: no Vulkan device");
++        return 0;
++    }
++
++    memset(&context, 0, sizeof(context));
++    int created = 0;
++    if (v2 && negotiation->create_device2) {
++        created = negotiation->create_device2(
++            &context, instance, gpu, VK_NULL_HANDLE, get_instance_proc, create_device_wrapper, NULL
++        );
++    } else if (negotiation && negotiation->create_device) {
++        static const VkPhysicalDeviceFeatures no_features;
++        const char *names[DEVICE_EXTENSION_COUNT];
++        memcpy(names, device_extensions, sizeof(names));
++        created = negotiation->create_device(
++            &context, instance, gpu, VK_NULL_HANDLE, get_instance_proc, names, DEVICE_EXTENSION_COUNT, NULL, 0,
++            &no_features
++        );
++    }
++    if (!created && !create_default_device(gpu)) return 0;
++
++#define LOAD(name)                                                                                                     \
++    MUOS_FUNCTION_ASSIGN(name, vkGetDeviceProcAddr(context.device, #name));                                            \
++    if (!name) {                                                                                                       \
++        LOG_ERROR(mux_module, "hw_vulkan: the driver lacks %s", #name);                                                \
++        return 0;                                                                                                      \
++    }
++    DEVICE_FUNCTIONS(LOAD)
++#undef LOAD
++
++    if (!context.queue) vkGetDeviceQueue(context.device, context.queue_family_index, 0, &context.queue);
++
++    const VkCommandPoolCreateInfo pool = {
++        .sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO,
++        .flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT,
++        .queueFamilyIndex = context.queue_family_index,
++    };
++    if (vkCreateCommandPool(context.device, &pool, NULL, &command_pool) != VK_SUCCESS) return 0;
++
++    for (int i = 0; i < SYNC_COUNT; i++) {
++        const VkCommandBufferAllocateInfo buffer = {
++            .sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO,
++            .commandPool = command_pool,
++            .level = VK_COMMAND_BUFFER_LEVEL_PRIMARY,
++            .commandBufferCount = 1,
++        };
++        const VkFenceCreateInfo fence = {.sType = VK_STRUCTURE_TYPE_FENCE_CREATE_INFO};
++        if (vkAllocateCommandBuffers(context.device, &buffer, &syncs[i].cmd) != VK_SUCCESS
++            || vkCreateFence(context.device, &fence, NULL, &syncs[i].fence) != VK_SUCCESS)
++            return 0;
++    }
++
++    interface = (struct retro_hw_render_interface_vulkan) {
++        .interface_type = RETRO_HW_RENDER_INTERFACE_VULKAN,
++        .interface_version = RETRO_HW_RENDER_INTERFACE_VULKAN_VERSION,
++        .handle = &interface,
++        .instance = instance,
++        .gpu = context.gpu,
++        .device = context.device,
++        .get_device_proc_addr = vkGetDeviceProcAddr,
++        .get_instance_proc_addr = get_instance_proc,
++        .queue = context.queue,
++        .queue_index = context.queue_family_index,
++        .set_image = set_image,
++        .get_sync_index = get_sync_index,
++        .get_sync_index_mask = get_sync_index_mask,
++        .set_command_buffers = set_command_buffers,
++        .wait_sync_index = wait_sync_index,
++        .lock_queue = lock_queue,
++        .unlock_queue = unlock_queue,
++        .set_signal_semaphore = set_signal_semaphore,
++    };
++
++    VkPhysicalDeviceProperties properties;
++    vkGetPhysicalDeviceProperties(context.gpu, &properties);
++    LOG_INFO(
++        mux_module, "hw_vulkan: %s, Vulkan %u.%u, device by %s", properties.deviceName,
++        VK_API_VERSION_MAJOR(properties.apiVersion), VK_API_VERSION_MINOR(properties.apiVersion),
++        created ? "the core" : "the frontend"
++    );
++    return 1;
++}
++
++static void destroy_slot(vk_slot_t *slot) {
++    if (slot->texture) gl->DeleteTextures(1, &slot->texture);
++    if (slot->egl) egl_destroy_image(eglGetCurrentDisplay(), slot->egl);
++    if (slot->image) vkDestroyImage(context.device, slot->image, NULL);
++    if (slot->memory) vkFreeMemory(context.device, slot->memory, NULL);
++    memset(slot, 0, sizeof(*slot));
++}
++
++static int create_slot(
++    vk_slot_t *slot, const int heap, const unsigned width, const unsigned height, const uint64_t modifier,
++    const GLint filter
++) {
++    const VkExternalMemoryImageCreateInfo external = {
++        .sType = VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO,
++        .handleTypes = VK_EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT,
++    };
++    const VkImageDrmFormatModifierListCreateInfoEXT modifiers = {
++        .sType = VK_STRUCTURE_TYPE_IMAGE_DRM_FORMAT_MODIFIER_LIST_CREATE_INFO_EXT,
++        .pNext = &external,
++        .drmFormatModifierCount = 1,
++        .pDrmFormatModifiers = &modifier,
++    };
++    const VkImageCreateInfo info = {
++        .sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO,
++        .pNext = &modifiers,
++        .imageType = VK_IMAGE_TYPE_2D,
++        .format = VK_FORMAT_R8G8B8A8_UNORM,
++        .extent = {width, height, 1},
++        .mipLevels = 1,
++        .arrayLayers = 1,
++        .samples = VK_SAMPLE_COUNT_1_BIT,
++        .tiling = VK_IMAGE_TILING_DRM_FORMAT_MODIFIER_EXT,
++        .usage = VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT,
++    };
++    if (vkCreateImage(context.device, &info, NULL, &slot->image) != VK_SUCCESS) return 0;
++
++    VkMemoryRequirements needs;
++    vkGetImageMemoryRequirements(context.device, slot->image, &needs);
++
++    struct heap_request request = {.len = (needs.size + 4095u) & ~4095ull, .fd_flags = O_RDWR | O_CLOEXEC};
++    if (ioctl(heap, HEAP_ALLOC, &request) != 0) {
++        LOG_ERROR(mux_module, "hw_vulkan: dma-heap refused %llu bytes: %s", (unsigned long long) request.len, strerror(errno));
++        return 0;
++    }
++    const int fd = (int) request.fd;
++
++    VkMemoryFdPropertiesKHR usable = {.sType = VK_STRUCTURE_TYPE_MEMORY_FD_PROPERTIES_KHR};
++    vkGetMemoryFdPropertiesKHR(context.device, VK_EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT, fd, &usable);
++    const uint32_t types = needs.memoryTypeBits & usable.memoryTypeBits;
++    const int vulkan_fd = types ? fcntl(fd, F_DUPFD_CLOEXEC, 0) : -1;
++    if (vulkan_fd < 0) {
++        close(fd);
++        return 0;
++    }
++
++    const VkImportMemoryFdInfoKHR import = {
++        .sType = VK_STRUCTURE_TYPE_IMPORT_MEMORY_FD_INFO_KHR,
++        .handleType = VK_EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT,
++        .fd = vulkan_fd, // owned by the driver once the import succeeds
++    };
++    const VkMemoryDedicatedAllocateInfo dedicated = {
++        .sType = VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO, .pNext = &import, .image = slot->image
++    };
++    const VkMemoryAllocateInfo allocation = {
++        .sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO,
++        .pNext = &dedicated,
++        .allocationSize = needs.size,
++        .memoryTypeIndex = (uint32_t) __builtin_ctz(types),
++    };
++    if (vkAllocateMemory(context.device, &allocation, NULL, &slot->memory) != VK_SUCCESS) {
++        close(vulkan_fd);
++        close(fd);
++        return 0;
++    }
++    if (vkBindImageMemory(context.device, slot->image, slot->memory, 0) != VK_SUCCESS) {
++        close(fd);
++        return 0;
++    }
++
++    const VkImageSubresource plane = {.aspectMask = VK_IMAGE_ASPECT_MEMORY_PLANE_0_BIT_EXT};
++    VkSubresourceLayout layout;
++    vkGetImageSubresourceLayout(context.device, slot->image, &plane, &layout);
++
++    const EGLint attributes[] = {
++        EGL_WIDTH, (EGLint) width,
++        EGL_HEIGHT, (EGLint) height,
++        EGL_LINUX_DRM_FOURCC_EXT, FOURCC_AB24,
++        EGL_DMA_BUF_PLANE0_FD_EXT, fd,
++        EGL_DMA_BUF_PLANE0_OFFSET_EXT, (EGLint) layout.offset,
++        EGL_DMA_BUF_PLANE0_PITCH_EXT, (EGLint) layout.rowPitch,
++        EGL_DMA_BUF_PLANE0_MODIFIER_LO_EXT, (EGLint) (modifier & 0xffffffffu),
++        EGL_DMA_BUF_PLANE0_MODIFIER_HI_EXT, (EGLint) (modifier >> 32),
++        EGL_NONE,
++    };
++    slot->egl = egl_create_image(eglGetCurrentDisplay(), EGL_NO_CONTEXT, EGL_LINUX_DMA_BUF_EXT, NULL, attributes);
++    close(fd);
++    if (!slot->egl) {
++        LOG_WARN(mux_module, "hw_vulkan: eglCreateImage failed (0x%x)", eglGetError());
++        return 0;
++    }
++
++    GLint previous = 0;
++    gl->GetIntegerv(GL_TEXTURE_BINDING_2D, &previous);
++    gl->GenTextures(1, &slot->texture);
++    gl->BindTexture(GL_TEXTURE_2D, slot->texture);
++    gl_image_target_texture(GL_TEXTURE_2D, slot->egl);
++    gl->TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, filter);
++    gl->TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, filter);
++    gl->TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
++    gl->TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
++    gl->BindTexture(GL_TEXTURE_2D, (GLuint) previous);
++    return slot->texture != 0;
++}
++
++static void destroy_slots(void) {
++    slots_ready = 0;
++    drawn_slot = -1;
++    for (int i = 0; i < SLOT_COUNT; i++)
++        destroy_slot(&slots[i]);
++}
++
++static int create_slots(const unsigned width, const unsigned height, const GLint filter) {
++    const int heap = open(HEAP_PATH, O_RDWR | O_CLOEXEC);
++    if (heap < 0) return 0;
++
++    static const uint64_t modifiers[] = {MODIFIER_AFBC, MODIFIER_PLAIN};
++    for (size_t m = getenv("MUXRETRO_VK_PLAIN") ? 1 : 0; m < 2 && !slots_ready; m++) {
++        int made = 0;
++        while (made < SLOT_COUNT && create_slot(&slots[made], heap, width, height, modifiers[m], filter))
++            made++;
++        if (made == SLOT_COUNT) {
++            slots_ready = 1;
++            LOG_INFO(
++                mux_module, "hw_vulkan: %d shared images of %ux%u (%s)", SLOT_COUNT, width, height,
++                modifiers[m] == MODIFIER_AFBC ? "compressed" : "plain"
++            );
++        } else {
++            destroy_slots();
++        }
++    }
++    close(heap);
++    if (!slots_ready) return 0;
++
++    slot_width = width;
++    slot_height = height;
++    return 1;
++}
++
++void hw_vulkan_wait_idle(void) {
++    if (!context.device || !vkDeviceWaitIdle) return;
++    pthread_mutex_lock(&queue_lock);
++    vkDeviceWaitIdle(context.device);
++    pthread_mutex_unlock(&queue_lock);
++}
++
++int hw_vulkan_start(const unsigned max_width, const unsigned max_height, const GLint filter) {
++    if (slots_ready && slot_width == max_width && slot_height == max_height) return 1;
++
++    if (!context.device && !create_device()) {
++        LOG_ERROR(mux_module, "hw_vulkan: could not create the Vulkan device");
++        return 0;
++    }
++
++    hw_vulkan_wait_idle();
++    destroy_slots();
++    return create_slots(max_width, max_height, filter);
++}
++
++// Fences signal in submission order: remember the newest finished submission.
++static void poll_done(void) {
++    for (int i = 0; i < SYNC_COUNT; i++)
++        if (syncs[i].pending && syncs[i].serial > done_serial
++            && vkGetFenceStatus(context.device, syncs[i].fence) == VK_SUCCESS)
++            done_serial = syncs[i].serial;
++}
++
++static void advance_sync(void) {
++    const unsigned next = (sync_index + 1) % SYNC_COUNT;
++    vk_sync_t *sync = &syncs[next];
++
++    if (sync->pending) {
++        const VkResult result = vkWaitForFences(context.device, 1, &sync->fence, VK_TRUE, 2000000000ull);
++        if (result != VK_SUCCESS && !device_lost) {
++            device_lost = 1;
++            LOG_ERROR(mux_module, "hw_vulkan: the GPU did not finish a frame (%d)", result);
++        }
++        pthread_mutex_lock(&slot_lock);
++        if (sync->serial > done_serial) done_serial = sync->serial;
++        sync->pending = 0;
++        vkResetFences(context.device, 1, &sync->fence);
++        pthread_mutex_unlock(&slot_lock);
++    }
++    sync_index = next;
++}
++
++static int pick_slot(void) {
++    int oldest = -1;
++    for (int i = 0; i < SLOT_COUNT; i++)
++        if (i != drawn_slot && (oldest < 0 || slots[i].serial < slots[oldest].serial)) oldest = i;
++    return oldest;
++}
++
++static void barrier(
++    const VkCommandBuffer cmd, const VkImage image, const VkImageSubresourceRange range, const VkAccessFlags src_access,
++    const VkAccessFlags dst_access, const VkImageLayout from, const VkImageLayout to, const VkPipelineStageFlags src_stage,
++    const VkPipelineStageFlags dst_stage, const uint32_t src_family, const uint32_t dst_family
++) {
++    const VkImageMemoryBarrier info = {
++        .sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER,
++        .srcAccessMask = src_access,
++        .dstAccessMask = dst_access,
++        .oldLayout = from,
++        .newLayout = to,
++        .srcQueueFamilyIndex = src_family,
++        .dstQueueFamilyIndex = dst_family,
++        .image = image,
++        .subresourceRange = range,
++    };
++    vkCmdPipelineBarrier(cmd, src_stage, dst_stage, 0, 0, NULL, 0, NULL, 1, &info);
++}
++
++static void record_copy(const VkCommandBuffer cmd, const vk_slot_t *slot, const unsigned width, const unsigned height) {
++    const VkImageViewCreateInfo *view = &core_image->create_info;
++    const VkImageSubresourceRange source_range = view->subresourceRange;
++    const VkImageSubresourceRange own_range = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
++    const VkImageLayout layout = core_image->image_layout;
++    const VkImageLayout read_layout =
++        layout == VK_IMAGE_LAYOUT_GENERAL ? VK_IMAGE_LAYOUT_GENERAL : VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
++    const uint32_t ignored = VK_QUEUE_FAMILY_IGNORED;
++
++    barrier(
++        cmd, view->image, source_range, VK_ACCESS_MEMORY_WRITE_BIT, VK_ACCESS_TRANSFER_READ_BIT, layout, read_layout,
++        VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, ignored, ignored
++    );
++    barrier(
++        cmd, slot->image, own_range, 0, VK_ACCESS_TRANSFER_WRITE_BIT, VK_IMAGE_LAYOUT_UNDEFINED,
++        VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, ignored,
++        ignored
++    );
++
++    const VkImageSubresourceLayers source_layers = {
++        VK_IMAGE_ASPECT_COLOR_BIT, source_range.baseMipLevel, source_range.baseArrayLayer, 1
++    };
++    const VkImageSubresourceLayers own_layers = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
++    if (view->format == VK_FORMAT_R8G8B8A8_UNORM || view->format == VK_FORMAT_R8G8B8A8_SRGB) {
++        const VkImageCopy region = {
++            .srcSubresource = source_layers, .dstSubresource = own_layers, .extent = {width, height, 1}
++        };
++        vkCmdCopyImage(cmd, view->image, read_layout, slot->image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
++    } else {
++        const VkOffset3D corner = {(int32_t) width, (int32_t) height, 1};
++        const VkImageBlit region = {
++            .srcSubresource = source_layers,
++            .srcOffsets = {{0, 0, 0}, corner},
++            .dstSubresource = own_layers,
++            .dstOffsets = {{0, 0, 0}, corner},
++        };
++        vkCmdBlitImage(
++            cmd, view->image, read_layout, slot->image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region,
++            VK_FILTER_NEAREST
++        );
++    }
++
++    barrier(
++        cmd, view->image, source_range, VK_ACCESS_TRANSFER_READ_BIT, VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT,
++        read_layout, layout, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, ignored, ignored
++    );
++    barrier(
++        cmd, slot->image, own_range, VK_ACCESS_TRANSFER_WRITE_BIT, 0, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
++        VK_IMAGE_LAYOUT_GENERAL, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,
++        context.queue_family_index, VK_QUEUE_FAMILY_EXTERNAL
++    );
++}
++
++void hw_vulkan_frame(const int has_image, unsigned width, unsigned height, const int skipped) {
++    if (!slots_ready || device_lost) return;
++
++    const int show = has_image && !skipped && core_image && width && height;
++    const int submitted = atomic_exchange(&core_submitted, 0);
++
++    // A repeated frame with nothing submitted leaves the index alone: nothing to wait for.
++    if (!show && !submitted && !core_command_count && !core_signal && !(has_image && core_wait_count)) return;
++
++    if (width > slot_width) width = slot_width;
++    if (height > slot_height) height = slot_height;
++
++    vk_sync_t *sync = &syncs[sync_index];
++    const uint64_t serial = next_serial++;
++    VkCommandBuffer commands[MAX_SUBMITS + 1];
++    uint32_t command_count = core_command_count;
++    if (command_count) memcpy(commands, core_commands, command_count * sizeof(*commands));
++
++    int slot_index = -1;
++    if (show) {
++        pthread_mutex_lock(&slot_lock);
++        slot_index = pick_slot();
++        slots[slot_index].written = 0;
++        slots[slot_index].serial = serial;
++        pthread_mutex_unlock(&slot_lock);
++
++        const VkCommandBufferBeginInfo begin = {
++            .sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO, .flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT
++        };
++        vkBeginCommandBuffer(sync->cmd, &begin);
++        record_copy(sync->cmd, &slots[slot_index], width, height);
++        vkEndCommandBuffer(sync->cmd);
++        commands[command_count++] = sync->cmd;
++    }
++
++    VkPipelineStageFlags stages[MAX_SUBMITS];
++    const uint32_t waits = has_image && !core_command_count ? core_wait_count : 0;
++    for (uint32_t i = 0; i < waits; i++)
++        stages[i] = VK_PIPELINE_STAGE_ALL_COMMANDS_BIT;
++
++    const VkSubmitInfo submit = {
++        .sType = VK_STRUCTURE_TYPE_SUBMIT_INFO,
++        .waitSemaphoreCount = waits,
++        .pWaitSemaphores = core_waits,
++        .pWaitDstStageMask = stages,
++        .commandBufferCount = command_count,
++        .pCommandBuffers = commands,
++        .signalSemaphoreCount = core_signal ? 1 : 0,
++        .pSignalSemaphores = &core_signal,
++    };
++    pthread_mutex_lock(&queue_lock);
++    const VkResult result = vkQueueSubmit(context.queue, 1, &submit, sync->fence);
++    pthread_mutex_unlock(&queue_lock);
++
++    core_command_count = 0;
++    core_signal = VK_NULL_HANDLE;
++    if (has_image) core_wait_count = 0;
++
++    if (result != VK_SUCCESS) {
++        device_lost = 1;
++        LOG_ERROR(mux_module, "hw_vulkan: vkQueueSubmit failed (%d)", result);
++        return;
++    }
++
++    pthread_mutex_lock(&slot_lock);
++    sync->serial = serial;
++    sync->pending = 1;
++    if (slot_index >= 0) {
++        slots[slot_index].width = width;
++        slots[slot_index].height = height;
++        slots[slot_index].written = 1;
++    }
++    pthread_mutex_unlock(&slot_lock);
++
++    advance_sync();
++}
++
++// Showing only finished frames keeps GL from queueing behind the core's GPU work, which would
++// hold the page flip (and with it this thread) for the length of the core's frame.
++GLuint hw_vulkan_acquire_texture(unsigned *width, unsigned *height) {
++    if (!slots_ready) return 0;
++
++    pthread_mutex_lock(&slot_lock);
++    poll_done();
++    int best = drawn_slot;
++    for (int i = 0; i < SLOT_COUNT; i++)
++        if (slots[i].written && slots[i].serial <= done_serial && (best < 0 || slots[i].serial > slots[best].serial))
++            best = i;
++    drawn_slot = best;
++    pthread_mutex_unlock(&slot_lock);
++
++    if (best < 0) return 0;
++    *width = slots[best].width;
++    *height = slots[best].height;
++    return slots[best].texture;
++}
++
++void hw_vulkan_set_filter(const GLint filter) {
++    if (!slots_ready) return;
++
++    GLint previous = 0;
++    gl->GetIntegerv(GL_TEXTURE_BINDING_2D, &previous);
++    for (int i = 0; i < SLOT_COUNT; i++) {
++        gl->BindTexture(GL_TEXTURE_2D, slots[i].texture);
++        gl->TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, filter);
++        gl->TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, filter);
++    }
++    gl->BindTexture(GL_TEXTURE_2D, (GLuint) previous);
++}
++
++int hw_vulkan_texture_count(void) {
++    return slots_ready ? SLOT_COUNT : 0;
++}
++
++// The negotiation interface lives in the core: call it before the core is closed.
++void hw_vulkan_release_core(void) {
++    if (negotiation && negotiation->destroy_device && context.device) negotiation->destroy_device();
++    negotiation = NULL;
++    core_image = NULL;
++}
++
++void hw_vulkan_shutdown(void) {
++    if (context.device && vkDestroyDevice) {
++        hw_vulkan_wait_idle();
++        destroy_slots();
++        for (int i = 0; i < SYNC_COUNT; i++)
++            if (syncs[i].fence) vkDestroyFence(context.device, syncs[i].fence, NULL);
++        if (command_pool) vkDestroyCommandPool(context.device, command_pool, NULL);
++        vkDestroyDevice(context.device, NULL);
++    }
++    if (instance && vkDestroyInstance) vkDestroyInstance(instance, NULL);
++
++    memset(syncs, 0, sizeof(syncs));
++    memset(&context, 0, sizeof(context));
++    command_pool = VK_NULL_HANDLE;
++    instance = VK_NULL_HANDLE;
++    slot_width = slot_height = 0;
++    sync_index = 0;
++    done_serial = 0;
++    device_lost = 0;
++    core_wait_count = core_command_count = 0;
++    core_signal = VK_NULL_HANDLE;
++}
+diff --git a/retro/video/hw_vulkan.h b/retro/video/hw_vulkan.h
+new file mode 100644
+index 0000000..d55c8d2
+--- /dev/null
++++ b/retro/video/hw_vulkan.h
+@@ -0,0 +1,32 @@
++#pragma once
++
++#include <GLES2/gl2.h>
++#include "../core/libretro.h"
++
++// muOS R35S port: Vulkan cores in a GL frontend. The core gets a Vulkan device of its own (no
++// swapchain); each frame is copied on the GPU into a dma-buf image that GL samples as a texture,
++// so the menu, colour passes, overlays and screenshots work as with any other core.
++
++int hw_vulkan_available(void);
++
++void hw_vulkan_set_negotiation(const struct retro_hw_render_context_negotiation_interface *iface);
++
++int hw_vulkan_start(unsigned max_width, unsigned max_height, GLint filter);
++
++const struct retro_hw_render_interface *hw_vulkan_interface(void);
++
++// One call per retro_video_refresh_t, on the thread that runs the core.
++void hw_vulkan_frame(int has_image, unsigned width, unsigned height, int skipped);
++
++// GL side (main thread): the newest finished frame, and its size in the texture.
++GLuint hw_vulkan_acquire_texture(unsigned *width, unsigned *height);
++
++void hw_vulkan_set_filter(GLint filter);
++
++int hw_vulkan_texture_count(void);
++
++void hw_vulkan_wait_idle(void);
++
++void hw_vulkan_release_core(void);
++
++void hw_vulkan_shutdown(void);
+diff --git a/retro/video/video.c b/retro/video/video.c
+index 19a1fb4..35d89ed 100755
+--- a/retro/video/video.c
++++ b/retro/video/video.c
+@@ -13,6 +13,7 @@
+ #include "geometry.h"
+ #include "filters/filters.h"
+ #include "hw_render.h"
++#include "hw_vulkan.h"
+ #include "interframe_blend.h"
+ #include "../core/muxretro.h"
+ #include "../core/perf.h"
+@@ -1492,6 +1493,9 @@ void video_bridge_commit_staged(void) {
+ }
+ 
+ void mux_retro_video_refresh_cb(const void *data, const unsigned width, const unsigned height, const size_t pitch) {
++    if (hw_render_bridge_is_vulkan())
++        hw_vulkan_frame(data == RETRO_HW_FRAME_BUFFER_VALID, width, height, frame_skip);
++
+     if (!stage_active) {
+         video_refresh_apply(data, width, height, pitch);
+         return;
