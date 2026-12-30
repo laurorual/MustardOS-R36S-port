@@ -70,8 +70,8 @@ phone leaves empty `Android/` and `LOST.DIR/` folders on p1 (harmless).
   `muos-update` from v1.3.4.3; p3 was then
   formatted by the installer, twice, and put back from a
   backup, the games from the host and the PortMaster ports by harbourmaster): main = 5.10
-  `Image-8447404329a2`, DTB `panel0-5346aacd6365`; previous = 4.4
-  `Image-3ec6a3fe9b72`. `MUOS/trial/p2-previous.img` is m25i: `muos-root-trial`
+  `Image-b420e73cc9da`, DTB `panel0-5346aacd6365`; previous = 5.10
+  `Image-8447404329a2`. `MUOS/trial/p2-previous.img` is m25i: `muos-root-trial`
   puts it back without a reflash.
 - **original32 holds the public image** (v2.0.0 of round 42 since 2026-12-30, exFAT;
   field updates only): never overwrite it. test128 is the only test card.
