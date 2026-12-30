@@ -37,8 +37,9 @@ New from MustardOS:
   MustardOS's list carries their versions.
 - A clearer screen when a game or emulator closes by itself.
 - **Gamate games** (Bit Corporation, `ROMS/GAMATE`), without a BIOS file.
-- **Flycast VL**, a second Dreamcast core for Pickles, about twice as fast here
-  as the first one. The standalone Flycast is faster still and stays the default.
+- **Flycast VL** is the Dreamcast core for Pickles, about twice as fast here as the
+  libretro Flycast, which it replaces: games set to that one move to it by themselves.
+  The standalone Flycast is faster still and stays the default.
 - Texts of the new screens in Brazilian Portuguese, the Web Dashboard included.
 
 Better on this console:
@@ -59,7 +60,9 @@ Better on this console:
   its menu, Rayman's Start button, no more freezes in Shining Force III and
   Fighting Vipers, and steady sound in NiGHTS.
 - **RPG Maker 2000 and 2003 games** (EasyRPG, issue #16): put the game in a
-  `.zip` in `ROMS/EASYRPG`.
+  `.zip` in `ROMS/EASYRPG`. They have save states, so they go on where you left
+  off; a battle or a shop starts again from its beginning.
+- **Doom goes on where you left off**: it always started at its title.
 - **Doom and Wolfenstein 3D open on exFAT and FAT32 cards** (issue #16). With
   several Doom games in one folder, each one opens by itself; they were mixed
   together.
@@ -69,6 +72,9 @@ Better on this console:
   can be off: always on the battery screen of a console that is off, and with
   the console on if you want it (Configuration → Power → Centre LED on the
   Charger).
+- **The battery % no longer drops by itself while the console is off** (issue
+  #19): the battery counter can fall while nothing uses the battery; the voltage
+  now has a say.
 - **The menu rests completely** when nothing moves: 0 % of the processor
   instead of 8 %.
 - Installed Extras (mReader, OpenBOR and others) open right after the
