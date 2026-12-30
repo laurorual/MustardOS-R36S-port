@@ -1,0 +1,101 @@
+Port: files the menu writes go to p3 or /run, the root is read-only (time
+zone, theme catalogue, Explore's history); the first boot keeps a clock that
+is already right.
+
+diff --git a/common/base/options.h b/common/base/options.h
+index 2e5a77a..2cd87ec 100755
+--- a/common/base/options.h
++++ b/common/base/options.h
+@@ -165,7 +165,8 @@
+ #define SOUNDFONT_PREVIEW     OPT_SHARE_PATH "media/soundfont.mid"
+ #define SOUNDFONT_PREVIEW_ALT OPT_SHARE_PATH "media/soundfont_alt.mid"
+ 
+-#define FWD_HIST_FILE OPT_SHARE_PATH "info/fwd_hist.txt"
++/* R35S port: /opt is the read-only root; Explore's history on p3 */
++#define FWD_HIST_FILE "/mnt/mmc/MUOS/info/fwd_hist.txt"
+ 
+ #define INFO_CFG_PATH OPT_SHARE_PATH "info/config"
+ #define INFO_CON_PATH OPT_SHARE_PATH "info/content"
+diff --git a/module/muxrtc.c b/module/muxrtc.c
+index 9c6d26b..dd27d02 100755
+--- a/module/muxrtc.c
++++ b/module/muxrtc.c
+@@ -1,4 +1,12 @@
+ #include "muxshare.h"
++
++/* R35S port: the root is read-only and the user partition may be exFAT or
++   FAT32 (no symlinks). /etc/localtime is a fixed link to PORT_RUN_TIME, a
++   link in /run; the chosen zone is kept as text in PORT_LOCAL_TIME (an older
++   card has a link there), and muos-clock zone recreates the /run link from
++   it at boot (UTC on a new card). */
++#define PORT_LOCAL_TIME CONF_CONFIG_PATH "localtime"
++#define PORT_RUN_TIME "/run/muos/localtime"
+ #include <common/ui/orientation.h>
+ #include "ui/ui_muxrtc.h"
+ 
+@@ -91,7 +99,7 @@ static const char *current_timezone(void) {
+     static char zone[MAX_BUFFER_SIZE];
+ 
+     char target[MAX_BUFFER_SIZE];
+-    const ssize_t len = readlink(LOCAL_TIME, target, sizeof(target) - 1);
++    const ssize_t len = readlink(PORT_RUN_TIME, target, sizeof(target) - 1);
+ 
+     if (len <= 0) return lang.generic.unknown;
+     target[len] = '\0';
+diff --git a/module/muxthemedown.c b/module/muxthemedown.c
+index 75324f1..752d79e 100755
+--- a/module/muxthemedown.c
++++ b/module/muxthemedown.c
+@@ -10,7 +10,8 @@ static int theme_extracting = 0;
+ static char theme_data_local_path[MAX_BUFFER_SIZE];
+ static theme_item *theme_items = NULL;
+ static size_t theme_item_count = 0;
+-static char *preview_zip_path = "/opt/theme_catalogue.muxzip";
++/* R35S port: /opt is the read-only root here; next to theme_data.json */
++static char *preview_zip_path = "/mnt/mmc/MUOS/info/theme_catalogue.muxzip";
+ 
+ static int exit_status = 0;
+ 
+diff --git a/module/muxtimezone.c b/module/muxtimezone.c
+index d0929a2..53ae292 100755
+--- a/module/muxtimezone.c
++++ b/module/muxtimezone.c
+@@ -1,4 +1,13 @@
+ #include "muxshare.h"
++
++/* R35S port: the root is read-only and the user partition may be exFAT or
++   FAT32 (no symlinks). /etc/localtime is a fixed link to PORT_RUN_TIME, a
++   link in /run; the chosen zone is kept as text in PORT_LOCAL_TIME (an older
++   card has a link there), and muos-clock zone recreates the /run link from
++   it at boot (UTC on a new card). */
++#define PORT_LOCAL_TIME CONF_CONFIG_PATH "localtime"
++#define PORT_RUN_TIME "/run/muos/localtime"
++#define PORT_CLOCK_FLOOR ((time_t) 1796083200)
+ #include <common/ui/orientation.h>
+ 
+ #define ZONE_REGION_OTHER "Other"
+@@ -279,13 +288,21 @@ static void handle_a(void) {
+     char zone_group[MAX_BUFFER_SIZE];
+     snprintf(zone_group, sizeof(zone_group), "/usr/share/zoneinfo/%s", full_zone);
+ 
+-    unlink(LOCAL_TIME);
+-    if (symlink(zone_group, LOCAL_TIME) != 0) {
++    unlink(PORT_LOCAL_TIME);
++    write_text_to_file(PORT_LOCAL_TIME, "w", CHAR, zone_group);
++    unlink(PORT_RUN_TIME);
++    if (symlink(zone_group, PORT_RUN_TIME) != 0) {
+         LOG_ERROR(mux_module, "Failed to timezone symlink");
+     }
+ 
+     // Because weirdos live in different timezones...
+-    if (config.boot.factory_reset) {
++    /* R35S port (M21): the RK817 RTC keeps time while the device is off (the
++       stock firmware, an earlier card or NTP set it), and upstream's reset
++       made a first boot run at 2026-01-01 until NTP stepped it. Keep a clock
++       that is already past PORT_CLOCK_FLOOR (2026-12-01 UTC, before this
++       port's first public release with this fix); reset only one that is
++       older (unset, or an RTC that lost power). muxrtc comes next to change it. */
++    if (config.boot.factory_reset && time(NULL) < PORT_CLOCK_FLOOR) {
+         const char *args_date[] = {"date", "010100002026", NULL};
+         run_exec(args_date, A_SIZE(args_date), 0, 1, NULL, NULL);
+ 

@@ -1,0 +1,220 @@
+Port, the menu: its own governor on 5.10, the volume bar up to 200 % with
+audio overdrive, screenshots on the panel (with a flash), the model's name in
+Device Details, tasks started by the system, translated task names.
+
+diff --git a/common/platform/cpu_profile.c b/common/platform/cpu_profile.c
+index 5c8c54c..f42f1d3 100755
+--- a/common/platform/cpu_profile.c
++++ b/common/platform/cpu_profile.c
+@@ -332,7 +332,11 @@ static int governor_available(const struct cpu_policy *policy, const char *gover
+ 
+ static void adaptive_governor(const struct cpu_policy *policy, char *out, const size_t size) {
+     char preferred[CPU_GOVERNOR_MAX];
+-    read_text(CONF_DEVICE_PATH "cpu/default", preferred, sizeof(preferred));
++    /* R35S port (M19, decision 83): the menu's own governor: interactive on
++     * the 5.10 kernel, where schedutil's ramps cost ~38 mA in the idle menu
++     * (muos-frontend writes the file, and removes it for a game). */
++    if (!read_text("/run/muos/menu-governor", preferred, sizeof(preferred)) || !preferred[0])
++        read_text(CONF_DEVICE_PATH "cpu/default", preferred, sizeof(preferred));
+ 
+     if (governor_available(policy, preferred) && strcmp(preferred, "performance") != 0
+         && strcmp(preferred, "powersave") != 0 && strcmp(preferred, "userspace") != 0) {
+diff --git a/common/platform/display.c b/common/platform/display.c
+index 7455807..de5937c 100755
+--- a/common/platform/display.c
++++ b/common/platform/display.c
+@@ -1562,10 +1562,38 @@ int display_capture_clean_frame(const char *path) {
+     return ret;
+ }
+ 
++/* R35S port: no rumble motor, so a saved screenshot gets a short white
++   flash on the top layer instead (drawn after the capture). */
++static void screenshot_flash_alpha(void *item, const int32_t alpha) {
++    mux_look_back_alpha((mux_item_t *) item, (mux_alpha_t) alpha, MUX_BODY);
++}
++
++static void screenshot_flash_done(mux_motion_t *motion) {
++    mux_remove_later((mux_item_t *) motion->target);
++}
++
++static void screenshot_flash(void) {
++    mux_item_t *flash = mux_box_new(mux_get_top_overlay());
++    mux_set_position(flash, 0, 0);
++    mux_set_size(flash, mux_screen_width(), mux_screen_height());
++    mux_look_back_colour(flash, mux_hex(0xFFFFFF), MUX_BODY);
++    mux_look_back_alpha(flash, MUX_ALPHA(80), MUX_BODY);
++    mux_motion_start(&(mux_motion_t) {
++        .target = flash,
++        .apply = screenshot_flash_alpha,
++        .done = screenshot_flash_done,
++        .from = MUX_ALPHA(80),
++        .to = MUX_ALPHA_NONE,
++        .time = 300
++    });
++}
++
+ void display_process_screenshot_request(void) {
+     static uint32_t last_poll = 0;
+ 
+-    if (!hdmi_mode) return;
++    /* R35S port: the panel is a KMS plane that /dev/fb0 does not show, so
++       script/mux/screenshot.sh asks the frontend on every output, not only
++       in HDMI mode. */
+ 
+     const uint32_t now = SDL_GetTicks();
+     if (now - last_poll < 32) return;
+@@ -1585,7 +1613,11 @@ void display_process_screenshot_request(void) {
+             unlink(temp_path);
+ 
+             if (display_capture_clean_frame(temp_path) == 0) {
+-                if (file_rename(temp_path, path) != 0) unlink(temp_path);
++                if (file_rename(temp_path, path) != 0) {
++                    unlink(temp_path);
++                } else {
++                    screenshot_flash();
++                }
+             } else {
+                 unlink(temp_path);
+             }
+diff --git a/common/ui/common.c b/common/ui/common.c
+index ad0ca8d..c838a8f 100755
+--- a/common/ui/common.c
++++ b/common/ui/common.c
+@@ -1597,7 +1597,11 @@ int ui_common_progress_tick(void) {
+         volume_changes_seen = volume_config_changes;
+ 
+         const int saved_volume = read_line_int_from(CONF_CONFIG_PATH "settings/general/volume", 1);
+-        if (saved_volume >= 0 && saved_volume <= device.audio.max) {
++        /* R35S port: device.c clamps device.audio.max to 100, but Audio
++         * overdrive saves volumes up to 200 and volume_to_percent scales by
++         * 200: accept them, or the bar stops at 50 %. */
++        const int volume_max = config.settings.advanced.overdrive ? 200 : device.audio.max;
++        if (saved_volume >= 0 && saved_volume <= volume_max) {
+             const int value_changed = saved_volume != current_volume;
+             current_volume = saved_volume;
+             if (value_changed) {
+diff --git a/module/muxdetail.c b/module/muxdetail.c
+index b6d1751..5fa7031 100755
+--- a/module/muxdetail.c
++++ b/module/muxdetail.c
+@@ -484,6 +484,18 @@ static const char *get_device_info(void) {
+     static char device_info[UI_BUFFER];
+     snprintf(device_info, sizeof(device_info), "%s", board_name());
+ 
++    /* R35S port: one board entry serves every model; name the model the
++     * card runs (the device tree's model string) instead. */
++    FILE *dt = fopen("/proc/device-tree/model", "r");
++    if (dt) {
++        char model[UI_BUFFER] = {0};
++        const size_t n = fread(model, 1, sizeof(model) - 1, dt);
++        fclose(dt);
++        size_t len = strnlen(model, n);
++        while (len > 0 && (model[len - 1] == ' ' || model[len - 1] == '\n')) model[--len] = '\0';
++        if (len > 0) snprintf(device_info, sizeof(device_info), "%s", model);
++    }
++
+     return device_info;
+ }
+ 
+diff --git a/module/muxtask.c b/module/muxtask.c
+index 2ae6f09..774eac9 100755
+--- a/module/muxtask.c
++++ b/module/muxtask.c
+@@ -58,7 +58,8 @@ static void create_task_items(void) {
+ 
+             if (!task_dir_has_content(sub_dir, 0)) continue;
+ 
+-            add_item(&items, &item_count, tf->d_name, tf->d_name, "", content_type_folder);
++            /* R35S port: folder and task names through the language file */
++            add_item(&items, &item_count, tf->d_name, TRS(tf->d_name), "", content_type_folder);
+         } else if (tf->d_type == DT_REG) {
+             char filename[FILENAME_MAX];
+             snprintf(filename, sizeof(filename), "%s/%s", sys_dir, tf->d_name);
+@@ -66,7 +67,25 @@ static void create_task_items(void) {
+             char *last_dot = strrchr(tf->d_name, '.');
+             if (last_dot && strcasecmp(last_dot, ".sh") == 0) {
+                 *last_dot = '\0';
+-                add_item(&items, &item_count, tf->d_name, tf->d_name, filename, content_type_item);
++                /* R35S port: "# SORT_AFTER: TASK" lists a task right below
++                 * TASK in every language (sorted on "TASK name", shown as
++                 * its own name) */
++                char *after = get_script_value(filename, "SORT_AFTER", "");
++                if (after && after[0]) {
++                    char shown[MAX_BUFFER_SIZE], key[2 * MAX_BUFFER_SIZE + 2];
++                    snprintf(shown, sizeof(shown), "%s", TRS(tf->d_name));
++                    snprintf(key, sizeof(key), "%s %s", TRS(after), shown);
++                    content_item *it = add_item(&items, &item_count, tf->d_name, key, filename, content_type_item);
++                    char *name = it ? strdup(shown) : NULL;
++                    if (name) {
++                        free(it->display_name);
++                        it->display_name = name;
++                        adjust_content_label(it->display_name);
++                    }
++                } else {
++                    add_item(&items, &item_count, tf->d_name, TRS(tf->d_name), filename, content_type_item);
++                }
++                free(after);
+             }
+         }
+     }
+@@ -177,8 +196,22 @@ static void handle_a(void) {
+     mux_input_stop();
+ }
+ 
++/* R35S port (v1.2.1): an install an application asked for (task_autorun
++ * line 3 "app": Scrappy, PortMaster, RetroArch) goes back to Applications
++ * when its finished progress screen is closed, not to this task list;
++ * "explore" (a 3DS game being prepared) goes back to its folder. */
++static char autorun_back[16] = "";
++
+ static void handle_b(void) {
+-    if (task_progress_handle_b()) return;
++    if (task_progress_handle_b()) {
++        if (autorun_back[0] && !task_progress_active()) {
++            if (strcmp(autorun_back, "app") == 0) remove(EXPLORE_DIR);
++            load_mux(autorun_back);
++            autorun_back[0] = '\0';
++            mux_input_stop();
++        }
++        return;
++    }
+     if (hold_call) return;
+ 
+     if (msgbox_active) {
+@@ -314,6 +347,36 @@ int muxtask_main(char *ex_dir) {
+     }
+     init_timer(ui_refresh_task, NULL);
+ 
++    /* R35S port: a task the system starts by itself (the last step of a
++     * firmware update), on the progress screen at once. The request is
++     * line 1 = script, line 2 = title; read once and removed. */
++    if (file_exist("/run/muos/task_autorun")) {
++        char *a_script = read_line_char_from("/run/muos/task_autorun", 1);
++        char *a_title = read_line_char_from("/run/muos/task_autorun", 2);
++        char *a_back = read_line_char_from("/run/muos/task_autorun", 3);
++        if (a_back && (strcmp(a_back, "app") == 0 || strcmp(a_back, "explore") == 0))
++            snprintf(autorun_back, sizeof(autorun_back), "%s", a_back);
++        free(a_back);
++        remove("/run/muos/task_autorun");
++
++        if (a_script && a_script[0] && file_exist(a_script)) {
++            const char *argv[] = {a_script, NULL};
++            const task_exec_spec spec = {
++                .argv = argv,
++                .argc = 1,
++                .mode = task_mode_progress,
++                .can_cancel = 0,
++                .turbo = 1,
++                .title = a_title && a_title[0] ? TRS(a_title) : a_script,
++            };
++
++            if (task_exec_start(&spec) == 0) task_progress_show();
++        }
++
++        free(a_script);
++        free(a_title);
++    }
++
+     mux_input_options input_opts = {
+         .swap_axis = theme.misc.navigation_type == 1,
+         .press_handler =

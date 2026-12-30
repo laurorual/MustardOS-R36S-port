@@ -1,0 +1,853 @@
+Port, settings: rows of hardware the console lacks stay in the list as
+"Unavailable" (muxshare's hw_row_lock); the Fn button's stand-in, battery
+capacity, centre LED and undervolt rows; clock caps lowest first; colour
+temperature in ten steps each way.
+
+diff --git a/module/muxdanger.c b/module/muxdanger.c
+index 83f90bb..9a95c53 100755
+--- a/module/muxdanger.c
++++ b/module/muxdanger.c
+@@ -12,6 +12,42 @@ enum { ui_count_dynamic = E_SIZE(DANGER_ELEMENTS) };
+ DANGER_ELEMENTS
+ #undef DANGER
+ 
++/* R35S port (M9, decision 28): the undervolt opt-in. muos-undervolt
++   arms the chosen DTB as a one-shot trial boot (a start that freezes
++   before the menu falls back to the old one) and says whether this boot
++   can switch at all. The label and help are not in upstream's lang
++   struct (shared with muxretro): translated from the muxdanger section of
++   the language file at run time. */
++#define UNDERVOLT_TOOL "/usr/libexec/muos-undervolt"
++#define UNDERVOLT_AVAILABLE "/run/muos-undervolt.available"
++#define UNDERVOLT_ARMED "/run/muos-undervolt.armed"
++#define UNDERVOLT_LABEL "Undervolt"
++#define UNDERVOLT_HELP                                                                                                 \
++    "Runs the processor and graphics chip at slightly lower voltages, so the device stays cooler and holds its "     \
++    "speed longer in demanding games.\n\nNot every unit is stable like this. Changing it restarts the device; a "   \
++    "start that does not reach the menu falls back to the previous setting on the next start. Switch it off if "    \
++    "games freeze or show graphical errors."
++#define UV_CPU_LABEL "Processor Undervolt"
++#define UV_GPU_LABEL "Graphics Undervolt"
++#define UV_CPU_HELP                                                                                                    \
++    "How far below stock the processor voltage goes when Undervolt is enabled.\n\n-50 mV is the tested safe "      \
++    "default. Larger steps run cooler but may freeze some units; a start that does not reach the menu falls back."
++#define UV_GPU_HELP                                                                                                    \
++    "How far below stock the graphics chip voltage goes when Undervolt is enabled.\n\n-25 mV is the tested safe "  \
++    "default. Larger steps may cause graphical errors or freezes in demanding games."
++static int undervolt_reboot = 0;
++static const int uv_cpu_mv[] = {25, 50, 75, 100};
++static const int uv_gpu_mv[] = {0, 25, 50, 75};
++static char *uv_cpu_options[] = {"-25 mV", "-50 mV", "-75 mV", "-100 mV"};
++static char *uv_gpu_options[] = {"0 mV", "-25 mV", "-50 mV", "-75 mV"};
++
++static int uv_index(const int *values, const int count, const int value, const int fallback) {
++    for (int i = 0; i < count; i++) {
++        if (values[i] == value) return i;
++    }
++    return fallback;
++}
++
+ #define FREQUENCY_MAX 32
+ 
+ typedef struct {
+@@ -33,10 +69,13 @@ static int emmc_focused(void) {
+     return emmc_supported() && mux_get_focused(ui_group_value) == ui_dro_emmc_danger;
+ }
+ 
+-static int compare_descending(const void *a, const void *b) {
++/* R35S port: Default, then lowest first, so Right raises the cap and Left
++   lowers it (upstream sorts highest first, which reads backwards on a
++   d-pad). */
++static int compare_ascending(const void *a, const void *b) {
+     const long left = *(const long *) a;
+     const long right = *(const long *) b;
+-    return (left < right) - (left > right);
++    return (left > right) - (left < right);
+ }
+ 
+ static void
+@@ -62,10 +101,10 @@ build_frequency_list(frequency_list *list, const char *filename, const long divi
+     }
+     free(content);
+ 
+-    qsort(found, (size_t) total, sizeof(long), compare_descending);
++    qsort(found, (size_t) total, sizeof(long), compare_ascending);
+ 
+     long default_value = strtol(default_frequency ? default_frequency : "", NULL, 10);
+-    if (default_value <= 0 && total > 0) default_value = found[0];
++    if (default_value <= 0 && total > 0) default_value = found[total - 1];
+ 
+     snprintf(list->values[0], sizeof(list->values[0]), "0");
+     snprintf(list->labels[0], sizeof(list->labels[0]), "%s (%ld MHz)", lang.muxdanger.highest, default_value / divisor);
+@@ -134,8 +173,12 @@ static int cpu_cores_can_change(void) {
+ static void show_help(void) {
+     const struct help_msg help_messages[] = {
+ #define DANGER(NAME, UDATA) {UDATA, lang.muxdanger.help.NAME},
+-        DANGER_ELEMENTS
++        DANGER_ELEMENTS_BASE
+ #undef DANGER
++        {"undervolt", translate_specific(UNDERVOLT_HELP)},
++        {"uvcpu", translate_specific(UV_CPU_HELP)},
++        {"uvgpu", translate_specific(UV_GPU_HELP)},
++        {"gpuoverclock", lang.muxdanger.help.gpu_overclock},
+     };
+ 
+     gen_help(current_item_index, help_messages, A_SIZE(help_messages), ui_group, items);
+@@ -175,6 +218,13 @@ static void restore_danger_options(void) {
+ 
+     mux_option_set(ui_dro_overclock_danger, frequency_index(&cpu_frequencies, config.danger.cpu_max));
+     mux_option_set(ui_dro_gpu_overclock_danger, frequency_index(&gpu_frequencies, config.danger.gpu_max));
++    mux_option_set(ui_dro_undervolt_danger, cfg_file_read_int(CONF_CONFIG_PATH "danger/undervolt", 0) == 1);
++    mux_option_set(
++        ui_dro_uv_cpu_danger, uv_index(uv_cpu_mv, 4, cfg_file_read_int(CONF_CONFIG_PATH "danger/uv_cpu", 50), 1)
++    );
++    mux_option_set(
++        ui_dro_uv_gpu_danger, uv_index(uv_gpu_mv, 4, cfg_file_read_int(CONF_CONFIG_PATH "danger/uv_gpu", 25), 1)
++    );
+ }
+ 
+ static int any_danger_modified(void) {
+@@ -234,6 +284,24 @@ static void save_danger_options(void) {
+     }
+     if (gpu_saved < 0) save_failed++;
+ 
++    const int undervolt = (int) mux_option_get(ui_dro_undervolt_danger);
++    const int uv_cpu = (int) mux_option_get(ui_dro_uv_cpu_danger);
++    const int uv_gpu = (int) mux_option_get(ui_dro_uv_gpu_danger);
++    if (undervolt != undervolt_original || uv_cpu != uv_cpu_original || uv_gpu != uv_gpu_original) {
++        is_modified++;
++        if (!write_text_to_file_atomic(CONF_CONFIG_PATH "danger/uv_cpu", INT, uv_cpu_mv[uv_cpu & 3]) ||
++            !write_text_to_file_atomic(CONF_CONFIG_PATH "danger/uv_gpu", INT, uv_gpu_mv[uv_gpu & 3]) ||
++            !write_text_to_file_atomic(CONF_CONFIG_PATH "danger/undervolt", INT, undervolt)) {
++            save_failed++;
++        } else {
++            remove(UNDERVOLT_ARMED);
++            const char *args[] = {UNDERVOLT_TOOL, "arm", NULL};
++            run_exec(args, A_SIZE(args), 0, 0, NULL, NULL);
++            undervolt_reboot = file_exist(UNDERVOLT_ARMED);
++            if (!undervolt_reboot) save_failed++;
++        }
++    }
++
+     if (is_modified > 0) {
+         if (apply_now) {
+             run_tweak_script(lang.generic.saving);
+@@ -288,10 +356,21 @@ static void init_navigation_group(void) {
+     );
+     INIT_OPTION_ITEM(-1, danger, emmc, lang.muxdanger.emmc, "emmc", disabled_enabled, 2);
+ 
++    INIT_OPTION_ITEM(
++        -1, danger, undervolt, translate_specific(UNDERVOLT_LABEL), "overclock", disabled_enabled, 2
++    );
++    INIT_OPTION_ITEM(-1, danger, uv_cpu, translate_specific(UV_CPU_LABEL), "overclock", uv_cpu_options, 4);
++    INIT_OPTION_ITEM(-1, danger, uv_gpu, translate_specific(UV_GPU_LABEL), "gpuoverclock", uv_gpu_options, 4);
++
+     if (cpu_frequencies.count < 3) HIDE_OPTION_ITEM(danger, overclock);
+     if (!cpu_cores_can_change()) HIDE_OPTION_ITEM(danger, online_cores);
+     if (gpu_frequencies.count < 3) HIDE_OPTION_ITEM(danger, gpu_overclock);
+     if (!emmc_supported()) HIDE_OPTION_ITEM(danger, emmc);
++    if (!file_exist(UNDERVOLT_AVAILABLE)) {
++        HIDE_OPTION_ITEM(danger, undervolt);
++        HIDE_OPTION_ITEM(danger, uv_cpu);
++        HIDE_OPTION_ITEM(danger, uv_gpu);
++    }
+ 
+     char *four_values = generate_number_string(0, 100, 4, NULL, NULL, NULL, 0);
+     apply_theme_list_drop_down(&theme, ui_lbl_vm_swap_danger, ui_dro_vm_swap_danger, four_values);
+@@ -366,7 +445,12 @@ static void handle_a(void) {
+ static void leave(const int save) {
+     if (save) save_danger_options();
+ 
+-    write_text_to_file(MUOS_PDI_LOAD, "w", CHAR, "general");
++    if (undervolt_reboot) {
++        toast_message(lang.generic.rebooting, tst_wait_f);
++        load_mux("reboot");
++    } else {
++        write_text_to_file(MUOS_PDI_LOAD, "w", CHAR, "general");
++    }
+     mux_input_stop();
+ }
+ 
+diff --git a/module/muxdistemp.c b/module/muxdistemp.c
+index ea4a392..04a8a16 100755
+--- a/module/muxdistemp.c
++++ b/module/muxdistemp.c
+@@ -89,13 +89,19 @@ static void capture_applied_colour_temp(void) {
+     free(dev_path);
+ }
+ 
++/* R35S port: -10..10 (muos-colour scales a step to 25.5 LUT units) instead
++ * of upstream's -255..255; an older, larger value shows clamped. */
++static int temp_index(const int temp) {
++    return (temp < -10 ? -10 : temp > 10 ? 10 : temp) + 10;
++}
++
+ static void restore_distemp_options(void) {
+     mux_option_set(ui_dro_schedule_distemp, config.settings.colour.schedule_mode);
+-    mux_option_set(ui_dro_sunrise_temp_distemp, config.settings.colour.sunrise_temp + 255);
+-    mux_option_set(ui_dro_sunset_temp_distemp, config.settings.colour.sunset_temp + 255);
++    mux_option_set(ui_dro_sunrise_temp_distemp, temp_index(config.settings.colour.sunrise_temp));
++    mux_option_set(ui_dro_sunset_temp_distemp, temp_index(config.settings.colour.sunset_temp));
+     mux_option_set(ui_dro_sunrise_time_distemp, config.settings.colour.sunrise_time);
+     mux_option_set(ui_dro_sunset_time_distemp, config.settings.colour.sunset_time);
+-    mux_option_set(ui_dro_temp_distemp, config.settings.colour.sunrise_temp + 255);
++    mux_option_set(ui_dro_temp_distemp, temp_index(config.settings.colour.sunrise_temp));
+ }
+ 
+ static void save_distemp_options(void) {
+@@ -105,12 +111,12 @@ static void save_distemp_options(void) {
+     CHECK_AND_SAVE_STD(distemp, schedule, "settings/colour/schedule_mode", INT, 0);
+ 
+     if (schedule_enabled()) {
+-        CHECK_AND_SAVE_STD(distemp, sunrise_temp, "settings/colour/sunrise_temp", INT, -255);
+-        CHECK_AND_SAVE_STD(distemp, sunset_temp, "settings/colour/sunset_temp", INT, -255);
++        CHECK_AND_SAVE_STD(distemp, sunrise_temp, "settings/colour/sunrise_temp", INT, -10);
++        CHECK_AND_SAVE_STD(distemp, sunset_temp, "settings/colour/sunset_temp", INT, -10);
+         CHECK_AND_SAVE_STD(distemp, sunrise_time, "settings/colour/sunrise_time", INT, 0);
+         CHECK_AND_SAVE_STD(distemp, sunset_time, "settings/colour/sunset_time", INT, 0);
+     } else {
+-        CHECK_AND_SAVE_STD(distemp, temp, "settings/colour/sunrise_temp", INT, -255);
++        CHECK_AND_SAVE_STD(distemp, temp, "settings/colour/sunrise_temp", INT, -10);
+     }
+ 
+     if (is_modified > 0) {
+@@ -129,7 +135,7 @@ static void save_distemp_options(void) {
+         }
+ 
+         if (!schedule_enabled()) {
+-            apply_colour_temp((int) mux_option_get(ui_dro_temp_distemp) - 255);
++            apply_colour_temp((int) mux_option_get(ui_dro_temp_distemp) - 10);
+         }
+     }
+ 
+@@ -164,7 +170,7 @@ static void init_navigation_group(void) {
+     INIT_OPTION_ITEM(-1, distemp, schedule, lang.muxdistemp.schedule, "schedule", schedule_options, 2);
+ 
+     INIT_OPTION_ITEM(-1, distemp, sunrise_temp, lang.muxdistemp.sunrise_temp, "sunrisetemp", NULL, 0);
+-    char *temp_values = generate_number_string(-255, 255, 1, NULL, NULL, NULL, 0);
++    char *temp_values = generate_number_string(-10, 10, 1, NULL, NULL, NULL, 0);
+     apply_theme_list_drop_down(&theme, ui_lbl_sunrise_temp_distemp, ui_dro_sunrise_temp_distemp, temp_values);
+ 
+     INIT_OPTION_ITEM(-1, distemp, sunset_temp, lang.muxdistemp.sunset_temp, "sunsettemp", NULL, 0);
+@@ -180,7 +186,7 @@ static void init_navigation_group(void) {
+     free(time_values);
+ 
+     INIT_OPTION_ITEM(-1, distemp, temp, lang.muxdistemp.temperature, "temp", NULL, 0);
+-    temp_values = generate_number_string(-255, 255, 1, NULL, NULL, NULL, 0);
++    temp_values = generate_number_string(-10, 10, 1, NULL, NULL, NULL, 0);
+     apply_theme_list_drop_down(&theme, ui_lbl_temp_distemp, ui_dro_temp_distemp, temp_values);
+     free(temp_values);
+ 
+@@ -215,14 +221,14 @@ static void handle_option_next(void) {
+ static void handle_option_prev_multi(void) {
+     if (msgbox_active || block_input) return;
+ 
+-    move_option(mux_get_focused(ui_group_value), -25);
++    move_option(mux_get_focused(ui_group_value), -5);
+     if (current_item_index == 0) refresh_navigation();
+ }
+ 
+ static void handle_option_next_multi(void) {
+     if (msgbox_active || block_input) return;
+ 
+-    move_option(mux_get_focused(ui_group_value), +25);
++    move_option(mux_get_focused(ui_group_value), +5);
+     if (current_item_index == 0) refresh_navigation();
+ }
+ 
+@@ -250,7 +256,7 @@ static void handle_a(void) {
+     if (msgbox_active || hold_call) return;
+ 
+     if (is_temp_row()) {
+-        const int temp = (int) mux_option_get(mux_get_focused(ui_group_value)) - 255;
++        const int temp = (int) mux_option_get(mux_get_focused(ui_group_value)) - 10;
+ 
+         play_sound(snd_confirm);
+         apply_colour_temp(temp);
+@@ -268,7 +274,7 @@ static void leave(const int save) {
+         }
+ 
+         save_distemp_options();
+-        if (!schedule_enabled()) apply_colour_temp((int) mux_option_get(ui_dro_temp_distemp) - 255);
++        if (!schedule_enabled()) apply_colour_temp((int) mux_option_get(ui_dro_temp_distemp) - 10);
+     } else if (applied_temp_original_valid) {
+         apply_colour_temp(applied_temp_original);
+     }
+diff --git a/module/muxpower.c b/module/muxpower.c
+index bd4acce..ca88ba5 100755
+--- a/module/muxpower.c
++++ b/module/muxpower.c
+@@ -4,6 +4,68 @@
+ #include <common/saver/type.h>
+ #include "ui/ui_muxpower.h"
+ 
++/* R35S port (T3 round 3): R36S units ship with different batteries. Auto
++   uses the capacity muos-battery-capacity learned from a full charge (or
++   the image's default until then); a fixed value is the user's. The label
++   and help are not in upstream's lang struct: translated from the
++   muxpower section of the language file at run time. */
++#define BAT_CAPACITY_TOOL "/usr/libexec/muos-battery-capacity"
++#define BAT_CAPACITY_AUTO "/run/muos/battery-capacity.auto"
++#define BAT_CAPACITY_LABEL "Battery Capacity"
++#define BAT_CAPACITY_HELP                                                                                              \
++    "The capacity of this unit's battery, so the battery percentage and the low battery warning are right. R36S "    \
++    "units ship with different batteries.\n\nAuto learns it from a full charge started below 25%; until then it "  \
++    "uses the default. Choose a value only if you know your battery's capacity."
++#define BAT_CAPACITY_COUNT 14
++static const int bat_capacity_values[BAT_CAPACITY_COUNT] = {0,    2000, 2250, 2500, 2750, 3000, 3250,
++                                                            3500, 3750, 4000, 4250, 4500, 4750, 5000};
++static char bat_capacity_auto[64];
++static char *bat_capacity_options[BAT_CAPACITY_COUNT] = {
++    bat_capacity_auto, "2000 mAh", "2250 mAh", "2500 mAh", "2750 mAh", "3000 mAh", "3250 mAh",
++    "3500 mAh",        "3750 mAh", "4000 mAh", "4250 mAh", "4500 mAh", "4750 mAh", "5000 mAh"};
++
++static int bat_capacity_index(const int value) {
++    for (int i = 0; i < BAT_CAPACITY_COUNT; i++) {
++        if (bat_capacity_values[i] == value) return i;
++    }
++    return 0;
++}
++
++/* R35S port (M22 item 13): the centre LED (muos-led). Labels, help and
++   colour names are translated from the language file at run time. */
++#define LED_TOOL "/usr/libexec/muos-led"
++#define LED_NORMAL_LABEL "Centre LED"
++#define LED_LOW_LABEL "Centre LED at Low Battery"
++#define LED_SLEEP_LABEL "Centre LED in Sleep"
++#define LED_NORMAL_HELP "The colour of the centre LED while the console is on. Off turns it off; the charge LED still lights on the charger. The original R36S and R35S have a two-colour LED on one wire: it shows blue or red only."
++#define LED_LOW_HELP "The colour of the centre LED while the low battery warning is up (set in Low Battery Indicator); the same colour as above keeps one LED all the time."
++#define LED_SLEEP_HELP "Off turns the centre LED off while the console sleeps."
++static char *led_normal_options[4], *led_low_options[5], *led_sleep_options[2];
++/* The original R36S/R35S LED is one bicolour line (muos-led writes "one" in
++   /run/muos/led.lines): only blue or red, no Off/Both, no sleep row. The
++   settings keep their codes (normal 0 blue 1 red 2 both 3 off; low 0 red
++   1 blue 2 both 3 off 4 blinking); the lists map index <-> code. */
++#define LED_LINES "/run/muos/led.lines"
++static int led_one_line;
++
++static int led_normal_index(const int c) {
++    if (!led_one_line) return c >= 0 && c < 4 ? c : 0;
++    return c == 1 || c == 2 ? 1 : 0;
++}
++
++static int led_low_index(const int c) {
++    if (!led_one_line) return c >= 0 && c < 5 ? c : 0;
++    return c == 1 || c == 3 ? 1 : c == 4 ? 2 : 0;
++}
++
++static int led_normal_code(const int i) {
++    return i;
++}
++
++static int led_low_code(const int i) {
++    return led_one_line && i == 2 ? 4 : i;
++}
++
+ static mux_dialogue wr_dlg;
+ 
+ static mux_dialogue sleep_dlg;
+@@ -62,8 +124,12 @@ static char *gov_values[cpu_profile_count] = {
+ static void show_help(void) {
+     const struct help_msg help_messages[] = {
+ #define POWER(NAME, UDATA) {UDATA, lang.muxpower.help.NAME},
+-        POWER_ELEMENTS
++        POWER_ELEMENTS_BASE
+ #undef POWER
++        {"bat_capacity", translate_specific(BAT_CAPACITY_HELP)},
++        {"led_normal", translate_specific(LED_NORMAL_HELP)},
++        {"led_low", translate_specific(LED_LOW_HELP)},
++        {"led_sleep", translate_specific(LED_SLEEP_HELP)},
+     };
+ 
+     gen_help(current_item_index, help_messages, A_SIZE(help_messages), ui_group, items);
+@@ -151,6 +217,18 @@ static void restore_power_options(void) {
+     mux_option_set(ui_dro_sleep_mode_power, config.settings.power.sleep_mode);
+ 
+     mux_option_set(ui_dro_battery_power, int_to_pct(config.settings.power.low_battery, 0, 100));
++    mux_option_set(
++        ui_dro_bat_capacity_power,
++        bat_capacity_index(cfg_file_read_int(CONF_CONFIG_PATH "settings/power/battery_capacity", 0))
++    );
++    {
++        const int n = cfg_file_read_int(CONF_CONFIG_PATH "settings/led/normal", 0);
++        const int l = cfg_file_read_int(CONF_CONFIG_PATH "settings/led/low", 0);
++        const int z = cfg_file_read_int(CONF_CONFIG_PATH "settings/led/sleep", 0);
++        mux_option_set(ui_dro_led_normal_power, led_normal_index(n));
++        mux_option_set(ui_dro_led_low_power, led_low_index(l));
++        mux_option_set(ui_dro_led_sleep_power, z == 1 ? 1 : 0);
++    }
+     mux_option_set(ui_dro_idle_mute_power, config.settings.power.idle.mute);
+     mux_option_set(ui_dro_gov_idle_power, cpu_profile_from_name(config.settings.power.gov.idle));
+     mux_option_set(ui_dro_gov_default_power, cpu_profile_from_name(config.settings.power.gov.dflt));
+@@ -229,6 +307,40 @@ static int save_power_options(void) {
+     const int sleep_mode_warn = sleep_mode_changed && mux_option_get(ui_dro_sleep_mode_power) == SLEEP_MODE_USERSPACE;
+ 
+     const int idx_battery = pct_to_int(mux_option_get(ui_dro_battery_power), 0, 100);
++    if (mux_option_get(ui_dro_bat_capacity_power) != bat_capacity_original) {
++        const int idx_capacity = (int) mux_option_get(ui_dro_bat_capacity_power);
++        if (!write_text_to_file_atomic(
++                CONF_CONFIG_PATH "settings/power/battery_capacity", INT,
++                bat_capacity_values[idx_capacity < BAT_CAPACITY_COUNT ? idx_capacity : 0]
++            )) {
++            save_failed++;
++        } else {
++            const char *args[] = {BAT_CAPACITY_TOOL, "apply", NULL};
++            run_exec(args, A_SIZE(args), 0, 0, NULL, NULL);
++        }
++    }
++
++    {
++        int led_changed = 0;
++#define LED_SAVE(NAME, FILE, CODE)                                                                                     \
++    if (mux_option_get(ui_dro_##NAME##_power) != NAME##_original) {                                         \
++        is_modified++;                                                                                                 \
++        led_changed++;                                                                                                 \
++        if (!write_text_to_file_atomic(CONF_CONFIG_PATH FILE, INT, CODE((int) mux_option_get(ui_dro_##NAME##_power)))) \
++            save_failed++;                                                                                             \
++    }
++#define LED_SAME(I) (I)
++        LED_SAVE(led_normal, "settings/led/normal", led_normal_code)
++        LED_SAVE(led_low, "settings/led/low", led_low_code)
++        LED_SAVE(led_sleep, "settings/led/sleep", LED_SAME)
++#undef LED_SAME
++#undef LED_SAVE
++        if (led_changed) {
++            const char *args[] = {LED_TOOL, "refresh", NULL};
++            run_exec(args, A_SIZE(args), 0, 0, NULL, NULL);
++        }
++    }
++
+     if (mux_option_get(ui_dro_battery_power) != battery_original) {
+         is_modified++;
+         if (!write_text_to_file_atomic(CONF_CONFIG_PATH "settings/power/low_battery", INT, idx_battery)) save_failed++;
+@@ -393,6 +505,51 @@ static void init_navigation_group(void) {
+     INIT_OPTION_ITEM(
+         -1, power, saver_speed, lang.muxpower.saver.speed.title, "saver_speed", (char **) saver_speed, SAVER_SPEED_COUNT
+     );
++    /* R35S port (T3 round 4): last, as POWER_ELEMENTS draws it */
++    {
++        int auto_mah = 0;
++        char *auto_text = read_line_char_from(BAT_CAPACITY_AUTO, 1);
++        if (auto_text) {
++            auto_mah = safe_atoi(auto_text, 0);
++            free(auto_text);
++        }
++        if (auto_mah > 0) {
++            snprintf(bat_capacity_auto, sizeof(bat_capacity_auto), "%s (%d mAh)", translate_specific("Auto"), auto_mah);
++        } else {
++            snprintf(bat_capacity_auto, sizeof(bat_capacity_auto), "%s", translate_specific("Auto"));
++        }
++    }
++    INIT_OPTION_ITEM(
++        -1, power, bat_capacity, translate_specific(BAT_CAPACITY_LABEL), "battery", bat_capacity_options,
++        BAT_CAPACITY_COUNT
++    );
++    /* R35S port (M22 item 13): the centre LED rows, after Battery Capacity */
++    led_normal_options[0] = translate_specific("Blue");
++    led_normal_options[1] = translate_specific("Red");
++    led_normal_options[2] = translate_specific("Blue and Red");
++    led_normal_options[3] = translate_specific("Off");
++    led_low_options[0] = led_normal_options[1];
++    led_low_options[1] = led_normal_options[0];
++    led_low_options[2] = led_normal_options[2];
++    led_low_options[3] = led_normal_options[3];
++    led_low_options[4] = translate_specific("Red, Blinking");
++    led_sleep_options[0] = translate_specific("As Before");
++    led_sleep_options[1] = led_normal_options[3];
++    {
++        char *lines = read_line_char_from(LED_LINES, 1);
++        led_one_line = lines && strcmp(lines, "one") == 0;
++        free(lines);
++    }
++    if (led_one_line) led_low_options[2] = led_low_options[4]; /* red, blue, blinking */
++    INIT_OPTION_ITEM(
++        -1, power, led_normal, translate_specific(LED_NORMAL_LABEL), "battery", led_normal_options, led_one_line ? 2 : 4
++    );
++    INIT_OPTION_ITEM(
++        -1, power, led_low, translate_specific(LED_LOW_LABEL), "battery", led_low_options, led_one_line ? 3 : 5
++    );
++    INIT_OPTION_ITEM(-1, power, led_sleep, translate_specific(LED_SLEEP_LABEL), "idle_sleep", led_sleep_options, 2);
++    if (led_one_line) HIDE_OPTION_ITEM(power, led_sleep);
++
+ 
+     char *battery_pct = generate_number_string(0, 100, 1, NULL, "%", NULL, 1);
+     apply_theme_list_drop_down(&theme, ui_lbl_battery_power, ui_dro_battery_power, battery_pct);
+diff --git a/module/muxshare.c b/module/muxshare.c
+index 6632ad2..201d481 100755
+--- a/module/muxshare.c
++++ b/module/muxshare.c
+@@ -763,6 +763,20 @@ static void ensure_group_focus(mux_focus_list_t *group) {
+     mux_focus_next(group);
+ }
+ 
++void dim_row(mux_item_t *label, mux_item_t *value, mux_item_t *glyph, const int dim) {
++    const mux_alpha_t alpha = dim ? MUX_ALPHA(50) : MUX_ALPHA_FULL;
++    mux_look_text_alpha(label, alpha, MUX_BODY);
++    mux_look_text_alpha(value, alpha, MUX_BODY);
++    mux_look_image_alpha(glyph, alpha, MUX_BODY);
++}
++
++void hw_row_lock(mux_item_t *label, mux_item_t *value, mux_item_t *glyph) {
++    char *unavailable[] = {lang.muxnetprofile.status.internet_unavailable};
++    add_drop_down_options(value, unavailable, 1);
++    mux_option_set(value, 0);
++    dim_row(label, value, glyph, 1);
++}
++
+ void keep_shown_rows(
+     mux_item_t **options, mux_item_t **values, mux_item_t **glyphs, mux_item_t **panels, const int count
+ ) {
+diff --git a/module/muxshare.h b/module/muxshare.h
+index 7aafd7e..5fad7a5 100755
+--- a/module/muxshare.h
++++ b/module/muxshare.h
+@@ -188,6 +188,12 @@ int launch_flag(int mode, int held);
+ 
+ void reset_ui_groups(void);
+ 
++/* R35S port: rows of hardware that is not there stay in the list, dimmed */
++void dim_row(mux_item_t *label, mux_item_t *value, mux_item_t *glyph, int dim);
++
++/* ... and read "Unavailable" */
++void hw_row_lock(mux_item_t *label, mux_item_t *value, mux_item_t *glyph);
++
+ void keep_shown_rows(mux_item_t **options, mux_item_t **values, mux_item_t **glyphs, mux_item_t **panels, int count);
+ 
+ void add_ui_groups(mux_item_t **options, mux_item_t **values, mux_item_t **glyphs, mux_item_t **panels, int long_dot);
+diff --git a/module/muxtweakadv.c b/module/muxtweakadv.c
+index 3435692..0372a1b 100755
+--- a/module/muxtweakadv.c
++++ b/module/muxtweakadv.c
+@@ -89,6 +89,45 @@ static void init_dropdown_settings(void) {
+ #undef TWEAKADV
+ }
+ 
++/* R35S port: every R36S-family device tree declares the rumble PWM, but
++   not every board has a motor (the R35S has none). The port probes it
++   (muos-rumble-setup) and leaves board/rumble empty without one: then the
++   Rumble row reads "Unavailable", dimmed, and can't change (it keeps the
++   saved value). */
++static int rumble_unavailable;
++/* M20 (decision 66): the same for the rows of other hardware the device
++   lacks (the lid switch; rumble strength without a motor) instead of
++   hiding them */
++static int lid_unavailable;
++
++static void rumble_lock_row(void) {
++    rumble_unavailable = !device.board.rumble[0];
++    lid_unavailable = !device.board.has_lid;
++
++    if (lid_unavailable) {
++        hw_row_lock(ui_lbl_lid_switch_tweakadv, ui_dro_lid_switch_tweakadv, ui_ico_lid_switch_tweakadv);
++        lid_switch_original = 0;
++    }
++
++    if (!rumble_unavailable) return;
++
++    hw_row_lock(ui_lbl_rumble_tweakadv, ui_dro_rumble_tweakadv, ui_ico_rumble_tweakadv);
++    rumble_original = 0;
++    hw_row_lock(ui_lbl_rumble_strength_tweakadv, ui_dro_rumble_strength_tweakadv, ui_ico_rumble_strength_tweakadv);
++    rumble_strength_original = 0;
++}
++
++static int row_focused(mux_item_t *lbl, mux_item_t *dro) {
++    return mux_get_focused(ui_group) == lbl || mux_get_focused(ui_group_value) == dro;
++}
++
++static int rumble_locked(void) {
++    if (rumble_unavailable && (row_focused(ui_lbl_rumble_tweakadv, ui_dro_rumble_tweakadv) ||
++                               row_focused(ui_lbl_rumble_strength_tweakadv, ui_dro_rumble_strength_tweakadv)))
++        return 1;
++    return lid_unavailable && row_focused(ui_lbl_lid_switch_tweakadv, ui_dro_lid_switch_tweakadv);
++}
++
+ static void restore_tweak_options(void) {
+ #define TWEAKADV(NAME, UDATA) mux_option_set(ui_dro_##NAME##_tweakadv, config.settings.advanced.NAME);
+     TWEAKADV_ELEMENTS
+@@ -348,10 +387,8 @@ static void init_navigation_group(void) {
+ 
+     if (access(device.board.led, W_OK) != 0) HIDE_OPTION_ITEM(tweakadv, led);
+     if (!device.board.has_network) HIDE_OPTION_ITEM(tweakadv, retro_wait);
+-    if (!device.board.has_lid) HIDE_OPTION_ITEM(tweakadv, lid_switch);
+     if (!device.board.has_stick) HIDE_OPTION_ITEM(tweakadv, stick_nav);
+     if (!device.board.has_usb) HIDE_OPTION_ITEM(tweakadv, usb_function);
+-    if (!device.board.rumble[0]) HIDE_OPTION_ITEM(tweakadv, rumble_strength);
+     if (!capable(cap_retroarch)) {
+         HIDE_OPTION_ITEM(tweakadv, retro_wait);
+         HIDE_OPTION_ITEM(tweakadv, retro_cache);
+@@ -415,6 +452,11 @@ static void handle_frame_next(void) {
+ static void handle_option_prev(void) {
+     if (msgbox_active || block_input) return;
+ 
++    if (rumble_locked()) {
++        play_sound(snd_error);
++        return;
++    }
++
+     if (list_frame_focused()) {
+         if (list_frame_move(-1)) {
+             play_sound(snd_option);
+@@ -429,6 +471,11 @@ static void handle_option_prev(void) {
+ static void handle_option_next(void) {
+     if (msgbox_active || block_input) return;
+ 
++    if (rumble_locked()) {
++        play_sound(snd_error);
++        return;
++    }
++
+     if (list_frame_focused()) {
+         if (list_frame_move(+1)) {
+             play_sound(snd_option);
+@@ -504,6 +551,7 @@ int muxtweakadv_main(void) {
+ 
+     restore_tweak_options();
+     init_dropdown_settings();
++    rumble_lock_row();
+ 
+     init_timer(ui_gen_refresh_task, NULL);
+ 
+diff --git a/module/muxtweakgen.c b/module/muxtweakgen.c
+index 83bec24..3c94751 100755
+--- a/module/muxtweakgen.c
++++ b/module/muxtweakgen.c
+@@ -13,12 +13,24 @@ static int x86_resolution_count = 0;
+ static char *x86_resolution_fallback[] = {"640x480"};
+ #endif
+ 
++/* R35S port (M21, decision 87, GitHub issue #1): "Fn Button Substitute"
++   after the hotkey rows, for consoles without a Fn button (the R36H):
++   muinput (port patch 0017) turns held Select, L3 or R3 into Fn (BTN_MODE)
++   for every consumer and re-reads the setting every second. */
++#define FN_SUB_FILE  CONF_CONFIG_PATH "settings/hotkey/fn_substitute"
++#define FN_SUB_LABEL "Fn Button Substitute"
++#define FN_SUB_HELP                                                                                                    \
++    "For consoles without a Fn (Menu) button. Hold Select: Select held alone for a moment acts as Fn while held; a "  \
++    "short press is still Select. L3 or R3: that stick press acts as Fn (and is no longer L3/R3)."
++#define FN_SUB_COUNT 4
++static int fn_sub_original;
++
+ #define TWEAKGEN(NAME, UDATA) 1,
+-enum { ui_count_dynamic = E_SIZE(TWEAKGEN_ELEMENTS) };
++enum { ui_count_dynamic = E_SIZE(TWEAKGEN_ELEMENTS) + 1 }; /* + Fn Button Substitute */
+ 
+ enum {
+     tweakgen_off_options = 0,
+-    tweakgen_len_options = E_SIZE(TWEAKGEN_OPTIONS_ELEMENTS),
++    tweakgen_len_options = E_SIZE(TWEAKGEN_OPTIONS_ELEMENTS) + 1,
+     tweakgen_off_submenu = tweakgen_off_options + tweakgen_len_options,
+     tweakgen_len_submenu = E_SIZE(TWEAKGEN_SUBMENU_ELEMENTS),
+ };
+@@ -33,6 +45,7 @@ static int any_tweakgen_modified(void) {
+     if (mux_option_get(ui_dro_##NAME##_tweakgen) != NAME##_original) return 1;
+     TWEAKGEN_ELEMENTS
+ #undef TWEAKGEN
++    if (mux_option_get(ui_dro_fn_sub_tweakgen) != fn_sub_original) return 1;
+     return 0;
+ }
+ 
+@@ -59,6 +72,7 @@ static void show_help(void) {
+     }
+ 
+     const struct help_msg help_messages[] = {
++        {"fnsub", translate_specific(FN_SUB_HELP)},
+ #define TWEAKGEN(NAME, UDATA) {UDATA, lang.muxtweakgen.help.NAME},
+         TWEAKGEN_ELEMENTS
+ #undef TWEAKGEN
+@@ -256,6 +270,7 @@ static void init_dropdown_settings(void) {
+ #define TWEAKGEN(NAME, UDATA) NAME##_original = mux_option_get(ui_dro_##NAME##_tweakgen);
+     TWEAKGEN_ELEMENTS
+ #undef TWEAKGEN
++    fn_sub_original = mux_option_get(ui_dro_fn_sub_tweakgen);
+ }
+ 
+ static void restore_tweak_options(void) {
+@@ -266,6 +281,7 @@ static void restore_tweak_options(void) {
+     );
+     mux_option_set(ui_dro_hk_dpad_tweakgen, device.board.has_stick > 0 ? 0 : config.settings.general.hkdpad);
+     mux_option_set(ui_dro_hk_shot_tweakgen, config.settings.general.hkshot);
++    mux_option_set(ui_dro_fn_sub_tweakgen, clamp_range(cfg_file_read_int(FN_SUB_FILE, 0), 0, FN_SUB_COUNT - 1));
+ 
+     if (audio_sink_count > 0) {
+         audio_sink_volume_seed(audio_sink_active_index(), current_volume);
+@@ -322,6 +338,12 @@ static void save_tweak_options(void) {
+     }
+ #endif
+ 
++    const int fn_sub_mod = mux_option_get(ui_dro_fn_sub_tweakgen);
++    if (fn_sub_mod != fn_sub_original) {
++        if (!write_text_to_file_atomic(FN_SUB_FILE, INT, fn_sub_mod)) save_failed++;
++        fn_sub_original = fn_sub_mod;
++    }
++
+     if (audio_sink_count > 0) {
+         const int sink_mod = mux_option_get(ui_dro_audio_sink_tweakgen);
+ 
+@@ -417,6 +439,31 @@ static char **load_combos(const char *filename, int *count) {
+     return hk_lines;
+ }
+ 
++/* R35S port (M20, decision 66): settings for hardware the device lacks
++   stay in the list, dimmed, reading "Unavailable"; choosing one plays the
++   error sound and says so (like the Wi-Fi rows without the dongle). */
++static int has_colour_node(void) {
++    char *node = read_line_char_from(CONF_DEVICE_PATH "screen/colour", 1);
++    const int ok = node && node[0] && file_exist(node);
++    free(node);
++    return ok;
++}
++
++static int hw_absent(const char *mux_name) {
++    if (!mux_name) return 0;
++    if (strcmp(mux_name, "hdmi") == 0) return !device.board.has_hdmi;
++    if (strcmp(mux_name, "rgb") == 0) return !device.board.has_rgb;
++    if (strcmp(mux_name, "distemp") == 0) return !has_colour_node();
++    return 0;
++}
++
++static void hw_row_lock_all(void) {
++    if (hw_absent("hdmi")) hw_row_lock(ui_lbl_hdmi_tweakgen, ui_dro_hdmi_tweakgen, ui_ico_hdmi_tweakgen);
++    if (hw_absent("rgb")) hw_row_lock(ui_lbl_rgb_tweakgen, ui_dro_rgb_tweakgen, ui_ico_rgb_tweakgen);
++    if (hw_absent("distemp"))
++        hw_row_lock(ui_lbl_display_temp_tweakgen, ui_dro_display_temp_tweakgen, ui_ico_display_temp_tweakgen);
++}
++
+ static void init_navigation_group(void) {
+     static mux_item_t *ui_objects[ui_count_dynamic];
+     static mux_item_t *ui_objects_value[ui_count_dynamic];
+@@ -456,6 +503,8 @@ static void init_navigation_group(void) {
+     INIT_OPTION_ITEM(-1, tweakgen, audio_sink, lang.muxtweakgen.audiosink, "audiosink", audio_sinks, audio_sink_count);
+     INIT_OPTION_ITEM(-1, tweakgen, hk_dpad, lang.muxtweakgen.hkdpad, "hkdpad", hk_combos, hk_combo_count);
+     INIT_OPTION_ITEM(-1, tweakgen, hk_shot, lang.muxtweakgen.hkshot, "hkshot", hk_combos, hk_combo_count);
++    char *fn_sub_options[FN_SUB_COUNT] = {lang.generic.disabled, translate_specific("Hold Select"), "L3", "R3"};
++    INIT_OPTION_ITEM(-1, tweakgen, fn_sub, translate_specific(FN_SUB_LABEL), "hkdpad", fn_sub_options, FN_SUB_COUNT);
+     INIT_OPTION_ITEM(-1, tweakgen, startup, lang.muxtweakgen.startup.title, "startup", startup_options, 6);
+ #ifdef X86_64
+     INIT_OPTION_ITEM(
+@@ -482,8 +531,8 @@ static void init_navigation_group(void) {
+     reset_ui_groups();
+     add_ui_groups(ui_objects, ui_objects_value, ui_objects_glyph, ui_objects_panel, 0);
+ 
+-    if (!device.board.has_hdmi) HIDE_OPTION_ITEM(tweakgen, hdmi);
+-    if (!device.board.has_rgb) HIDE_OPTION_ITEM(tweakgen, rgb);
++    /* R35S port (M20, decision 66): HDMI and RGB lighting stay visible but
++       unavailable on hardware without them (hw_row_lock below) */
+     if (device.board.has_stick > 0) HIDE_OPTION_ITEM(tweakgen, hk_dpad);
+     if (!audio_sink_count) HIDE_OPTION_ITEM(tweakgen, audio_sink);
+ 
+@@ -492,6 +541,11 @@ static void init_navigation_group(void) {
+         HIDE_OPTION_ITEM(tweakgen, hk_shot);
+     }
+ 
++    /* R35S port: colour temperature needs a device colour node
++       (device screen/colour, init S08sunrise.sh); the RK3326 VOP has none:
++       shown unavailable (M20, decision 66) */
++    hw_row_lock_all();
++
+     if (hdmi_mode) {
+         HIDE_OPTION_ITEM(tweakgen, display_temp);
+         HIDE_OPTION_ITEM(tweakgen, brightness);
+@@ -672,6 +726,10 @@ static const menu_entry tweakgen_menu_entries[ui_count_dynamic] = {
+     {NULL, &kiosk_pass, menu_toggle, visible_audiosink},
+     {NULL, &kiosk_pass, menu_toggle, NULL}, // Hotkey DPAD
+     {NULL, &kiosk_pass, menu_toggle, NULL}, // Hotkey Screenshot
++    /* R35S port (GitHub issue #6): the Fn Button Substitute row (patch
++       0009) sits here in the list; without its entry every row below it
++       opened the next row's screen. */
++    {NULL, &kiosk_pass, menu_toggle, NULL}, // Fn Button Substitute
+     {NULL, &kiosk_pass, menu_toggle, NULL}, // Startup Mode
+ #ifdef X86_64
+     {NULL, &kiosk_pass, menu_toggle, NULL},
+@@ -707,6 +765,12 @@ static void handle_menu_dispatch(void) {
+     const menu_entry *entry = &tweakgen_menu_entries[row];
+     if (entry->visible && !entry->visible()) return;
+ 
++    if (hw_absent(entry->mux_name)) {
++        play_sound(snd_error);
++        toast_message(lang.muxnetprofile.status.internet_unavailable, tst_wait_m);
++        return;
++    }
++
+     switch (entry->action) {
+         case menu_clock:
+         case menu_hdmi:
+@@ -773,6 +837,7 @@ static void init_elements(void) {
+ #define TWEAKGEN(NAME, UDATA) mux_set_data(ui_lbl_##NAME##_tweakgen, UDATA);
+     TWEAKGEN_ELEMENTS
+ #undef TWEAKGEN
++    mux_set_data(ui_lbl_fn_sub_tweakgen, "fnsub");
+ 
+     overlay_display();
+ }
+diff --git a/module/ui/ui_muxshare.h b/module/ui/ui_muxshare.h
+index 8b211f7..717a7d8 100755
+--- a/module/ui/ui_muxshare.h
++++ b/module/ui/ui_muxshare.h
+@@ -266,7 +266,16 @@
+     CUSTOM(chime, "chime")                                                                                             \
+     CUSTOM(track_notice, "tracknotice")
+ 
++/* R35S port (M9, decision 28; T3 round 7): Graphics Maximum, then Undervolt
++   below Processor Maximum. The upstream rows are DANGER_ELEMENTS_BASE (muxdanger's help array names
++   their lang fields; the port row's help is looked up at run time). */
+ #define DANGER_ELEMENTS                                                                                                \
++    DANGER_ELEMENTS_BASE                                                                                               \
++    DANGER(undervolt, "undervolt")                                                                                     \
++    DANGER(uv_cpu, "uvcpu")                                                                                            \
++    DANGER(uv_gpu, "uvgpu")
++
++#define DANGER_ELEMENTS_BASE                                                                                           \
+     DANGER(kernel_log, "kernellog")                                                                                    \
+     DANGER(vm_swap, "vmswap")                                                                                          \
+     DANGER(dirty_ratio, "dirty-ratio")                                                                                 \
+@@ -459,7 +468,16 @@
+     PASSCFG(setting_msg, "setting_info")                                                                               \
+     PASSCFG(safety_code, "safety")
+ 
++/* R35S port (T3 round 3): Battery Capacity, after the low battery row (its
++   help is looked up at run time: upstream's lang struct has no field) */
+ #define POWER_ELEMENTS                                                                                                 \
++    POWER_ELEMENTS_BASE                                                                                                \
++    POWER(bat_capacity, "bat_capacity")                                                                                \
++    POWER(led_normal, "led_normal")                                                                                    \
++    POWER(led_low, "led_low")                                                                                          \
++    POWER(led_sleep, "led_sleep")
++
++#define POWER_ELEMENTS_BASE                                                                                            \
+     POWER(shutdown, "shutdown")                                                                                        \
+     POWER(sleep_mode, "sleep_mode")                                                                                    \
+     POWER(battery, "battery")                                                                                          \
+diff --git a/module/ui/ui_muxtweakgen.c b/module/ui/ui_muxtweakgen.c
+index 99b2c96..db696c3 100755
+--- a/module/ui/ui_muxtweakgen.c
++++ b/module/ui/ui_muxtweakgen.c
+@@ -10,8 +10,16 @@
+ TWEAKGEN_ELEMENTS
+ #undef TWEAKGEN
+ 
++/* R35S port (M21): Fn Button Substitute, right after the screenshot hotkey. */
++mux_item_t *ui_pnl_fn_sub_tweakgen;
++mux_item_t *ui_lbl_fn_sub_tweakgen;
++mux_item_t *ui_ico_fn_sub_tweakgen;
++mux_item_t *ui_dro_fn_sub_tweakgen;
++
+ void init_muxtweakgen(mux_item_t *ui_pnl_content) {
+ #define TWEAKGEN(NAME, UDATA) CREATE_OPTION_ITEM(tweakgen, NAME);
+     TWEAKGEN_ELEMENTS
+ #undef TWEAKGEN
++    CREATE_OPTION_ITEM(tweakgen, fn_sub);
++    mux_set_order(ui_pnl_fn_sub_tweakgen, (int32_t) mux_get_order(ui_pnl_hk_shot_tweakgen) + 1);
+ }
+diff --git a/module/ui/ui_muxtweakgen.h b/module/ui/ui_muxtweakgen.h
+index b223bd7..9d42b2a 100755
+--- a/module/ui/ui_muxtweakgen.h
++++ b/module/ui/ui_muxtweakgen.h
+@@ -13,3 +13,8 @@ void init_muxtweakgen(mux_item_t *ui_pnl_content);
+ 
+ TWEAKGEN_ELEMENTS
+ #undef TWEAKGEN
++
++extern mux_item_t *ui_pnl_fn_sub_tweakgen;
++extern mux_item_t *ui_lbl_fn_sub_tweakgen;
++extern mux_item_t *ui_ico_fn_sub_tweakgen;
++extern mux_item_t *ui_dro_fn_sub_tweakgen;

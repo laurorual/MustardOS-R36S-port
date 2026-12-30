@@ -1,0 +1,851 @@
+Port, Connectivity: the Wi-Fi radio switch and the Wired Network row and
+editor (USB Ethernet, a phone's tethering), Wi-Fi power saving, the focus back
+on Wi-Fi Network, and the interface in use re-read while the menu runs.
+
+diff --git a/common/platform/sysinfo.c b/common/platform/sysinfo.c
+index 0a8dff2..0cf50f4 100755
+--- a/common/platform/sysinfo.c
++++ b/common/platform/sysinfo.c
+@@ -20,8 +20,17 @@
+ 
+ static int scan_ipv4_address(const char *wanted, char *output, size_t output_size);
+ 
++/* R35S port (M21, GitHub issue #2): the device config's network/iface and
++   network/state change at run time (the port's ether script points them at a
++   phone's USB tethering or a USB Ethernet adapter when Wi-Fi is not
++   connected, Toggle Ethernet switches them by hand), but load_device()
++   reads them only at start or on a reload: the status bar and the theme
++   downloader kept checking wlan0. Re-read the tiny file here. */
+ static void refresh_network_interface(void) {
+     char path[128];
++    char *wanted = read_line_char_from(CONF_DEVICE_PATH "network/iface", 1);
++    if (wanted && *wanted) snprintf(device.network.interface, sizeof(device.network.interface), "%s", wanted);
++    free(wanted);
+     snprintf(path, sizeof(path), "/sys/class/net/%.64s", device.network.interface);
+     if (device.network.interface[0] && dir_exist(path)) return;
+ 
+@@ -38,6 +47,11 @@ int is_network_connected(void) {
+ 
+     char state_path[128];
+     snprintf(state_path, sizeof(state_path), "/sys/class/net/%.64s/operstate", device.network.interface);
++    /* R35S port: USB network adapters report "unknown", so the ether script
++       keeps a state file of its own */
++    char *port_state = read_line_char_from(CONF_DEVICE_PATH "network/state", 1);
++    if (port_state && *port_state) snprintf(state_path, sizeof(state_path), "%.120s", port_state);
++    free(port_state);
+ 
+     if (file_exist(state_path)) {
+         char *state = read_all_char_from(state_path);
+@@ -354,6 +368,7 @@ int get_network_reachability(void) {
+ int get_any_ipv4_address(char *output, const size_t output_size) {
+     if (!output || output_size == 0) return 0;
+ 
++    refresh_network_interface();
+     if (device.network.interface[0] && scan_ipv4_address(device.network.interface, output, output_size)) return 1;
+     if (scan_ipv4_address(NULL, output, output_size)) return 1;
+ 
+diff --git a/module/muxconnect.c b/module/muxconnect.c
+index 17f4850..01412e9 100755
+--- a/module/muxconnect.c
++++ b/module/muxconnect.c
+@@ -3,15 +3,166 @@
+ #include "ui/ui_muxconnect.h"
+ 
+ #define CONNECT(NAME, UDATA) 1,
+-enum { ui_count_dynamic = E_SIZE(CONNECT_ELEMENTS) };
++enum { ui_count_dynamic = E_SIZE(CONNECT_ELEMENTS) + 2 }; /* + the radio and wired rows */
+ #undef CONNECT
+ 
++/* R35S port: Wi-Fi radio toggle. The port's network backend keeps
++   RADIO_ADAPTER while a supported USB dongle is plugged in (udev hotplug)
++   and honours RADIO_SETTING (missing = on) at boot, wake and hotplug;
++   S02network.sh radio on|off applies a change at once. */
++#define RADIO_SETTING CONF_CONFIG_PATH "settings/network/radio"
++#define RADIO_ADAPTER RUN_PATH "network/adapter"
++#define RADIO_POLL_MS 1000
++
++static int radio_shown_available = -1;
++static int radio_shown_enabled = -1;
++static uint32_t radio_polled_ms;
++
++static int radio_available(void) {
++    return file_exist(RADIO_ADAPTER);
++}
++
++static int radio_enabled(void) {
++    return !file_exist(RADIO_SETTING) || read_line_int_from(RADIO_SETTING, 1) != 0;
++}
++
++/* Redraw the radio row (and dim Wi-Fi Network while the radio is off or
++   unavailable) when the adapter or the setting changed. */
++static void radio_refresh(void) {
++    const int available = radio_available();
++    const int enabled = radio_enabled();
++    if (available == radio_shown_available && enabled == radio_shown_enabled) return;
++
++    if (available) {
++        add_drop_down_options(ui_dro_radio_connect, disabled_enabled, 2);
++        mux_option_set(ui_dro_radio_connect, enabled ? 1 : 0);
++    } else {
++        char *unavailable[] = {lang.muxnetprofile.status.internet_unavailable};
++        add_drop_down_options(ui_dro_radio_connect, unavailable, 1);
++        mux_option_set(ui_dro_radio_connect, 0);
++    }
++    apply_option_value_long_dot(ui_dro_radio_connect);
++    dim_row(ui_lbl_radio_connect, ui_dro_radio_connect, ui_ico_radio_connect, !available);
++    dim_row(ui_lbl_network_connect, ui_dro_network_connect, ui_ico_network_connect, !(available && enabled));
++
++    radio_shown_available = available;
++    radio_shown_enabled = enabled;
++}
++
++static void radio_set(const int on) {
++    if (!radio_available()) {
++        play_sound(snd_error);
++        return;
++    }
++    if (on == radio_enabled()) return;
++
++    move_option(ui_dro_radio_connect, on ? +1 : -1);
++    write_text_to_file_atomic(RADIO_SETTING, INT, on);
++
++    const char *args[] = {OPT_PATH "script/init/async/S02network.sh", "radio", on ? "on" : "off", NULL};
++    run_exec(args, A_SIZE(args), 1, 0, NULL, NULL);
++
++    radio_refresh();
++}
++
++/* R35S port (M21): Wired Network row under Bluetooth, for a USB
++   Ethernet adapter or a phone's USB tethering (the port's ether script).
++   Its value is the wired address, or "not connected"; A opens upstream's
++   wired editor (muxnetprofile in wired mode, settings in network/wired_*). */
++#define WIRED_ADDRESS RUN_PATH "network/ether-address"
++#define WIRED_LABEL "Wired Network"
++#define WIRED_HELP                                                                                                     \
++    "Settings for a USB Ethernet adapter or a phone's USB tethering on the USB port: DHCP or a static address.\n\n" \
++    "The menu uses the wired connection while Wi-Fi is not connected."
++
++#define WIRED_INTERFACE RUN_PATH "network/ether-interface"
++
++static char wired_value[64];
++static char *wired_options[] = {wired_value};
++static int wired_shown_available = -1;
++
++/* a wired interface is plugged in (the ether script's state) */
++static int wired_available(void) {
++    return file_exist(WIRED_INTERFACE);
++}
++
++/* Dimmed and closed, as Wi-Fi Network without an adapter, while no
++   wired interface is plugged in. */
++static void wired_refresh(void) {
++    const int available = wired_available();
++    if (available != wired_shown_available) {
++        dim_row(ui_lbl_wired_connect, ui_dro_wired_connect, ui_ico_wired_connect, !available);
++        wired_shown_available = available;
++    }
++
++    char value[sizeof(wired_value)] = "";
++    char *address = file_exist(WIRED_ADDRESS) ? read_line_char_from(WIRED_ADDRESS, 1) : NULL;
++    snprintf(value, sizeof(value), "%.63s", address && *address ? address : lang.generic.not_connected);
++    free(address);
++    if (strcmp(value, wired_value) == 0) return;
++
++    snprintf(wired_value, sizeof(wired_value), "%s", value);
++    add_drop_down_options(ui_dro_wired_connect, wired_options, 1);
++    mux_option_set(ui_dro_wired_connect, 0);
++    apply_option_value_long_dot(ui_dro_wired_connect);
++}
++
++/* The wired row's icon: a theme's own muxconnect/wired glyph, else the
++   ethernet glyph upstream themes ship for the network editor, else the
++   Wi-Fi one. */
++static void wired_glyph(void) {
++    char embed[MAX_BUFFER_SIZE];
++    if (get_glyph_path(mux_module, "wired", embed, sizeof(embed))) return;
++    if (get_glyph_path("muxnetwork", "ethernet", embed, sizeof(embed))) {
++        apply_theme_list_glyph(&theme, ui_ico_wired_connect, "muxnetwork", "ethernet");
++    } else {
++        apply_theme_list_glyph(&theme, ui_ico_wired_connect, mux_module, "network");
++    }
++}
++
++/* Bluetooth: dimmed while the stack is not ready (no adapter, or still
++   starting); A on it still explains why (bluetooth_ready). */
++static int bluetooth_shown_ready = -1;
++
++static int bluetooth_state_ready(void) {
++    char *state = read_line_char_from(RUN_PATH "bluetooth_state", 1);
++    const int ready = state && strcmp(state, "ready") == 0;
++    free(state);
++    return ready;
++}
++
++static void bluetooth_refresh(void) {
++    if (!device.board.has_bluetooth) return;
++    const int ready = bluetooth_state_ready();
++    if (ready == bluetooth_shown_ready) return;
++    dim_row(ui_lbl_bluetooth_connect, ui_dro_bluetooth_connect, ui_ico_bluetooth_connect, !ready);
++    bluetooth_shown_ready = ready;
++}
++
++static int radio_focused(void) {
++    return mux_get_focused(ui_group) == ui_lbl_radio_connect;
++}
++
++static void connect_refresh_task(mux_timer_t *timer) {
++    ui_gen_refresh_task(timer);
++
++    const uint32_t now = mux_clock();
++    if (now - radio_polled_ms < RADIO_POLL_MS) return;
++    radio_polled_ms = now;
++    radio_refresh();
++    wired_refresh();
++    bluetooth_refresh();
++}
++
+ #define CONNECT(NAME, UDATA) static int NAME##_original;
+ CONNECT_ELEMENTS
+ #undef CONNECT
+ 
+ static void show_help(void) {
+     const struct help_msg help_messages[] = {
++        {"radio", translate_specific("Turns the Wi-Fi radio on or off.\n\nOff saves battery and keeps the adapter idle "
++                                     "until turned back on. Unavailable while no Wi-Fi adapter is plugged in.")},
++        {"wired", translate_specific(WIRED_HELP)},
+ #define CONNECT(NAME, UDATA) {UDATA, lang.muxconnect.help.NAME},
+         CONNECT_ELEMENTS
+ #undef CONNECT
+@@ -63,19 +214,24 @@ static void init_navigation_group(void) {
+     static mux_item_t *ui_objects_glyph[ui_count_dynamic];
+     static mux_item_t *ui_objects_panel[ui_count_dynamic];
+ 
++    INIT_OPTION_ITEM(-1, connect, radio, "Wi-Fi", "network", disabled_enabled, 2);
+     INIT_OPTION_ITEM(-1, connect, network, lang.muxconnect.network, "network", NULL, 0);
++    INIT_OPTION_ITEM(-1, connect, bluetooth, lang.muxconnect.bluetooth, "bluetooth", NULL, 0);
++    INIT_OPTION_ITEM(-1, connect, wired, translate_specific(WIRED_LABEL), "wired", wired_options, 1);
+     INIT_OPTION_ITEM(-1, connect, net_adv, lang.muxconnect.net_adv, "netadv", NULL, 0);
+     INIT_OPTION_ITEM(-1, connect, proxy, lang.muxconnect.proxy, "net_proxy", NULL, 0);
+     INIT_OPTION_ITEM(-1, connect, link, lang.muxconnect.link, "link", NULL, 0);
++    wired_glyph();
+     INIT_OPTION_ITEM(-1, connect, services, lang.muxconnect.services, "service", NULL, 0);
+     INIT_OPTION_ITEM(-1, connect, webcode, lang.muxconnect.webcode, "webcode", NULL, 0);
+-    INIT_OPTION_ITEM(-1, connect, bluetooth, lang.muxconnect.bluetooth, "bluetooth", NULL, 0);
+ 
+     reset_ui_groups();
+     add_ui_groups(ui_objects, ui_objects_value, ui_objects_glyph, ui_objects_panel, 1);
+ 
+     if (!visible_network_opt()) {
++        HIDE_OPTION_ITEM(connect, radio);
+         HIDE_OPTION_ITEM(connect, network);
++        HIDE_OPTION_ITEM(connect, wired);
+         HIDE_OPTION_ITEM(connect, net_adv);
+         HIDE_OPTION_ITEM(connect, proxy);
+         HIDE_OPTION_ITEM(connect, link);
+@@ -95,15 +251,31 @@ static void init_navigation_group(void) {
+ static void handle_option_prev(void) {
+     if (msgbox_active) return;
+ 
++    if (radio_focused()) {
++        radio_set(0);
++        return;
++    }
++
+     move_option(mux_get_focused(ui_group_value), -1);
+ }
+ 
+ static void handle_option_next(void) {
+     if (msgbox_active) return;
+ 
++    if (radio_focused()) {
++        radio_set(1);
++        return;
++    }
++
+     move_option(mux_get_focused(ui_group_value), +1);
+ }
+ 
++/* R35S port (M20, decision 66): Direct Link shown (mulink on FunctionFS,
++   usb_f_fs.ko); as upstream, with the network rows */
++static int link_available(void) {
++    return visible_network_opt();
++}
++
+ static void handle_a(void) {
+     if (msgbox_active || hold_call) return;
+ 
+@@ -122,19 +294,41 @@ static void handle_a(void) {
+     } menu_entry;
+ 
+     static const menu_entry entries[ui_count_dynamic] = {
++        {"radio", &kiosk.config.network, menu_option, visible_network_opt},
+         {"net_profile", &kiosk.config.network, menu_general, visible_network_opt},
++        {"btall", &kiosk.config.bluetooth, menu_general, visible_bluetooth_opt},
++        {"net_wired", &kiosk.config.network, menu_general, visible_network_opt},
+         {"netadv", &kiosk.config.net_settings, menu_general, visible_network_opt},
+         {"net_proxy", &kiosk.config.proxy, menu_general, visible_network_opt},
+-        {"link", &kiosk.config.network, menu_general, visible_network_opt},
++        {"link", &kiosk.config.network, menu_general, link_available},
+         {"webserv", &kiosk.config.web_services, menu_general, visible_network_opt},
+-        {"webcode", &kiosk.config.web_services, menu_general, visible_webcode_opt},
+-        {"btall", &kiosk.config.bluetooth, menu_general, visible_bluetooth_opt}
++        {"webcode", &kiosk.config.web_services, menu_general, visible_webcode_opt}
+     };
+ 
+     SELECT_VISIBLE_ENTRY(entries, entry);
+ 
+     if (strcmp(entry->mux_name, "btall") == 0 && !bluetooth_ready()) return;
+ 
++    if (strcmp(entry->mux_name, "radio") == 0) {
++        if (is_ksk(*entry->kiosk_flag)) {
++            kiosk_denied();
++            return;
++        }
++        radio_set(!radio_enabled());
++        return;
++    }
++
++    /* Wi-Fi Network needs the radio: dimmed and closed while it is off or
++       no adapter is plugged in. */
++    if (strcmp(entry->mux_name, "net_profile") == 0 && !(radio_available() && radio_enabled())) {
++        play_sound(snd_error);
++        return;
++    }
++    if (strcmp(entry->mux_name, "net_wired") == 0 && !wired_available()) {
++        play_sound(snd_error);
++        return;
++    }
++
+     switch (entry->action) {
+         case menu_general:
+             if (is_ksk(*entry->kiosk_flag)) {
+@@ -142,6 +336,10 @@ static void handle_a(void) {
+                 return;
+             }
+ 
++            /* the wired editor is muxnetprofile in wired mode */
++            if (strcmp(entry->mux_name, "net_wired") == 0)
++                write_text_to_file_atomic(CONF_CONFIG_PATH "network/profile_name", CHAR, "__wired__");
++
+             play_sound(snd_confirm);
+             load_mux(entry->mux_name);
+ 
+@@ -182,6 +380,8 @@ static void init_elements(void) {
+ 
+     setup_nav((struct nav_bar[]) {{nav_btn_a, lang.generic.select}, {nav_btn_b, lang.generic.back}, {0}});
+ 
++    mux_set_data(ui_lbl_radio_connect, "radio");
++    mux_set_data(ui_lbl_wired_connect, "wired");
+ #define CONNECT(NAME, UDATA) mux_set_data(ui_lbl_##NAME##_connect, UDATA);
+     CONNECT_ELEMENTS
+ #undef CONNECT
+@@ -207,7 +407,14 @@ int muxconnect_main(void) {
+ 
+     init_dropdown_settings();
+ 
+-    init_timer(ui_gen_refresh_task, NULL);
++    radio_shown_available = radio_shown_enabled = -1;
++    radio_refresh();
++    wired_value[0] = '\0';
++    wired_shown_available = bluetooth_shown_ready = -1;
++    wired_refresh();
++    bluetooth_refresh();
++    radio_polled_ms = mux_clock();
++    init_timer(connect_refresh_task, NULL);
+ 
+     mux_input_options input_opts = {
+         .swap_axis = theme.misc.navigation_type == 1,
+diff --git a/module/muxfrontend.c b/module/muxfrontend.c
+index 2b63de2..b25e345 100755
+--- a/module/muxfrontend.c
++++ b/module/muxfrontend.c
+@@ -610,6 +610,8 @@ static const module_entry modules[] = {
+     {"soundfont", "tweakgen", "muxsoundfont", muxsoundfont_main, NULL},
+     {"net_profile", "connect", "muxnetwork", muxnetwork_main, NULL},
+     {"network", "net_profile", "muxnetprofile", muxnetprofile_main, NULL},
++    /* R35S port (M21): Connectivity → Wired Network, muxnetprofile's wired mode */
++    {"net_wired", "connect", "muxnetprofile", muxnetprofile_main, NULL},
+     {"netadv", "connect", "muxnetadv", muxnetadv_main, NULL},
+     {"net_proxy", "connect", "muxnetproxy", muxnetproxy_main, NULL},
+     {"link", "connect", "muxlink", muxlink_main, NULL},
+diff --git a/module/muxnetadv.c b/module/muxnetadv.c
+index 74534dd..773643d 100755
+--- a/module/muxnetadv.c
++++ b/module/muxnetadv.c
+@@ -3,14 +3,44 @@
+ #include "ui/ui_muxnetadv.h"
+ 
+ #define NETADV(NAME, UDATA) 1,
+-enum { ui_count_dynamic = E_SIZE(NETADV_ELEMENTS) };
++enum { ui_count_dynamic = E_SIZE(NETADV_ELEMENTS) + 1 }; /* + Wi-Fi power save */
+ #undef NETADV
+ 
+ #define NETADV(NAME, UDATA) static int NAME##_original;
+ NETADV_ELEMENTS
+ #undef NETADV
+ 
++/* R35S port (M21, issue #4 by BrunoNRS): Wi-Fi power save, first row.
++   The setting file holds 0/1 once the user changed it; missing = the
++   default for the plugged-in dongle, which the network worker writes
++   (on, off for the RTL8821CU that comes up as 0bda:c811: it drops off
++   USB with power save on). A change re-loads the driver (radio off/on). */
++#define POWER_SAVE_FILE CONF_CONFIG_PATH "settings/network/power_save"
++#define POWER_SAVE_DEFAULT RUN_PATH "network/power-save-default"
++#define POWER_SAVE_LABEL "Power Saving"
++#define POWER_SAVE_HELP                                                                                               \
++    "Lets the Wi-Fi adapter sleep between transfers to save battery (Realtek USB adapters). Turn it off if the "      \
++    "adapter drops off or the connection is unstable. Changing it reconnects Wi-Fi. Off by default for RTL8821CU "    \
++    "adapters that show up as 0bda:c811."
++
++static int power_save_original;
++
++static int power_save_current(void) {
++    if (file_exist(POWER_SAVE_FILE)) return read_line_int_from(POWER_SAVE_FILE, 1) != 0;
++    if (file_exist(POWER_SAVE_DEFAULT)) return read_line_int_from(POWER_SAVE_DEFAULT, 1) != 0;
++    return 1;
++}
++
++/* its icon: a theme's own muxnetadv/powersave, else the governor
++   screen's power-save glyph */
++static void power_save_glyph(void) {
++    char embed[MAX_BUFFER_SIZE];
++    if (get_glyph_path(mux_module, "powersave", embed, sizeof(embed))) return;
++    apply_theme_list_glyph(&theme, ui_ico_power_save_netadv, "muxgov", "powersave");
++}
++
+ static int any_netadv_modified(void) {
++    if ((int) mux_option_get(ui_dro_power_save_netadv) != power_save_original) return 1;
+ #define NETADV(NAME, UDATA)                                                                                            \
+     if ((int) mux_option_get(ui_dro_##NAME##_netadv) != NAME##_original) return 1;
+     NETADV_ELEMENTS
+@@ -23,12 +53,14 @@ static void show_help(void) {
+ #define NETADV(NAME, UDATA) {UDATA, lang.muxnetadv.help.NAME},
+         NETADV_ELEMENTS
+ #undef NETADV
++        {"powersave", translate_specific(POWER_SAVE_HELP)},
+     };
+ 
+     gen_help(current_item_index, help_messages, A_SIZE(help_messages), ui_group, items);
+ }
+ 
+ static void init_dropdown_settings(void) {
++    power_save_original = mux_option_get(ui_dro_power_save_netadv);
+ #define NETADV(NAME, UDATA) NAME##_original = mux_option_get(ui_dro_##NAME##_netadv);
+     NETADV_ELEMENTS
+ #undef NETADV
+@@ -42,6 +74,8 @@ static void restore_netadv_options(void) {
+     map_drop_down_to_index(ui_dro_con_retry_netadv, config.settings.network.con_retry, wait_retry_int, 9, 0);
+     map_drop_down_to_index(ui_dro_wait_netadv, config.settings.network.wait, wait_retry_int, 9, 0);
+     map_drop_down_to_index(ui_dro_mod_retry_netadv, config.settings.network.mod_retry, wait_retry_int, 9, 0);
++
++    mux_option_set(ui_dro_power_save_netadv, power_save_current());
+ }
+ 
+ static void save_netadv_options(void) {
+@@ -60,6 +94,17 @@ static void save_netadv_options(void) {
+     CHECK_AND_SAVE_MAP(netadv, wait, "settings/network/wait_timer", wait_retry_int, 9, 0);
+     CHECK_AND_SAVE_MAP(netadv, mod_retry, "settings/network/mod_retry", wait_retry_int, 9, 0);
+ 
++    const int power_save = (int) mux_option_get(ui_dro_power_save_netadv);
++    if (power_save != power_save_original) {
++        is_modified++;
++        if (write_text_to_file_atomic(POWER_SAVE_FILE, INT, power_save)) {
++            const char *args[] = {"/usr/libexec/muos-network/worker", "power-save", NULL};
++            run_exec(args, A_SIZE(args), 1, 0, NULL, NULL);
++        } else {
++            save_failed++;
++        }
++    }
++
+     if (is_modified > 0) {
+         toast_message(lang.generic.saving, tst_wait_f);
+         refresh_config = 1;
+@@ -81,6 +126,7 @@ static void init_navigation_group(void) {
+         lang.muxnetadv.dns_name.quad9
+     };
+ 
++    INIT_OPTION_ITEM(-1, netadv, power_save, translate_specific(POWER_SAVE_LABEL), "powersave", disabled_enabled, 2);
+     INIT_OPTION_ITEM(-1, netadv, system_dns, lang.muxnetadv.system_dns, "systemdns", dns_options, 4);
+     INIT_OPTION_ITEM(-1, netadv, monitor, lang.muxnetadv.monitor, "monitor", disabled_enabled, 2);
+     INIT_OPTION_ITEM(-1, netadv, boot, lang.muxnetadv.boot, "boot", disabled_enabled, 2);
+@@ -91,6 +137,7 @@ static void init_navigation_group(void) {
+     INIT_OPTION_ITEM(-1, netadv, con_retry, lang.muxnetadv.conretry, "conretry", wait_retry_str, 9);
+     INIT_OPTION_ITEM(-1, netadv, wait, lang.muxnetadv.wait, "wait", wait_retry_str, 9);
+     INIT_OPTION_ITEM(-1, netadv, mod_retry, lang.muxnetadv.modretry, "modretry", wait_retry_str, 9);
++    power_save_glyph();
+ 
+     reset_ui_groups();
+     add_ui_groups(ui_objects, ui_objects_value, ui_objects_glyph, ui_objects_panel, 0);
+@@ -144,6 +191,7 @@ static void init_elements(void) {
+ 
+     setup_nav((struct nav_bar[]) {{nav_btn_lr, lang.generic.change}, {nav_btn_b, lang.generic.back}, {0}});
+ 
++    mux_set_data(ui_lbl_power_save_netadv, "powersave");
+ #define NETADV(NAME, UDATA) mux_set_data(ui_lbl_##NAME##_netadv, UDATA);
+     NETADV_ELEMENTS
+ #undef NETADV
+diff --git a/module/muxnetprofile.c b/module/muxnetprofile.c
+index d2ac5c5..7ac7ff1 100755
+--- a/module/muxnetprofile.c
++++ b/module/muxnetprofile.c
+@@ -12,6 +12,29 @@ enum { ui_count_dynamic = E_SIZE(NETWORK_ELEMENTS) };
+ static const char *net_d_args[] = {OPT_PATH NET_SCRIPT, "disconnect", NULL};
+ static const char *net_r_args[] = {OPT_PATH NET_SCRIPT, "restart", NULL};
+ 
++/* R35S port (M21): Connectivity → Wired Network opens this screen in
++   upstream's wired mode on a Wi-Fi device (profile_name "__wired__"; the
++   Wi-Fi paths always write a real name or ""). Its settings live apart
++   from the Wi-Fi ones (network/wired_*: a Wi-Fi profile saved later must
++   not change them), and Save re-applies them through the port's ether
++   script (a USB Ethernet adapter or a phone's USB tethering) instead of
++   restarting Wi-Fi. Back returns to the Wired Network row. */
++static int port_wired = 0;
++#define NET_KEY(KEY) (port_wired ? CONF_CONFIG_PATH "network/wired_" KEY : CONF_CONFIG_PATH "network/" KEY)
++static const char *ether_apply_args[] = {"/usr/libexec/muos-network/ether", "apply", NULL};
++#define WIRED_LEASE RUN_PATH "network/ether-lease"
++
++static int port_wired_requested(void) {
++    char *name = read_line_char_from(CONF_CONFIG_PATH "network/profile_name", 1);
++    const int wired = name && strcmp(name, "__wired__") == 0;
++    free(name);
++    return wired;
++}
++
++static const char *back_target(void) {
++    return port_wired ? "wired" : "net_profile";
++}
++
+ #define PASS_ENCODE "********"
+ 
+ #define CONNECT_SETTLE_TICKS 120
+@@ -124,12 +147,21 @@ static int profile_is_active(void) {
+ }
+ 
+ static int read_ip(char *buf) {
++    /* R35S port: the wired editor shows the wired address (the ether
++       script's), not the menu interface's (Wi-Fi while it is connected) */
++    if (port_wired) {
++        char *address = read_line_char_from(NET_STATUS_DIR "/ether-address", 1);
++        const int found = address && *address;
++        snprintf(buf, IP_OCTET, "%s", found ? address : "");
++        free(address);
++        return found;
++    }
+     return get_network_ipv4_address(buf, IP_OCTET);
+ }
+ 
+ static int live_network_connected(void) {
+     char ssid[MAX_BUFFER_SIZE];
+-    if (read_connected_ssid(ssid)) return 1;
++    if (!port_wired && read_connected_ssid(ssid)) return 1;
+ 
+     char ip[IP_OCTET];
+     return read_ip(ip) && *ip && strcasecmp(ip, "0.0.0.0") != 0;
+@@ -187,6 +219,11 @@ static int sanitise_ssid_name(char *dest, const char *src) {
+ 
+ static void set_connect_value(const char *value) {
+     if (!ui_val_connect_network || !value) return;
++    /* R35S port (round 23): in the Wired Network editor this row is only
++       the Save button; an IP shown on it read as the button's name. The
++       address is on Connectivity's Wired Network row, the state on
++       Internet Status. */
++    if (port_wired) value = "";
+ 
+     const char *curr = mux_text_get(ui_val_connect_network);
+     if (!curr || strcmp(curr, value) != 0) mux_text_set(ui_val_connect_network, value);
+@@ -323,7 +360,7 @@ static void show_connect_failure(const int exit_code) {
+ 
+     mux_text_set(ui_lbl_connect_network, wired_mode ? lang.generic.save : lang.muxnetprofile.connect);
+     nav_scan_hide(wired_mode);
+-    update_network_status(ui_sta_network, &theme, 2);
++    if (!port_wired) update_network_status(ui_sta_network, &theme, 2);
+ }
+ 
+ static void can_scan_check(const int forced_disconnect) {
+@@ -334,11 +371,11 @@ static void can_scan_check(const int forced_disconnect) {
+         char ip[IP_OCTET];
+         if (read_ip(ip) && *ip && strcasecmp(ip, "0.0.0.0") != 0) {
+             set_active_connection_value(1);
+-            update_network_status(ui_sta_network, &theme, 1);
++            if (!port_wired) update_network_status(ui_sta_network, &theme, 1);
+         } else {
+             set_connect_value(lang.generic.not_connected);
+             set_status_value(lang.generic.not_connected);
+-            update_network_status(ui_sta_network, &theme, 2);
++            if (!port_wired) update_network_status(ui_sta_network, &theme, 2);
+         }
+         return;
+     }
+@@ -381,13 +418,14 @@ static int get_current_ip(void) {
+             connecting_phase = 0;
+             viewing_active_profile = 1;
+             set_active_connection_value(1);
+-            update_network_status(ui_sta_network, &theme, 1);
++            /* R35S port: the status bar keeps showing the menu's interface */
++            if (!port_wired) update_network_status(ui_sta_network, &theme, 1);
+             return 1;
+         }
+ 
+         set_connect_value(connecting_phase ? lang.muxnetprofile.status.waiting_ip : lang.generic.not_connected);
+         set_status_value(connecting_phase ? lang.muxnetprofile.status.internet_checking : lang.generic.not_connected);
+-        update_network_status(ui_sta_network, &theme, connecting_phase ? 0 : 2);
++        if (!port_wired) update_network_status(ui_sta_network, &theme, connecting_phase ? 0 : 2);
+         return 0;
+     }
+ 
+@@ -519,12 +557,12 @@ static void restore_network_values(void) {
+     char *profile_name_raw = read_line_char_from(CONF_CONFIG_PATH "network/profile_name", 1);
+ 
+     if (wired_mode) {
+-        const int is_static = read_line_int_from(CONF_CONFIG_PATH "network/type", 1) != 0;
++        const int is_static = read_line_int_from(NET_KEY("type"), 1) != 0;
+ 
+-        char *address = read_line_char_from(CONF_CONFIG_PATH "network/address", 1);
+-        char *subnet = read_line_char_from(CONF_CONFIG_PATH "network/subnet", 1);
+-        char *gateway = read_line_char_from(CONF_CONFIG_PATH "network/gateway", 1);
+-        char *dns = read_line_char_from(CONF_CONFIG_PATH "network/dns", 1);
++        char *address = read_line_char_from(NET_KEY("address"), 1);
++        char *subnet = read_line_char_from(NET_KEY("subnet"), 1);
++        char *gateway = read_line_char_from(NET_KEY("gateway"), 1);
++        char *dns = read_line_char_from(NET_KEY("dns"), 1);
+ 
+         snprintf(current_profile, sizeof(current_profile), "%s", "__wired__");
+         viewing_existing_profile = 1;
+@@ -539,6 +577,20 @@ static void restore_network_values(void) {
+         mux_text_set(ui_val_subnet_network, subnet ? subnet : "");
+         mux_text_set(ui_val_gateway_network, gateway ? gateway : "");
+         mux_text_set(ui_val_dns_network, dns ? dns : "");
++        /* R35S port (M21 round 23): on DHCP, the static fields start from
++           the current lease (ether-lease: address, prefix, router, DNS), so
++           Static needs no typing */
++        if (port_wired && !is_static) {
++            mux_item_t *fields[] = {
++                ui_val_address_network, ui_val_subnet_network, ui_val_gateway_network, ui_val_dns_network
++            };
++            for (size_t i = 0; i < A_SIZE(fields); i++) {
++                if (*mux_text_get(fields[i]) || !file_exist(WIRED_LEASE)) continue;
++                char *value = read_line_char_from(WIRED_LEASE, i + 1);
++                if (value && *value) mux_text_set(fields[i], value);
++                free(value);
++            }
++        }
+         ui_count_static = is_static ? UI_WIRED_STATIC : UI_WIRED_DHCP;
+         pending_password[0] = '\0';
+ 
+@@ -636,7 +688,7 @@ static int save_network_config(void) {
+     escape_wpa_string(ssid ? ssid : "", esc_ssid);
+     snprintf(pass_buf, sizeof(pass_buf), "%s", pending_password);
+ 
+-    if (!write_text_to_file_atomic(CONF_CONFIG_PATH "network/type", INT, idx_type)) save_failed++;
++    if (!write_text_to_file_atomic(NET_KEY("type"), INT, idx_type)) save_failed++;
+     if (!wired_mode) {
+         if (!write_text_to_file_atomic(CONF_CONFIG_PATH "network/ssid", CHAR, ssid ? ssid : "")) save_failed++;
+         if (!write_text_to_file_atomic(CONF_CONFIG_PATH "network/ssid_wpa", CHAR, esc_ssid)) save_failed++;
+@@ -644,18 +696,18 @@ static int save_network_config(void) {
+     }
+ 
+     if (idx_type) {
+-        if (!write_text_to_file_atomic(CONF_CONFIG_PATH "network/address", CHAR, mux_text_get(ui_val_address_network)))
++        if (!write_text_to_file_atomic(NET_KEY("address"), CHAR, mux_text_get(ui_val_address_network)))
+             save_failed++;
+-        if (!write_text_to_file_atomic(CONF_CONFIG_PATH "network/subnet", CHAR, mux_text_get(ui_val_subnet_network)))
++        if (!write_text_to_file_atomic(NET_KEY("subnet"), CHAR, mux_text_get(ui_val_subnet_network)))
+             save_failed++;
+-        if (!write_text_to_file_atomic(CONF_CONFIG_PATH "network/gateway", CHAR, mux_text_get(ui_val_gateway_network)))
++        if (!write_text_to_file_atomic(NET_KEY("gateway"), CHAR, mux_text_get(ui_val_gateway_network)))
+             save_failed++;
+-        if (!write_text_to_file_atomic(CONF_CONFIG_PATH "network/dns", CHAR, mux_text_get(ui_val_dns_network)))
++        if (!write_text_to_file_atomic(NET_KEY("dns"), CHAR, mux_text_get(ui_val_dns_network)))
+             save_failed++;
+     } else {
+-        if (!write_text_to_file_atomic(CONF_CONFIG_PATH "network/address", CHAR, "")) save_failed++;
+-        if (!write_text_to_file_atomic(CONF_CONFIG_PATH "network/subnet", CHAR, "")) save_failed++;
+-        if (!write_text_to_file_atomic(CONF_CONFIG_PATH "network/gateway", CHAR, "")) save_failed++;
++        if (!write_text_to_file_atomic(NET_KEY("address"), CHAR, "")) save_failed++;
++        if (!write_text_to_file_atomic(NET_KEY("subnet"), CHAR, "")) save_failed++;
++        if (!write_text_to_file_atomic(NET_KEY("gateway"), CHAR, "")) save_failed++;
+     }
+ 
+     refresh_config = 1;
+@@ -841,6 +893,9 @@ int handle_navigate(void) {
+         ui_count_static =
+             is_static ? (wired_mode ? UI_WIRED_DHCP : UI_DHCP) : (wired_mode ? UI_WIRED_STATIC : UI_STATIC);
+         toggle_static_panels(is_static);
++        /* R35S port (round 23): the wired type alone is a change to save
++           (B asks instead of dropping it) */
++        if (port_wired) fields_modified = 1;
+ 
+         return 1;
+     }
+@@ -867,6 +922,9 @@ static int wired_config_valid(void) {
+     const char *gateway = mux_text_get(ui_val_gateway_network);
+     const char *dns = mux_text_get(ui_val_dns_network);
+ 
++    /* the port's ether script needs only the address and subnet */
++    if (port_wired) return *address && *subnet;
++
+     return *address && *subnet && *gateway && *dns;
+ }
+ 
+@@ -894,7 +952,8 @@ static void handle_profile_save(void) {
+         connect_settle_ticks = 0;
+         set_connect_value(lang.muxnetprofile.status.waiting_ip);
+         set_status_value(lang.muxnetprofile.status.internet_checking);
+-        run_exec(net_r_args, A_SIZE(net_r_args), 1, 0, NULL, net_connect_check);
++        if (port_wired) run_exec(ether_apply_args, A_SIZE(ether_apply_args), 1, 0, NULL, net_connect_check);
++        else run_exec(net_r_args, A_SIZE(net_r_args), 1, 0, NULL, net_connect_check);
+         return;
+     }
+ 
+@@ -1253,7 +1312,8 @@ static int save_changes(void) {
+ 
+     if (wired_mode) {
+         if (!wired_config_valid() || !save_network_config()) return 0;
+-        run_exec(net_r_args, A_SIZE(net_r_args), 1, 0, NULL, NULL);
++        if (port_wired) run_exec(ether_apply_args, A_SIZE(ether_apply_args), 1, 0, NULL, NULL);
++        else run_exec(net_r_args, A_SIZE(net_r_args), 1, 0, NULL, NULL);
+     } else if (!save_profile_ini() || (viewing_active_profile && !save_network_config())) {
+         return 0;
+     }
+@@ -1265,11 +1325,14 @@ static int save_changes(void) {
+ static void leave(const int save) {
+     if (save && !save_changes()) {
+         play_sound(snd_error);
+-        toast_message(lang.generic.save_fail, tst_wait_m);
++        /* R35S port: a missing wired field is no write error */
++        toast_message(
++            wired_mode && !wired_config_valid() ? lang.muxnetprofile.check : lang.generic.save_fail, tst_wait_m
++        );
+         return;
+     }
+ 
+-    write_text_to_file(MUOS_PDI_LOAD, "w", CHAR, "net_profile");
++    write_text_to_file(MUOS_PDI_LOAD, "w", CHAR, back_target());
+     mux_input_stop();
+ }
+ 
+@@ -1281,7 +1344,7 @@ static void handle_a(void) {
+         if (opt == mux_confirm_yep) {
+             do_forget_profile();
+ 
+-            write_text_to_file(MUOS_PDI_LOAD, "w", CHAR, "net_profile");
++            write_text_to_file(MUOS_PDI_LOAD, "w", CHAR, back_target());
+ 
+             mux_input_stop();
+         }
+@@ -1550,7 +1613,7 @@ static void init_elements(void) {
+         nav_show(nav_btn_y, 0);
+     }
+ 
+-    toggle_static_panels(!config.network.type);
++    toggle_static_panels(!(port_wired ? read_line_int_from(NET_KEY("type"), 1) : config.network.type));
+ 
+ #define NETWORK(NAME, UDATA) mux_set_data(ui_lbl_##NAME##_network, UDATA);
+     NETWORK_ELEMENTS
+@@ -1594,7 +1657,8 @@ int muxnetprofile_main(void) {
+     last_status[0] = '\0';
+ 
+     init_module(__func__);
+-    wired_mode = strcasecmp(device.network.type, "ethernet") == 0;
++    port_wired = strcasecmp(device.network.type, "ethernet") != 0 && port_wired_requested();
++    wired_mode = strcasecmp(device.network.type, "ethernet") == 0 || port_wired;
+     init_theme(1, 0);
+ 
+     init_ui_common_screen(&theme, &device, &lang, wired_mode ? lang.muxnetwork.wired : lang.muxnetprofile.title);
+diff --git a/module/muxnetwork.c b/module/muxnetwork.c
+index da11169..e8b7a08 100755
+--- a/module/muxnetwork.c
++++ b/module/muxnetwork.c
+@@ -335,6 +335,9 @@ static void handle_b(void) {
+     }
+ 
+     play_sound(snd_back);
++    /* R35S port: back on the Wi-Fi Network row of Connectivity (without a
++       hint the first row, the Wi-Fi radio toggle, took the focus). */
++    write_text_to_file(MUOS_PDI_LOAD, "w", CHAR, "network");
+     mux_input_stop();
+ }
+ 
+diff --git a/module/ui/ui_muxconnect.c b/module/ui/ui_muxconnect.c
+index 8094bc1..0b50c31 100755
+--- a/module/ui/ui_muxconnect.c
++++ b/module/ui/ui_muxconnect.c
+@@ -10,8 +10,25 @@
+ CONNECT_ELEMENTS
+ #undef CONNECT
+ 
++/* R35S port: Wi-Fi radio on/off row, first in the list. */
++mux_item_t *ui_pnl_radio_connect;
++mux_item_t *ui_lbl_radio_connect;
++mux_item_t *ui_ico_radio_connect;
++mux_item_t *ui_dro_radio_connect;
++
++/* R35S port (M21): Wired Network row, right below Bluetooth. */
++mux_item_t *ui_pnl_wired_connect;
++mux_item_t *ui_lbl_wired_connect;
++mux_item_t *ui_ico_wired_connect;
++mux_item_t *ui_dro_wired_connect;
++
+ void init_muxconnect(mux_item_t *ui_pnl_content) {
++    CREATE_OPTION_ITEM(connect, radio);
+ #define CONNECT(NAME, UDATA) CREATE_OPTION_ITEM(connect, NAME);
+     CONNECT_ELEMENTS
+ #undef CONNECT
++    CREATE_OPTION_ITEM(connect, wired);
++    /* port order: Wi-Fi, Wi-Fi Network, Bluetooth, Wired Network, ... */
++    mux_set_order(ui_pnl_bluetooth_connect, (int32_t) mux_get_order(ui_pnl_network_connect) + 1);
++    mux_set_order(ui_pnl_wired_connect, (int32_t) mux_get_order(ui_pnl_bluetooth_connect) + 1);
+ }
+diff --git a/module/ui/ui_muxconnect.h b/module/ui/ui_muxconnect.h
+index b4e1121..c8cd80d 100755
+--- a/module/ui/ui_muxconnect.h
++++ b/module/ui/ui_muxconnect.h
+@@ -13,3 +13,13 @@ void init_muxconnect(mux_item_t *ui_pnl_content);
+ 
+ CONNECT_ELEMENTS
+ #undef CONNECT
++
++extern mux_item_t *ui_pnl_radio_connect;
++extern mux_item_t *ui_lbl_radio_connect;
++extern mux_item_t *ui_ico_radio_connect;
++extern mux_item_t *ui_dro_radio_connect;
++
++extern mux_item_t *ui_pnl_wired_connect;
++extern mux_item_t *ui_lbl_wired_connect;
++extern mux_item_t *ui_ico_wired_connect;
++extern mux_item_t *ui_dro_wired_connect;
+diff --git a/module/ui/ui_muxnetadv.c b/module/ui/ui_muxnetadv.c
+index f1ca0c9..d429d22 100755
+--- a/module/ui/ui_muxnetadv.c
++++ b/module/ui/ui_muxnetadv.c
+@@ -10,7 +10,14 @@
+ NETADV_ELEMENTS
+ #undef NETADV
+ 
++/* R35S port (M21): Wi-Fi power save row, first in the list. */
++mux_item_t *ui_pnl_power_save_netadv;
++mux_item_t *ui_lbl_power_save_netadv;
++mux_item_t *ui_ico_power_save_netadv;
++mux_item_t *ui_dro_power_save_netadv;
++
+ void init_muxnetadv(mux_item_t *ui_pnl_content) {
++    CREATE_OPTION_ITEM(netadv, power_save);
+ #define NETADV(NAME, UDATA) CREATE_OPTION_ITEM(netadv, NAME);
+     NETADV_ELEMENTS
+ #undef NETADV
+diff --git a/module/ui/ui_muxnetadv.h b/module/ui/ui_muxnetadv.h
+index 133e38b..4e93a3d 100755
+--- a/module/ui/ui_muxnetadv.h
++++ b/module/ui/ui_muxnetadv.h
+@@ -14,6 +14,11 @@ void init_muxnetadv(mux_item_t *ui_pnl_content);
+ NETADV_ELEMENTS
+ #undef NETADV
+ 
++extern mux_item_t *ui_pnl_power_save_netadv;
++extern mux_item_t *ui_lbl_power_save_netadv;
++extern mux_item_t *ui_ico_power_save_netadv;
++extern mux_item_t *ui_dro_power_save_netadv;
++
+ extern int wait_retry_int[];
+ 
+ extern char *wait_retry_str[];
