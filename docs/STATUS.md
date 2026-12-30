@@ -17,13 +17,13 @@ image** until M25's T3 passes.
 **Now: M25, 2612 Supernova -> v2.0.0: all eight steps done to T2, waits for the
 T3 (below) and then for the user to publish** (decisions 115 to 121; results in
 milestones "M25"). Everything is committed on `main`, nothing is pushed.
-- Test images: `test128-m25d` (developer) and `MustardOS-R36S-port-v2.0.0`
+- Test images: `test128-m25e` (developer) and `MustardOS-R36S-port-v2.0.0`
   (public), both in "Images". Publishing: `build/release/publish-v2.0.0.sh`, run
   by the user after the T3 (it pushes `main`, tags and uploads).
 - Before publishing: look once more for a newer official 2612 patch
   (`MustardOS/release`; the newest was `d6fe7afd8` on 2026-12-30). A newer one
   doesn't hold v2.0.0 back unless it fixes something users would hit.
-- After publishing: m25d becomes the recovery image, m21zb goes; tell the
+- After publishing: m25e becomes the recovery image, m21zb goes; tell the
   reporters of open issues; delete the local public files.
 - How trials work: `build-frontend.sh build 2` -> `stage-supernova.sh 2` ->
   `build-image.sh prepare; build; image NAME` -> `t2-supernova-root.sh image
@@ -113,7 +113,7 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m25d.img.zst` (raw `2994060f…`, p2 `678ee5a2…`; `build/m3a/test128-m25d.p2.img`) | 2612 Supernova, the rootfs of v2.0.0 | on test128 since 2026-12-30; waits for round 41 |
+| `dist/firmware/test128-m25e.img.zst` (raw `dd164127…`, p2 `f8bbdbba…`; `build/m3a/test128-m25e.p2.img`) | 2612 Supernova, the rootfs of v2.0.0 | on test128 since 2026-12-30; waits for round 41 |
 | `dist/firmware/test128-m21zd.img.zst` (raw `f2b30cd0…`, p2 `f7d2d711…`; `build/m3a/test128-m21zd.p2.img`) | m21zc + the gauge fix (Current phase) | on test128 since 2026-12-29 (trial-root T2, then `muos-update`); round 40 passed: **recovery since 2026-12-29** |
 | `dist/firmware/test128-m21zc.img.zst` (raw `9565a825…`, p2 `eeda401d…`; `build/m3a/test128-m21zc.p2.img`) | m21zb + the v1.3.4.3 hotfix (Current phase) | on test128 2026-12-29 (trial-root T2, then `muos-update`); replaced by m21zd |
 | `dist/firmware/test128-m21zb.img.zst` (raw `6b40433d…`, p2 `8184119f…`; `build/m3a/test128-m21zb.p2.img`) | m21za + the v1.3.4.2 hotfix (Current phase) | on test128 2026-12-28 to 29; round 39 passed; recovery until m21zd |
@@ -121,7 +121,7 @@ card, bootloader included (procedures.md).
 | v1.0.0-rc2 … v1.3.4.3 public | on GitHub (v1.3.4.3 = latest, 2026-12-29); local files and source zips deleted | T3 ok |
 
 `port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21zb,
-m21zc, m21zd, m25d; m21zb goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
+m21zc, m21zd, m25e; m21zb goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
 v1.3.4.3 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
@@ -186,7 +186,7 @@ user posted the request for the source), 109 (pirry's N64 core in Pickles), 107 
 
 ## T3 queue
 
-**Round 41 (v2.0.0, before publishing).** test128 is in the console with m25d,
+**Round 41 (v2.0.0, before publishing).** test128 is in the console with m25e,
 as an update from v1.3.4.3 left it; volume 25. Menu in Portuguese.
 1. Menu: walk through every main item; Configuração → Personalização → Estilo do
    menu principal: try two or three styles. Smooth, no wrong texts.
