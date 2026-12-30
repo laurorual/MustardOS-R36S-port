@@ -46,9 +46,20 @@ alert, fonts of the language themes, translatable application names, contrast.
 
 ## Upstream after the pin
 
-Arrives with the next stable release (roadmap interrupt rule). State of
-2026-12-30: main has 11 (frontend) and 10 (internal) commits after the patch
-`d6fe7afd8`, no newer 2612 patch:
+**2612 Release 2** came out on 2026-12-30 (`MustardOS/release`, internal `979c89724`,
+frontend `c56a9ebc`), after v2.0.0 was built on the patch `d6fe7afd8`. What a user of
+the port could notice, not taken yet:
+
+- quick presses missed while a menu or game is busy, and presses ignored just after a
+  screen opens (`common/platform/input.c`: the input loop is rewritten, about 260 lines);
+- small ones: a game `.zip` right in ROMS opens as a folder, a screenshot without any
+  blue isn't saved, shadows drawn in dialogues with Shadow Rendering off, Last Content
+  at start-up ignores Start Fresh;
+- new: Low Storage Warning, Ignore Repeat Presses, Press to Hold, One Hand profile,
+  theme updates in Theme Download, a clearer crash screen, safer save import from
+  RetroArch.
+
+Also after the pin:
 
 - frontend `439c6fd5be`: C and Z buttons in Pickles, stick inversion, new devices;
 - internal: Wi-Fi speed (`7d30669b`) and ADB (`7500ace0`) fixes: not needed, the

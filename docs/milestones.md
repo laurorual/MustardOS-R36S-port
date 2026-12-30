@@ -97,7 +97,8 @@ newest official patch, checked again on 2026-12-30), `build/m25/upstream`.
     loop had ended by then and `S99muos-ui stop` left before clearing the mark.
 - **T2 of m25g** (trial root, pictures checked): restart from the menu without and with the
   fix, Doom (plain, two games, `.doom` folder, hand-written runner) on ext4 and on an exFAT
-  image, EasyRPG with a save kept over a restart, the Power row, the bar over the pmjs engine.
+  image, EasyRPG with a save kept over a restart, the Power row, the bar over the pmjs engine. On p2 since
+  2026-12-30: Blackmoon played, PPSSPP and Hoopervania (32-bit) with the bar.
 - **Not tested:** a second card on 2612 (T3); Device Link with a second
   console; any other model.
 

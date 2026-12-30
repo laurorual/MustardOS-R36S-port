@@ -22,9 +22,8 @@ m25g, which waits for the short round 43 (below) and then for the user to publis
 - Test images: `test128-m25g` (developer) and `MustardOS-R36S-port-v2.0.0`
   (public), both in "Images". Publishing: `build/release/publish-v2.0.0.sh`, run
   by the user after the T3 (it pushes `main`, tags and uploads).
-- Before publishing: look once more for a newer official 2612 patch
-  (`MustardOS/release`; the newest was `d6fe7afd8` on 2026-12-30). A newer one
-  doesn't hold v2.0.0 back unless it fixes something users would hit.
+- The official 2612 **Release 2** came out on 2026-12-30, after our build: what it
+  has is in `docs/upstream-gap.md`; whether v2.0.0 waits for it is decision 3 below.
 - After publishing: m25g becomes the recovery image; answer #16 and #19 (drafts in
   `docs/issues.md`); delete the local public files.
 - How trials work: `build-frontend.sh build 2` -> `stage-supernova.sh 2` ->
@@ -175,6 +174,9 @@ v1.3.4.3 as templates; Portuguese notes in `docs/releases/`.
 2. **A second emulator in Pickles?** (emulator-survey "Moving the other
    standalones into Pickles"). Recommended: try Flycast as an experiment only;
    it replaces the standalone if it is as fast.
+3. **Does v2.0.0 wait for the official Release 2?** Recommended: no. Its main fix for
+   us rewrites the menu's input loop hours after it came out, and rounds 41 and 42 had
+   no missed presses. Publish v2.0.0, then bring Release 2 in the next version.
 
 The latest answered: 118 to 121 (M25), 117 to 115 (v1.3.4.3), 113 (the installer's
 log): decisions.md.
@@ -190,8 +192,8 @@ menu in Portuguese.
 3. Explorar conteúdo → EasyRPG → TestGame: it opens, with sound; B opens its menu, Save;
    Fn+Start, open it again, Load: the save is there.
 4. Explorar conteúdo → External - Ports → Blackmoon Prophecy Remake (the engine of In
-   Stars and Time): the first start shows "Preparing" for several minutes, then the
-   game; volume shows the bar. On the charger, please.
+   Stars and Time): about 40 s black, a "Preparing" screen, then the title; New Game
+   plays, with sound; volume shows the bar.
 5. When there is a second card: its games appear in Explorar conteúdo and open.
 
 Round 42 (m25f, 2026-12-30): OK but for the second card, now 5 above.
