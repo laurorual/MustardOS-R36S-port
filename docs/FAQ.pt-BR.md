@@ -215,11 +215,11 @@ Super Mario 3D Land, em velocidade cheia. Toque em Fn para abrir o menu dele
 **Onde foi parar o gerenciamento de cores?**
 O MustardOS o removeu na 2612 Supernova (v2.0.0 deste port). Os cores que você
 baixou por ele continuam funcionando. Os cores e emuladores de todos os
-sistemas vêm com o firmware; escolha um com Select num jogo ou pasta →
+sistemas vêm com o firmware; escolha um com **X** (Opções) num jogo ou pasta →
 **Núcleo do conteúdo**. Mais programas em Aplicativos → Ferramentas de sistema → Extras.
 
 **Como deixo um jogo lento mais rápido?**
-Desde a v2.0.0, aperte Select no jogo (ou na pasta) e abra **Desempenho**: um
+Desde a v2.0.0, aperte **X** (Opções) no jogo (ou na pasta) e abra **Desempenho**: um
 nível ajusta processador, gráficos e memória juntos. Os padrões já foram
 escolhidos para cada sistema.
 

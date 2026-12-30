@@ -37,6 +37,15 @@
         "dist/firmware/test128-m21zd.manifest",
         "build/m3a/test128-m21zd.p2.img"
       ]
+    },
+    "test128-m25e": {
+      "reason": "MustardOS 2612 Supernova (M25), the rootfs for v2.0.0; T2 passed 2026-12-30, waits for round 41",
+      "files": [
+        "dist/firmware/test128-m25e.img.zst",
+        "dist/firmware/test128-m25e.img.zst.sha256",
+        "dist/firmware/test128-m25e.manifest",
+        "build/m3a/test128-m25e.p2.img"
+      ]
     }
   },
   "keep": {

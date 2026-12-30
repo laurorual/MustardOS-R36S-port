@@ -209,11 +209,11 @@ Fn+Start quits.
 **Where did Core Management go?**
 MustardOS removed it in 2612 Supernova (v2.0.0 of this port). Cores you
 downloaded with it keep working. The cores and emulators for every system
-come with the firmware; choose one with Select on a game or folder →
+come with the firmware; choose one with **X** (Options) on a game or folder →
 **Content Core**. More programs are in Applications → Task Toolkit → Extras.
 
 **How do I make a slow game faster?**
-Since v2.0.0, press Select on the game (or its folder) and open
+Since v2.0.0, press **X** (Options) on the game (or its folder) and open
 **Performance**: one level sets the processor, graphics and memory together.
 The defaults are already chosen for each system.
 

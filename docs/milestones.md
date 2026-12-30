@@ -30,12 +30,24 @@ newest official patch, checked again on 2026-12-30), `build/m25/upstream`.
   RetroArch's saves to `MUOS/save`. T2 with the real v1.3.4.3 data and with a
   December card carrying v1.0.0's marks; a v1.3.4.3 save state (CTR) went on at
   the same spot; m21zd boots and works over migrated data.
-- **T2 on the images m25a–m25d** (pictures checked): every menu screen in
+- **T2 on the images m25a–m25e** (pictures checked): every menu screen in
   English and pt-BR, 24 menu styles, screensavers, layout editor, Chutney,
   dashboard, archives; all standalones and the level bar; Extras installed,
   opened and left; PortMaster with five ports; official PICO-8 and Picante8; 3DS;
   sleep; 5.10 and 4.4 (N64, DC, PSP, PS1, 5/5 sleep cycles, Wi-Fi), back to 5.10.
-@@LATE@@
+- **A 40-minute session** (`t2-m25-soak.sh`: the menu, NES, N64, PS1 and
+  Dreamcast in turn, 28 games): memory available level (786 -> 770 MB), the
+  system's programs neither grow nor restart, no error.
+- **The update as users do it** (Install Firmware Update, v1.3.4.3 -> m25e): 8
+  minutes with the developer card's extra copy; settings, themes and hooks
+  migrated, kernel unchanged.
+- **A new user's first start** (`t2-fresh-card.sh`, an empty card): the installer's
+  screens, Portuguese and the time zone, exFAT; then games with saves, a book, an
+  Extra, PortMaster and 2/2 sleeps on exFAT. The 2606 migration on exFAT too.
+  Install as ext4 over exFAT.
+- **Found on the way:** `ROMS/BOOKS` for Chutney (there was no folder for it).
+  SDL Sopwith (PortMaster) stays black with SDL's PipeWire driver, on v1.3.4.3
+  as well: STATUS "Open problems".
 - **Not tested:** a second card, headphones, Bluetooth and USB Function with a
   PC on 2612 (T3); Device Link with a second console; any other model.
 

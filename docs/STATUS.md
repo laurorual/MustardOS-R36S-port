@@ -43,24 +43,12 @@ Kernels of m21zc and older: `build/m23-gauge`.
 Next milestone: P3, "What to port next" (Decisions for the user, 1). Later: the
 PortMaster submission of Power Bomberman (the user, with help).
 
-**The installer app v0.1.2** (2026-12-27): v0.1.1's log
-(`MustardOS-R36S-Installer-log.txt` in Downloads; round 38 passed) now keeps the
-last five operations (decision 113). Committed (`a03da5f`); tested on Linux (unit
-tests, the app's own update over a log of six); the Android change (the file
-opened to read and write) only compiled. Published 2026-12-27 (GitHub's
-latest).
-
-**In parallel: the installer app** (decisions 105 and 108, roadmap; repository
+**The installer app** (decisions 105, 108 and 113; repository
 `/var/home/lauro/dev/MustardOS-R36S-installer`, GitHub
-`laurorual/MustardOS-R36S-Installer`): **v0.1.0 published 2026-12-26**, with
-this repository's docs written around it (READMEs, install guides, FAQ, v1.3.4
-notes). Tested: install, update, go back and model change on a loop device
-(Linux) and in an Android emulator (byte-exact), the last three on the user's
-phone with test128; Windows' card access on a virtual disk in GitHub Actions
-(its window and setup never ran on a real PC: experimental); the app's own
-update on Linux and the phone.
-A phone mounts p1 when the card goes in and leaves empty `Android/` and
-`LOST.DIR/` folders there (harmless; seen on test128).
+`laurorual/MustardOS-R36S-Installer`): v0.1.2 is the latest (2026-12-27). Tested:
+install, update, go back and model change on Linux and on the user's phone; the
+Windows version's window and setup never ran on a real PC (experimental). A
+phone leaves empty `Android/` and `LOST.DIR/` folders on p1 (harmless).
 
 **M21 leftovers**, fitted in along the way (details: milestones M21):
 - a very large transfer over Wi-Fi (several GB) can pause for minutes and
@@ -77,15 +65,15 @@ A phone mounts p1 when the card goes in and leaves empty `Android/` and
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 is in
-  the console and runs **m21zd** since 2026-12-29 (installed with
-  `muos-update`, as users do; the p2 before it is in
-  `MUOS/trial/p2-previous.img`; the card was reflashed 2026-12-20, p3 restored from
-  `build/m21/backup/test128-p3-20261219`): main = 5.10 `Image-8447404329a2`,
-  DTB `panel0-5346aacd6365`; previous = 5.10 `Image-6bb2dce1c8ce`.
+  "R36S-V12 2023-08-18 Panel 0"; test128 is in the console and runs **m25e**
+  since 2026-12-30 (installed with `muos-update` from v1.3.4.3; p3 was then
+  formatted by the installer, twice, and put back from a backup): main = 5.10
+  `Image-8447404329a2`, DTB `panel0-5346aacd6365`; previous = 4.4
+  `Image-3ec6a3fe9b72`. `MUOS/trial/p2-previous.img` is m21zd: `muos-root-trial`
+  puts it back without a reflash.
 - **original32 holds the public image** (v1.3.4.3 since 2026-12-29, exFAT;
   field updates only): never overwrite it. test128 is the only test card.
-- **p3 dev state:** `MUOS/init` (user_init 1): `00-trial-kmods.sh`,
+- **p3 dev state:** `MUOS/init`, copied to `MUOS/hook/startup` (user_init 0): `00-trial-kmods.sh`,
   `50-t2-headphone.sh`, `52-pf-mesa.sh` (acts on `-pf` kernels only),
   `zz-trial-guard.sh` (`51-t3-psp-vk.sh.off`); `MUOS/kernel`: `glmark2/`,
   `mesa/` (Mesa 24.0.9 + libmali.so.1 shim), `lib/modules/5.10.252-DavOS-pf`;
@@ -100,7 +88,7 @@ A phone mounts p1 when the card goes in and leaves empty `Android/` and
   Stone 2, PSP God of War; BIOS in `MUOS/bios`.
 - Wi-Fi dongle 0bda:c820 in the only USB-C port (a hub or an LED
   keyboard browns it out). `user_init` is 0 on test128 (set it to 1
-  for the trial guard `MUOS/init/zz-trial-guard.sh`), time zone −03.
+  for the trial guard `MUOS/hook/startup/zz-trial-guard.sh`), time zone −03.
 - Access, identity, card layout: procedures.md.
 - `build/a4c`: a sparse arkos4clone clone (scripts, clone DTBs). Host
   disk: storage.md.
@@ -115,8 +103,8 @@ card, bootloader included (procedures.md).
 |---|---|---|
 | `dist/firmware/test128-m25e.img.zst` (raw `dd164127…`, p2 `f8bbdbba…`; `build/m3a/test128-m25e.p2.img`) | 2612 Supernova, the rootfs of v2.0.0 | on test128 since 2026-12-30; waits for round 41 |
 | `dist/firmware/test128-m21zd.img.zst` (raw `f2b30cd0…`, p2 `f7d2d711…`; `build/m3a/test128-m21zd.p2.img`) | m21zc + the gauge fix (Current phase) | on test128 since 2026-12-29 (trial-root T2, then `muos-update`); round 40 passed: **recovery since 2026-12-29** |
-| `dist/firmware/test128-m21zc.img.zst` (raw `9565a825…`, p2 `eeda401d…`; `build/m3a/test128-m21zc.p2.img`) | m21zb + the v1.3.4.3 hotfix (Current phase) | on test128 2026-12-29 (trial-root T2, then `muos-update`); replaced by m21zd |
-| `dist/firmware/test128-m21zb.img.zst` (raw `6b40433d…`, p2 `8184119f…`; `build/m3a/test128-m21zb.p2.img`) | m21za + the v1.3.4.2 hotfix (Current phase) | on test128 2026-12-28 to 29; round 39 passed; recovery until m21zd |
+| `dist/firmware/test128-m21z{b,c}.img.zst` | the rootfs of v1.3.4.2 and an earlier v1.3.4.3 | replaced by m21zd |
+| `MustardOS-R36S-port-v2.0.0` public, `dist/firmware` and `build/release` (source zips) | the same tree as m25e | ready to publish, not published |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.4.3 public | on GitHub (v1.3.4.3 = latest, 2026-12-29); local files and source zips deleted | T3 ok |
 
@@ -159,14 +147,13 @@ v1.3.4.3 as templates; Portuguese notes in `docs/releases/`.
 - **Trial root:** p3 can't be unmounted at shutdown while it runs.
 - **Bluetooth controllers:** Player 2 until chosen for Port 1 (Pickles);
   turning Wi-Fi back on reconnects them (the combo dongle's USB reset).
-- **Menu stalls during an SFTP copy** (round 14, the public image on the
-  R35S): ~3 MB/s to exFAT, CPU 60–89 % idle, iowait ~25 %; dirty 16 % /
-  background 4 % (upstream's Danger defaults). Known issue. M21
-  `t2-io-stall.sh` (test128, ext4 p3, 512 MB over Wi-Fi at 4.5–5 MB/s): a
-  small write waits at most 750 ms at 16/4, 250 at 5/2, 130 at 2/1 (p95
-  20–30 ms, O_DIRECT reads ≤ 40 ms in all); not the multi-second stalls
-  seen on exFAT, which test128 can't show. Default kept (upstream's);
-  re-measure on an exFAT card if users report it.
+- **Menu stalls during an SFTP copy** to an exFAT card (round 14): a known
+  issue; on ext4 a write waits at most 750 ms (`t2-io-stall.sh`, 16/4: upstream's
+  defaults, kept). Re-measure on exFAT if users report it.
+- **SDL Sopwith (PortMaster) shows a black screen** (2026-12-30, v1.3.4.3 too):
+  it waits for ever once its sound is open with `SDL_AUDIODRIVER=pipewire`;
+  `pulseaudio` and `alsa` work, other ports and a test of nine formats open and
+  play fine. Not investigated further.
 - One unexplained clean reboot during the m22g trial-root T2 (at a God
   of War quit; not repeated).
 
@@ -179,10 +166,8 @@ v1.3.4.3 as templates; Portuguese notes in `docs/releases/`.
    standalones into Pickles"). Recommended: try Flycast as an experiment only;
    it replaces the standalone if it is as fast.
 
-The latest answered: 116 and 115 (the order of work, above), 113 (the installer's log keeps five operations), 112 (N64 buttons stay; left stick = D-pad), 111 (the next
-release is v1.3.4.1), 110 (it ships in the public image, source or not; the
-user posted the request for the source), 109 (pirry's N64 core in Pickles), 107 (3DS in `ROMS/3DS`), 106 (Flycast 2022 and PPSSPP
-1.12.3 out), 105 (the installer app).
+The latest answered: 118 to 121 (M25), 117 to 115 (v1.3.4.3), 113 (the installer's
+log): decisions.md.
 
 ## T3 queue
 
@@ -194,7 +179,7 @@ as an update from v1.3.4.3 left it; volume 25. Menu in Portuguese.
    Fn+Start back to the menu; an old save state still loads.
 3. In a game: volume and brightness buttons show the bar; the power button sleeps
    and wakes it, in the menu too.
-4. Select on a game → Desempenho: pick another level, play, put it back.
+4. X on a game → Desempenho: pick another level, play, put it back.
 5. Headphones (jack, and USB-C if at hand): sound moves there and back.
 6. Bluetooth: Configuração → Conectividade → Bluetooth, a headset or controller.
 7. A second card in slot 2: its games appear in Explorar and open.
