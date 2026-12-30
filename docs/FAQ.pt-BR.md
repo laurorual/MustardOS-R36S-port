@@ -47,6 +47,12 @@ Eles ficam em qualquer tipo de atualização.
 Sim, se você atualizou com o app: coloque o cartão de novo no mesmo PC ou
 celular e aperte **Voltar**. Só a última versão fica guardada lá.
 
+Depois de voltar da v2.0.0 à v1.3.4.3, jogos, saves e quase todas as
+configurações ficam como você deixou. Para ter as configurações exatamente
+como eram antes da atualização, coloque o cartão no PC, descompacte
+`MUOS/port/backup-2606.tar.gz` em `MUOS/port` (substitua o que estiver lá) e
+copie os temas que você mudou de `MUOS/port/theme-old` para `MUOS/theme`.
+
 **A atualização diz que falta espaço, ou "Falha no download" com o Wi-Fi
 funcionando.**
 Se a mensagem fala em `need 2.8 GB free on the card` ou em espaço
@@ -205,6 +211,17 @@ Super Mario 3D Land, em velocidade cheia. Toque em Fn para abrir o menu dele
   `MUOS/update`. Uma versão mais nova se instala do mesmo jeito.
 - Jogo criptografado? Ele pode precisar do `aes_keys.txt` do seu console em
   `MUOS/bios/3ds`.
+
+**Onde foi parar o gerenciamento de cores?**
+O MustardOS o removeu na 2612 Supernova (v2.0.0 deste port). Os cores que você
+baixou por ele continuam funcionando. Os cores e emuladores de todos os
+sistemas vêm com o firmware; escolha um com Select num jogo ou pasta →
+**Núcleo do conteúdo**. Mais programas em Aplicativos → Ferramentas de sistema → Extras.
+
+**Como deixo um jogo lento mais rápido?**
+Desde a v2.0.0, aperte Select no jogo (ou na pasta) e abra **Desempenho**: um
+nível ajusta processador, gráficos e memória juntos. Os padrões já foram
+escolhidos para cada sistema.
 
 ## Relatar um problema
 

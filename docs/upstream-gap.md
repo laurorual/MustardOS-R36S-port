@@ -2,18 +2,17 @@
 
 What the current stable MustardOS has and the port lacks, against the
 pin (**2612 Supernova** with its patch `d6fe7afd8`: frontend `95a0250522`,
-internal `d6fe7afd8c`, `upstream-revisions.txt`; v2.0.0, M25). The full 2606 inventory of 2026-11-28, closed by
-M14–M20 (v1.1.3), is in
+internal `d6fe7afd8c`, `upstream-revisions.txt`; v2.0.0, M25). The full 2606
+inventory of 2026-11-28, closed by M14–M20 (v1.1.3), is in
 [archive/upstream-gap-2026-11.md](archive/upstream-gap-2026-11.md).
 
 ## Open
 
 - **Never tested on the port** (compiled in, no T2/T3): Pickles Netplay,
-  RetroAchievements, cheats, run-ahead, macros/turbo, text manuals;
-  launch splashes, passcode, kiosk, Proxy
-  Settings and a static IP on Wi-Fi; Device Link with a second console; USB
-  Function (MTP/ADB) with a PC on the 5.10 kernel (its programs start and stop
-  there; stable on 4.4).
+  RetroAchievements, cheats, run-ahead, macros/turbo, text manuals; passcode,
+  kiosk, Proxy Settings and a static IP on Wi-Fi; Device Link with a second
+  console; USB Function (MTP/ADB) with a PC on the 5.10 kernel (its programs
+  start and stop there; stable on 4.4).
 - **Not taken:** `fixdisk.sh` (the port's S89 checks the card);
   Connect on Wake off (the port's sleep unbinds the Wi-Fi dongle and
   always reconnects; changing it needs the sleep path reworked); Hebrew

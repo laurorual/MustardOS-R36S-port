@@ -4,6 +4,41 @@ Results and checklists of finished Phase 5 milestones, moved out of
 [STATUS.md](STATUS.md). Newest first. The C1–C122 history is in
 [archive/phase4/](archive/phase4/README.md).
 
+## M25 — MustardOS 2612 Supernova, v2.0.0 (2026-12-29/30; T3 pending)
+
+Decisions 118–121. Pins: frontend `95a0250522`, internal `d6fe7afd8c` (the
+newest official patch, checked again on 2026-12-30), `build/m25/upstream`.
+- **SDL 2, not SDL 3:** a tie in 2D and PS1, SDL 3 dearer on N64 (78 % of a core
+  against 69 %). Idle menu 0 % CPU (v1.3.4.3: 8 %).
+- **Frontend and Pickles** (`port/patches/supernova`): the port's screens on
+  2612's mux library; every device setting as a key in
+  `rootfs/opt/muos/device/config`; the port's own Vulkan bridge stays (Mario Kart
+  64: 59–68 % CPU, upstream's 65–77 %), upstream's is the fallback.
+- **Speed against v1.3.4.3** (`t2-m25-ab.sh`, same scenes, CPU % of a core):
+  NES 28 (30), SNES 34 (41), GBA 62–82 (75–87), PS1 37–64 (38–67), N64 60–76
+  (59–68), all at full speed. Pickles skips repeated pictures: fewer flips in a
+  still scene are no slowdown.
+- **Buttons of all models** (T1/T2): `t1-model-input.py` over the 37 shipped
+  DTBs, `t2-clone-input.sh` 5/5 on the bench (an imitation of the clones).
+- **System scripts:** the launch loop with hooks, splashes, Switch Content and
+  performance levels (`muos-governor`); `stage-supernova.sh` makes `/opt/muos`;
+  `.muxupd` files refused (capability `system_update` 0); Syncthing as two
+  Extras; 2606's lists, pins and MTP daemon gone.
+- **Card migration** (S91 `m25-2612`, `muos-seed-share`): settings backup,
+  `danger/cpu_max` 0 → 1512000, dashboard code on, `MUOS/init` copied to
+  `MUOS/hook/startup`, bundled themes renewed (old ones in `MUOS/port/theme-old`),
+  RetroArch's saves to `MUOS/save`. T2 with the real v1.3.4.3 data and with a
+  December card carrying v1.0.0's marks; a v1.3.4.3 save state (CTR) went on at
+  the same spot; m21zd boots and works over migrated data.
+- **T2 on the images m25a–m25d** (pictures checked): every menu screen in
+  English and pt-BR, 24 menu styles, screensavers, layout editor, Chutney,
+  dashboard, archives; all standalones and the level bar; Extras installed,
+  opened and left; PortMaster with five ports; official PICO-8 and Picante8; 3DS;
+  sleep; 5.10 and 4.4 (N64, DC, PSP, PS1, 5/5 sleep cycles, Wi-Fi), back to 5.10.
+@@LATE@@
+- **Not tested:** a second card, headphones, Bluetooth and USB Function with a
+  PC on 2612 (T3); Device Link with a second console; any other model.
+
 ## Hotfix v1.3.4.3 (published 2026-12-29, m21zd)
 
 Decision 115: every recent user issue but #17, then the test for #17.

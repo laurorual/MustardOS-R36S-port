@@ -62,7 +62,7 @@ run() { # LABEL NAME [env] -> rc, table, fs check, state
         esac
     fi
     r=$w/t/restored st=-
-    [ -d "$r" ] && st="factory=$(cat "$r/MUOS/port/config/boot/factory_reset") lang=$(tr " " _ < "$r/MUOS/port/config/settings/general/language") zone=$(cat "$r/MUOS/port/config/localtime") marker=$([ -f "$r/.muos-r35s-data-v1" ] && echo y || echo n) themes=$(ls "$r/MUOS/port/seeded-theme" "$r/MUOS/port/seeded-app" 2>/dev/null | grep -vc ":$") pickles=$(grep -c reicast "$r/MUOS/pickles/coreopt/core/flycast2022.ini" 2>/dev/null) req=$([ -e "$r/MUOS/port/install-storage" ] && echo y || echo n) log=$(grep -c "" "$r/MUOS/log/install-storage.log" 2>/dev/null)"
+    [ -d "$r" ] && st="factory=$(cat "$r/MUOS/port/config/boot/factory_reset") lang=$(tr " " _ < "$r/MUOS/port/config/settings/general/language") zone=$(cat "$r/MUOS/port/config/localtime") marker=$([ -f "$r/.muos-r35s-data-v1" ] && echo y || echo n) themes=$(ls "$r/MUOS/port/seeded-theme" "$r/MUOS/port/seeded-app" 2>/dev/null | grep -vc ":$") pickles=$(grep -c reicast "$r/MUOS/pickles/coreopt/core/flycast.ini" 2>/dev/null) req=$([ -e "$r/MUOS/port/install-storage" ] && echo y || echo n) log=$(grep -c "" "$r/MUOS/log/install-storage.log" 2>/dev/null)"
     inplace="factory=$(cat "$w/t/data/MUOS/port/config/boot/factory_reset") req=$([ -e "$w/t/data/MUOS/port/install-storage" ] && echo y || echo n)"
     echo "case $1: rc=$rc table=[$tab] fs=$fs check=[$chk] state=[$st] data=[$inplace] err=[$(tail -n 1 "$w/t/err")]"
 }

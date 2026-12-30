@@ -44,6 +44,12 @@ They stay in every kind of update.
 Yes, if you updated with the app: put the card in the same PC or phone
 again and press **Go back**. Only the last version is kept there.
 
+After going back from v2.0.0 to v1.3.4.3, games, saves and most settings
+are as you left them. To have the settings exactly as they were before the
+update, put the card in the PC, unpack `MUOS/port/backup-2606.tar.gz` into
+`MUOS/port` (replace what is there) and copy your changed themes from
+`MUOS/port/theme-old` to `MUOS/theme`.
+
 **The update says there is not enough space, or "Download failed" with
 Wi-Fi working.**
 If the message says `need 2.8 GB free on the card` or `Not enough free
@@ -199,6 +205,17 @@ Fn+Start quits.
   [releases](https://github.com/whovian64/pocket-native/releases) to
   `MUOS/update`. A newer version is installed the same way.
 - Encrypted game? It may need your console's `aes_keys.txt` in `MUOS/bios/3ds`.
+
+**Where did Core Management go?**
+MustardOS removed it in 2612 Supernova (v2.0.0 of this port). Cores you
+downloaded with it keep working. The cores and emulators for every system
+come with the firmware; choose one with Select on a game or folder →
+**Content Core**. More programs are in Applications → Task Toolkit → Extras.
+
+**How do I make a slow game faster?**
+Since v2.0.0, press Select on the game (or its folder) and open
+**Performance**: one level sets the processor, graphics and memory together.
+The defaults are already chosen for each system.
 
 ## Reporting a problem
 

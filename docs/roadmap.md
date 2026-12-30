@@ -8,8 +8,9 @@ decisions in [decisions.md](decisions.md), the plan up to v1.1.2 in
 
 ## Where we are
 
-**v1.3.4.3 published 2026-12-29** (GitHub's latest). It matches **MustardOS
-2606.0 Andromeda**, the current stable release (what remains:
+**v2.0.0 is ready to publish** (built 2026-12-30, waits for the T3); GitHub's
+latest is v1.3.4.3 (2026-12-29). v2.0.0 matches **MustardOS 2612 Supernova**,
+the current stable release (what remains:
 [upstream-gap.md](upstream-gap.md)), on the 5.10 kernel with Vulkan (4.4
 one menu option away), with jokubasver's Flycast and PPSSPP, DavStation and
 pirry's YabaSanshiro as the defaults for Dreamcast, PSP, PS1 and Saturn. Models
@@ -22,25 +23,26 @@ and adapters: [supported-devices.md](supported-devices.md).
 | 3 | Faster boot (Other tracks) | userspace: menu 6 s sooner in m21w; loader and kernel to do |
 | – | M21 leftovers (P2) | STATUS "Current phase"; fitted in along the way |
 | – | Test for issue #17: a newer DDR blob (decision 115) | done 2026-12-29: the board has 768 MB, no change |
-| next | 2612 Supernova | **released** (images of 2026-12-26/27, first patch 2026-12-28): interrupts the plan; **M25, in progress** (plan approved 2026-12-29, decisions 118-121): v2.0.0 |
+| – | 2612 Supernova (M25, decisions 118-121) | done to T2: v2.0.0, waits for T3 and publishing |
+| next | What to port next (P3) | the user's decision (STATUS "Decisions for the user") |
 
 ## Rules of the plan (decision 54)
 
 - **Priorities:** P1 upstream parity, P2 the GPU/kernel base, P3 standalone
   emulators upstream doesn't have.
-- **Interrupt rule:** when MustardOS publishes a new stable release (next:
-  2612 Supernova), porting it becomes the next milestone (frontend and
-  internal re-pinned, the port's patches rebased, its new features as P1
-  items); then the plan resumes. Upstream's main branch between releases
-  is not a target. 2612 Supernova is out since 2026-12-27; releases are in the
-  repository `MustardOS/release` (`internal` and `frontend` still show 2606.0 as
-  the latest); its images are built from internal `3b415fa0b`.
-  What is coming: upstream-gap "Upstream after the pin".
+- **Interrupt rule:** when MustardOS publishes a new stable release, porting
+  it becomes the next milestone (frontend and internal re-pinned, the port's
+  patches rebased, its new features as P1 items); then the plan resumes. Upstream's main branch between releases
+  is not a target. Releases are in the repository `MustardOS/release`
+  (`internal` and `frontend` may still show an older one as the latest); 2612's
+  patches come as `.muxupd` files there. What is new since the pin:
+  upstream-gap.
 - **p2 budget:** the root partition is 1 GiB and updates can't resize it;
   the cores and standalone emulators are packed (decision 86), ~336 MB free
   at m19d. System pieces and small assets go to p2; large optional content
-  (cores, game data, soundfonts, big applications) goes to p3 through Core
-  Management and Task Toolkit → Extras (decisions 55–56).
+  (cores, game data, soundfonts, big applications) goes to p3 through Task
+  Toolkit → Extras (decisions 55–56; Core Management went with 2612,
+  decision 119).
 
 ## P1 — upstream parity
 
@@ -218,3 +220,4 @@ it doesn't reopen the GPU driver question by itself.
 | P3 | v1.3.4.1 | Mupen64Plus-pirry as the N64 default, the left stick as the D-pad |
 | – | v1.3.4.2 | hotfix: clone volume keys and sticks on 5.10, memory compaction, Wi-Fi signal, card folders |
 | – | v1.3.4.3 | hotfix: battery screen when the charger starts the console, SDL3 ports, save files hidden, battery capacity, ports' clean end, Scrappy over USB tethering |
+| M25 | v2.0.0 (waits for T3) | MustardOS 2612 Supernova: menu styles, Chutney, performance levels, the dashboard's file manager |
