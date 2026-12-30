@@ -104,6 +104,12 @@ case "${1:-}" in
     /usr/libexec/muos-rumble-setup event startup > /dev/null 2>&1 & # M4e (needs a motor)
     ;;
  stop)
+    # M25: muxfrontend sets this at its start and warns of a power loss when
+    # it finds it set at the next boot (upstream's halt.sh clears it; the
+    # port shuts down without that script). Before the check below: after
+    # "Shut Down" in the menu the loop has already ended by itself.
+    echo 0 > /opt/muos/config/system/used_reset
+    sync
     running || exit 0
     pid=$(cat "$state/loop.pid")
     # start-stop-daemon -b double-forks: the group leader is not $pid.
@@ -113,11 +119,6 @@ case "${1:-}" in
     n=0; while kill -0 "-$group" 2>/dev/null && [ "$n" -lt 100 ]; do sleep 0.1; n=$((n+1)); done
     kill -KILL "-$group" 2>/dev/null || :
     rm -f "$state/loop.pid"
-    # M25: muxfrontend sets this at its start and warns of a power loss when
-    # it finds it set at the next boot (upstream's halt.sh clears it; the
-    # port shuts down without that script)
-    echo 0 > /opt/muos/config/system/used_reset
-    sync
     ;;
  status) running ;;
  *) echo 'Usage: S99muos-ui start|stop|status' >&2; exit 2 ;;

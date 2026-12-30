@@ -11,14 +11,18 @@
 #          settings/led/low     0 red (default), 1 blue, 2 blue+red, 3 off,
 #                               4 red blinking
 #          settings/led/sleep   0 as before (default), 1 off
-#   muos-led normal|low   set the situation (remembered in /run/muos/led.state)
+#          settings/led/charge  0 as normal (default), 1 off (issue #19: only
+#                               the red charge LED while the cable is in)
+#   muos-led normal|low|charge   set the situation (remembered in /run/muos/led.state)
 #   muos-led sleep|wake   muos-suspend, around the backlight
 #   muos-led refresh      apply the settings again (Power screen save)
+#   muos-led hold|release muos-charge, around the battery screen of a console
+#                         that is off: the LED off, situations only stored
 #   muos-led show COLOUR  blue|red|both|off, for tests
 #   muos-led status
 #   /run/muos/led.lines: "one" or "two", written on every hardware use: the
 #   Power screen offers only what the LED can show (one line: blue or red,
-#   no Off/Both, no sleep row)
+#   no Off/Both, no sleep or charger row)
 # Hardware: the R35S and dArkOSen's other models drive GPIO 77 (G2_B5), a
 # single bicolour line (arkos4clone's "origin" DTBs: led-gpio, high red,
 # low blue): blue+red shows red and off shows blue (the pin as input also
@@ -31,7 +35,7 @@ set -u
 cfgdir=${MUOS_CONFIG_DIR:-/opt/muos/config}
 run=${MUOS_RUN_DIR:-/run/muos}
 gpio=/sys/class/gpio
-state=$run/led.state blinkpid=$run/led.blink.pid
+state=$run/led.state blinkpid=$run/led.blink.pid hold=$run/led.hold
 
 cfg() { v=$(cat "$cfgdir/settings/led/$1" 2>/dev/null); case $v in ''|*[!0-9]*) echo "$2" ;; *) echo "$v" ;; esac; }
 is_clone() {
@@ -73,11 +77,13 @@ stop_blink() {
 colour() { # SITUATION -> blue|red|both|off|blink
     case $1 in
         low) case $(cfg low 0) in 1) echo blue ;; 2) echo both ;; 3) echo off ;; 4) echo blink ;; *) echo red ;; esac ;;
+        charge) if [ "$(cfg charge 0)" = 1 ]; then echo off; else colour normal; fi ;;
         *) case $(cfg normal 0) in 1) echo red ;; 2) echo both ;; 3) echo off ;; *) echo blue ;; esac ;;
     esac
 }
 apply() { # SITUATION
     stop_blink
+    [ -e "$hold" ] && { hw off; return 0; }
     c=$(colour "$1")
     if [ "$c" = blink ]; then
         hw red
@@ -87,13 +93,15 @@ apply() { # SITUATION
         hw "$c"
     fi
 }
-current() { s=$(cat "$state" 2>/dev/null); [ "$s" = low ] && echo low || echo normal; }
+current() { s=$(cat "$state" 2>/dev/null); case $s in low|charge) echo "$s" ;; *) echo normal ;; esac; }
 
 case "${1:-}" in
-    normal|low) mkdir -p "$run"; echo "$1" > "$state"; apply "$1" ;;
+    normal|low|charge) mkdir -p "$run"; echo "$1" > "$state"; apply "$1" ;;
     refresh|wake) apply "$(current)" ;;
+    hold) mkdir -p "$run"; : > "$hold"; stop_blink; hw off ;;
+    release) rm -f "$hold"; apply "$(current)" ;;
     sleep) [ "$(cfg sleep 0)" = 1 ] && { stop_blink; hw off; }; : ;;
     show) stop_blink; hw "${2:?show blue|red|both|off}" ;;
     status) echo "state $(current) colour $(colour "$(current)") sleep $(cfg sleep 0)$(is_clone && echo ' clone')" ;;
-    *) sed -n '2,20p' "$0"; exit 2 ;;
+    *) sed -n '2,26p' "$0"; exit 2 ;;
 esac

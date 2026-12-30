@@ -77,6 +77,27 @@ newest official patch, checked again on 2026-12-30), `build/m25/upstream`.
   port, N64 and PICO-8 resumed, DraStic's Fn menu, the guard beside a normal
   DavStation start and against a stand-in that never draws, mReader, XRoar and
   OpenBOR, Scrappy, the Web Services page, one sleep cycle; then `write-p2`.
+- **T3 round 42** (2026-12-30, m25f): 1 to 4 and 6 OK (original32 updated by the
+  installer app from v1.3.4.3; checked over SSH: migrations, saves, states and logs
+  fine); 5 (second card) still to do, the user has no card for it.
+- **The open issues before the release (m25g):**
+  - #16 PrBoom: on exFAT and FAT32 no Doom game opened (`doom-provision.sh` links
+    the WADs; `ln`'s error became the file name). It names them by path now
+    (`port/patches/supernova/scripts`), loads one WAD when one is opened (two games in
+    a folder were mixed) and puts states made with other files aside (PrBoom
+    crashes on them). Wolfenstein 3D: a copy where links fail.
+  - #16 EasyRPG: the core (`build-cores.sh`, `cores/easyrpg.sh`, 15 MB, its libraries
+    linked in, ICU's data cut to the converters) and `ROMS/EASYRPG`.
+  - #16 In Stars and Time: the volume bar dropped every frame of the pmjs engine
+    (hardware-findings); reproduced and fixed with Blackmoon Prophecy Remake.
+  - #19: the centre LED off on the battery screen (`muos-led hold`) and, as a
+    choice, while the charger is connected (Power, `settings/led/charge`). Two-line
+    consoles only: T1 and simulated.
+  - The power-loss notice came after every shutdown or restart from the menu: the
+    loop had ended by then and `S99muos-ui stop` left before clearing the mark.
+- **T2 of m25g** (trial root, pictures checked): restart from the menu without and with the
+  fix, Doom (plain, two games, `.doom` folder, hand-written runner) on ext4 and on an exFAT
+  image, EasyRPG with a save kept over a restart, the Power row, the bar over the pmjs engine.
 - **Not tested:** a second card on 2612 (T3); Device Link with a second
   console; any other model.
 

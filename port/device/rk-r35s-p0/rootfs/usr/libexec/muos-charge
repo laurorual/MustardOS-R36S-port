@@ -29,7 +29,11 @@ wanted)
 run)
     rm -f /tmp/charger_exit
     /usr/libexec/muos-governor powersave > /dev/null 2>&1
+    # issue #19: only the red charge LED, as on a console that is off (the
+    # one-wire LED of the R35S has no off: it stays blue)
+    /usr/libexec/muos-led hold 2>/dev/null
     /opt/muos/frontend/module/muxcharge
+    /usr/libexec/muos-led release 2>/dev/null
     # a screen that failed leaves no answer: the menu
     [ "$(cat /tmp/charger_exit 2>/dev/null)" != 1 ] ;;
 *) sed -n '7,9p' "$0"; exit 2 ;;

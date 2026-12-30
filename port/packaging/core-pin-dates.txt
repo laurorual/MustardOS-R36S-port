@@ -8,6 +8,7 @@ bluemsx_libretro.so 2026-11-25
 cap32_libretro.so 2026-10-30
 chailove_libretro.so 2026-11-29
 dosbox_pure_libretro.so 2026-11-05
+easyrpg_libretro.so 2026-12-23
 ecwolf_libretro.so 2026-08-20
 fake08_libretro.so 2026-06-13
 fbneo_libretro.so 2026-11-28

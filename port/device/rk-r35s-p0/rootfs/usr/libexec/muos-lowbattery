@@ -19,7 +19,8 @@
 # would have let a gauge error power off a battery with charge left.
 # The kernel (ODROIDGOA) still powers off by itself below 3300 mV.
 # M22: the centre LED as upstream's device led/low: muos-led low while the
-# low battery warning is up (cleared by charging), muos-led normal
+# low battery warning is up (cleared by charging), muos-led charge while
+# the charger is connected, muos-led normal
 # otherwise; colours per model and the user's choices are muos-led's.
 # M19 (5.10, round 20 battery cycle): the 5.10 BSP gauge has no zero
 # algorithm, so under a game load (~0.8-1 A) the loaded voltage reaches
@@ -53,8 +54,8 @@ empty() {
     poweroff
 }
 ledbin=${MUOS_LED_BIN:-/usr/libexec/muos-led} ledstate=
-led() { # 0 normal, 1 low: muos-led on a change only
-    want=normal; [ "$1" = 1 ] && want=low
+led() { # 0 normal, 1 low, 2 charger connected: muos-led on a change only
+    case $1 in 1) want=low ;; 2) want=charge ;; *) want=normal ;; esac
     [ "$want" = "$ledstate" ] && return 0
     ledstate=$want; "$ledbin" "$want" 2>/dev/null; :
 }
@@ -73,7 +74,8 @@ while :; do
     fi
     if [ "$g" -ne 0 ] || [ "$c" -gt "$(cfg settings/power/low_battery 25)" ]; then
         [ ! -e "$ovl" ] || { rm -f "$ovl"; say "battery ok ($c%, charging=$g)"; }
-        low=0 ignored=; led 0
+        low=0 ignored=
+        if [ "$g" -ne 0 ]; then led 2; else led 0; fi
     else
         [ -e "$ovl" ] || { : > "$ovl"; say "low battery warning ($c%)"; }
         led 1

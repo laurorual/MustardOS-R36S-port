@@ -84,6 +84,7 @@ the bundle), patches in `port/patches/cores`.
 | quasi88 (BSD-3-Clause), potator (Unlicense), gw (Zlib), neocd (LGPL-3.0), np2kai (MIT) (M16) | pinned in `build-cores.sh` (np2kai with `port/patches/cores/np2kai`) | as listed | open |
 | tic80 (MIT), ardens (MIT), vircon32 (BSD-3-Clause), chailove (MIT), mgba (MPL-2.0), swanstation (GPL-3.0), gearboy (GPL-3.0) (M16 batch 2) | pinned in `build-cores.sh` | as listed | open |
 | arqGBA v2.7 (P3) | Arqulation/arqGBA `1ff6b70f` with its submodule arqulators | GPL-2.0; parts MPL-2.0 (mGBA) and MIT (SameBoy) | open |
+| EasyRPG Player (M25, issue #16), with liblcf, fmt, inih, pixman, ICU, Ogg, Vorbis, Opus, Opusfile, mpg123, SpeexDSP and libxmp linked in | pinned in `build-cores.sh` (`deps`), MustardOS's pins; the archives are in the core's source tar | GPL-3.0; parts MIT, Unicode-3.0, BSD, LGPL-2.1 (mpg123) | open |
 | Genesis Plus GX, Snes9x (M16 batch 2) | pinned in `build-cores.sh` | non-commercial (their own licences) | open (NC, see conditions) |
 | PrBoom `prboom.wad`, ECWolf `ecwolf.pk3`, Cave Story data (M16) | internal `550cc58f` init/MUOS/bios (hash-checked in `build-image.sh`) | GPL-2.0 (the two engine files); Cave Story: freeware by Studio Pixel, redistributed as by libretro and MustardOS | open (engine files); community practice (Cave Story) |
 | bluemsx | libretro/blueMSX-libretro `e3086eb5` | GPL-2.0 | open |

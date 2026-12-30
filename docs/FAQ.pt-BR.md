@@ -218,6 +218,16 @@ Super Mario 3D Land, em velocidade cheia. Toque em Fn para abrir o menu dele
 - Jogo criptografado? Ele pode precisar do `aes_keys.txt` do seu console em
   `MUOS/bios/3ds`.
 
+**Como coloco jogos de Doom e de RPG Maker?**
+- **Doom:** copie o `.wad` (`doom.wad`, `doom2.wad`, ou um mod ao lado do jogo de
+  que ele precisa) para `ROMS/DOOM`. Para um mod com vários arquivos, crie uma
+  pasta com o nome terminado em `.doom` (`Meu Mod.doom`) com o `.wad` do jogo e
+  todos os arquivos do mod: o menu mostra a pasta como um jogo só.
+- **RPG Maker 2000 e 2003:** coloque a pasta do jogo num `.zip` e copie para
+  `ROMS/EASYRPG`. Salve dentro do jogo: os saves ficam numa pasta ao lado do
+  `.zip`. Os RPG Makers mais novos (XP, VX, MV, MZ) não funcionam assim; alguns
+  jogos deles estão no PortMaster.
+
 **Onde foi parar o gerenciamento de cores?**
 O MustardOS o removeu na 2612 Supernova (v2.0.0 deste port). Os cores que você
 baixou por ele continuam funcionando. Os cores e emuladores de todos os

@@ -421,6 +421,21 @@ static struct hook *hook_of(const int kind, const int slot) {
     void *p = next_sym(NULL, hook_name[kind]);
     if (!p) { // linked by a library that was loaded RTLD_LOCAL: the one looked up, if any
         *h = hooks[kind][1];
+        if (h->real) return h;
+        // none was (issue #16, In Stars and Time: a Node.js addon linked to SDL2):
+        // the loaded library by its name, or every frame would be dropped
+        static const char *const libs[HOOK_KINDS][3] = {
+            {"libSDL2-2.0.so.0", "libSDL3.so.0"}, {"libSDL2-2.0.so.0", "libSDL3.so.0"}, {"libEGL.so.1", "libEGL.so", "libmali.so.1"}};
+        for (int i = 0; i < 3 && !h->real; i++) {
+            void *l = libs[kind][i] ? dlopen(libs[kind][i], RTLD_NOW | RTLD_NOLOAD) : NULL;
+            if (!l) continue;
+            p = real_dlsym(l, hook_name[kind]);
+            if (p && p != (void *) SDL_GL_SwapWindow && p != (void *) SDL_RenderPresent && p != (void *) eglSwapBuffers) {
+                h->lib = l;
+                h->real = p;
+                *(kind == EGL_SWAP ? &egl_lib : &sdl_lib) = l;
+            }
+        }
         return h;
     }
     if (dladdr(p, &in) && in.dli_fname) h->lib = dlopen(in.dli_fname, RTLD_NOW | RTLD_NOLOAD);

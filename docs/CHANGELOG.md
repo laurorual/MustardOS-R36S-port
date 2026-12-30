@@ -41,6 +41,17 @@ Better on this console:
   ended and started again by itself.
 - Screenshots of PlayStation games have the right colours.
 - Newer emulators: arqGBA 2.7 (GBA) and YabaSanshiro-pirry (Saturn).
+- **RPG Maker 2000 and 2003 games** (EasyRPG, issue #16): put the game in a
+  `.zip` in `ROMS/EASYRPG`.
+- **Doom and Wolfenstein 3D open on exFAT and FAT32 cards** (issue #16). With
+  several Doom games in one folder, each one opens by itself; they were mixed
+  together.
+- **PortMaster games on the pmjs engine show their picture** (In Stars and Time,
+  issue #16): the volume and brightness bar kept it off the screen.
+- **Only the red LED on the charger** (issue #19), on consoles whose centre LED
+  can be off: always on the battery screen of a console that is off, and with
+  the console on if you want it (Configuration → Power → Centre LED on the
+  Charger).
 - **The menu rests completely** when nothing moves: 0 % of the processor
   instead of 8 %.
 - Installed Extras (mReader, OpenBOR and others) open right after the

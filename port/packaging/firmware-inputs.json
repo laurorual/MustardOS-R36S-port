@@ -7575,7 +7575,7 @@
    "path": "/usr/lib/muos-levelbar.so",
    "type": "file",
    "mode": "755",
-   "sha256": "8c40d9354bfd974852b93de8f48bd6491260ced165211976fc84be4b88651a94",
+   "sha256": "790f6546eb476bb8992fd5e98f37a3f6efce1a32e65500622e456ed78cfe39d5",
    "origin": "build/m12/levelbar/tree/usr/lib/muos-levelbar.so"
   },
   {
@@ -9266,7 +9266,7 @@
    "path": "/usr/lib32/libmuos-levelbar.so",
    "type": "file",
    "mode": "755",
-   "sha256": "6bcbcff4c9374d8d06b9a40ac583fbbf7f9ef269fde831860ce7805866940db0",
+   "sha256": "81e78578f9cf062e0b70f04b333d388d1397cbb69db932e62c381719cdc8cc0b",
    "origin": "build/m12/levelbar/tree/usr/lib32/muos-levelbar.so"
   },
   {
@@ -11386,7 +11386,7 @@
    "path": "/usr/lib32/muos-levelbar.so",
    "type": "file",
    "mode": "755",
-   "sha256": "2474c38bdb8a987ae4a39e47b5d830ceddec3686e28a992bd81883b8dcb28a54",
+   "sha256": "81e78578f9cf062e0b70f04b333d388d1397cbb69db932e62c381719cdc8cc0b",
    "origin": "build/m12/levelbar/tree/usr/lib32/muos-levelbar.so"
   },
   {
@@ -14493,6 +14493,13 @@
    "mode": "644",
    "sha256": "f6a15bb8ac40718df6f68e442913e73040eaa47dbde53c06fb36ce285e01f5a2",
    "origin": "build/m19/stage/lib/modules/5.10.252-DavOS2/kernel/net/wireless/lib80211_crypt_wep.ko"
+  },
+  {
+   "path": "/opt/muos/share/core/easyrpg_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "e2b5703143d9a56ec01d0cbc089719f9944e969daa86f4f254587177a80c3dd9",
+   "origin": "build/m3c/cores/out/easyrpg_libretro.so"
   }
  ],
  "remove": [

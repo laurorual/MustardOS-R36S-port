@@ -11,21 +11,22 @@ in `archive/`); hardware facts:
 ## Current phase
 
 Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
-**v1.3.4.3 is GitHub's latest release** (2026-12-29); **m21zd stays the recovery
-image** until M25's T3 passes.
+**v1.3.4.3 is GitHub's latest release** (2026-12-29); **m25f is the recovery
+image** (round 42 passed).
 
-**Now: M25, 2612 Supernova -> v2.0.0: round 41 passed but for two items the user
-still has to do; its findings are fixed in m25f, which waits for the short round
-42 (below) and then for the user to publish** (decisions 115 to 121; results in
-milestones "M25"). Everything is committed on `main`, nothing is pushed.
-- Test images: `test128-m25f` (developer) and `MustardOS-R36S-port-v2.0.0`
+**Now: M25, 2612 Supernova -> v2.0.0: round 42 passed but for the second card (the user
+has none yet). The open issues (#16, #19) and the false power-loss notice are fixed in
+m25g, which waits for the short round 43 (below) and then for the user to publish**
+(decisions 115 to 121; results in milestones "M25"). Everything is committed on
+`main`, nothing is pushed.
+- Test images: `test128-m25g` (developer) and `MustardOS-R36S-port-v2.0.0`
   (public), both in "Images". Publishing: `build/release/publish-v2.0.0.sh`, run
   by the user after the T3 (it pushes `main`, tags and uploads).
 - Before publishing: look once more for a newer official 2612 patch
   (`MustardOS/release`; the newest was `d6fe7afd8` on 2026-12-30). A newer one
   doesn't hold v2.0.0 back unless it fixes something users would hit.
-- After publishing: m25f becomes the recovery image, m21zb goes; tell the
-  reporters of open issues; delete the local public files.
+- After publishing: m25g becomes the recovery image; answer #16 and #19 (drafts in
+  `docs/issues.md`); delete the local public files.
 - How trials work: `build-frontend.sh build 2` -> `stage-supernova.sh 2` ->
   `build-image.sh prepare; build; image NAME` -> `t2-supernova-root.sh image
   NAME`, `boot`; a plain reboot returns to p2. Edit the frontend in
@@ -36,9 +37,9 @@ core's source comes "soon", and asked to keep the "pirry" tag in its name (we
 do). When it is out: check that it matches v1.5.1, then add it to the source
 bundle, LICENSING and THIRD-PARTY.
 
-**Issue #19 stays open:** cbox93 is asked to repeat a charge with the console off
-(fixed on the R35S with 5.10; on 4.4 only started; not seen on their
-R36S-V20). Not confirmed on a clone: the LED part of v1.3.4.2 (`muos-led`).
+**Issue #19:** the % after a charge with the console off is confirmed right (cbox93,
+2026-12-30). What is left is the LED, fixed in m25g; `muos-led` was never seen on a
+clone by us.
 Kernels of m21zc and older: `build/m23-gauge`.
 
 Next milestone: P3, "What to port next" (Decisions for the user, 1). Later: the
@@ -63,15 +64,15 @@ phone leaves empty `Android/` and `LOST.DIR/` folders on p1 (harmless).
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 is in the console and runs **m25f**
+  "R36S-V12 2023-08-18 Panel 0"; test128 is in the console and runs **m25g**
   since 2026-12-30 (`write-p2` after the trial-root T2; m25e came with
   `muos-update` from v1.3.4.3; p3 was then
   formatted by the installer, twice, and put back from a
   backup, the games from the host and the PortMaster ports by harbourmaster): main = 5.10
   `Image-8447404329a2`, DTB `panel0-5346aacd6365`; previous = 4.4
-  `Image-3ec6a3fe9b72`. `MUOS/trial/p2-previous.img` is m25e: `muos-root-trial`
+  `Image-3ec6a3fe9b72`. `MUOS/trial/p2-previous.img` is m25f: `muos-root-trial`
   puts it back without a reflash.
-- **original32 holds the public image** (v1.3.4.3 since 2026-12-29, exFAT;
+- **original32 holds the public image** (v2.0.0 of round 42 since 2026-12-30, exFAT;
   field updates only): never overwrite it. test128 is the only test card.
 - **p3 dev state:** `MUOS/init`, copied to `MUOS/hook/startup` (user_init 0): `00-trial-kmods.sh`,
   `50-t2-headphone.sh`, `52-pf-mesa.sh` (acts on `-pf` kernels only),
@@ -101,16 +102,16 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m25f.img.zst` (raw `a58403b3…`, p2 `c4abeae6…`; `build/m3a/test128-m25f.p2.img`) | m25e + the fixes of round 41, the rootfs of v2.0.0 | on test128 since 2026-12-30; waits for round 42 |
+| `dist/firmware/test128-m25g.img.zst` (raw `83edd0b7…`, p2 `2c72770d…`; `build/m3a/test128-m25g.p2.img`) | m25f + the open issues, the rootfs of v2.0.0 | on test128 since 2026-12-30; waits for round 43 |
+| `dist/firmware/test128-m25f.img.zst` (raw `a58403b3…`, p2 `c4abeae6…`; `build/m3a/test128-m25f.p2.img`) | m25e + the fixes of round 41 | round 42 passed: **recovery since 2026-12-30** |
 | `dist/firmware/test128-m25e.img.zst` | 2612 Supernova as round 41 tested it | replaced by m25f |
-| `dist/firmware/test128-m21zd.img.zst` (raw `f2b30cd0…`, p2 `f7d2d711…`; `build/m3a/test128-m21zd.p2.img`) | m21zc + the gauge fix (Current phase) | on test128 since 2026-12-29 (trial-root T2, then `muos-update`); round 40 passed: **recovery since 2026-12-29** |
-| `dist/firmware/test128-m21zc.img.zst` | the rootfs of an earlier v1.3.4.3 | replaced by m21zd |
-| `MustardOS-R36S-port-v2.0.0` public, `dist/firmware` and `build/release` (source zips) | the same tree as m25f | ready to publish, not published |
+| `dist/firmware/test128-m21zd.img.zst` | the rootfs of v1.3.4.3 | the last 2606 image |
+| `MustardOS-R36S-port-v2.0.0` public, `dist/firmware` and `build/release` (source zips) | the same tree as m25g | ready to publish, not published |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.4.3 public | on GitHub (v1.3.4.3 = latest, 2026-12-29); local files and source zips deleted | T3 ok |
 
-`port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21zc,
-m21zd, m25e, m25f; m21zc goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
+`port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21zd,
+m25e, m25f, m25g; m25e goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
 v1.3.4.3 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
@@ -180,28 +181,17 @@ log): decisions.md.
 
 ## T3 queue
 
-**Round 42 (v2.0.0, before publishing).** test128 is in the console with m25f;
+**Round 43 (v2.0.0, before publishing).** test128 is in the console with m25g;
 menu in Portuguese.
-1. Configuração → Personalização → Tema → Tema alternativo: choose one; the menu
-   takes it. Put `muOS` back.
-2. Explorar conteúdo → Nintendo 64 → a game: play, Fn+Start, open it again: it goes
-   on at the same spot. Volume and Fn+Volume: the bar has its icon.
-3. Explorar conteúdo → Nintendo DS → a game: a short tap of Fn opens DraStic's
-   menu, B closes it.
-4. Configuração → Conectividade → Serviços web: turn Painel Web on, open
-   `http://muos.local` on the phone and on the PC; then the address with numbers.
-   The SSH and SFTP screens show address, port, user and password.
-5. A second card in slot 2: its games appear in Explorar conteúdo and open.
-6. **original32**: update it from v1.3.4.3 with the installer app and the new
-   public files; games, saves and settings are there.
+1. Menu principal → the power icon (bottom right): turn it off and on again: the menu
+   opens without "Perda inesperada de energia". The restart icon beside it: the same.
+2. Explorar conteúdo → DOOM → freedoom1: the game opens and plays; Fn+Start, open it
+   again: it goes on.
+3. Explorar conteúdo → EasyRPG → TestGame: it opens, with sound; B opens its menu, Save;
+   Fn+Start, open it again, Load: the save is there.
+4. Explorar conteúdo → External - Ports → Blackmoon Prophecy Remake (the engine of In
+   Stars and Time): the first start shows "Preparing" for several minutes, then the
+   game; volume shows the bar. On the charger, please.
+5. When there is a second card: its games appear in Explorar conteúdo and open.
 
-Round 41 (m25e, 2026-12-30): OK but for 7 and 12, now 5 and 6 above; findings
-fixed (milestones "M25").
-
-Round 40 (v1.3.4.3): 3/3 OK, 2026-12-29; rounds 37 to 39 OK too (milestones).
-
-Left over from round 34 (the user has no other 3DS game at hand):
-1. Copy another 3DS game to `ROMS/3DS` and open it (Explorar conteúdo →
-   Nintendo 3DS → the game): a progress window, then it opens by itself.
-
-Earlier rounds and results: [milestones.md](milestones.md).
+Round 42 (m25f, 2026-12-30): OK but for the second card, now 5 above.

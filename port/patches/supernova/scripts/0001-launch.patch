@@ -1,0 +1,199 @@
+Launch scripts of MustardOS internal, applied by stage-supernova.sh.
+- doom-provision.sh: no symbolic links (exFAT and FAT32 have none: ln's
+  error text became the file to open, issue #16); a WAD opened by itself
+  beside other games loads that file, not every WAD of the folder; states
+  made with other files are put aside (prboom crashes on them).
+- wolf-provision.sh: a copy where there are no links.
+- mu-easyrpg.sh, lr-easyrpg.sh: a .zip game's saves (NAME.zip.save) were
+  deleted at every start.
+
+--- a/script/launch/doom-provision.sh
++++ b/script/launch/doom-provision.sh
+@@ -39,6 +39,12 @@
+ 
+ mkdir -p "$DP_WORK" || DP_FAIL "Cannot create work directory"
+ 
++# The names of the listed files, to see whether they are the ones of the last start
++DP_FILES() {
++	sed -n 's#^[[:space:]]*\(wadfile_[0-9]*\|dehfile_[0-9]*\)[[:space:]]*"\(.*/\)*\([^"]*\)".*#\3#p' "$DP_CFG" 2>/dev/null
++}
++DP_BEFORE=$(DP_FILES)
++
+ # IWADs are the retail or freeware base games. prboom needs exactly one, and it has to be
+ # listed first so the patch WADs load on top of it.
+ DP_IS_IWAD() {
+@@ -51,10 +57,14 @@
+ 	esac
+ }
+ 
+-# Link rather than copy. An IWAD runs to tens of megabytes and the files are already
+-# sitting in the folder, so there is nothing to gain from a second copy on the card.
+-DP_STAGE() {
+-	[ -e "$DP_WORK/$(basename "$1")" ] || ln -sf "../$(basename "$1")" "$DP_WORK/$(basename "$1")"
++# Name the files by their place, one folder up. An IWAD runs to tens of megabytes, and
++# links do not exist on exFAT or FAT32.
++DP_LIST() { # KEY FILE
++	printf '%s\t\t"../%s"\n' "$1" "$2" >>"$DP_CFG"
++}
++
++DP_MAGIC() {
++	head -c4 "$1" 2>/dev/null
+ }
+ 
+ DP_LEGACY_RUNNER() {
+@@ -73,24 +83,28 @@
+ 	fi
+ 
+ 	DP_WAD_DIR="$DP_DIR/.WAD"
+-	[ -d "$DP_WAD_DIR" ] || DP_WAD_DIR="$DP_DIR"
++	DP_SUB=".WAD/"
++	[ -d "$DP_WAD_DIR" ] || { DP_WAD_DIR="$DP_DIR"; DP_SUB=""; }
+ 
+-	while IFS='"' read -r DP_KEY DP_VALUE _; do
++	: >"$DP_CFG" || DP_FAIL "Cannot write prboom configuration"
++	while IFS= read -r DP_LINE || [ -n "$DP_LINE" ]; do
++		IFS='"' read -r DP_KEY DP_VALUE _ <<-EOF
++			$DP_LINE
++		EOF
+ 		case "$DP_KEY" in
+ 			*parentwad* | *wadfile_* | *dehfile_*)
+ 				[ -n "$DP_VALUE" ] || continue
+ 				if [ -f "$DP_WAD_DIR/$DP_VALUE" ]; then
+-					[ -e "$DP_WORK/$DP_VALUE" ] ||
+-						ln -sf "$DP_WAD_DIR/$DP_VALUE" "$DP_WORK/$DP_VALUE"
++					printf '%s"../%s%s"\n' "$DP_KEY" "$DP_SUB" "$DP_VALUE" >>"$DP_CFG"
++					continue
+ 				else
+ 					DP_LOG_LINE "WARN: listed file missing: $DP_VALUE"
+ 				fi
+ 				;;
+ 			*) ;;
+ 		esac
++		printf '%s\n' "$DP_LINE" >>"$DP_CFG"
+ 	done <"$DP_RUNNER"
+-
+-	cp -f "$DP_RUNNER" "$DP_CFG" || DP_FAIL "Cannot write prboom configuration"
+ else
+ 	DP_LOG_LINE "Discovering content in: $DP_DIR"
+ 
+@@ -98,8 +112,35 @@
+ 	DP_PWADS=""
+ 	DP_DEHS=""
+ 
++	# A WAD opened by itself, beside other games: that file only, with the base game it
++	# needs when it is a patch. Every WAD of the folder is for ".doom" folders.
++	DP_ONE=""
++	case "$DP_DIR" in
++		*.[Dd][Oo][Oo][Mm]) ;;
++		*) for DP_FILE in "$DP_DIR/$DP_NAME".[Ww][Aa][Dd]; do
++			[ -f "$DP_FILE" ] && DP_ONE=$(basename "$DP_FILE")
++		done ;;
++	esac
++
++	if [ -n "$DP_ONE" ]; then
++		if DP_IS_IWAD "$DP_ONE" || [ "$(DP_MAGIC "$DP_DIR/$DP_ONE")" = IWAD ]; then
++			DP_IWAD=$DP_ONE
++		else
++			DP_PWADS="$DP_ONE
++"
++			DP_BASES="doom.wad doomu.wad doom1.wad freedoom1.wad doom2.wad freedoom2.wad tnt.wad plutonia.wad"
++			grep -aq 'MAP[0-3][0-9]' "$DP_DIR/$DP_ONE" &&
++				DP_BASES="doom2.wad freedoom2.wad tnt.wad plutonia.wad doom.wad doomu.wad doom1.wad freedoom1.wad"
++			for DP_WANT in $DP_BASES; do
++				DP_IWAD=$(find "$DP_DIR" -maxdepth 1 -type f -iname "$DP_WANT" | head -n1)
++				[ -n "$DP_IWAD" ] && DP_IWAD=$(basename "$DP_IWAD") && break
++			done
++			[ -n "$DP_IWAD" ] || { DP_IWAD=$DP_ONE; DP_PWADS=""; }
++		fi
++	fi
++
+ 	for DP_FILE in "$DP_DIR"/*; do
+-		[ -f "$DP_FILE" ] || continue
++		[ -z "$DP_ONE" ] && [ -f "$DP_FILE" ] || continue
+ 		DP_BASE=$(basename "$DP_FILE")
+ 
+ 		case "$(printf '%s' "$DP_BASE" | tr '[:upper:]' '[:lower:]')" in
+@@ -134,8 +175,7 @@
+ 	DP_LOG_LINE "IWAD: $DP_IWAD"
+ 
+ 	: >"$DP_CFG" || DP_FAIL "Cannot write prboom configuration"
+-	DP_STAGE "$DP_DIR/$DP_IWAD"
+-	printf 'wadfile_1\t\t"%s"\n' "$DP_IWAD" >>"$DP_CFG"
++	DP_LIST wadfile_1 "$DP_IWAD"
+ 
+ 	# prboom reads wadfile_1 through wadfile_8 and dehfile_1 through dehfile_2, so the
+ 	# lists are capped to what it will actually look at.
+@@ -143,8 +183,7 @@
+ 	printf '%s' "$DP_PWADS" | while IFS= read -r DP_W || [ -n "$DP_W" ]; do
+ 		[ -n "$DP_W" ] || continue
+ 		[ "$DP_SLOT" -le 8 ] || break
+-		DP_STAGE "$DP_DIR/$DP_W"
+-		printf 'wadfile_%d\t\t"%s"\n' "$DP_SLOT" "$DP_W" >>"$DP_CFG"
++		DP_LIST "wadfile_$DP_SLOT" "$DP_W"
+ 		DP_SLOT=$((DP_SLOT + 1))
+ 	done
+ 
+@@ -152,14 +191,22 @@
+ 	printf '%s' "$DP_DEHS" | while IFS= read -r DP_D || [ -n "$DP_D" ]; do
+ 		[ -n "$DP_D" ] || continue
+ 		[ "$DP_SLOT" -le 2 ] || break
+-		DP_STAGE "$DP_DIR/$DP_D"
+-		printf 'dehfile_%d\t\t"%s"\n' "$DP_SLOT" "$DP_D" >>"$DP_CFG"
++		DP_LIST "dehfile_$DP_SLOT" "$DP_D"
+ 		DP_SLOT=$((DP_SLOT + 1))
+ 	done
+ 
+ 	DP_LOG_LINE "Generated $DP_CFG"
+ fi
+ 
++# A state made with other files crashes prboom when it is loaded: put those aside
++if [ -n "$DP_BEFORE" ] && [ "$DP_BEFORE" != "$(DP_FILES)" ]; then
++	find "$MUOS_STORE_DIR/pickles/state/prboom" -type d -name "${DP_NAME}_prboom" 2>/dev/null |
++		grep -F "/.$DP_NAME/" | while IFS= read -r DP_S; do
++		rm -rf "$DP_S.other-files"
++		mv "$DP_S" "$DP_S.other-files" && DP_LOG_LINE "Other files than last time: states moved to $DP_S.other-files"
++	done
++fi
++
+ [ -f "$DP_BIOS" ] || DP_FAIL "Missing prboom.wad in bios directory"
+ cp -f "$DP_BIOS" "$DP_ANCHOR" || DP_FAIL "Cannot stage prboom anchor WAD"
+ 
+--- a/script/launch/lr-easyrpg.sh
++++ b/script/launch/lr-easyrpg.sh
+@@ -25,7 +25,6 @@
+ 
+ if [ "$(echo "$FILE" | awk -F. '{print $NF}')" = "zip" ]; then
+ 	LAUNCH_PATH="$FILE"
+-	rm -Rf "$FILE.save"
+ else
+ 	F_PATH=$(echo "$FILE" | awk -F'/' '{NF--; print}' OFS='/')
+ 	ERPC=$(sed <"$FILE.cfg" 's/[[:space:]]*$//')
+--- a/script/launch/mu-easyrpg.sh
++++ b/script/launch/mu-easyrpg.sh
+@@ -12,7 +12,6 @@
+ 
+ if [ "$(echo "$FILE" | awk -F. '{print $NF}')" = "zip" ]; then
+ 	LAUNCH_PATH="$FILE"
+-	rm -Rf "$FILE.save"
+ else
+ 	F_PATH=$(dirname "$FILE")
+ 	ERPC=$(sed <"$FILE.cfg" 's/[[:space:]]*$//')
+--- a/script/launch/wolf-provision.sh
++++ b/script/launch/wolf-provision.sh
+@@ -36,10 +36,14 @@
+ 
+ mkdir -p "$WP_WORK" || WP_FAIL "Cannot create work directory"
+ 
+-# Link rather than copy so a data set is not duplicated on the card.
++# Link rather than copy so a data set is not duplicated on the card. exFAT and FAT32
++# have no links: a copy there (a data set is a few megabytes).
+ WP_STAGE() {
+ 	WP_BASE=$(basename "$1")
+-	[ -e "$WP_WORK/$WP_BASE" ] || ln -sf "../$WP_BASE" "$WP_WORK/$WP_BASE"
++	[ -L "$WP_WORK/$WP_BASE" ] && [ -e "$WP_WORK/$WP_BASE" ] && return 0
++	ln -sf "../$WP_BASE" "$WP_WORK/$WP_BASE" 2>/dev/null ||
++		cmp -s "$1" "$WP_WORK/$WP_BASE" || cp -f "$1" "$WP_WORK/$WP_BASE" ||
++		WP_FAIL "Cannot stage $WP_BASE"
+ }
+ 
+ # A runner naming a real executable is the old layout, where the data sits in a

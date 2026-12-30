@@ -48,6 +48,10 @@ rm -rf "$m"/script/init "$m"/script/device/*/
 rm -f "$m/frontend/tool/muidle" "$m/frontend/muidle" # patches an Allwinner kernel in memory
 mkdir -p "$m/script/init"
 c "$new/script/init/async" "$m/script/init/async"
+# the port's changes to them
+for f in port/patches/supernova/scripts/*.patch; do
+    GIT_CEILING_DIRECTORIES=$repo/build/m25 git -C "$m" apply "$repo/$f" || { echo "$f does not apply" >&2; exit 1; }
+done
 # 2606 launchers of two extras
 for f in ext-mreader.sh ext-xroar.sh; do c "$old/script/launch/$f" "$m/script/launch/$f"; done
 # volume and brightness behind the port's wrapper (input boost, quick steps)

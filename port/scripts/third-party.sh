@@ -17,7 +17,8 @@ declare -A lic=([picante8]=GPL-3.0 [fake08]="MIT (z8lua MIT)" [snes9x2005]="Snes
   [potator]=Unlicense [gw]=Zlib [vice_x64]=GPL-2.0 [hatari]=GPL-2.0 [neocd]=LGPL-3.0 [np2kai]=MIT [puae2021]=GPL-2.0
   [tic80]=MIT [ardens]=MIT [vircon32]=BSD-3-Clause [chailove]=MIT [mgba]=MPL-2.0
   [genesis_plus_gx]="Genesis Plus GX licence (non-commercial)" [snes9x]="Snes9x licence (non-commercial)"
-  [swanstation]=GPL-3.0 [gearboy]=GPL-3.0 [arqn64]=GPL-2.0 [arqgba]="GPL-2.0 (mGBA parts MPL-2.0, SameBoy parts MIT)")
+  [swanstation]=GPL-3.0 [gearboy]=GPL-3.0 [arqn64]=GPL-2.0 [arqgba]="GPL-2.0 (mGBA parts MPL-2.0, SameBoy parts MIT)"
+  [easyrpg]="GPL-3.0 (inside it: liblcf, fmt, libxmp and pixman MIT, ICU Unicode-3.0, inih, Ogg, Vorbis, Opus, Opusfile and SpeexDSP BSD, mpg123 LGPL-2.1)")
 # M16: built by build-cores.sh but not in the image (Nestopia 58 fps, Mesen crashes,
 # arqN64 slower than Mupen64Plus: emulator-survey)
 declare -A unshipped=([nestopia]=1 [mesen]=1 [arqn64]=1)

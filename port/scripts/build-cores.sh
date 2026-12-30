@@ -86,6 +86,7 @@ swanstation https://github.com/libretro/swanstation 631f0fb31b809e0f889d7c551fe6
 arqn64 https://github.com/Arqulation/arqN64 88239f407d94553fd067ec7e863e2712631d5125 5385cf38929055b4837fcae3a466b3f48adc679a6e798ba3d4c6cd39ad50e943 b/arq_n64_libretro.so GPL-2.0
 arqgba https://github.com/Arqulation/arqGBA 1ff6b70fbf8ae12488145645adfe6c52b964b881 6ab64010d58c9da0912b9fd3b6262af161d13cacc22ed4caaa3d42ee9755dbd3 b/arq_gba_libretro.so GPL-2.0
 gearboy https://github.com/drhelius/Gearboy d931cc2af9e66bc96c14c06789d129d8cec61367 8636971a9de27e936e332dacc108dccfefbbe9296a21fdcfdcb7df60e22aecf6 platforms/libretro/gearboy_libretro.so GPL-3.0
+easyrpg https://github.com/EasyRPG/Player 49822362ff4fa3c9cae17d52625fdd8096e83498 ef1dfe39b7623a451fc8238e9ecb75af89a8827b06e459df0bacdd1da40be6dd b/easyrpg_libretro.so GPL-3.0
 EOF
 }
 # make invocation per core (inside the container, in the source dir)
@@ -153,11 +154,32 @@ make_cmd() {
         arqgba) echo 'mkdir -p b && (cd b && $sdk/bin/cmake .. -DCMAKE_TOOLCHAIN_FILE=$sdk/share/buildroot/toolchainfile.cmake -DCMAKE_BUILD_TYPE=Release && make -j8 arq_gba_libretro)' ;;
         swanstation) echo 'mkdir -p b && (cd b && $sdk/bin/cmake .. -DCMAKE_TOOLCHAIN_FILE=$sdk/share/buildroot/toolchainfile.cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_LIBRETRO_CORE=ON && make -j8 swanstation_libretro)' ;;
         gearboy) echo 'make -j8 -C platforms/libretro platform=unix' ;;
+        easyrpg) cat "$repo/port/scripts/cores/easyrpg.sh" ;;
     esac
+}
+# Extra archives a row needs, put as they are into src/deps (easyrpg: the
+# pins of MustardOS's recipes): name sha256 url
+deps() {
+    [ "$1" = easyrpg ] || return 0
+    cat <<'EOF'
+fmt.tgz 1723f27eed50e751037f49dcdf73e33b17658f1178ea1c1f829a30bb02335745 https://codeload.github.com/fmtlib/fmt/tar.gz/e69e5f977d458f2650bb346dadf2ad30c5320281
+inih.tgz 335de1a0303c9c23e72132d20ea1e70ae5f35a7475312b0047bf809ac8f97f3f https://codeload.github.com/benhoyt/inih/tar.gz/611ab51f8dd7ec583543815b0de693495045fbf8
+lcf.tgz 767dd5353dcb9bc792b215bd33c935eda6ea4b1bde7ad3da150d210ad573d6d8 https://codeload.github.com/EasyRPG/liblcf/tar.gz/2df84eb9dc9ce239dc0627763f7e4c92e9a2aabb
+lrc.tgz fd8775b3aad3d2a00e8ecc073cfc4d82bd43619ce75c639b93f60950fb6c1e36 https://codeload.github.com/libretro/libretro-common/tar.gz/ae22debd425c33fe355ac2e51d9a140d7e8b3fa6
+pixman.txz a098c33924754ad43f981b740f6d576c70f9ed1006e12221b1845431ebce1239 https://cairographics.org/releases/pixman-0.46.4.tar.xz
+ogg.txz 5c8253428e181840cd20d41f3ca16557a9cc04bad4a3d04cce84808677fa1061 https://downloads.xiph.org/releases/ogg/libogg-1.3.6.tar.xz
+vorbis.txz b33cc4934322bcbf6efcbacf49e3ca01aadbea4114ec9589d1b1e9d20f72954b https://downloads.xiph.org/releases/vorbis/libvorbis-1.3.7.tar.xz
+mpg123.tbz2 e96ff1978a60511fa2e23c06bcd056d81f57e2a11de7d3dcbbaca71975fcb0ad https://downloads.sourceforge.net/project/mpg123/mpg123/1.34.1/mpg123-1.34.1.tar.bz2
+speexdsp.tgz 8c777343e4a6399569c72abc38a95b24db56882c83dbdb6c6424a5f4aeb54d3d https://downloads.xiph.org/releases/speex/speexdsp-1.2.1.tar.gz
+opus.tgz 6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1 https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz
+opusfile.tgz 118d8601c12dd6a44f52423e68ca9083cc9f2bfe72da7a8c1acb22a80ae3550b https://downloads.xiph.org/releases/opus/opusfile-0.12.tar.gz
+xmp.tgz a25583aa3b031c78ba0b4e83387fa596fb05742622e60f60d1540ee2af79b8d9 https://github.com/libxmp/libxmp/releases/download/libxmp-4.7.4/libxmp-4.7.4.tar.gz
+icu.tgz 06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99 https://github.com/unicode-org/icu/releases/download/release-79.1/icu4c-79.1-sources.tgz
+EOF
 }
 # T1: every undefined dynamic symbol must be defined by the target's libc,
 # libm or ld.so (M6: also libstdc++, libgcc_s, libpthread, libdl, librt, libz
-# for the C++ cores) (M3c: pcsx_rearmed once linked cdrom.c without dir_list.c).
+# for the C++ cores; M25: the text and picture libraries of EasyRPG) (M3c: pcsx_rearmed once linked cdrom.c without dir_list.c).
 check_symbols() { # SO
     local rel=$work/graphics-config/output/host/bin/aarch64-buildroot-linux-gnu-readelf
     local t=$repo/build/m3a/output/target missing
@@ -165,7 +187,8 @@ check_symbols() { # SO
         <("$rel" --dyn-syms -W "$1" | awk '$7 == "UND" && $5 == "GLOBAL" && $8 != "" {sub(/@.*/, "", $8); print $8}' | sort -u) \
         <(for l in "$t/lib/libc.so.6" "$t/lib/libm.so.6" "$t/lib/ld-linux-aarch64.so.1" \
                    "$t/usr/lib/libstdc++.so.6" "$t/lib/libgcc_s.so.1" "$t/lib/libpthread.so.0" \
-                   "$t/lib/libdl.so.2" "$t/lib/librt.so.1" "$t/usr/lib/libz.so.1" "$t/usr/lib/libmali.so.1"; do
+                   "$t/lib/libdl.so.2" "$t/lib/librt.so.1" "$t/usr/lib/libz.so.1" "$t/usr/lib/libmali.so.1" \
+                   "$t/usr/lib/libfreetype.so.6" "$t/usr/lib/libharfbuzz.so.0" "$t/usr/lib/libpng16.so.16" "$t/usr/lib/libexpat.so.1"; do
               [ -e "$l" ] || l=$t/usr/lib/${l##*/}
               "$rel" --dyn-syms -W "$l" | awk '$7 != "UND" && $8 != "" {sub(/@.*/, "", $8); print $8}'; done | sort -u))
     [ -z "$missing" ] || { echo "$(basename "$1"): unresolved symbols: $(echo "$missing" | tr '\n' ' ')" >&2; return 1; }
@@ -188,6 +211,10 @@ fetch)
             # M6: mupen64plus-nx has a gitlink without a .gitmodules file
             # (the paraLLEl RSP's gnulib, not built): nothing to init then
             git -C "$tmp/src" submodule -q update --init --recursive --depth 1 || [ ! -e "$tmp/src/.gitmodules" ]
+            deps "$n" | while read -r f h u; do
+                mkdir -p "$tmp/src/deps"; curl -sSfL -o "$tmp/src/deps/$f" "$u"
+                echo "$h  $tmp/src/deps/$f" | sha256sum -c --quiet -
+            done
             tar -C "$tmp" --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner \
                 --exclude=.git --exclude=.git/* -cf "$tarball" src
             rm -rf "$tmp"

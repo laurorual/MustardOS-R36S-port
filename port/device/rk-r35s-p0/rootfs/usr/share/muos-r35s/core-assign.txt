@@ -107,6 +107,8 @@ TIC80|tic80_libretro.so|TIC-80|mu-tic-80|schedutil
 ARDUBOY|ardens_libretro.so|Arduboy|mu-ardens|schedutil
 VIRCON32|vircon32_libretro.so|Vircon32|mu-vircon32|performance
 CHAILOVE|chailove_libretro.so|ChaiLove|mu-chailove|schedutil
+# M25 (issue #16): RPG Maker 2000/2003 games, as a .zip or NAME.cfg + folder
+EASYRPG|easyrpg_libretro.so|RPG Maker 2000 - 2003|mu-easyrpg|schedutil
 # M17: Wasabi, upstream's media player (video, music, playlists, radio and
 # TV streams), for the Media Player system
 MEDIA|ext-video|Media Player|ext-wasabi|schedutil

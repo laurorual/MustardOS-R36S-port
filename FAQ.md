@@ -211,6 +211,16 @@ Fn+Start quits.
   `MUOS/update`. A newer version is installed the same way.
 - Encrypted game? It may need your console's `aes_keys.txt` in `MUOS/bios/3ds`.
 
+**How do I add Doom and RPG Maker games?**
+- **Doom:** copy the `.wad` (`doom.wad`, `doom2.wad`, or a mod beside the game it
+  needs) to `ROMS/DOOM`. For a mod with several files, make a folder whose name
+  ends in `.doom` (`My Mod.doom`) with the game's `.wad` and all of the mod's
+  files: the menu shows the folder as one game.
+- **RPG Maker 2000 and 2003:** put the game's folder in a `.zip` and copy it to
+  `ROMS/EASYRPG`. Save inside the game: its saves go to a folder beside the
+  `.zip`. Newer RPG Makers (XP, VX, MV, MZ) don't work this way; some of their
+  games are on PortMaster.
+
 **Where did Core Management go?**
 MustardOS removed it in 2612 Supernova (v2.0.0 of this port). Cores you
 downloaded with it keep working. The cores and emulators for every system

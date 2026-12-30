@@ -146,6 +146,7 @@ Libretro cores
 - swanstation, GPL-3.0: https://github.com/libretro/swanstation 631f0fb31b809e0f889d7c551fe695788e39c1d3
 - arqgba, GPL-2.0 (mGBA parts MPL-2.0, SameBoy parts MIT): https://github.com/Arqulation/arqGBA 1ff6b70fbf8ae12488145645adfe6c52b964b881
 - gearboy, GPL-3.0: https://github.com/drhelius/Gearboy d931cc2af9e66bc96c14c06789d129d8cec61367
+- easyrpg, GPL-3.0 (inside it: liblcf, fmt, libxmp and pixman MIT, ICU Unicode-3.0, inih, Ogg, Vorbis, Opus, Opusfile and SpeexDSP BSD, mpg123 LGPL-2.1): https://github.com/EasyRPG/Player 49822362ff4fa3c9cae17d52625fdd8096e83498
   (np2kai and prboom with port/patches/cores/NAME). Data in MUOS/bios: prboom.wad and ecwolf.pk3 (GPL-2.0), the
   Cave Story data (freeware, Studio Pixel), blueMSX's Machines and Databases with C-BIOS 0.23 (BSD-2-Clause,
   http://cbios.sourceforge.net/, licence in each C-BIOS folder; no proprietary machine ROMs).

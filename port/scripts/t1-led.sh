@@ -29,6 +29,12 @@ for two in 1 ''; do
     set_cfg normal 0; set_cfg sleep 1; run normal; run sleep; check "$lines sleep off" 0 0
     run wake; check "$lines wake back to normal" 0 1
     set_cfg sleep 0; run sleep; check "$lines sleep as before" 0 1
+    run charge; check "$lines charge as normal" 0 1
+    set_cfg charge 1; run charge; check "$lines charge off" 0 0
+    set_cfg charge 0; run hold; run charge; run wake; check "$lines battery screen of an off console" 0 0
+    run release; check "$lines Start on the battery screen" 0 1; set_cfg charge 1
+    set_cfg low 0; run low; run refresh; check "$lines low over charge off" 1 0
+    run normal; check "$lines cable out" 0 1
     set_cfg low 4; run low; sleep 0.7; a="$(cat "$t/red")"; sleep 0.5; b="$(cat "$t/red")"
     run normal; sleep 0.6; check "$lines blink stopped by normal" 0 1
     [ "$a" != "$b" ] && echo "ok   $lines low blinking ($a then $b)" || { echo "FAIL $lines low blinking: $a $b"; ok=0; }
