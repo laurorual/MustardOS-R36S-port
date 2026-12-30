@@ -115,6 +115,9 @@ case "${1:-}" in
             f=$port/config/danger/cpu_max
             [ "$(cat "$f" 2>/dev/null)" != 0 ] || { echo 1512000 > "$f"; echo 'runtime: danger/cpu_max 0 -> 1512000'; }
             echo 0 > "$port/config/system/used_reset"
+            # 2612's dashboard also manages files: it asks for the code again.
+            f=$port/config/web/landing_auth
+            [ "$(cat "$f" 2>/dev/null)" != 0 ] || { echo 1 > "$f"; echo 'runtime: web/landing_auth 0 -> 1'; }
             h=/mnt/mmc/MUOS/hook/startup
             for f in /mnt/mmc/MUOS/init/*.sh; do
                 [ -f "$f" ] && [ ! -e "$h/${f##*/}" ] || continue
