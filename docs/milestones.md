@@ -107,6 +107,9 @@ newest official patch, checked again on 2026-12-30), `build/m25/upstream`.
   (they ran over each other), Select and Start untranslated in every language, task
   messages and questions in the menu's language. New cores: SuperWhizKid (Gamate) and
   Flycast VL (Dreamcast, 71-85 % against 30-49 % for the first libretro Flycast).
+- **YabaSanshiro-pirry 1.6.5** (`fab667e1`, out on 2026-12-30, asked by the user; m25i):
+  the port's patch applies as it is; Sonic R's race at 1008 MHz: 50.5 fps on both, a
+  state of 1.6.4 loads.
 - **T2 of m25h** (trial root, pictures checked): the new Advanced rows saved, the low
   storage question with the card really full (cancel, launch anyway), 12 + 8 quick presses
   and a press right after a screen opens all counted, Press to Hold in Contra, the motion

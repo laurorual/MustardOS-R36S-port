@@ -29,15 +29,6 @@
         "build/m3a/test128-m25f.p2.img"
       ]
     },
-    "test128-m25g": {
-      "reason": "m25f + the open issues (#16: Doom on exFAT, EasyRPG, In Stars and Time's black screen; #19: LED on the charger) and the false power-loss notice; the rootfs for v2.0.0; waits for round 43",
-      "files": [
-        "dist/firmware/test128-m25g.img.zst",
-        "dist/firmware/test128-m25g.img.zst.sha256",
-        "dist/firmware/test128-m25g.manifest",
-        "build/m3a/test128-m25g.p2.img"
-      ]
-    },
     "test128-m25h": {
       "reason": "MustardOS 2612 Release 2 (decision 122): frontend c56a9ebc, Gamate and Flycast VL cores; the rootfs for v2.0.0; waits for round 43",
       "files": [
@@ -45,6 +36,15 @@
         "dist/firmware/test128-m25h.img.zst.sha256",
         "dist/firmware/test128-m25h.manifest",
         "build/m3a/test128-m25h.p2.img"
+      ]
+    },
+    "test128-m25i": {
+      "reason": "m25h + YabaSanshiro-pirry 1.6.5; the rootfs for v2.0.0; waits for round 43",
+      "files": [
+        "dist/firmware/test128-m25i.img.zst",
+        "dist/firmware/test128-m25i.img.zst.sha256",
+        "dist/firmware/test128-m25i.manifest",
+        "build/m3a/test128-m25i.p2.img"
       ]
     }
   },

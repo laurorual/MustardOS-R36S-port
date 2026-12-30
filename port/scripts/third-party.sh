@@ -138,7 +138,7 @@ Standalone emulators
 - DavPSP v1.0.0, GPL-2.0+ (PPSSPP fork by djparentx; bundles SoundTouch, LGPL-2.1): https://github.com/djparentx/DavPSP e6e36db71eff5ea53ecb7310c4fd7f8f4fe8b895
 - Flycast standalone v2.7, GPL-2.0: https://github.com/flyinghead/flycast with jokubasver's RK3326 patches (3326_cores_builds, as above); SoundTouch b281fda4 (LGPL-2.1)
 - YabaSanshiro standalone, GPL-2.0: https://github.com/christianhaitian/yabasanshiro-standalone c7618d2ecbf77b1e8188fa8af4fa1cfb34833a72 (Boost 1.83.0 static, BSL-1.0)
-- YabaSanshiro-pirry 1.6.4, GPL-2.0-or-later: https://github.com/pirrypirrypirry/yabasanshiro-pirry 381d4ad9e7118c928231513413318fe18fae138b (its components: THIRD-PARTY-NOTICES.md next to the binary)
+- YabaSanshiro-pirry 1.6.5, GPL-2.0-or-later: https://github.com/pirrypirrypirry/yabasanshiro-pirry fab667e169c594429fa9a70887ea781e069e9ea2 (its components: THIRD-PARTY-NOTICES.md next to the binary)
 - DavStation v1.0.0, GPL-3.0 (DuckStation fork by djparentx): https://github.com/djparentx/DavStation 269e2b654b67a8277eea0999e9b113fc990a4ab5; SDL 3.2.0, SoundTouch (LGPL-2.1), shaderc, SPIRV-Cross, cpuinfo, libwebp, libbacktrace and the rest: resources/thirdparty.html next to the binary; OpenBIOS (PCSX-Redux), MIT: https://github.com/pcsx-redux/nugget 7d8f44d6044c6474ddf41bf8af30e5b3f5c5c91e (OPENBIOS-LICENSE next to the binary)
 - DavCast v1.0.0, GPL-2.0 (Flycast fork by djparentx): https://github.com/djparentx/Davcast 4b55f9979d919ec1f0bd45c867763bf73915d8be with its submodules; SoundTouch b281fda4 (LGPL-2.1)
 - DSperate v4.6.0, GPL-3.0 (without its built-in analog controls database, which has no licence): https://github.com/beebono/DSperate 6e87946d10732cd6d56b6399bdf4d53029086b42; FreeBIOS: LICENSE.freebios next to the binary

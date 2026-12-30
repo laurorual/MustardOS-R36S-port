@@ -54,7 +54,10 @@ Better on this console:
 - A PlayStation game that stays black at its start (DavStation, seen once) is
   ended and started again by itself.
 - Screenshots of PlayStation games have the right colours.
-- Newer emulators: arqGBA 2.7 (GBA) and YabaSanshiro-pirry (Saturn).
+- Newer emulators: arqGBA 2.7 (GBA) and **YabaSanshiro-pirry 1.6.5** (Saturn):
+  picture settings (gamma, contrast, sharpness) and 50 Hz for European games in
+  its menu, Rayman's Start button, no more freezes in Shining Force III and
+  Fighting Vipers, and steady sound in NiGHTS.
 - **RPG Maker 2000 and 2003 games** (EasyRPG, issue #16): put the game in a
   `.zip` in `ROMS/EASYRPG`.
 - **Doom and Wolfenstein 3D open on exFAT and FAT32 cards** (issue #16). With

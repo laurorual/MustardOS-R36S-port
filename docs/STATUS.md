@@ -17,14 +17,15 @@ image** (round 42 passed).
 **Now: M25, 2612 Supernova -> v2.0.0.** Round 42 passed but for the second card (the
 user has none yet). Since then: the open issues (#16, #19) and the false power-loss
 notice (m25g), and the rebase on MustardOS **2612 Release 2** (m25h, decision 122: v2.0.0
-waits for it, no hurry). m25h waits for round 43 (below), then for the user to publish
+waits for it, no hurry), with YabaSanshiro-pirry 1.6.5 (m25i). m25i waits
+for round 43 (below), then for the user to publish
 (decisions 115 to 122; results in milestones "M25"). Everything is committed on `main`,
 nothing is pushed.
-- Test images: `test128-m25h` (developer) and `MustardOS-R36S-port-v2.0.0`
+- Test images: `test128-m25i` (developer) and `MustardOS-R36S-port-v2.0.0`
   (public), both in "Images". Publishing: `build/release/publish-v2.0.0.sh`, run
   by the user after the T3 (it pushes `main`, tags and uploads). Look for a newer
   official release first.
-- After publishing: m25h becomes the recovery image; answer #16 and #19 (drafts in
+- After publishing: m25i becomes the recovery image; answer #16 and #19 (drafts in
   `docs/issues.md`); delete the local public files.
 - How trials work: `build-frontend.sh build 2` -> `stage-supernova.sh 2` ->
   `build-image.sh prepare; build; image NAME` -> `t2-supernova-root.sh image
@@ -63,13 +64,13 @@ phone leaves empty `Android/` and `LOST.DIR/` folders on p1 (harmless).
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 is in the console and runs **m25h**
+  "R36S-V12 2023-08-18 Panel 0"; test128 is in the console and runs **m25i**
   since 2026-12-30 (`write-p2` after the trial-root T2; m25e came with
   `muos-update` from v1.3.4.3; p3 was then
   formatted by the installer, twice, and put back from a
   backup, the games from the host and the PortMaster ports by harbourmaster): main = 5.10
   `Image-8447404329a2`, DTB `panel0-5346aacd6365`; previous = 4.4
-  `Image-3ec6a3fe9b72`. `MUOS/trial/p2-previous.img` is m25g: `muos-root-trial`
+  `Image-3ec6a3fe9b72`. `MUOS/trial/p2-previous.img` is m25h: `muos-root-trial`
   puts it back without a reflash.
 - **original32 holds the public image** (v2.0.0 of round 42 since 2026-12-30, exFAT;
   field updates only): never overwrite it. test128 is the only test card.
@@ -101,16 +102,16 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m25h.img.zst` (raw `de40c140…`, p2 `1b41135b…`; `build/m3a/test128-m25h.p2.img`) | m25g on MustardOS 2612 Release 2, the rootfs of v2.0.0 | on test128 since 2026-12-30; waits for round 43 |
-| `dist/firmware/test128-m25g.img.zst` (p2 `2c72770d…`) | m25f + the open issues | replaced by m25h |
+| `dist/firmware/test128-m25i.img.zst` (raw `800b1740…`, p2 `9b8f3165…`; `build/m3a/test128-m25i.p2.img`) | m25h + YabaSanshiro-pirry 1.6.5, the rootfs of v2.0.0 | on test128 since 2026-12-30; waits for round 43 |
+| `dist/firmware/test128-m25h.img.zst` (p2 `1b41135b…`) | m25g on MustardOS 2612 Release 2 | replaced by m25i |
 | `dist/firmware/test128-m25f.img.zst` (raw `a58403b3…`, p2 `c4abeae6…`; `build/m3a/test128-m25f.p2.img`) | m25e + the fixes of round 41 | round 42 passed: **recovery since 2026-12-30** |
 | `dist/firmware/test128-m21zd.img.zst` | the rootfs of v1.3.4.3 | the last 2606 image |
-| `MustardOS-R36S-port-v2.0.0` public, `dist/firmware` and `build/release` (source zips) | the same tree as m25h | ready to publish, not published |
+| `MustardOS-R36S-port-v2.0.0` public, `dist/firmware` and `build/release` (source zips) | the same tree as m25i | ready to publish, not published |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.4.3 public | on GitHub (v1.3.4.3 = latest, 2026-12-29); local files and source zips deleted | T3 ok |
 
 `port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21zd,
-m25f, m25g, m25h; m25g goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
+m25f, m25h, m25i; m25h goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
 v1.3.4.3 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
@@ -179,7 +180,7 @@ log): decisions.md.
 
 ## T3 queue
 
-**Round 43 (v2.0.0, before publishing).** test128 is in the console with m25h
+**Round 43 (v2.0.0, before publishing).** test128 is in the console with m25i
 (MustardOS 2612 Release 2); menu in Portuguese.
 1. Menu principal → the power icon (bottom right): turn it off and on again: the menu
    opens without "Perda inesperada de energia". The restart icon beside it: the same.
@@ -200,6 +201,8 @@ log): decisions.md.
    Ignorar toques repetidos: change, leave with Salvar, come back: kept.
 10. Apps → Ferramentas de sistema → Diagnósticos → Teste de movimento da tela: smooth
    colours, about 60 FPS, B ends it.
-11. When there is a second card: its games appear in Conteúdo and open.
+11. Conteúdo → SEGA Saturn → Saturn Bomberman and Sonic R (YabaSanshiro 1.6.5): play, with
+   sound; Select opens its menu (Config has the picture settings and 50 Hz).
+12. When there is a second card: its games appear in Conteúdo and open.
 
-Round 42 (m25f, 2026-12-30): OK but for the second card, now 11 above.
+Round 42 (m25f, 2026-12-30): OK but for the second card, now 12 above.

@@ -10626,7 +10626,7 @@
    "path": "/opt/muos/share/emulator/yabasanshiro-pirry/yabasanshiro",
    "type": "file",
    "mode": "755",
-   "sha256": "8cf76df744b1df6206dd119a6a599286721237572b62acb4a40888626b32ec08",
+   "sha256": "ae8f302562f90489bfb525259f5449e465747c3c3dca4937615e89005699be08",
    "origin": "build/m8/yabasanshiro-pirry/tree/opt/muos/share/emulator/yabasanshiro-pirry/yabasanshiro"
   },
   {
