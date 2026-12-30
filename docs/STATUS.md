@@ -64,11 +64,12 @@ phone leaves empty `Android/` and `LOST.DIR/` folders on p1 (harmless).
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
   "R36S-V12 2023-08-18 Panel 0"; test128 is in the console and runs **m25f**
-  since 2026-12-30 (installed with `muos-update` from v1.3.4.3; p3 was then
+  since 2026-12-30 (`write-p2` after the trial-root T2; m25e came with
+  `muos-update` from v1.3.4.3; p3 was then
   formatted by the installer, twice, and put back from a
   backup, the games from the host and the PortMaster ports by harbourmaster): main = 5.10
   `Image-8447404329a2`, DTB `panel0-5346aacd6365`; previous = 4.4
-  `Image-3ec6a3fe9b72`. `MUOS/trial/p2-previous.img` is m21zd: `muos-root-trial`
+  `Image-3ec6a3fe9b72`. `MUOS/trial/p2-previous.img` is m25e: `muos-root-trial`
   puts it back without a reflash.
 - **original32 holds the public image** (v1.3.4.3 since 2026-12-29, exFAT;
   field updates only): never overwrite it. test128 is the only test card.

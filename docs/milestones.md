@@ -73,6 +73,10 @@ newest official patch, checked again on 2026-12-30), `build/m25/upstream`.
   `381d4ad9`. Picante8 `70ed664c` held back (hardware-findings). No change
   upstream in DavPSP, DavStation, DSperate, DraStic, PPSSPP, Flycast,
   Mupen64Plus-pirry, Pocket Native, ScummVM, RetroArch.
+- **T2 of m25f** (trial root, pictures checked): the bar in all standalones and a
+  port, N64 and PICO-8 resumed, DraStic's Fn menu, the guard beside a normal
+  DavStation start and against a stand-in that never draws, mReader, XRoar and
+  OpenBOR, Scrappy, the Web Services page, one sleep cycle; then `write-p2`.
 - **Not tested:** a second card on 2612 (T3); Device Link with a second
   console; any other model.
 
