@@ -95,6 +95,12 @@ at):** emulated speed.
 | Tekken 3 attract fight (stage differs) | **96 %** (min 88) | – | 81 % (pcsx_rearmed) |
 | CTR race (fixed state, 1008 MHz) | 99.6 % (2x: 98.7) | 99.4 % | – |
 
+**Flycast VL (2026-12-30, m25g with the core added, Pickles, CPU at performance):** MustardOS Release 2's
+second Dreamcast core, Flycast of 2021-10 with its threaded drawing. Crazy Taxi attract
+demo, sound produced against 44100 Hz (`t2-core-ab.sh`, pictures checked): **71–85 %**,
+about 20 pictures/s, against 30–49 % for the libretro Flycast in the image. The standalone
+Flycast v2.7 stays the default.
+
 DavCast's own sound tempo agrees with its counter (0.97). VSync off is no
 gain (84 against 90 %). DavStation's official "software renderer for
 readbacks" costs 5 % in CTR and stays off here (its menu has it, for games

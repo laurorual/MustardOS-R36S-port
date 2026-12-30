@@ -3,24 +3,24 @@ Port: muinput profiles of the R35S/R36S and of the rg351v clones (4.4 and
 R3) on top of upstream's select_menu.
 
 diff --git a/input/common/uinput.h b/input/common/uinput.h
-index 814f347..4d4a0a1 100755
+index 34db145..c3db888 100755
 --- a/input/common/uinput.h
 +++ b/input/common/uinput.h
-@@ -36,6 +36,9 @@ enum muos_gamepad_identity {
-     muos_product_rk_bubble = 0x3504,
-     muos_product_rk_xu_mini_m = 0x3505,
-     muos_product_pwk_v10 = 0x3506,
+@@ -41,6 +41,9 @@ enum muos_gamepad_identity {
+     muos_product_pwk_rgb20pro = 0x3509,
+     muos_product_rg_arc_d = 0x350a,
+     muos_product_pwk_x55 = 0x350b,
 +    /* the port's id since 2606, saved in users' controller maps; upstream
 +     * gave the same number to the GKD Bubble later */
 +    muos_product_rk_r35s = 0x3504,
      muos_product_rg300x = 0x4701,
      muos_product_rg35xx_og = 0x5001,
- };
+     muos_product_miyoo_a30 = 0x3301,
 diff --git a/input/devices/evdev/portable.c b/input/devices/evdev/portable.c
-index ffcc128..3b2e111 100755
+index 51467e8..35dbf39 100755
 --- a/input/devices/evdev/portable.c
 +++ b/input/devices/evdev/portable.c
-@@ -33,6 +33,12 @@
+@@ -42,6 +42,12 @@
  #define SOURCE_WAIT_US      100000
  #define SELECT_MENU_HOLD_MS 600
  #define SELECT_TAP_MS       50
@@ -33,9 +33,9 @@ index ffcc128..3b2e111 100755
  
  enum portable_layout_id {
      layout_standard,
-@@ -44,6 +50,15 @@ enum portable_layout_id {
-     layout_bubble,
+@@ -54,6 +60,15 @@ enum portable_layout_id {
      layout_xu_mini_m,
+     layout_l35,
      layout_no_axes,
 +    layout_r35s,
 +    layout_r35s_clone, /* on 4.4: layout_r35s with another stick order */
@@ -49,7 +49,7 @@ index ffcc128..3b2e111 100755
  };
  
  enum select_menu_state {
-@@ -55,6 +70,7 @@ enum select_menu_state {
+@@ -65,6 +80,7 @@ enum select_menu_state {
  };
  
  enum portable_rumble_id {
@@ -57,7 +57,7 @@ index ffcc128..3b2e111 100755
      rumble_axp,
      rumble_rk_pwm,
      rumble_vita_pwm,
-@@ -99,6 +115,7 @@ struct portable_state {
+@@ -111,6 +127,7 @@ struct portable_state {
      int dpad_up;
      int dpad_down;
      int dpad_to_stick;
@@ -65,9 +65,9 @@ index ffcc128..3b2e111 100755
      enum select_menu_state select_menu;
      uint64_t select_since_ms;
  };
-@@ -182,9 +199,25 @@ static const struct gamepad_desc rg35xx_og_gamepad =
- static const struct gamepad_desc pwk_v10_gamepad =
-     PORTABLE_DESC(muos_product_pwk_v10, portable_axes_stickless, portable_keys);
+@@ -209,9 +226,25 @@ static const struct gamepad_desc miyoo_a30_gamepad =
+ static const struct gamepad_desc miyoo_flip_gamepad =
+     PORTABLE_DESC(muos_product_miyoo_flip, portable_axes_sticks, portable_keys);
  
 +static const struct gamepad_desc rk_r35s_gamepad = {
 +    .name = MUOS_GAMEPAD_NAME,
@@ -91,7 +91,7 @@ index ffcc128..3b2e111 100755
      {"gcs-h36s", "adc_gamepad", "sunxi-keyboard", &gcs_h36s_gamepad, layout_h36s, rumble_axp, 1, 1, 0},
      {"mgx-zero28", "magicx-input", NULL, &mgx_zero28_gamepad, layout_zero28, rumble_axp, 1, 1, 0},
      {"pwk-v20", "adc_gamepad", "sunxi-keyboard", &pwk_v20_gamepad, layout_standard, rumble_board, 1, 1, 0, 1},
-@@ -218,6 +251,10 @@ static int grabs_auxiliary(const struct portable_profile *profile) {
+@@ -253,6 +286,10 @@ static int grabs_auxiliary(const struct portable_profile *profile) {
      return profile->auxiliary_name && profile->layout != layout_vita;
  }
  
@@ -102,7 +102,7 @@ index ffcc128..3b2e111 100755
  static const struct portable_profile *find_profile(const char *id) {
      for (size_t i = 0; i < sizeof(portable_profiles) / sizeof(portable_profiles[0]); ++i) {
          if (id && strcmp(id, portable_profiles[i].id) == 0) return &portable_profiles[i];
-@@ -398,6 +435,20 @@ static unsigned short map_key(const struct portable_profile *profile, unsigned s
+@@ -433,6 +470,20 @@ static unsigned short map_key(const struct portable_profile *profile, unsigned s
          if (code == KEY_VOLUMEDOWN || code == BTN_TRIGGER_HAPPY1) return BTN_TRIGGER_HAPPY4;
          if (code == KEY_VOLUMEUP || code == BTN_TRIGGER_HAPPY2) return BTN_TRIGGER_HAPPY5;
      }
@@ -123,7 +123,7 @@ index ffcc128..3b2e111 100755
      if (profile->layout == layout_g350) {
          switch (code) {
              case BTN_SOUTH:
-@@ -470,6 +521,24 @@ static unsigned short map_key(const struct portable_profile *profile, unsigned s
+@@ -505,6 +556,24 @@ static unsigned short map_key(const struct portable_profile *profile, unsigned s
  static int source_axis_index(const struct portable_profile *profile, unsigned short code, int *invert) {
      *invert = 0;
      if (profile->layout == layout_no_axes) return -1;
@@ -148,7 +148,7 @@ index ffcc128..3b2e111 100755
      if (profile->layout == layout_g350) {
          switch (code) {
              case ABS_X:
-@@ -662,6 +731,7 @@ static struct rumble_sysfs_config rumble_config(enum portable_rumble_id rumble)
+@@ -716,6 +785,7 @@ static struct rumble_sysfs_config rumble_config(enum portable_rumble_id rumble)
  }
  
  static int initialise_rumble(struct portable_state *state, const struct device_options *options) {
@@ -156,7 +156,7 @@ index ffcc128..3b2e111 100755
      if (state->profile->layout == layout_g350) {
          const struct rumble_sysfs_config config = {"/sys/class/gpio/gpio15/value", "1", "0"};
          return device_rumble_initialise(&state->rumble, rumble_sysfs_driver(), &config, options->rumble_strength);
-@@ -676,6 +746,15 @@ static int initialise_rumble(struct portable_state *state, const struct device_o
+@@ -730,6 +800,15 @@ static int initialise_rumble(struct portable_state *state, const struct device_o
      return device_rumble_initialise(&state->rumble, rumble_sysfs_driver(), &config, options->rumble_strength);
  }
  
@@ -172,7 +172,7 @@ index ffcc128..3b2e111 100755
  static int portable_initialise(
      void **context, struct gamepad *gamepad, struct axis_state *lx, struct axis_state *ly, struct axis_state *rx,
      struct axis_state *ry, const struct device_options *options
-@@ -710,6 +789,7 @@ static int portable_initialise(
+@@ -768,6 +847,7 @@ static int portable_initialise(
          fprintf(stderr, "Rumble is unavailable for %s\n", profile->id);
      }
      if (profile->dpad_switch) state->dpad_to_stick = access(PIXEL_SWAP_PATH, F_OK) == 0;
@@ -180,7 +180,7 @@ index ffcc128..3b2e111 100755
      *context = state;
      return 0;
  }
-@@ -720,8 +800,25 @@ static uint64_t monotonic_ms(void) {
+@@ -778,8 +858,25 @@ static uint64_t monotonic_ms(void) {
      return (uint64_t) now.tv_sec * 1000u + (uint64_t) now.tv_nsec / 1000000u;
  }
  
@@ -207,7 +207,7 @@ index ffcc128..3b2e111 100755
      if (code != BTN_SELECT) {
          if (value == 1 && state->select_menu == select_pending) {
              gamepad_emit_key(state->gamepad, BTN_SELECT, 1);
-@@ -758,7 +855,8 @@ static void select_menu_poll(struct portable_state *state) {
+@@ -816,7 +913,8 @@ static void select_menu_poll(struct portable_state *state) {
          return;
      }
      if (state->select_menu != select_pending) return;
@@ -217,7 +217,7 @@ index ffcc128..3b2e111 100755
      gamepad_emit_key(state->gamepad, BTN_MODE, 1);
      gamepad_sync(state->gamepad);
      state->select_menu = select_as_menu;
-@@ -779,10 +877,15 @@ static int poll_source(struct portable_state *state) {
+@@ -837,10 +935,15 @@ static int poll_source(struct portable_state *state) {
              const struct input_event *event = &events[i];
              if (event->type == EV_KEY) {
                  if (map_dpad_key(event->code) < ABS_CNT) {
@@ -233,7 +233,7 @@ index ffcc128..3b2e111 100755
                      if (code != KEY_RESERVED) {
                          if (select_menu_key(state, code, event->value)) {
                              dirty = 1;
-@@ -860,6 +963,7 @@ static int portable_poll(void *context) {
+@@ -954,6 +1057,7 @@ static int portable_poll(void *context) {
  
  static void portable_refresh(void *context) {
      struct portable_state *state = context;
@@ -241,22 +241,22 @@ index ffcc128..3b2e111 100755
      if (!state || !state->profile->dpad_switch) return;
      int enabled = access(PIXEL_SWAP_PATH, F_OK) == 0;
      if (enabled == state->dpad_to_stick) return;
-@@ -934,5 +1038,8 @@ PORTABLE_BACKEND(rg_vita_pro_profile, "rg-vita-pro", "ANBERNIC RG VITA PRO", rg_
- PORTABLE_BACKEND(rg300x_profile, "rg300x", "ANBERNIC RG300X", rg300x_gamepad, 0);
- PORTABLE_BACKEND(rg35xx_og_profile, "rg35xx-og", "ANBERNIC RG35XX OG", rg35xx_og_gamepad, 0);
- PORTABLE_BACKEND(pwk_v10_profile, "pwk-v10", "POWKIDDY V10", pwk_v10_gamepad, 0);
+@@ -1039,5 +1143,8 @@ PORTABLE_BACKEND(pwk_x55_profile, "pwk-x55", "POWKIDDY X55", pwk_x55_gamepad, 1)
+ PORTABLE_BACKEND(rg_arc_d_profile, "rg-arc-d", "ANBERNIC RG ARC-D", rg_arc_d_gamepad, 0);
+ PORTABLE_BACKEND(miyoo_a30_profile, "miyoo-a30", "MIYOO A30", miyoo_a30_gamepad, 1);
+ PORTABLE_BACKEND(miyoo_flip_profile, "miyoo-flip", "MIYOO FLIP", miyoo_flip_gamepad, 1);
 +PORTABLE_BACKEND(rk_r35s_p0_profile, "rk-r35s-p0", "R35S/R36S", rk_r35s_gamepad, 1);
 +PORTABLE_BACKEND(rk_r35s_clone_profile, "rk-r35s-clone", "R36S clone (rg351v)", rk_r35s_gamepad, 1);
 +PORTABLE_BACKEND(rk_r35s_clone510_profile, "rk-r35s-clone510", "R36S clone (rg351v), kernel 5.10", rk_r35s_gamepad, 1);
  
  #undef PORTABLE_BACKEND
 diff --git a/input/devices/evdev/portable.h b/input/devices/evdev/portable.h
-index 46fc064..a0984d1 100755
+index 722a177..84109e3 100755
 --- a/input/devices/evdev/portable.h
 +++ b/input/devices/evdev/portable.h
-@@ -8,6 +8,9 @@ extern const struct device_backend pwk_v20_profile;
- extern const struct device_backend pwk_v90s_profile;
- extern const struct device_backend pwk_v10_profile;
+@@ -14,6 +14,9 @@ extern const struct device_backend pwk_rgb20pro_profile;
+ extern const struct device_backend pwk_x55_profile;
+ extern const struct device_backend rg_arc_d_profile;
  extern const struct device_backend rk_g350_v_profile;
 +extern const struct device_backend rk_r35s_p0_profile;
 +extern const struct device_backend rk_r35s_clone_profile;
@@ -265,13 +265,13 @@ index 46fc064..a0984d1 100755
  extern const struct device_backend rg300x_profile;
  extern const struct device_backend rg35xx_og_profile;
 diff --git a/input/devices/registry.c b/input/devices/registry.c
-index ad7190d..78972f8 100755
+index 488969f..0d8f7f9 100755
 --- a/input/devices/registry.c
 +++ b/input/devices/registry.c
-@@ -18,6 +18,7 @@ static const struct device_backend *const BACKENDS[] = {
-     &rgcubexx_h_profile,  &gcs_h36s_profile,    &mgx_zero28_profile,    &rk_g350_v_profile,    &rk_pixel_2_profile,
-     &rg300x_profile,      &rg_vita_pro_profile, &rk_bubble_profile,     &rk_xu_mini_m_profile, &rg35xx_og_profile,
-     &pwk_v10_profile,     &pwk_v20_profile,     &pwk_v90s_profile,
+@@ -19,6 +19,7 @@ static const struct device_backend *const BACKENDS[] = {
+     &rg300x_profile,       &rg_vita_pro_profile, &rk_bubble_profile,     &rk_xu_mini_m_profile, &rg35xx_og_profile,
+     &pwk_v10_profile,      &pwk_v20_profile,     &pwk_v90s_profile,      &rk_l35_profile,       &pwk_rgb30_profile,
+     &pwk_rgb20pro_profile, &rg_arc_d_profile,    &pwk_x55_profile,       &miyoo_a30_profile,    &miyoo_flip_profile,
 +    &rk_r35s_p0_profile,  &rk_r35s_clone_profile, &rk_r35s_clone510_profile,
  };
  

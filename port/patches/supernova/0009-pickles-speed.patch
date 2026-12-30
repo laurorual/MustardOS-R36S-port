@@ -8,12 +8,13 @@ a batch, --level-assets for muos-levelbar.so.
 
 SPDX-License-Identifier: GPL-3.0
 ---
+
 diff --git a/retro/Makefile b/retro/Makefile
-index c65063c..c332fa8 100755
+index 0dda65c..86b4791 100755
 --- a/retro/Makefile
 +++ b/retro/Makefile
-@@ -5,25 +5,25 @@ LIB_DIR := $(BIN_DIR)/lib
- TARGET  := $(BIN_DIR)/module/muxretro
+@@ -6,25 +6,25 @@ TARGET  := $(BIN_DIR)/module/muxretro
+ MOTION  := $(BIN_DIR)/tool/motion_libretro.so
  
  CFLAGS  := $(BASE_CFLAGS) $(STRICT_CFLAGS) -DRC_CLIENT_SUPPORTS_HASH $(PIE_CFLAGS) -pthread
 -LDFLAGS := $(COMMON_LIBS) -lcurl $(RETRO_EXTERNAL_LDFLAGS) $(BIN_LDFLAGS) $(RETRO_ARCH_LDFLAGS) -ldl -pthread -Wl,--export-dynamic-symbol=eglGetProcAddress \
@@ -42,7 +43,7 @@ index c65063c..c332fa8 100755
 +       input/input_bridge.c input/rumble.c input/hotkeys.c input/ui_hotkeys.c input/level_osd.c \
         input/ui_inputsettings.c input/ui_controlleroptions.c input/ui_inputport.c \
         input/ui_buttonmapping.c input/nav_repeat.c input/core_input_meta.c \
-        input/deck.c input/kbm.c \
+        input/button_layout.c input/deck.c input/kbm.c \
 diff --git a/retro/core/core_clock.c b/retro/core/core_clock.c
 new file mode 100644
 index 0000000..7d8277f
@@ -99,10 +100,10 @@ index 0000000..4c92a47
 +// Skip the waits a core does on its own (fast-forward, audio priming).
 +void core_clock_set_unpaced(int skip);
 diff --git a/retro/core/main.c b/retro/core/main.c
-index 3de3292..992dc72 100755
+index 6b51239..1dcb24a 100755
 --- a/retro/core/main.c
 +++ b/retro/core/main.c
-@@ -40,6 +40,10 @@
+@@ -41,6 +41,10 @@
  #include "../input/deck.h"
  #include "../input/hotkeys.h"
  #include "../input/kbm.h"
@@ -113,7 +114,7 @@ index 3de3292..992dc72 100755
  #include "remote.h"
  #include "muxretro.h"
  #include "../ui/options.h"
-@@ -95,6 +99,9 @@ static double counter_ticks_to_ms = 0.0;
+@@ -96,6 +100,9 @@ static double counter_ticks_to_ms = 0.0;
  static int active_core_is_flycast = 0;
  static int active_core_freezes_children = 0;
  static int active_core_threaded_run = 0;
@@ -123,7 +124,7 @@ index 3de3292..992dc72 100755
  static int async_run_pending = 0;
  static int children_frozen = 0;
  static int children_lost_reported = 0;
-@@ -510,6 +517,7 @@ static unsigned run_core_batch(const unsigned frames) {
+@@ -511,6 +518,7 @@ static unsigned run_core_batch(const unsigned frames) {
      unsigned ran = 0;
  
      if (frames == 1) frame_pacer_maybe_wait();
@@ -131,7 +132,7 @@ index 3de3292..992dc72 100755
  
      for (unsigned i = 0; i < frames; i++) {
          const int is_last = i + 1 == frames || environment_av_info_pending();
-@@ -551,6 +559,7 @@ static unsigned run_core_batch(const unsigned frames) {
+@@ -552,6 +560,7 @@ static unsigned run_core_batch(const unsigned frames) {
          if (is_last) break;
      }
  
@@ -139,23 +140,23 @@ index 3de3292..992dc72 100755
      rumble_bridge_commit();
      hw_render_bridge_flush_core_commands();
      hw_render_bridge_context_restore();
-@@ -843,6 +852,7 @@ void core_prime_audio(void) {
+@@ -845,6 +854,7 @@ void core_prime_audio(void) {
      video_bridge_set_frame_skip(1);
  
      unsigned primed = 0;
 +    core_clock_set_unpaced(1);
      hw_render_bridge_context_save();
      while (primed < max_frames && audio_bridge_queued_ms() < audio_bridge_prefill_target_ms()) {
-         input_bridge_begin_run();
-@@ -855,6 +865,7 @@ void core_prime_audio(void) {
-         audio_bridge_flush_sample_fifo();
+         const uint64_t before = audio_bridge_drc_output_frames();
+@@ -859,6 +869,7 @@ void core_prime_audio(void) {
          primed++;
+         if (audio_bridge_drc_output_frames() == before) break;
      }
 +    core_clock_set_unpaced(0);
      rumble_bridge_commit();
      hw_render_bridge_context_restore();
  
-@@ -930,6 +941,17 @@ int main(const int argc, char *argv[]) {
+@@ -934,6 +945,17 @@ int main(const int argc, char *argv[]) {
          printf("muxretro interface 1\n");
          return EXIT_SUCCESS;
      }
@@ -173,7 +174,7 @@ index 3de3292..992dc72 100755
      startup_options startup;
      if (!startup_options_parse(argc, argv, &startup)) {
          if (startup.unknown_option) fprintf(stderr, "Unknown option: %s\n", startup.unknown_option);
-@@ -1120,6 +1142,9 @@ int main(const int argc, char *argv[]) {
+@@ -1126,6 +1148,9 @@ int main(const int argc, char *argv[]) {
      active_core_threaded_run = core_name_available && coredef_threaded_run(loaded_core_name)
                                 && (!hw_render_bridge_active() || hw_render_bridge_threadable()) && run_thread_start();
      if (active_core_threaded_run) LOG_INFO(mux_module, "Core runs on its own thread, overlapped with presenting");
@@ -183,7 +184,7 @@ index 3de3292..992dc72 100755
  
      audio_bridge_set_latency_floor(active_core_is_ppsspp ? PPSSPP_AUDIO_LATENCY_FLOOR_MS : 0);
      audio_bridge_open(av_info.timing.sample_rate > 0 ? av_info.timing.sample_rate : 48000.0);
-@@ -1668,6 +1693,17 @@ int main(const int argc, char *argv[]) {
+@@ -1680,6 +1705,17 @@ int main(const int argc, char *argv[]) {
  
          if (core_ran) pace_core_output(frame_start, core_frames, speed_multiplier);
          perf_frame_complete(core_ran);
@@ -202,7 +203,7 @@ index 3de3292..992dc72 100755
  
      core_async_finish();
 diff --git a/retro/core/muxretro.h b/retro/core/muxretro.h
-index 0096a0a..8afdf7a 100755
+index e9ae641..32508ba 100755
 --- a/retro/core/muxretro.h
 +++ b/retro/core/muxretro.h
 @@ -18,6 +18,12 @@ double run_thread_wait(void);
@@ -342,10 +343,10 @@ index 1d119c3..04434c7 100755
 +    return due;
 +}
 diff --git a/retro/coredef/coredef.c b/retro/coredef/coredef.c
-index 2593577..77f2438 100755
+index 367dc2e..03a2104 100755
 --- a/retro/coredef/coredef.c
 +++ b/retro/coredef/coredef.c
-@@ -53,3 +53,24 @@ const int *coredef_source_target(const char *core_name) {
+@@ -68,3 +68,24 @@ const int *coredef_source_target(const char *core_name) {
  
      return NULL;
  }
@@ -371,21 +372,22 @@ index 2593577..77f2438 100755
 +    return 0;
 +}
 diff --git a/retro/coredef/coredef.h b/retro/coredef/coredef.h
-index 63420a1..f8b11ab 100755
+index c3e9dfa..d65d0d3 100755
 --- a/retro/coredef/coredef.h
 +++ b/retro/coredef/coredef.h
-@@ -47,6 +47,10 @@ int coredef_freeze_children(const char *core_name);
+@@ -55,6 +55,11 @@ int coredef_threaded_run(const char *core_name);
  
- int coredef_threaded_run(const char *core_name);
+ int coredef_sound_paced(const char *core_name);
  
 +// muOS R35S port (decision 74): cores that may move to the run thread mid-session when
 +// they miss vsyncs or a colour shader is live (software rendering, no libco of their own).
 +int coredef_threaded_adaptive(const char *core_name);
 +
++
  // One entry per core file in this directory!
  #define COREDEF_LIST                                                                                                   \
      COREDEF(dosbox_pure)                                                                                               \
-@@ -75,6 +79,7 @@ int coredef_threaded_run(const char *core_name);
+@@ -84,6 +89,7 @@ int coredef_sound_paced(const char *core_name);
      COREDEF(mgba_rumble)                                                                                               \
      COREDEF(mupen64plus)                                                                                               \
      COREDEF(mupen64plus_next)                                                                                          \

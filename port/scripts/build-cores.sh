@@ -87,6 +87,8 @@ arqn64 https://github.com/Arqulation/arqN64 88239f407d94553fd067ec7e863e2712631d
 arqgba https://github.com/Arqulation/arqGBA 1ff6b70fbf8ae12488145645adfe6c52b964b881 6ab64010d58c9da0912b9fd3b6262af161d13cacc22ed4caaa3d42ee9755dbd3 b/arq_gba_libretro.so GPL-2.0
 gearboy https://github.com/drhelius/Gearboy d931cc2af9e66bc96c14c06789d129d8cec61367 8636971a9de27e936e332dacc108dccfefbbe9296a21fdcfdcb7df60e22aecf6 platforms/libretro/gearboy_libretro.so GPL-3.0
 easyrpg https://github.com/EasyRPG/Player 49822362ff4fa3c9cae17d52625fdd8096e83498 ef1dfe39b7623a451fc8238e9ecb75af89a8827b06e459df0bacdd1da40be6dd b/easyrpg_libretro.so GPL-3.0
+flycastvl https://github.com/flyinghead/flycast 4a913e063c95d1fae98afc64645831de0bcad57e e103f9b0b78c7d2db452db1dcdcbdb62f3a892b13353e9e7698b14ed5156ba56 flycastvl_libretro.so GPL-2.0
+superwhizkid https://github.com/ryanmsartor/superwhizkid c8181b18c6ac3f5fae96d3469fe8b71fba1d243b bb83a88c0e61163ad869c751b3132c1a5e8733714a9776bedd1a6ff225d61f15 b/superwhizkid_libretro.so GPL-2.0
 EOF
 }
 # make invocation per core (inside the container, in the source dir)
@@ -155,11 +157,16 @@ make_cmd() {
         swanstation) echo 'mkdir -p b && (cd b && $sdk/bin/cmake .. -DCMAKE_TOOLCHAIN_FILE=$sdk/share/buildroot/toolchainfile.cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_LIBRETRO_CORE=ON && make -j8 swanstation_libretro)' ;;
         gearboy) echo 'make -j8 -C platforms/libretro platform=unix' ;;
         easyrpg) cat "$repo/port/scripts/cores/easyrpg.sh" ;;
+        # M25 (2612 Release 2), roux's options: Flycast before its rewrite, without Vulkan
+        flycastvl) echo 'make -j8 platform=arm64 TARGET_NAME=flycastvl FORCE_GLES=1 HAVE_VULKAN=0 HAVE_GENERIC_JIT=0 HAVE_OPENMP=0 AS="$CC"' ;;
+        superwhizkid) echo 'mkdir cc65 && tar -C cc65 -xf deps/cc65.tgz --strip-components=1 && (env -u CFLAGS -u LDFLAGS -u CROSS_COMPILE CC=gcc AR=ar LD=gcc make -s -j8 -C cc65/src ca65 ld65) && mkdir b && (cd b && $sdk/bin/cmake .. -DCMAKE_TOOLCHAIN_FILE=$sdk/share/buildroot/toolchainfile.cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DPython3_EXECUTABLE="$(command -v python3)" -DSUPERWHIZKID_CA65=/stage/src/cc65/bin/ca65 -DSUPERWHIZKID_LD65=/stage/src/cc65/bin/ld65 && make -j8 superwhizkid_libretro)' ;;
     esac
 }
 # Extra archives a row needs, put as they are into src/deps (easyrpg: the
 # pins of MustardOS's recipes): name sha256 url
 deps() {
+    # its data is 6502 code, assembled on the host by cc65
+    [ "$1" != superwhizkid ] || echo cc65.tgz 157b8051aed7f534e5093471e734e7a95e509c577324099c3c81324ed9d0de77 https://codeload.github.com/cc65/cc65/tar.gz/refs/tags/V2.19
     [ "$1" = easyrpg ] || return 0
     cat <<'EOF'
 fmt.tgz 1723f27eed50e751037f49dcdf73e33b17658f1178ea1c1f829a30bb02335745 https://codeload.github.com/fmtlib/fmt/tar.gz/e69e5f977d458f2650bb346dadf2ad30c5320281

@@ -5,10 +5,10 @@ Web Services (T3 round 41): each service shows its address and login, and
 mudns answers simple resolvers directly (RFC 6762, 6.7).
 
 diff --git a/common/display/language.c b/common/display/language.c
-index 720285e..e9b7fcb 100755
+index ff6d8de..dac8dde 100755
 --- a/common/display/language.c
 +++ b/common/display/language.c
-@@ -3991,6 +3991,8 @@ static const lang_field lang_fields[] = {
+@@ -4021,6 +4021,8 @@ static const lang_field lang_fields[] = {
      {"muxwebserv", LANG_OFF(muxwebserv.help.live_fps), lang_specific, "How many pictures a second Live Remote View sends, from 5 to 60 in steps of 5.\n\nHigher is smoother but uses more processing on the device and more of your network, and the device may not reach the rate it is asked for. 15 is the default."},
      {"muxwebserv", LANG_OFF(muxwebserv.help.live_quality), lang_specific, "How sharp each Live Remote View picture is, from 20 to 100 in steps of 5.\n\nHigher is clearer but sends more data for every picture. 70 is the default."},
      {"muxwebserv", LANG_OFF(muxwebserv.help.remote_privacy), lang_specific, "Whether Remote View protects what is on the screen.\n\nEnabled, Remote View needs the code from Web Dashboard Code and never captures private screens such as Web Dashboard Code, passcodes and passwords. Disabled, anyone on your network can open Remote View without unlocking and every screen is captured, including the Web Dashboard Code, which lets them unlock the dashboard too."},
@@ -18,10 +18,10 @@ index 720285e..e9b7fcb 100755
      {"generic", LANG_OFF(content_switch.title), lang_generic, "Content Switch"},
      {"generic", LANG_OFF(content_switch.empty), lang_generic, "No Pickles or Wasabi Content Found"},
 diff --git a/common/display/language.h b/common/display/language.h
-index 6f1d5a9..e3c0972 100755
+index 1784847..006b8c6 100755
 --- a/common/display/language.h
 +++ b/common/display/language.h
-@@ -4279,6 +4279,8 @@ struct mux_lang {
+@@ -4313,6 +4313,8 @@ struct mux_lang {
              char remote_sound[MAX_BUFFER_SIZE];
              char live_fps[MAX_BUFFER_SIZE];
              char live_quality[MAX_BUFFER_SIZE];
@@ -31,10 +31,10 @@ index 6f1d5a9..e3c0972 100755
      } muxwebserv;
  
 diff --git a/common/generated/language.json b/common/generated/language.json
-index e7d0af4..786680d 100755
+index 16d5b92..4b7946c 100755
 --- a/common/generated/language.json
 +++ b/common/generated/language.json
-@@ -4626,6 +4626,7 @@
+@@ -4656,6 +4656,7 @@
      "Service": "Service",
      "Set an optional Virtual Terminal login name. Leave both login fields blank for direct access.": "Set an optional Virtual Terminal login name. Leave both login fields blank for direct access.",
      "Set an optional Virtual Terminal password. Leave both login fields blank for direct access.": "Set an optional Virtual Terminal password. Leave both login fields blank for direct access.",
@@ -42,7 +42,7 @@ index e7d0af4..786680d 100755
      "The address used before .local in a browser.\n\nFor example, muos becomes muos.local. This does not alter the device hostname.": "The address used before .local in a browser.\n\nFor example, muos becomes muos.local. This does not alter the device hostname.",
      "The network port this service listens on.\n\nThe default suits almost everyone. Change it only if something else is already using that port.": "The network port this service listens on.\n\nThe default suits almost everyone. Change it only if something else is already using that port.",
      "The port used to reach this service from a web browser.\n\nChange it only if something else is already using that port.": "The port used to reach this service from a web browser.\n\nChange it only if something else is already using that port.",
-@@ -4634,6 +4635,7 @@
+@@ -4664,6 +4665,7 @@
      "Virtual Terminal": "Virtual Terminal",
      "Web Dashboard": "Web Dashboard",
      "Web Port": "Web Port",
@@ -444,7 +444,7 @@ index 2b63de2..b25e345 100755
      {"net_proxy", "connect", "muxnetproxy", muxnetproxy_main, NULL},
      {"link", "connect", "muxlink", muxlink_main, NULL},
 diff --git a/module/muxnetadv.c b/module/muxnetadv.c
-index 74534dd..773643d 100755
+index ec9f705..6ecf0d0 100755
 --- a/module/muxnetadv.c
 +++ b/module/muxnetadv.c
 @@ -3,14 +3,44 @@
@@ -517,7 +517,7 @@ index 74534dd..773643d 100755
  }
  
  static void save_netadv_options(void) {
-@@ -60,6 +94,17 @@ static void save_netadv_options(void) {
+@@ -59,6 +93,17 @@ static void save_netadv_options(void) {
      CHECK_AND_SAVE_MAP(netadv, wait, "settings/network/wait_timer", wait_retry_int, 9, 0);
      CHECK_AND_SAVE_MAP(netadv, mod_retry, "settings/network/mod_retry", wait_retry_int, 9, 0);
  
@@ -535,7 +535,7 @@ index 74534dd..773643d 100755
      if (is_modified > 0) {
          toast_message(lang.generic.saving, tst_wait_f);
          refresh_config = 1;
-@@ -81,6 +126,7 @@ static void init_navigation_group(void) {
+@@ -80,6 +125,7 @@ static void init_navigation_group(void) {
          lang.muxnetadv.dns_name.quad9
      };
  
@@ -543,7 +543,7 @@ index 74534dd..773643d 100755
      INIT_OPTION_ITEM(-1, netadv, system_dns, lang.muxnetadv.system_dns, "systemdns", dns_options, 4);
      INIT_OPTION_ITEM(-1, netadv, monitor, lang.muxnetadv.monitor, "monitor", disabled_enabled, 2);
      INIT_OPTION_ITEM(-1, netadv, boot, lang.muxnetadv.boot, "boot", disabled_enabled, 2);
-@@ -91,6 +137,7 @@ static void init_navigation_group(void) {
+@@ -89,6 +135,7 @@ static void init_navigation_group(void) {
      INIT_OPTION_ITEM(-1, netadv, con_retry, lang.muxnetadv.conretry, "conretry", wait_retry_str, 9);
      INIT_OPTION_ITEM(-1, netadv, wait, lang.muxnetadv.wait, "wait", wait_retry_str, 9);
      INIT_OPTION_ITEM(-1, netadv, mod_retry, lang.muxnetadv.modretry, "modretry", wait_retry_str, 9);
@@ -551,7 +551,7 @@ index 74534dd..773643d 100755
  
      reset_ui_groups();
      add_ui_groups(ui_objects, ui_objects_value, ui_objects_glyph, ui_objects_panel, 0);
-@@ -144,6 +191,7 @@ static void init_elements(void) {
+@@ -142,6 +189,7 @@ static void init_elements(void) {
  
      setup_nav((struct nav_bar[]) {{nav_btn_lr, lang.generic.change}, {nav_btn_b, lang.generic.back}, {0}});
  

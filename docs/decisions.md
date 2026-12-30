@@ -455,6 +455,8 @@ overrides an earlier one where they conflict (noted inline).
 120. (2026-12-29, the user) Syncthing, which upstream removed, stays as an extra
     (Task Toolkit -> Extras), with the existing users' settings kept.
 121. (2026-12-29, the user) The Supernova port is v2.0.0.
+122. (2026-12-30, the user) v2.0.0 waits for MustardOS 2612 Release 2: the port is
+    rebased on it before publishing. There is no hurry to publish.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

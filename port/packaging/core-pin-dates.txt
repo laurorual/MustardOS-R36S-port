@@ -14,6 +14,7 @@ fake08_libretro.so 2026-06-13
 fbneo_libretro.so 2026-11-28
 fceumm_libretro.so 2026-11-22
 flycast_libretro.so 2026-08-14
+flycastvl_libretro.so 2021-10-04
 gambatte_libretro.so 2026-11-27
 gearboy_libretro.so 2026-11-27
 gearcoleco_libretro.so 2026-11-27
@@ -53,6 +54,7 @@ scummvm_libretro.so 2026-10-10
 snes9x2005_plus_libretro.so 2026-09-26
 snes9x_libretro.so 2026-11-17
 stella2014_libretro.so 2026-09-04
+superwhizkid_libretro.so 2026-12-25
 swanstation_libretro.so 2026-10-24
 tic80_libretro.so 2026-11-29
 tyrquake_libretro.so 2026-10-12

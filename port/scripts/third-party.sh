@@ -10,11 +10,11 @@ declare -A lic=([picante8]=GPL-3.0 [fake08]="MIT (z8lua MIT)" [snes9x2005]="Snes
   [pcsx_rearmed]=GPL-2.0 [stella2014]=GPL-2.0 [prosystem]=GPL-2.0 [handy]=Zlib [pce_fast]=GPL-2.0 [ngp]=GPL-2.0
   [wswan]=GPL-2.0 [bluemsx]=GPL-2.0 [gearcoleco]=GPL-3.0 [gearsystem]=GPL-3.0 [pokemini]=GPL-3.0
   [fbneo]="FBNeo licence (non-commercial)" [mame2003_plus]="MAME licence (non-commercial)" [mupen64plus_next]=GPL-2.0
-  [dosbox_pure]=GPL-2.0 [flycast]=GPL-2.0 [ppsspp]=GPL-2.0+ [flycast2]=GPL-2.0
+  [dosbox_pure]=GPL-2.0 [flycast]=GPL-2.0 [ppsspp]=GPL-2.0+ [flycast2]=GPL-2.0 [flycastvl]=GPL-2.0
   [melonds]=GPL-3.0 [yabasanshiro]=GPL-2.0 [gambatte]=GPL-2.0 [fceumm]=GPL-2.0
   [prboom]=GPL-2.0 [ecwolf]=GPL-2.0 [nxengine]=GPL-3.0 [tyrquake]=GPL-2.0 [vitaquake2]=GPL-2.0 [atari800]=GPL-2.0
   [a5200]=GPL-2.0 [cap32]=GPL-2.0 [quasi88]=BSD-3-Clause [supergrafx]=GPL-2.0 [pcfx]=GPL-2.0 [vb]=GPL-2.0
-  [potator]=Unlicense [gw]=Zlib [vice_x64]=GPL-2.0 [hatari]=GPL-2.0 [neocd]=LGPL-3.0 [np2kai]=MIT [puae2021]=GPL-2.0
+  [potator]=Unlicense [superwhizkid]="GPL-2.0+ (Terminus font OFL-1.1)" [gw]=Zlib [vice_x64]=GPL-2.0 [hatari]=GPL-2.0 [neocd]=LGPL-3.0 [np2kai]=MIT [puae2021]=GPL-2.0
   [tic80]=MIT [ardens]=MIT [vircon32]=BSD-3-Clause [chailove]=MIT [mgba]=MPL-2.0
   [genesis_plus_gx]="Genesis Plus GX licence (non-commercial)" [snes9x]="Snes9x licence (non-commercial)"
   [swanstation]=GPL-3.0 [gearboy]=GPL-3.0 [arqn64]=GPL-2.0 [arqgba]="GPL-2.0 (mGBA parts MPL-2.0, SameBoy parts MIT)"

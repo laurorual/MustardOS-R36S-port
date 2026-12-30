@@ -99,7 +99,22 @@ newest official patch, checked again on 2026-12-30), `build/m25/upstream`.
   fix, Doom (plain, two games, `.doom` folder, hand-written runner) on ext4 and on an exFAT
   image, EasyRPG with a save kept over a restart, the Power row, the bar over the pmjs engine. On p2 since
   2026-12-30: Blackmoon played, PPSSPP and Hoopervania (32-bit) with the bar.
-- **Not tested:** a second card on 2612 (T3); Device Link with a second
+- **Release 2 (m25h, decision 122):** frontend `c56a9ebc`, internal `979c8972`, language
+  pack of 2026-12-30. The port's patches were rebased (only their context changed); the
+  seven upstream fixes carried apart are gone from the tree. Port side: Wi-Fi names with
+  accents and emoji (`names()` in the network worker), Start Fresh honoured by Last Game,
+  Brazilian Portuguese for the new texts, short button names in the mapping window
+  (they ran over each other), Select and Start untranslated in every language, task
+  messages and questions in the menu's language. New cores: SuperWhizKid (Gamate) and
+  Flycast VL (Dreamcast, 71-85 % against 30-49 % for the first libretro Flycast).
+- **T2 of m25h** (trial root, pictures checked): the new Advanced rows saved, the low
+  storage question with the card really full (cancel, launch anyway), 12 + 8 quick presses
+  and a press right after a screen opens all counted, Press to Hold in Contra, the motion
+  test (60.0 fps, none late), theme list and a theme download, a Wi-Fi scan, the
+  RetroArch save import, a Gamate game (PaddleMate, built from the core's examples), Doom,
+  EasyRPG, Tekken 3, GoldenEye, PPSSPP and Hoopervania with the bar, one sleep in a game.
+- **Not tested:** MustardOS's theme updates (its list has no versions yet);
+  a second card on 2612 (T3); Device Link with a second
   console; any other model.
 
 ## Hotfix v1.3.4.3 (published 2026-12-29, m21zd)

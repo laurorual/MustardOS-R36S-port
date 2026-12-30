@@ -9,6 +9,7 @@ heap.
 
 SPDX-License-Identifier: GPL-3.0
 ---
+
 diff --git a/retro/video/hw_render.c b/retro/video/hw_render.c
 index 247cea3..3fe5c90 100755
 --- a/retro/video/hw_render.c

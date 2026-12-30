@@ -2,7 +2,7 @@ Port: build with Buildroot's GCC 13.4 and leave mugl (32-bit ARM GL
 forwarder, needs a second toolchain) out unless MUGL=1. SDL3_LDFLAGS: where an SDL3 outside the sysroot is.
 
 diff --git a/Makefile b/Makefile
-index bd44cbf..10a3972 100755
+index d5beaaf..febe86e 100755
 --- a/Makefile
 +++ b/Makefile
 @@ -53,7 +53,7 @@ DEPENDENCIES = plutosvg common mux module terminal video

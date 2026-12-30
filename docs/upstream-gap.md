@@ -38,30 +38,24 @@ charger started the console; awake, the charging fake sleep), the boot guard
 update tasks), the standalone launchers (`ext-*` → `muos-<emulator>`),
 bootlogo management (not wanted).
 
-## Taken from upstream's main after the pin
+## 2612 Release 2 (2026-12-30): taken
 
-Seven fixes under the port's patches (`port/patches/supernova/upstream/`): the
-music volume in Customisation, box art flicker, the network scan bar, the crash
-alert, fonts of the language themes, translatable application names, contrast.
+The port is on Release 2 (frontend `c56a9ebc`, internal `979c8972`; decision 122). The
+seven fixes the port had taken from upstream's main are in it. Everything it adds is in,
+but for:
 
-## Upstream after the pin
+- the fan row, C and Z buttons, the boot logo conversion (no `magick` in the image) and
+  the malisx2 driver: nothing on these consoles uses them;
+- the speed patches of its Flycast core: OpenGL only, off in the libretro core.
 
-**2612 Release 2** came out on 2026-12-30 (`MustardOS/release`, internal `979c89724`,
-frontend `c56a9ebc`), after v2.0.0 was built on the patch `d6fe7afd8`. What a user of
-the port could notice, not taken yet:
+Theme updates (Theme Download) are in, but MustardOS's list has no versions yet
+(2026-12-30), so nothing is offered.
 
-- quick presses missed while a menu or game is busy, and presses ignored just after a
-  screen opens (`common/platform/input.c`: the input loop is rewritten, about 260 lines);
-- small ones: a game `.zip` right in ROMS opens as a folder, a screenshot without any
-  blue isn't saved, shadows drawn in dialogues with Shadow Rendering off, Last Content
-  at start-up ignores Start Fresh;
-- new: Low Storage Warning, Ignore Repeat Presses, Press to Hold, One Hand profile,
-  theme updates in Theme Download, a clearer crash screen, safer save import from
-  RetroArch.
+Its new cores are in the image: **SuperWhizKid** (Bit Corporation Gamate) and **Flycast
+VL** (Dreamcast; bench in emulator-survey).
 
-Also after the pin:
+## Upstream, not needed
 
-- frontend `439c6fd5be`: C and Z buttons in Pickles, stick inversion, new devices;
 - internal: Wi-Fi speed (`7d30669b`) and ADB (`7500ace0`) fixes: not needed, the
   port has its own network worker and USB Function;
 - muos.dev roadmap: Bluetooth PIN pairing, Game Boy link on one screen.

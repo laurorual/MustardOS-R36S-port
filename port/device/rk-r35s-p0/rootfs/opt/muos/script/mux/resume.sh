@@ -98,6 +98,11 @@ fi
 
 LOG_INFO "$0" 0 "FRONTEND" "Booting to last launched content"
 cat "$LAST_PLAY" >"$ROM_GO"
+# 2612 Release 2: Last Game with Launch Swap on "always fresh" (3) starts fresh
+if [ "$(GET_VAR "config" "settings/general/startup")" = last ] && [ "$(GET_VAR "config" "visual/launch_swap")" = 3 ]; then
+	LOG_INFO "$0" 0 "FRONTEND" "Starting last content fresh"
+	printf 1 >/tmp/ra_no_load
+fi
 b=$(basename "$LAST_PLAY" .cfg) d=$(dirname "$LAST_PLAY")
 COPY_PICK "$GOV_GO" "$d/$b.gov" "$d/core.gov"
 COPY_PICK "$CON_GO" "$d/$b.con" "$d/core.con"

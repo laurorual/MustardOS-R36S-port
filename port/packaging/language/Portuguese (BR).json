@@ -40,7 +40,18 @@
     "That content is no longer there": "Esse conteúdo não está mais lá",
     "The active theme cannot be removed": "O tema ativo não pode ser removido",
     "This is disabled in kiosk mode": "Desativado no modo quiosque",
-    "Change": "Mudar"
+    "Change": "Mudar",
+    "%s has %s free, below the limit of %s.\n\nMove or delete some files to make room. Content may crash or lose saves when the storage is full.": "%s tem %s livres, abaixo do limite de %s.\n\nMova ou apague arquivos para liberar espaço. Com o armazenamento cheio, os jogos podem falhar ou perder saves.",
+    "%s stopped unexpectedly.": "%s parou inesperadamente.",
+    "%s stopped while %s was open.": "%s parou com %s aberto.",
+    "A file could not be read. The card may be loose or failing.": "Não foi possível ler um arquivo. O cartão pode estar mal encaixado ou com defeito.",
+    "If this continues, run System Diagnostics in Task Toolkit and send the file to the MustardOS crew.": "Se continuar, execute o Diagnóstico do sistema em Ferramentas de sistema e envie o arquivo para a equipe do MustardOS.",
+    "Launch Anyway": "Iniciar mesmo assim",
+    "Low Storage Space": "Pouco espaço livre",
+    "The cause could not be found.": "Não foi possível encontrar a causa.",
+    "The fault was in %s itself.": "A falha foi no próprio %s.",
+    "The fault was in the %s core. The content may be damaged or not supported, or a BIOS file may be missing. Another core may work.": "A falha foi no núcleo %s. O jogo pode estar danificado ou não ser compatível, ou pode faltar um arquivo de BIOS. Outro núcleo pode funcionar.",
+    "The fault was in the graphics driver. A shader, a filter or a video option in the core can cause this.": "A falha foi no driver de vídeo. Um shader, um filtro ou uma opção de vídeo do núcleo pode causar isso."
   },
   "muxapp": {
     "This application did not come with MustardOS, so we cannot vouch for how it behaves or help when it misbehaves.\n\nPlease take any problems with it to whoever wrote it.\n\nThis is only mentioned once!": "Este aplicativo não veio com o MustardOS, então não podemos garantir como ele se comporta nem ajudar quando ele apresentar problemas.\n\nLeve qualquer problema a quem o criou.\n\nEste aviso aparece só uma vez!",
@@ -52,7 +63,8 @@
     "Mustard Terminal": "Mustard Terminal",
     "Task Toolkit": "Ferramentas de sistema",
     "Archive": "Arquivos",
-    "Toolkit": "Ferramentas"
+    "Toolkit": "Ferramentas",
+    "Terminal": "Terminal"
   },
   "muxconnect": {
     "Turns the Wi-Fi radio on or off.\n\nOff saves battery and keeps the adapter idle until turned back on. Unavailable while no Wi-Fi adapter is plugged in.": "Liga ou desliga o rádio Wi-Fi.\n\nDesligado economiza bateria e deixa o adaptador inativo até ser ligado de novo. Indisponível enquanto nenhum adaptador Wi-Fi estiver conectado.",
@@ -322,8 +334,23 @@
     "Turbo Style: Frames": "Tipo de turbo: quadros",
     "Turbo Style: Time": "Tipo de turbo: tempo",
     "User profile removed": "Perfil do usuário removido",
-    "What each button on this device does inside the game.\n\nThe list is keyed by the button you actually press, so pick a row and choose the game button it should act as. A button can also trigger a macro, or be left unbound entirely.\n\nWhen the core names its buttons, Core Mapping lists the buttons of the original controller and which buttons on this device press each one.\n\nL and R set turbo on whatever the focused row is bound to. Y switches between Time, which presses at a set interval, and Frames, which holds for a number of frames and then releases for a number of frames. Frames suits games that read input once a frame, such as scrolling shooters.": "O que cada botão deste aparelho faz no jogo.\n\nA lista segue o botão que você aperta: escolha uma linha e o botão do jogo que ele deve fazer. Um botão também pode acionar uma macro ou ficar sem função.\n\nQuando o núcleo dá nome aos botões, Mapeamento do núcleo lista os botões do controle original e quais deste aparelho apertam cada um.\n\nL e R ligam o turbo no botão da linha em foco. Y alterna entre Tempo, que aperta em um intervalo, e Quadros, que segura por alguns quadros e solta por outros. Quadros combina com jogos que leem os botões uma vez por quadro, como os de nave.",
-    "Which saved layout this deck is wearing.\n\nA layout holds the whole deck setup, its buttons, rapid-fire, macros and who it helps, and is kept on its own so any controller can wear it.\n\nPress X for a new layout, or Y to rename or remove the one in use.": "Qual layout salvo este deck usa.\n\nUm layout guarda a configuração inteira do deck, os botões, o tiro rápido, as macros e quem ele ajuda, e fica separado para qualquer controle poder usá-lo.\n\nAperte X para um layout novo, ou Y para renomear ou remover o que está em uso."
+    "Which saved layout this deck is wearing.\n\nA layout holds the whole deck setup, its buttons, rapid-fire, macros and who it helps, and is kept on its own so any controller can wear it.\n\nPress X for a new layout, or Y to rename or remove the one in use.": "Qual layout salvo este deck usa.\n\nUm layout guarda a configuração inteira do deck, os botões, o tiro rápido, as macros e quem ele ajuda, e fica separado para qualquer controle poder usá-lo.\n\nAperte X para um layout novo, ou Y para renomear ou remover o que está em uso.",
+    "Press to Hold": "Apertar para segurar",
+    "C": "C",
+    "Z": "Z",
+    "What each button on this device does inside the game.\n\nThe list is keyed by the button you actually press, so pick a row and choose the game button it should act as. A button can also trigger a macro, or be left unbound entirely.\n\nWhen the core names its buttons, Core Mapping lists the buttons of the original controller and which buttons on this device press each one.\n\nL and R set turbo on whatever the focused row is bound to. Y switches between Time, which presses at a set interval, and Frames, which holds for a number of frames and then releases for a number of frames. Frames suits games that read input once a frame, such as scrolling shooters.\n\nPress to Hold comes after the last turbo speed. One press holds the button down and the next lets it go, for games that ask you to keep a button held.": "O que cada botão deste aparelho faz no jogo.\n\nA lista segue o botão que você aperta: escolha uma linha e o botão do jogo que ele deve fazer. Um botão também pode acionar uma macro ou ficar sem função.\n\nQuando o núcleo dá nome aos botões, Mapeamento do núcleo lista os botões do controle original e quais deste aparelho apertam cada um.\n\nL e R ligam o turbo no botão da linha em foco. Y alterna entre Tempo, que aperta em um intervalo, e Quadros, que segura por alguns quadros e solta por outros. Quadros combina com jogos que leem os botões uma vez por quadro, como os de nave.\n\nApertar para segurar vem depois da última velocidade de turbo: um toque segura o botão e o seguinte solta, para jogos que pedem um botão segurado.",
+    "DP Up": "D-Pad cima",
+    "DP Down": "D-Pad baixo",
+    "DP Left": "D-Pad esq.",
+    "DP Right": "D-Pad dir.",
+    "LS Up": "LS cima",
+    "LS Down": "LS baixo",
+    "LS Left": "LS esquerda",
+    "LS Right": "LS direita",
+    "RS Up": "RS cima",
+    "RS Down": "RS baixo",
+    "RS Left": "RS esquerda",
+    "RS Right": "RS direita"
   },
   "muxvisual": {
     "Collapse the content picture like an old television when leaving Pickles or Wasabi. Reduce Motion disables this effect.": "Encolhe a imagem do conteúdo como uma TV antiga ao sair do Pickles ou do Wasabi. Reduzir movimento desativa este efeito.",
@@ -573,7 +600,27 @@
     "Copies the default MustardOS themes and theme overrides back into the theme folder. Themes you have installed are kept, but default themes you have edited will be replaced.": "Copia os temas padrão do MustardOS e seus ajustes de volta para a pasta de temas. Os temas que você instalou ficam, mas os temas padrão que você editou são substituídos.",
     "Safely unmounts SD2 so the card can be removed without losing data.": "Desmonta o SD2 com segurança para você tirar o cartão sem perder dados.",
     "Mounts SD2 again after it has been ejected or inserted while the device was running.": "Monta o SD2 de novo depois de ejetado ou inserido com o aparelho ligado.",
-    "Installed: its games open from Explore Content": "Instalado: os jogos abrem em Explorar conteúdo"
+    "Installed: its games open from Explore Content": "Instalado: os jogos abrem em Explorar conteúdo",
+    "Screen Motion Test": "Teste de movimento da tela",
+    "Copy RetroArch save games and optional save states into Pickles. RetroArch files are left untouched, and a different Pickles save is only replaced when you choose to, with a backup kept.": "Copia os saves do RetroArch e, se quiser, os save states para o Pickles. Os arquivos do RetroArch não mudam, e um save diferente do Pickles só é substituído se você escolher, com uma cópia guardada.",
+    "Import RetroArch Saves": "Importar saves do RetroArch",
+    "RetroArch files are left untouched. Save states only load in the core that made them.": "Os arquivos do RetroArch não mudam. Um save state só carrega no núcleo que o criou.",
+    "Save Games and States": "Saves e save states",
+    "Save Games Only": "Só os saves",
+    "Import cancelled": "Importação cancelada",
+    "Nothing was imported": "Nada foi importado",
+    "No RetroArch saves were found.": "Nenhum save do RetroArch foi encontrado.",
+    "No RetroArch saves were found": "Nenhum save do RetroArch foi encontrado",
+    "Finding RetroArch Saves": "Procurando saves do RetroArch",
+    "Indexing Content": "Indexando os jogos",
+    "Reading Cores": "Lendo os núcleos",
+    "Importing Save Games": "Importando saves",
+    "Importing Save States": "Importando save states",
+    "Already Played in Pickles": "Já jogados no Pickles",
+    "Keep Pickles Saves": "Manter os do Pickles",
+    "Use RetroArch Saves": "Usar os do RetroArch",
+    "The storage is full, so some saves were not copied": "O armazenamento está cheio; alguns saves não foram copiados",
+    "Screen Motion Test - Scrolls colours across the screen and counts late frames so you can spot stutter and tearing": "Teste de movimento da tela - Desliza cores pela tela e conta os quadros atrasados, para você notar engasgos e cortes na imagem"
   },
   "muxpower": {
     "Battery Capacity": "Capacidade da bateria",
@@ -945,7 +992,21 @@
     "Show File Extensions": "Mostrar extensões dos arquivos",
     "Startup Cache": "Cache de inicialização",
     "When the device resumes content at boot, holds it back until the device has joined a network.\n\nOnly worth having on if you rely on achievements, netplay or other online features the moment content opens. It adds a wait to every resume, so leave it off otherwise.": "Quando o aparelho continua um conteúdo ao ligar, espera até ele entrar em uma rede.\n\nSó vale a pena se você depende de conquistas, jogo em rede ou outros recursos online assim que o conteúdo abre. Acrescenta uma espera a cada vez, então deixe desligado nos outros casos.",
-    "Which controls move you around the menus, the D-pad, the sticks, or both together.\n\nSet it to whichever you find yourself reaching for. On devices without sticks there is nothing here to change.": "Quais controles movem você pelos menus: o direcional, os analógicos ou os dois.\n\nEscolha o que você mais usa. Em aparelhos sem analógicos não há nada para mudar aqui."
+    "Which controls move you around the menus, the D-pad, the sticks, or both together.\n\nSet it to whichever you find yourself reaching for. On devices without sticks there is nothing here to change.": "Quais controles movem você pelos menus: o direcional, os analógicos ou os dois.\n\nEscolha o que você mais usa. Em aparelhos sem analógicos não há nada para mudar aqui.",
+    "Auto": "Automático",
+    "Both Axes": "Os dois eixos",
+    "X Axis": "Eixo X",
+    "Y Axis": "Eixo Y",
+    "Fan Speed": "Velocidade da ventoinha",
+    "How fast the cooling fan spins.\n\nAuto follows the temperature and turns the fan off when the device is cool. A percentage keeps the fan at that speed the whole time, and Disabled keeps it off.\n\nWith the fan off or slow, the device runs hotter and slows itself down in demanding content.": "A velocidade da ventoinha.\n\nAutomático segue a temperatura e desliga a ventoinha com o aparelho frio. Uma porcentagem mantém essa velocidade o tempo todo, e Desativado a deixa parada.\n\nCom a ventoinha parada ou lenta, o aparelho esquenta mais e fica mais lento em jogos pesados.",
+    "Ignore Repeat Presses": "Ignorar toques repetidos",
+    "Ignores a button that is pressed again within this time of being let go, so a shaking hand or a worn button counts as one press.\n\nIt covers the menus, hotkeys, and everything played in Pickles and Wasabi. Sticks are not affected. Start with a short time, as quick double taps in games are ignored as well.": "Ignora um botão apertado de novo dentro deste tempo depois de solto: uma mão trêmula ou um botão gasto conta como um toque só.\n\nVale nos menus, nos atalhos e em tudo no Pickles e no Wasabi. Os analógicos não mudam. Comece com um tempo curto, porque toques duplos rápidos nos jogos também são ignorados.",
+    "Invert Left Stick": "Inverter analógico esquerdo",
+    "Invert Right Stick": "Inverter analógico direito",
+    "Low Storage Warning": "Aviso de pouco espaço",
+    "Reverses the left stick in the menus and in everything you play.\n\nX Axis swaps left and right, Y Axis swaps up and down, and Both Axes swaps all four. Controllers you connect are not changed.": "Inverte o analógico esquerdo nos menus e em tudo que você joga.\n\nEixo X troca esquerda e direita, Eixo Y troca cima e baixo, e Os dois eixos troca os quatro lados. Controles conectados não mudam.",
+    "Reverses the right stick in the menus and in everything you play.\n\nX Axis swaps left and right, Y Axis swaps up and down, and Both Axes swaps all four. Controllers you connect are not changed.": "Inverte o analógico direito nos menus e em tudo que você joga.\n\nEixo X troca esquerda e direita, Eixo Y troca cima e baixo, e Os dois eixos troca os quatro lados. Controles conectados não mudam.",
+    "Shows a warning when you open content or an application and less than this much storage is free.\n\nThe primary storage and the storage that holds your saves are both checked. You can still launch from the warning.": "Mostra um aviso quando você abre um jogo ou aplicativo com menos espaço livre do que isto.\n\nSão verificados o armazenamento principal e o que guarda os seus saves. Você ainda pode iniciar a partir do aviso."
   },
   "muxbtcon": {
     "Scan for nearby Bluetooth devices and pair or connect to them.": "Procure aparelhos Bluetooth por perto para parear ou conectar."
@@ -1273,7 +1334,13 @@
   "muxthemedown": {
     "This theme has no credits": "Este tema não tem créditos",
     "Could not get theme data": "Não foi possível obter os dados dos temas",
-    "Theme extraction in progress": "Extraindo o tema"
+    "Theme extraction in progress": "Extraindo o tema",
+    "Could not replace the theme": "Não foi possível substituir o tema",
+    "Theme Updates": "Atualizações de temas",
+    "Themes with updates:": "Temas com atualização:",
+    "Update": "Atualizar",
+    "Update All": "Atualizar todos",
+    "Updating replaces the whole theme, including your own changes.": "A atualização substitui o tema inteiro, inclusive as suas alterações."
   },
   "muxthemefilter": {
     "Filter to themes that support displaying content folders in a tile layout.": "Mostra só os temas que exibem as pastas de conteúdo em blocos."

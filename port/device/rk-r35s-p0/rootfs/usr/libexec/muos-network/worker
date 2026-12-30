@@ -61,6 +61,21 @@ get() { head -n1 "$cfg/$1" 2>/dev/null; }
 put() { [ -d "$cfg/network" ] || return 0; printf '%s\n' "$2" > "$cfg/$1.tmp" && mv "$cfg/$1.tmp" "$cfg/$1"; }
 iface() { cat "$state/interface" 2>/dev/null || echo wlan0; }
 wcli() { wpa_cli -p "$ctrl" -i "$(iface)" "$@" 2>/dev/null; }
+# wpa_cli prints a name's bytes outside ASCII as \xc3\xa9 and escapes " and \:
+# the names as they are (after upstream's DECODE_SSID, 2612 Release 2). A
+# hidden network's zero bytes stay escaped.
+names() {
+    LC_ALL=C awk 'BEGIN { hex = "0123456789abcdef" }
+        { out = ""; s = $0
+          while ((i = index(s, "\\")) > 0) {
+              out = out substr(s, 1, i - 1); c = substr(s, i + 1, 1)
+              if (c == "x" && length(s) >= i + 3) {
+                  v = (index(hex, tolower(substr(s, i + 2, 1))) - 1) * 16 + index(hex, tolower(substr(s, i + 3, 1))) - 1
+                  out = out (v > 0 ? sprintf("%c", v) : "\\x00"); s = substr(s, i + 4)
+              } else { out = out c; s = substr(s, i + 2) }
+          }
+          print out s }'
+}
 wstate() { wcli status | sed -n 's/^wpa_state=//p'; }
 lock() { exec 8> "$state/lock"; flock -w "${1:-90}" 8; }
 
@@ -538,7 +553,7 @@ connect() {
     done
     if [ "$s" != COMPLETED ]; then
         [ "$hs" = 1 ] && fail 2 INVALID_PASSWORD
-        wcli scan_results | awk -F'\t' -v s="$ssid" '$5 == s { f = 1 } END { exit !f }' || fail 3 AP_NOT_FOUND
+        wcli scan_results | names | SSID=$ssid awk -F'\t' '$5 == ENVIRON["SSID"] { f = 1 } END { exit !f }' || fail 3 AP_NOT_FOUND
         fail 4 AUTH_TIMEOUT
     fi
     status_file WAITING_IP
@@ -560,7 +575,7 @@ scan() {
     radio || { printf '[!]' > "$out"; exit 0; }
     wcli scan > /dev/null
     n=0; while [ "$n" -lt 16 ]; do sleep 0.5; n=$((n + 1)); [ "$n" -lt 6 ] || [ "$(wcli scan_results | wc -l)" -le 1 ] || break; done
-    wcli scan_results | awk -F'\t' 'NR > 1 && $5 != "" && $5 !~ /^\\x00/ { print $3 "\t" $5 }' |
+    wcli scan_results | names | awk -F'\t' 'NR > 1 && $5 != "" && $5 !~ /^\\x00/ { print $3 "\t" $5 }' |
         sort -k1,1nr | awk -F'\t' '!seen[$2]++ { print $2 }' > "$out.tmp"
     [ -s "$out.tmp" ] || printf '[!]' > "$out.tmp"
     mv "$out.tmp" "$out"

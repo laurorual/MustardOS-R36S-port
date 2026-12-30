@@ -83,6 +83,8 @@ the bundle), patches in `port/patches/cores`.
 | prboom, ecwolf, nxengine, tyrquake, vitaquake2, atari800, a5200, cap32, supergrafx, pcfx, vb, vice_x64, hatari, puae2021 (M16) | pinned in `build-cores.sh` | GPL-2.0 (nxengine GPL-3.0) | open |
 | quasi88 (BSD-3-Clause), potator (Unlicense), gw (Zlib), neocd (LGPL-3.0), np2kai (MIT) (M16) | pinned in `build-cores.sh` (np2kai with `port/patches/cores/np2kai`) | as listed | open |
 | tic80 (MIT), ardens (MIT), vircon32 (BSD-3-Clause), chailove (MIT), mgba (MPL-2.0), swanstation (GPL-3.0), gearboy (GPL-3.0) (M16 batch 2) | pinned in `build-cores.sh` | as listed | open |
+| Flycast VL (M25, Release 2), Flycast of 2021-10 | flyinghead/flycast `4a913e06` + `port/patches/cores/flycastvl` (MustardOS's patches) | GPL-2.0 | open |
+| SuperWhizKid (M25, Release 2), its replacement Gamate BIOS built in (assembled with cc65 2.19, build tool only) | ryanmsartor/superwhizkid `c8181b18` | GPL-2.0-or-later; Terminus font OFL-1.1 | open |
 | arqGBA v2.7 (P3) | Arqulation/arqGBA `1ff6b70f` with its submodule arqulators | GPL-2.0; parts MPL-2.0 (mGBA) and MIT (SameBoy) | open |
 | EasyRPG Player (M25, issue #16), with liblcf, fmt, inih, pixman, ICU, Ogg, Vorbis, Opus, Opusfile, mpg123, SpeexDSP and libxmp linked in | pinned in `build-cores.sh` (`deps`), MustardOS's pins; the archives are in the core's source tar | GPL-3.0; parts MIT, Unicode-3.0, BSD, LGPL-2.1 (mpg123) | open |
 | Genesis Plus GX, Snes9x (M16 batch 2) | pinned in `build-cores.sh` | non-commercial (their own licences) | open (NC, see conditions) |

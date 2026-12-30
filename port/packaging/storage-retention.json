@@ -20,15 +20,6 @@
         "build/m3a/test128-m21zd.p2.img"
       ]
     },
-    "test128-m25e": {
-      "reason": "MustardOS 2612 Supernova (M25), the rootfs for v2.0.0; T2 passed 2026-12-30, waits for round 41",
-      "files": [
-        "dist/firmware/test128-m25e.img.zst",
-        "dist/firmware/test128-m25e.img.zst.sha256",
-        "dist/firmware/test128-m25e.manifest",
-        "build/m3a/test128-m25e.p2.img"
-      ]
-    },
     "test128-m25f": {
       "reason": "m25e + the fixes of round 41 (icons, N64 resume, DraStic menu, muos.local, arqGBA 2.7); RECOVERY since 2026-12-30 (round 42 passed)",
       "files": [
@@ -45,6 +36,15 @@
         "dist/firmware/test128-m25g.img.zst.sha256",
         "dist/firmware/test128-m25g.manifest",
         "build/m3a/test128-m25g.p2.img"
+      ]
+    },
+    "test128-m25h": {
+      "reason": "MustardOS 2612 Release 2 (decision 122): frontend c56a9ebc, Gamate and Flycast VL cores; the rootfs for v2.0.0; waits for round 43",
+      "files": [
+        "dist/firmware/test128-m25h.img.zst",
+        "dist/firmware/test128-m25h.img.zst.sha256",
+        "dist/firmware/test128-m25h.manifest",
+        "build/m3a/test128-m25h.p2.img"
       ]
     }
   },

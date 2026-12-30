@@ -3,10 +3,10 @@ zone, theme catalogue, Explore's history); the first boot keeps a clock that
 is already right.
 
 diff --git a/common/base/options.h b/common/base/options.h
-index 2e5a77a..2cd87ec 100755
+index 8b5e7cb..18e13bf 100755
 --- a/common/base/options.h
 +++ b/common/base/options.h
-@@ -165,7 +165,8 @@
+@@ -166,7 +166,8 @@
  #define SOUNDFONT_PREVIEW     OPT_SHARE_PATH "media/soundfont.mid"
  #define SOUNDFONT_PREVIEW_ALT OPT_SHARE_PATH "media/soundfont_alt.mid"
  
@@ -17,7 +17,7 @@ index 2e5a77a..2cd87ec 100755
  #define INFO_CFG_PATH OPT_SHARE_PATH "info/config"
  #define INFO_CON_PATH OPT_SHARE_PATH "info/content"
 diff --git a/module/muxrtc.c b/module/muxrtc.c
-index 9c6d26b..dd27d02 100755
+index b576ced..7ebadc3 100755
 --- a/module/muxrtc.c
 +++ b/module/muxrtc.c
 @@ -1,4 +1,12 @@
@@ -43,10 +43,10 @@ index 9c6d26b..dd27d02 100755
      if (len <= 0) return lang.generic.unknown;
      target[len] = '\0';
 diff --git a/module/muxthemedown.c b/module/muxthemedown.c
-index 75324f1..752d79e 100755
+index 4de6386..8b40c50 100755
 --- a/module/muxthemedown.c
 +++ b/module/muxthemedown.c
-@@ -10,7 +10,8 @@ static int theme_extracting = 0;
+@@ -35,7 +35,8 @@ static int theme_extracting = 0;
  static char theme_data_local_path[MAX_BUFFER_SIZE];
  static theme_item *theme_items = NULL;
  static size_t theme_item_count = 0;

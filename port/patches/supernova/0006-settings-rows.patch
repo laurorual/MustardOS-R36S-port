@@ -499,10 +499,10 @@ index bd4acce..2c29887 100755
      char *battery_pct = generate_number_string(0, 100, 1, NULL, "%", NULL, 1);
      apply_theme_list_drop_down(&theme, ui_lbl_battery_power, ui_dro_battery_power, battery_pct);
 diff --git a/module/muxshare.c b/module/muxshare.c
-index 47081c2..df4fa3f 100755
+index a6493a1..5d8abab 100755
 --- a/module/muxshare.c
 +++ b/module/muxshare.c
-@@ -760,6 +760,20 @@ static void ensure_group_focus(mux_focus_list_t *group) {
+@@ -848,6 +848,20 @@ static void ensure_group_focus(mux_focus_list_t *group) {
      mux_focus_next(group);
  }
  
@@ -524,10 +524,10 @@ index 47081c2..df4fa3f 100755
      mux_item_t **options, mux_item_t **values, mux_item_t **glyphs, mux_item_t **panels, const int count
  ) {
 diff --git a/module/muxshare.h b/module/muxshare.h
-index 65eb170..e8d32d7 100755
+index 679ce2c..edda16b 100755
 --- a/module/muxshare.h
 +++ b/module/muxshare.h
-@@ -188,6 +188,12 @@ int launch_flag(int mode, int held);
+@@ -190,6 +190,12 @@ int launch_flag(int mode, int held);
  
  void reset_ui_groups(void);
  
@@ -541,10 +541,10 @@ index 65eb170..e8d32d7 100755
  
  void add_ui_groups(mux_item_t **options, mux_item_t **values, mux_item_t **glyphs, mux_item_t **panels, int long_dot);
 diff --git a/module/muxtweakadv.c b/module/muxtweakadv.c
-index 3435692..0372a1b 100755
+index 4f79c1d..dbf6d66 100755
 --- a/module/muxtweakadv.c
 +++ b/module/muxtweakadv.c
-@@ -89,6 +89,45 @@ static void init_dropdown_settings(void) {
+@@ -92,6 +92,45 @@ static void init_dropdown_settings(void) {
  #undef TWEAKADV
  }
  
@@ -589,19 +589,23 @@ index 3435692..0372a1b 100755
 +
  static void restore_tweak_options(void) {
  #define TWEAKADV(NAME, UDATA) mux_option_set(ui_dro_##NAME##_tweakadv, config.settings.advanced.NAME);
-     TWEAKADV_ELEMENTS
-@@ -348,10 +387,8 @@ static void init_navigation_group(void) {
+     TWEAKADV_CONFIG_ELEMENTS
+@@ -393,14 +432,12 @@ static void init_navigation_group(void) {
  
      if (access(device.board.led, W_OK) != 0) HIDE_OPTION_ITEM(tweakadv, led);
      if (!device.board.has_network) HIDE_OPTION_ITEM(tweakadv, retro_wait);
 -    if (!device.board.has_lid) HIDE_OPTION_ITEM(tweakadv, lid_switch);
-     if (!device.board.has_stick) HIDE_OPTION_ITEM(tweakadv, stick_nav);
+     if (!device.board.has_stick) {
+         HIDE_OPTION_ITEM(tweakadv, stick_nav);
+         HIDE_OPTION_ITEM(tweakadv, invert_left);
+     }
+     if (device.board.has_stick < 2) HIDE_OPTION_ITEM(tweakadv, invert_right);
      if (!device.board.has_usb) HIDE_OPTION_ITEM(tweakadv, usb_function);
 -    if (!device.board.rumble[0]) HIDE_OPTION_ITEM(tweakadv, rumble_strength);
      if (!capable(cap_retroarch)) {
          HIDE_OPTION_ITEM(tweakadv, retro_wait);
          HIDE_OPTION_ITEM(tweakadv, retro_cache);
-@@ -415,6 +452,11 @@ static void handle_frame_next(void) {
+@@ -465,6 +502,11 @@ static void handle_frame_next(void) {
  static void handle_option_prev(void) {
      if (msgbox_active || block_input) return;
  
@@ -613,7 +617,7 @@ index 3435692..0372a1b 100755
      if (list_frame_focused()) {
          if (list_frame_move(-1)) {
              play_sound(snd_option);
-@@ -429,6 +471,11 @@ static void handle_option_prev(void) {
+@@ -479,6 +521,11 @@ static void handle_option_prev(void) {
  static void handle_option_next(void) {
      if (msgbox_active || block_input) return;
  
@@ -625,7 +629,7 @@ index 3435692..0372a1b 100755
      if (list_frame_focused()) {
          if (list_frame_move(+1)) {
              play_sound(snd_option);
-@@ -504,6 +551,7 @@ int muxtweakadv_main(void) {
+@@ -554,6 +601,7 @@ int muxtweakadv_main(void) {
  
      restore_tweak_options();
      init_dropdown_settings();
@@ -806,10 +810,10 @@ index 83bec24..3c94751 100755
      overlay_display();
  }
 diff --git a/module/ui/ui_muxshare.h b/module/ui/ui_muxshare.h
-index 8b211f7..f18029c 100755
+index 0c86ceb..d0e6085 100755
 --- a/module/ui/ui_muxshare.h
 +++ b/module/ui/ui_muxshare.h
-@@ -266,7 +266,16 @@
+@@ -276,7 +276,16 @@
      CUSTOM(chime, "chime")                                                                                             \
      CUSTOM(track_notice, "tracknotice")
  
@@ -826,7 +830,7 @@ index 8b211f7..f18029c 100755
      DANGER(kernel_log, "kernellog")                                                                                    \
      DANGER(vm_swap, "vmswap")                                                                                          \
      DANGER(dirty_ratio, "dirty-ratio")                                                                                 \
-@@ -459,7 +468,17 @@
+@@ -468,7 +477,17 @@
      PASSCFG(setting_msg, "setting_info")                                                                               \
      PASSCFG(safety_code, "safety")
  
@@ -844,7 +848,7 @@ index 8b211f7..f18029c 100755
      POWER(shutdown, "shutdown")                                                                                        \
      POWER(sleep_mode, "sleep_mode")                                                                                    \
      POWER(battery, "battery")                                                                                          \
-@@ -809,4 +828,6 @@
+@@ -840,4 +859,6 @@
      WEBSERV(spare_extra, "spare_extra")                                                                                \
      WEBSERV(spare_final, "spare_final")                                                                                \
      WEBSERV(spare_more, "spare_more")                                                                                  \

@@ -14,17 +14,17 @@ Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
 **v1.3.4.3 is GitHub's latest release** (2026-12-29); **m25f is the recovery
 image** (round 42 passed).
 
-**Now: M25, 2612 Supernova -> v2.0.0: round 42 passed but for the second card (the user
-has none yet). The open issues (#16, #19) and the false power-loss notice are fixed in
-m25g, which waits for the short round 43 (below) and then for the user to publish**
-(decisions 115 to 121; results in milestones "M25"). Everything is committed on
-`main`, nothing is pushed.
-- Test images: `test128-m25g` (developer) and `MustardOS-R36S-port-v2.0.0`
+**Now: M25, 2612 Supernova -> v2.0.0.** Round 42 passed but for the second card (the
+user has none yet). Since then: the open issues (#16, #19) and the false power-loss
+notice (m25g), and the rebase on MustardOS **2612 Release 2** (m25h, decision 122: v2.0.0
+waits for it, no hurry). m25h waits for round 43 (below), then for the user to publish
+(decisions 115 to 122; results in milestones "M25"). Everything is committed on `main`,
+nothing is pushed.
+- Test images: `test128-m25h` (developer) and `MustardOS-R36S-port-v2.0.0`
   (public), both in "Images". Publishing: `build/release/publish-v2.0.0.sh`, run
-  by the user after the T3 (it pushes `main`, tags and uploads).
-- The official 2612 **Release 2** came out on 2026-12-30, after our build: what it
-  has is in `docs/upstream-gap.md`; whether v2.0.0 waits for it is decision 3 below.
-- After publishing: m25g becomes the recovery image; answer #16 and #19 (drafts in
+  by the user after the T3 (it pushes `main`, tags and uploads). Look for a newer
+  official release first.
+- After publishing: m25h becomes the recovery image; answer #16 and #19 (drafts in
   `docs/issues.md`); delete the local public files.
 - How trials work: `build-frontend.sh build 2` -> `stage-supernova.sh 2` ->
   `build-image.sh prepare; build; image NAME` -> `t2-supernova-root.sh image
@@ -37,7 +37,7 @@ do). When it is out: check that it matches v1.5.1, then add it to the source
 bundle, LICENSING and THIRD-PARTY.
 
 **Issue #19:** the % after a charge with the console off is confirmed right (cbox93,
-2026-12-30). What is left is the LED, fixed in m25g; `muos-led` was never seen on a
+2026-12-30). What is left is the LED, fixed since m25g; `muos-led` was never seen on a
 clone by us.
 Kernels of m21zc and older: `build/m23-gauge`.
 
@@ -63,13 +63,13 @@ phone leaves empty `Android/` and `LOST.DIR/` folders on p1 (harmless).
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 is in the console and runs **m25g**
+  "R36S-V12 2023-08-18 Panel 0"; test128 is in the console and runs **m25h**
   since 2026-12-30 (`write-p2` after the trial-root T2; m25e came with
   `muos-update` from v1.3.4.3; p3 was then
   formatted by the installer, twice, and put back from a
   backup, the games from the host and the PortMaster ports by harbourmaster): main = 5.10
   `Image-8447404329a2`, DTB `panel0-5346aacd6365`; previous = 4.4
-  `Image-3ec6a3fe9b72`. `MUOS/trial/p2-previous.img` is m25f: `muos-root-trial`
+  `Image-3ec6a3fe9b72`. `MUOS/trial/p2-previous.img` is m25g: `muos-root-trial`
   puts it back without a reflash.
 - **original32 holds the public image** (v2.0.0 of round 42 since 2026-12-30, exFAT;
   field updates only): never overwrite it. test128 is the only test card.
@@ -101,16 +101,16 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m25g.img.zst` (raw `83edd0b7…`, p2 `2c72770d…`; `build/m3a/test128-m25g.p2.img`) | m25f + the open issues, the rootfs of v2.0.0 | on test128 since 2026-12-30; waits for round 43 |
+| `dist/firmware/test128-m25h.img.zst` (raw `de40c140…`, p2 `1b41135b…`; `build/m3a/test128-m25h.p2.img`) | m25g on MustardOS 2612 Release 2, the rootfs of v2.0.0 | on test128 since 2026-12-30; waits for round 43 |
+| `dist/firmware/test128-m25g.img.zst` (p2 `2c72770d…`) | m25f + the open issues | replaced by m25h |
 | `dist/firmware/test128-m25f.img.zst` (raw `a58403b3…`, p2 `c4abeae6…`; `build/m3a/test128-m25f.p2.img`) | m25e + the fixes of round 41 | round 42 passed: **recovery since 2026-12-30** |
-| `dist/firmware/test128-m25e.img.zst` | 2612 Supernova as round 41 tested it | replaced by m25f |
 | `dist/firmware/test128-m21zd.img.zst` | the rootfs of v1.3.4.3 | the last 2606 image |
-| `MustardOS-R36S-port-v2.0.0` public, `dist/firmware` and `build/release` (source zips) | the same tree as m25g | ready to publish, not published |
+| `MustardOS-R36S-port-v2.0.0` public, `dist/firmware` and `build/release` (source zips) | the same tree as m25h | ready to publish, not published |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.4.3 public | on GitHub (v1.3.4.3 = latest, 2026-12-29); local files and source zips deleted | T3 ok |
 
 `port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21zd,
-m25e, m25f, m25g; m25e goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
+m25f, m25g, m25h; m25g goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
 v1.3.4.3 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
@@ -174,26 +174,32 @@ v1.3.4.3 as templates; Portuguese notes in `docs/releases/`.
 2. **A second emulator in Pickles?** (emulator-survey "Moving the other
    standalones into Pickles"). Recommended: try Flycast as an experiment only;
    it replaces the standalone if it is as fast.
-3. **Does v2.0.0 wait for the official Release 2?** Recommended: no. Its main fix for
-   us rewrites the menu's input loop hours after it came out, and rounds 41 and 42 had
-   no missed presses. Publish v2.0.0, then bring Release 2 in the next version.
-
-The latest answered: 118 to 121 (M25), 117 to 115 (v1.3.4.3), 113 (the installer's
+The latest answered: 118 to 122 (M25), 117 to 115 (v1.3.4.3), 113 (the installer's
 log): decisions.md.
 
 ## T3 queue
 
-**Round 43 (v2.0.0, before publishing).** test128 is in the console with m25g;
-menu in Portuguese.
+**Round 43 (v2.0.0, before publishing).** test128 is in the console with m25h
+(MustardOS 2612 Release 2); menu in Portuguese.
 1. Menu principal → the power icon (bottom right): turn it off and on again: the menu
    opens without "Perda inesperada de energia". The restart icon beside it: the same.
-2. Explorar conteúdo → DOOM → freedoom1: the game opens and plays; Fn+Start, open it
-   again: it goes on.
-3. Explorar conteúdo → EasyRPG → TestGame: it opens, with sound; B opens its menu, Save;
-   Fn+Start, open it again, Load: the save is there.
-4. Explorar conteúdo → External - Ports → Blackmoon Prophecy Remake (the engine of In
-   Stars and Time): about 40 s black, a "Preparing" screen, then the title; New Game
-   plays, with sound; volume shows the bar.
-5. When there is a second card: its games appear in Explorar conteúdo and open.
+2. Use the menu fast for some minutes (Conteúdo, folders, B, A, quick presses): no press
+   is lost and none counts twice.
+3. Conteúdo → GAMATE → paddlemate: it opens and plays, with sound.
+4. Conteúdo → DOOM → freedoom1: plays; Fn+Start, open it again: it goes on.
+5. Conteúdo → EasyRPG → TestGame: opens, with sound; B opens its menu, Save; Fn+Start,
+   open it again, Load: the save is there.
+6. Conteúdo → SEGA Dreamcast → Crazy Taxi, X (Opções) → Núcleo do conteúdo → Flycast VL: plays, slower
+   than the default. Then put the default (Flycast v2.7) back.
+7. Conteúdo → External - Ports → Blackmoon Prophecy Remake: about 40 s black, then the
+   title; New Game plays, with sound; volume shows the bar.
+8. In a NES game: Fn → Configurações → Entrada → Porta 1 → Mapeamento de botões →
+   Mapeamento do aparelho → D-Pad dir., left once: "Apertar para segurar"; B, "Somente
+   nesta sessão". One press walks on, a second one stops.
+9. Configurações → X (Avançado) → Armazenamento → Aviso de pouco espaço, and Entrada →
+   Ignorar toques repetidos: change, leave with Salvar, come back: kept.
+10. Apps → Ferramentas de sistema → Diagnósticos → Teste de movimento da tela: smooth
+   colours, about 60 FPS, B ends it.
+11. When there is a second card: its games appear in Conteúdo and open.
 
-Round 42 (m25f, 2026-12-30): OK but for the second card, now 5 above.
+Round 42 (m25f, 2026-12-30): OK but for the second card, now 11 above.

@@ -5,7 +5,7 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
 ## v2.0.0
 
-**MustardOS 2612 Supernova**, the new stable MustardOS, on this port. Games,
+**MustardOS 2612 Supernova** (Release 2), the new stable MustardOS, on this port. Games,
 saves, save states, settings, play time and downloaded cores stay.
 
 New from MustardOS:
@@ -27,10 +27,24 @@ New from MustardOS:
   (your own scripts at the start of the system or of a game) and new
   **diagnostic reports** in the Task Toolkit.
 - **Import RetroArch Saves to Pickles** in the Task Toolkit.
+- **Quick button presses no longer get lost**: those made while the menu or a game is
+  busy, or just after a screen opens, now count (Release 2).
+- **A warning when the card is almost full**, before a game starts; how much
+  free space triggers it is your choice.
+- **Press to Hold** in Pickles' button mapping (one press keeps the button
+  held), **Ignore Repeat Presses** for worn buttons, and inverted sticks.
+- Theme Download shows which themes you have, and can update them once
+  MustardOS's list carries their versions.
+- A clearer screen when a game or emulator closes by itself.
+- **Gamate games** (Bit Corporation, `ROMS/GAMATE`), without a BIOS file.
+- **Flycast VL**, a second Dreamcast core for Pickles, about twice as fast here
+  as the first one. The standalone Flycast is faster still and stays the default.
 - Texts of the new screens in Brazilian Portuguese, the Web Dashboard included.
 
 Better on this console:
 
+- **Wi-Fi networks with accents or emoji in their names** are shown right and
+  can be joined.
 - **`http://muos.local` opens the Web Dashboard** from phones and computers on
   the same Wi-Fi while a web service is on; it never answered most of them.
 - **DraStic: a tap of Fn opens its menu.** Fn with a volume button still changes

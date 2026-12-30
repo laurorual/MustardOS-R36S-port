@@ -98,6 +98,8 @@ PCFX|mednafen_pcfx_libretro.so|NEC PC-FX|mu-beetle pc-fx|performance
 NEOGEOCD|neocd_libretro.so|SNK Neo Geo CD|mu-neocd|performance
 VIRTUALBOY|mednafen_vb_libretro.so|Nintendo Virtual Boy|mu-beetle vb|performance
 SUPERVISION|potator_libretro.so|Watara Supervision|mu-potator|schedutil
+# M25 (Release 2): its replacement BIOS is built in
+GAMATE|superwhizkid_libretro.so|Bit Corporation Gamate|mu-superwhizkid|schedutil
 GAMEANDWATCH|gw_libretro.so|Handheld Electronic - Game and Watch|mu-handheld electronic|schedutil
 # M16 batch 2: fantasy consoles (alternative cores of other systems, mGBA,
 # Genesis Plus GX, Snes9x, SwanStation, Gearboy, need no folder: Content

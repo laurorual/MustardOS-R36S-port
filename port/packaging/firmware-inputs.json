@@ -7684,6 +7684,20 @@
    "origin": "build/m3c/cores/out/potator_libretro.so"
   },
   {
+   "path": "/opt/muos/share/core/superwhizkid_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "35cf3f2d8aaedd1d0a4f653db1b5ae7cd7bac6a24dcc5a0a6dd9e413dcb69119",
+   "origin": "build/m3c/cores/out/superwhizkid_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/flycastvl_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "06f4d4e3c0bef1463b70179a766323d94251f0e6ab589ed94975335f5a60d3be",
+   "origin": "build/m3c/cores/out/flycastvl_libretro.so"
+  },
+  {
    "path": "/opt/muos/share/core/gw_libretro.so",
    "type": "file",
    "mode": "755",

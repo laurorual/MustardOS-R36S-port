@@ -33,7 +33,7 @@ def merge(name, new, old):
     english = name.startswith('English')
     for sec, texts in new.items():
         for k, v in texts.items():
-            if done(k, v) or english:
+            if done(k, v) or english or (sec == 'muxretro' and k in ('Select', 'Start')): # button names
                 continue
             t = old.get(sec, {}).get(k)
             if not done(k, t):

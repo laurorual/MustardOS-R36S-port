@@ -1,6 +1,7 @@
 Port, the menu: its own governor on 5.10, the volume bar up to 200 % with
 audio overdrive, screenshots on the panel (with a flash), the model's name in
-Device Details, tasks started by the system, translated task names.
+Device Details, tasks started by the system, task names, messages and questions
+in the menu's language.
 
 diff --git a/common/platform/cpu_profile.c b/common/platform/cpu_profile.c
 index 5c8c54c..f42f1d3 100755
@@ -20,10 +21,10 @@ index 5c8c54c..f42f1d3 100755
      if (governor_available(policy, preferred) && strcmp(preferred, "performance") != 0
          && strcmp(preferred, "powersave") != 0 && strcmp(preferred, "userspace") != 0) {
 diff --git a/common/platform/display.c b/common/platform/display.c
-index 7455807..de5937c 100755
+index a2433c8..f680d9e 100755
 --- a/common/platform/display.c
 +++ b/common/platform/display.c
-@@ -1562,10 +1562,38 @@ int display_capture_clean_frame(const char *path) {
+@@ -1563,10 +1563,38 @@ int display_capture_clean_frame(const char *path) {
      return ret;
  }
  
@@ -63,7 +64,7 @@ index 7455807..de5937c 100755
  
      const uint32_t now = SDL_GetTicks();
      if (now - last_poll < 32) return;
-@@ -1585,7 +1613,11 @@ void display_process_screenshot_request(void) {
+@@ -1586,7 +1614,11 @@ void display_process_screenshot_request(void) {
              unlink(temp_path);
  
              if (display_capture_clean_frame(temp_path) == 0) {
@@ -93,11 +94,83 @@ index ad0ca8d..c838a8f 100755
              const int value_changed = saved_volume != current_volume;
              current_volume = saved_volume;
              if (value_changed) {
+diff --git a/common/ui/task_progress.c b/common/ui/task_progress.c
+index a9070b3..3cac3a4 100755
+--- a/common/ui/task_progress.c
++++ b/common/ui/task_progress.c
+@@ -273,9 +273,10 @@ void task_progress_tick(void) {
+         task_prompt_hide();
+     }
+ 
+-    mux_text_set(lbl_title, st->title[0] ? st->title : lang.generic.loading);
++    /* R35S port: a task's texts in the menu's language, where it has them */
++    mux_text_set(lbl_title, st->title[0] ? TRS((char *) st->title) : lang.generic.loading);
+ 
+-    mux_text_set(lbl_detail, st->detail);
++    mux_text_set(lbl_detail, TRS((char *) st->detail));
+     if (st->detail[0])
+         mux_show(lbl_detail);
+     else
+@@ -297,7 +298,7 @@ void task_progress_tick(void) {
+ 
+     switch (st->state) {
+         case task_state_complete:
+-            mux_text_set(lbl_status, st->message[0] ? st->message : lang.generic.completed);
++            mux_text_set(lbl_status, st->message[0] ? TRS((char *) st->message) : lang.generic.completed);
+             progress_sweep_stop(bar);
+             mux_hide(bar);
+             set_nav(nav_btn_b, lang.generic.close);
+@@ -306,7 +307,7 @@ void task_progress_tick(void) {
+         case task_state_error:
+             mux_text_set(
+                 lbl_status, st->cancelled    ? lang.generic.cancelled
+-                            : st->message[0] ? st->message
++                            : st->message[0] ? TRS((char *) st->message)
+                                              : lang.generic.failed
+             );
+             progress_sweep_stop(bar);
+@@ -324,7 +325,7 @@ void task_progress_tick(void) {
+             break;
+ 
+         default:
+-            mux_text_set(lbl_status, st->status);
++            mux_text_set(lbl_status, TRS((char *) st->status));
+             mux_show(bar);
+             set_nav(nav_btn_b, st->can_cancel ? lang.generic.cancel : "");
+             break;
+diff --git a/common/ui/task_prompt.c b/common/ui/task_prompt.c
+index 52bd12f..920c85b 100755
+--- a/common/ui/task_prompt.c
++++ b/common/ui/task_prompt.c
+@@ -85,11 +85,19 @@ int task_prompt_show(const task_event *prompt) {
+     }
+ 
+     const char *labels[TASK_PROMPT_MAX_OPTIONS];
+-    for (int i = 0; i < option_count; i++)
+-        labels[i] = options[i];
++    /* R35S port: shown in the menu's language, answered as the task wrote it */
++    static char shown[TASK_PROMPT_MAX_OPTIONS][TASK_FIELD_MAX];
++    static char shown_title[TASK_FIELD_MAX];
++    static char shown_message[MAX_BUFFER_SIZE];
++    for (int i = 0; i < option_count; i++) {
++        snprintf(shown[i], sizeof(shown[i]), "%s", TRS(options[i]));
++        labels[i] = shown[i];
++    }
++    snprintf(shown_title, sizeof(shown_title), "%s", TRS((char *) prompt->title));
++    snprintf(shown_message, sizeof(shown_message), "%s", TRS((char *) prompt->message));
+ 
+-    const char *title = prompt->title[0] ? prompt->title : lang.generic.confirm;
+-    const char *message = prompt->message;
++    const char *title = shown_title[0] ? shown_title : lang.generic.confirm;
++    const char *message = shown_message;
+ 
+     if (update_manifest && option_count == 2) {
+         labels[0] = lang.muxarchive.install_anyway;
 diff --git a/module/muxdetail.c b/module/muxdetail.c
-index b6d1751..5fa7031 100755
+index 682c875..dd9332e 100755
 --- a/module/muxdetail.c
 +++ b/module/muxdetail.c
-@@ -484,6 +484,18 @@ static const char *get_device_info(void) {
+@@ -517,6 +517,18 @@ static const char *get_device_info(void) {
      static char device_info[UI_BUFFER];
      snprintf(device_info, sizeof(device_info), "%s", board_name());
  
@@ -117,7 +190,7 @@ index b6d1751..5fa7031 100755
  }
  
 diff --git a/module/muxtask.c b/module/muxtask.c
-index 2ae6f09..774eac9 100755
+index ffe4730..5e4ab8d 100755
 --- a/module/muxtask.c
 +++ b/module/muxtask.c
 @@ -58,7 +58,8 @@ static void create_task_items(void) {
@@ -157,7 +230,7 @@ index 2ae6f09..774eac9 100755
              }
          }
      }
-@@ -177,8 +196,22 @@ static void handle_a(void) {
+@@ -178,8 +197,22 @@ static void handle_a(void) {
      mux_input_stop();
  }
  
@@ -181,7 +254,7 @@ index 2ae6f09..774eac9 100755
      if (hold_call) return;
  
      if (msgbox_active) {
-@@ -314,6 +347,36 @@ int muxtask_main(char *ex_dir) {
+@@ -315,6 +348,36 @@ int muxtask_main(char *ex_dir) {
      }
      init_timer(ui_refresh_task, NULL);
  

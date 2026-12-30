@@ -23,10 +23,10 @@ index 0000000..4176e06
 +
 +COREDEF_CORE(mupen64plus_pirry, "mupen64plus_pirry", options);
 diff --git a/retro/coreinfo/cores.c b/retro/coreinfo/cores.c
-index f4f08cc..232a1ae 100755
+index 5ff7c35..3e4b2db 100755
 --- a/retro/coreinfo/cores.c
 +++ b/retro/coreinfo/cores.c
-@@ -30,7 +30,9 @@ const struct coreinfo_core coreinfo_cores[] = {
+@@ -29,7 +29,9 @@ const struct coreinfo_core coreinfo_cores[] = {
       .netplay = coreinfo_rule_blocked},
      {"mame2010", NO_SAVE_STATES},
      {"minivmac", NO_SAVE_STATES},
@@ -38,10 +38,10 @@ index f4f08cc..232a1ae 100755
      {"openlara", NO_SAVE_STATES},
      {"picante8", .run_ahead = coreinfo_rule_unsupported, .netplay = coreinfo_rule_unsupported},
 diff --git a/retro/settings/settings.c b/retro/settings/settings.c
-index ed16a35..958ad73 100755
+index c3b939e..7f188aa 100755
 --- a/retro/settings/settings.c
 +++ b/retro/settings/settings.c
-@@ -180,6 +180,36 @@ _Static_assert(COREDEF_SOURCE_COUNT == PORT_SOURCE_COUNT, "coredef control maps
+@@ -181,6 +181,36 @@ _Static_assert(COREDEF_SOURCE_COUNT == PORT_SOURCE_COUNT, "coredef control maps
  // a handheld can supply its own, see coredef_source_target()
  static const int *active_source_target = default_source_target;
  
@@ -75,10 +75,10 @@ index ed16a35..958ad73 100755
 +    return 0;
 +}
 +
- static void apply_optimised_settings(struct session_settings_t *settings);
+ static int board_source_target[PORT_SOURCE_COUNT];
+ static int board_layout_ready = 0;
  
- static int texture_filter_allowed(const int mode) {
-@@ -1992,7 +2022,9 @@ void session_settings_init(const char *core_path_arg, const char *content_path)
+@@ -2061,7 +2091,9 @@ void session_settings_init(const char *core_path_arg, const char *content_path)
      // The starting control map belongs to the core, so it has to be chosen before the defaults
      // are taken rather than corrected afterwards
      const int *core_map = core_named ? coredef_source_target(core_name) : NULL;

@@ -1,20 +1,20 @@
 Port: the R35S board entry; the power key found by its name.
 
 diff --git a/common/platform/board.c b/common/platform/board.c
-index 8c22080..426095c 100755
+index 8144405..d155252 100755
 --- a/common/platform/board.c
 +++ b/common/platform/board.c
-@@ -44,6 +44,9 @@ static const board_info_t board_table[] = {
+@@ -48,6 +48,9 @@ static const board_info_t board_table[] = {
      {"MagicX XU Mini M", "rk-xu-mini-m", board_special_none, ev4, ev0, nop, NO_EVENT_OFFSET, regular},
      {"GKD Pixel 2", "rk-pixel-2", board_special_pixel_2, ev1, nop, nop, NO_EVENT_OFFSET, regular},
  
 +    /* R35S port: muinput sends the volume keys on the virtual pad */
 +    {"R35S/R36S", "rk-r35s-p0", board_special_none, nop, ev0, nop, NO_EVENT_OFFSET, regular},
 +
+     {"Powkiddy RGB20 Pro", "pwk-rgb20pro", board_special_none, ev1, ev0, nop, NO_EVENT_OFFSET, regular},
+     {"Powkiddy RGB30", "pwk-rgb30", board_special_none, nop, ev0, nop, NO_EVENT_OFFSET, regular},
      {"Powkiddy V10", "pwk-v10", board_special_none, nop, ev0, nop, NO_EVENT_OFFSET, regular},
-     {"Powkiddy V20", "pwk-v20", board_special_none, nop, nop, nop, NO_EVENT_OFFSET, regular},
-     {"Powkiddy V90S", "pwk-v90s", board_special_none, nop, nop, nop, NO_EVENT_OFFSET, regular},
-@@ -208,8 +211,46 @@ int board_volume_event_index(void) {
+@@ -215,8 +218,46 @@ int board_volume_event_index(void) {
      return volume_event_cached != nop ? volume_event_cached : table_index;
  }
  

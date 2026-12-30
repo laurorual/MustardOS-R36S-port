@@ -4,5 +4,5 @@
 # (port/packaging/language/<Language>.json, they win), the 2612 pack and, for
 # texts 2612 still has in English, the 2606 one. Every language ships
 # (decision 17), the CJK ones with their fonts (share/font/internal).
-2612 release-main-8fd2f14-20261228-212929 https://github.com/MustardOS/language/releases/download/release-main-8fd2f14-20261228-212929/lang.muxzip 9b54cfab4518a4bd9942df84c05b6e7032935158926998540f54e874c262ada1
+2612 release-main-6e78814-20261230-080533 https://github.com/MustardOS/language/releases/download/release-main-6e78814-20261230-080533/lang.muxzip 35a6a01daf1c2bb1ca6bf6db13b1a48dcb7e65bb7f1c458d893585266197016d
 2606 release-main-21aa844-20261127-111120 https://github.com/MustardOS/language/releases/download/release-main-21aa844-20261127-111120/lang.muxzip 8dc61c36b0e2cc9fe038b6dbc77cdc14b410b39947d1e31671334f0991609777
