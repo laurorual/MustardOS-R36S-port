@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
 set -u
-export PATH=/opt/muos/frontend:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH=/opt/muos/frontend/tool:/opt/muos/frontend/module:/opt/muos/frontend/daemon:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin
 export HOME=/root XDG_RUNTIME_DIR=/run PIPEWIRE_RUNTIME_DIR=/run
 export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket
 umask 077
@@ -99,7 +99,7 @@ cat /run/muos/ui/manager > "$state/ui-manager.txt"
 read ui_manager ignored < /run/muos/ui/manager
 ui_frontend=$(awk '/^CHILD frontend /{p=$3} END{print p}' /run/muos/ui/supervisor.log)
 case "$ui_frontend" in ''|*[!0-9]*) exit 1 ;; esac
-[ "$(readlink /proc/$ui_frontend/exe)" = /opt/muos/frontend/muxfrontend ] || exit 1
+[ "$(readlink /proc/$ui_frontend/exe)" = /opt/muos/frontend/module/muxfrontend ] || exit 1
 ui_parent=$(awk '/^PPid:/ {print $2}' /proc/$ui_frontend/status)
 [ "$ui_parent" = "$ui_manager" ] || exit 1
 printf 'UI_ID manager=%s frontend=%s parent=%s\n' "$ui_manager" "$ui_frontend" "$ui_parent" > "$state/ui-identity.txt"

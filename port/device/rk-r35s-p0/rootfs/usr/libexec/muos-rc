@@ -8,7 +8,7 @@
 # Log: /run/muos-rc.log; S89muos-data copies it to p3 MUOS/log/ on stop.
 # Same environment the C79 session gave the muOS services (S95 audio needs
 # HOME/XDG/PipeWire/D-Bus; muvarctl needs the frontend libraries).
-export PATH=/opt/muos/frontend:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH=/opt/muos/frontend/tool:/opt/muos/frontend/module:/opt/muos/frontend/daemon:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin
 export HOME=/root XDG_RUNTIME_DIR=/run PIPEWIRE_RUNTIME_DIR=/run LC_ALL=C.UTF-8
 export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket
 export LD_LIBRARY_PATH=/opt/muos/frontend/lib

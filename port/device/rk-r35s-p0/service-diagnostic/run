@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
-export PATH=/opt/muos/frontend:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH=/opt/muos/frontend/tool:/opt/muos/frontend/module:/opt/muos/frontend/daemon:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin
 export HOME=/root XDG_RUNTIME_DIR=/run DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket
 [ "$(cat /etc/muos-services-diagnostic 2>/dev/null)" = MUOS-R35S-INIT-P4-C01 ] || exit 64
 [ "$(readlink /proc/1/exe)" = /bin/busybox ] || exit 64

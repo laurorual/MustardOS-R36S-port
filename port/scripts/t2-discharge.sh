@@ -42,7 +42,7 @@ logger='#!/bin/sh
 B=/sys/class/power_supply/battery csv='"$csv"'
 [ -s $csv ] || echo "epoch,uptime,cap,muos_cap,status,mv,ma,soc_c,cpu_mhz,backlight,game" > $csv
 while :; do
-    g=0; for p in /proc/[0-9]*; do [ "$(readlink $p/exe)" = /opt/muos/frontend/muxretro ] && g=1 && break; done
+    g=0; for p in /proc/[0-9]*; do [ "$(readlink $p/exe)" = /opt/muos/frontend/module/muxretro ] && g=1 && break; done
     echo "$(date +%s),$(cut -d" " -f1 /proc/uptime),$(cat $B/capacity),$(cat /run/muos/battery/capacity 2>/dev/null),$(cat $B/status),$(( $(cat $B/voltage_now) / 1000 )),$(( $(cat $B/current_now) / 1000 )),$(( $(cat /sys/class/thermal/thermal_zone0/temp) / 1000 )),$(( $(cat /sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq) / 1000 )),$(cat /sys/class/backlight/*/brightness | head -n1),$g" >> $csv
     sync
     sleep 60
@@ -60,7 +60,7 @@ g() { dmesg | sed -n "s/.*rk817-bat: .*[ ,]$1 *[:=]\\{0,1\\} *\\(-\\{0,1\\}[0-9]
 while :; do
     echo 1 > $D; sleep 6 9>&-; echo 0 > $D
     cc=$(g remain_cap); [ -z "$cc" ] || cc=$((cc / 1000))
-    gm=0; for p in /proc/[0-9]*; do [ "$(readlink $p/exe)" = /opt/muos/frontend/muxretro ] && gm=1 && break; done
+    gm=0; for p in /proc/[0-9]*; do [ "$(readlink $p/exe)" = /opt/muos/frontend/module/muxretro ] && gm=1 && break; done
     echo "$(date +%s),$(cut -d" " -f1 /proc/uptime),$(cat $B/capacity),$(cat /run/muos/battery/capacity 2>/dev/null),$(cat $B/status),$(( $(cat $B/voltage_now) / 1000 )),$(( $(cat $B/current_now) / 1000 )),$(( $(cat /sys/class/thermal/thermal_zone0/temp) / 1000 )),$(( $(cat /sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq) / 1000 )),$(cat /sys/class/backlight/*/brightness | head -n1),$gm,$boot,$cc,$(g rsoc),$(g dsoc),$(g FCC)" >> $csv
     sync
     sleep 54 9>&- # the lock stays with this shell: log-stop kills only it

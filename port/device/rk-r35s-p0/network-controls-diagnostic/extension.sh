@@ -44,11 +44,11 @@ c06_frontend() {
     (
         set -e
         /usr/libexec/muos-run-bounded 8 /opt/muos/script/device/audio.sh D || exit 1
-        [ "$(/opt/muos/frontend/muvarctl get global settings/general/volume)" = 95 ] || exit 1
+        [ "$(/opt/muos/frontend/tool/muvarctl get global settings/general/volume)" = 95 ] || exit 1
         wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{exit !(int($2*100+0.5)==95)}' || exit 1
         echo HELPER_VOLUME_DOWN=95
         /usr/libexec/muos-run-bounded 8 /opt/muos/script/device/audio.sh U || exit 1
-        [ "$(/opt/muos/frontend/muvarctl get global settings/general/volume)" = 100 ] || exit 1
+        [ "$(/opt/muos/frontend/tool/muvarctl get global settings/general/volume)" = 100 ] || exit 1
         echo HELPER_VOLUME_UP=100
         /usr/libexec/muos-run-bounded 8 /opt/muos/script/device/bright.sh D || exit 1
         [ "$(cat "$c09_brightness")" = "$((c09_original-5))" ] || exit 1
@@ -96,7 +96,7 @@ c09_restore() {
         if [ -f "$state/controls-before.sha256" ]; then
             sha256sum -c "$state/controls-before.sha256" > "$state/controls-restored.txt" || c09_rc=1
         fi
-        value=$(/opt/muos/frontend/muvarctl get global settings/general/brightness)
+        value=$(/opt/muos/frontend/tool/muvarctl get global settings/general/brightness)
         printf 'RESTORED_CACHE_BRIGHTNESS=%s\n' "$value" > "$state/controls-cache.txt"
         [ "$value" = "$(cat /opt/muos/config/settings/general/brightness)" ] || c09_rc=1
     fi

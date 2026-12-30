@@ -50,7 +50,7 @@ mkdir -m 700 "$capsule/dispatch-owner"
 rm -f /run/muos/first_paint /run/muos/safe_quit /run/muos/application /run/muos/action
 printf 'app\n' > /run/muos/action
 MUOS_PORT_APP_DIAGNOSTIC=1 LD_LIBRARY_PATH="$capsule/lib:/opt/muos/frontend/lib" \
-    "$capsule/runner" 135 "$capsule/dispatch-owner" /opt/muos/frontend/muxfrontend > "$capsule/state/dispatch.log" 2>&1
+    "$capsule/runner" 135 "$capsule/dispatch-owner" /opt/muos/frontend/module/muxfrontend > "$capsule/state/dispatch.log" 2>&1
 grep -q '^C46_APP_PRESENT serial=[1-9]' "$capsule/state/dispatch.log"
 for kind in cancel timeout;do
     if printf 'port-app-%s\n' "$kind" | cmp -s - /run/muos/action;then
@@ -74,7 +74,7 @@ rm -f /run/muos/first_paint /run/muos/safe_quit /run/muos/action
 printf 'launcher\n' > /run/muos/action
 MUOS_PORT_DIAGNOSTIC_CYCLE=return MUOS_PORT_DIAGNOSTIC_WAIT=20 \
     LD_LIBRARY_PATH="$capsule/lib:/opt/muos/frontend/lib" \
-    "$capsule/runner" 35 "$capsule/return-owner" /opt/muos/frontend/muxfrontend > "$capsule/state/return.log" 2>&1
+    "$capsule/runner" 35 "$capsule/return-owner" /opt/muos/frontend/module/muxfrontend > "$capsule/state/return.log" 2>&1
 grep -q '^C45_LAUNCHER_PRESENT phase=return serial=[1-9]' "$capsule/state/return.log"
 grep -qx 'C45_LAUNCHER_EXIT action=port-cycle-done' "$capsule/state/return.log"
 printf 'port-cycle-done\n' | cmp -s - /run/muos/action

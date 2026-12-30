@@ -44,19 +44,19 @@ fin() {
 }
 trap fin EXIT
 menu() { i=0 up=0; while [ $up -lt 5 ]; do [ $i -lt 90 ] || { echo "FAIL menu not up"; exit 1; }
-    if [ -n "$(exe /opt/muos/frontend/muxfrontend)" ] && [ ! -e /run/muos/content ]; then up=$((up + 1)); else up=0; fi; sleep 0.3; i=$((i + 1)); done; }
+    if [ -n "$(exe /opt/muos/frontend/module/muxfrontend)" ] && [ ! -e /run/muos/content ]; then up=$((up + 1)); else up=0; fi; sleep 0.3; i=$((i + 1)); done; }
 cpu() { awk "{print \$14 + \$15}" /proc/$p/stat; }
 k=1; for v in "$@"; do
-    c=${v%%:*} o=; [ "$v" = "$c" ] || o=${v#*:}; opt=
-    case $c in ext-*) a=$c m=${c#ext-} m="*/${m%%-*}/*" ;; *) a=${c}_libretro.so m=/opt/muos/frontend/muxretro ;; esac
+    l=mu-x c=${v%%:*} o=; [ "$v" = "$c" ] || o=${v#*:}; opt=
+    case $c in ext-*) a=$c l=$c m=${c#ext-} m="*/${m%%-*}/*" ;; *) a=${c}_libretro.so m=/opt/muos/frontend/module/muxretro ;; esac
     menu; /opt/muos/script/device/audio.sh 10 >/dev/null 2>&1
     if [ -n "$o" ]; then
         opt=$pk/coreopt/core/$c.ini; [ ! -e "$opt" ] || { echo "$opt exists: the variant options are not used"; opt=; }
         [ -z "$opt" ] || { mkdir -p "${opt%/*}"; { echo "[options]"; echo "$o" | tr , "\n"; } > "$opt"; }
     fi
     cp /run/coremeter.so /run/muos/; touch /run/muos/perf-capture /tmp/ra_no_load; rm -f /run/coremeter.log
-    printf "%s\n" "$n" "$a" "$system" 0 0 x /mnt/mmc/ROMS "/$dir" "$game" > /run/muos/content
-    echo "$gov" > /run/muos/governor; echo explore > /run/muos/action; kill -TERM $(exe /opt/muos/frontend/muxfrontend)
+    printf "%s\n" "$n" "$a" "$system" 0 0 "$l" /mnt/mmc/ROMS "/$dir" "$game" > /run/muos/content
+    echo "$gov" > /run/muos/governor; echo explore > /run/muos/action; kill -TERM $(exe /opt/muos/frontend/module/muxfrontend)
     i=0; until p=$(exe "$m"); [ -n "$p" ]; do sleep 0.3; i=$((i + 1)); [ $i -lt 50 ] || { echo "$v did not start (or was not recognised)"; /usr/libexec/muos-press fn+start; break; }; done
     [ -n "$p" ] || continue
     p=${p%%[!0-9]*}; sleep "$start"

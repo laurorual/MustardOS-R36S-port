@@ -4,10 +4,10 @@
 set -eu
 export HOME=/root XDG_RUNTIME_DIR=/run PIPEWIRE_RUNTIME_DIR=/run
 export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket
-export PATH=/opt/muos/frontend:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH=/opt/muos/frontend/tool:/opt/muos/frontend/module:/opt/muos/frontend/daemon:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin
 state=/run/muos/input-ready
 core=/run/muos/core
-vars=/opt/muos/frontend/muvarctl
+vars=/opt/muos/frontend/tool/muvarctl
 attempts=60
 [ ! -r /etc/default/muos-ui ] || . /etc/default/muos-ui
 case "$attempts" in ''|*[!0-9]*) exit 2 ;; esac
@@ -18,7 +18,7 @@ flock -x 9
 identity() {
     pid=$(cat "$core/input.pid") || return 1
     case "$pid" in ''|*[!0-9]*) return 1 ;; esac
-    [ "$(readlink "/proc/$pid/exe")" = /opt/muos/frontend/muinput ] || return 1
+    [ "$(readlink "/proc/$pid/exe")" = /opt/muos/frontend/daemon/muinput ] || return 1
     start=$(awk '{print $22}' "/proc/$pid/stat") || return 1
     [ -n "$start" ] && kill -0 "$pid" || return 1
     printf '%s %s\n' "$pid" "$start"

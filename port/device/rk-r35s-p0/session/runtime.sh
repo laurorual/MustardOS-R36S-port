@@ -66,7 +66,7 @@ session_stop_logger() {
     if [ -r /run/muos/arborist.pid ]; then
         read logger ignored < /run/muos/arborist.pid || return 1
         case "$logger" in ''|*[!0-9]*) return 1 ;; esac
-        [ "$logger" -gt 1 ] && [ "$(readlink "/proc/$logger/exe")" = /opt/muos/frontend/mulog ] || return 1
+        [ "$logger" -gt 1 ] && [ "$(readlink "/proc/$logger/exe")" = /opt/muos/frontend/tool/mulog ] || return 1
         kill -TERM "$logger" || return 1
     fi
     n=0
@@ -94,9 +94,9 @@ session_restore() {
         sha256sum -c "$state/original.sha256" > "$state/original-restored.txt" 2>&1 || restore_failed=1
         session_volume_manifest > "$state/volume-after.sha256" || restore_failed=1
         cmp -s "$state/volume-before.sha256" "$state/volume-after.sha256" || restore_failed=1
-        /opt/muos/frontend/muvarctl build || restore_failed=1
+        /opt/muos/frontend/tool/muvarctl build || restore_failed=1
         for key in settings/general/volume settings/general/brightness; do
-            [ "$(/opt/muos/frontend/muvarctl get global "$key")" = "$(cat "/opt/muos/config/$key")" ] || restore_failed=1
+            [ "$(/opt/muos/frontend/tool/muvarctl get global "$key")" = "$(cat "/opt/muos/config/$key")" ] || restore_failed=1
         done
     fi
     if [ -f "$state/drm-before.txt" ]; then

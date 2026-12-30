@@ -143,7 +143,7 @@ case "$cmd" in
     ip=$(target)
     ssh_dev "$ip" 'echo "boot_id=$(cat /proc/sys/kernel/random/boot_id)"; echo "uptime=$(cut -d" " -f1 /proc/uptime)";
         awk '\''$2=="/"||$2=="/userdata"||$2=="/mnt/mmc"||$2=="/boot"{print "mount="$1","$2","$4}'\'' /proc/mounts;
-        pgrep -f /opt/muos/frontend/muxfrontend >/dev/null && echo ui=running || echo ui=stopped'
+        pgrep -f /opt/muos/frontend/module/muxfrontend >/dev/null && echo ui=running || echo ui=stopped'
     echo "ip=$ip" ;;
  wait)
     ip=$(wait_up "${1:-180}") || die "device did not come back"
@@ -170,7 +170,7 @@ case "$cmd" in
     # Quiesce the UI and p3 users (network/SSH stay up), then require a
     # consistent card: root ro, p1 not rw, p3 unmounted. Reboot afterwards.
     ssh_dev "$ip" 'cd /; export HOME=/root XDG_RUNTIME_DIR=/run PIPEWIRE_RUNTIME_DIR=/run
-        export PATH=/opt/muos/frontend:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin LD_LIBRARY_PATH=/opt/muos/frontend/lib
+        export PATH=/opt/muos/frontend/tool:/opt/muos/frontend/module:/opt/muos/frontend/daemon:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin LD_LIBRARY_PATH=/opt/muos/frontend/lib
         for s in S99muos-ui S97muos-battery S96muos-input-ready S95muos-core S91muos-runtime S90muos-storage S89muos-data; do
             [ -x /etc/init.d/$s ] && /etc/init.d/$s stop >/dev/null 2>&1; done; sync' || :
     ssh_dev "$ip" 'set -e

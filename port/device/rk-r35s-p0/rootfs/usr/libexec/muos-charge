@@ -19,7 +19,7 @@ wanted)
     b=${MUOS_CHARGE_BOOT-$(cat /sys/kernel/boot_mode 2>/dev/null)}
     c=${MUOS_CHARGE_ONLINE-$(cat "$(cat /opt/muos/device/config/battery/charger 2>/dev/null)" 2>/dev/null)}
     echo "power-on source=${s:-unknown} boot=${b:-unknown} charger=${c:-unknown}"
-    [ -x /opt/muos/frontend/muxcharge ] || exit 1
+    [ -x /opt/muos/frontend/module/muxcharge ] || exit 1
     [ ! -e /run/muos/charge-test ] || exit 0
     case $s in ''|*[!0-9a-fA-F]*) exit 1 ;; esac
     [ $(( 0x$s & 0xc0 )) = 64 ] && [ "$b" = coldboot ] && [ "$c" = 1 ] || exit 1
@@ -29,7 +29,7 @@ wanted)
 run)
     rm -f /tmp/charger_exit
     /usr/libexec/muos-governor powersave > /dev/null 2>&1
-    /opt/muos/frontend/muxcharge
+    /opt/muos/frontend/module/muxcharge
     # a screen that failed leaves no answer: the menu
     [ "$(cat /tmp/charger_exit 2>/dev/null)" != 1 ] ;;
 *) sed -n '7,9p' "$0"; exit 2 ;;

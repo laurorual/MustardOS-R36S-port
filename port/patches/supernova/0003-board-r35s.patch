@@ -1,0 +1,64 @@
+Port: the R35S board entry; the power key found by its name.
+
+diff --git a/common/platform/board.c b/common/platform/board.c
+index 8c22080..426095c 100755
+--- a/common/platform/board.c
++++ b/common/platform/board.c
+@@ -44,6 +44,9 @@ static const board_info_t board_table[] = {
+     {"MagicX XU Mini M", "rk-xu-mini-m", board_special_none, ev4, ev0, nop, NO_EVENT_OFFSET, regular},
+     {"GKD Pixel 2", "rk-pixel-2", board_special_pixel_2, ev1, nop, nop, NO_EVENT_OFFSET, regular},
+ 
++    /* R35S port: muinput sends the volume keys on the virtual pad */
++    {"R35S/R36S", "rk-r35s-p0", board_special_none, nop, ev0, nop, NO_EVENT_OFFSET, regular},
++
+     {"Powkiddy V10", "pwk-v10", board_special_none, nop, ev0, nop, NO_EVENT_OFFSET, regular},
+     {"Powkiddy V20", "pwk-v20", board_special_none, nop, nop, nop, NO_EVENT_OFFSET, regular},
+     {"Powkiddy V90S", "pwk-v90s", board_special_none, nop, nop, nop, NO_EVENT_OFFSET, regular},
+@@ -208,8 +211,46 @@ int board_volume_event_index(void) {
+     return volume_event_cached != nop ? volume_event_cached : table_index;
+ }
+ 
++/*
++ * R35S port: the RK817's power key node follows the probe order, and the
++ * clone models add adc-keys or rk_keys. Find it by its names (4.4
++ * "rk8xx_pwrkey", 5.10 "rk805 pwrkey"); anything else keeps the table.
++ */
++static int board_probe_power_event_index(void) {
++    for (int idx = 0; idx < VOLUME_KEY_EVENT_SCAN; idx++) {
++        char path[32];
++        snprintf(path, sizeof(path), "/dev/input/event%d", idx);
++
++        const int fd = open(path, O_RDONLY | O_NONBLOCK);
++        if (fd < 0) continue;
++
++        char name[128] = {0};
++        unsigned long keys[(KEY_MAX / (8 * sizeof(unsigned long))) + 1] = {0};
++        const int match = ioctl(fd, EVIOCGNAME(sizeof(name)), name) >= 0
++                          && (strcmp(name, "rk8xx_pwrkey") == 0 || strcmp(name, "rk805 pwrkey") == 0)
++                          && ioctl(fd, EVIOCGBIT(EV_KEY, sizeof(keys)), keys) >= 0
++                          && board_key_bit_set(keys, KEY_POWER);
++        close(fd);
++
++        if (match) return idx;
++    }
++
++    return nop;
++}
++
+ int board_power_event_index(void) {
+-    return current_board ? board_adjust_event_index(current_board->pwr_event) : nop;
++    const int table_index = current_board ? board_adjust_event_index(current_board->pwr_event) : nop;
++    static int probed = 0;
++    static int cached = nop;
++
++    if (table_index == nop) return table_index;
++
++    if (!probed) {
++        probed = 1;
++        cached = board_probe_power_event_index();
++    }
++
++    return cached != nop ? cached : table_index;
+ }
+ 
+ int board_lid_event_index(void) {

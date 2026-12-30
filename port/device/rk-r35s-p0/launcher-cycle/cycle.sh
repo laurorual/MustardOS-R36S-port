@@ -15,7 +15,7 @@ run_menu() {
     printf 'launcher\n' > /run/muos/action
     MUOS_PORT_DIAGNOSTIC_CYCLE=$phase MUOS_PORT_DIAGNOSTIC_WAIT=$delay \
     LD_LIBRARY_PATH="$dir/lib:/opt/muos/frontend/lib" \
-        "$dir/runner" 45 "$dir/$phase-owner" /opt/muos/frontend/muxfrontend > "$dir/state/$phase.log" 2>&1
+        "$dir/runner" 45 "$dir/$phase-owner" /opt/muos/frontend/module/muxfrontend > "$dir/state/$phase.log" 2>&1
     grep -q "^C45_LAUNCHER_PRESENT phase=$phase serial=[1-9]" "$dir/state/$phase.log"
     grep -qx "C45_LAUNCHER_EXIT action=$expected" "$dir/state/$phase.log"
     [ -f /run/muos/action ] && [ ! -L /run/muos/action ]

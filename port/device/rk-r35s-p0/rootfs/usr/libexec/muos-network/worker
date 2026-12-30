@@ -35,7 +35,7 @@
 # dropbear key-only on :2222 (/etc/muos-network-authorized_key); muOS's web
 # services add password SSH (web/sshd_port, 22, root) and SFTP-only
 # (web/sftp_port, 2022): since M4g jailed as upstream (dropbear -G muos -c
-# /opt/muos/frontend/musftpjail: user muos, password muos; the storage
+# /opt/muos/frontend/tool/musftpjail: user muos, password muos; the storage
 # folders in a chroot, static /opt/muos/bin/aarch64/sftp-server). Host key: the private one, else p3 MUOS/port/ssh (created
 # on first use). Warm-reboot note: btusb stays blacklisted (modprobe.d
 # wifi-only); without it the dongle's EP0 times out after a warm reboot
@@ -487,7 +487,7 @@ service() { # KEY: dev | sshd | sftp
             set -- -p "0.0.0.0:$port" ;;
         sftp)
             port=$(get web/sftp_port); case "$port" in ''|*[!0-9]*) port=2022 ;; esac
-            jail=/opt/muos/frontend/musftpjail
+            jail=/opt/muos/frontend/tool/musftpjail
             [ -x "$jail" ] && [ -x /opt/muos/bin/aarch64/sftp-server ] && grep -q '^muos:' /etc/passwd ||
                 { say 'SFTP jail missing: SFTP not started'; return 1; }
             set -- -G muos -c "$jail" -W 1048576 -T 5 -p "0.0.0.0:$port" ;;

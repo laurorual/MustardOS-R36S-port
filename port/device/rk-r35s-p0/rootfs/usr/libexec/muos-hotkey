@@ -17,7 +17,7 @@ say() { printf '%s %s\n' "$(cut -d' ' -f1 /proc/uptime)" "$*"; }
 [ -p "$fifo" ] || { rm -f "$fifo"; mkfifo "$fifo"; }
 exec 3<>"$fifo"
 mu=0
-start_mu() { /opt/muos/frontend/muhotkey >&3 & mu=$!; say "muhotkey $mu"; }
+start_mu() { /opt/muos/frontend/daemon/muhotkey >&3 & mu=$!; say "muhotkey $mu"; }
 trap '[ "$mu" -gt 0 ] && kill "$mu" 2>/dev/null; exit 0' INT TERM HUP
 start_mu
 # M20 (decision 62): upstream's idle inhibit watcher (hotkey.sh starts it):

@@ -49,7 +49,7 @@ session_preferences_prepare() {
 }
 session_preferences_sink() {
     [ ! -e /run/muos/headphones ] || return 1
-    prefs_target=$(/opt/muos/frontend/muvarctl get device audio/pf_internal) || return 1
+    prefs_target=$(/opt/muos/frontend/tool/muvarctl get device audio/pf_internal) || return 1
     [ "$prefs_target" = alsa_output.platform-rk817-sound.playback.0.0 ] || return 1
     prefs_actual=$(wpctl inspect @DEFAULT_AUDIO_SINK@ | sed -n 's/.*node\.name = "\([^"]*\)".*/\1/p' | head -1)
     [ "$prefs_actual" = "$prefs_target" ] || return 1
@@ -58,7 +58,7 @@ session_preferences_sink() {
 session_preferences_running() {
     session_preferences_sink || return 1
     [ "$(cat /opt/muos/config/settings/general/volume)" = "$prefs_volume" ] || return 1
-    [ "$(/opt/muos/frontend/muvarctl get global settings/general/volume)" = "$prefs_volume" ] || return 1
+    [ "$(/opt/muos/frontend/tool/muvarctl get global settings/general/volume)" = "$prefs_volume" ] || return 1
     session_preferences_software_volume || return 1
     # The native bright helper updates both the hardware and the RAM varstore.
     session_exec /opt/muos/script/device/bright.sh "$prefs_brightness" || return 1
@@ -80,7 +80,7 @@ session_preferences_checkpoint() {
     printf 'MUOS-PREFS-1\nVOLUME=%s\nBRIGHTNESS=%s\n' "$prefs_volume" "$prefs_brightness" > "$state/preferences-candidate.txt"
     session_preferences_pair "$state/preferences-candidate.txt" || return 1
     for prefs_key in volume brightness; do
-        [ "$(/opt/muos/frontend/muvarctl get global settings/general/$prefs_key)" = "$(cat /opt/muos/config/settings/general/$prefs_key)" ] || return 1
+        [ "$(/opt/muos/frontend/tool/muvarctl get global settings/general/$prefs_key)" = "$(cat /opt/muos/config/settings/general/$prefs_key)" ] || return 1
     done
     [ "$(cat /sys/class/backlight/backlight/brightness)" = "$prefs_brightness" ] || return 1
     session_preferences_software_volume || return 1

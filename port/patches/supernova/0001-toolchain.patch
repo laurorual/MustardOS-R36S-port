@@ -1,0 +1,42 @@
+Port: build with Buildroot's GCC 13.4 and leave mugl (32-bit ARM GL
+forwarder, needs a second toolchain) out unless MUGL=1. SDL3_LDFLAGS: where an SDL3 outside the sysroot is.
+
+diff --git a/Makefile b/Makefile
+index bd44cbf..10a3972 100755
+--- a/Makefile
++++ b/Makefile
+@@ -53,7 +53,7 @@ DEPENDENCIES = plutosvg common mux module terminal video
+ 
+ # mugl forwards 32-bit ARM OpenGL calls to the native AArch64 display. It has
+ # no role on the native x86_64 virtual device and requires both ARM toolchains.
+-ifeq ($(DEVICE),X86_64)
++ifneq ($(MUGL),1)
+     MUGL_DEP =
+ else
+     MUGL_DEP = dep-mugl
+diff --git a/common.mk b/common.mk
+index eb53004..9fb9466 100755
+--- a/common.mk
++++ b/common.mk
+@@ -70,8 +70,8 @@ else
+ endif
+ 
+ CC_MAJOR := $(firstword $(subst ., ,$(shell $(CC) -dumpversion 2>/dev/null)))
+-ifneq ($(shell [ "$(CC_MAJOR)" -ge 14 ] 2>/dev/null && echo ok),ok)
+-    $(error GCC 14 or newer is required, $(CC) reports "$(CC_MAJOR)")
++ifneq ($(shell [ "$(CC_MAJOR)" -ge 13 ] 2>/dev/null && echo ok),ok)
++    $(error GCC 13 or newer is required (port: Buildroot 13.4), $(CC) reports "$(CC_MAJOR)")
+ endif
+ 
+ DEBUG  ?= 0
+@@ -117,8 +117,8 @@ STRICT_CFLAGS = -Werror=return-type \
+ 
+ SDL_MAJOR ?= 2
+ ifeq ($(SDL_MAJOR),3)
+-    SDL_LIB = -lSDL3
+-    SDL_LIBS = -lSDL3 -lSDL3_mixer -lSDL3_ttf -lSDL3_image
++    SDL_LIB = $(SDL3_LDFLAGS) -lSDL3
++    SDL_LIBS = $(SDL3_LDFLAGS) -lSDL3 -lSDL3_mixer -lSDL3_ttf -lSDL3_image
+ else ifeq ($(SDL_MAJOR),2)
+     SDL_LIB = -lSDL2
+     SDL_LIBS = -lSDL2 -lSDL2_mixer -lSDL2_ttf -lSDL2_image

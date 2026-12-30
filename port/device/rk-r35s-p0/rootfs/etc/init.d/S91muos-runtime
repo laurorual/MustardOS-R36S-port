@@ -230,7 +230,7 @@ case "${1:-}" in
     while IFS='|' read -r dir core sys launch gov; do
         [ -n "$dir" ] || continue
         case $core in
-            ext-video) [ -x /opt/muos/frontend/muxmedia ] || continue ;; # M17: Wasabi
+            ext-video) [ -x /opt/muos/frontend/module/muxmedia ] || continue ;; # M17: Wasabi
             ext-pocketnative) ;; # 3DS: the first game installs it (muos-3ds)
             ext-*) e=${core#ext-}; [ -d "/opt/muos/share/emulator/${e%%-*}" ] || continue ;;
             external) ;; # M11: ports (PortMaster)

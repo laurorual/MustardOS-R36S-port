@@ -159,14 +159,14 @@ c06_frontend() {
     [ -f /run/muos/core/audio ] && [ -f /run/muos/core/ready ] || return 1
     pidof pipewire >/dev/null && pidof wireplumber >/dev/null || return 1
     ! pidof muhotkey >/dev/null || return 1
-    echo "C06_CONFIG_PATH=$(/opt/muos/frontend/muvarctl get device audio/path)"
-    echo "C06_CONFIG_VOLUME=$(/opt/muos/frontend/muvarctl get global settings/general/volume)"
-    echo "C06_BOOT_VOLUME_POLICY=$(/opt/muos/frontend/muvarctl get global settings/advanced/volume)"
+    echo "C06_CONFIG_PATH=$(/opt/muos/frontend/tool/muvarctl get device audio/path)"
+    echo "C06_CONFIG_VOLUME=$(/opt/muos/frontend/tool/muvarctl get global settings/general/volume)"
+    echo "C06_BOOT_VOLUME_POLICY=$(/opt/muos/frontend/tool/muvarctl get global settings/advanced/volume)"
     "$bounded" 3 wpctl get-volume @DEFAULT_AUDIO_SINK@ || return 1
-    [ "$(/opt/muos/frontend/muvarctl get device audio/path)" = SPK_HP ] || return 1
-    [ "$(/opt/muos/frontend/muvarctl get global settings/general/volume)" = 100 ] || return 1
-    [ "$(/opt/muos/frontend/muvarctl get global settings/general/sound)" = 2 ] || return 1
-    [ "$(/opt/muos/frontend/muvarctl get global settings/advanced/volume)" = 3 ] || return 1
+    [ "$(/opt/muos/frontend/tool/muvarctl get device audio/path)" = SPK_HP ] || return 1
+    [ "$(/opt/muos/frontend/tool/muvarctl get global settings/general/volume)" = 100 ] || return 1
+    [ "$(/opt/muos/frontend/tool/muvarctl get global settings/general/sound)" = 2 ] || return 1
+    [ "$(/opt/muos/frontend/tool/muvarctl get global settings/advanced/volume)" = 3 ] || return 1
     screen 'muOS - R35S / Panel 0
 C06 A: three baseline beeps at 48000 Hz.
 Then wait for three more beeps with the menu.'
@@ -184,7 +184,7 @@ Then wait for three more beeps with the menu.'
         read manager_pid ignored < /run/muos/ui/manager || ui_result=1
         frontend_pid=$(awk '/^CHILD frontend / {pid=$3} END {print pid}' /run/muos/ui/supervisor.log)
         case "$frontend_pid:$manager_pid" in *[!0-9:]*|:*|*:) ui_result=1 ;; esac
-        [ "$(readlink "/proc/$frontend_pid/exe")" = /opt/muos/frontend/muxfrontend ] || ui_result=1
+        [ "$(readlink "/proc/$frontend_pid/exe")" = /opt/muos/frontend/module/muxfrontend ] || ui_result=1
         parent_pid=$(awk '/^PPid:/ {print $2}' "/proc/$frontend_pid/status")
         [ "$parent_pid" = "$manager_pid" ] || ui_result=1
         tr '\000' '\n' < "/proc/$frontend_pid/environ" | grep '^SDL_AUDIODRIVER=' > "$state/sdl-audio-env.txt"
@@ -269,13 +269,13 @@ c06_audio_cleanup() {
     if [ -f "$state/persistent-before.sha256" ]; then
         sha256sum -c "$state/persistent-before.sha256" > "$state/persistent-restore.txt" 2>&1 || cleanup_result=1
     fi
-    /opt/muos/frontend/muvarctl build || cleanup_result=1
-    echo "C06_RESTORED_CACHE_PATH=$(/opt/muos/frontend/muvarctl get device audio/path)" > "$state/cache-restored.txt"
-    echo "C06_RESTORED_CACHE_VOLUME=$(/opt/muos/frontend/muvarctl get global settings/general/volume)" >> "$state/cache-restored.txt"
-    echo "C06_RESTORED_CACHE_BOOT_VOLUME=$(/opt/muos/frontend/muvarctl get global settings/advanced/volume)" >> "$state/cache-restored.txt"
-    [ "$(/opt/muos/frontend/muvarctl get device audio/path)" = "$(cat /opt/muos/device/config/audio/path)" ] || cleanup_result=1
-    [ "$(/opt/muos/frontend/muvarctl get global settings/general/volume)" = "$(cat /opt/muos/config/settings/general/volume)" ] || cleanup_result=1
-    [ "$(/opt/muos/frontend/muvarctl get global settings/advanced/volume)" = "$(cat /opt/muos/config/settings/advanced/volume)" ] || cleanup_result=1
+    /opt/muos/frontend/tool/muvarctl build || cleanup_result=1
+    echo "C06_RESTORED_CACHE_PATH=$(/opt/muos/frontend/tool/muvarctl get device audio/path)" > "$state/cache-restored.txt"
+    echo "C06_RESTORED_CACHE_VOLUME=$(/opt/muos/frontend/tool/muvarctl get global settings/general/volume)" >> "$state/cache-restored.txt"
+    echo "C06_RESTORED_CACHE_BOOT_VOLUME=$(/opt/muos/frontend/tool/muvarctl get global settings/advanced/volume)" >> "$state/cache-restored.txt"
+    [ "$(/opt/muos/frontend/tool/muvarctl get device audio/path)" = "$(cat /opt/muos/device/config/audio/path)" ] || cleanup_result=1
+    [ "$(/opt/muos/frontend/tool/muvarctl get global settings/general/volume)" = "$(cat /opt/muos/config/settings/general/volume)" ] || cleanup_result=1
+    [ "$(/opt/muos/frontend/tool/muvarctl get global settings/advanced/volume)" = "$(cat /opt/muos/config/settings/advanced/volume)" ] || cleanup_result=1
     [ "$cleanup_result" = 0 ] || return 1
     echo C06_AUDIO_CLEANUP_OK=1 > "$state/audio-cleanup.txt"
 }

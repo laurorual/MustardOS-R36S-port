@@ -18,7 +18,7 @@ nap() { n=$(resumed); /usr/libexec/muos-press power; t=0; while [ "$(resumed)" -
 settle() { t=0; while [ $t -lt 60 ] && { [ -e /run/muos/game-wake ] || [ ! -e $net/ready ]; }; do sleep 1; t=$((t + 1)); done; echo "$1: Wi-Fi $([ -e $net/ready ] && echo ready || echo OFF) after $t s, left: $(ls /run/muos/game-wake $net/deferred 2>/dev/null | tr '\n' ' ')"; }
 echo 8 > /run/muos/suspend-test-wake
 nap; sleep 8; nap; sleep 7; settle 'asleep again'
-for p in /proc/[0-9]*; do [ "$(readlink $p/exe)" = /opt/muos/frontend/muxretro ] && grep Cpus_allowed_list $p/status; done
+for p in /proc/[0-9]*; do [ "$(readlink $p/exe)" = /opt/muos/frontend/module/muxretro ] && grep Cpus_allowed_list $p/status; done
 sleep 2; nap; rm -f /run/muos/suspend-test-wake; sleep 8; /usr/libexec/muos-press fn+start; sleep 1; settle 'game quit'
 echo done
 EOS

@@ -6,7 +6,7 @@ c05_stop_logger() {
         read logger_pid ignored < /run/muos/arborist.pid || return 1
         case "$logger_pid" in ''|*[!0-9]*) return 1 ;; esac
         [ "$logger_pid" -gt 1 ] || return 1
-        [ "$(readlink "/proc/$logger_pid/exe")" = /opt/muos/frontend/mulog ] || return 1
+        [ "$(readlink "/proc/$logger_pid/exe")" = /opt/muos/frontend/tool/mulog ] || return 1
         # Give the native datagram loop time to flush the final service log.
         sleep 1
         kill -TERM "$logger_pid" || return 1

@@ -1,0 +1,42 @@
+Port: only offer libretro cores whose file is there (core-manifests.py lists
+every core upstream knows).
+
+diff --git a/common/content/core/coredb.c b/common/content/core/coredb.c
+index e799ac0..84dda92 100755
+--- a/common/content/core/coredb.c
++++ b/common/content/core/coredb.c
+@@ -5,6 +5,7 @@
+ #include <strings.h>
+ #include <sys/stat.h>
+ #include <time.h>
++#include <unistd.h>
+ #include <json/json.h>
+ #include <common/base/architecture.h>
+ #include <common/base/options.h>
+@@ -168,7 +169,26 @@ static int value_in_array(const struct json array, const char *wanted) {
+     return 0;
+ }
+ 
++/*
++ * R35S port: the system files name every libretro core upstream knows, not
++ * only the ones this image has, so that a core the user added is offered.
++ * One without its file is no choice.
++ */
++static int core_present(const struct json entry) {
++    char file[COREDB_NAME_MAX];
++    json_string_copy(json_object_get(entry, "core"), file, sizeof(file));
++
++    const size_t length = strlen(file);
++    if (length < 3 || strcmp(file + length - 3, ".so") != 0) return 1;
++
++    char path[sizeof(OPT_SHARE_PATH) + 5 + COREDB_NAME_MAX];
++    snprintf(path, sizeof(path), OPT_SHARE_PATH "core/%s", file);
++    return access(path, F_OK) == 0;
++}
++
+ static int requirements_met(const struct json entry) {
++    if (!core_present(entry)) return 0;
++
+     const struct json require = json_object_get(entry, "require");
+     if (!json_exists(require)) return 1;
+ 

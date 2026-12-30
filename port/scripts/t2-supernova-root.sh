@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# shellcheck disable=SC2016 # the device expands the device-side script
+# M25 T2: run a staged 2612 tree (stage-supernova.sh) on the bench card as
+# the trial root. p2 is only read; a normal reboot goes back to it.
+#   t2-supernova-root.sh make 2|3    copy p2 to p3 MUOS/trial/rootfs.img and
+#                                    apply build/m25/stage-sdlN.tar.zst to it
+#   t2-supernova-root.sh boot        arm the one-shot marker and reboot
+#   t2-supernova-root.sh back        put the settings of before the first
+#                                    trial back (from main), for a clean A/B
+# The user's settings (p3 MUOS/port: config, volume, info) are saved once to
+# MUOS/t2/pre-m25.tar before the first trial boot.
+set -euo pipefail
+repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd); dev=$repo/port/scripts/device.sh
+main_root() { "$dev" run '/usr/libexec/muos-root-trial status' | grep -q '^trial-root no' || { echo 'the console runs the trial root: reboot it first' >&2; exit 1; }; }
+case "${1:-}" in
+make)
+    sdl=${2:?2 or 3}; tar=$repo/build/m25/stage-sdl$sdl.tar.zst; main_root
+    "$dev" push "$tar" /userdata/MUOS/t2
+    want=$(sha256sum < "$tar" | cut -d' ' -f1)
+    "$dev" run "want=$want tar=/userdata/MUOS/t2/${tar##*/}"'
+set -e; p=/userdata/MUOS/port img=/userdata/MUOS/trial/rootfs.img d=/run/m25-root
+[ "$(sha256sum < $tar | cut -d" " -f1)" = "$want" ]
+[ -e /userdata/MUOS/t2/pre-m25.tar ] || tar -C $p -cf /userdata/MUOS/t2/pre-m25.tar config volume info-content info-config
+dd if="$(/usr/libexec/muos-boot-disk)p2" of=$img bs=4M 2>/dev/null
+mkdir -p $d; mount -o loop,rw $img $d; trap "umount $d 2>/dev/null || :" EXIT
+rm -rf $d/opt/muos/frontend $d/opt/muos/script $d/opt/muos/share/info/manifest/core.json
+zstd -dc $tar | tar -xpof - -C $d; rm -f $tar
+rm -f $d/etc/muos-root-trial; cat $d/opt/muos/supernova; df -h $d | tail -n1; sync' ;;
+boot)
+    main_root
+    "$dev" run 'mount -o remount,rw / && touch /etc/muos-root-trial && mount -o remount,ro /'
+    "$dev" reboot; "$dev" run '/usr/libexec/muos-root-trial status; cat /opt/muos/supernova' ;;
+back)
+    main_root
+    "$dev" run 'set -e; b=/userdata/MUOS/t2/pre-m25.tar; [ -e $b ]; /etc/init.d/S99muos-ui stop
+cd /userdata/MUOS/port; tar -tf $b | grep -v "/$" | sort > /run/keep
+find config volume info-content info-config -type f | sort | grep -vxFf /run/keep | while read -r f; do rm -f "$f"; done
+tar -xpf $b; sync'; "$dev" reboot ;;
+*) sed -n '4,13p' "$0"; exit 2 ;;
+esac

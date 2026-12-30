@@ -89,4 +89,4 @@ done
 [ "$(stat -c '%a' "$content")" = 400 ]
 cmp -s "$capsule/private.gb" "$content"
 printf 'C77_INSTALLED_HOST_CORE_VALID files=40 operation=launch\n'
-exec /opt/muos/frontend/muxretro "/opt/muos/share/core/gambatte_libretro.so" "$content" --fresh --diagnostic-content --diagnostic-seconds=45 --diagnostic-hotkey-exit
+exec /opt/muos/frontend/module/muxretro "/opt/muos/share/core/gambatte_libretro.so" "$content" --fresh --diagnostic-content --diagnostic-seconds=45 --diagnostic-hotkey-exit

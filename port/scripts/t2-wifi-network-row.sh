@@ -15,7 +15,7 @@ r() { "$dev" run "$@"; }
 r "cat > /run/t2-wnr.sh" <<'EOF2'
 o=/run/t2-wifi-network-row.log; : > $o
 P=/usr/libexec/muos-press
-mod() { for p in /proc/[0-9]*; do case "$(readlink $p/exe)" in /opt/muos/frontend/muxfrontend) cat $p/comm;; esac; done | head -n1; }
+mod() { for p in /proc/[0-9]*; do case "$(readlink $p/exe)" in /opt/muos/frontend/module/muxfrontend) cat $p/comm;; esac; done | head -n1; }
 st() { echo "$(cut -d' ' -f1 /proc/uptime) $1 mod=$(mod) adapter=$([ -e /run/muos/network/adapter ] && echo yes || echo no)" >> $o; }
 waitaddr() { i=0; while [ $i -lt "$1" ] && ! ip -4 addr show wlan0 2>/dev/null | grep -q inet; do sleep 1; i=$((i + 1)); done; echo $i; }
 st start

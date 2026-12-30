@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
 # Transient C08: reuse C06 exactly, share C07 infrastructure, restore on exit.
-export PATH=/opt/muos/frontend:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH=/opt/muos/frontend/tool:/opt/muos/frontend/module:/opt/muos/frontend/daemon:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin
 export HOME=/root XDG_RUNTIME_DIR=/run PIPEWIRE_RUNTIME_DIR=/run
 export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket
 package=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 64
@@ -58,7 +58,7 @@ c08_stop_logger() {
     if [ -r /run/muos/arborist.pid ]; then
         read c08_pid c08_ignored < /run/muos/arborist.pid || return 1
         case "$c08_pid" in ''|*[!0-9]*) return 1 ;; esac
-        [ "$c08_pid" -gt 1 ] && [ "$(readlink "/proc/$c08_pid/exe")" = /opt/muos/frontend/mulog ] || return 1
+        [ "$c08_pid" -gt 1 ] && [ "$(readlink "/proc/$c08_pid/exe")" = /opt/muos/frontend/tool/mulog ] || return 1
         sleep 1
         kill -TERM "$c08_pid" || return 1
     fi

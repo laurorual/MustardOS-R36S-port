@@ -7,7 +7,7 @@ input=0
 audio_quantum=0
 [ ! -r /etc/default/muos-core ] || . /etc/default/muos-core
 state=/run/muos/core
-vars=/opt/muos/frontend/muvarctl
+vars=/opt/muos/frontend/tool/muvarctl
 audio_service=/opt/muos/script/init/S80pipewire.sh
 audio_ready() {
     "$audio_service" status >/dev/null || return 1
@@ -141,7 +141,7 @@ case "${1:-}" in
             ! grep -q '^N: Name="muos-adc-keys"$' /proc/bus/input/devices || profile=rk-r35s-clone510
             stick_mux_pin
             start-stop-daemon -S -b -m -p "$state/input.pid" \
-                -x /opt/muos/frontend/muinput -- --device "$profile" --foreground --rumble-strength 0
+                -x /opt/muos/frontend/daemon/muinput -- --device "$profile" --foreground --rumble-strength 0
         fi
         # Faster boot: audio takes ~4 s, nearly all of it waiting (the zero PCM,
         # WirePlumber's sink), so it starts beside the services after this
@@ -154,7 +154,7 @@ case "${1:-}" in
         # ... and the menu's program, its libraries and the graphics driver
         # (SDL loads it later: 0.8 s from the card) are read into the page
         # cache while the next services run
-        ( f=/opt/muos/frontend/muxfrontend
+        ( f=/opt/muos/frontend/module/muxfrontend
           { echo "$f"; echo /usr/lib/libEGL.so; LD_TRACE_LOADED_OBJECTS=1 "$f" 2>/dev/null | awk '$2 == "=>" && $3 ~ /^\// {print $3}'; } |
               while IFS= read -r x; do cat "$x"; done > /dev/null 2>&1 ) < /dev/null > /dev/null 2>&1 &
         touch "$state/ready"
@@ -198,7 +198,7 @@ case "${1:-}" in
         ;;
     stop)
         if [ -r "$state/input.pid" ]; then
-            start-stop-daemon -K -p "$state/input.pid" -x /opt/muos/frontend/muinput || :
+            start-stop-daemon -K -p "$state/input.pid" -x /opt/muos/frontend/daemon/muinput || :
             rm -f "$state/input.pid"
         fi
         if [ -e "$state/audio" ]; then

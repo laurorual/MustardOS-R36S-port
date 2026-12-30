@@ -61,4 +61,4 @@ done
 [ "$(stat -c '%a' "$content")" = 400 ]
 cmp -s "$capsule/private.gb" "$content"
 printf 'C63_INSTALLED_HOST_VALID files=13 operation=launch\n'
-exec /opt/muos/frontend/muxretro "$capsule/core.so" "$content" --fresh --diagnostic-content --diagnostic-seconds=45 --diagnostic-hotkey-exit
+exec /opt/muos/frontend/module/muxretro "$capsule/core.so" "$content" --fresh --diagnostic-content --diagnostic-seconds=45 --diagnostic-hotkey-exit

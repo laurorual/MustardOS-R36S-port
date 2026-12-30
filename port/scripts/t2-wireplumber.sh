@@ -15,7 +15,7 @@ q() { printf "'%s'" "${1//\'/\'\\\'\'}"; }
 cat <<'D'
 export PIPEWIRE_RUNTIME_DIR=/run XDG_RUNTIME_DIR=/run
 H=/opt/muos/log/headphone.log s=/proc/asound/card0/pcm0p/sub0/status bad=0
-fe() { for p in /proc/[0-9]*; do [ "$(readlink $p/exe)" = /opt/muos/frontend/muxfrontend ] && echo ${p#/proc/}; done; }
+fe() { for p in /proc/[0-9]*; do [ "$(readlink $p/exe)" = /opt/muos/frontend/module/muxfrontend ] && echo ${p#/proc/}; done; }
 pcm() { awk '/^hw_ptr/ {print $3}' $s; }
 gone() { grep -c "is gone" $H; }
 ok() { if [ "$2" = 1 ]; then echo "PASS $1"; else echo "FAIL $1"; bad=1; fi; }

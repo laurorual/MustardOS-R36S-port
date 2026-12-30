@@ -11,7 +11,7 @@
 # Usage (from S99muos-ui): muos-frontend HOTKEYS(0|1) AUDIO(pipewire|dummy)
 export HOME=/root XDG_RUNTIME_DIR=/run PIPEWIRE_RUNTIME_DIR=/run LC_ALL=C.UTF-8
 export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket
-export PATH=/opt/muos/frontend:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH=/opt/muos/frontend/tool:/opt/muos/frontend/module:/opt/muos/frontend/daemon:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin
 export SDL_JOYSTICK_HIDAPI=0 SDL_VIDEODRIVER=KMSDRM SDL_AUDIODRIVER="${2:-dummy}"
 export SDL_VIDEO_EGL_DRIVER=libEGL.so SDL_VIDEO_GL_DRIVER=libGLESv2.so
 export LD_BIND_NOW=1 LD_LIBRARY_PATH=/opt/muos/frontend/lib
@@ -64,7 +64,8 @@ menu_governor() {
 # muxfrontend start treats them as an "option" request.
 clear_requests() {
     for f in governor controller filter retroarch shader overlay_options auto_core \
-             auto_governor auto_retroarch overlay overlay.filter overlay.shader overlay.options; do
+             auto_governor auto_retroarch overlay overlay.filter overlay.shader overlay.options \
+             splash content_switch; do
         rm -f "$run/$f"
     done
     rm -f /tmp/ra_no_load /tmp/ra_autoload_once.cfg
@@ -127,7 +128,7 @@ pulse_server() {
     setsid pipewire-pulse >> /opt/muos/log/pipewire-pulse.log 2>&1 < /dev/null &
 }
 
-track=/opt/muos/script/mux/track.sh
+track=/opt/muos/frontend/tool/mutrack
 # shellcheck source=/dev/null
 . /usr/share/muos-r35s/sdl-env.sh
 # M11: a port or application runs as its own session (setsid keeps the PID:
@@ -145,7 +146,7 @@ levelbar=libmuos-levelbar.so
 # to /run/muos/levelbar (~0.1 s, in the background) at every such launch
 # (the standalone emulators' launchers preload the library too).
 level_assets() {
-    [ -z "$levelbar" ] || /opt/muos/frontend/muxretro --level-assets /run/muos/levelbar > /dev/null 2>&1 &
+    [ -z "$levelbar" ] || /opt/muos/frontend/module/muxretro --level-assets /run/muos/levelbar > /dev/null 2>&1 &
 }
 run_session() { # LOG CMD...
     l=$1; shift
@@ -239,7 +240,21 @@ launch_content() {
     rm -f "$rom"
     content="$dir1$dir2/$file"
     say "content name=$name core=$core assign=$assign launch=$launch file=$content"
+    # M25: a game inside an archive (upstream launch.sh): unpacked into the
+    # card's MUOS/cache/archive
+    if [ ! -e "$content" ]; then
+        a=${dir1%/}
+        if a=$(/opt/muos/frontend/tool/muarchive resolve "$content" "${a%/*}/MUOS/cache/archive" 2>/dev/null) && [ -f "$a" ]; then
+            say "unpacked $a"; content=$a file=${a##*/}
+        fi
+    fi
     [ -f "$content" ] || { say "missing content $content"; return 1; }
+    # M25: the launch tag: mu-ID is Pickles, ext-ID an external launcher, a
+    # plain ID RetroArch (2606 wrote lr-ID)
+    case "$launch" in
+        mu-* | ext-* | lr-* | '') ;;
+        *) case "$core" in *_libretro.so) launch=lr-$launch ;; esac ;;
+    esac
     # decision 109: the N64 default draws with Vulkan, which only the 5.10
     # kernel's driver shares with Pickles (muxretro hw_vulkan.c needs this
     # heap); on 4.4 the same games run in the standalone Mupen64Plus (Rice)
@@ -322,16 +337,16 @@ launch_content() {
             foreground muxmedia
             if [ -f /tmp/muos/wasabi_history_launch ]; then
                 rm -f /tmp/muos/wasabi_history_launch
-                run_child /opt/muos/frontend/muxmedia --history "$content" >> /opt/muos/log/frontend.log 2>&1
+                run_child /opt/muos/frontend/module/muxmedia --history "$content" >> /opt/muos/log/frontend.log 2>&1
             else
-                run_child /opt/muos/frontend/muxmedia "$content" >> /opt/muos/log/frontend.log 2>&1
+                run_child /opt/muos/frontend/module/muxmedia "$content" >> /opt/muos/log/frontend.log 2>&1
             fi
         elif [ "$ext" = frotz ] || [ "$ext" = terminal ]; then
             # upstream: one terminal profile per game in info/config/Terminal
             tc=/opt/muos/share/info/config/Terminal; mkdir -p "$tc"
             if [ "$ext" = frotz ]; then set -- /opt/muos/bin/dfrotz "$content"; else set -- "$content"; fi
             foreground muxterm
-            run_child /opt/muos/frontend/muxterm --gl -c "$tc/$name.conf" -- "$@" >> /opt/muos/log/frontend.log 2>&1
+            run_child /opt/muos/frontend/module/muxterm --gl -c "$tc/$name.conf" -- "$@" >> /opt/muos/log/frontend.log 2>&1
         elif [ "$ext" = port ]; then
             run_port bash "$content"
         elif [ "$ext" = pocketnative ]; then
@@ -436,11 +451,11 @@ launch_content() {
     # M8e T2 hook: the core speed meter (t2-coremeter.c), only with a
     # test-pushed /run file
     pre=; [ ! -e "$run/perf-capture" ] || [ ! -f "$run/coremeter.so" ] || pre=$run/coremeter.so
-    # M4f: Activity (playtime), as upstream launch.sh (track.sh honours
+    # M4f: Activity (playtime), as upstream launch.sh (mutrack honours
     # settings/advanced/activity itself; missing = on, the frontend default).
     TRACK_SYSTEM=$assign "$track" "$name" "$core" "$content" start >> /opt/muos/log/frontend.log 2>&1 || :
     # shellcheck disable=SC2086  # $fresh is empty or one flag
-    run_child env LD_PRELOAD="$pre" /opt/muos/frontend/muxretro "/opt/muos/share/core/$core" "$content" $fresh \
+    run_child env LD_PRELOAD="$pre" /opt/muos/frontend/module/muxretro "/opt/muos/share/core/$core" "$content" $fresh \
         >> /opt/muos/log/frontend.log 2>&1
     rc=$?
     say "muxretro exit rc=$rc"
@@ -525,13 +540,13 @@ while :; do
         # loop if it fails before that.
         credits)
             foreground mucredits
-            run_child /opt/muos/frontend/mucredits >> /opt/muos/log/frontend.log 2>&1
+            run_child /opt/muos/frontend/module/mucredits >> /opt/muos/log/frontend.log 2>&1
             say "mucredits exit rc=$?"
             [ "$(head -n1 "$act" 2>/dev/null)" != credits ] || echo info > "$act"
             continue ;;
         terminal)
             foreground muxterm
-            run_child /opt/muos/frontend/muxterm >> /opt/muos/log/frontend.log 2>&1
+            run_child /opt/muos/frontend/module/muxterm >> /opt/muos/log/frontend.log 2>&1
             say "muxterm exit rc=$?"
             echo appmenu > "$act"
             continue ;;
@@ -557,7 +572,7 @@ while :; do
     t0=$(cut -d. -f1 /proc/uptime)
     foreground muxfrontend
     say "muxfrontend action=$action"
-    run_child /opt/muos/frontend/muxfrontend >> /opt/muos/log/frontend.log 2>&1
+    run_child /opt/muos/frontend/module/muxfrontend >> /opt/muos/log/frontend.log 2>&1
     rc=$?
     say "muxfrontend exit rc=$rc next=$(head -n1 "$act" 2>/dev/null) content=$([ -s "$rom" ] && echo yes || echo no)"
     sync

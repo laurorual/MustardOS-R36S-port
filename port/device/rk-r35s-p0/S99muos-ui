@@ -4,7 +4,7 @@
 # own session so stop can signal the whole group (frontend, muxretro,
 # muhotkey and helpers). Disabled by enabled=0 in /etc/default/muos-ui or by
 # a /boot/muos-noui flag file on the FAT partition (safe mode: SSH only).
-export PATH=/opt/muos/frontend:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH=/opt/muos/frontend/tool:/opt/muos/frontend/module:/opt/muos/frontend/daemon:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin
 state=/run/muos/ui
 loop=/usr/libexec/muos-frontend
 enabled=0
@@ -37,7 +37,7 @@ case "${1:-}" in
             echo "$b" > /sys/class/backlight/backlight/brightness 2>/dev/null
         fi
         if [ "$(cat $a/retrocache 2>/dev/null)" = 1 ]; then
-            ( for x in /usr/bin/retroarch /opt/muos/frontend/muxretro; do
+            ( for x in /usr/bin/retroarch /opt/muos/frontend/module/muxretro; do
                   [ -x "$x" ] || continue; echo "$x"
                   LD_TRACE_LOADED_OBJECTS=1 "$x" 2>/dev/null | awk '$2 == "=>" && $3 ~ /^\// {print $3}'
               done | sort -u | while IFS= read -r f; do nice -n 19 cat "$f" > /dev/null 2>&1; done ) > /dev/null 2>&1 &
@@ -112,6 +112,10 @@ case "${1:-}" in
     n=0; while kill -0 "-$group" 2>/dev/null && [ "$n" -lt 100 ]; do sleep 0.1; n=$((n+1)); done
     kill -KILL "-$group" 2>/dev/null || :
     rm -f "$state/loop.pid"
+    # M25: muxfrontend sets this at its start and warns of a power loss when
+    # it finds it set at the next boot (upstream's halt.sh clears it; the
+    # port shuts down without that script)
+    echo 0 > /opt/muos/config/system/used_reset
     sync
     ;;
  status) running ;;

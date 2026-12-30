@@ -12,7 +12,7 @@
 # test starts from a fixed scene; the restore removes it again.
 r() { "$dev" run "cd /; $*"; }
 # Match on /proc/PID/exe: pgrep -f would also match this SSH command line.
-pids_of() { echo 'for p in /proc/[0-9]*; do [ "$(readlink $p/exe)" = /opt/muos/frontend/'"$1"' ] && echo ${p#/proc/}; done'; }
+pids_of() { echo 'for p in /proc/[0-9]*; do [ "$(readlink $p/exe)" = /opt/muos/frontend/module/'"$1"' ] && echo ${p#/proc/}; done'; }
 module() { r "for q in \$($(pids_of muxretro); $(pids_of muxfrontend)); do cat /proc/\$q/comm 2>/dev/null; done | head -n1"; }
 wait_module() { for _ in $(seq 1 "$2"); do [ "$(module)" = "$1" ] && return 0; sleep 1; done; return 1; }
 fail() { echo "FAIL $*"; exit 1; }

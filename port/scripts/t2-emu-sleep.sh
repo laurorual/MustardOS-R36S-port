@@ -22,7 +22,7 @@ cat <<'D'
 export PIPEWIRE_RUNTIME_DIR=/run XDG_RUNTIME_DIR=/run
 taskset -p f $$ > /dev/null; chmod 755 /run/t2-fbgrab
 P=/usr/libexec/muos-press L=/opt/muos/log/frontend.log S=/opt/muos/log/suspend.log
-fe() { for p in /proc/[0-9]*; do [ "$(readlink $p/exe)" = /opt/muos/frontend/muxfrontend ] && echo ${p#/proc/}; done; }
+fe() { for p in /proc/[0-9]*; do [ "$(readlink $p/exe)" = /opt/muos/frontend/module/muxfrontend ] && echo ${p#/proc/}; done; }
 vol=$(cat /opt/muos/config/settings/general/volume); /opt/muos/script/device/audio.sh 10 >/dev/null 2>&1
 end() { rm -f /run/muos/perf-capture /run/muos/suspend-test-wake /run/muos/wifi-wake-in-game; /opt/muos/script/device/audio.sh "$vol" >/dev/null 2>&1; echo "$1" > /run/emu-sleep.done; exit; }
 start() {

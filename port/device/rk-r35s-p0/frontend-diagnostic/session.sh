@@ -8,7 +8,7 @@ c04_frontend() {
     for item in 'system debug_mode 2' 'global settings/general/sound 0' 'global settings/power/idle_display 0' 'global settings/power/idle_sleep 0'; do
         # Fixed local words only, never untrusted input.
         set -- $item
-        /opt/muos/frontend/muvarctl set "$1" "$2" "$3" || return 1
+        /opt/muos/frontend/tool/muvarctl set "$1" "$2" "$3" || return 1
     done
     /usr/libexec/muos-run-bounded 5 /usr/libexec/muos-drm-mode-probe > "$state/drm-before.txt" 2>&1 || return 1
     echo 'DRM_BEFORE'; cat "$state/drm-before.txt"
@@ -20,7 +20,7 @@ c04_frontend() {
         read manager_pid ignored < /run/muos/ui/manager || ui_result=1
         frontend_pid=$(awk '/^CHILD frontend / {pid=$3} END {print pid}' /run/muos/ui/supervisor.log)
         case "$frontend_pid:$manager_pid" in *[!0-9:]*|:*|*:) ui_result=1 ;; esac
-        [ "$(readlink "/proc/$frontend_pid/exe")" = /opt/muos/frontend/muxfrontend ] || ui_result=1
+        [ "$(readlink "/proc/$frontend_pid/exe")" = /opt/muos/frontend/module/muxfrontend ] || ui_result=1
         parent_pid=$(awk '/^PPid:/ {print $2}' "/proc/$frontend_pid/status")
         [ "$parent_pid" = "$manager_pid" ] || ui_result=1
         [ -s /run/muos/first_paint ] && [ -f /run/muos/ui/ready ] || ui_result=1

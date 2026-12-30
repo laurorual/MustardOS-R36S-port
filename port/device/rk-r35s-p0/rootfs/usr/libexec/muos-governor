@@ -37,7 +37,9 @@ caps() {
     # M7 T3: 1512 -> 1296 in the Danger screen kept 1512 until the next game.
     [ "$(cat "$cpu/scaling_min_freq" 2>/dev/null)" -le "$v" ] 2>/dev/null ||
         printf '%s\n' "$v" > "$cpu/scaling_min_freq" 2>/dev/null
-    [ "$(cat "$cpu/scaling_max_freq" 2>/dev/null)" = "$v" ] || printf '%s\n' "$v" > "$cpu/scaling_max_freq" 2>/dev/null
+    # (a level's own window may end below the cap)
+    c=$(cat "$cpu/scaling_max_freq" 2>/dev/null)
+    [ "$c" = "$v" ] || { [ -n "$level" ] && [ "${c:-0}" -le "$v" ]; } || printf '%s\n' "$v" > "$cpu/scaling_max_freq" 2>/dev/null
     [ -w "$gpu/max_freq" ] || return 0
     v=$(head -n1 /opt/muos/config/danger/gpu_max 2>/dev/null)
     top=$(tr ' ' '\n' < "$gpu/available_frequencies" | grep . | sort -n | tail -n1)
@@ -48,6 +50,18 @@ caps() {
     printf '%s\n' "$v" > "$gpu/max_freq" 2>/dev/null
 }
 gov=${1:?usage: muos-governor GOV|cap}
+# M25: upstream's performance levels: mucpu sets the governor and the clock
+# window of the level (efficient, balanced, responsive and turbo keep the CPU
+# inside a part of the allowed clocks), the rest below follows as before. The
+# menu's interactive (5.10) is no level: automatic's clocks, then that
+# governor.
+level=''; raw=''
+[ "$gov" != default ] || { gov=$(head -n1 /opt/muos/config/settings/power/gov_default 2>/dev/null); gov=${gov:-automatic}; }
+case "$gov" in
+    automatic|powersave|efficient|balanced|responsive|turbo|extreme|performance|schedutil) level=$gov ;;
+    cap|guard) ;;
+    *) level=automatic raw=$gov ;;
+esac
 dmc=/sys/class/devfreq/dmc
 # The kernel's own GPU and DDR governors, noted once at boot (muos-rc's
 # "cap", before anything changes them): a port that sets its own and is
@@ -69,6 +83,10 @@ if [ "$gov" = guard ]; then
     done
 fi
 saved=/run/muos/dmc_governor
+if [ -n "$level" ]; then
+    g=$(/opt/muos/frontend/tool/mucpu apply "$level" 2>/dev/null)
+    case "$g" in ''|unknown) level= ;; *) gov=${raw:-$g} ;; esac
+fi
 grep -qw "$gov" "$cpu/scaling_available_governors" 2>/dev/null || gov=ondemand
 [ "$(cat "$cpu/scaling_governor" 2>/dev/null)" = "$gov" ] ||
     printf '%s\n' "$gov" > "$cpu/scaling_governor" || exit 1

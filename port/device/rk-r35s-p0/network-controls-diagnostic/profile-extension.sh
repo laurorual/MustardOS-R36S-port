@@ -27,8 +27,8 @@ c06_before_core() {
 }
 c06_help_start() {
     if [ "$c10_profile_bound" = 1 ]; then
-        volume=$(/opt/muos/frontend/muvarctl get global settings/general/volume) || return 1
-        brightness=$(/opt/muos/frontend/muvarctl get global settings/general/brightness) || return 1
+        volume=$(/opt/muos/frontend/tool/muvarctl get global settings/general/volume) || return 1
+        brightness=$(/opt/muos/frontend/tool/muvarctl get global settings/general/brightness) || return 1
         [ "$volume:$brightness" = 100:80 ] || return 1
         [ "$(cat /sys/class/backlight/backlight/brightness)" = 80 ] || return 1
         sha256sum -c "$package/profile-static.sha256" > "$state/profile-static.txt" 2>&1 || return 1

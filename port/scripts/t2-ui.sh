@@ -18,7 +18,7 @@ dev=./device.sh
 shots=$(cd ../.. && pwd)/build/logs/m5/shots
 r() { "$dev" run "$@"; }
 mod() {
-    r 'for p in /proc/[0-9]*; do case "$(readlink $p/exe)" in /opt/muos/frontend/muxretro|/opt/muos/frontend/muxfrontend) cat $p/comm;; esac; done | sort -r | head -n1'
+    r 'for p in /proc/[0-9]*; do case "$(readlink $p/exe)" in /opt/muos/frontend/module/muxretro|/opt/muos/frontend/module/muxfrontend) cat $p/comm;; esac; done | sort -r | head -n1'
 }
 press() {
     local k cmd=

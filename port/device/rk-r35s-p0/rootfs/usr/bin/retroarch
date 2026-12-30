@@ -17,4 +17,4 @@ done
 [ -n "$core" ] && [ -f "$core" ] || { echo "retroarch (muOS R35S port): needs -L CORE [CONTENT]" >&2; exit 2; }
 export LD_LIBRARY_PATH=/opt/muos/frontend/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
 muvarctl set system foreground_process muxretro > /dev/null 2>&1 || :
-exec /opt/muos/frontend/muxretro "$core" "${content:---no-content}"
+exec /opt/muos/frontend/module/muxretro "$core" "${content:---no-content}"

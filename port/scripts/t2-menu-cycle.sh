@@ -14,7 +14,7 @@ pass() { printf 'PASS %s\n' "$*"; }
 fail() { printf 'FAIL %s\n' "$*"; exit 1; }
 r() { "$dev" run "cd /; $*"; }
 # Match on /proc/PID/exe: pgrep would also match this SSH command line.
-module() { r 'for p in /proc/[0-9]*; do case "$(readlink $p/exe)" in /opt/muos/frontend/muxretro|/opt/muos/frontend/muxfrontend) cat $p/comm;; esac; done | sort -r | head -n1'; }
+module() { r 'for p in /proc/[0-9]*; do case "$(readlink $p/exe)" in /opt/muos/frontend/module/muxretro|/opt/muos/frontend/module/muxfrontend) cat $p/comm;; esac; done | sort -r | head -n1'; }
 wait_module() { # NAME SECONDS
     for _ in $(seq 1 "$2"); do [ "$(module)" = "$1" ] && return 0; sleep 1; done
     return 1
@@ -56,7 +56,7 @@ snap_save
 # PlayStation; a fresh boot focuses the first one
 r '/usr/libexec/muos-press a; sleep 2; /usr/libexec/muos-press down; sleep 1; /usr/libexec/muos-press a; sleep 2; /usr/libexec/muos-press a'
 wait_module muxretro 20 || fail "game start (got $(module))"
-content=$(r 'for p in /proc/[0-9]*; do [ "$(readlink $p/exe)" = /opt/muos/frontend/muxretro ] && tr "\0" "\n" < $p/cmdline | sed -n 3p; done; true')
+content=$(r 'for p in /proc/[0-9]*; do [ "$(readlink $p/exe)" = /opt/muos/frontend/module/muxretro ] && tr "\0" "\n" < $p/cmdline | sed -n 3p; done; true')
 stem=$(basename "${content%.*}")
 case "$content" in */ROMS/GB/*) ;; *) fail "Explore opened ${content:-nothing}, not a GB game" ;; esac
 qs="/userdata/MUOS/pickles/state/gambatte/GB/$stem/quicksave.state"

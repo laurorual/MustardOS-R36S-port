@@ -13,7 +13,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 log=build/logs/t2-clone-input.log; mkdir -p "${log%/*}"
 port/scripts/device.sh run sh -s > "$log" 2>&1 <<'R' || { cat "$log"; exit 1; }
-export PATH=/opt/muos/frontend:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH=/opt/muos/frontend/tool:/opt/muos/frontend/module:/opt/muos/frontend/daemon:/opt/muos/bin:/usr/sbin:/usr/bin:/sbin:/bin
 t=/run/t2-clone core=/run/muos/core vol=/opt/muos/config/settings/general/volume
 jack=/opt/muos/device/config/audio/jack_inverted
 rm -rf $t; mkdir -p $t; fail=0

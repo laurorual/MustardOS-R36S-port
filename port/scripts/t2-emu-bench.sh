@@ -27,7 +27,7 @@ steps=; for k in "$@"; do steps="$steps $(q "$k")"; done
 export MUOS_PRESS_HOLD PIPEWIRE_RUNTIME_DIR=/run XDG_RUNTIME_DIR=/run
 set --$steps"'
 P=/usr/libexec/muos-press L=/opt/muos/log/frontend.log; chmod 755 /run/t2-fbgrab
-fe() { for p in /proc/[0-9]*; do [ "$(readlink $p/exe)" = /opt/muos/frontend/muxfrontend ] && echo ${p#/proc/}; done; }
+fe() { for p in /proc/[0-9]*; do [ "$(readlink $p/exe)" = /opt/muos/frontend/module/muxfrontend ] && echo ${p#/proc/}; done; }
 # a content record written while the menu is away starts later, over the next test
 n=0 up=0; while [ $up -lt 5 ]; do
     [ $n -lt 60 ] || { echo "FAIL menu not up"; exit 1; }

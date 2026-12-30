@@ -98,7 +98,7 @@ switch_volume() {
 # without end, at full CPU, and wpctl hangs; SDL3 (DavStation) had dropped its
 # stream. So wpctl gets a time limit, and one that hangs ends WirePlumber.
 wp='' miss=0 restarts=0
-ui_up() { pgrep -f '^/opt/muos/frontend/mux(frontend|retro)' > /dev/null; }
+ui_up() { pgrep -f '^/opt/muos/frontend/module/mux(frontend|retro)' > /dev/null; }
 wp_watch() {
     c=; [ -z "$wp" ] || read -r c 2>/dev/null < "/proc/$wp/comm" || :
     [ "$c" != wireplumber ] || { miss=0; return; }
