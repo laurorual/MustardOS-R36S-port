@@ -35,15 +35,20 @@ change for users. test128 is back on the shipped v1.10 (2026-12-29).
 2026-12-29). Pins: frontend `95a0250522`, internal `d6fe7afd8c`, in
 `build/m25/upstream` (refs stays at 2606); moved once, to the newest official 2612
 patch, before the final image. Steps, each with its commits:
-1. **Proof of concept** (go / no-go): baseline on m21zd; frontend, Pickles, Wasabi,
-   reader and muinput built with SDL2 and SDL3; menu and games on test128.
+1. **Proof of concept: passed (2026-12-29), SDL2 chosen.** Menu, buttons and NES,
+   SNES, GBA, PS1, N64 run at full speed on test128 (trial root,
+   `t2-supernova-root.sh`); idle menu 0 % CPU (v1.3.4.3: 8 %). SDL3 was a tie (2D
+   and PS1 2 to 6 points of a core less, the N64 race 78 % against 69 %), so SDL2, as
+   planned. N64 costs a little more than on v1.3.4.3 (69 % against 65 %): step 4.
 2. Input profile (R35S, 13 clones, Fn stand-in), board and device config.
 3. Screen patches: reapply, redo on `mux/`, replace by capabilities, or drop.
 4. Pickles: Vulkan (upstream's or ours), level bar, speed patches, pirry; cores
    keep their versions (save states).
 5. Scripts: launch loop, new binary paths, performance levels, share lists.
 6. New features (menu styles, Chutney, hooks, savers, dashboard, language pack).
-7. Update: settings backed up, options/levels/init scripts/themes migrated.
+7. Update: settings backed up, options/levels/init scripts/themes migrated. Also:
+   `config/system/used_reset` to 0 (2606 leaves it at 1: a false power loss warning at
+   the first start); `danger/cpu_max` 0 now means the default, not the top clock.
 8. Newest patch, licences, docs, images, T3.
 
 Tests: T2 by trial root; no system slower than v1.3.4.3, nor the menu; the button
