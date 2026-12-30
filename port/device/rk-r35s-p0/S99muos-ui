@@ -70,7 +70,6 @@ case "${1:-}" in
     done
     # M20 (decision 66): Direct Link's watcher (upstream S09directlink.sh:
     # mulink, FunctionFS gadget + host side on the OTG port)
-    mkdir -p /run/muos/umtprd
     /opt/muos/script/init/async/S09directlink.sh start > /dev/null 2>&1 &
     # M22: colour temperature (Display -> Colour Temperature) on the VOP
     # gamma LUT: muos-colour keeps device screen/colour's file applied,
@@ -100,6 +99,8 @@ case "${1:-}" in
     start-stop-daemon -S -b -m -p "$state/loop.pid" -x /bin/sh -- "$loop" "$hotkeys" "$audio"
     n=0; while [ "$n" -lt 100 ] && [ ! -s /run/muos/first_paint ]; do sleep 0.1; n=$((n+1)); done
     [ -s /run/muos/first_paint ] && echo "ui: first paint at $(cut -d' ' -f1 /proc/uptime)" || echo 'ui: no first paint after 10 s'
+    # the Boot and Services Report asks for upstream's mark of a good boot
+    [ ! -s /run/muos/first_paint ] || : > /run/muos/boot_confirmed
     /usr/libexec/muos-rumble-setup event startup > /dev/null 2>&1 & # M4e (needs a motor)
     ;;
  stop)

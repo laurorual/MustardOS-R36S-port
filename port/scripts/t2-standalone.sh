@@ -32,11 +32,12 @@ r 'printf "%s\n" "'"$label"'" '"$core"' x 0 0 '"$core"' /mnt/mmc/ROMS /'"$dir"' 
 for _ in $(seq 30); do r "pidof $proc" >/dev/null && break; sleep 1; done
 r "pidof $proc" >/dev/null || { r "tail -n +$n0 /opt/muos/log/frontend.log" > "$out/frontend.txt"; tail -5 "$out/frontend.txt"; fail "$proc did not start"; }
 sleep 20
-port/scripts/t2-swapstat.sh grab "$out/1-start.png" >/dev/null 2>&1 || :
+port/scripts/t2-swapstat.sh fbgrab "$out/1-start.png" >/dev/null 2>&1 || :
 sleep "$secs"
-port/scripts/t2-swapstat.sh grab "$out/2-run.png" >/dev/null 2>&1 || :
+port/scripts/t2-swapstat.sh fbgrab "$out/2-run.png" >/dev/null 2>&1 || :
 "$dev" run "sh -s $proc" < port/scripts/t2-threads.sh > "$out/threads.txt" 2>/dev/null || :
 port/scripts/t2-swapstat.sh report 20 > "$out/swap.txt" 2>&1 || :
+port/scripts/t2-swapstat.sh flips 10 >> "$out/swap.txt" 2>&1 || : # Vulkan ones have no swap to count
 alive=$(r "pidof $proc" || echo gone)
 r '/usr/libexec/muos-press fn+start'
 for i in $(seq 15); do r "pidof $proc" >/dev/null || break; sleep 1; done

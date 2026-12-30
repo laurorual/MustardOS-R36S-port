@@ -536,54 +536,26 @@ Source lives in `port/device/rk-r35s-p0/rootfs/`; the init scripts are
 symlinks to the files Buildroot also uses. Deploy with
 `port/scripts/install-rootfs.sh [paths]` (atomic; keeps the first original
 in `/var/lib/muos-m1-backup`; `--restore` undoes). Build outputs:
-`--tree DIR path` (e.g. `build/m4c/frontend-libs/tree`,
-`build/m3d/muxretro/tree`). A path with a bind mount on it fails with
+`--tree DIR path` (e.g. `build/m25/stage-sdl2`). A path with a bind mount on it fails with
 EBUSY (unmount test binds first); for frontend files stop the UI first,
-and restart `S97muos-battery` (mubattery maps `libmuxmod.so`), or `/`
-stays rw until the next boot.
+and restart `S97muos-battery` if `mubattery` changed, or `/` stays rw until
+the next boot.
 
-**Frontend libraries (M4c):** `port/scripts/build-frontend-libs.sh`
-builds `libmuxmod.so` from the C65 source + `port/patches/frontend/`
-(`check`: an unpatched build equals the pinned libmuxmod and has the
-pinned libmuxcom's symbols; `mkpatch NAME FILE…` as in
-`build-muxretro.sh`: it writes only the FILEs named, diffed against the
-pristine base, so name every file the patch touches and no file another
-patch owns (2026-11-30: 0001 had lost its ui_muxconnect hunks and 0014
-repeated 0012's; the reused src tree hid both until a patch change
-rebuilt it), `libmuxcom.so` too once a patch touches
-`frontend/common/` (function bodies only: muxfrontend and muxretro share
-its structs), and the upstream tool `musftpjail` (M4g). Pin a new
-build in `firmware-inputs.json` (sha256 + origin) and run
-`firmware-inputs.py store port/packaging/firmware-inputs.json
-build/m3a/inputs` before `build-image.sh build`. `mkpatch` takes the
-file name with `.patch`. A full rebuild relinks libmuxcom.so with a
-different hash for the same code (object order): pin the build that
-matches the committed patches.
+**Frontend, Pickles, Wasabi, Chutney, muinput (M25):** one build,
+`build-frontend.sh` (see "`/opt/muos`" above). A patch owns its files: no
+file belongs to two patches, so name every file a patch touches in `mkpatch`
+(it diffs them against the pin). Quick test on the console: push the binary
+to `/run/ovl`, `mount --bind` it over `/opt/muos/frontend/{module,daemon,tool}/NAME`
+and restart `S99muos-ui` (muinput: `S96muos-input-ready`'s daemon). The input
+profiles are patch 0002: after a change, `t1-model-input.py` over every shipped
+DTB and `t2-clone-input.sh`. The 2606 build scripts and patches are in Git
+before v2.0.0.
 
-**muinput (M21):** the input daemon is Buildroot's `muos-core`, built
-from `build/phase4/core/source` that `prepare-phase4-core.py` patches
-(port/patches/0002, 0004, 0016, 0017). After a patch change:
-`GOAL=muos-core-dirclean build-image.sh build`. Quick test:
-cross-build `frontend/input` in the rootfs container with
-`/m3a/output/host/bin/aarch64-linux-gcc`, bind-mount it over
-`/opt/muos/frontend/muinput` and restart it.
-
-**Release frontend (M6):** the image ships the `TEST_IMAGE=0` build:
-`build-frontend-libs.sh release` (libraries + muxfrontend, muhotkey,
-mubattery → `build/m4c/frontend-libs/release`), then
-`build-muxretro.sh release` (own tree, links the release libraries →
-`build/m3d/muxretro/release`). Both use every frontend/muxretro patch;
-`build` (test build) stays for `check` and quick tests. Re-pin with
-`pin-input.py PATH…`; a new input file: `pin-input.py --origin PATH
-ORIGIN` (then `build-image.sh inputs`); a new file in a Buildroot-owned
-folder (`/usr/lib`: libvpx, libgomp) is added to firmware-inputs.json by
-hand. Extra target libraries from the toolchain's GCC source (not
-enabled in Buildroot): `build-libgomp.sh` (OpenMP, for Scrappy).
-Threaded core run (the core overlaps the present): a muxretro coredef
-with `COREDEF_CORE_THREADED` (patch 0003 pcsx_rearmed), or adaptive:
-`coredef_threaded_adaptive`'s allowlist (patch 0007; only cores that
-call no libco); measure with `/run/muos/perf-capture` (`performance.csv`:
-`emulation_fps`, frame histogram, `audio_underruns`).
+An extra target library from the toolchain's GCC source (not enabled in
+Buildroot): `build-libgomp.sh` (OpenMP, for Scrappy); a new file in a
+Buildroot-owned folder is added to firmware-inputs.json by hand. Pin a prebuilt
+input with `pin-input.py PATH...` (a new one: `--origin PATH ORIGIN`), then
+`build-image.sh inputs`.
 
 **Cores (M3c, M6):** `build-cores.sh fetch|build NAME…` (table: repo,
 commit, tarball SHA256, output, licence; a new row has `-` until its

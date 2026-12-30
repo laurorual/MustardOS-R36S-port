@@ -1612,8 +1612,6 @@ The open problems behind each "partial" are in STATUS.
     MUOSSAV1 bundles; HEAD holds CURRENT/PREVIOUS/NEXT, with a 32-commit
     limit and no GC.
   - (phase4-gb-state.md, phase4-save-store.md)
-- **Library load order:** libmuxmod must load before libui, because
-  `mux_tick` won't resolve otherwise. (phase4-frontend-libs.md)
 
 ## Recovery facts
 
@@ -1653,7 +1651,8 @@ The open problems behind each "partial" are in STATUS.
   symptom is "Could not queue pageflip: -22" in the frontend log.
 - **Core lists (M8e):** the image's coredb marks every libretro entry by
   what is installed (installed = shown, missing = "extra", hidden unless
-  Advanced -> Extra Cores; `coredb-governors.py`); upstream marked
+  Advanced -> Extra Cores; `coredb-governors.py` until v2.0.0, 2612's
+  manifests and `core-manifests.py` since); upstream marked
   installed cores extra and missing ones not (Saturn offered only the
   missing Yabadabadoo).
 - **Input:** SDL sees one pad, the virtual `muOS-Keys` (b0 B, b1 A, b2 X,

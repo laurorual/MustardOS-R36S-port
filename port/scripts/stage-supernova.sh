@@ -69,6 +69,9 @@ rm -f "$m/share/media/factory.mp3" "$m"/share/font/JetBrainsMono/JetBrainsLxgwNe
 ln -sfn JetBrainsMono/JetBrainsMono-Medium.ttf "$m/share/font/muterm.ttf"
 while read -r f; do [ -z "$f" ] || rm -rf "${m:?}/$f"; done < <(grep -v '^#' port/packaging/muos-internal-share-exclude.txt)
 rm -f "$m"/share/hotkey/{bright,volume,rk-volume,rgb,rgb-40v,sleep-lid,dpad_toggle,screenshot}.json
+# p1 is mounted read-only on purpose
+sed -i 's#^\(\t\t\)ro | ro,\*) DIAG_FINDING#\1ro | ro,*) [ "$MOUNT" = /boot ] || DIAG_FINDING#' "$m/share/task/Diagnostics/Storage Report.sh"
+grep -q '"$MOUNT" = /boot' "$m/share/task/Diagnostics/Storage Report.sh"
 rm -rf "$m/share/info/config" "$m/share/info/content"; mkdir -p "$m"/share/info/{config,content,manifest}
 c build/m25/core-manifest "$m/share/info/manifest/core"
 # T3 round 34: ROMS/3DS is "Nintendo 3DS", like the other Nintendo folders
