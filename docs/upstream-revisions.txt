@@ -3,3 +3,6 @@ refs/muos/internal 550cc58f9cd3449a17f53ca55efcdc6c473b5a89
 refs/muos/tool d5edf14a54ae6588355a75c67b2d493590f281dc
 refs/darkosen 28f5427f7ae953ee6e813618705baf569fef0f27
 refs/rocknix de7cb4985072eee0d688ee1633b8d07ebb89bba6
+muos-2612/frontend 95a02505226fe293ca4f296c3c052d0645a269ee
+muos-2612/internal d6fe7afd8c386bc8a8c634d316c3a0e7d2337a25
+muos-2612/roux 1d3bfa5fefa5217ef7e72ec6d8ed82e8287bac38

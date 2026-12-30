@@ -526,6 +526,8 @@ launch_content() {
     hook content_finish "$name" "$core" "$content" "$rc"
     switch_content "$rc"
     menu_governor
+    # Advanced -> Optimised Profiles: MustardOS's signed list, at most every 12 h
+    nice -n 19 /opt/muos/script/system/optimised.sh > /dev/null 2>&1 &
     sync
 }
 

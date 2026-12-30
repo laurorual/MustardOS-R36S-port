@@ -24,9 +24,8 @@
 #   yabasanshiro-sa      the standalone with its submodules (eigen) and
 #                        its ExternalProject deps (yaba-dep-*)
 #   buildroot            Buildroot 2025.02 (the build system itself)
-#   frontend-libs, muxretro-provider   the MustardOS frontend source trees
-#                        (5e8635b) the libraries, muxfrontend and muxretro
-#                        are built from, with their bundled deps/rcheevos
+#   muos-frontend        the MustardOS 2612 frontend at its pin (M25); the
+#                        libraries it links statically are in cores/
 #   darkos-patches       christianhaitian/rk3326_core_builds patches used by
 #                        the YabaSanshiro standalone build
 #   ppsspp-2.0.2, jokubasver-recipes   P3 (decision 103): PPSSPP's tree with
@@ -44,7 +43,8 @@ set -euo pipefail
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 b=$repo/build
 # name:dir:expected commit (git trees; submodules are archived too)
-trees=("linux:$b/phase4/linux-base:d8402159c04b1044106b4f27b7ed7c22ed09228f"
+trees=("muos-frontend:$b/m25/upstream/frontend:$(awk '$1 == "muos-2612/frontend" {print $2}' "$repo/docs/upstream-revisions.txt")"
+       "linux:$b/phase4/linux-base:d8402159c04b1044106b4f27b7ed7c22ed09228f"
        "u-boot:$b/phase4/uboot-base:5606e804ffe8f9e5427d55c8da04c638f01a9391"
        "scummvm:$b/scummvm-src:7d2709da5136866589f7602f5f5a7b17de03420e"
        "yabasanshiro-sa:$b/yabasanshiro-sa-src:c7618d2ecbf77b1e8188fa8af4fa1cfb34833a72"
@@ -74,9 +74,8 @@ trees=("linux:$b/phase4/linux-base:d8402159c04b1044106b4f27b7ed7c22ed09228f"
        "ath9k-htc-firmware:$b/m21/open-ath9k-htc-firmware:146bff1075a9f62c5d64c984bf6db502f8cd2671"
        "buildroot:$b/phase4/buildroot:")
 # name:dir (plain source trees)
-plain=("frontend-libs:$b/phase4/frontend-libs/source" "muxretro-provider:$b/phase4/muxretro-provider/source"
-       "darkos-patches:$b/rk3326-core-builds/patches" "scummvm-libretro-deps:$b/scummvm-src/backends/platform/libretro/deps")
-caches=("$b/m3c/cores/cache" "$b/m7/mupen64plus/cache" "$b/m8f/dl" "$b/m8/dl" "$b/m17/external/dist")
+plain=("darkos-patches:$b/rk3326-core-builds/patches" "scummvm-libretro-deps:$b/scummvm-src/backends/platform/libretro/deps")
+caches=("$b/m3c/cores/cache" "$b/m7/mupen64plus/cache" "$b/m8f/dl" "$b/m8/dl" "$b/m25/ext/dist")
 legal=$b/m3a/output/legal-info
 core_tarballs() { # every tarball build-cores.sh pins
     bash -c 'source <(sed -n "/^table()/,/^}/p" "$1"); table' _ "$repo/port/scripts/build-cores.sh" |

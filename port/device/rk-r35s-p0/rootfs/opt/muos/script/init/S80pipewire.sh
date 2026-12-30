@@ -1,0 +1,653 @@
+#!/bin/sh
+
+[ -n "$MUOS_AUDIO_LOADED" ] || . /opt/muos/script/var/audio.sh
+
+PF_INTERNAL=$(GET_VAR "device" "audio/pf_internal")
+PF_EXTERNAL=$(GET_VAR "device" "audio/pf_external")
+BOARD_NAME=$(GET_VAR "device" "board/name")
+
+SPEAKER_GPIO=
+case "$BOARD_NAME" in
+	tui-brick | tui-brick-pro | tui-spoon) SPEAKER_GPIO=230 ;;
+esac
+
+SPEAKER_GPIO_PATH="/sys/class/gpio/gpio${SPEAKER_GPIO}"
+
+BOARD_HDMI=$(GET_VAR "device" "board/hdmi")
+if [ "${BOARD_HDMI:-0}" -eq 1 ]; then
+	HDMI_PATH=$(GET_VAR "device" "screen/hdmi")
+	HDMI_VALUE=0
+	[ -n "$HDMI_PATH" ] && [ -f "$HDMI_PATH" ] && IFS= read -r HDMI_VALUE <"$HDMI_PATH"
+
+	case "$HDMI_VALUE" in
+		1) BOOT_CONSOLE_MODE=1 ;;
+		*) BOOT_CONSOLE_MODE=0 ;;
+	esac
+else
+	BOOT_CONSOLE_MODE=$(GET_VAR "config" "boot/device_mode")
+fi
+
+ADV_VOL=$(GET_VAR "config" "settings/advanced/volume")
+ADV_OD=$(GET_VAR "config" "settings/advanced/overdrive")
+ADV_AR=$(GET_VAR "config" "settings/advanced/audio_ready")
+
+DBUS_SOCKET="/run/dbus/system_bus_socket"
+
+XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run}
+PIPEWIRE_RUNTIME_DIR=${PIPEWIRE_RUNTIME_DIR:-$XDG_RUNTIME_DIR}
+PW_SOCKET="${PIPEWIRE_RUNTIME_DIR}/pipewire-0"
+
+TIMEOUT=3000
+INTERVAL=100
+
+if [ "${BOOT_CONSOLE_MODE:-0}" -eq 1 ]; then
+	NODE_TIMEOUT=10000
+else
+	NODE_TIMEOUT=$TIMEOUT
+fi
+
+SOCKET_READY() {
+	[ -S "$PW_SOCKET" ] || return 1
+	pw-cli info 0 >/dev/null 2>&1
+}
+
+PROC_RUNNING() {
+	pidof "$1" >/dev/null 2>&1
+}
+
+WAIT_UNTIL() {
+	COND_FN="$1"
+	ARG="$2"
+	ELAPSED=0
+
+	while [ "$ELAPSED" -lt "$TIMEOUT" ]; do
+		"$COND_FN" "$ARG" && return 0
+		sleep 0.1
+		ELAPSED=$((ELAPSED + INTERVAL))
+	done
+
+	return 1
+}
+
+WAIT_PROC_GONE() {
+	NAME=$1
+	ELAPSED=0
+
+	while PROC_RUNNING "$NAME"; do
+		[ "$ELAPSED" -ge "$TIMEOUT" ] && return 1
+		sleep 0.1
+		ELAPSED=$((ELAPSED + INTERVAL))
+	done
+
+	return 0
+}
+
+RESTORE_CONF() {
+	SRC=$1
+	DST=$2
+
+	[ -f "$SRC" ] || return 1
+	[ -f "$DST" ] && cmp -s "$SRC" "$DST" && return 0
+
+	cp -f "$SRC" "$DST"
+}
+
+PRIME_AUDIO_OUTPUT() {
+	command -v aplay >/dev/null 2>&1 || return 1
+	aplay -q -D pipewire -t raw -f S16_LE -r 48000 -c 2 -s 240000 /dev/zero >/dev/null 2>&1 &
+	AUDIO_PRIME_PID=$!
+	sleep 0.5
+	kill -0 "$AUDIO_PRIME_PID" 2>/dev/null
+}
+
+SETUP_SPEAKER_AMP() {
+	[ -n "$SPEAKER_GPIO" ] || return 0
+
+	if [ ! -d "$SPEAKER_GPIO_PATH" ]; then
+		printf "%s\n" "$SPEAKER_GPIO" >/sys/class/gpio/export 2>/dev/null || return 1
+
+		AMP_WAIT=0
+		while [ ! -d "$SPEAKER_GPIO_PATH" ] && [ "$AMP_WAIT" -lt 20 ]; do
+			sleep 0.01
+			AMP_WAIT=$((AMP_WAIT + 1))
+		done
+	fi
+
+	[ -w "$SPEAKER_GPIO_PATH/direction" ] || return 1
+	printf "low\n" >"$SPEAKER_GPIO_PATH/direction" 2>/dev/null || {
+		printf "out\n" >"$SPEAKER_GPIO_PATH/direction" 2>/dev/null || return 1
+		printf "0\n" >"$SPEAKER_GPIO_PATH/value" 2>/dev/null || return 1
+	}
+}
+
+SET_SPEAKER_AMP() {
+	[ -n "$SPEAKER_GPIO" ] || return 0
+	[ -w "$SPEAKER_GPIO_PATH/value" ] || return 1
+	printf "%s\n" "$1" >"$SPEAKER_GPIO_PATH/value"
+}
+
+DEFAULT_SINK_IS_INTERNAL() {
+	[ -n "$PF_INTERNAL" ] || return 1
+	DEFAULT_SINK_NAME=$(wpctl inspect @DEFAULT_AUDIO_SINK@ 2>/dev/null |
+		sed -n 's/.*node\.name = "\([^"]*\)".*/\1/p' | head -1)
+	[ "$DEFAULT_SINK_NAME" = "$PF_INTERNAL" ]
+}
+
+GET_TARGET_NODE() {
+	if [ "${BOOT_CONSOLE_MODE:-0}" -eq 1 ]; then
+		printf "%s\n" "$PF_EXTERNAL"
+	else
+		printf "%s\n" "$PF_INTERNAL"
+	fi
+}
+
+GET_NODE_ID() {
+	TARGET_NAME=$1
+
+	pw-dump 2>/dev/null |
+		jq -r --arg name "$TARGET_NAME" '
+			first(
+				.[] |
+				select(.type == "PipeWire:Interface:Node") |
+				select(.info.props["node.name"] == $name) |
+				.id
+			) // empty
+		' 2>/dev/null
+}
+
+NODE_VISIBLE() {
+	[ -n "$(GET_NODE_ID "$1")" ]
+}
+
+USB_CARD_PRESENT() {
+	grep -qi "usb" /proc/asound/cards 2>/dev/null
+}
+
+GET_SINK_ROW() {
+	MATCH_NAME=$1
+	WANT_USB=$2
+
+	pw-dump 2>/dev/null |
+		jq -r --arg name "$MATCH_NAME" --arg usb "$WANT_USB" '
+			[
+				.[] |
+				select(.type == "PipeWire:Interface:Node") |
+				select(.info.props["media.class"] == "Audio/Sink") |
+				{
+					id: (.id | tostring),
+					name: (.info.props["node.name"] // ""),
+					card: (.info.props["api.alsa.card.name"] // ""),
+					path: (.info.props["api.alsa.path"] // ""),
+					desc: (.info.props["node.description"] // .info.props["node.name"] // "Unknown")
+				} |
+				. + { label: (if ((.name + .path + .card) | ascii_downcase | contains("hdmi")) then "HDMI Audio" else .desc end) }
+			] as $sink |
+			first(
+				$sink[] |
+				select(
+					if $usb == "1"
+					then (.name | startswith("alsa_output.usb-")) or (.card | ascii_downcase | contains("usb"))
+					else .name == $name
+					end
+				)
+			) // empty |
+			[.id, .label] | join("\t")
+		' 2>/dev/null
+}
+
+WAIT_FOR_SINK() {
+	MATCH_NAME=$1
+	WANT_USB=$2
+	BUDGET=$3
+
+	SINK_ELAPSED=0
+	while [ "$SINK_ELAPSED" -lt "$BUDGET" ]; do
+		SINK_ROW=$(GET_SINK_ROW "$MATCH_NAME" "$WANT_USB")
+
+		if [ -n "$SINK_ROW" ]; then
+			DEF_ID=$(printf "%s" "$SINK_ROW" | cut -f1)
+			DEF_LABEL=$(printf "%s" "$SINK_ROW" | cut -f2-)
+			return 0
+		fi
+
+		sleep 0.1
+		SINK_ELAPSED=$((SINK_ELAPSED + INTERVAL))
+	done
+
+	return 1
+}
+
+DBUS_READY() {
+	[ -S "$DBUS_SOCKET" ]
+}
+
+GET_BOOT_RUNTIME_PERCENT() {
+	if [ "${BOOT_CONSOLE_MODE:-0}" -eq 1 ]; then
+		[ "${ADV_OD:-0}" -eq 1 ] && printf "200\n" || printf "100\n"
+	else
+		GET_BOOT_AUDIO_VOLUME
+	fi
+}
+
+APPLY_AUDIO_SUSPEND() {
+	WP_MIN=$1
+	ADV_AS=$(GET_VAR "config" "settings/advanced/audio_suspend")
+
+	WP5_SUSPEND="/usr/share/wireplumber/wireplumber.conf.d/70-muos-audio-suspend.conf"
+	WP4_SUSPEND="/usr/share/wireplumber/main.lua.d/70-muos-audio-suspend.lua"
+
+	if [ "${ADV_AS:-1}" -eq 1 ]; then
+		if [ "${WP_MIN:-0}" -ge 5 ]; then
+			cat >"$WP5_SUSPEND" <<'EOF'
+monitor.alsa.rules = [
+  {
+    matches = [ { media.class = "Audio/Sink" } ]
+    actions = {
+      update-props = {
+        node.pause-on-idle              = true
+        node.always-process             = false
+        session.suspend-timeout-seconds = 10
+        dither.noise                    = 1
+      }
+    }
+  }
+]
+EOF
+			rm -f "$WP4_SUSPEND"
+		else
+			cat >"$WP4_SUSPEND" <<'EOF'
+rules = {
+  {
+    matches = {
+      {
+        { "media.class", "matches", "Audio/Sink" },
+      },
+    },
+    apply_properties = {
+      ["node.pause-on-idle"] = true,
+      ["node.always-process"] = false,
+      ["session.suspend-timeout-seconds"] = 10,
+      ["dither.noise"] = 1,
+    },
+  },
+}
+
+for _, rule in ipairs(rules) do
+  table.insert(alsa_monitor.rules, rule)
+end
+EOF
+			rm -f "$WP5_SUSPEND"
+		fi
+	else
+		rm -f "$WP5_SUSPEND" "$WP4_SUSPEND"
+	fi
+}
+
+INSTALL_WIREPLUMBER_CONF() {
+	WP_MINOR=
+	for WP_LIB in /usr/lib/libwireplumber-*.so /usr/lib/libwireplumber-*.so.*; do
+		[ -e "$WP_LIB" ] || continue
+
+		WP_SOV=${WP_LIB##*/libwireplumber-}
+		WP_SOV=${WP_SOV%%.so*}
+
+		case "$WP_SOV" in
+			*.*)
+				WP_MINOR=${WP_SOV#*.}
+				WP_MINOR=${WP_MINOR%%.*}
+				;;
+			*) WP_MINOR= ;;
+		esac
+
+		case "$WP_MINOR" in
+			'' | *[!0-9]*) WP_MINOR= ;;
+			*) break ;;
+		esac
+	done
+
+	[ -n "$WP_MINOR" ] || WP_MINOR=$(wireplumber --version 2>/dev/null |
+		awk 'match($0, /[0-9]+\.[0-9]+\.[0-9]+/) { s=substr($0, RSTART, RLENGTH); split(s, a, "."); print a[2]; exit }')
+
+	case "$WP_MINOR" in
+		'' | *[!0-9]*) WP_MINOR=0 ;;
+	esac
+
+	if [ "${WP_MINOR:-0}" -ge 5 ]; then
+		# WirePlumber 5+
+		RESTORE_CONF "$DEVICE_CONTROL_DIR/wireplumber.conf" \
+			"/usr/share/wireplumber/wireplumber.conf.d/60-muos-wireplumber.conf"
+	else
+		# WirePlumber 4
+		RESTORE_CONF "$DEVICE_CONTROL_DIR/wireplumber.lua" \
+			"/usr/share/wireplumber/main.lua.d/60-muos-wireplumber.lua"
+
+		RESTORE_CONF "$MUOS_SHARE_DIR/conf/rootfs/bluetooth.lua" \
+			"/usr/share/wireplumber/bluetooth.lua.d/50-bluez-config.lua"
+	fi
+
+	APPLY_AUDIO_SUSPEND "${WP_MINOR:-0}"
+}
+
+STOP_PROC() {
+	NAME=$1
+
+	if PROC_RUNNING "$NAME"; then
+		pkill -15 -x "$NAME" 2>/dev/null
+		WAIT_PROC_GONE "$NAME" || pkill -9 -x "$NAME" 2>/dev/null
+	fi
+}
+
+START_PIPEWIRE() {
+	INSTALL_WIREPLUMBER_CONF
+
+	if SOCKET_READY; then
+		LOG_WARN "$0" 0 "PIPEWIRE" "PipeWire already running and socket is ready"
+	else
+		if PROC_RUNNING pipewire; then
+			LOG_WARN "$0" 0 "PIPEWIRE" "PipeWire process exists but socket is not ready; restarting"
+			STOP_PROC pipewire
+		fi
+
+		LOG_INFO "$0" 0 "PIPEWIRE" "$(printf "Starting PipeWire (runtime: %s)" "$PIPEWIRE_RUNTIME_DIR")"
+		PIPEWIRE_RUNTIME_DIR="$PIPEWIRE_RUNTIME_DIR" \
+			XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" \
+			chrt -f 88 pipewire -c "$MUOS_SHARE_DIR/conf/pipewire.conf" >"${MUOS_AUDIO_LOG_DIR:-/run/muos}/pipewire.log" 2>&1 &
+	fi
+
+	if PROC_RUNNING wireplumber; then
+		LOG_WARN "$0" 0 "PIPEWIRE" "WirePlumber already running"
+	else
+		LOG_INFO "$0" 0 "PIPEWIRE" "Starting WirePlumber..."
+		PIPEWIRE_RUNTIME_DIR="$PIPEWIRE_RUNTIME_DIR" \
+			XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" \
+			DBUS_SESSION_BUS_ADDRESS="unix:path=/run/dbus/system_bus_socket" \
+			wireplumber >"${MUOS_AUDIO_LOG_DIR:-/run/muos}/wireplumber.log" 2>&1 &
+	fi
+
+	return 0
+}
+
+FINALISE_AUDIO() {
+	USE_SAVED=${1:-0}
+	TARGET_NAME=$(GET_TARGET_NODE)
+	RUNTIME_PERCENT=$(GET_BOOT_RUNTIME_PERCENT)
+
+	if [ "$USE_SAVED" -eq 1 ]; then
+		SAVED_VOL=$(GET_SAVED_AUDIO_VOLUME)
+		APPLY_VOL=$SAVED_VOL
+	else
+		SAVED_VOL=$(GET_BOOT_AUDIO_VOLUME)
+		SET_SAVED_AUDIO_VOLUME "$SAVED_VOL"
+		APPLY_VOL=${RUNTIME_PERCENT:-$SAVED_VOL}
+	fi
+
+	ALLOW_USB=0
+	[ "${BOOT_CONSOLE_MODE:-0}" -ne 1 ] && USB_CARD_PRESENT && ALLOW_USB=1
+
+	DEF_ID=
+	DEF_LABEL=
+
+	if [ "$ALLOW_USB" -eq 1 ]; then
+		WAIT_FOR_SINK "" 1 "$((NODE_TIMEOUT / 2))" ||
+			LOG_WARN "$0" 0 "PIPEWIRE" "USB audio card present but no sink appeared, using the configured output"
+	fi
+
+	[ -n "$DEF_ID" ] || WAIT_FOR_SINK "$TARGET_NAME" 0 "$NODE_TIMEOUT"
+
+	if [ -z "$DEF_ID" ]; then
+		LOG_WARN "$0" 0 "PIPEWIRE" "$(printf "Target node '%s' not ready after timeout" "$TARGET_NAME")"
+		SET_VAR "device" "audio/ready" "1"
+
+		if [ "${WP_MINOR:-0}" -ge 5 ]; then
+			WPCTL_VOL=$(awk "BEGIN { printf \"%.2f\", ${APPLY_VOL}/100 }")
+			wpctl set-volume @DEFAULT_AUDIO_SINK@ "$WPCTL_VOL" >/dev/null 2>&1
+		else
+			wpctl set-volume @DEFAULT_AUDIO_SINK@ "${APPLY_VOL}%" >/dev/null 2>&1
+		fi
+		wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 >/dev/null 2>&1
+
+		return 1
+	fi
+
+	if wpctl set-default "$DEF_ID" >/dev/null 2>&1; then
+		if ! /opt/muos/script/mux/audio_sink.sh save-node "$DEF_ID"; then
+			LOG_WARN "$0" 0 "PIPEWIRE" "Unable to save the selected default audio node"
+		fi
+	else
+		LOG_WARN "$0" 0 "PIPEWIRE" "$(printf "Unable to set default node '%s'" "$DEF_ID")"
+	fi
+
+	case "$ADV_VOL" in
+		1 | 2 | 3) ;;
+		*)
+			if [ -n "$DEF_LABEL" ] && LOAD_SINK_VOLUME "$DEF_LABEL"; then
+				SAVED_VOL=$(GET_SAVED_AUDIO_VOLUME)
+			fi
+			;;
+	esac
+
+	APPLY_VOL=${RUNTIME_PERCENT:-$SAVED_VOL}
+	if [ "${WP_MINOR:-0}" -ge 5 ]; then
+		# WirePlumber 5+
+		WPCTL_VOL=$(awk "BEGIN { printf \"%.2f\", ${APPLY_VOL}/100 }")
+		wpctl set-volume @DEFAULT_AUDIO_SINK@ "$WPCTL_VOL" >/dev/null 2>&1
+	else
+		# WirePlumber 4
+		wpctl set-volume @DEFAULT_AUDIO_SINK@ "${APPLY_VOL}%" >/dev/null 2>&1
+	fi
+
+	sleep 0.1
+	wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 >/dev/null 2>&1
+
+	SET_VAR "device" "audio/ready" "1"
+
+	LOG_SUCCESS "$0" 0 "PIPEWIRE" "$(printf "Audio finalised (node=%s, volume=%s%%)" "$DEF_ID" "$APPLY_VOL")"
+	return 0
+}
+
+DO_START() {
+	SET_VAR "device" "audio/ready" "0"
+	SET_SAVED_AUDIO_VOLUME "$(GET_BOOT_AUDIO_VOLUME)"
+
+	SETUP_SPEAKER_AMP || LOG_WARN "$0" 0 "PIPEWIRE" "Unable to initialise the speaker amplifier"
+
+	LOG_INFO "$0" 0 "PIPEWIRE" "Restoring Default Sound System"
+	RESTORE_CONF "$MUOS_SHARE_DIR/conf/rootfs/asound.conf" "/etc/asound.conf"
+
+	LOG_INFO "$0" 0 "PIPEWIRE" "Restoring ALSA Config"
+	RESTORE_CONF "$MUOS_SHARE_DIR/conf/rootfs/alsa.conf" "/usr/share/alsa/alsa.conf"
+
+	LOG_INFO "$0" 0 "PIPEWIRE" "Restoring Audio State"
+	alsactl -U -f "$DEVICE_CONTROL_DIR/asound.state" restore >/dev/null 2>&1
+	RECOVER_AUDIO_HARDWARE
+
+	if ! START_PIPEWIRE; then
+		LOG_ERROR "$0" 0 "PIPEWIRE" "Failed to start"
+		SET_VAR "device" "audio/ready" "1"
+		exit 1
+	fi
+
+	WAIT_UNTIL DBUS_READY || LOG_WARN "$0" 0 "PIPEWIRE" "D-Bus not ready after timeout; proceeding"
+
+	if ! WAIT_UNTIL SOCKET_READY; then
+		LOG_WARN "$0" 0 "PIPEWIRE" "$(printf "PipeWire socket '%s' not ready after timeout" "$PW_SOCKET")"
+		SET_VAR "device" "audio/ready" "1"
+		exit 1
+	fi
+
+	LOG_SUCCESS "$0" 0 "PIPEWIRE" "$(printf "PipeWire socket is available (%s)" "$PW_SOCKET")"
+	wpctl set-mute @DEFAULT_AUDIO_SINK@ 1 >/dev/null 2>&1
+
+	ENSURE_AUDIO_OUTPUT 0
+
+	wpctl set-volume @DEFAULT_AUDIO_SINK@ "$(GET_SAVED_AUDIO_VOLUME)%" >/dev/null 2>&1
+	RESET_MIXER
+
+	if [ "${ADV_AR:-0}" -eq 1 ]; then
+		FINALISE_AUDIO || exit 1
+	else
+		FINALISE_AUDIO >/dev/null 2>&1 &
+	fi
+
+	exit 0
+}
+
+DO_PRIME() {
+	case "$(GET_VAR "device" "board/name")" in
+		tui*) ;;
+		*) exit 0 ;;
+	esac
+
+	if ! SOCKET_READY; then
+		LOG_WARN "$0" 0 "PIPEWIRE" "Audio output priming skipped because PipeWire is unavailable"
+		exit 1
+	fi
+
+	if ! DEFAULT_SINK_IS_INTERNAL; then
+		SET_SPEAKER_AMP 0 || LOG_WARN "$0" 0 "PIPEWIRE" "Unable to disable the speaker amplifier"
+		exit 0
+	fi
+
+	wpctl set-mute @DEFAULT_AUDIO_SINK@ 1 >/dev/null 2>&1
+	wpctl set-volume @DEFAULT_AUDIO_SINK@ 0 >/dev/null 2>&1
+	RESET_MIXER
+
+	if ! PRIME_AUDIO_OUTPUT; then
+		LOG_WARN "$0" 0 "PIPEWIRE" "Audio output priming did not complete"
+		FINALISE_AUDIO 1 >/dev/null 2>&1
+		exit 1
+	fi
+
+	SET_SPEAKER_AMP 1 || LOG_WARN "$0" 0 "PIPEWIRE" "Unable to enable the speaker amplifier"
+
+	FINALISE_AUDIO 1 || exit 1
+}
+
+DO_SPEAKER_OFF() {
+	SETUP_SPEAKER_AMP || exit 1
+	SET_SPEAKER_AMP 0
+}
+
+RECOVER_AUDIO_HARDWARE() {
+	case "$BOARD_NAME" in
+		rg-vita-pro)
+			amixer -q -c rockchipes8388 cset name='Speaker Switch' on >/dev/null 2>&1
+			amixer -q -c rockchipes8388 cset name='spk switch' on >/dev/null 2>&1
+			case "$(amixer -c rockchipes8388 cget name='PCM Volume' 2>/dev/null)" in
+				*": values=0,0"*)
+					LOG_WARN "$0" 0 "PIPEWIRE" "Saved audio state was silent, restoring the speaker level"
+					amixer -q -c rockchipes8388 cset name='PCM Volume' 100% >/dev/null 2>&1
+					;;
+			esac
+			;;
+	esac
+}
+
+STORE_AUDIO_STATE() {
+	SOCKET_READY || return 0
+
+	# A muted sink means the shutdown ramp already ran, so the hardware no longer holds the user's levels
+	case "$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null)" in
+		*MUTED*) return 0 ;;
+	esac
+
+	alsactl -U -f "$DEVICE_CONTROL_DIR/asound.state" store >/dev/null 2>&1
+}
+
+QUIESCE_AUDIO_HARDWARE() {
+	case "$BOARD_NAME" in
+		rg-vita-pro)
+			amixer -q -c rockchipes8388 cset name='Speaker Switch' off >/dev/null 2>&1
+			amixer -q -c rockchipes8388 cset name='spk switch' off >/dev/null 2>&1
+			;;
+	esac
+}
+
+DO_STOP() {
+	LOG_INFO "$0" 0 "PIPEWIRE" "Audio shutdown sequence..."
+
+	STORE_AUDIO_STATE
+	SOCKET_READY && wpctl set-mute @DEFAULT_AUDIO_SINK@ 1 >/dev/null 2>&1
+
+	QUIESCE_AUDIO_HARDWARE
+	SET_SPEAKER_AMP 0 || LOG_WARN "$0" 0 "PIPEWIRE" "Unable to disable the speaker amplifier"
+	sleep 0.1
+
+	STOP_PROC wireplumber
+	STOP_PROC pipewire
+
+	SET_VAR "device" "audio/ready" "0"
+	LOG_SUCCESS "$0" 0 "PIPEWIRE" "Audio shutdown complete"
+}
+
+DO_RELOAD() {
+	LOG_INFO "$0" 0 "PIPEWIRE" "Reloading audio routing/volume"
+
+	if ! SOCKET_READY; then
+		LOG_WARN "$0" 0 "PIPEWIRE" "Reload incomplete (daemon/socket not ready)"
+		exit 1
+	fi
+
+	if FINALISE_AUDIO 1; then
+		LOG_SUCCESS "$0" 0 "PIPEWIRE" "Reload complete"
+		exit 0
+	fi
+
+	LOG_WARN "$0" 0 "PIPEWIRE" "Reload incomplete"
+	exit 1
+}
+
+PRINT_STATUS() {
+	READY=$(GET_VAR "device" "audio/ready")
+	SOCK=0
+	SINK=0
+	PW_RUNNING=0
+	WP_RUNNING=0
+	DEF_SINK=
+	PW_PID=
+	WP_PID=
+
+	PROC_RUNNING pipewire && PW_RUNNING=1
+	PROC_RUNNING wireplumber && WP_RUNNING=1
+	SOCKET_READY && SOCK=1
+
+	if [ "$SOCK" -eq 1 ]; then
+		pw-cli ls Node 2>/dev/null | grep -q "Audio/Sink" && SINK=1
+		DEF_SINK=$(wpctl status 2>/dev/null | awk -F': ' '/Default Sink:/ { print $2; exit }')
+	fi
+
+	PW_PID=$(pidof -s pipewire 2>/dev/null)
+	WP_PID=$(pidof -s wireplumber 2>/dev/null)
+
+	printf "PipeWire:\t\t%s\n" "$([ "$PW_RUNNING" -eq 1 ] && printf "running\t\t%s" "${PW_PID:-unknown}" || printf "stopped")"
+	printf "WirePlumber:\t\t%s\n" "$([ "$WP_RUNNING" -eq 1 ] && printf "running\t\t%s" "${WP_PID:-unknown}" || printf "stopped")"
+	printf "Socket:\t\t\t%s\n" "$([ "$SOCK" -eq 1 ] && printf "ready\t\t%s" "$PW_SOCKET" || printf "not ready")"
+	printf "Audio Sink:\t\t%s%s\n" "$([ "$SINK" -eq 1 ] && printf "available" || printf "missing")" "$([ -n "$DEF_SINK" ] && printf " (default: %s)" "$DEF_SINK" || printf "")"
+	printf "MustardOS Ready:\t%s\n" "$([ "$READY" = "1" ] && printf "yes" || printf "no")"
+
+	[ "$PW_RUNNING" -eq 1 ] && [ "$SOCK" -eq 1 ] && [ "$SINK" -eq 1 ] && return 0
+	[ "$PW_RUNNING" -eq 0 ] && [ "$WP_RUNNING" -eq 0 ] && return 3
+
+	return 1
+}
+
+case "${1:-}" in
+	start) DO_START ;;
+	stop) DO_STOP ;;
+	restart)
+		DO_STOP
+		DO_START
+		;;
+	reload) DO_RELOAD ;;
+	prime) DO_PRIME ;;
+	speaker-off) DO_SPEAKER_OFF ;;
+	store) STORE_AUDIO_STATE ;;
+	status)
+		PRINT_STATUS
+		exit "$?"
+		;;
+	*)
+		printf "Usage: %s {start|stop|restart|reload|prime|speaker-off|store|status}\n" "$0"
+		exit 1
+		;;
+esac

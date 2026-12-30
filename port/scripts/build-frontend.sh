@@ -18,7 +18,7 @@
 set -euo pipefail
 shopt -s nullglob
 repo=$(cd "$(dirname "$0")/../.." && pwd)
-pin=95a02505226fe293ca4f296c3c052d0645a269ee
+pin=$(awk '$1 == "muos-2612/frontend" {print $2}' "$repo/docs/upstream-revisions.txt")
 up=$repo/build/m25/upstream/frontend area=$repo/build/m25
 patches=$repo/port/patches/supernova
 iid=$(cat "$repo/build/phase4/rootfs-container.iid")

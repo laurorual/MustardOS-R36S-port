@@ -22,5 +22,6 @@ for k in "$@"; do case $k in
     gba) ab "start s2 a s2 a s2 a s2 a s3 a s2 a s2 up s6 hold:right" GBA "Nintendo Game Boy Advance" 12 3 "Kirby - Nightmare in Dream Land (USA).gba" mgba ;;
     ps1) ab "start s4 start s4 start s50" PSX "Sony PlayStation" 22 6 "CTR - Crash Team Racing (USA).cue" pcsx_rearmed ;;
     n64) ab "start s3 start s3 a s2 a s2 a s2 a s2 a s2 a s2 a s2 a s8 hold:a" N64 "Nintendo N64" 24 4 "Mario Kart 64 (USA).z64" mupen64plus_pirry ;;
+    n64demo) ab "" N64 "Nintendo N64" 42 4 "Mario Kart 64 (USA).z64" mupen64plus_pirry ;; # no keys: the same demo race every time
     menu) menu ;;
 esac; done | tee -a "$f"

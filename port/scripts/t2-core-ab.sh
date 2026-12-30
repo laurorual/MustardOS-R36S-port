@@ -32,6 +32,7 @@ set --$vars"'
 taskset -p f $$ > /dev/null; chmod 755 /run/t2-fbgrab /run/t2-flipcount; export PIPEWIRE_RUNTIME_DIR=/run XDG_RUNTIME_DIR=/run
 pk=/userdata/MUOS/pickles s=/run/core-ab n=${game%.*} P=/usr/libexec/muos-press; rm -rf $s; mkdir -p $s
 vol=$(cat /opt/muos/config/settings/general/volume); find $pk -type f | sort > $s/before; cp -a $pk/resume.ini $s/ 2>/dev/null
+F=/opt/muos/frontend/module; [ -d $F ] || F=/opt/muos/frontend
 exe() { for x in /proc/[0-9]*; do case "$(readlink $x/exe)" in $1) echo ${x#/proc/} ;; esac; done; }
 opt= p= sa=$pk/state/mupen64plus_sa/$dir/$n/autosave.st
 [ ! -e "$sa" ] || mv "$sa" "$sa.t2" # it has no fresh start of its own
@@ -44,11 +45,11 @@ fin() {
 }
 trap fin EXIT
 menu() { i=0 up=0; while [ $up -lt 5 ]; do [ $i -lt 90 ] || { echo "FAIL menu not up"; exit 1; }
-    if [ -n "$(exe /opt/muos/frontend/module/muxfrontend)" ] && [ ! -e /run/muos/content ]; then up=$((up + 1)); else up=0; fi; sleep 0.3; i=$((i + 1)); done; }
+    if [ -n "$(exe $F/muxfrontend)" ] && [ ! -e /run/muos/content ]; then up=$((up + 1)); else up=0; fi; sleep 0.3; i=$((i + 1)); done; }
 cpu() { awk "{print \$14 + \$15}" /proc/$p/stat; }
 k=1; for v in "$@"; do
     l=mu-x c=${v%%:*} o=; [ "$v" = "$c" ] || o=${v#*:}; opt=
-    case $c in ext-*) a=$c l=$c m=${c#ext-} m="*/${m%%-*}/*" ;; *) a=${c}_libretro.so m=/opt/muos/frontend/module/muxretro ;; esac
+    case $c in ext-*) a=$c l=$c m=${c#ext-} m="*/${m%%-*}/*" ;; *) a=${c}_libretro.so m=$F/muxretro ;; esac
     menu; /opt/muos/script/device/audio.sh 10 >/dev/null 2>&1
     if [ -n "$o" ]; then
         opt=$pk/coreopt/core/$c.ini; [ ! -e "$opt" ] || { echo "$opt exists: the variant options are not used"; opt=; }
@@ -56,7 +57,7 @@ k=1; for v in "$@"; do
     fi
     cp /run/coremeter.so /run/muos/; touch /run/muos/perf-capture /tmp/ra_no_load; rm -f /run/coremeter.log
     printf "%s\n" "$n" "$a" "$system" 0 0 "$l" /mnt/mmc/ROMS "/$dir" "$game" > /run/muos/content
-    echo "$gov" > /run/muos/governor; echo explore > /run/muos/action; kill -TERM $(exe /opt/muos/frontend/module/muxfrontend)
+    echo "$gov" > /run/muos/governor; echo explore > /run/muos/action; kill -TERM $(exe $F/muxfrontend)
     i=0; until p=$(exe "$m"); [ -n "$p" ]; do sleep 0.3; i=$((i + 1)); [ $i -lt 50 ] || { echo "$v did not start (or was not recognised)"; /usr/libexec/muos-press fn+start; break; }; done
     [ -n "$p" ] || continue
     p=${p%%[!0-9]*}; sleep "$start"

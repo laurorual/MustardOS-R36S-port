@@ -36,7 +36,7 @@ case "${1:-}" in
 stage-adv)
     adv=$repo/build/advdrastic-src adv_commit=d445a56349cce68f5337d02c9fe890de9d390f3f
     lay=$repo/build/drastic-layout-src lay_commit=e8dc3eb5bb51351bf3e93229e388ae9e5fea9adc
-    up=$repo/build/upstream/internal up_commit=550cc58f9cd3449a17f53ca55efcdc6c473b5a89
+    up=$repo/build/upstream/internal up_commit=550cc58f9cd3449a17f53ca55efcdc6c473b5a89 # MustardOS/internal, share/ checked out
     [ "$(git -C "$adv" rev-parse HEAD)" = "$adv_commit" ] || { echo "advdrastic-src is not at $adv_commit" >&2; exit 1; }
     [ "$(git -C "$lay" rev-parse HEAD)" = "$lay_commit" ] || { echo "drastic-layout-src is not at $lay_commit" >&2; exit 1; }
     git -C "$adv" diff --quiet && git -C "$lay" diff --quiet || { echo "dirty clone" >&2; exit 1; }

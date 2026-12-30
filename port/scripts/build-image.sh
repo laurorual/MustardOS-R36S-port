@@ -48,29 +48,11 @@ make_args='O=/m3a/output BR2_EXTERNAL=/port/buildroot BR2_DL_DIR=/work/rootfs-do
 # checked by running the target's own probe under qemu-user.
 sdl_check='qemu-aarch64 -L /m3a/output/target /m3a/output/target/usr/libexec/muos-sdl-audio-probe --require pipewire'
 
-stage_overlay() { # the port rootfs with its init-script symlinks resolved
+stage_overlay() { # /opt/muos of 2612 and the port's rootfs (init-script links resolved)
     rm -rf "$m3a/overlay.tmp"
-    cp -a -L --reflink=auto "$repo/port/device/rk-r35s-p0/rootfs" "$m3a/overlay.tmp"
-    # M4f: upstream muOS scripts the pinned set lacked (hash-checked list).
-    local want path src
-    local dest
-    while read -r want path; do
-        case "$want" in ''|'#'*) continue ;; esac
-        # M15: "PATH -> DEST" installs PATH under another name
-        dest=${path#* -> }; path=${path%% -> *}
-        src=$repo/refs/muos/internal/$path
-        [ "$(sha256sum < "$src" | cut -d' ' -f1)" = "$want" ] ||
-            { echo "stage_overlay: $src does not match $want" >&2; return 1; }
-        install -D -m 0755 "$src" "$m3a/overlay.tmp/opt/muos/$dest"
-    done < "$repo/port/packaging/muos-internal-extra.txt"
-    # M5: upstream share/ trees (themes, profiles, lookup/name tables,
-    # media, tasks, languages), tree-id checked; the pinned inputs that
-    # firmware-post-build installs afterwards win where paths coincide.
-    "$repo/port/scripts/fetch-upstream-share.sh" stage "$m3a/overlay.tmp"
-    # M14: upstream's font links for mucredits and muxterm (muterm.ttf to the
-    # Latin JetBrains Mono: the CJK one is 21 MB, not fetched)
-    ln -sfn NotoSans/NotoSans-SemiBold.ttf "$m3a/overlay.tmp/opt/muos/share/font/mucredits.ttf"
-    ln -sfn JetBrainsMono/JetBrainsMono-Medium.ttf "$m3a/overlay.tmp/opt/muos/share/font/muterm.ttf"
+    "$repo/port/scripts/stage-supernova.sh" 2 notar > "$m3a/logs/stage.log"
+    cp -a --reflink=auto "$repo/build/m25/stage-sdl2" "$m3a/overlay.tmp"
+    rm -f "$m3a/overlay.tmp/opt/muos/supernova" # the trial roots' own mark
     # M15: Syncthing lives on p3 (muos-syncthing downloads its release)
     ln -sfn /userdata/MUOS/port/syncthing/bin/syncthing "$m3a/overlay.tmp/opt/muos/bin/syncthing"
     # M14: blueMSX system data from upstream's init/MUOS/bios (S91 seeds it
@@ -94,13 +76,6 @@ stage_overlay() { # the port rootfs with its init-script symlinks resolved
     printf '%s\n' "$bl" | while read -r _ f; do
         install -D -m 0644 "$bm/$f" "$m3a/overlay.tmp/usr/share/muos-r35s/bios-data/$f"
     done
-    # M14: the port's own tasks win over upstream's (its Restore Tasks
-    # replace upstream ones of the same name, which the exclude list drops)
-    cp -a -L --reflink=auto "$repo/port/device/rk-r35s-p0/rootfs/opt/muos/share/task/." "$m3a/overlay.tmp/opt/muos/share/task/"
-    # M18: upstream's RetroArch launcher runs from the port's (data first)
-    local ra=$m3a/overlay.tmp/opt/muos/share/application/RetroArch
-    mv "$ra/mux_launch.sh" "$ra/mux_launch.upstream.sh"
-    cp -a -L "$repo/port/device/rk-r35s-p0/rootfs/opt/muos/share/application/RetroArch/mux_launch.sh" "$ra/mux_launch.sh"
     # M10: firmware for the mainline USB Wi-Fi drivers (pinned linux-firmware).
     "$repo/port/scripts/fetch-wifi-firmware.sh" stage "$m3a/overlay.tmp"
     # M7: System details -> Build (config system/build, at most 15 chars):

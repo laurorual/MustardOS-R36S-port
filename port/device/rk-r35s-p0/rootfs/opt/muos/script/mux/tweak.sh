@@ -39,7 +39,7 @@ fi
 role() { /usr/libexec/muos-usb-role "$@" >> /opt/muos/log/usb-role.log 2>&1; }
 case "$(get $cfg/settings/advanced/usb_function 0)" in
     1) role watch & pidof adbd > /dev/null 2>&1 || /opt/muos/script/system/usb_gadget.sh start > /dev/null 2>&1 & ;;
-    2) role watch & pidof umtprd > /dev/null 2>&1 || /opt/muos/script/system/usb_gadget.sh start > /dev/null 2>&1 & ;;
+    2) role watch & pidof mumtp > /dev/null 2>&1 || /opt/muos/script/system/usb_gadget.sh start > /dev/null 2>&1 & ;;
     *) { /opt/muos/script/system/usb_gadget.sh disable; /opt/muos/script/system/usb_gadget.sh stop; role host; } > /dev/null 2>&1 & ;;
 esac
 # M20: Advanced -> Thermal Zones (upstream S05device.sh): 0 = the kernel's

@@ -1,0 +1,45 @@
+{
+  "devices": [
+    "rk-r35s-p0"
+  ],
+  "VOL_DOWN": {
+    "inputs": [
+      "VOL_DOWN"
+    ],
+    "negate": [
+      "MENU"
+    ],
+    "run_command": "/opt/muos/script/device/audio.sh D",
+    "handle_hold": true
+  },
+  "VOL_UP": {
+    "inputs": [
+      "VOL_UP"
+    ],
+    "negate": [
+      "MENU"
+    ],
+    "run_command": "/opt/muos/script/device/audio.sh U",
+    "handle_hold": true
+  },
+  "BRIGHT_DOWN": {
+    "inputs": [
+      "MENU",
+      "VOL_DOWN"
+    ],
+    "is_handheld_mode": true,
+    "is_normal_mode": true,
+    "run_command": "/opt/muos/script/device/bright.sh D",
+    "handle_hold": true
+  },
+  "BRIGHT_UP": {
+    "inputs": [
+      "MENU",
+      "VOL_UP"
+    ],
+    "is_handheld_mode": true,
+    "is_normal_mode": true,
+    "run_command": "/opt/muos/script/device/bright.sh U",
+    "handle_hold": true
+  }
+}

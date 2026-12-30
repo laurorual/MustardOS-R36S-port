@@ -45,9 +45,9 @@ component removed: open an issue on the project page and it is removed
 in the next release.
 
 System
-- MustardOS frontend, GPL-3.0: https://github.com/MustardOS/frontend $(rev refs/muos/frontend)
-- MustardOS internal scripts and share data, GPL-3.0: https://github.com/MustardOS/internal $(rev refs/muos/internal)
-- MustardOS language pack, GPL-3.0: https://github.com/MustardOS/language ($(sed -n 's/^release //p' "$repo/port/packaging/muos-language.txt"))
+- MustardOS frontend, GPL-3.0: https://github.com/MustardOS/frontend $(rev muos-2612/frontend) + the port's patches
+- MustardOS internal scripts and share data, GPL-3.0: https://github.com/MustardOS/internal $(rev muos-2612/internal)
+- MustardOS language pack, GPL-3.0: https://github.com/MustardOS/language ($(awk '$1 ~ /^26/ {printf "%s%s", s, $2; s = ", "}' "$repo/port/packaging/muos-language.txt"))
 - MustardOS themes (MustardOS, C64, Dracula, GB Dark, Orange, mubiOS), sounds, glyphs and the press-kit boot screen
   (the boot logo, with the port's text added below the badge), CC BY-NC 4.0
   (https://muos.dev/press), included with the MustardOS team's permission. Credits: MustardOS theme by
@@ -70,17 +70,18 @@ System
 - Khronos Vulkan loader 1.3.262, Apache-2.0: Buildroot package, source in the bundle
 - armhf (32-bit) libraries in /usr/lib32 for PortMaster ports: a second Buildroot 2025.02 build (glibc, SDL2, PipeWire
   client, codecs...); licences and sources per package in the source bundle (legal-info)
-- Bluetooth: BlueZ 5.79 (GPL-2.0+, LGPL-2.1+), SBC (LGPL-2.1+); USB function: android-tools adbd (Apache-2.0, BSD),
-  umtprd (GPL-3.0): Buildroot packages, sources in the bundle
+- Bluetooth: BlueZ 5.79 (GPL-2.0+, LGPL-2.1+), SBC (LGPL-2.1+); USB function: android-tools adbd (Apache-2.0, BSD): Buildroot packages, sources in the bundle
 - Bluetooth firmware rtl_bt/rtl8821c_fw.bin (linux-firmware 20200122) and rtl8821c_config.bin (20261019); rtl8723b,
   rtl8723d, rtl8821a, rtl8822b and rtl8761a (20200122), unmodified, (c) Realtek, redistributable
   (LICENCE.rtlwifi_firmware.txt)
 - Fonts: Noto Sans SC/TC/JP/KR and Noto Sans, JetBrains Mono (SIL OFL-1.1), M+ (M+ FONT LICENSE), shipped by MustardOS
 - MustardOS background music and credits media (share/media/music, share/media/credits), Pickles shaders,
   colour filters and overlay images: from MustardOS internal, CC BY-NC 4.0 like the themes
-- Wasabi media player (muxmedia, GPL-3.0) with static FFmpeg 9.0.1 (GPLv3 build), libopenmpt 0.8.9 (BSD-3-Clause),
-  libgme 0.6.5 (LGPL-2.1), libsidplayfp 3.1.1 (GPL-2.0+), vgmstream r2117 (ISC), OpenSSL 3.5.7 (Apache-2.0);
-  sources in the bundle
+- In the MustardOS frontend, statically linked (texts in /usr/share/licenses/muos-frontend, sources in the bundle):
+  FFmpeg 9.1 (GPLv3 build), libarchive 3.8.11 (BSD-2-Clause), OpenSSL 4.1.0 (Apache-2.0), rcheevos (MIT), libchdr 0.3.0
+  (BSD-3-Clause), Mojibake 0.8.0 (MIT); Wasabi: libopenmpt 0.8.10 (BSD-3-Clause), libgme 0.6.5 (LGPL-2.1), libsidplayfp
+  3.1.2 (GPL-2.0+), vgmstream r2168 (ISC); Chutney (muxreader): MuPDF 1.28.6 (c) Artifex Software (AGPL-3.0); USB file
+  transfer (mumtp): uMTP-Responder b174b03a (GPL-3.0)
 - RetroArch v1.22.2, GPL-3.0: https://github.com/libretro/RetroArch 69a4f0ea1e8aaf442ae4858f2e7f2b31a1776576 + the port's
   patches (MustardOS's Ozone scale and menu overlay flag); its data folder is downloaded from MustardOS
 - dfrotz 2.55 (Frotz), GPL-2.0-or-later: https://gitlab.com/DavidGriffith/frotz acf205585a9472d27c07c0fe62da4b8bc89d1ec7

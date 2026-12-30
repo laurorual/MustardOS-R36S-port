@@ -1,20 +1,8 @@
-# M7: the upstream language pack (MustardOS/language, GPL-3.0), the same
-# lang.muxzip upstream's menu downloads, pinned by release and sha256.
-# fetch-upstream-share.sh fetches it into build/upstream/language and
-# stage replaces share/language with it, merged with the port's
-# additions in port/packaging/language/<Language>.json (same layout:
-# section -> English text -> translation; the port's entries win).
-release release-main-21aa844-20261127-111120
-url https://github.com/MustardOS/language/releases/download/release-main-21aa844-20261127-111120/lang.muxzip
-sha256 8dc61c36b0e2cc9fe038b6dbc77cdc14b410b39947d1e31671334f0991609777
-# M8 (decision 17): every language ships, the CJK ones with their fonts
-# (share/font/internal/<Language>/, Noto Sans SC/TC/JP/KR + M+ for
-# Japanese, ~33 MB on the 1 GiB p2). An "exclude NAME" line here would
-# leave a language out.
-# M20 (decision 62): languages internal's share/language has at the pin and
-# the pack lacks, copied from the sparse internal checkout: an
-# "internal NAME" line. v1.1.3 (T3 round 5 item 11): none. Hebrew and
-# Maltese were there, but upstream has no translation for them (internal's
-# files are English skeletons: 1 of 1161 strings differs; the language
-# repository has no he/mt file): chosen, the menu stayed in English. They
-# come back with the pack once MustardOS translates them.
+# The language packs of MustardOS (MustardOS/language, GPL-3.0), the same
+# lang.muxzip its menu downloads: VERSION RELEASE URL SHA256.
+# fetch-supernova.sh fetches them; language-pack.py merges the port's texts
+# (port/packaging/language/<Language>.json, they win), the 2612 pack and, for
+# texts 2612 still has in English, the 2606 one. Every language ships
+# (decision 17), the CJK ones with their fonts (share/font/internal).
+2612 release-main-8fd2f14-20261228-212929 https://github.com/MustardOS/language/releases/download/release-main-8fd2f14-20261228-212929/lang.muxzip 9b54cfab4518a4bd9942df84c05b6e7032935158926998540f54e874c262ada1
+2606 release-main-21aa844-20261127-111120 https://github.com/MustardOS/language/releases/download/release-main-21aa844-20261127-111120/lang.muxzip 8dc61c36b0e2cc9fe038b6dbc77cdc14b410b39947d1e31671334f0991609777

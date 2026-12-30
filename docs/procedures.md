@@ -187,9 +187,20 @@ trngaje/advanced_drastic and trngaje/drastic_layout at the pinned commits
 components (tests, or to build such a release). T1 2026-11-25: m9c image,
 strip → inject → all present, e2fsck clean.
 
-Languages (M7): `fetch-upstream-share.sh fetch` also fetches the pinned
-upstream language pack (`port/packaging/muos-language.txt`); `stage`
-writes it merged with `port/packaging/language/<Language>.json` (the
+**`/opt/muos` (M25):** `port/scripts/fetch-supernova.sh fetch` puts the MustardOS
+2612 sources in `build/m25/upstream` at the `muos-2612/*` pins of
+`upstream-revisions.txt` (partial, sparse clones; refs/ stays at 2606), with the
+language packs of `port/packaging/muos-language.txt` and the systems' definitions
+(`core-manifests.py`). `build-frontend.sh build` builds the frontend with
+`port/patches/supernova`; edit in `build/m25/src-sdl2`, then
+`build-frontend.sh mkpatch NAME FILE...`. `stage-supernova.sh` puts the tree
+together (upstream's scripts, share data and defaults, then the port's `rootfs/`,
+which wins); `build-image.sh` and the trial roots take it from there. Paths to
+leave out: `muos-internal-share-exclude.txt`. A setting whose default differs from
+upstream's is a file under `rootfs/opt/muos/config`; the device's values are all
+under `rootfs/opt/muos/device/config`. To move to a newer upstream: new pins,
+`fetch`, then the patches that no longer apply. Languages: `language-pack.py`
+merges the packs with `port/packaging/language/<Language>.json` (the
 port's translations: section → English text → translation). New
 language files that a Buildroot package leaves behind go into
 `firmware-inputs.json` "remove".
@@ -205,7 +216,9 @@ snapshots.
 ## Update p2 in place via the trial root
 
 (no reflash):
-1. Copy the raw p2 to p3 `MUOS/trial/rootfs.img` (`device.sh push` a
+1. `port/scripts/t2-supernova-root.sh image NAME` copies
+   `build/m3a/NAME.p2.img` to the card, checks it, and `… boot` starts it
+   (about 3 min). By hand: copy the raw p2 to p3 `MUOS/trial/rootfs.img` (`device.sh push` a
    gzip, `gunzip` on the device) and check its sha256. Never while the
    device runs the trial root: that file is the mounted `/` (2026-11-30:
    overwritten in place, the running root failed; a reboot went back to
@@ -258,17 +271,6 @@ snapshots.
   watchdog mid-rebind from a test).
 - Activity tests: mount a tmpfs over `/run/muos/storage/info/track` so
   test sessions stay out of the user's history.
-- Upstream muOS scripts: add `sha256  path` to
-  `port/packaging/muos-internal-extra.txt` (from refs/muos/internal).
-- Upstream `share/` data (M5): refs/muos/internal is a `blob:none` sparse
-  clone without `share/` (reading its blobs fetches them into refs), so
-  `port/scripts/fetch-upstream-share.sh` keeps a sparse clone in
-  `build/upstream/internal` (640x480 only, no music/videos; CJK fonts since M8);
-  trees by git tree id in `port/packaging/muos-internal-share.txt`,
-  removals in `muos-internal-share-exclude.txt`; `stage DIR` builds an
-  install tree (`stage_overlay` uses it). The pinned inputs win where
-  paths coincide; on the live root install only new paths (an
-  `install-rootfs.sh --tree` of the whole tree overwrites pinned files).
 - Screens (M5): `t2-ui.sh open MODULE` restarts muxfrontend straight
   into a module (`/run/muos/action`), `go NAME KEYS…` presses and takes a
   screenshot (`script/mux/screenshot.sh FILE`, frontend patch 0007:

@@ -11,7 +11,7 @@
 #   port's own (ADD) and the keys saved assignments use;
 # - defaults and performance level from core-assign.txt.
 #   core-manifests.py ROUX INTERNAL CORE_ASSIGN_TXT CORE_DIR OUT_DIR
-# INTERNAL needs share/emulator/*/manifest.json (fetch-upstream-share.sh).
+# INTERNAL needs share/emulator/*/manifest.json (fetch-supernova.sh).
 import glob
 import json
 import os
