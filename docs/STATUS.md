@@ -67,7 +67,8 @@ phone leaves empty `Android/` and `LOST.DIR/` folders on p1 (harmless).
   gone: clone models get DTB-level checks only). Panel 0, DT model
   "R36S-V12 2023-08-18 Panel 0"; test128 is in the console and runs **m25e**
   since 2026-12-30 (installed with `muos-update` from v1.3.4.3; p3 was then
-  formatted by the installer, twice, and put back from a backup): main = 5.10
+  formatted by the installer, twice, and put back from a
+  backup, the games from the host and the PortMaster ports by harbourmaster): main = 5.10
   `Image-8447404329a2`, DTB `panel0-5346aacd6365`; previous = 4.4
   `Image-3ec6a3fe9b72`. `MUOS/trial/p2-previous.img` is m21zd: `muos-root-trial`
   puts it back without a reflash.
@@ -185,7 +186,7 @@ as an update from v1.3.4.3 left it; volume 25. Menu in Portuguese.
 7. A second card in slot 2: its games appear in Explorar and open.
 8. Configuração → Conectividade → Serviços web → Painel Web: open the address on a
    phone, type the code shown, upload and delete a small file.
-9. Chutney: open a PDF, EPUB or CBZ.
+9. Chutney: copy a PDF, EPUB or CBZ to `ROMS/BOOKS` and open it from Explorar.
 10. Aplicativos: PortMaster (a port), Scrappy, one of the Extras.
 11. USB Function with a PC (charger unplugged): MTP shows the card. Then Disabled.
 12. **original32**: update it from v1.3.4.3 with the installer app and the public
