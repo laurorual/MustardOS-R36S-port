@@ -8,8 +8,7 @@ decisions in [decisions.md](decisions.md), the plan up to v1.1.2 in
 
 ## Where we are
 
-**v2.0.0 is ready to publish** (built 2026-12-30, waits for the T3); GitHub's
-latest is v1.3.4.3 (2026-12-29). v2.0.0 matches **MustardOS 2612 Supernova**,
+**v2.0.0 is GitHub's latest release** (2026-12-30). It matches **MustardOS 2612 Supernova**,
 the current stable release (what remains:
 [upstream-gap.md](upstream-gap.md)), on the 5.10 kernel with Vulkan (4.4
 one menu option away), with jokubasver's Flycast and PPSSPP, DavStation and
@@ -220,4 +219,4 @@ it doesn't reopen the GPU driver question by itself.
 | P3 | v1.3.4.1 | Mupen64Plus-pirry as the N64 default, the left stick as the D-pad |
 | – | v1.3.4.2 | hotfix: clone volume keys and sticks on 5.10, memory compaction, Wi-Fi signal, card folders |
 | – | v1.3.4.3 | hotfix: battery screen when the charger starts the console, SDL3 ports, save files hidden, battery capacity, ports' clean end, Scrappy over USB tethering |
-| M25 | v2.0.0 (waits for T3) | MustardOS 2612 Supernova: menu styles, Chutney, performance levels, the dashboard's file manager |
+| M25 | v2.0.0 | MustardOS 2612 Supernova: menu styles, Chutney, performance levels, the dashboard's file manager |

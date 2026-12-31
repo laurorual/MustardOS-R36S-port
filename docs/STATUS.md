@@ -11,24 +11,17 @@ in `archive/`); hardware facts:
 ## Current phase
 
 Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
-**v1.3.4.3 is GitHub's latest release** (2026-12-29); **m25k is the recovery
+**v2.0.0 is GitHub's latest release** (2026-12-30); **m25k is the recovery
 image** (round 45 passed).
 
-**Now: M25, 2612 Supernova -> v2.0.0.** Rounds 42 to 45 passed but for the second card
-(the user has none yet). On MustardOS **2612 Release 2** (decision 122).
-**m25k** = m25j (Doom, EasyRPG save states, one Flycast: decision 123, the battery fix for
-#19) + RetroArch with Pickles' shortcuts and the bars over its menu; ready, the user publishes
-it (results in milestones "M25"). Committed on `main`,
-nothing pushed.
-- Test images: `test128-m25k` (developer) and `MustardOS-R36S-port-v2.0.0`
-  (public), both in "Images". Publishing: `build/release/publish-v2.0.0.sh`, run
-  by the user after the T3 (it pushes `main`, tags and uploads). Look for a newer
-  official release first.
-- Issues reviewed 2026-12-30: nothing open that v2.0.0 leaves unsolved (#10 waits for its
-  reporter). After publishing (the user's OK is given for these): answer #15, #16 and #19
-  (drafts in `docs/issues.md`), check the assets, delete the local public files.
+**M25, 2612 Supernova -> v2.0.0: published 2026-12-30** (tag on `f97f040`, the 8 assets
+checked against the local files), on MustardOS **2612 Release 2** (decision 122), results in
+milestones "M25". Left: the second card (the user has none yet).
+- Answered with v2.0.0: #15 (closed), #16 and #19 (their tests are awaited); #10 waits for
+  its reporter.
 - original32 (v2.0.0 of round 42, made before the last fixes): the user updates it with the
-  installer app on this PC, from the final `.img.xz` ("Usar um arquivo que já baixei"). On Linux the app
+  installer app on this PC, from the release or `dist/firmware/MustardOS-R36S-port-v2.0.0.img.xz`,
+  the only public file kept here; delete it afterwards. On Linux the app
   offers the same version again; the console's own online update would say up to date.
 - How trials work: `build-frontend.sh build 2` -> `stage-supernova.sh 2` ->
   `build-image.sh prepare; build; image NAME` -> `t2-supernova-root.sh image
@@ -110,13 +103,12 @@ card, bootloader included (procedures.md).
 | `dist/firmware/test128-m25k.img.zst` (raw `35b52828…`, p2 `01221a08…`; `build/m3a/test128-m25k.p2.img`) | m25j + RetroArch's shortcuts and bars, the rootfs of v2.0.0 | on test128 since 2026-12-30; round 45 passed: **recovery since 2026-12-30** |
 | `dist/firmware/test128-m25j.img.zst` (raw `04d3e7a7…`, p2 `6fa87faa…`) | m25i + the answers to round 43 | round 44 passed but for RetroArch's menu; replaced by m25k |
 | `dist/firmware/test128-m25f.img.zst` (raw `a58403b3…`, p2 `c4abeae6…`; `build/m3a/test128-m25f.p2.img`) | m25e + the fixes of round 41 | round 42 passed; the recovery image before m25k |
-| `MustardOS-R36S-port-v2.0.0` public, `dist/firmware` and `build/release` (source zips) | the same tree as m25k | ready to publish, not published |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
-| v1.0.0-rc2 … v1.3.4.3 public | on GitHub (v1.3.4.3 = latest, 2026-12-29); local files and source zips deleted | T3 ok |
+| v1.0.0-rc2 … v2.0.0 public | on GitHub (v2.0.0 = latest, 2026-12-30, the tree of m25k); local files deleted, but v2.0.0's `.img.xz` until original32 is updated | T3 ok |
 
 `port/packaging/storage-retention.json`: 4 of 5 versions (M2,
 m25f, m25j, m25k; m25f goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
-v1.3.4.3 as templates; Portuguese notes in `docs/releases/`.
+v2.0.0 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
 
