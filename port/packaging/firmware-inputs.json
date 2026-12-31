@@ -7806,7 +7806,7 @@
    "path": "/usr/bin/retroarch",
    "type": "file",
    "mode": "755",
-   "sha256": "20880b166ed5d3dedc44dbeede0ec3aabe9cdbdd99542ade15957bd0d03638b4",
+   "sha256": "43c2939df9272edd7ebdcaa8e958b8db9e02d1e1875d56493bb5adfdc375ff15",
    "origin": "build/m18/retroarch/usr/bin/retroarch"
   },
   {

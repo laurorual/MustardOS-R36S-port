@@ -1,0 +1,107 @@
+Subject: a tap of the hotkey button (Fn) opens and closes the menu, as in Pickles
+
+diff --git a/input/input_driver.c b/input/input_driver.c
+index beba85e..59f5f99 100644
+--- a/input/input_driver.c
++++ b/input/input_driver.c
+@@ -19,6 +19,8 @@
+  **/
+ 
+ #include "libretro.h"
++#include <sys/stat.h>
++#include <time.h>
+ #include <queues/message_queue.h>
+ #include <streams/interface_stream.h>
+ #define _USE_MATH_DEFINES
+@@ -5636,6 +5638,78 @@ static bool input_keys_pressed_other_sources(
+  *
+  * Grab an input sample for this frame.
+  */
++#ifdef HAVE_MENU
++/* muOS R35S port: a tap of the hotkey button (Fn) opens and closes the menu,
++ * as in Pickles. It counts when the button comes up and nothing else was
++ * pressed meanwhile: a button, a volume key or a new brightness level
++ * (Fn + volume). */
++static void muos_hotkey_tap(input_driver_state_t *input_st,
++      const input_device_driver_t *sec_joypad,
++      rarch_joypad_info_t *joypad_info,
++      const retro_keybind_set *binds,
++      unsigned port, input_bits_t *p_new_state)
++{
++   static struct
++   {
++      struct timespec level;
++      uint16_t before;
++      bool held;
++      bool used;
++   } tap[MAX_USERS];
++   struct stat st;
++   struct timespec level = {0};
++   uint16_t pad;
++   bool held             = input_state_wrap(
++         input_st->current_driver, input_st->current_data,
++         input_st->primary_joypad, sec_joypad, joypad_info, binds,
++         (input_st->flags & INP_FLAG_KB_MAPPING_BLOCKED) ? true : false,
++         port, RETRO_DEVICE_JOYPAD, 0, RARCH_ENABLE_HOTKEY) != 0;
++
++   if (!held && !tap[port].held)
++      return;
++
++   pad = (uint16_t)input_state_wrap(
++         input_st->current_driver, input_st->current_data,
++         input_st->primary_joypad, sec_joypad, joypad_info, binds,
++         (input_st->flags & INP_FLAG_KB_MAPPING_BLOCKED) ? true : false,
++         port, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_MASK);
++
++   if (held != tap[port].held
++         && !stat("/opt/muos/config/settings/general/brightness", &st))
++      level = st.st_mtim;
++
++   if (held && !tap[port].held)
++   {
++      tap[port].before = pad;
++      tap[port].level  = level;
++      tap[port].used   = (input_st->flags & INP_FLAG_WAIT_INPUT_RELEASE) ? true : false;
++   }
++
++   /* A button already down when Fn was pressed (a direction in a game)
++    * doesn't count until it is pressed again */
++   if (pad & ~tap[port].before)
++      tap[port].used    = true;
++   tap[port].before    &= pad;
++
++   if (     input_state_wrap(
++               input_st->current_driver, input_st->current_data,
++               input_st->primary_joypad, sec_joypad, joypad_info, binds,
++               false, port, RETRO_DEVICE_KEYBOARD, 0, RETROK_VOLUME_UP)
++         || input_state_wrap(
++               input_st->current_driver, input_st->current_data,
++               input_st->primary_joypad, sec_joypad, joypad_info, binds,
++               false, port, RETRO_DEVICE_KEYBOARD, 0, RETROK_VOLUME_DOWN))
++      tap[port].used    = true;
++
++   if (     !held
++         && !tap[port].used
++         && level.tv_sec  == tap[port].level.tv_sec
++         && level.tv_nsec == tap[port].level.tv_nsec)
++      BIT256_SET_PTR(p_new_state, RARCH_MENU_TOGGLE);
++   tap[port].held       = held;
++}
++#endif
++
+ static void input_keys_pressed(
+       unsigned port,
+       unsigned hotkey_port,
+@@ -6006,6 +6080,12 @@ static void input_keys_pressed(
+       }
+    }
+ 
++#ifdef HAVE_MENU
++   if (     binds_norm->joykey != NO_BTN
++         && binds_norm->joykey != binds[port][RARCH_MENU_TOGGLE].joykey)
++      muos_hotkey_tap(input_st, sec_joypad, joypad_info, binds, port, p_new_state);
++#endif
++
+    if ((input_st->flags & INP_FLAG_WAIT_INPUT_RELEASE) && !any_pressed)
+       input_st->flags &= ~INP_FLAG_WAIT_INPUT_RELEASE;
+ 

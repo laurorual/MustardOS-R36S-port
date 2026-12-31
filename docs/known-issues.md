@@ -134,8 +134,6 @@ MustardOS team.
   battery, set Configuration → Customisation → Video Wallpaper to Static.
 - **Some texts of the new tasks are in English** (their questions and
   results), whatever the menu's language.
-- **RetroArch asks for Fn+Start twice** to close a game: the first press only
-  shows its own notice.
 - **Sound:** rarely, sound stops in the menu until the next game starts
   (the system repairs it before each game). 200 % volume (overdrive)
   distorts, as in MustardOS.

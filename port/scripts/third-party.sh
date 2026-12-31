@@ -85,7 +85,7 @@ System
   3.1.2 (GPL-2.0+), vgmstream r2168 (ISC); Chutney (muxreader): MuPDF 1.28.6 (c) Artifex Software (AGPL-3.0); USB file
   transfer (mumtp): uMTP-Responder b174b03a (GPL-3.0)
 - RetroArch v1.22.2, GPL-3.0: https://github.com/libretro/RetroArch 69a4f0ea1e8aaf442ae4858f2e7f2b31a1776576 + the port's
-  patches (MustardOS's Ozone scale and menu overlay flag); its data folder is downloaded from MustardOS
+  patches (MustardOS's Ozone scale, Fn opens the menu); its data folder is downloaded from MustardOS
 - dfrotz 2.55 (Frotz), GPL-2.0-or-later: https://gitlab.com/DavidGriffith/frotz acf205585a9472d27c07c0fe62da4b8bc89d1ec7
 - ttyd 1.7.7 (web terminal), MIT: https://github.com/tsl0922/ttyd (the official ttyd.aarch64 release binary;
   its static libraries: libwebsockets and libuv MIT, json-c MIT, mbedTLS Apache-2.0, zlib)

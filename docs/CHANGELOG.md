@@ -48,6 +48,9 @@ Better on this console:
   can be joined.
 - **`http://muos.local` opens the Web Dashboard** from phones and computers on
   the same Wi-Fi while a web service is on; it never answered most of them.
+- **RetroArch has Pickles' shortcuts:** a tap of Fn opens and closes its menu (Fn+X
+  still does), Fn+B pauses, and Fn+Start leaves the game at the first press. The
+  volume and brightness bars show over its menu too.
 - **DraStic: a tap of Fn opens its menu.** Fn with a volume button still changes
   the brightness.
 - **GBA (gpSP) always runs at full speed**: about one start in six silently ran

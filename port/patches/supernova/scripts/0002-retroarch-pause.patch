@@ -1,0 +1,18 @@
+retro.sh: Fn + B pauses in RetroArch, as in Pickles.
+--- a/script/var/retro.sh
++++ b/script/var/retro.sh
+@@ -76,6 +76,14 @@
+ 	# Check if the default RetroArch configuration exists.
+ 	[ ! -f "$RA_CONF" ] && cp "$RA_DEF" "$RA_CONF"
+ 
++	# muOS R35S port: Fn + B pauses, as in Pickles. The default leaves it
++	# unbound; once per card, a button the user set or removes later stays.
++	RA_PAUSE="$MUOS_SHARE_DIR/info/config/.retroarch-pause"
++	if [ ! -e "$RA_PAUSE" ]; then
++		sed -i 's/^input_pause_toggle_btn = "nul"$/input_pause_toggle_btn = "0"/' "$RA_CONF"
++		: >"$RA_PAUSE"
++	fi
++
+ 	# Set the device specific SDL Controller Map
+ 	/opt/muos/script/mux/sdl_map.sh
+ 

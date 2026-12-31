@@ -142,6 +142,18 @@ newest official patch, checked again on 2026-12-30), `build/m25/upstream`.
   Dreamcast list has Flycast VL, Flycast v2.7 and DavCast; the migration on made-up files.
   Gauge: on 5.10 a real power-off of 32 min with the counter lowered kept 70 % (the old
   driver: 39 %); on 4.4 a normal start and a game only.
+- **Round 44** (the user, 2026-12-30): 1 to 5 OK. **Battery, for real:** 47 % when switched
+  off at 19:57, 47 % at 22:04, although the counter fell by itself again (1161 -> 479 mAh,
+  about 19 %) and the voltage said 67 %; the off counter ran at 1/9 (14 min for 127), as on
+  cbox93's. RetroArch's menu did not open for the user (Fn+X, upstream's shortcut, does in T2).
+- **m25k:** a tap of Fn opens and closes RetroArch's menu, as in Pickles (`retroarch/0002`:
+  counts when Fn comes up with no other button, volume key or new brightness level in
+  between), and Fn+B pauses (`scripts/0002`, once per card). The volume and brightness bars
+  always showed in its games, not over its menu: MustardOS's own patch (the old
+  `retroarch/0002`, `overlay.disable`) hid them there; it is dropped, Pickles shows them over
+  its menu too. T2 with pictures (NES, SNES, Applications -> RetroArch): Fn tap, Fn+X, Fn+B,
+  Fn+Y, Fn+R1, Fn+L1, Fn+R2, Fn+L2, Fn+Start in a game and with the menu open, both bars in
+  both places; Fn+Volume does not open the menu.
 - **PortMaster "does not update" (#20): not our fault.** The download in the reporter's photos is
   the port pictures; stable is still 2026.06.23. The beta channel installs 2026.12.16-1557
   and its new menu works here (also the install step on exFAT).
