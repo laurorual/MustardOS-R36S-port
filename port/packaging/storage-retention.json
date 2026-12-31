@@ -29,15 +29,6 @@
         "build/m3a/test128-m25f.p2.img"
       ]
     },
-    "test128-m25i": {
-      "reason": "m25h + YabaSanshiro-pirry 1.6.5; the rootfs for v2.0.0; waits for round 43",
-      "files": [
-        "dist/firmware/test128-m25i.img.zst",
-        "dist/firmware/test128-m25i.img.zst.sha256",
-        "dist/firmware/test128-m25i.manifest",
-        "build/m3a/test128-m25i.p2.img"
-      ]
-    },
     "test128-m25j": {
       "reason": "m25i + the answers to round 43 (Doom, EasyRPG states, one Flycast, battery, RetroArch quit); the rootfs for v2.0.0; waits for round 44",
       "files": [
@@ -45,6 +36,15 @@
         "dist/firmware/test128-m25j.img.zst.sha256",
         "dist/firmware/test128-m25j.manifest",
         "build/m3a/test128-m25j.p2.img"
+      ]
+    },
+    "test128-m25k": {
+      "reason": "m25j + RetroArch with Pickles' shortcuts and the bars over its menu; the rootfs for v2.0.0; waits for round 45",
+      "files": [
+        "dist/firmware/test128-m25k.img.zst",
+        "dist/firmware/test128-m25k.img.zst.sha256",
+        "dist/firmware/test128-m25k.manifest",
+        "build/m3a/test128-m25k.p2.img"
       ]
     }
   },
