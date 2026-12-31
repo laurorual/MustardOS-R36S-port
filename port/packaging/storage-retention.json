@@ -11,17 +11,8 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m21zd": {
-      "reason": "m21zc + the gauge fix for a charge while off (#19; kernel-5.10 0007, kernel 0016); the rootfs for v1.3.4.3; the last 2606 image",
-      "files": [
-        "dist/firmware/test128-m21zd.img.zst",
-        "dist/firmware/test128-m21zd.img.zst.sha256",
-        "dist/firmware/test128-m21zd.manifest",
-        "build/m3a/test128-m21zd.p2.img"
-      ]
-    },
     "test128-m25f": {
-      "reason": "m25e + the fixes of round 41 (icons, N64 resume, DraStic menu, muos.local, arqGBA 2.7); RECOVERY since 2026-12-30 (round 42 passed)",
+      "reason": "m25e + the fixes of round 41 (icons, N64 resume, DraStic menu, muos.local, arqGBA 2.7); round 42 passed",
       "files": [
         "dist/firmware/test128-m25f.img.zst",
         "dist/firmware/test128-m25f.img.zst.sha256",
@@ -30,7 +21,7 @@
       ]
     },
     "test128-m25j": {
-      "reason": "m25i + the answers to round 43 (Doom, EasyRPG states, one Flycast, battery, RetroArch quit); the rootfs for v2.0.0; waits for round 44",
+      "reason": "m25i + the answers to round 43 (Doom, EasyRPG states, one Flycast, battery, RetroArch quit); round 44 passed but for RetroArch's menu",
       "files": [
         "dist/firmware/test128-m25j.img.zst",
         "dist/firmware/test128-m25j.img.zst.sha256",
@@ -39,7 +30,7 @@
       ]
     },
     "test128-m25k": {
-      "reason": "m25j + RetroArch with Pickles' shortcuts and the bars over its menu; the rootfs for v2.0.0; waits for round 45",
+      "reason": "m25j + RetroArch with Pickles' shortcuts and the bars over its menu; the rootfs for v2.0.0; RECOVERY since 2026-12-30 (round 45 passed)",
       "files": [
         "dist/firmware/test128-m25k.img.zst",
         "dist/firmware/test128-m25k.img.zst.sha256",

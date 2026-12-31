@@ -11,22 +11,25 @@ in `archive/`); hardware facts:
 ## Current phase
 
 Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
-**v1.3.4.3 is GitHub's latest release** (2026-12-29); **m25f is the recovery
-image** (round 42 passed).
+**v1.3.4.3 is GitHub's latest release** (2026-12-29); **m25k is the recovery
+image** (round 45 passed).
 
-**Now: M25, 2612 Supernova -> v2.0.0.** Rounds 42 to 44 passed but for the second card
-(the user has none yet) and RetroArch's menu. On MustardOS **2612 Release 2** (decision 122).
+**Now: M25, 2612 Supernova -> v2.0.0.** Rounds 42 to 45 passed but for the second card
+(the user has none yet). On MustardOS **2612 Release 2** (decision 122).
 **m25k** = m25j (Doom, EasyRPG save states, one Flycast: decision 123, the battery fix for
-#19) + RetroArch with Pickles' shortcuts and the bars over its menu; it waits for round 45
-(below), then for the user to publish (results in milestones "M25"). Committed on `main`,
+#19) + RetroArch with Pickles' shortcuts and the bars over its menu; ready, the user publishes
+it (results in milestones "M25"). Committed on `main`,
 nothing pushed.
 - Test images: `test128-m25k` (developer) and `MustardOS-R36S-port-v2.0.0`
   (public), both in "Images". Publishing: `build/release/publish-v2.0.0.sh`, run
   by the user after the T3 (it pushes `main`, tags and uploads). Look for a newer
   official release first.
-- After publishing: answer #16 and #19 (drafts in `docs/issues.md`); delete the local
-  public files. m25k becomes the recovery image when round 45 passes. #20 is closed; a new
-  answer for #19 (why 62 % goes to 100 %) waits for the user's OK.
+- Issues reviewed 2026-12-30: nothing open that v2.0.0 leaves unsolved (#10 waits for its
+  reporter). After publishing (the user's OK is given for these): answer #15, #16 and #19
+  (drafts in `docs/issues.md`), check the assets, delete the local public files.
+- original32 (v2.0.0 of round 42, made before the last fixes): the user updates it with the
+  installer app on this PC, from the final `.img.xz` ("Usar um arquivo que já baixei"). On Linux the app
+  offers the same version again; the console's own online update would say up to date.
 - How trials work: `build-frontend.sh build 2` -> `stage-supernova.sh 2` ->
   `build-image.sh prepare; build; image NAME` -> `t2-supernova-root.sh image
   NAME`, `boot`; a plain reboot returns to p2. Edit the frontend in
@@ -104,16 +107,15 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m25k.img.zst` (raw `35b52828…`, p2 `01221a08…`; `build/m3a/test128-m25k.p2.img`) | m25j + RetroArch's shortcuts and bars, the rootfs of v2.0.0 | on test128 since 2026-12-30; waits for round 45 |
+| `dist/firmware/test128-m25k.img.zst` (raw `35b52828…`, p2 `01221a08…`; `build/m3a/test128-m25k.p2.img`) | m25j + RetroArch's shortcuts and bars, the rootfs of v2.0.0 | on test128 since 2026-12-30; round 45 passed: **recovery since 2026-12-30** |
 | `dist/firmware/test128-m25j.img.zst` (raw `04d3e7a7…`, p2 `6fa87faa…`) | m25i + the answers to round 43 | round 44 passed but for RetroArch's menu; replaced by m25k |
-| `dist/firmware/test128-m25f.img.zst` (raw `a58403b3…`, p2 `c4abeae6…`; `build/m3a/test128-m25f.p2.img`) | m25e + the fixes of round 41 | round 42 passed: **recovery since 2026-12-30** |
-| `dist/firmware/test128-m21zd.img.zst` | the rootfs of v1.3.4.3 | the last 2606 image |
+| `dist/firmware/test128-m25f.img.zst` (raw `a58403b3…`, p2 `c4abeae6…`; `build/m3a/test128-m25f.p2.img`) | m25e + the fixes of round 41 | round 42 passed; the recovery image before m25k |
 | `MustardOS-R36S-port-v2.0.0` public, `dist/firmware` and `build/release` (source zips) | the same tree as m25k | ready to publish, not published |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v1.3.4.3 public | on GitHub (v1.3.4.3 = latest, 2026-12-29); local files and source zips deleted | T3 ok |
 
-`port/packaging/storage-retention.json`: 5 of 5 versions (M2, m21zd,
-m25f, m25j, m25k; m25j goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
+`port/packaging/storage-retention.json`: 4 of 5 versions (M2,
+m25f, m25j, m25k; m25f goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
 v1.3.4.3 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
@@ -182,15 +184,9 @@ log): decisions.md.
 
 ## T3 queue
 
-**Round 45 (v2.0.0, before publishing).** test128 is in the console with m25k; menu in
-Portuguese.
-1. Conteúdo → Nintendo Entertainment System → a game → X (Opções) → Núcleo do conteúdo → a
-   RetroArch one; open it: a tap of Fn opens RetroArch's menu, another one closes it.
-2. In the same game: Fn+B pauses and goes on; Fn+R2 saves, Fn+L2 loads; Fn+Start leaves.
-3. Volume and Fn+Volume show their bars in the game and over RetroArch's menu; Fn+Volume
-   does not open the menu.
-4. When there is a second card: its games appear in Conteúdo and open.
+When there is a second card: its games appear in Conteúdo and open.
 
+Round 45 (m25k, 2026-12-30): RetroArch's menu, shortcuts and bars OK.
 Round 44 (m25j, 2026-12-30): 1 to 5 OK (47 % kept over two hours off); RetroArch's menu did
 not open (m25k); no second card yet.
 Round 43 (m25i, 2026-12-30): OK but 4 (Doom, fixed in m25j) and the second card.

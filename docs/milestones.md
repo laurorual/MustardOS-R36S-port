@@ -154,6 +154,7 @@ newest official patch, checked again on 2026-12-30), `build/m25/upstream`.
   its menu too. T2 with pictures (NES, SNES, Applications -> RetroArch): Fn tap, Fn+X, Fn+B,
   Fn+Y, Fn+R1, Fn+L1, Fn+R2, Fn+L2, Fn+Start in a game and with the menu open, both bars in
   both places; Fn+Volume does not open the menu.
+- **Round 45** (the user, 2026-12-30): OK. m25k is the recovery image; m21zd retired.
 - **PortMaster "does not update" (#20): not our fault.** The download in the reporter's photos is
   the port pictures; stable is still 2026.06.23. The beta channel installs 2026.12.16-1557
   and its new menu works here (also the install step on exFAT).
