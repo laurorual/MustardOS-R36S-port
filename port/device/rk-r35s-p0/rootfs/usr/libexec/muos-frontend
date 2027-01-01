@@ -44,6 +44,18 @@ run_guarded() {
     done
     return "$rc"
 }
+# A message on the screen until message_off: muxmessage (it forks) stays while
+# its live file is there and shows that file's first line when it changes.
+message_on() {
+    printf '%s\n' "$1" > "$run/message.live"
+    /opt/muos/frontend/module/muxmessage 0 "$1" -l "$run/message.live" > /dev/null 2>&1
+    for _ in 1 2 3 4; do sleep 0.5; printf '%s\n' "$1" > "$run/message.live"; done
+}
+message_off() {
+    rm -f "$run/message.live"
+    for _ in 1 2 3 4 5 6 7 8 9 10; do pidof muxmessage > /dev/null || return 0; sleep 0.2; done
+    killall -q -KILL muxmessage
+}
 # Issue #25: DavStation and YabaSanshiro open no .zip or .7z (Pickles unpacks
 # them itself).
 # unpack_disc ARCHIVE: its disc image (the playlist or cue first, with the
@@ -59,12 +71,14 @@ unpack_disc() {
     done
     rm -f "$list"
     [ -n "$entry" ] || { say "no disc image in $1"; return 1; }
-    /opt/muos/frontend/module/muxmessage 0 "$(printf 'Unpacking the game\n\nPlease wait...')" > /dev/null 2>&1 & msg=$!
+    # its .source: the archive and the entry that are unpacked there now
+    [ "$(head -n 2 "$cache/.source" 2>/dev/null)" = "$1
+$entry" ] || message_on 'Unpacking the game\n\nPlease wait...'
     disc=$(/opt/muos/frontend/tool/muarchive extract "$1" "$entry" "$cache")
-    kill "$msg" 2>/dev/null; wait "$msg" 2>/dev/null
+    message_off
     [ -f "$disc" ] && { say "unpacked $disc"; return 0; }
     say "not unpacked: $1 ($entry; $(df -h "${cache%/*/*}" | awk 'END { print $4 }') free)"
-    disc=; /opt/muos/frontend/module/muxmessage 0 "$(printf 'This game could not be unpacked\n\nIs there enough free space?')" -d 4 > /dev/null 2>&1
+    disc=; message_on 'This game could not be unpacked\n\nIs there enough free space?'; sleep 4; message_off
     return 1
 }
 foreground() { muvarctl set system foreground_process "$1" >/dev/null 2>&1 || :; }
