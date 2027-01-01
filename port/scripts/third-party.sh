@@ -99,9 +99,9 @@ System
   are NOT included: Task Toolkit -> Extras downloads them from MustardOS
   (https://github.com/MustardOS/internal, the pinned commit) to the card; Pyxel (MIT) is NOT included:
   Extras -> Install Pyxel downloads it from PyPI (https://pypi.org/project/pyxel/) to the card
-- Model device trees (experimental, $(grep -v '^#' "$repo/port/packaging/models.txt" | grep -vcE '@(uboot|panel) ') R36S models): from dArkOSen (MIT, https://github.com/djparentx/dArkOSen-R36S
+- Model device trees (experimental, $(grep -v '^#' "$repo/port/packaging/models.txt" | grep -vcE '^[^ ]*@(uboot|panel) ') R36S models): from dArkOSen (MIT, https://github.com/djparentx/dArkOSen-R36S
   $(awk '$1 == "refs/darkosen" {print substr($2, 1, 12)}' "$repo/docs/upstream-revisions.txt")) with the port's changes; derived from the GPL-2.0 kernel device trees, their source is in the bundle;
-  the clone models' U-Boot control device trees (uboot-*.dtb) also from dArkOSen, unmodified, derived from GPL-2.0+ U-Boot
+  the clone models' U-Boot control device trees (uboot-*.dtb) also from dArkOSen, unmodified (the Y3506 2601 one: with that panel's data), derived from GPL-2.0+ U-Boot
 - Wi-Fi firmware for the mainline USB drivers (mt7601u, rt2800usb, rt73usb, rtl8192cu, r8712u, r8723au):
   linux-firmware $(awk '$1 == "tag" {print $2}' "$repo/port/packaging/wifi-firmware.txt"), unmodified, (c) MediaTek/Ralink and Realtek, redistributable
   (LICENCE.ralink-firmware.txt, LICENCE.ralink_a_mediatek_company_firmware, LICENCE.rtlwifi_firmware.txt

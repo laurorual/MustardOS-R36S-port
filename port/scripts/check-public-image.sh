@@ -152,7 +152,7 @@ check "Wi-Fi firmware: the open ath9k_htc licence" p2_grep /usr/share/licenses/l
 models_ok() {
     local n
     n=$(debugfs -R 'cat /usr/share/muos-r35s/boot/dtb-variants.txt' "$work/p2.img" 2>/dev/null | grep -c '^m-')
-    [ "$n" = "$(grep -v '^#' "$repo/port/packaging/models.txt" | grep -vcE '@(uboot|panel) ')" ] || { echo "     $n model keys" >&2; return 1; }
+    [ "$n" = "$(grep -v '^#' "$repo/port/packaging/models.txt" | grep -vcE '^[^ ]*@(uboot|panel) ')" ] || { echo "     $n model keys" >&2; return 1; }
     # M22: every U-Boot control DTB models.txt names (+ the R35S one) ships
     for f in $(debugfs -R 'cat /usr/share/muos-r35s/boot/models.txt' "$work/p2.img" 2>/dev/null | awk -F '\t' '{print $3}' | sort -u); do
         debugfs -R "stat /usr/share/muos-r35s/boot/$f" "$work/p2.img" 2>/dev/null | grep '^Inode:' > /dev/null || { echo "     no $f" >&2; return 1; }
