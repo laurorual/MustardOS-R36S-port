@@ -380,8 +380,8 @@ case "${1:-}" in
         # (muos-frontend runs bios/nxengine/Doukutsu.exe for it, as upstream's
         # mu-nxengine.sh).
         s=/usr/share/muos-r35s/bios-data
-        if [ -d "$s" ] && { [ ! -e "$b/prboom.wad" ] || [ ! -e "$b/ecwolf.pk3" ] || [ ! -e "$b/freej2me-lr.jar" ] || [ ! -e "$b/nxengine/Doukutsu.exe" ]; }; then
-            mkdir -p "$b" && cp -R -n "$s/prboom.wad" "$s/ecwolf.pk3" "$s/freej2me-lr.jar" "$s/nxengine" "$b/" && echo "runtime: engine data seeded"
+        if [ -d "$s" ] && { [ ! -e "$b/prboom.wad" ] || [ ! -e "$b/ecwolf.pk3" ] || [ ! -e "$b/nxengine/Doukutsu.exe" ]; }; then
+            mkdir -p "$b" && cp -R -n "$s/prboom.wad" "$s/ecwolf.pk3" "$s/nxengine" "$b/" && echo "runtime: engine data seeded"
         fi
         # Once per card (round 19 T3): a deleted entry stays deleted.
         if ! grep -qx m19-cavestory "$mig"; then

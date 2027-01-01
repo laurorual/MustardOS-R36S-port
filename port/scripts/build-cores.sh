@@ -89,6 +89,7 @@ gearboy https://github.com/drhelius/Gearboy d931cc2af9e66bc96c14c06789d129d8cec6
 easyrpg https://github.com/EasyRPG/Player 49822362ff4fa3c9cae17d52625fdd8096e83498 ef1dfe39b7623a451fc8238e9ecb75af89a8827b06e459df0bacdd1da40be6dd b/easyrpg_libretro.so GPL-3.0
 flycastvl https://github.com/flyinghead/flycast 4a913e063c95d1fae98afc64645831de0bcad57e e103f9b0b78c7d2db452db1dcdcbdb62f3a892b13353e9e7698b14ed5156ba56 flycastvl_libretro.so GPL-2.0
 superwhizkid https://github.com/ryanmsartor/superwhizkid c8181b18c6ac3f5fae96d3469fe8b71fba1d243b bb83a88c0e61163ad869c751b3132c1a5e8733714a9776bedd1a6ff225d61f15 b/superwhizkid_libretro.so GPL-2.0
+freej2me https://github.com/TASEmulators/freej2me-plus 3069d5a0beea7f6f3f256ab55e1835dd712a0467 c65679f2392527e6adab8b3ea8d19f2fc0885b3a7cf6a2d6cfc683d79409e3da freej2me_libretro.so GPL-3.0
 EOF
 }
 # make invocation per core (inside the container, in the source dir)
@@ -159,6 +160,9 @@ make_cmd() {
         easyrpg) cat "$repo/port/scripts/cores/easyrpg.sh" ;;
         # M25 (2612 Release 2), roux's options: Flycast before its rewrite, without Vulkan
         flycastvl) echo 'make -j8 platform=arm64 TARGET_NAME=flycastvl FORCE_GLES=1 HAVE_VULKAN=0 HAVE_GENERIC_JIT=0 HAVE_OPENMP=0 AS="$CC"' ;;
+        # decision 124 (J2ME), roux's recipe: the core and its Java side, built together (they share a pipe
+        # protocol); the JDK and ant are build tools only (tools below)
+        freej2me) echo '(export JAVA_HOME=/stage/tools/jdk; sh ../tools/ant/bin/ant -Dsource.version=8 -Dtarget.version=8 jar-libretro) && make -j8 -C src/libretro platform=unix && mv src/libretro/freej2me_plus_libretro.so freej2me_libretro.so' ;;
         superwhizkid) echo 'mkdir cc65 && tar -C cc65 -xf deps/cc65.tgz --strip-components=1 && (env -u CFLAGS -u LDFLAGS -u CROSS_COMPILE CC=gcc AR=ar LD=gcc make -s -j8 -C cc65/src ca65 ld65) && mkdir b && (cd b && $sdk/bin/cmake .. -DCMAKE_TOOLCHAIN_FILE=$sdk/share/buildroot/toolchainfile.cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DPython3_EXECUTABLE="$(command -v python3)" -DSUPERWHIZKID_CA65=/stage/src/cc65/bin/ca65 -DSUPERWHIZKID_LD65=/stage/src/cc65/bin/ld65 && make -j8 superwhizkid_libretro)' ;;
     esac
 }
@@ -182,6 +186,15 @@ opus.tgz 6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1 https:
 opusfile.tgz 118d8601c12dd6a44f52423e68ca9083cc9f2bfe72da7a8c1acb22a80ae3550b https://downloads.xiph.org/releases/opus/opusfile-0.12.tar.gz
 xmp.tgz a25583aa3b031c78ba0b4e83387fa596fb05742622e60f60d1540ee2af79b8d9 https://github.com/libxmp/libxmp/releases/download/libxmp-4.7.4/libxmp-4.7.4.tar.gz
 icu.tgz 06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99 https://github.com/unicode-org/icu/releases/download/release-79.1/icu4c-79.1-sources.tgz
+EOF
+}
+# Build tools a row needs on the host side, unpacked beside the source (not
+# part of it, so not in the source bundle): name sha256 url
+tools() {
+    [ "$1" = freej2me ] || return 0
+    cat <<'EOF'
+jdk 0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4 https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz
+ant b45db2fdd76d639301550930d33dd7bc672c9d4fdea0fe8cfd2e6a3518388d59 https://archive.apache.org/dist/ant/binaries/apache-ant-1.10.18-bin.tar.gz
 EOF
 }
 # T1: every undefined dynamic symbol must be defined by the target's libc,
@@ -226,6 +239,10 @@ fetch)
                 --exclude=.git --exclude=.git/* -cf "$tarball" src
             rm -rf "$tmp"
         fi
+        tools "$n" | while read -r f h u; do
+            [ -s "$cache/tool-$f.tgz" ] || curl -sSfL -o "$cache/tool-$f.tgz" "$u"
+            echo "$h  $cache/tool-$f.tgz" | sha256sum -c --quiet -
+        done
         got=$(sha256sum "$tarball" | cut -d' ' -f1)
         if [ "$want" = - ]; then echo "$n $got (not pinned yet)"
         elif [ "$got" = "$want" ]; then echo "$n ok $got"
@@ -239,6 +256,10 @@ build)
         [ "$want" = - ] || [ "$(sha256sum "$tarball" | cut -d' ' -f1)" = "$want" ] || { echo "$n: tarball SHA256 mismatch" >&2; exit 1; }
         stage=$area/stage-$n; rm -rf "$stage"; mkdir -p "$stage"
         tar -C "$stage" -xf "$tarball"
+        tools "$n" | while read -r f h _; do
+            echo "$h  $cache/tool-$f.tgz" | sha256sum -c --quiet - || exit 1
+            mkdir -p "$stage/tools/$f"; tar -C "$stage/tools/$f" --strip-components=1 -xzf "$cache/tool-$f.tgz"
+        done
         # port/patches/cores/NAME/*.patch (M8), in name order; the ceiling
         # keeps git from finding this repository above build/ (it would
         # skip every path then)
@@ -270,6 +291,7 @@ ${t}strip --strip-unneeded '"$so"''
             (cd "$stage/src/assets" && cp -r --parents flash0/font ppge_atlas.zim ppge_atlas.meta \
                 compat.ini knownfuncs.ini langregion.ini "$out/ppsspp-assets/")
         fi
+        [ "$n" != freej2me ] || cp "$stage/src/build/freej2me_plus-lr.jar" "$out/"
         rm -rf "$stage"
         check_symbols "$out/$b" || exit 1
         echo "$n built $(sha256sum "$out/$b" | cut -c1-16) $(du -h "$out/$b" | cut -f1)"

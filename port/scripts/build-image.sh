@@ -70,8 +70,8 @@ stage_overlay() { # /opt/muos of 2612 and the port's rootfs (init-script links r
     # prboom.wad (PrBoom, GPL-2.0), ecwolf.pk3 (ECWolf, GPL-2.0) and the
     # Cave Story freeware data for NXEngine (upstream downloads the same
     # files from libretro on the first start). File list hash-checked.
-    bl=$(cd "$bm" && find prboom.wad ecwolf.pk3 freej2me-lr.jar nxengine -type f -print0 | sort -z | xargs -0 sha256sum)
-    [ "$(printf '%s\n' "$bl" | sha256sum | cut -d' ' -f1)" = 8f771cdf3d362da56c2eb7c0732daf337ea3be9526e88efb1a87eeee624322cb ] ||
+    bl=$(cd "$bm" && find prboom.wad ecwolf.pk3 nxengine -type f -print0 | sort -z | xargs -0 sha256sum)
+    [ "$(printf '%s\n' "$bl" | sha256sum | cut -d' ' -f1)" = 5706a432ea8de176a5576d35b0b9db7e60be8467e8f6d53fd160f612dd8fadf7 ] ||
         { echo "stage_overlay: engine data list changed" >&2; return 1; }
     printf '%s\n' "$bl" | while read -r _ f; do
         install -D -m 0644 "$bm/$f" "$m3a/overlay.tmp/usr/share/muos-r35s/bios-data/$f"

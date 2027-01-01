@@ -1,0 +1,57 @@
+--- a/src/org/recompile/freej2me/Libretro.java
++++ b/src/org/recompile/freej2me/Libretro.java
+@@ -21,4 +21,5 @@
+ 
+ import java.io.File;
++import java.io.PrintStream;
+ import java.net.URLDecoder;
+ 
+@@ -54,6 +55,10 @@
+ 	LibretroIO lio;
+ 
++	// Reserve stdout for the core protocol, including the ready message and frame data.
++	private static final PrintStream pipe = System.out;
++
+ 	public static void main(String args[])
+ 	{
++		System.setOut(System.err);
+ 		Mobile.clearOldLog();
+ 		Libretro app = new Libretro(args);
+@@ -100,6 +105,6 @@
+ 		lio.start();
+ 
+-		System.out.println("+READY");
+-		System.out.flush();
++		pipe.println("+READY");
++		pipe.flush();
+ 	}
+ 
+@@ -194,8 +199,8 @@
+ 										frameHeader[15] = Mobile.libretroEncodingRequested;
+ 
+-										System.out.write(frameHeader, 0, 16);
+-
+-										System.out.write(frameBuffer, 0, lcdData.length*3);
+-										System.out.flush();
++										pipe.write(frameHeader, 0, 16);
++
++										pipe.write(frameBuffer, 0, lcdData.length*3);
++										pipe.flush();
+ 										Thread.sleep(Integer.MAX_VALUE); // Wait for as long as possible until the libretro core kills this
+ 									}
+@@ -396,5 +401,5 @@
+ 									frameHeader[15] = Mobile.libretroEncodingRequested;
+ 
+-									System.out.write(frameHeader, 0, 16);
++									pipe.write(frameHeader, 0, 16);
+ 
+ 									/* Vibration duration should be set to zero to prevent constant sends of the same data, so update it here */
+@@ -418,6 +423,6 @@
+ 											hasRepainted = false; // We must now wait for a new repaint.
+ 										}
+-										System.out.write(fb, 0, lcd.length*3);
+-										System.out.flush();
++										pipe.write(fb, 0, lcd.length*3);
++										pipe.flush();
+ 									}
+ 								}

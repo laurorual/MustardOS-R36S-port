@@ -1,0 +1,32 @@
+diff --git a/src/libretro/freej2me_libretro.c b/src/libretro/freej2me_libretro.c
+index 8fc3113..2ea551d 100644
+--- a/src/libretro/freej2me_libretro.c
++++ b/src/libretro/freej2me_libretro.c
+@@ -1424,8 +1424,11 @@ void retro_run(void)
+ 				for (j=0; j<17; j++)
+ 				{
+ 					// the -3 and -5 are so that the tip of the pointer aligns with the position that will be clicked
+-					t = ((joymouseY + i - 3)*frameWidth)+(joymouseX + j - 6);
+-					if(t>=0 && t<sizeof(frame))
++					int px = joymouseX + j - 6;
++					int py = joymouseY + i - 3;
++					// Clip to the frame, otherwise the left edge of the pointer wraps onto the row above
++					if(px<0 || px>=frameWidth || py<0 || py>=frameHeight) { continue; }
++					t = (py*frameWidth)+px;
+ 					{
+ 						switch (joymouseDragging ? joymouseDragImage[(i*17)+j] : joymouseClickedImage[(i*17)+j])
+ 						{
+@@ -1448,8 +1451,11 @@ void retro_run(void)
+ 				for (j=0; j<17; j++)
+ 				{
+ 					// the -3 and -5 are so that the tip of the pointer aligns with the position that will be clicked
+-					t = ((joymouseY + i - 3)*frameWidth)+(joymouseX + j - 6);
+-					if(t>=0 && t<sizeof(frame))
++					int px = joymouseX + j - 6;
++					int py = joymouseY + i - 3;
++					// Clip to the frame, otherwise the left edge of the pointer wraps onto the row above
++					if(px<0 || px>=frameWidth || py<0 || py>=frameHeight) { continue; }
++					t = (py*frameWidth)+px;
+ 					{
+ 						switch (joymouseImage[(i*17)+j])
+ 						{

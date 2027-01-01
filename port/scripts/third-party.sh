@@ -14,7 +14,7 @@ declare -A lic=([picante8]=GPL-3.0 [fake08]="MIT (z8lua MIT)" [snes9x2005]="Snes
   [melonds]=GPL-3.0 [yabasanshiro]=GPL-2.0 [gambatte]=GPL-2.0 [fceumm]=GPL-2.0
   [prboom]=GPL-2.0 [ecwolf]=GPL-2.0 [nxengine]=GPL-3.0 [tyrquake]=GPL-2.0 [vitaquake2]=GPL-2.0 [atari800]=GPL-2.0
   [a5200]=GPL-2.0 [cap32]=GPL-2.0 [quasi88]=BSD-3-Clause [supergrafx]=GPL-2.0 [pcfx]=GPL-2.0 [vb]=GPL-2.0
-  [potator]=Unlicense [superwhizkid]="GPL-2.0+ (Terminus font OFL-1.1)" [gw]=Zlib [vice_x64]=GPL-2.0 [hatari]=GPL-2.0 [neocd]=LGPL-3.0 [np2kai]=MIT [puae2021]=GPL-2.0
+  [potator]=Unlicense [freej2me]="GPL-3.0 (inside its jar: ObjectWeb ASM, BSD-3-Clause)" [superwhizkid]="GPL-2.0+ (Terminus font OFL-1.1)" [gw]=Zlib [vice_x64]=GPL-2.0 [hatari]=GPL-2.0 [neocd]=LGPL-3.0 [np2kai]=MIT [puae2021]=GPL-2.0
   [tic80]=MIT [ardens]=MIT [vircon32]=BSD-3-Clause [chailove]=MIT [mgba]=MPL-2.0
   [genesis_plus_gx]="Genesis Plus GX licence (non-commercial)" [snes9x]="Snes9x licence (non-commercial)"
   [swanstation]=GPL-3.0 [gearboy]=GPL-3.0 [arqn64]=GPL-2.0 [arqgba]="GPL-2.0 (mGBA parts MPL-2.0, SameBoy parts MIT)"
@@ -122,7 +122,7 @@ EOF
 bash -c 'source <(sed -n "/^table()/,/^}/p" "$1"); table' _ "$repo/port/scripts/build-cores.sh" |
 while read -r n url commit _; do [ -z "${unshipped[$n]:-}" ] || continue; echo "- $n, ${lic[$n]:-see source}: $url $commit"; done
 cat <<EOF
-  (np2kai and prboom with port/patches/cores/NAME). Data in MUOS/bios: prboom.wad and ecwolf.pk3 (GPL-2.0), the
+  (np2kai, prboom and freej2me with port/patches/cores/NAME). Data in MUOS/bios: prboom.wad and ecwolf.pk3 (GPL-2.0), the
   Cave Story data (freeware, Studio Pixel), blueMSX's Machines and Databases with C-BIOS 0.23 (BSD-2-Clause,
   http://cbios.sourceforge.net/, licence in each C-BIOS folder; no proprietary machine ROMs).
 - Configuration -> Cores (Core Management) downloads are MustardOS's own (MustardOS/extra releases), not
@@ -132,9 +132,9 @@ cat <<EOF
 
 Standalone emulators
 - Mupen64Plus (core, ui-console, audio/input-sdl, rsp-hle, video-rice) and GLideN64, GPL-2.0: https://github.com/mupen64plus, https://github.com/gonetz/GLideN64 (revisions in build-mupen64plus-sa.sh)
-- Mupen64Plus-pirry 1.5.1 (N64 libretro core by pirrypirrypirry), GPL-2.0, the author's unmodified binary release:
+- Mupen64Plus-pirry 1.5.2 (N64 libretro core by pirrypirrypirry), GPL-2.0, the author's unmodified binary release:
   https://github.com/pirrypirrypirry/Mupen64Plus-pirry-release; based on mupen64plus-pow2 (beebono), Mupen64Plus,
-  GLideN64 (gonetz) and parallel-n64's Vulkan layer. Its author has not published the source of the changes yet
+  GLideN64 (gonetz) and parallel-n64's Vulkan layer. Source: https://github.com/pirrypirrypirry/Mupen64Plus-pirry (also in the source bundle)
 - PPSSPP standalone v2.0.2, GPL-2.0+: https://github.com/hrydgard/ppsspp facf1f401c5fe1cf56c66463352c80ec1f2f7419 with jokubasver's RK3326 patches (https://github.com/lcdyk0517/3326_cores_builds 17ad21027563e70241680686f916829ec00498bd)
 - DavPSP v1.0.0, GPL-2.0+ (PPSSPP fork by djparentx; bundles SoundTouch, LGPL-2.1): https://github.com/djparentx/DavPSP e6e36db71eff5ea53ecb7310c4fd7f8f4fe8b895
 - Flycast standalone v2.7, GPL-2.0: https://github.com/flyinghead/flycast with jokubasver's RK3326 patches (3326_cores_builds, as above); SoundTouch b281fda4 (LGPL-2.1)

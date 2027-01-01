@@ -148,7 +148,8 @@ Libretro cores
 - easyrpg, GPL-3.0 (inside it: liblcf, fmt, libxmp and pixman MIT, ICU Unicode-3.0, inih, Ogg, Vorbis, Opus, Opusfile and SpeexDSP BSD, mpg123 LGPL-2.1): https://github.com/EasyRPG/Player 49822362ff4fa3c9cae17d52625fdd8096e83498
 - flycastvl, GPL-2.0: https://github.com/flyinghead/flycast 4a913e063c95d1fae98afc64645831de0bcad57e
 - superwhizkid, GPL-2.0+ (Terminus font OFL-1.1): https://github.com/ryanmsartor/superwhizkid c8181b18c6ac3f5fae96d3469fe8b71fba1d243b
-  (np2kai and prboom with port/patches/cores/NAME). Data in MUOS/bios: prboom.wad and ecwolf.pk3 (GPL-2.0), the
+- freej2me, GPL-3.0 (inside its jar: ObjectWeb ASM, BSD-3-Clause): https://github.com/TASEmulators/freej2me-plus 3069d5a0beea7f6f3f256ab55e1835dd712a0467
+  (np2kai, prboom and freej2me with port/patches/cores/NAME). Data in MUOS/bios: prboom.wad and ecwolf.pk3 (GPL-2.0), the
   Cave Story data (freeware, Studio Pixel), blueMSX's Machines and Databases with C-BIOS 0.23 (BSD-2-Clause,
   http://cbios.sourceforge.net/, licence in each C-BIOS folder; no proprietary machine ROMs).
 - Configuration -> Cores (Core Management) downloads are MustardOS's own (MustardOS/extra releases), not
@@ -156,9 +157,9 @@ Libretro cores
 
 Standalone emulators
 - Mupen64Plus (core, ui-console, audio/input-sdl, rsp-hle, video-rice) and GLideN64, GPL-2.0: https://github.com/mupen64plus, https://github.com/gonetz/GLideN64 (revisions in build-mupen64plus-sa.sh)
-- Mupen64Plus-pirry 1.5.1 (N64 libretro core by pirrypirrypirry), GPL-2.0, the author's unmodified binary release:
+- Mupen64Plus-pirry 1.5.2 (N64 libretro core by pirrypirrypirry), GPL-2.0, the author's unmodified binary release:
   https://github.com/pirrypirrypirry/Mupen64Plus-pirry-release; based on mupen64plus-pow2 (beebono), Mupen64Plus,
-  GLideN64 (gonetz) and parallel-n64's Vulkan layer. Its author has not published the source of the changes yet
+  GLideN64 (gonetz) and parallel-n64's Vulkan layer. Source: https://github.com/pirrypirrypirry/Mupen64Plus-pirry (also in the source bundle)
 - PPSSPP standalone v2.0.2, GPL-2.0+: https://github.com/hrydgard/ppsspp facf1f401c5fe1cf56c66463352c80ec1f2f7419 with jokubasver's RK3326 patches (https://github.com/lcdyk0517/3326_cores_builds 17ad21027563e70241680686f916829ec00498bd)
 - DavPSP v1.0.0, GPL-2.0+ (PPSSPP fork by djparentx; bundles SoundTouch, LGPL-2.1): https://github.com/djparentx/DavPSP e6e36db71eff5ea53ecb7310c4fd7f8f4fe8b895
 - Flycast standalone v2.7, GPL-2.0: https://github.com/flyinghead/flycast with jokubasver's RK3326 patches (3326_cores_builds, as above); SoundTouch b281fda4 (LGPL-2.1)

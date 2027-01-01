@@ -37,8 +37,7 @@
 #                        package (build-image.sh legal-info)
 #   model-dts            the source (DTS) of every model DTB (M10)
 # Not included (no source exists): Mali r13p0 and g29p1 userspace, DraStic,
-# libadvdrastic.so; nor Mupen64Plus-pirry's (GPL-2.0, its author has not
-# published it); see docs/LICENSING.md.
+# libadvdrastic.so; see docs/LICENSING.md.
 set -euo pipefail
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 b=$repo/build
@@ -49,6 +48,7 @@ trees=("muos-frontend:$b/m25/upstream/frontend:$(awk '$1 == "muos-2612/frontend"
        "scummvm:$b/scummvm-src:7d2709da5136866589f7602f5f5a7b17de03420e"
        "yabasanshiro-sa:$b/yabasanshiro-sa-src:c7618d2ecbf77b1e8188fa8af4fa1cfb34833a72"
        "yabasanshiro-pirry:$b/yabasanshiro-pirry-src:fab667e169c594429fa9a70887ea781e069e9ea2"
+       "mupen64plus-pirry:$b/mupen64plus-pirry-src:39c39ab73ba3f78d8ab5a9156c3df716da8693a6"
        "davstation:$b/davstation-src:269e2b654b67a8277eea0999e9b113fc990a4ab5"
        "davstation-dep-openbios:$b/openbios-src:7d8f44d6044c6474ddf41bf8af30e5b3f5c5c91e"
        "davcast:$b/davcast-src/src:4b55f9979d919ec1f0bd45c867763bf73915d8be"

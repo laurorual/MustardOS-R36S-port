@@ -11400,7 +11400,7 @@
    "path": "/opt/muos/share/core/mupen64plus_pirry_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "f10fbc8a636a02f608f2f15c44bb5b3e8e793a57f36053ede1fbb1cd16816247",
+   "sha256": "d82cb873d90f097da8f241ded4e601e0113b6f78f8dbb66d20caf103350a3985",
    "origin": "build/n64-pirry-pin/stage/opt/muos/share/core/mupen64plus_pirry_libretro.so"
   },
   {
@@ -11412,14 +11412,14 @@
    "path": "/opt/muos/share/emulator/mupen64plus-pirry/README.txt",
    "type": "file",
    "mode": "644",
-   "sha256": "71def8be9ecc75d4a6fb448184e8bf963ad57acc95fbc75319a34c9e8df6a6af",
+   "sha256": "b45a26696656c06d50c8d87059aaa71b33f95060a5582d7c935568acc5745da9",
    "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/README.txt"
   },
   {
    "path": "/opt/muos/share/emulator/mupen64plus-pirry/VERSION",
    "type": "file",
    "mode": "644",
-   "sha256": "dfe7d71b3f428eb73ed853f8fded65e2986896e21d69f45ebf06bb623b450e14",
+   "sha256": "ded1b601e81d31ca1f65c4f3ccf2ebd7992b6390e37bc2a86f3837282f1e00cf",
    "origin": "build/n64-pirry-pin/stage/opt/muos/share/emulator/mupen64plus-pirry/VERSION"
   },
   {
@@ -14507,6 +14507,20 @@
    "mode": "755",
    "sha256": "b7b9b4426d2d7d87cdbed5804c56782a5b079d47ed76aca78dc85afbca8046c8",
    "origin": "build/m3c/cores/out/easyrpg_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/freej2me_libretro.so",
+   "type": "file",
+   "mode": "755",
+   "sha256": "225fd38f0d030e32f632031a8ac034b4141798bb93c10fff832cab593412df32",
+   "origin": "build/m3c/cores/out/freej2me_libretro.so"
+  },
+  {
+   "path": "/opt/muos/share/core/freej2me_plus-lr.jar",
+   "type": "file",
+   "mode": "644",
+   "sha256": "cc0619bc50af8db39f5dd5733f8458b6ede2bbdcea2cdbac75c00785f9ffef4c",
+   "origin": "build/m3c/cores/out/freej2me_plus-lr.jar"
   }
  ],
  "remove": [

@@ -460,6 +460,9 @@ overrides an earlier one where they conflict (noted inline).
 123. (2026-12-30, the user, round 43) One Flycast in Pickles: the slower one, the
     libretro Flycast, leaves the image. Flycast VL stays; games assigned to the other
     move to it (migration `removed-cores-123`). The default stays Flycast v2.7.
+124. (2027-01-01, the user) The next version gets the J2ME core in the image (Java stays a
+    download in Extras), the fonts Java needs, and Mupen64Plus-pirry 1.5.2 after a
+    comparison with 1.5.1 on the console.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

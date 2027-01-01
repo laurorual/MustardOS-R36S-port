@@ -1,0 +1,15 @@
+--- a/src/org/recompile/freej2me/Libretro.java
++++ b/src/org/recompile/freej2me/Libretro.java
+@@ -30,4 +30,5 @@
+ 	private volatile boolean hasRepainted = false;
+ 
++	private static final boolean autoPause = System.getenv("FREEJ2ME_NO_AUTOPAUSE") == null;
+ 	private static volatile boolean canPause = false;
+ 
+@@ -456,5 +457,5 @@
+ 	{
+ 		// Only start counting this after libretro has finished processing the last sent frame
+-		if(!canPause || Mobile.isPaused) { return; }
++		if(!autoPause || !canPause || Mobile.isPaused) { return; }
+ 
+ 		// Check if the timer has expired since the last core update, as anything beyond the PAUSE_DELAY_MS delta

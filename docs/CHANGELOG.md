@@ -3,6 +3,16 @@
 MustardOS for R36S/R35S (unofficial port). Not supported by the MustardOS
 team: https://github.com/laurorual/MustardOS-R36S-port/issues
 
+## v2.0.1
+
+- **J2ME games are back:** the FreeJ2ME core is part of the system now (it can no longer be
+  downloaded since v2.0.0). Put the `.jar` files in `ROMS/J2ME`; the first game offers to
+  install Java (about 36 MB, needs Wi-Fi).
+- J2ME games no longer stop at "Loading content…".
+- **Nintendo 64: Mupen64Plus-pirry 1.5.2**, by pirrypirrypirry. From its author's notes:
+  games with heavy drops gain the most, Mario Tennis (USA) is smooth, no white flicker in Ocarina
+  of Time, and no thin lines in the logos of 1080° Snowboarding.
+
 ## v2.0.0
 
 **MustardOS 2612 Supernova** (Release 2), the new stable MustardOS, on this port. Games,
