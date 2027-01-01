@@ -70,6 +70,14 @@ The open problems behind each "partial" are in STATUS.
     fixes LPDDR3 boards that sometimes don't start, v2.11 DDR4 boards that
     sometimes lose memory. Worth a try only for a board that doesn't start.
 
+- **Two clones share the DTB name `rf3536k3ka.dtb` but not the panel (issues #8, #24;
+  M26):** both have the wiring of "R36S-V12 2023-08-18 Variant 2 Panel 1 A" (stick mux
+  G2_B4/B7/C0, speaker G3_A7, panel reset G3_B7 and enable G0_B5). #24 (sha `a23769dd…`)
+  sends the 420-byte init sequence of dArkOSen's Y3506 V05 20251215 2601 and runs at 40 MHz,
+  762x518 = 101 Hz; dArkOSen's `.hfront.bak` of that model stretches the front porch to 60 Hz.
+  #8 (sha `8e28af71…`) sends only sleep-out and display-on, 30 MHz, 732x512 = 80 Hz. The name of
+  the DTB is no model: compare `panel-init-sequence`. The model for #24 (`models.txt`
+  "@panel") was never on a real console.
 - **Other R36S models (M10, dArkOSen `boot/dtb` at 28f5427,
   `dtb-survey.sh`):** 53 model folders (`boot.ini` names the DTB; 2602
   names one the folder lacks). 640x480: 23 on the port's board type

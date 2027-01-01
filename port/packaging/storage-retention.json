@@ -11,15 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m25f": {
-      "reason": "m25e + the fixes of round 41 (icons, N64 resume, DraStic menu, muos.local, arqGBA 2.7); round 42 passed",
-      "files": [
-        "dist/firmware/test128-m25f.img.zst",
-        "dist/firmware/test128-m25f.img.zst.sha256",
-        "dist/firmware/test128-m25f.manifest",
-        "build/m3a/test128-m25f.p2.img"
-      ]
-    },
     "test128-m25j": {
       "reason": "m25i + the answers to round 43 (Doom, EasyRPG states, one Flycast, battery, RetroArch quit); round 44 passed but for RetroArch's menu",
       "files": [
@@ -45,6 +36,15 @@
         "dist/firmware/test128-m26b.img.zst.sha256",
         "dist/firmware/test128-m26b.manifest",
         "build/m3a/test128-m26b.p2.img"
+      ]
+    },
+    "test128-m26c": {
+      "reason": "m26b + the fixes for issues 22, 24 and 25 (left stick, zipped discs and the BIOS search in DavStation, the Y3506 2601 panel model); round 46 open",
+      "files": [
+        "dist/firmware/test128-m26c.img.zst",
+        "dist/firmware/test128-m26c.img.zst.sha256",
+        "dist/firmware/test128-m26c.manifest",
+        "build/m3a/test128-m26c.p2.img"
       ]
     }
   },

@@ -407,6 +407,9 @@ By hand (development):
   the device's `/sys/firmware/fdt`; skip the `.uboot.dtb` files) lists
   unbound compatibles, bad supplies and rk_keys without adc-keys beyond
   the base.
+- A known board with another panel (M26): `ID +BASE @panel NAME` and below it
+  `ID@panel SHA256 PATH` in `models.txt`: BASE's DTBs (kernel and U-Boot) with the init
+  sequence and timing of PATH's; the generator refuses any other difference.
 - Clone models (M22): `ID@uboot SHA256 PATH` lines in `models.txt` pin
   each clone model's U-Boot control DTB; the image ships every one on p1
   as `uboot-<sha12>.dtb` (the R35S one too) and p1 `models.txt` names it

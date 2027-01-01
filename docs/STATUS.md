@@ -28,14 +28,15 @@ milestones "M25". Left: the second card (the user has none yet).
   NAME`, `boot`; a plain reboot returns to p2. Edit the frontend in
   `build/m25/src-sdl2`, then `build-frontend.sh mkpatch`.
 
-**M26, v2.0.1 (decision 124), in test:** `test128-m26b` has the J2ME core (FreeJ2ME-Plus of
+**M26, v2.0.1 (decision 124), in test:** `test128-m26c` has the J2ME core (FreeJ2ME-Plus of
 2026-12-17; newer ones don't start: `port/patches/cores/README`), the fonts Java needs (`/etc/fonts/conf.d/50-mustardos.conf`)
 and Mupen64Plus-pirry 1.5.2, whose source is public now (source bundle: `build/mupen64plus-pirry-src`). T2 passed:
 Java installed by the first game, MustardOS's test game at 60 fps (keys, pause, exit, saved data), a real 2006 game;
 N64 in emulator-survey. Next: round 46, then the release files and the publish script.
-New issues without an answer: #22 (left stick in the menus: staging writes `settings/advanced/stick_nav`, the
-frontend reads `sticknav`), #23 (hide empty folders, rename, delete), #24 (which panel), #25 (PS1 games don't
-start in DavStation, they do in SwanStation).
+The new issues, fixed in m26c (details and reply drafts in the local `docs/issues.md`, nothing posted yet):
+#22 the left stick moves the menus (`sticknav` 3, migrated once); #24 a model for the friend's clone
+(`models.txt` "@panel", never on a real console); #25 DavStation starts `.zip`/`.7z` games (unpacked first) and
+no longer takes another system's file for the PS1 BIOS. #23 needs no change (Customisation -> Folders -> Empty Folders).
 
 **Issue #19:** the % after a charge with the console off is confirmed right (cbox93,
 2026-12-30). The LED is fixed since m25g; `muos-led` was never seen on a clone by us.
@@ -66,13 +67,13 @@ phone leaves empty `Android/` and `LOST.DIR/` folders on p1 (harmless).
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 is in the console and runs **m26b**
-  since 2027-01-01 (m25k before it; `write-p2` after the trial-root T2; m25e came with
+  "R36S-V12 2023-08-18 Panel 0"; test128 is in the console and runs **m26c**
+  since 2027-01-01 (m26b and m25k before it; `write-p2` after the trial-root T2; m25e came with
   `muos-update` from v1.3.4.3; p3 was then
   formatted by the installer, twice, and put back from a
   backup, the games from the host and the PortMaster ports by harbourmaster): main = 5.10
   `Image-b420e73cc9da`, DTB `panel0-5346aacd6365`; previous = 5.10
-  `Image-8447404329a2`. `MUOS/trial/p2-previous.img` is m25k: `muos-root-trial`
+  `Image-8447404329a2`. `MUOS/trial/p2-previous.img` is m26b: `muos-root-trial`
   puts it back without a reflash.
 - **original32 holds the public image** (v2.0.0 of round 42 since 2026-12-30, exFAT;
   field updates only): never overwrite it. test128 is the only test card.
@@ -104,15 +105,15 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m26b.img.zst` (raw `3290f196…`, p2 `43196a9b…`; `build/m3a/test128-m26b.p2.img`) | m25k + J2ME and Mupen64Plus-pirry 1.5.2 | on test128 since 2027-01-01; round 46 open |
+| `dist/firmware/test128-m26c.img.zst` (raw `60c612cb…`, p2 `e862c492…`; `build/m3a/test128-m26c.p2.img`) | m26b + the fixes for issues 22, 24, 25 | on test128 since 2027-01-01; round 46 open |
+| `dist/firmware/test128-m26b.img.zst` (raw `3290f196…`, p2 `43196a9b…`; `build/m3a/test128-m26b.p2.img`) | m25k + J2ME and Mupen64Plus-pirry 1.5.2 | replaced by m26c the same day |
 | `dist/firmware/test128-m25k.img.zst` (raw `35b52828…`, p2 `01221a08…`; `build/m3a/test128-m25k.p2.img`) | m25j + RetroArch's shortcuts and bars, the rootfs of v2.0.0 | round 45 passed: **recovery since 2026-12-30** |
 | `dist/firmware/test128-m25j.img.zst` (raw `04d3e7a7…`, p2 `6fa87faa…`) | m25i + the answers to round 43 | round 44 passed but for RetroArch's menu; replaced by m25k |
-| `dist/firmware/test128-m25f.img.zst` (raw `a58403b3…`, p2 `c4abeae6…`; `build/m3a/test128-m25f.p2.img`) | m25e + the fixes of round 41 | round 42 passed; the recovery image before m25k |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v2.0.0 public | on GitHub (v2.0.0 = latest, 2026-12-30, the tree of m25k); local files deleted, but v2.0.0's `.img.xz` until original32 is updated | T3 ok |
 
 `port/packaging/storage-retention.json`: 5 of 5 versions (M2,
-m25f, m25j, m25k, m26b; m25f goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
+m25j, m25k, m26b, m26c; m26b goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
 v2.0.0 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
@@ -179,10 +180,13 @@ log): decisions.md.
 
 ## T3 queue
 
-Round 46 (m26b, 2027-01-01):
+Round 46 (m26c, 2027-01-01):
 1. Explorar -> Java J2ME-Platform -> Shooter: opens, plays, has sound.
 2. One or two of the user's own J2ME games in `ROMS/J2ME`: open, buttons, sound, exit, open again.
 3. Nintendo 64: a game with an automatic save goes on where it was; play a few minutes.
+4. Left stick: moves the main menu, a games list and Configuração, like the D-pad.
+5. PlayStation: a usual game opens, goes on where it was, plays, exits. Optional: one game inside a `.zip`
+   ("Unpacking the game" for about half a minute, then it opens; at once the second time).
 
 When there is a second card: its games appear in Conteúdo and open.
 
