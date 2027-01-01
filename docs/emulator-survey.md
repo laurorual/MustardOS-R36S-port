@@ -214,6 +214,12 @@ Wars, Quake II, Armorines, Forsaken 64 and Daikatana (RetroArch files; the
 player can remap in Pickles), and "no memory pak" for Chameleon Twist 1/2.
 Not measured on battery.
 
+**1.5.2 against 1.5.1 (2027-01-01, decision 124), in Pickles on m25k, on battery, 81-85 C, order
+alternated, pictures checked:** standing in GoldenEye's Dam 37-41 new frames/s and 97-100 % against 35-37 and
+94-97 % (two runs each); Donkey Kong 64's intro 30, Majora's Mask and Ocarina of Time attract scenes 20,
+Super Smash Bros. intro 43-60: the same on both. Memory +5 to +13 MB. Auto states made with 1.5.1 load in 1.5.2
+(Banjo-Kazooie, Mario Kart 64).
+
 ### GZDoom on Vulkan (2026-12-27, m21za, 5.10; asked by a Reddit user)
 
 PortMaster's Doom Engines ships GZDoom 4.14.2 (its default) and 4.11.3, both
