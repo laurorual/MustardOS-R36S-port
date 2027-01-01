@@ -10,6 +10,12 @@
 # A derived line "ID +BASE NODE:PROP=N NAME..." (BASE listed above it) is
 # BASE's DTB with one more delta, the u32 PROP of NODE set to N, shown as
 # NAME (2026-11-27: Panel 4 with vfront-porch 16, a user's dArkOSen DTB).
+# M26 (issue #24): "ID +BASE @panel NAME..." plus a line "ID@panel SHA256
+# PATH" below it is BASE's board with the panel of another pinned DTB: its
+# panel-init-sequence and the values of its native timing, in the kernel DTB
+# (with its delays) and in BASE's U-Boot control DTB (which keeps its own).
+# The wiring (reset, enable, supplies, backlight) and the exit sequence stay
+# BASE's.
 # M22: the clone models (dArkOSen's clone/ folders, rg351v board) also pin
 # their U-Boot control DTB, a line "ID@uboot SHA256 PATH" below the model's
 # own (every clone/ model needs one; copied unchanged). Their names end in
@@ -48,8 +54,22 @@ while read -r id want path; do
         cp "$src/$path" "$work/$m.uboot"
         continue
     fi
+    if [ "${id%@panel}" != "$id" ]; then
+        m=${id%@panel}
+        [ -f "$work/$m.panelof" ] || { echo "make-dtb-model: $id: no '@panel' model $m above it" >&2; exit 1; }
+        [ "$(sha256sum < "$src/$path" | cut -d' ' -f1)" = "$want" ] ||
+            { echo "make-dtb-model: $path does not match its pin" >&2; exit 1; }
+        cp "$src/$path" "$work/$m.panel"
+        continue
+    fi
     if [ "${want#+}" != "$want" ]; then
         base=${want#+} delta=${path%% *}
+        if [ "$delta" = @panel ] && [ -f "$work/$base.in.dtb" ]; then
+            cp "$work/$base.in.dtb" "$work/$id.in.dtb"; printf '%s\n' "$base" > "$work/$id.panelof"
+            c=; [ ! -f "$work/$base.uboot" ] || { cp "$work/$base.uboot" "$work/$id.uboot"; : > "$work/$id.clone"; c=' (clone)'; }
+            printf '%s\t%s%s\n' "$id" "${path#* }" "$c" >> "$work/names"
+            continue
+        fi
         [ -f "$work/$base.in.dtb" ] || { echo "make-dtb-model: $id: base $base not above it" >&2; exit 1; }
         case "$delta" in /*:*=*) ;; *) echo "make-dtb-model: $id: bad delta $delta" >&2; exit 1 ;; esac
         cp "$work/$base.in.dtb" "$work/$id.in.dtb"; printf '%s\n' "$delta" > "$work/$id.delta"
@@ -67,8 +87,34 @@ for f in "$work"/*.clone; do
     m=$(basename "$f" .clone)
     [ -f "$work/$m.uboot" ] || { echo "make-dtb-model: clone model $m has no @uboot line" >&2; exit 1; }
 done
+for f in "$work"/*.panelof; do
+    [ ! -e "$f" ] || [ -f "${f%.panelof}.panel" ] || { echo "make-dtb-model: $(basename "$f" .panelof) has no @panel line" >&2; exit 1; }
+done
 podman run --rm --network=none -v "$work:/d:z" localhost/muos-r35s-phase4-kernel:20261024 sh -euc '
 cd /d
+pn=/dsi@ff450000/panel@0
+native() { # DTB: the node of its native timing
+    want=$(fdtget -t u "$1" $pn/display-timings native-mode)
+    for t in $(fdtget -l "$1" $pn/display-timings); do
+        [ "$(fdtget -t u "$1" "$pn/display-timings/$t" phandle)" != "$want" ] || { echo "$pn/display-timings/$t"; return; }
+    done
+    echo "$1: no native timing" >&2; exit 1
+}
+panel() { # FROM TO [delays]
+    a=$(native "$1") b=$(native "$2"); [ -n "$a" ] && [ -n "$b" ]
+    for k in dsi,flags dsi,format dsi,lanes; do # the link itself must be the same
+        [ "$(fdtget -t u "$1" $pn $k)" = "$(fdtget -t u "$2" $pn $k)" ] || { echo "$1: $k differs" >&2; exit 1; }
+    done
+    # shellcheck disable=SC2046 # one argument per byte
+    fdtput -t bx "$2" $pn panel-init-sequence $(fdtget -t bx "$1" $pn panel-init-sequence)
+    for k in clock-frequency hactive hfront-porch hsync-len hback-porch vactive vfront-porch vsync-len vback-porch; do
+        fdtput -t u "$2" "$b" $k "$(fdtget -t u "$1" "$a" $k)"
+    done
+    [ -n "${3:-}" ] || return 0
+    for k in prepare reset init enable disable unprepare; do
+        fdtput -t u "$2" $pn $k-delay-ms "$(fdtget -t u "$1" $pn $k-delay-ms)"
+    done
+}
 for in in *.in.dtb; do
     id=${in%.in.dtb}; o=$id.dtb
     cp "$in" "$o"
@@ -85,6 +131,13 @@ for in in *.in.dtb; do
     if [ -f "$id.delta" ]; then
         d=$(cat "$id.delta"); np=${d%%=*}
         fdtput -t u "$o" "${np%:*}" "${np##*:}" "${d#*=}"
+    fi
+    if [ -f "$id.panel" ]; then
+        panel "$id.panel" "$o" delays
+        if [ -f "$id.uboot" ]; then
+            dtc -q -I dtb -O dts -o "$id.ub0.dts" "$id.uboot"; panel "$id.panel" "$id.uboot"
+            dtc -q -I dtb -O dts -o "$id.ub1.dts" "$id.uboot"
+        fi
     fi
     # M22: clones drop use-ext-amplifier (see the header)
     c=/i2c@ff180000/pmic@20/codec
@@ -131,6 +184,16 @@ while IFS=$'\t' read -r id name; do
         dl=$(cat "$work/$id.delta"); np=${dl%%=*}
         extra="^prop ${np%:*} ${np##*:}: <0x[0-9a-f]+> => <$(printf '0x%x' "${dl#*=}")>\$"
         grep -qE "$extra" "$d" || { echo "make-dtb-model: $id: delta $dl not applied" >&2; exit 1; }
+    fi
+    if [ -f "$work/$id.panel" ]; then # only the panel's data, in both DTBs
+        t='/dsi@ff450000/panel@0'
+        extra="^prop $t(/display-timings/[a-z0-9]+)? (panel-init-sequence|(prepare|reset|init|enable|disable|unprepare)-delay-ms|clock-frequency|[hv](front-porch|back-porch|sync-len)): "
+        grep -qE "^prop $t panel-init-sequence: " "$d" || { echo "make-dtb-model: $id: panel not applied" >&2; exit 1; }
+        if [ -f "$work/$id.uboot" ]; then
+            python3 "$repo/port/scripts/dts-delta.py" "$work/$id.ub0.dts" "$work/$id.ub1.dts" > "$work/$id.ub.diff"
+            grep -qE "^prop $t panel-init-sequence: " "$work/$id.ub.diff" && ! grep -vE "$extra" "$work/$id.ub.diff" ||
+                { echo "make-dtb-model: $id: unexpected U-Boot DTB diff" >&2; exit 1; }
+        fi
     fi
     usb='^$' # issue #3: the two host controllers, only on a vcc_wifi board
     if [ -f "$work/$id.wifi" ]; then

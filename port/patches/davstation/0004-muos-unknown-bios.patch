@@ -1,0 +1,21 @@
+muOS port: a file of a BIOS's size (512 KB, 4 MB) that is no known BIOS was
+used as one when MUOS/bios had no real PS1 BIOS: with only Saturn's (or
+another system's) in it every game stayed black, and the bundled OpenBIOS was
+never reached (issue #25). Such a file now has to start like every PS1 BIOS
+(lui t0, 0x13).
+--- a/src/core/bios.cpp
++++ b/src/core/bios.cpp
+@@ -406,6 +406,13 @@ std::optional<BIOS::Image> BIOS::FindBIOSImageInDirectory(ConsoleRegion region,
+     if (!found_image.has_value())
+       continue;
+ 
++    static constexpr u8 ps1_bios_start[] = {0x13, 0x00, 0x08, 0x3c};
++    if (!found_image->info && std::memcmp(found_image->data.data(), ps1_bios_start, sizeof(ps1_bios_start)) != 0)
++    {
++      WARNING_LOG("Skipping '{}': not a PS1 BIOS", fd.FileName.c_str());
++      continue;
++    }
++
+     // don't let an unknown bios take precedence over a known one
+     const bool region_match = (found_image->info && IsValidBIOSForRegion(region, found_image->info->region));
+     if (image.has_value() &&

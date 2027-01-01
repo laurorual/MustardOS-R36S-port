@@ -31,7 +31,7 @@
     "settings/general/bgm": "0",
     "settings/general/chime": "0",
     "settings/advanced/font": "2",
-    "settings/advanced/stick_nav": "1",
+    "settings/advanced/sticknav": "3",
     "settings/advanced/trust_power": "0",
     "settings/advanced/double_buffer": "0",
     "settings/remap/layout": "0",

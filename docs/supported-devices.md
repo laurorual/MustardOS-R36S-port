@@ -60,6 +60,7 @@ Clone names end in "(clone)" in the model selector. With the 5.10 kernel (the de
 | G80CA-MB V1.2-20250423 Panel 9 (clone) | ⚪ Untested |  |
 | G80CA-MB V1.3-20251212 Panel 8 (clone) | ⚪ Untested |  |
 | R36S-V12 2023-08-18 Variant 2 Panel 1 (clone) | ⚪ Untested |  |
+| R36S-V12 2023-08-18 Variant 2, Y3506 2601 panel (test) (clone) | ⚪ Untested | New in v2.0.1, not tried on a real console yet: for clones on which Variant 2 Panel 1 A shows no picture and whose original DTB has the panel of the Y3506 2601. (issue [#24](https://github.com/laurorual/MustardOS-R36S-port/issues/24)) |
 | R36S-V12 2023-08-18 Variant 3 Panel 3 (clone) | ⚪ Untested |  |
 | R36S-V12 2023-08-18 Variant 3 Panel A (clone) | ⚪ Untested |  |
 

@@ -191,7 +191,7 @@ echo "undervolt=$udn" >> "$bf/dtb-variants.txt"
 # every p1 DTB; models.txt (id, name) and the PC selectors go to the card
 # root. muos-model switches main to the chosen one.
 "$repo/port/scripts/make-dtb-model.sh" "$work/models" > "$work/models.list"
-[ "$(wc -l < "$work/models.list")" = "$(grep -v '^#' "$repo/port/packaging/models.txt" | grep -vc '^[^ ]*@uboot ')" ] ||
+[ "$(wc -l < "$work/models.list")" = "$(grep -v '^#' "$repo/port/packaging/models.txt" | grep -vcE '^[^ ]*@(uboot|panel) ')" ] ||
     { echo 'model DTBs missing' >&2; exit 1; }
 # M22: the U-Boot control DTBs (U-Boot loads p1
 # rk3326-muos-r35s-panel0-uboot.dtb): the R35S one from the base p1 and each

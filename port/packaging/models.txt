@@ -35,6 +35,9 @@ rk3326-d3 bde08408e406460d8e2b4fe1f6ef55be4acb71cc86bb596e06103a8dd255b39b r36s/
 # firmware's micro,gamepad pins, volume on rockchip,key "rk29-keypad");
 # each with its U-Boot control DTB (ID@uboot), which the selectors put on
 # p1 as rk3326-muos-r35s-panel0-uboot.dtb.
+# M26 (issue #24): "+BASE @panel" with an "ID@panel" line below it is BASE's
+# board with the panel of that DTB. Y3506 2601: dArkOSen's 60 Hz copy of it
+# (.hfront.bak); its current DTB and the stock one run the panel at 101 Hz.
 g80ca-mb-v12-20250422-panel-8 5ed62c7eac4cade10d8c54232c7c99f5f1e2a1cf38fe9d6f3d106be1b1f468aa clone/G80CA-MB V1.2-20250422 Panel 8/rk3326-r36s-linux.dtb
 g80ca-mb-v12-20250422-panel-8@uboot d7cfe8a0dec06842e08ec3199fb648ead2c88ee735aa7b725eb298a78693a41b clone/G80CA-MB V1.2-20250422 Panel 8/rg351v-uboot.dtb
 g80ca-mb-v12-20250422-panel-9 2b583bedcd9dc261b5e0f5a4eefc919d1232202ecaec3717864cf8d423717594 clone/G80CA-MB V1.2-20250422 Panel 9/rk3326-r36s-linux.dtb
@@ -57,6 +60,8 @@ r36s-v12-2023-08-18-variant-2-panel-1 62d3fd3a6b977589a2d35fb88847e0d323b719c450
 r36s-v12-2023-08-18-variant-2-panel-1@uboot 6a46d129abfe311576b1781ee07ddc5655dd9103eb914815b2b6418379de064f clone/R36S-V12 2023-08-18 Variant 2 Panel 1/rg351v-uboot.dtb
 r36s-v12-2023-08-18-variant-2-panel-1-a 4c0755b5a3782147b9e7460c26a0e0c494773598cacabaea323d6410a6bd6d4b clone/R36S-V12 2023-08-18 Variant 2 Panel 1 A/rk3326-r36s-linux.dtb
 r36s-v12-2023-08-18-variant-2-panel-1-a@uboot 6a46d129abfe311576b1781ee07ddc5655dd9103eb914815b2b6418379de064f clone/R36S-V12 2023-08-18 Variant 2 Panel 1 A/rg351v-uboot.dtb
+r36s-v12-2023-08-18-variant-2-y3506-2601 +r36s-v12-2023-08-18-variant-2-panel-1-a @panel R36S-V12 2023-08-18 Variant 2, Y3506 2601 panel (test)
+r36s-v12-2023-08-18-variant-2-y3506-2601@panel f5984c70c7a9208279e284ccf1597b0ed7a077a0af1a12240b032232675b6728 soysauce/Y3506_V05_20251215 2601/rk3326-r36s-linux.dtb.hfront.bak
 r36s-v12-2023-08-18-variant-3-panel-3 182e0d7e311033b4480e580f6d8fc834e7ae0cfaeeb9b40b4fdde6f714b6aaef clone/R36S-V12 2023-08-18 Variant 3 Panel 3/rk3326-r36s-linux.dtb
 r36s-v12-2023-08-18-variant-3-panel-3@uboot bb9397879e96a70c39b9b01574c4f563ee532b269b0ccdd0c87ed4767cf1cd30 clone/R36S-V12 2023-08-18 Variant 3 Panel 3/rg351v-uboot.dtb
 r36s-v12-2023-08-18-variant-3-panel-a 6520f43fa9100a3795c338cc1aae0a60afea0d06d4c2e31a469bd0cd10134199 clone/R36S-V12 2023-08-18 Variant 3 Panel A/rk3326-r36s-linux.dtb

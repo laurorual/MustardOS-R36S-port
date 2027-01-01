@@ -148,6 +148,16 @@ case "${1:-}" in
         printf '0\n' > "$port/config/visual/folderempty" && echo 'runtime: visual/folderempty -> 0 (hide empty folders)'
         echo empty-folders-hidden >> "$mig"; sync
     fi
+    # sticknav (issue #22): the left stick did nothing in the menus. The
+    # default was written under a name the frontend does not read
+    # (stick_nav), so it stayed at upstream's 0, D-pad Only. 3 = D-pad +
+    # L Stick; any other choice stays.
+    if ! grep -qx sticknav "$mig"; then
+        f=$port/config/settings/advanced/sticknav
+        case $(cat "$f" 2>/dev/null) in '' | 0) printf '3\n' > "$f" && echo 'runtime: settings/advanced/sticknav -> 3 (D-pad + L Stick)' ;; esac
+        rm -f "$port/config/settings/advanced/stick_nav"
+        echo sticknav >> "$mig"; sync
+    fi
     # n64-standalone (M7c T3, the user's choice): N64 defaults to the
     # standalone Mupen64Plus (Rice). The folder's old seed and per-game
     # assignments equal to it (mupen64plus-next through "mu-mupen64plus

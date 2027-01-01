@@ -44,6 +44,29 @@ run_guarded() {
     done
     return "$rc"
 }
+# Issue #25: DavStation and YabaSanshiro open no .zip or .7z (Pickles unpacks
+# them itself).
+# unpack_disc ARCHIVE: its disc image (the playlist or cue first, with the
+# files named after it) goes to MUOS/cache/archive of the same card, as for a
+# game inside a system's archive; $disc = the file to run. Empty: no disc in
+# it, damaged, or no room.
+unpack_disc() {
+    disc=; cache=${dir1%/}; cache=${cache%/*}/MUOS/cache/archive; list=$run/archive.list
+    /opt/muos/frontend/tool/muarchive list "$1" "$list" 2>&1 || return 1
+    for x in m3u cue chd pbp ccd mds iso img bin; do
+        entry=$(sed 1d "$list" | grep -i "\.$x\$" | sort | head -n 1)
+        [ -n "$entry" ] && break
+    done
+    rm -f "$list"
+    [ -n "$entry" ] || { say "no disc image in $1"; return 1; }
+    /opt/muos/frontend/module/muxmessage 0 "$(printf 'Unpacking the game\n\nPlease wait...')" > /dev/null 2>&1 & msg=$!
+    disc=$(/opt/muos/frontend/tool/muarchive extract "$1" "$entry" "$cache")
+    kill "$msg" 2>/dev/null; wait "$msg" 2>/dev/null
+    [ -f "$disc" ] && { say "unpacked $disc"; return 0; }
+    say "not unpacked: $1 ($entry; $(df -h "${cache%/*/*}" | awk 'END { print $4 }') free)"
+    disc=; /opt/muos/frontend/module/muxmessage 0 "$(printf 'This game could not be unpacked\n\nIs there enough free space?')" -d 4 > /dev/null 2>&1
+    return 1
+}
 foreground() { muvarctl set system foreground_process "$1" >/dev/null 2>&1 || :; }
 # Performance level (M25; a governor name before), as upstream launch.sh and
 # SET_DEFAULT_GOVERNOR: the content's request (/run/muos/governor, from muOS
@@ -368,7 +391,11 @@ launch_content() {
         foreground "$ext"
         runtime=external; [ "$ext" != retroarch ] || runtime=retroarch
         TRACK_SYSTEM=$assign TRACK_RUNTIME=$runtime "$track" "$name" "$core" "$content" start >> /opt/muos/log/frontend.log 2>&1 || :
-        if [ "$ext" = override ]; then
+        disc=$content
+        case $ext:$file in davstation:*.[zZ][iI][pP] | davstation:*.7[zZ] | yabasanshiro:*.[zZ][iI][pP] | yabasanshiro:*.7[zZ]) unpack_disc "$content" ;; esac
+        if [ -z "$disc" ]; then
+            false # unpack_disc said why
+        elif [ "$ext" = override ]; then
             say "override launcher $over"
             run_group "$levelbar" env PICKLES_SYSTEM="$assign" /bin/sh "$over" "$name" "$core" "$content"
         elif [ "$ext" = reader ]; then
@@ -439,13 +466,13 @@ launch_content() {
         elif [ "$ext" = flycast ] && case "$core $launch" in *ext-davcast*) true ;; *) false ;; esac; then
             run_child /usr/libexec/muos-flycast --dav ${fresh:+"$fresh"} "$content" >> /opt/muos/log/frontend.log 2>&1
         elif [ "$ext" = davstation ]; then
-            run_guarded /usr/libexec/muos-davstation ${fresh:+"$fresh"} "$content" >> /opt/muos/log/frontend.log 2>&1
+            run_guarded /usr/libexec/muos-davstation ${fresh:+"$fresh"} "$disc" >> /opt/muos/log/frontend.log 2>&1
         elif [ "$ext" = dsperate ]; then
             run_child "/usr/libexec/muos-$ext" ${fresh:+"$fresh"} "$content" >> /opt/muos/log/frontend.log 2>&1
         elif [ "$ext" = yabasanshiro ] && case "$core $launch" in *ext-yabasanshiro-pirry*) true ;; *) false ;; esac; then
-            run_child /usr/libexec/muos-yabasanshiro --pirry ${fresh:+"$fresh"} "$content" >> /opt/muos/log/frontend.log 2>&1
+            run_child /usr/libexec/muos-yabasanshiro --pirry ${fresh:+"$fresh"} "$disc" >> /opt/muos/log/frontend.log 2>&1
         else
-            run_child "/usr/libexec/muos-$ext" "$content" >> /opt/muos/log/frontend.log 2>&1
+            run_child "/usr/libexec/muos-$ext" "$disc" >> /opt/muos/log/frontend.log 2>&1
         fi
         rc=$?
         say "$ext exit rc=$rc"
