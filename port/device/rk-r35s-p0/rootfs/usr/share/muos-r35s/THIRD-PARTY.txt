@@ -148,7 +148,7 @@ Libretro cores
 - easyrpg, GPL-3.0 (inside it: liblcf, fmt, libxmp and pixman MIT, ICU Unicode-3.0, inih, Ogg, Vorbis, Opus, Opusfile and SpeexDSP BSD, mpg123 LGPL-2.1): https://github.com/EasyRPG/Player 49822362ff4fa3c9cae17d52625fdd8096e83498
 - flycastvl, GPL-2.0: https://github.com/flyinghead/flycast 4a913e063c95d1fae98afc64645831de0bcad57e
 - superwhizkid, GPL-2.0+ (Terminus font OFL-1.1): https://github.com/ryanmsartor/superwhizkid c8181b18c6ac3f5fae96d3469fe8b71fba1d243b
-- freej2me, GPL-3.0 (inside its jar: ObjectWeb ASM, BSD-3-Clause): https://github.com/TASEmulators/freej2me-plus 3069d5a0beea7f6f3f256ab55e1835dd712a0467
+- freej2me, GPL-3.0 (inside its jar: ObjectWeb ASM, BSD-3-Clause): https://github.com/TASEmulators/freej2me-plus 240ca7fa13bedbf86a5608596bc2dce2ce9c6f5a
   (np2kai, prboom and freej2me with port/patches/cores/NAME). Data in MUOS/bios: prboom.wad and ecwolf.pk3 (GPL-2.0), the
   Cave Story data (freeware, Studio Pixel), blueMSX's Machines and Databases with C-BIOS 0.23 (BSD-2-Clause,
   http://cbios.sourceforge.net/, licence in each C-BIOS folder; no proprietary machine ROMs).

@@ -1,8 +1,8 @@
 diff --git a/src/libretro/freej2me_libretro.c b/src/libretro/freej2me_libretro.c
-index 8fc3113..2ea551d 100644
+index 031fd57..6447aca 100644
 --- a/src/libretro/freej2me_libretro.c
 +++ b/src/libretro/freej2me_libretro.c
-@@ -1424,8 +1424,11 @@ void retro_run(void)
+@@ -1415,8 +1415,11 @@ void retro_run(void)
  				for (j=0; j<17; j++)
  				{
  					// the -3 and -5 are so that the tip of the pointer aligns with the position that will be clicked
@@ -16,7 +16,7 @@ index 8fc3113..2ea551d 100644
  					{
  						switch (joymouseDragging ? joymouseDragImage[(i*17)+j] : joymouseClickedImage[(i*17)+j])
  						{
-@@ -1448,8 +1451,11 @@ void retro_run(void)
+@@ -1439,8 +1442,11 @@ void retro_run(void)
  				for (j=0; j<17; j++)
  				{
  					// the -3 and -5 are so that the tip of the pointer aligns with the position that will be clicked

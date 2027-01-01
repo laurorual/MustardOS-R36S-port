@@ -89,7 +89,7 @@ gearboy https://github.com/drhelius/Gearboy d931cc2af9e66bc96c14c06789d129d8cec6
 easyrpg https://github.com/EasyRPG/Player 49822362ff4fa3c9cae17d52625fdd8096e83498 ef1dfe39b7623a451fc8238e9ecb75af89a8827b06e459df0bacdd1da40be6dd b/easyrpg_libretro.so GPL-3.0
 flycastvl https://github.com/flyinghead/flycast 4a913e063c95d1fae98afc64645831de0bcad57e e103f9b0b78c7d2db452db1dcdcbdb62f3a892b13353e9e7698b14ed5156ba56 flycastvl_libretro.so GPL-2.0
 superwhizkid https://github.com/ryanmsartor/superwhizkid c8181b18c6ac3f5fae96d3469fe8b71fba1d243b bb83a88c0e61163ad869c751b3132c1a5e8733714a9776bedd1a6ff225d61f15 b/superwhizkid_libretro.so GPL-2.0
-freej2me https://github.com/TASEmulators/freej2me-plus 3069d5a0beea7f6f3f256ab55e1835dd712a0467 c65679f2392527e6adab8b3ea8d19f2fc0885b3a7cf6a2d6cfc683d79409e3da freej2me_libretro.so GPL-3.0
+freej2me https://github.com/TASEmulators/freej2me-plus 240ca7fa13bedbf86a5608596bc2dce2ce9c6f5a b7c3e04bc0256ae21a98020132281fc0b26857837901a77ed64fca00941a0adc freej2me_libretro.so GPL-3.0
 EOF
 }
 # make invocation per core (inside the container, in the source dir)
@@ -161,7 +161,7 @@ make_cmd() {
         # M25 (2612 Release 2), roux's options: Flycast before its rewrite, without Vulkan
         flycastvl) echo 'make -j8 platform=arm64 TARGET_NAME=flycastvl FORCE_GLES=1 HAVE_VULKAN=0 HAVE_GENERIC_JIT=0 HAVE_OPENMP=0 AS="$CC"' ;;
         # decision 124 (J2ME), roux's recipe: the core and its Java side, built together (they share a pipe
-        # protocol); the JDK and ant are build tools only (tools below)
+        # protocol); newer pins do not start (port/patches/cores/README); the JDK and ant are build tools only (tools below)
         freej2me) echo '(export JAVA_HOME=/stage/tools/jdk; sh ../tools/ant/bin/ant -Dsource.version=8 -Dtarget.version=8 jar-libretro) && make -j8 -C src/libretro platform=unix && mv src/libretro/freej2me_plus_libretro.so freej2me_libretro.so' ;;
         superwhizkid) echo 'mkdir cc65 && tar -C cc65 -xf deps/cc65.tgz --strip-components=1 && (env -u CFLAGS -u LDFLAGS -u CROSS_COMPILE CC=gcc AR=ar LD=gcc make -s -j8 -C cc65/src ca65 ld65) && mkdir b && (cd b && $sdk/bin/cmake .. -DCMAKE_TOOLCHAIN_FILE=$sdk/share/buildroot/toolchainfile.cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DPython3_EXECUTABLE="$(command -v python3)" -DSUPERWHIZKID_CA65=/stage/src/cc65/bin/ca65 -DSUPERWHIZKID_LD65=/stage/src/cc65/bin/ld65 && make -j8 superwhizkid_libretro)' ;;
     esac

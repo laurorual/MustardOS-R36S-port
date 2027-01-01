@@ -15,7 +15,7 @@ fbneo_libretro.so 2026-11-28
 fceumm_libretro.so 2026-11-22
 flycast_libretro.so 2026-08-14
 flycastvl_libretro.so 2021-10-04
-freej2me_libretro.so 2026-12-31
+freej2me_libretro.so 2026-12-17
 gambatte_libretro.so 2026-11-27
 gearboy_libretro.so 2026-11-27
 gearcoleco_libretro.so 2026-11-27

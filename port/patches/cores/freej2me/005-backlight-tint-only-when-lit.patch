@@ -1,8 +1,8 @@
 diff --git a/src/org/recompile/mobile/PlatformGraphics.java b/src/org/recompile/mobile/PlatformGraphics.java
-index fe1e680..2a235d9 100644
+index 2dcff0e..c17c264 100644
 --- a/src/org/recompile/mobile/PlatformGraphics.java
 +++ b/src/org/recompile/mobile/PlatformGraphics.java
-@@ -440,7 +440,7 @@ public abstract class PlatformGraphics implements DirectGraphics,
+@@ -436,7 +436,7 @@ public abstract class PlatformGraphics implements DirectGraphics,
  		// called by MobilePlatform.flushGraphics/repaint
  		try
  		{
@@ -11,7 +11,7 @@ index fe1e680..2a235d9 100644
  
  			if(fastBlit && image.getDataBuffer() == canvasData)
  			{
-@@ -500,7 +500,7 @@ public abstract class PlatformGraphics implements DirectGraphics,
+@@ -496,7 +496,7 @@ public abstract class PlatformGraphics implements DirectGraphics,
  					for (i = x; i < x + width; i++)
  					{
  						// Only apply the backlight mask if Display, nokia's DeviceControl, or others request it for backlight effects.
