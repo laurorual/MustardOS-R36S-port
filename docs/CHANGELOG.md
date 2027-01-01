@@ -12,8 +12,8 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
 - **Nintendo 64: Mupen64Plus-pirry 1.5.2**, by pirrypirrypirry. From its author's notes:
   games with heavy drops gain the most, Mario Tennis (USA) is smooth, no white flicker in Ocarina
   of Time, and no thin lines in the logos of 1080° Snowboarding.
-- **The left stick moves in the menus** again, next to the D-pad. To change it: Configuration →
-  Advanced Settings → Menu Navigation (issue #22).
+- **The left stick moves in the menus** again, next to the D-pad. To change it: Configuration → X
+  (Advanced) → Input → Menu Navigation (issue #22).
 - **PlayStation games in `.zip` and `.7z` files start in DavStation** (Saturn ones in
   YabaSanshiro too). The first start unpacks the game to the card, which needs room for it and
   takes about half a minute (issue #25).
