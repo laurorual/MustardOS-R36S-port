@@ -14512,14 +14512,14 @@
    "path": "/opt/muos/share/core/freej2me_libretro.so",
    "type": "file",
    "mode": "755",
-   "sha256": "10efacdf69f741247360367da39ed508e34668162d2d2b805cab000e615f2f7a",
+   "sha256": "6f5ddbaec180b990ba51e26e43b9464efd8f9b761208b4c7fdbac03ab2e423cd",
    "origin": "build/m3c/cores/out/freej2me_libretro.so"
   },
   {
    "path": "/opt/muos/share/core/freej2me_plus-lr.jar",
    "type": "file",
    "mode": "644",
-   "sha256": "7cd3091c70189183e3204e2a0bf9288e013a9f884a94a189c63c3b8958f28ea4",
+   "sha256": "51a7f4046bb369dc7e0be557000ffc00b4538ce160923b1e4a4f2826852c0d94",
    "origin": "build/m3c/cores/out/freej2me_plus-lr.jar"
   }
  ],

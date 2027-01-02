@@ -208,6 +208,9 @@ status)
     ;;
 stop) podman stop --time=30 "$name" ;;
 image)
+    # `build` runs detached: an image made before it ends holds the previous rootfs.
+    ! running || { echo 'the build is still running; use status' >&2; exit 1; }
+    [ "$(cat "$m3a/logs/build.exit" 2>/dev/null)" = 0 ] || { echo 'the last build did not end well; use status' >&2; exit 1; }
     variant=developer
     [ "${3:-}" = --public ] && variant=public
     [ $# -eq 2 ] || [ "$variant" = public ] || { echo 'usage: image NAME [--public]' >&2; exit 2; }

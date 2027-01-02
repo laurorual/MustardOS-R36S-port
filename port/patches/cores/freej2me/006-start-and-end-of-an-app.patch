@@ -6,38 +6,20 @@ what happened), and one that ends by itself ends the session, where it left a bl
 (muOS R35S port, GPL-3.0)
 
 diff --git a/src/libretro/freej2me_libretro.c b/src/libretro/freej2me_libretro.c
-index 6447aca..8a34e37 100644
+diff --git a/src/libretro/freej2me_libretro.c b/src/libretro/freej2me_libretro.c
+index 6447aca..407aac2 100644
 --- a/src/libretro/freej2me_libretro.c
 +++ b/src/libretro/freej2me_libretro.c
-@@ -139,6 +139,7 @@ bool useAnalogAsEntireKeypad = false; // Enhancement for games like Time Crisis
- float analogDeadzone = 0.10f; // Additional Deadzone over libretro for input reads
+@@ -1310,6 +1310,9 @@ void retro_run(void)
+ 			// restart request received, honor it
+ 			if(frameHeader[13] == 1) { resetRequested = true; }
  
- bool stoppedRunning = false;
-+bool endedWell = false; // the Java side ended by itself, without an error
- bool resetRequested = false;
- unsigned int characterEncoding = 0; // Character encoding used by FreeJ2ME's app. Normally starts with UTF-8
- 
-@@ -1459,6 +1460,9 @@ void retro_run(void)
- 		}
- 	}
- 
-+	/* The app ended by itself: end the session too. After a failure the frontend tells what happened. */
-+	else if(endedWell) { Environ(RETRO_ENVIRONMENT_SHUTDOWN, NULL); }
++			// the app ended by itself: so does the session (a failure ends the Java side, and the frontend tells what happened)
++			else if(frameHeader[13] == 2) { Environ(RETRO_ENVIRONMENT_SHUTDOWN, NULL); }
 +
- 	/* send frame to libretro irrespective of FreeJ2ME running (for error messages) */
- 	Video(frame, frameWidth, frameHeight, sizeof(unsigned int) * frameWidth);
- 
-@@ -1774,7 +1778,9 @@ bool isRunning()
- 	if(stoppedRunning) { return false; } // If the app is no longer running, only a core restart can solve it
- #if defined(__linux__) || defined(__APPLE__)
- 	int status;
--	if(waitpid(javaProcess, &status, WNOHANG) == 0) { return true; }
-+	pid_t pid = waitpid(javaProcess, &status, WNOHANG);
-+	if(pid == 0) { return true; }
-+	endedWell = pid == javaProcess && WIFEXITED(status) && WEXITSTATUS(status) == 0;
- 
- 	log_fn(RETRO_LOG_INFO, "Java app is not running! Last known PID=%d \n", javaProcess);
- #elif _WIN32
+ 			if(preRumbleTime > 0)
+ 			{
+ 				log_fn(RETRO_LOG_INFO, "Received Vibration event of %d ms. Strength is 0x%04X\n", preRumbleTime, rumbleStrength);
 diff --git a/src/org/recompile/freej2me/Libretro.java b/src/org/recompile/freej2me/Libretro.java
 index d52eecf..a80f99d 100644
 --- a/src/org/recompile/freej2me/Libretro.java
@@ -127,21 +109,22 @@ index 485fa28..f25f686 100644
  		else if (key == Canvas.FIRE || key == Canvas.KEY_NUM5) { MIDletSelected = true; }
  	}
 diff --git a/src/org/recompile/mobile/MobilePlatform.java b/src/org/recompile/mobile/MobilePlatform.java
-index 86aa8da..85d1dc1 100644
+index 86aa8da..057ec8f 100644
 --- a/src/org/recompile/mobile/MobilePlatform.java
 +++ b/src/org/recompile/mobile/MobilePlatform.java
-@@ -1019,6 +1019,18 @@ public class MobilePlatform
+@@ -1019,6 +1019,19 @@ public class MobilePlatform
  		{
  			gcFrontbuffer.setColor(0,0,0);
  			gcFrontbuffer.fillRect(0, 0, lcdWidth, lcdHeight);
 +
-+			// There is no other app to open here: end, and the core ends with us. The app gets a moment to finish its saves.
++			// There is no other app to open here: the next frame's header asks the core to end the session, and the core
++			// ends this process. The app gets a moment to finish its saves.
 +			Thread end = new Thread("App-End")
 +			{
 +				public void run()
 +				{
 +					try { Thread.sleep(700); } catch (InterruptedException e) { }
-+					System.exit(0);
++					Mobile.libretroRestartRequested = 2;
 +				}
 +			};
 +			end.setDaemon(true);
