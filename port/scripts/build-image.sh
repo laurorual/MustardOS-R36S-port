@@ -53,6 +53,10 @@ stage_overlay() { # /opt/muos of 2612 and the port's rootfs (init-script links r
     "$repo/port/scripts/stage-supernova.sh" 2 notar > "$m3a/logs/stage.log"
     cp -a --reflink=auto "$repo/build/m25/stage-sdl2" "$m3a/overlay.tmp"
     rm -f "$m3a/overlay.tmp/opt/muos/supernova" # the trial roots' own mark
+    # 2612's musftpjail starts /usr/libexec/sftp-server in a chroot without
+    # libraries: the static one (Buildroot's link leads to gesftpserver)
+    install -d -m 0755 "$m3a/overlay.tmp/usr/libexec"
+    ln -sfn /opt/muos/bin/aarch64/sftp-server "$m3a/overlay.tmp/usr/libexec/sftp-server"
     # M15: Syncthing lives on p3 (muos-syncthing downloads its release)
     ln -sfn /userdata/MUOS/port/syncthing/bin/syncthing "$m3a/overlay.tmp/opt/muos/bin/syncthing"
     # M14: blueMSX system data from upstream's init/MUOS/bios (S91 seeds it

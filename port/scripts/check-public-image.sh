@@ -47,6 +47,15 @@ check "root has a password hash" root_hash
 cfg_off() { [ "$(debugfs -R "cat /opt/muos/config/web/$1" "$work/p2.img" 2>/dev/null)" = 0 ]; }
 check "web/sshd off by default" cfg_off sshd
 check "web/sftp off by default" cfg_off sftp
+# 2612's musftpjail starts /usr/libexec/sftp-server inside its jail, which has
+# no libraries: it must be the static server (v2.0.0 had the other one)
+# shellcheck disable=SC2329
+sftp_static() {
+    debugfs -R 'stat /usr/libexec/sftp-server' "$work/p2.img" 2>/dev/null | grep -F '/opt/muos/bin/aarch64/sftp-server' > /dev/null &&
+        debugfs -R "dump /opt/muos/bin/aarch64/sftp-server $work/sftp-server" "$work/p2.img" 2>/dev/null &&
+        ! readelf -l "$work/sftp-server" | grep INTERP > /dev/null
+}
+check "the SFTP of the menu starts the static server" sftp_static
 # shellcheck disable=SC2329
 p3_clean() {
     local l
