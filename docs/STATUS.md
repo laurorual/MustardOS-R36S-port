@@ -11,8 +11,8 @@ in `archive/`); hardware facts:
 ## Current phase
 
 Phase 5 (own-card firmware). M1–M22 and the first part of P3 are done;
-**v2.0.0 is GitHub's latest release** (2026-12-30); **m26e is the recovery
-image** (round 47 passed 2027-01-02).
+**v2.0.0 is GitHub's latest release** (2026-12-30); **m26h is the recovery
+image** (T2 2027-01-02; the user waived T3).
 
 **M25, 2612 Supernova -> v2.0.0: published 2026-12-30** (tag on `f97f040`, the 8 assets
 checked against the local files), on MustardOS **2612 Release 2** (decision 122), results in
@@ -28,12 +28,12 @@ milestones "M25". Left: the second card (the user has none yet).
   NAME`, `boot`; a plain reboot returns to p2. Edit the frontend in
   `build/m25/src-sdl2`, then `build-frontend.sh mkpatch`.
 
-**M26, v2.0.1 (decision 124), in test:** `test128-m26e` has the J2ME core (FreeJ2ME-Plus of
+**M26, v2.0.1 (decision 124), ready to publish:** `test128-m26h` has the J2ME core (FreeJ2ME-Plus of
 2026-12-17; newer ones don't start: `port/patches/cores/README`), the fonts Java needs (`/etc/fonts/conf.d/50-mustardos.conf`)
 and Mupen64Plus-pirry 1.5.2, whose source is public now (source bundle: `build/mupen64plus-pirry-src`). T2 passed:
 Java installed by the first game, MustardOS's test game at 60 fps (keys, pause, exit, saved data), a real 2006 game;
-N64 in emulator-survey. Rounds 46 and 47 passed. Next: round 48 (m26f: decision 125, patch 0013 and `unpack_disc`), then the release files, the
-publish script and the replies to the issues.
+N64 in emulator-survey. Rounds 46 to 48 passed. Zipped disc games: decision 125 (patches 0006 and 0013, `muos-disc`). Next: the user runs
+`build/release/publish-v2.0.1.sh`; then the replies to the issues and the clean-up of the published files.
 The new issues, fixed in m26c (details and reply drafts in the local `docs/issues.md`, nothing posted yet):
 #22 the left stick moves the menus (`sticknav` 3, migrated once); #24 a model for the friend's clone
 (`models.txt` "@panel", never on a real console); #25 DavStation starts `.zip`/`.7z` games (unpacked first) and
@@ -70,13 +70,13 @@ phone leaves empty `Android/` and `LOST.DIR/` folders on p1 (harmless).
 
 - **The R35S is the only bench device** (decision 78; the clone unit is
   gone: clone models get DTB-level checks only). Panel 0, DT model
-  "R36S-V12 2023-08-18 Panel 0"; test128 is in the console and runs **m26c**
-  since 2027-01-01 (m26b and m25k before it; `write-p2` after the trial-root T2; m25e came with
+  "R36S-V12 2023-08-18 Panel 0"; test128 is in the console and runs **m26h**
+  since 2027-01-02 (m26f, m26e and m26c before it; `write-p2` after the trial-root T2; m25e came with
   `muos-update` from v1.3.4.3; p3 was then
   formatted by the installer, twice, and put back from a
   backup, the games from the host and the PortMaster ports by harbourmaster): main = 5.10
   `Image-b420e73cc9da`, DTB `panel0-5346aacd6365`; previous = 5.10
-  `Image-8447404329a2`. `MUOS/trial/p2-previous.img` is m26b: `muos-root-trial`
+  `Image-8447404329a2`. `MUOS/trial/p2-previous.img` is m26f: `muos-root-trial`
   puts it back without a reflash.
 - **original32 holds the public image** (v2.0.0 of round 42 since 2026-12-30, exFAT;
   field updates only): never overwrite it. test128 is the only test card.
@@ -108,15 +108,15 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m26f.img.zst` (raw `d154f4c3…`, p2 `781e85ed…`; `build/m3a/test128-m26f.p2.img`) | m26e + zipped discs: copies stay, the question | on test128 since 2027-01-02; round 48 open |
-| `dist/firmware/test128-m26e.img.zst` (raw `3cd107aa…`, p2 `e2b1269c…`; `build/m3a/test128-m26e.p2.img`) | m26c + SFTP, J2ME sound and starts | round 47 passed: **recovery since 2027-01-02** |
+| `dist/firmware/test128-m26h.img.zst` (raw `b16087c4…`, p2 `abfaedc1…`; `build/m3a/test128-m26h.p2.img`) | m26f + delete is the default, the question about deleted archives; the rootfs of v2.0.1 | on test128: **recovery since 2027-01-02** |
+| `dist/firmware/test128-m26f.img.zst` (raw `d154f4c3…`, p2 `781e85ed…`; `build/m3a/test128-m26f.p2.img`) | m26e + zipped discs: copies stay, the question | round 48 passed |
+| `dist/firmware/test128-m26e.img.zst` (raw `3cd107aa…`, p2 `e2b1269c…`; `build/m3a/test128-m26e.p2.img`) | m26c + SFTP, J2ME sound and starts | round 47 passed; recovery on 2027-01-02 |
 | `dist/firmware/test128-m26c.img.zst` (raw `60c612cb…`, p2 `e862c492…`; `build/m3a/test128-m26c.p2.img`) | m26b + the fixes for issues 22, 24, 25 | round 46 passed but for SFTP and J2ME; replaced by m26e the same day |
-| `dist/firmware/test128-m25k.img.zst` (raw `35b52828…`, p2 `01221a08…`; `build/m3a/test128-m25k.p2.img`) | m25j + RetroArch's shortcuts and bars, the rootfs of v2.0.0 | round 45 passed; recovery until 2027-01-02 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v2.0.0 public | on GitHub (v2.0.0 = latest, 2026-12-30, the tree of m25k); local files deleted, but v2.0.0's `.img.xz` until original32 is updated | T3 ok |
 
 `port/packaging/storage-retention.json`: 5 of 5 versions (M2,
-m25k, m26c, m26e, m26f; m25k goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
+m26c, m26e, m26f, m26h; m26c goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
 v2.0.0 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
@@ -178,17 +178,13 @@ v2.0.0 as templates; Portuguese notes in `docs/releases/`.
 2. **A second emulator in Pickles?** (emulator-survey "Moving the other
    standalones into Pickles"). Recommended: try Flycast as an experiment only;
    it replaces the standalone if it is as fast.
-3. **Kept the archive, deleted it later** (asked 2027-01-02): today the game leaves the lists and its copy goes
-   without a word at the next unpacking (`disc_room`). Recommended: ask when the system's list opens, "keep the
-   game" (default, the copy takes the archive's place) or "delete the game too"; an archive that only got another
-   name (same size and date in `.source`) keeps its copy.
 The latest answered: 125 and 124 (M26), 118 to 123 (M25), 117 to 115 (v1.3.4.3), 113 (the installer's
 log): decisions.md.
 
 ## T3 queue
 
-Round 48 (m26f): the question and the second start work (2027-01-02, seen in the log too). Delete is the
-default now (source only, next image).
+Round 48 (m26f): the question and the second start work (2027-01-02, seen in the log too). m26h (delete is
+the default, several deleted archives): T2 only, the user waived T3.
 
 Round 47 (m26e): J2ME and SFTP passed (2027-01-02).
 

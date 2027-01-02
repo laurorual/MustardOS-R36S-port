@@ -176,6 +176,13 @@
     "Zipped Game": "Packat spel",
     "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "Spelet packas nu upp på kortet så att det öppnas snabbt från och med nästa gång.\n\nVill du behålla den packade filen också, eller radera den för att spara plats?",
     "Keep It": "Behåll",
-    "Delete It": "Radera"
+    "Delete It": "Radera",
+    "The zipped file of this game was deleted, but the unpacked game is still on the card:\n\n%s\n\nWhat should happen to the game?": "Spelets packade fil har raderats, men det uppackade spelet finns kvar på kortet:\n\n%s\n\nVad ska hända med spelet?",
+    "Keep the Game": "Behåll spelet",
+    "Delete the Game": "Radera spelet",
+    "Keep All": "Behåll alla",
+    "Delete All": "Radera alla",
+    "Choose One by One": "Välj ett i taget",
+    "The zipped files of these games were deleted, but the unpacked games are still on the card:\n\n%s": "Spelens packade filer har raderats, men de uppackade spelen finns kvar på kortet:\n\n%s"
   }
 }

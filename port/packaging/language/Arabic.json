@@ -176,6 +176,13 @@
     "Zipped Game": "لعبة مضغوطة",
     "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "سيتم فك ضغط اللعبة على البطاقة الآن لتفتح بسرعة من المرة القادمة.\n\nهل تريد الاحتفاظ بالملف المضغوط أيضًا أم حذفه لتوفير المساحة؟",
     "Keep It": "احتفاظ",
-    "Delete It": "حذف"
+    "Delete It": "حذف",
+    "The zipped file of this game was deleted, but the unpacked game is still on the card:\n\n%s\n\nWhat should happen to the game?": "تم حذف الملف المضغوط لهذه اللعبة، لكن اللعبة بعد فك ضغطها ما زالت على البطاقة:\n\n%s\n\nماذا نفعل باللعبة؟",
+    "Keep the Game": "الاحتفاظ باللعبة",
+    "Delete the Game": "حذف اللعبة",
+    "Keep All": "الاحتفاظ بالكل",
+    "Delete All": "حذف الكل",
+    "Choose One by One": "الاختيار واحدة تلو الأخرى",
+    "The zipped files of these games were deleted, but the unpacked games are still on the card:\n\n%s": "تم حذف الملفات المضغوطة لهذه الألعاب، لكن الألعاب بعد فك ضغطها ما زالت على البطاقة:\n\n%s"
   }
 }

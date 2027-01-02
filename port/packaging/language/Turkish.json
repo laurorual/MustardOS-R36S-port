@@ -176,6 +176,13 @@
     "Zipped Game": "Sıkıştırılmış oyun",
     "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "Oyun şimdi karta açılacak, böylece bir dahaki sefere hızlı başlayacak.\n\nSıkıştırılmış dosya da kalsın mı, yoksa yer kazanmak için silinsin mi?",
     "Keep It": "Kalsın",
-    "Delete It": "Sil"
+    "Delete It": "Sil",
+    "The zipped file of this game was deleted, but the unpacked game is still on the card:\n\n%s\n\nWhat should happen to the game?": "Bu oyunun sıkıştırılmış dosyası silindi, ama açılmış oyun hâlâ kartta:\n\n%s\n\nOyuna ne yapılsın?",
+    "Keep the Game": "Oyun kalsın",
+    "Delete the Game": "Oyunu sil",
+    "Keep All": "Hepsi kalsın",
+    "Delete All": "Hepsini sil",
+    "Choose One by One": "Tek tek seç",
+    "The zipped files of these games were deleted, but the unpacked games are still on the card:\n\n%s": "Bu oyunların sıkıştırılmış dosyaları silindi, ama açılmış oyunlar hâlâ kartta:\n\n%s"
   }
 }

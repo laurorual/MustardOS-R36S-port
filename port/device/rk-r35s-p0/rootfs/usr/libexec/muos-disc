@@ -1,0 +1,71 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Unpacked disc games whose .zip or .7z is gone (decision 125); the menu asks
+# what happens to them (muxshare.c ask_gone_discs).
+#   muos-disc orphans LIST       "KIB<TAB>COPY<TAB>NAME" lines. Settled here
+#                                without a question: an archive with another
+#                                name or folder (same size and date) takes its
+#                                copy along; a game that is there by itself
+#                                now (the player's own .cue, .chd...) needs no
+#                                copy; a move a power cut stopped is finished
+#   muos-disc keep|drop LIST [N] every game of LIST, or its line N: the copy
+#                                takes the archive's place, or is deleted
+run=/run/muos
+export LC_ALL=C.UTF-8 PATH=/opt/muos/frontend/tool:/usr/sbin:/usr/bin:/sbin:/bin LD_LIBRARY_PATH=/opt/muos/frontend/lib
+say() { printf '%s disc: %s\n' "$(cut -d' ' -f1 /proc/uptime)" "$*" >> /opt/muos/log/frontend-loop.log; }
+. "${MUOS_DISC_LIB:-/usr/libexec/muos-disc.lib.sh}"
+# keep COPY: $disc, its file to run, is named in the second line
+keep() {
+    cache=$1 arc=$(archive_of "$1")
+    disc=$(cat "$cache/.source" "$cache/.moving" 2>/dev/null | sed -n 2p); disc=$cache/${disc##*/}
+    [ -f "$disc" ] || { say "no disc in $cache"; return 1; }
+    replace_archive "$arc" && return 0
+    # files of that name are there: a folder of its own, which the menu opens
+    # as the game
+    n=${arc##*/}; n=${n%.*}; own=${arc%/*}/$n
+    [ ! -e "$own" ] && mkdir "$own" && replace_archive "$own/${arc##*/}" && rename_records "$arc" "$disc"
+}
+drop() { say "deleted $1"; rm -rf "$1"; }
+moved_archive() { # COPY ARCHIVE: the archive is elsewhere in its system's folder
+    stamp=$(sed -n 3p "$1/.source" 2>/dev/null); [ -n "$stamp" ] || return 1
+    m=${1%%/MUOS/cache/disc/*}; sys=${1#*/MUOS/cache/disc/}; sys=${sys%%/*}
+    find "$m/ROMS/$sys" -type f \( -iname '*.zip' -o -iname '*.7z' \) 2>/dev/null | while read -r f; do
+        [ "$(stat -c '%s %Y' "$f")" = "$stamp" ] || continue
+        new=$m/MUOS/cache/disc/${f#"$m/ROMS/"}
+        [ ! -e "$new/.source" ] || continue
+        rmdir "$new" 2>/dev/null; mkdir -p "${new%/*}"
+        mv "$1" "$new" || continue
+        { printf '%s\n' "$f"; sed 1d "$new/.source"; } > "$new/.source.new" && mv "$new/.source.new" "$new/.source"
+        say "$2 is $f now"; echo yes; break
+    done | grep -q yes
+}
+case ${1:-} in
+orphans)
+    : > "$2.new"
+    for m in /mnt/mmc /mnt/sdcard /mnt/usb ${MUOS_DISC_ROOT:-}; do
+        root=$m/MUOS/cache/disc; [ -d "$root" ] || continue
+        # folders kept to remember the question
+        find "$root" -mindepth 2 -type d \( -iname '*.zip' -o -iname '*.7z' \) | while read -r d; do
+            a=$(archive_of "$d"); [ ! -e "$a" ] || continue
+            rmdir "$d" 2>/dev/null && continue
+            main=$(cat "$d/.source" "$d/.moving" 2>/dev/null | sed -n 2p); main=${main##*/}
+            # no record: an unpacking that never ended
+            [ -n "$main" ] || { drop "$d"; continue; }
+            if [ -e "$d/.moving" ] && [ -f "$d/$main" ]; then keep "$d"; continue; fi
+            ! moved_archive "$d" "$a" || continue
+            n=${a##*/}; n=${n%.*}; there=
+            for e in m3u cue chd pbp ccd mds iso img bin; do [ ! -e "${a%/*}/$n.$e" ] || there=$e; done
+            if [ -n "$there" ] || [ ! -f "$d/$main" ]; then drop "$d"; continue; fi
+            printf '%s\t%s\t%s\n' "$(du -sk "$d" | cut -f1)" "$d" "$n" >> "$2.new"
+        done
+    done
+    sort -t "$(printf '\t')" -k 3 "$2.new" > "$2"; rm -f "$2.new" ;;
+keep | drop)
+    rc=0
+    { if [ -n "${3:-}" ]; then sed -n "${3}p" "$2"; else cat "$2"; fi; } > "$2.now"
+    while IFS="$(printf '\t')" read -r _ d _; do
+        [ ! -d "$d" ] || [ -e "$(archive_of "$d")" ] || "$1" "$d" || rc=1
+    done < "$2.now"
+    rm -f "$2.now"; sync; exit $rc ;;
+*) sed -n '3,16p' "$0"; exit 2 ;;
+esac

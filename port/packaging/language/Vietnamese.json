@@ -176,6 +176,13 @@
     "Zipped Game": "Trò chơi nén",
     "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "Trò chơi sẽ được giải nén vào thẻ ngay bây giờ để lần sau mở nhanh hơn.\n\nGiữ cả tệp nén hay xóa nó để tiết kiệm dung lượng?",
     "Keep It": "Giữ lại",
-    "Delete It": "Xóa"
+    "Delete It": "Xóa",
+    "The zipped file of this game was deleted, but the unpacked game is still on the card:\n\n%s\n\nWhat should happen to the game?": "Tệp nén của trò chơi này đã bị xóa, nhưng trò chơi đã giải nén vẫn còn trên thẻ:\n\n%s\n\nLàm gì với trò chơi?",
+    "Keep the Game": "Giữ trò chơi",
+    "Delete the Game": "Xóa trò chơi",
+    "Keep All": "Giữ tất cả",
+    "Delete All": "Xóa tất cả",
+    "Choose One by One": "Chọn từng trò một",
+    "The zipped files of these games were deleted, but the unpacked games are still on the card:\n\n%s": "Tệp nén của các trò chơi này đã bị xóa, nhưng các trò chơi đã giải nén vẫn còn trên thẻ:\n\n%s"
   }
 }

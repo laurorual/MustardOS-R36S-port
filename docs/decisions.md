@@ -465,7 +465,9 @@ overrides an earlier one where they conflict (noted inline).
     comparison with 1.5.1 on the console.
 125. (2027-01-02, the user) Zipped disc games (DavStation, YabaSanshiro): the unpacked copy of
     every game stays on the card, and the first time the menu asks whether to delete the zipped
-    file to save space (default since round 48) or keep it.
+    file to save space (default since round 48) or keep it. An archive that was kept and is
+    deleted later: one question for all such games when a list opens (keep, the default, or
+    delete; one by one on request); a renamed or moved archive keeps its copy.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

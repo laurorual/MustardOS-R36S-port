@@ -176,6 +176,13 @@
     "Zipped Game": "Zabalená hra",
     "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "Hra se teď rozbalí na kartu, aby se od příště otevírala rychle.\n\nPonechat i zabalený soubor, nebo ho smazat a ušetřit místo?",
     "Keep It": "Ponechat",
-    "Delete It": "Smazat"
+    "Delete It": "Smazat",
+    "The zipped file of this game was deleted, but the unpacked game is still on the card:\n\n%s\n\nWhat should happen to the game?": "Zabalený soubor této hry byl smazán, ale rozbalená hra je stále na kartě:\n\n%s\n\nCo se hrou udělat?",
+    "Keep the Game": "Ponechat hru",
+    "Delete the Game": "Smazat hru",
+    "Keep All": "Ponechat všechny",
+    "Delete All": "Smazat všechny",
+    "Choose One by One": "Vybrat jednu po druhé",
+    "The zipped files of these games were deleted, but the unpacked games are still on the card:\n\n%s": "Zabalené soubory těchto her byly smazány, ale rozbalené hry jsou stále na kartě:\n\n%s"
   }
 }

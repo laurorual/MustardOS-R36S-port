@@ -55,7 +55,14 @@
     "Zipped Game": "Jogo compactado",
     "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "O jogo será descompactado no cartão agora, para abrir rápido a partir da próxima vez.\n\nManter também o arquivo compactado ou apagá-lo para economizar espaço?",
     "Keep It": "Manter",
-    "Delete It": "Apagar"
+    "Delete It": "Apagar",
+    "The zipped file of this game was deleted, but the unpacked game is still on the card:\n\n%s\n\nWhat should happen to the game?": "O arquivo compactado deste jogo foi apagado, mas o jogo descompactado continua no cartão:\n\n%s\n\nO que fazer com o jogo?",
+    "Keep the Game": "Manter o jogo",
+    "Delete the Game": "Apagar o jogo",
+    "Keep All": "Manter todos",
+    "Delete All": "Apagar todos",
+    "Choose One by One": "Escolher um por um",
+    "The zipped files of these games were deleted, but the unpacked games are still on the card:\n\n%s": "Os arquivos compactados destes jogos foram apagados, mas os jogos descompactados continuam no cartão:\n\n%s"
   },
   "muxapp": {
     "This application did not come with MustardOS, so we cannot vouch for how it behaves or help when it misbehaves.\n\nPlease take any problems with it to whoever wrote it.\n\nThis is only mentioned once!": "Este aplicativo não veio com o MustardOS, então não podemos garantir como ele se comporta nem ajudar quando ele apresentar problemas.\n\nLeve qualquer problema a quem o criou.\n\nEste aviso aparece só uma vez!",

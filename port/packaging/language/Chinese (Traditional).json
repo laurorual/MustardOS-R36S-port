@@ -100,7 +100,14 @@
     "Zipped Game": "壓縮的遊戲",
     "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "現在會將遊戲解壓縮到記憶卡，下次起即可快速開啟。\n\n要同時保留壓縮檔，還是刪除它以節省空間？",
     "Keep It": "保留",
-    "Delete It": "刪除"
+    "Delete It": "刪除",
+    "The zipped file of this game was deleted, but the unpacked game is still on the card:\n\n%s\n\nWhat should happen to the game?": "此遊戲的壓縮檔已刪除，但解壓縮後的遊戲仍在記憶卡上：\n\n%s\n\n要如何處理此遊戲？",
+    "Keep the Game": "保留遊戲",
+    "Delete the Game": "刪除遊戲",
+    "Keep All": "全部保留",
+    "Delete All": "全部刪除",
+    "Choose One by One": "逐一選擇",
+    "The zipped files of these games were deleted, but the unpacked games are still on the card:\n\n%s": "這些遊戲的壓縮檔已刪除，但解壓縮後的遊戲仍在記憶卡上：\n\n%s"
   },
   "muweb": {
     "Battery Change While Off": "關機期間電量變化",

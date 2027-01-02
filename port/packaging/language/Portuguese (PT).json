@@ -176,6 +176,13 @@
     "Zipped Game": "Jogo comprimido",
     "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "O jogo vai ser descomprimido para o cartão agora, para abrir depressa a partir da próxima vez.\n\nManter também o ficheiro comprimido ou eliminá-lo para poupar espaço?",
     "Keep It": "Manter",
-    "Delete It": "Eliminar"
+    "Delete It": "Eliminar",
+    "The zipped file of this game was deleted, but the unpacked game is still on the card:\n\n%s\n\nWhat should happen to the game?": "O ficheiro comprimido deste jogo foi eliminado, mas o jogo descomprimido continua no cartão:\n\n%s\n\nO que fazer com o jogo?",
+    "Keep the Game": "Manter o jogo",
+    "Delete the Game": "Eliminar o jogo",
+    "Keep All": "Manter todos",
+    "Delete All": "Eliminar todos",
+    "Choose One by One": "Escolher um a um",
+    "The zipped files of these games were deleted, but the unpacked games are still on the card:\n\n%s": "Os ficheiros comprimidos destes jogos foram eliminados, mas os jogos descomprimidos continuam no cartão:\n\n%s"
   }
 }

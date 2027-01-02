@@ -176,6 +176,13 @@
     "Zipped Game": "Joc comprimat",
     "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "Jocul va fi dezarhivat acum pe card, ca să se deschidă repede de data viitoare.\n\nPăstrezi și fișierul comprimat sau îl ștergi ca să economisești spațiu?",
     "Keep It": "Păstrează",
-    "Delete It": "Șterge"
+    "Delete It": "Șterge",
+    "The zipped file of this game was deleted, but the unpacked game is still on the card:\n\n%s\n\nWhat should happen to the game?": "Fișierul comprimat al acestui joc a fost șters, dar jocul dezarhivat este încă pe card:\n\n%s\n\nCe facem cu jocul?",
+    "Keep the Game": "Păstrează jocul",
+    "Delete the Game": "Șterge jocul",
+    "Keep All": "Păstrează toate",
+    "Delete All": "Șterge toate",
+    "Choose One by One": "Alege unul câte unul",
+    "The zipped files of these games were deleted, but the unpacked games are still on the card:\n\n%s": "Fișierele comprimate ale acestor jocuri au fost șterse, dar jocurile dezarhivate sunt încă pe card:\n\n%s"
   }
 }

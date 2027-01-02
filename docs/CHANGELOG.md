@@ -19,11 +19,15 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
 - **The left stick moves in the menus** again, next to the D-pad. To change it: Configuration → X
   (Advanced) → Input → Menu Navigation (issue #22).
 - **PlayStation games in `.zip` and `.7z` files start in DavStation** (Saturn ones in
-  YabaSanshiro too). The first start unpacks the game to the card, which needs room for it and
-  takes up to a minute and a half (`.zip` is faster than `.7z`); from then on it opens at once. That first time the console asks
-  whether to keep the zipped file or delete it to save space (issue #25). When the card is
-  full, the unpacked game you have not played for the longest time makes room; your zipped
-  file is never deleted without your choice.
+  YabaSanshiro too; issue #25). The first start unpacks the game to the card, which needs room
+  for it and takes up to a minute and a half (`.zip` is faster than `.7z`); from then on it opens
+  at once. That first time the console asks whether to delete the zipped file, to save space, or
+  keep it.
+- If you kept a zipped file and delete it later, the console asks what to do with the unpacked
+  game (or games: all at once, or one by one). A file you only rename or move to another folder
+  of the same system needs no answer.
+- When the card is full, the unpacked game you have not played for the longest time makes room;
+  its zipped file stays.
 - PlayStation games no longer stay black when `MUOS/bios` has another system's BIOS but none for
   the PlayStation.
 - **SFTP works again.** In v2.0.0 the login was accepted and the connection closed at once.

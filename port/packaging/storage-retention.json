@@ -11,15 +11,6 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m25k": {
-      "reason": "m25j + RetroArch with Pickles' shortcuts and the bars over its menu; the rootfs for v2.0.0; round 45 passed, recovery until 2027-01-02",
-      "files": [
-        "dist/firmware/test128-m25k.img.zst",
-        "dist/firmware/test128-m25k.img.zst.sha256",
-        "dist/firmware/test128-m25k.manifest",
-        "build/m3a/test128-m25k.p2.img"
-      ]
-    },
     "test128-m26c": {
       "reason": "m26b + the fixes for issues 22, 24 and 25 (left stick, zipped discs and the BIOS search in DavStation, the Y3506 2601 panel model); round 46 passed but for SFTP and J2ME",
       "files": [
@@ -39,12 +30,21 @@
       ]
     },
     "test128-m26f": {
-      "reason": "m26e + zipped disc games: every unpacked copy stays, the menu asks once whether the archive goes (decision 125); round 48 open",
+      "reason": "m26e + zipped disc games: every unpacked copy stays, the menu asks once whether the archive goes (decision 125); round 48 passed 2027-01-02",
       "files": [
         "dist/firmware/test128-m26f.img.zst",
         "dist/firmware/test128-m26f.img.zst.sha256",
         "dist/firmware/test128-m26f.manifest",
         "build/m3a/test128-m26f.p2.img"
+      ]
+    },
+    "test128-m26h": {
+      "reason": "m26f + delete is the default, the question about unpacked games whose archive was deleted (decision 125); the rootfs of v2.0.1; RECOVERY since 2027-01-02",
+      "files": [
+        "dist/firmware/test128-m26h.img.zst",
+        "dist/firmware/test128-m26h.img.zst.sha256",
+        "dist/firmware/test128-m26h.manifest",
+        "build/m3a/test128-m26h.p2.img"
       ]
     }
   },

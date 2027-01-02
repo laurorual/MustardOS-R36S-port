@@ -176,6 +176,13 @@
     "Zipped Game": "Сжатая игра",
     "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "Сейчас игра будет распакована на карту, чтобы в следующий раз она открывалась быстро.\n\nОставить и сжатый файл или удалить его, чтобы сэкономить место?",
     "Keep It": "Оставить",
-    "Delete It": "Удалить"
+    "Delete It": "Удалить",
+    "The zipped file of this game was deleted, but the unpacked game is still on the card:\n\n%s\n\nWhat should happen to the game?": "Сжатый файл этой игры удалён, но распакованная игра всё ещё на карте:\n\n%s\n\nЧто сделать с игрой?",
+    "Keep the Game": "Оставить игру",
+    "Delete the Game": "Удалить игру",
+    "Keep All": "Оставить все",
+    "Delete All": "Удалить все",
+    "Choose One by One": "Выбрать по одной",
+    "The zipped files of these games were deleted, but the unpacked games are still on the card:\n\n%s": "Сжатые файлы этих игр удалены, но распакованные игры всё ещё на карте:\n\n%s"
   }
 }

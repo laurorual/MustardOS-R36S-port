@@ -176,6 +176,13 @@
     "Zipped Game": "Joc comprimit",
     "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "El joc es descomprimirà ara a la targeta perquè s'òbriga ràpid a partir de la pròxima vegada.\n\nVoleu conservar també el fitxer comprimit o esborrar-lo per a estalviar espai?",
     "Keep It": "Conserva",
-    "Delete It": "Esborra"
+    "Delete It": "Esborra",
+    "The zipped file of this game was deleted, but the unpacked game is still on the card:\n\n%s\n\nWhat should happen to the game?": "El fitxer comprimit d'este joc s'ha esborrat, però el joc descomprimit encara és a la targeta:\n\n%s\n\nQuè voleu fer amb el joc?",
+    "Keep the Game": "Conserva el joc",
+    "Delete the Game": "Esborra el joc",
+    "Keep All": "Conserva'ls tots",
+    "Delete All": "Esborra'ls tots",
+    "Choose One by One": "Tria'ls un per un",
+    "The zipped files of these games were deleted, but the unpacked games are still on the card:\n\n%s": "Els fitxers comprimits d'estos jocs s'han esborrat, però els jocs descomprimits encara són a la targeta:\n\n%s"
   }
 }

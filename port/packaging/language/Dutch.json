@@ -176,6 +176,13 @@
     "Zipped Game": "Ingepakt spel",
     "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "Het spel wordt nu op de kaart uitgepakt, zodat het vanaf de volgende keer snel opent.\n\nHet ingepakte bestand ook bewaren, of verwijderen om ruimte te besparen?",
     "Keep It": "Bewaren",
-    "Delete It": "Verwijderen"
+    "Delete It": "Verwijderen",
+    "The zipped file of this game was deleted, but the unpacked game is still on the card:\n\n%s\n\nWhat should happen to the game?": "Het ingepakte bestand van dit spel is verwijderd, maar het uitgepakte spel staat nog op de kaart:\n\n%s\n\nWat moet er met het spel gebeuren?",
+    "Keep the Game": "Spel bewaren",
+    "Delete the Game": "Spel verwijderen",
+    "Keep All": "Alles bewaren",
+    "Delete All": "Alles verwijderen",
+    "Choose One by One": "Eén voor één kiezen",
+    "The zipped files of these games were deleted, but the unpacked games are still on the card:\n\n%s": "De ingepakte bestanden van deze spellen zijn verwijderd, maar de uitgepakte spellen staan nog op de kaart:\n\n%s"
   }
 }

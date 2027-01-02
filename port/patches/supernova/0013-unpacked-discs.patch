@@ -207,7 +207,7 @@ index 5a9060b..0e35f51 100755
          write_text_to_file(MUOS_IDX_LOAD, "w", INT, content_strip_saved_index(current_item_index));
  
 diff --git a/module/muxhistory.c b/module/muxhistory.c
-index e2aeb5a..42a4f61 100755
+index e2aeb5a..300360b 100755
 --- a/module/muxhistory.c
 +++ b/module/muxhistory.c
 @@ -317,7 +317,7 @@ static void process_load(const int from_start) {
@@ -219,8 +219,16 @@ index e2aeb5a..42a4f61 100755
  
      play_sound(snd_confirm);
  
+@@ -932,6 +932,7 @@ int muxhistory_main(const int his_index) {
+ 
+     list_nav_set_callbacks(list_nav_prev, list_nav_next);
+     init_input(&input_opts, 1);
++    ask_gone_discs("history");
+     mux_input_task(&input_opts);
+ 
+     transition_box_art_destroy();
 diff --git a/module/muxplore.c b/module/muxplore.c
-index 7baea00..4dee3d2 100755
+index 7baea00..3882d68 100755
 --- a/module/muxplore.c
 +++ b/module/muxplore.c
 @@ -1055,7 +1055,9 @@ static void process_load(const int from_start) {
@@ -234,3 +242,11 @@ index 7baea00..4dee3d2 100755
          return;
  
      play_sound(snd_confirm);
+@@ -1968,6 +1970,7 @@ int muxplore_main(const int index, char *dir) {
+ 
+     list_nav_set_callbacks(list_nav_prev, list_nav_next);
+     init_input(&input_opts, 1);
++    ask_gone_discs("explore");
+     mux_input_task(&input_opts);
+ 
+     transition_box_art_destroy();

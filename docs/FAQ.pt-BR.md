@@ -200,8 +200,10 @@ tirar o cartão.
 **Meus jogos de PlayStation estão em `.zip` ou `.7z`. Funciona?**
 Sim (desde a v2.0.1, e também com os de Saturn). Na primeira vez que você
 abre um deles, o console descompacta o jogo no cartão, o que leva até
-um minuto e meio, e pergunta se quer manter o arquivo compactado ou
-apagá-lo para economizar espaço. Daí em diante, o jogo abre na hora.
+um minuto e meio, e pergunta se quer apagar o arquivo compactado,
+para economizar espaço, ou mantê-lo. Daí em diante, o jogo abre na hora.
+Se você mantiver o arquivo e apagá-lo outro dia, o console pergunta o que
+fazer com o jogo descompactado.
 Para ocupar pouco espaço e não esperar nada, converta o disco para `.chd`
 no PC.
 

@@ -176,6 +176,13 @@
     "Zipped Game": "بازی فشرده",
     "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "بازی اکنون روی کارت باز می‌شود تا از دفعه بعد سریع اجرا شود.\n\nفایل فشرده هم نگه داشته شود یا برای صرفه‌جویی در فضا حذف شود؟",
     "Keep It": "نگه داشتن",
-    "Delete It": "حذف"
+    "Delete It": "حذف",
+    "The zipped file of this game was deleted, but the unpacked game is still on the card:\n\n%s\n\nWhat should happen to the game?": "فایل فشرده این بازی حذف شده، اما بازی بازشده هنوز روی کارت است:\n\n%s\n\nبا بازی چه شود؟",
+    "Keep the Game": "نگه داشتن بازی",
+    "Delete the Game": "حذف بازی",
+    "Keep All": "نگه داشتن همه",
+    "Delete All": "حذف همه",
+    "Choose One by One": "انتخاب یکی‌یکی",
+    "The zipped files of these games were deleted, but the unpacked games are still on the card:\n\n%s": "فایل‌های فشرده این بازی‌ها حذف شده‌اند، اما بازی‌های بازشده هنوز روی کارت هستند:\n\n%s"
   }
 }

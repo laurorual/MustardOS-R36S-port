@@ -176,6 +176,13 @@
     "Zipped Game": "ज़िप किया हुआ गेम",
     "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "गेम को अभी कार्ड पर अनपैक किया जाएगा, ताकि अगली बार से यह जल्दी खुले।\n\nज़िप फ़ाइल भी रखें, या जगह बचाने के लिए उसे हटाएँ?",
     "Keep It": "रखें",
-    "Delete It": "हटाएँ"
+    "Delete It": "हटाएँ",
+    "The zipped file of this game was deleted, but the unpacked game is still on the card:\n\n%s\n\nWhat should happen to the game?": "इस गेम की ज़िप फ़ाइल हटा दी गई, लेकिन अनपैक किया हुआ गेम अब भी कार्ड पर है:\n\n%s\n\nगेम का क्या करें?",
+    "Keep the Game": "गेम रखें",
+    "Delete the Game": "गेम हटाएँ",
+    "Keep All": "सभी रखें",
+    "Delete All": "सभी हटाएँ",
+    "Choose One by One": "एक-एक करके चुनें",
+    "The zipped files of these games were deleted, but the unpacked games are still on the card:\n\n%s": "इन गेम की ज़िप फ़ाइलें हटा दी गईं, लेकिन अनपैक किए हुए गेम अब भी कार्ड पर हैं:\n\n%s"
   }
 }

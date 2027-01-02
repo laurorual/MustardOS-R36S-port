@@ -176,6 +176,13 @@
     "Zipped Game": "압축된 게임",
     "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "다음부터 빠르게 열리도록 지금 게임의 압축을 카드에 풉니다.\n\n압축 파일도 보관할까요, 아니면 공간을 아끼기 위해 삭제할까요?",
     "Keep It": "보관",
-    "Delete It": "삭제"
+    "Delete It": "삭제",
+    "The zipped file of this game was deleted, but the unpacked game is still on the card:\n\n%s\n\nWhat should happen to the game?": "이 게임의 압축 파일은 삭제되었지만 압축을 푼 게임은 아직 카드에 있습니다:\n\n%s\n\n이 게임을 어떻게 할까요?",
+    "Keep the Game": "게임 보관",
+    "Delete the Game": "게임 삭제",
+    "Keep All": "모두 보관",
+    "Delete All": "모두 삭제",
+    "Choose One by One": "하나씩 선택",
+    "The zipped files of these games were deleted, but the unpacked games are still on the card:\n\n%s": "이 게임들의 압축 파일은 삭제되었지만 압축을 푼 게임은 아직 카드에 있습니다:\n\n%s"
   }
 }

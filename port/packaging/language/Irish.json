@@ -176,6 +176,13 @@
     "Zipped Game": "Cluiche comhbhrúite",
     "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "Díphacálfar an cluiche ar an gcárta anois, le go n-osclóidh sé go tapa ón gcéad uair eile.\n\nAn gcoinneofar an comhad comhbhrúite freisin, nó an scriosfar é chun spás a shábháil?",
     "Keep It": "Coinnigh",
-    "Delete It": "Scrios"
+    "Delete It": "Scrios",
+    "The zipped file of this game was deleted, but the unpacked game is still on the card:\n\n%s\n\nWhat should happen to the game?": "Scriosadh comhad comhbhrúite an chluiche seo, ach tá an cluiche díphacáilte fós ar an gcárta:\n\n%s\n\nCad ba cheart a dhéanamh leis an gcluiche?",
+    "Keep the Game": "Coinnigh an cluiche",
+    "Delete the Game": "Scrios an cluiche",
+    "Keep All": "Coinnigh uile",
+    "Delete All": "Scrios uile",
+    "Choose One by One": "Roghnaigh ceann ar cheann",
+    "The zipped files of these games were deleted, but the unpacked games are still on the card:\n\n%s": "Scriosadh comhaid chomhbhrúite na gcluichí seo, ach tá na cluichí díphacáilte fós ar an gcárta:\n\n%s"
   }
 }

@@ -176,6 +176,13 @@
     "Zipped Game": "Komprimirana igra",
     "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "Igra će se sada raspakirati na karticu kako bi se od sljedećeg puta brzo otvarala.\n\nZadržati i komprimiranu datoteku ili je izbrisati radi uštede prostora?",
     "Keep It": "Zadrži",
-    "Delete It": "Izbriši"
+    "Delete It": "Izbriši",
+    "The zipped file of this game was deleted, but the unpacked game is still on the card:\n\n%s\n\nWhat should happen to the game?": "Komprimirana datoteka ove igre je izbrisana, ali je raspakirana igra još na kartici:\n\n%s\n\nŠto učiniti s igrom?",
+    "Keep the Game": "Zadrži igru",
+    "Delete the Game": "Izbriši igru",
+    "Keep All": "Zadrži sve",
+    "Delete All": "Izbriši sve",
+    "Choose One by One": "Odaberi jednu po jednu",
+    "The zipped files of these games were deleted, but the unpacked games are still on the card:\n\n%s": "Komprimirane datoteke ovih igara su izbrisane, ali su raspakirane igre još na kartici:\n\n%s"
   }
 }

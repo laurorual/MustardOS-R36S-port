@@ -176,6 +176,13 @@
     "Zipped Game": "Стиснута гра",
     "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "Зараз гру буде розпаковано на картку, щоб наступного разу вона відкривалася швидко.\n\nЗалишити й стиснутий файл чи видалити його, щоб заощадити місце?",
     "Keep It": "Залишити",
-    "Delete It": "Видалити"
+    "Delete It": "Видалити",
+    "The zipped file of this game was deleted, but the unpacked game is still on the card:\n\n%s\n\nWhat should happen to the game?": "Стиснутий файл цієї гри видалено, але розпакована гра досі на картці:\n\n%s\n\nЩо зробити з грою?",
+    "Keep the Game": "Залишити гру",
+    "Delete the Game": "Видалити гру",
+    "Keep All": "Залишити всі",
+    "Delete All": "Видалити всі",
+    "Choose One by One": "Вибрати по одній",
+    "The zipped files of these games were deleted, but the unpacked games are still on the card:\n\n%s": "Стиснуті файли цих ігор видалено, але розпаковані ігри досі на картці:\n\n%s"
   }
 }
