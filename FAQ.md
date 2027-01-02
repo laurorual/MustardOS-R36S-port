@@ -193,7 +193,7 @@ you take the card out.
 
 **My PlayStation games are in `.zip` or `.7z` files. Is that fine?**
 Yes (since v2.0.1, for Saturn games too). The first time you open one,
-the console unpacks it to the card, which takes about half a minute, and
+the console unpacks it to the card, which takes up to a minute and a half, and
 asks whether to keep the zipped file or delete it to save space. From
 then on the game opens at once. Small and with no waiting at all: convert
 the disc to `.chd` on a PC.

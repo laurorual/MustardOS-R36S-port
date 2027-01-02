@@ -108,8 +108,8 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m26f.img.zst` (raw `d154f4c3…`, p2 `781e85ed…`; `build/m3a/test128-m26f.p2.img`) | m26e + zipped discs: copies stay, the question | round 48 open |
-| `dist/firmware/test128-m26e.img.zst` (raw `3cd107aa…`, p2 `e2b1269c…`; `build/m3a/test128-m26e.p2.img`) | m26c + SFTP, J2ME sound and starts | on test128 since 2027-01-02; round 47 passed: **recovery since 2027-01-02** |
+| `dist/firmware/test128-m26f.img.zst` (raw `d154f4c3…`, p2 `781e85ed…`; `build/m3a/test128-m26f.p2.img`) | m26e + zipped discs: copies stay, the question | on test128 since 2027-01-02; round 48 open |
+| `dist/firmware/test128-m26e.img.zst` (raw `3cd107aa…`, p2 `e2b1269c…`; `build/m3a/test128-m26e.p2.img`) | m26c + SFTP, J2ME sound and starts | round 47 passed: **recovery since 2027-01-02** |
 | `dist/firmware/test128-m26c.img.zst` (raw `60c612cb…`, p2 `e862c492…`; `build/m3a/test128-m26c.p2.img`) | m26b + the fixes for issues 22, 24, 25 | round 46 passed but for SFTP and J2ME; replaced by m26e the same day |
 | `dist/firmware/test128-m25k.img.zst` (raw `35b52828…`, p2 `01221a08…`; `build/m3a/test128-m25k.p2.img`) | m25j + RetroArch's shortcuts and bars, the rootfs of v2.0.0 | round 45 passed; recovery until 2027-01-02 |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
@@ -183,7 +183,11 @@ log): decisions.md.
 
 ## T3 queue
 
-Round 47 (m26e): J2ME and SFTP passed (2027-01-02). Nothing open.
+Round 48 (m26f), a zipped PS1 game (Explorar -> Sony PlayStation -> Spyro the Dragon):
+1. The first time a question comes up; Manter: "Descompactando o jogo" for up to a minute and a half, the game opens.
+2. Fn+Start, open it again: no question, it opens at once.
+
+Round 47 (m26e): J2ME and SFTP passed (2027-01-02).
 
 Round 46 (m26c, 2027-01-01): N64, left stick and PS1 (also a `.7z`) OK. J2ME: Shooter plays (it has no sound of its
 own); SFTP did not connect. The user has no J2ME games: free ones only.
