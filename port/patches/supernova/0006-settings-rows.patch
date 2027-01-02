@@ -499,10 +499,101 @@ index bd4acce..2c29887 100755
      char *battery_pct = generate_number_string(0, 100, 1, NULL, "%", NULL, 1);
      apply_theme_list_drop_down(&theme, ui_lbl_battery_power, ui_dro_battery_power, battery_pct);
 diff --git a/module/muxshare.c b/module/muxshare.c
-index a6493a1..5d8abab 100755
+index a6493a1..f963122 100755
 --- a/module/muxshare.c
 +++ b/module/muxshare.c
-@@ -848,6 +848,20 @@ static void ensure_group_focus(mux_focus_list_t *group) {
+@@ -348,9 +348,90 @@ int ask_low_space(void (*launch)(int from_start), const int from_start) {
+     return 1;
+ }
+ 
++// R35S port: DavStation and YabaSanshiro open no .zip or .7z, so muos-frontend
++// unpacks the game to MUOS/cache/disc of its card. The first time the player says
++// what happens to the archive; DISC_REMOVE names one that goes once it is unpacked.
++#define DISC_REMOVE RUN_PATH "disc_remove"
++
++static mux_dialogue disc_dlg;
++static void (*disc_launch)(int from_start);
++static int disc_from_start;
++static char disc_path[PATH_MAX];
++static char disc_answered[PATH_MAX];
++
++static void disc_answer(const int selected) {
++    if (selected) {
++        write_text_to_file(DISC_REMOVE, "w", CHAR, disc_path);
++    } else {
++        remove(DISC_REMOVE);
++    }
++
++    snprintf(disc_answered, sizeof(disc_answered), "%s", disc_path);
++    disc_launch(disc_from_start);
++}
++
++int ask_unpack(void (*launch)(int from_start), const int from_start, char *path) {
++    char real[PATH_MAX];
++    if (!rom_archive_is_name(path) || !union_resolve_to_real(path, real, sizeof(real))) return 0;
++    if (strcmp(real, disc_answered) == 0) return 0;
++
++    remove(DISC_REMOVE);
++
++    // Nothing may be deleted in kiosk mode
++    if (is_ksk(kiosk.content.option)) return 0;
++
++    char *core = load_content_core(0, 0, real);
++    const int unpacks = core && (strstr(core, "ext-davstation") || strstr(core, "ext-yabasanshiro"));
++    free(core);
++    if (!unpacks) return 0;
++
++    char mount[PATH_MAX];
++    char rel[PATH_MAX];
++    union_get_mount_path(real, mount, sizeof(mount));
++    union_get_relative_path(real, rel, sizeof(rel));
++    if (strncasecmp(rel, MAIN_ROM_DIR "/", sizeof(MAIN_ROM_DIR)) != 0) return 0;
++
++    // Its folder there stays when its files had to make room: asked only once
++    char copy[PATH_MAX];
++    if (!str_format_checked(copy, sizeof(copy), "%s/MUOS/cache/disc/%s", mount, rel + sizeof(MAIN_ROM_DIR))
++        || dir_exist(copy))
++        return 0;
++
++    struct stat st;
++    if (stat(real, &st) != 0 || !rom_archive_is_disc(real)) return 0;
++
++    char size[24];
++    space_size(size, sizeof(size), (int) (st.st_size / (1024 * 1024)));
++    char drop[MAX_BUFFER_SIZE];
++    snprintf(drop, sizeof(drop), "%s (%s)", lang.generic.unpack_delete, size);
++
++    if (disc_dlg.panel) {
++        mux_remove(disc_dlg.dim);
++        mux_remove(disc_dlg.panel);
++    }
++
++    const char *options[] = {lang.generic.unpack_keep, drop};
++    dialogue_init(
++        &disc_dlg, &theme, ui_screen, lang.generic.unpack_title, lang.generic.unpack_ask, options, A_SIZE(options),
++        lang.generic.select, lang.generic.cancel
++    );
++    disc_dlg.cancel_index = -1;
++    disc_dlg.safe_default = 0;
++    disc_dlg.silent_answer = 1;
++    disc_dlg.min_width = 75;
++    disc_launch = launch;
++    disc_from_start = from_start;
++    snprintf(disc_path, sizeof(disc_path), "%s", real);
++
++    play_sound(snd_info_open);
++    dialogue_ask(&disc_dlg, &theme, disc_answer);
++    return 1;
++}
++
+ void header_and_footer_setup(void) {
+     unsaved_dlg = (mux_dialogue) {0};
+     space_dlg = (mux_dialogue) {0};
++    disc_dlg = (mux_dialogue) {0};
+ 
+     hold_call_release();
+     adjust_gen_panel();
+@@ -848,6 +929,20 @@ static void ensure_group_focus(mux_focus_list_t *group) {
      mux_focus_next(group);
  }
  
@@ -524,10 +615,19 @@ index a6493a1..5d8abab 100755
      mux_item_t **options, mux_item_t **values, mux_item_t **glyphs, mux_item_t **panels, const int count
  ) {
 diff --git a/module/muxshare.h b/module/muxshare.h
-index 679ce2c..edda16b 100755
+index 679ce2c..f234921 100755
 --- a/module/muxshare.h
 +++ b/module/muxshare.h
-@@ -190,6 +190,12 @@ int launch_flag(int mode, int held);
+@@ -149,6 +149,8 @@ void leave_settings(int is_modified, void (*leave)(int save));
+ 
+ int ask_low_space(void (*launch)(int from_start), int from_start);
+ 
++int ask_unpack(void (*launch)(int from_start), int from_start, char *path);
++
+ void overlay_display(void);
+ 
+ void viewport_refresh(
+@@ -190,6 +192,12 @@ int launch_flag(int mode, int held);
  
  void reset_ui_groups(void);
  

@@ -111,7 +111,11 @@
     "Vertical": "縦",
     "Warning": "警告",
     "Yes": "はい",
-    "exFAT": "exFAT"
+    "exFAT": "exFAT",
+    "Zipped Game": "圧縮されたゲーム",
+    "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "次回からすぐに開けるように、ゲームを今カードに展開します。\n\n圧縮ファイルも残しますか？それとも削除して容量を節約しますか？",
+    "Keep It": "残す",
+    "Delete It": "削除"
   },
   "muweb": {
     "Abandoned": "放置",

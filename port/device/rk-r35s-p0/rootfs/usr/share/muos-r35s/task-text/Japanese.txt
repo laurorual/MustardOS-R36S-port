@@ -163,3 +163,5 @@ Syncthing is now on	Syncthingをオンにしました
 Syncthing is now off	Syncthingをオフにしました
 Done	完了
 Installed: its games open from Explore Content	インストール済み：ゲームはコンテンツ探索から開きます
+Please wait...	お待ちください...
+This game could not be unpacked. Is there enough free space?	このゲームを展開できませんでした。空き容量は足りていますか？

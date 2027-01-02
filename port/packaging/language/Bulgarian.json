@@ -171,5 +171,11 @@
   "muxwebserv": {
     "The address to use on a computer or phone on the same network as this device.\n\nWeb Dashboard and Virtual Terminal: type it in a browser. SSH and SFTP: it is the host to enter in the app, with the port and login shown on this screen.\n\nIf the .local address does not open, use the IP address.": "Адресът за компютър или телефон в същата мрежа като това устройство.\n\nУеб табло и виртуален терминал: въведете го в браузър. SSH и SFTP: това е хостът, който се въвежда в приложението, заедно с порта и данните за вход на този екран.\n\nАко адресът .local не се отваря, използвайте IP адреса.",
     "What to enter as username and password in the SSH or SFTP app. It is the same on every device and is not changed here.": "Потребителското име и паролата за приложението за SSH или SFTP. Те са еднакви на всички устройства и не се променят тук."
+  },
+  "generic": {
+    "Zipped Game": "Компресирана игра",
+    "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "Играта ще бъде разархивирана на картата сега, за да се отваря бързо от следващия път.\n\nДа се запази ли и компресираният файл, или да се изтрие, за да се спести място?",
+    "Keep It": "Запази",
+    "Delete It": "Изтрий"
   }
 }

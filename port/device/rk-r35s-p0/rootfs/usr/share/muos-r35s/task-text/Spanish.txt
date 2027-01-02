@@ -163,3 +163,5 @@ Syncthing is now on	Syncthing está activado
 Syncthing is now off	Syncthing está desactivado
 Done	Listo
 Installed: its games open from Explore Content	Instalado: sus juegos se abren desde Explorar contenido
+Please wait...	Espera...
+This game could not be unpacked. Is there enough free space?	No se pudo descomprimir este juego. ¿Hay suficiente espacio libre?

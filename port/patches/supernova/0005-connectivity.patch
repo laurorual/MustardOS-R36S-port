@@ -5,10 +5,21 @@ Web Services (T3 round 41): each service shows its address and login, and
 mudns answers simple resolvers directly (RFC 6762, 6.7).
 
 diff --git a/common/display/language.c b/common/display/language.c
-index ff6d8de..dac8dde 100755
+index ff6d8de..92fd823 100755
 --- a/common/display/language.c
 +++ b/common/display/language.c
-@@ -4021,6 +4021,8 @@ static const lang_field lang_fields[] = {
+@@ -343,6 +343,10 @@ static const lang_field lang_fields[] = {
+     {"generic", LANG_OFF(generic.low_space_title), lang_generic, "Low Storage Space"},
+     {"generic", LANG_OFF(generic.low_space), lang_generic, "%s has %s free, below the limit of %s.\n\nMove or delete some files to make room. Content may crash or lose saves when the storage is full."},
+     {"generic", LANG_OFF(generic.launch_anyway), lang_generic, "Launch Anyway"},
++    {"generic", LANG_OFF(generic.unpack_title), lang_generic, "Zipped Game"},
++    {"generic", LANG_OFF(generic.unpack_ask), lang_generic, "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?"},
++    {"generic", LANG_OFF(generic.unpack_keep), lang_generic, "Keep It"},
++    {"generic", LANG_OFF(generic.unpack_delete), lang_generic, "Delete It"},
+     {"generic", LANG_OFF(generic.crash_title), lang_generic, "Guru Meditation Error"},
+     {"generic", LANG_OFF(generic.crash_message), lang_generic, "If this continues, run System Diagnostics in Task Toolkit and send the file to the MustardOS crew."},
+     {"generic", LANG_OFF(generic.crash_content), lang_generic, "%s stopped while %s was open."},
+@@ -4021,6 +4025,8 @@ static const lang_field lang_fields[] = {
      {"muxwebserv", LANG_OFF(muxwebserv.help.live_fps), lang_specific, "How many pictures a second Live Remote View sends, from 5 to 60 in steps of 5.\n\nHigher is smoother but uses more processing on the device and more of your network, and the device may not reach the rate it is asked for. 15 is the default."},
      {"muxwebserv", LANG_OFF(muxwebserv.help.live_quality), lang_specific, "How sharp each Live Remote View picture is, from 20 to 100 in steps of 5.\n\nHigher is clearer but sends more data for every picture. 70 is the default."},
      {"muxwebserv", LANG_OFF(muxwebserv.help.remote_privacy), lang_specific, "Whether Remote View protects what is on the screen.\n\nEnabled, Remote View needs the code from Web Dashboard Code and never captures private screens such as Web Dashboard Code, passcodes and passwords. Disabled, anyone on your network can open Remote View without unlocking and every screen is captured, including the Web Dashboard Code, which lets them unlock the dashboard too."},
@@ -18,10 +29,21 @@ index ff6d8de..dac8dde 100755
      {"generic", LANG_OFF(content_switch.title), lang_generic, "Content Switch"},
      {"generic", LANG_OFF(content_switch.empty), lang_generic, "No Pickles or Wasabi Content Found"},
 diff --git a/common/display/language.h b/common/display/language.h
-index 1784847..006b8c6 100755
+index 1784847..885a6c2 100755
 --- a/common/display/language.h
 +++ b/common/display/language.h
-@@ -4313,6 +4313,8 @@ struct mux_lang {
+@@ -198,6 +198,10 @@ struct mux_lang {
+         char low_space_title[MAX_BUFFER_SIZE];
+         char low_space[MAX_BUFFER_SIZE];
+         char launch_anyway[MAX_BUFFER_SIZE];
++        char unpack_title[MAX_BUFFER_SIZE];
++        char unpack_ask[MAX_BUFFER_SIZE];
++        char unpack_keep[MAX_BUFFER_SIZE];
++        char unpack_delete[MAX_BUFFER_SIZE];
+         char crash_title[MAX_BUFFER_SIZE];
+         char crash_message[MAX_BUFFER_SIZE];
+         char crash_content[MAX_BUFFER_SIZE];
+@@ -4313,6 +4317,8 @@ struct mux_lang {
              char remote_sound[MAX_BUFFER_SIZE];
              char live_fps[MAX_BUFFER_SIZE];
              char live_quality[MAX_BUFFER_SIZE];
@@ -31,10 +53,44 @@ index 1784847..006b8c6 100755
      } muxwebserv;
  
 diff --git a/common/generated/language.json b/common/generated/language.json
-index 16d5b92..4b7946c 100755
+old mode 100755
+new mode 100644
+index 16d5b92..b07616a
 --- a/common/generated/language.json
 +++ b/common/generated/language.json
-@@ -4656,6 +4656,7 @@
+@@ -35,6 +35,7 @@
+     "Current + Subfolders": "Current + Subfolders",
+     "Current Folder": "Current Folder",
+     "Customise": "Customise",
++    "Delete It": "Delete It",
+     "Description": "Description",
+     "Details": "Details",
+     "Disabled": "Disabled",
+@@ -73,6 +74,7 @@
+     "Included": "Included",
+     "Information": "Information",
+     "Invalid date and time detected": "Invalid date and time detected",
++    "Keep It": "Keep It",
+     "Launch": "Launch",
+     "Launch Anyway": "Launch Anyway",
+     "Launch Count": "Launch Count",
+@@ -167,6 +169,7 @@
+     "This device cannot create any of the supported filesystems": "This device cannot create any of the supported filesystems",
+     "This folder now launches the chosen file": "This folder now launches the chosen file",
+     "This folder opens as a folder again": "This folder opens as a folder again",
++    "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?",
+     "This is disabled in kiosk mode": "This is disabled in kiosk mode",
+     "Thursday": "Thursday",
+     "Toggle All": "Toggle All",
+@@ -186,6 +189,7 @@
+     "Wednesday": "Wednesday",
+     "Works on nearly any computer, but no single file can be larger than 4GB. Choose this only if the others give you trouble.": "Works on nearly any computer, but no single file can be larger than 4GB. Choose this only if the others give you trouble.",
+     "Yes": "Yes",
++    "Zipped Game": "Zipped Game",
+     "exFAT": "exFAT"
+   },
+   "muweb": {
+@@ -4656,6 +4660,7 @@
      "Service": "Service",
      "Set an optional Virtual Terminal login name. Leave both login fields blank for direct access.": "Set an optional Virtual Terminal login name. Leave both login fields blank for direct access.",
      "Set an optional Virtual Terminal password. Leave both login fields blank for direct access.": "Set an optional Virtual Terminal password. Leave both login fields blank for direct access.",
@@ -42,7 +98,7 @@ index 16d5b92..4b7946c 100755
      "The address used before .local in a browser.\n\nFor example, muos becomes muos.local. This does not alter the device hostname.": "The address used before .local in a browser.\n\nFor example, muos becomes muos.local. This does not alter the device hostname.",
      "The network port this service listens on.\n\nThe default suits almost everyone. Change it only if something else is already using that port.": "The network port this service listens on.\n\nThe default suits almost everyone. Change it only if something else is already using that port.",
      "The port used to reach this service from a web browser.\n\nChange it only if something else is already using that port.": "The port used to reach this service from a web browser.\n\nChange it only if something else is already using that port.",
-@@ -4664,6 +4665,7 @@
+@@ -4664,6 +4669,7 @@
      "Virtual Terminal": "Virtual Terminal",
      "Web Dashboard": "Web Dashboard",
      "Web Port": "Web Port",

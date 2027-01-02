@@ -171,5 +171,11 @@
   "muxwebserv": {
     "The address to use on a computer or phone on the same network as this device.\n\nWeb Dashboard and Virtual Terminal: type it in a browser. SSH and SFTP: it is the host to enter in the app, with the port and login shown on this screen.\n\nIf the .local address does not open, use the IP address.": "An seoladh le húsáid ar ríomhaire nó ar fhón ar an líonra céanna leis an ngléas seo.\n\nDeais Ghréasáin agus Teirminéal Fíorúil: clóscríobh i mbrabhsálaí é. SSH agus SFTP: is é an t-óstach le cur isteach san aip é, leis an bport agus an logáil isteach ar an scáileán seo.\n\nMura n-osclaíonn an seoladh .local, úsáid an seoladh IP.",
     "What to enter as username and password in the SSH or SFTP app. It is the same on every device and is not changed here.": "An t-ainm úsáideora agus an pasfhocal le cur isteach san aip SSH nó SFTP. Tá siad mar an gcéanna ar gach gléas agus ní athraítear anseo iad."
+  },
+  "generic": {
+    "Zipped Game": "Cluiche comhbhrúite",
+    "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "Díphacálfar an cluiche ar an gcárta anois, le go n-osclóidh sé go tapa ón gcéad uair eile.\n\nAn gcoinneofar an comhad comhbhrúite freisin, nó an scriosfar é chun spás a shábháil?",
+    "Keep It": "Coinnigh",
+    "Delete It": "Scrios"
   }
 }

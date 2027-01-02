@@ -171,5 +171,11 @@
   "muxwebserv": {
     "The address to use on a computer or phone on the same network as this device.\n\nWeb Dashboard and Virtual Terminal: type it in a browser. SSH and SFTP: it is the host to enter in the app, with the port and login shown on this screen.\n\nIf the .local address does not open, use the IP address.": "이 기기와 같은 네트워크에 있는 컴퓨터나 휴대폰에서 사용할 주소입니다.\n\n웹 대시보드와 가상 터미널: 브라우저에 입력하세요. SSH와 SFTP: 앱에 입력할 호스트이며, 이 화면에 표시된 포트와 로그인 정보를 함께 사용합니다.\n\n.local 주소가 열리지 않으면 IP 주소를 사용하세요.",
     "What to enter as username and password in the SSH or SFTP app. It is the same on every device and is not changed here.": "SSH 또는 SFTP 앱에 입력할 사용자 이름과 비밀번호입니다. 모든 기기에서 같으며 여기서 변경되지 않습니다."
+  },
+  "generic": {
+    "Zipped Game": "압축된 게임",
+    "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "다음부터 빠르게 열리도록 지금 게임의 압축을 카드에 풉니다.\n\n압축 파일도 보관할까요, 아니면 공간을 아끼기 위해 삭제할까요?",
+    "Keep It": "보관",
+    "Delete It": "삭제"
   }
 }

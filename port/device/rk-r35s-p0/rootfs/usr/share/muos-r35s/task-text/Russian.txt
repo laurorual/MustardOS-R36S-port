@@ -163,3 +163,5 @@ Syncthing is now on	Syncthing включён
 Syncthing is now off	Syncthing выключен
 Done	Готово
 Installed: its games open from Explore Content	Установлено: игры открываются в разделе «Обзор контента»
+Please wait...	Подождите...
+This game could not be unpacked. Is there enough free space?	Не удалось распаковать эту игру. Достаточно ли свободного места?

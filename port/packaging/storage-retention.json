@@ -37,6 +37,15 @@
         "dist/firmware/test128-m26e.manifest",
         "build/m3a/test128-m26e.p2.img"
       ]
+    },
+    "test128-m26f": {
+      "reason": "m26e + zipped disc games: every unpacked copy stays, the menu asks once whether the archive goes (decision 125); round 48 open",
+      "files": [
+        "dist/firmware/test128-m26f.img.zst",
+        "dist/firmware/test128-m26f.img.zst.sha256",
+        "dist/firmware/test128-m26f.manifest",
+        "build/m3a/test128-m26f.p2.img"
+      ]
     }
   },
   "keep": {

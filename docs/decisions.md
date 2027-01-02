@@ -463,6 +463,9 @@ overrides an earlier one where they conflict (noted inline).
 124. (2027-01-01, the user) The next version gets the J2ME core in the image (Java stays a
     download in Extras), the fonts Java needs, and Mupen64Plus-pirry 1.5.2 after a
     comparison with 1.5.1 on the console.
+125. (2027-01-02, the user) Zipped disc games (DavStation, YabaSanshiro): the unpacked copy of
+    every game stays on the card, and the first time the menu asks whether to keep the zipped
+    file (default) or delete it to save space.
 
 Standing rules (AGENTS.md): heavy systems = maximum performance first;
 recovery promotion after a clean T3 without asking.

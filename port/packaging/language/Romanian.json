@@ -171,5 +171,11 @@
   "muxwebserv": {
     "The address to use on a computer or phone on the same network as this device.\n\nWeb Dashboard and Virtual Terminal: type it in a browser. SSH and SFTP: it is the host to enter in the app, with the port and login shown on this screen.\n\nIf the .local address does not open, use the IP address.": "Adresa de folosit pe un computer sau telefon din aceeași rețea cu acest dispozitiv.\n\nPanoul web și terminalul virtual: scrieți-o în browser. SSH și SFTP: este gazda (host) de introdus în aplicație, cu portul și datele de conectare de pe acest ecran.\n\nDacă adresa .local nu se deschide, folosiți adresa IP.",
     "What to enter as username and password in the SSH or SFTP app. It is the same on every device and is not changed here.": "Numele de utilizator și parola pentru aplicația SSH sau SFTP. Sunt aceleași pe toate dispozitivele și nu se schimbă aici."
+  },
+  "generic": {
+    "Zipped Game": "Joc comprimat",
+    "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "Jocul va fi dezarhivat acum pe card, ca să se deschidă repede de data viitoare.\n\nPăstrezi și fișierul comprimat sau îl ștergi ca să economisești spațiu?",
+    "Keep It": "Păstrează",
+    "Delete It": "Șterge"
   }
 }

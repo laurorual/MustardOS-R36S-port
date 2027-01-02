@@ -171,5 +171,11 @@
   "muxwebserv": {
     "The address to use on a computer or phone on the same network as this device.\n\nWeb Dashboard and Virtual Terminal: type it in a browser. SSH and SFTP: it is the host to enter in the app, with the port and login shown on this screen.\n\nIf the .local address does not open, use the IP address.": "Het adres voor een computer of telefoon in hetzelfde netwerk als dit apparaat.\n\nWebdashboard en virtuele terminal: typ het in een browser. SSH en SFTP: dit is de host voor de app, met de poort en de inloggegevens op dit scherm.\n\nOpent het .local-adres niet, gebruik dan het IP-adres.",
     "What to enter as username and password in the SSH or SFTP app. It is the same on every device and is not changed here.": "De gebruikersnaam en het wachtwoord voor de SSH- of SFTP-app. Ze zijn op elk apparaat hetzelfde en worden hier niet gewijzigd."
+  },
+  "generic": {
+    "Zipped Game": "Ingepakt spel",
+    "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "Het spel wordt nu op de kaart uitgepakt, zodat het vanaf de volgende keer snel opent.\n\nHet ingepakte bestand ook bewaren, of verwijderen om ruimte te besparen?",
+    "Keep It": "Bewaren",
+    "Delete It": "Verwijderen"
   }
 }

@@ -197,6 +197,14 @@ o lê, e um cartão já organizado assim (vindo de outro aparelho com muOS,
 por exemplo) funciona do jeito que está. Desligue o console antes de
 tirar o cartão.
 
+**Meus jogos de PlayStation estão em `.zip` ou `.7z`. Funciona?**
+Sim (desde a v2.0.1, e também com os de Saturn). Na primeira vez que você
+abre um deles, o console descompacta o jogo no cartão, o que leva cerca
+de meio minuto, e pergunta se quer manter o arquivo compactado ou
+apagá-lo para economizar espaço. Daí em diante, o jogo abre na hora.
+Para ocupar pouco espaço e não esperar nada, converta o disco para `.chd`
+no PC.
+
 **Jogos de PSP, Dreamcast ou Saturn estão lentos.**
 O limite é o calor do chip. Jogue na bateria (carregar enquanto joga
 esquenta o chip e o deixa mais lento); alguns jogos pesados continuam

@@ -171,5 +171,11 @@
   "muxwebserv": {
     "The address to use on a computer or phone on the same network as this device.\n\nWeb Dashboard and Virtual Terminal: type it in a browser. SSH and SFTP: it is the host to enter in the app, with the port and login shown on this screen.\n\nIf the .local address does not open, use the IP address.": "Địa chỉ dùng trên máy tính hoặc điện thoại cùng mạng với thiết bị này.\n\nBảng điều khiển web và Thiết bị đầu cuối ảo: nhập vào trình duyệt. SSH và SFTP: đây là máy chủ (host) cần nhập trong ứng dụng, cùng với cổng và thông tin đăng nhập trên màn hình này.\n\nNếu địa chỉ .local không mở được, hãy dùng địa chỉ IP.",
     "What to enter as username and password in the SSH or SFTP app. It is the same on every device and is not changed here.": "Tên người dùng và mật khẩu cần nhập trong ứng dụng SSH hoặc SFTP. Chúng giống nhau trên mọi thiết bị và không đổi được ở đây."
+  },
+  "generic": {
+    "Zipped Game": "Trò chơi nén",
+    "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "Trò chơi sẽ được giải nén vào thẻ ngay bây giờ để lần sau mở nhanh hơn.\n\nGiữ cả tệp nén hay xóa nó để tiết kiệm dung lượng?",
+    "Keep It": "Giữ lại",
+    "Delete It": "Xóa"
   }
 }

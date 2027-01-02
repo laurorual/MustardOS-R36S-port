@@ -191,6 +191,13 @@ time it reads it, and a card already laid out this way (from another
 muOS device, for example) works as it is. Power off the console before
 you take the card out.
 
+**My PlayStation games are in `.zip` or `.7z` files. Is that fine?**
+Yes (since v2.0.1, for Saturn games too). The first time you open one,
+the console unpacks it to the card, which takes about half a minute, and
+asks whether to keep the zipped file or delete it to save space. From
+then on the game opens at once. Small and with no waiting at all: convert
+the disc to `.chd` on a PC.
+
 **PSP, Dreamcast or Saturn games are slow.**
 These are limited by the chip's heat. Play them on battery (charging
 while playing heats the chip and slows it down); some heavy games stay

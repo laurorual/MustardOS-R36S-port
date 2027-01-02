@@ -51,7 +51,11 @@
     "The cause could not be found.": "Não foi possível encontrar a causa.",
     "The fault was in %s itself.": "A falha foi no próprio %s.",
     "The fault was in the %s core. The content may be damaged or not supported, or a BIOS file may be missing. Another core may work.": "A falha foi no núcleo %s. O jogo pode estar danificado ou não ser compatível, ou pode faltar um arquivo de BIOS. Outro núcleo pode funcionar.",
-    "The fault was in the graphics driver. A shader, a filter or a video option in the core can cause this.": "A falha foi no driver de vídeo. Um shader, um filtro ou uma opção de vídeo do núcleo pode causar isso."
+    "The fault was in the graphics driver. A shader, a filter or a video option in the core can cause this.": "A falha foi no driver de vídeo. Um shader, um filtro ou uma opção de vídeo do núcleo pode causar isso.",
+    "Zipped Game": "Jogo compactado",
+    "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "O jogo será descompactado no cartão agora, para abrir rápido a partir da próxima vez.\n\nManter também o arquivo compactado ou apagá-lo para economizar espaço?",
+    "Keep It": "Manter",
+    "Delete It": "Apagar"
   },
   "muxapp": {
     "This application did not come with MustardOS, so we cannot vouch for how it behaves or help when it misbehaves.\n\nPlease take any problems with it to whoever wrote it.\n\nThis is only mentioned once!": "Este aplicativo não veio com o MustardOS, então não podemos garantir como ele se comporta nem ajudar quando ele apresentar problemas.\n\nLeve qualquer problema a quem o criou.\n\nEste aviso aparece só uma vez!",

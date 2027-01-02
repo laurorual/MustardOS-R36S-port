@@ -22,7 +22,11 @@
     "This device cannot create any of the supported filesystems": "此设备无法创建任何受支持的文件系统",
     "This folder now launches the chosen file": "此文件夹现在会启动所选文件",
     "This folder opens as a folder again": "此文件夹恢复为以文件夹方式打开",
-    "exFAT": "exFAT"
+    "exFAT": "exFAT",
+    "Zipped Game": "压缩的游戏",
+    "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "现在会把游戏解压到存储卡，下次起即可快速打开。\n\n是否同时保留压缩文件，还是删除它以节省空间？",
+    "Keep It": "保留",
+    "Delete It": "删除"
   },
   "muweb": {
     "Battery Change While Off": "关机期间电量变化",

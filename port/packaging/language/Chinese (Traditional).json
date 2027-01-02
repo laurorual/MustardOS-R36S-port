@@ -96,7 +96,11 @@
     "Up": "向上",
     "Verbose": "詳細",
     "Vertical": "垂直",
-    "Yes": "是"
+    "Yes": "是",
+    "Zipped Game": "壓縮的遊戲",
+    "This game will be unpacked to the card now, so that it opens fast from the next time on.\n\nKeep the zipped file as well, or delete it to save space?": "現在會將遊戲解壓縮到記憶卡，下次起即可快速開啟。\n\n要同時保留壓縮檔，還是刪除它以節省空間？",
+    "Keep It": "保留",
+    "Delete It": "刪除"
   },
   "muweb": {
     "Battery Change While Off": "關機期間電量變化",

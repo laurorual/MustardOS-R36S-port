@@ -163,3 +163,5 @@ Syncthing is now on	Syncthing अब चालू है
 Syncthing is now off	Syncthing अब बंद है
 Done	पूरा हुआ
 Installed: its games open from Explore Content	इंस्टॉल हो गया: इसके गेम सामग्री खोजें से खुलते हैं
+Please wait...	कृपया प्रतीक्षा करें...
+This game could not be unpacked. Is there enough free space?	यह गेम अनपैक नहीं हो सका। क्या पर्याप्त खाली जगह है?

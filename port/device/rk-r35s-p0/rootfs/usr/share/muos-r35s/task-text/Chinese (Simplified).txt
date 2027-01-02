@@ -163,3 +163,5 @@ Syncthing is now on	Syncthing 已开启
 Syncthing is now off	Syncthing 已关闭
 Done	完成
 Installed: its games open from Explore Content	已安装：请在“浏览内容”中打开游戏
+Please wait...	请稍候...
+This game could not be unpacked. Is there enough free space?	无法解压此游戏。可用空间是否足够？

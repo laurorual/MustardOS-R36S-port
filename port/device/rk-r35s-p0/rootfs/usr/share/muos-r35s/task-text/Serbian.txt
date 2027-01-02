@@ -163,3 +163,5 @@ Syncthing is now on	Syncthing је укључен
 Syncthing is now off	Syncthing је искључен
 Done	Готово
 Installed: its games open from Explore Content	Инсталирано: игре се отварају из Истражи садржај
+Please wait...	Сачекајте...
+This game could not be unpacked. Is there enough free space?	Ова игра није могла да се распакује. Има ли довољно слободног простора?

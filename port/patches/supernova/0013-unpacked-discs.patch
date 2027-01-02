@@ -1,0 +1,236 @@
+Port, zipped disc games (issue #25): DavStation and YabaSanshiro open no .zip or
+.7z. muarchive finds the disc of an archive (disc) and unpacks its whole folder
+(unpack); the menu asks once whether the archive stays (muxshare.c ask_unpack).
+
+diff --git a/common/storage/rom_archive.c b/common/storage/rom_archive.c
+index f5c41f8..b0983ac 100755
+--- a/common/storage/rom_archive.c
++++ b/common/storage/rom_archive.c
+@@ -134,10 +134,10 @@ static int cache_current(const char *cache_file, const long long size, const lon
+     return ok && cached_size == size && cached_mtime == mtime;
+ }
+ 
+-static int run_list_tool(const char *archive, const char *cache_file) {
++static int run_tool(char *command, const char *archive, const char *cache_file) {
+     mkdir(ROM_ARCHIVE_CACHE, 0755);
+ 
+-    char *const args[] = {ROM_ARCHIVE_TOOL, "list", (char *) archive, (char *) cache_file, NULL};
++    char *const args[] = {ROM_ARCHIVE_TOOL, command, (char *) archive, (char *) cache_file, NULL};
+ 
+     pid_t pid;
+     if (posix_spawn(&pid, ROM_ARCHIVE_TOOL, NULL, NULL, args, environ) != 0) {
+@@ -167,7 +167,7 @@ static int listing_load(const char *archive) {
+     snprintf(cache_file, sizeof(cache_file), ROM_ARCHIVE_CACHE "/%08x.list", path_hash(archive));
+ 
+     if (!cache_current(cache_file, (long long) st.st_size, (long long) st.st_mtime)) {
+-        if (!run_list_tool(archive, cache_file)) {
++        if (!run_tool("list", archive, cache_file)) {
+             LOG_ERROR("archive", "Could not read the contents of %s", archive);
+             return 0;
+         }
+@@ -209,6 +209,21 @@ static int listing_load(const char *archive) {
+     return 1;
+ }
+ 
++int rom_archive_is_disc(const char *archive) {
++    const char *out = ROM_ARCHIVE_CACHE "/disc.ask";
++    if (!run_tool("disc", archive, out)) return 0;
++
++    FILE *fp = fopen(out, "r");
++    if (!fp) return 0;
++
++    int others = -1;
++    const int ok = fscanf(fp, "%*[^\n]\n%*d\n%d", &others) == 1;
++    fclose(fp);
++    remove(out);
++
++    return ok && others == 0;
++}
++
+ static const char *child_of(const char *line, const char *inner, const size_t inner_len) {
+     if (!inner_len) return line;
+     if (strncmp(line, inner, inner_len) != 0 || line[inner_len] != '/') return NULL;
+diff --git a/common/storage/rom_archive.h b/common/storage/rom_archive.h
+index a2d217e..7de669a 100755
+--- a/common/storage/rom_archive.h
++++ b/common/storage/rom_archive.h
+@@ -17,4 +17,7 @@ int rom_archive_collect(
+     char ***file_paths, int *file_count, int **dir_item_counts
+ );
+ 
++// R35S port: a disc game and nothing else in it
++int rom_archive_is_disc(const char *archive);
++
+ void rom_archive_strip_name(const char *name, char *out, size_t out_size);
+diff --git a/module/muarchive.c b/module/muarchive.c
+index 0674047..e96ceab 100755
+--- a/module/muarchive.c
++++ b/module/muarchive.c
+@@ -180,7 +180,85 @@ static int write_entry(struct archive *a, const char *path) {
+     return ok;
+ }
+ 
+-static int cmd_extract(const char *archive_path, const char *entry_name, const char *dest) {
++static size_t entry_dir_len(const char *name) {
++    const char *slash = strrchr(name, '/');
++    return slash ? (size_t) (slash - name) : 0;
++}
++
++static int same_dir(const char *a, const char *b) {
++    const size_t len = entry_dir_len(a);
++    return entry_dir_len(b) == len && strncmp(a, b, len) == 0;
++}
++
++// Files nobody misses when the archive goes: notes, pictures and checksums
++static int is_extra(const char *name) {
++    static const char *const exts[] = {".txt", ".nfo", ".diz", ".url",  ".htm", ".html", ".jpg",
++                                       ".png", ".sfv", ".md5", ".sha1", ".crc", ".dat",  ".xml"};
++    const char *dot = strrchr(name, '.');
++    for (size_t i = 0; dot && i < sizeof(exts) / sizeof(exts[0]); i++)
++        if (strcasecmp(dot, exts[i]) == 0) return 1;
++    return 0;
++}
++
++// R35S port: the disc image to start in an archive (the playlist or the cue
++// sheet first), the bytes of its folder and the count of files elsewhere,
++// which "unpack" leaves out
++static int cmd_disc(const char *archive_path, const char *out_path) {
++    static const char *const order[] = {".m3u", ".cue", ".chd", ".pbp", ".ccd", ".mds", ".iso", ".img", ".bin"};
++    const size_t kinds = sizeof(order) / sizeof(order[0]);
++
++    char best[PATH_MAX] = "";
++    size_t best_rank = kinds;
++    long long bytes = 0;
++    int others = 0;
++
++    // Twice: the folder is known only once every name was seen
++    for (int pass = 0; pass < 2; pass++) {
++        struct archive *a = open_archive(archive_path);
++        if (!a) return 1;
++
++        struct archive_entry *entry;
++        while (next_entry(a, &entry)) {
++            if (archive_entry_filetype(entry) != AE_IFREG) continue;
++
++            const char *name = archive_entry_pathname(entry);
++            if (!safe_entry(name) || strchr(name, '\n') || strlen(name) >= sizeof(best)) continue;
++
++            if (pass) {
++                if (is_extra(name)) continue;
++                if (same_dir(name, best))
++                    bytes += archive_entry_size(entry);
++                else
++                    others++;
++                continue;
++            }
++
++            const char *dot = strrchr(name, '.');
++            size_t rank = 0;
++            while (dot && rank < kinds && strcasecmp(dot, order[rank]) != 0)
++                rank++;
++            if (!dot || rank == kinds || rank > best_rank) continue;
++            if (rank == best_rank) {
++                // The top folder first, then by name
++                const int deeper = (strchr(name, '/') != NULL) - (strchr(best, '/') != NULL);
++                if (deeper > 0 || (deeper == 0 && strcmp(name, best) >= 0)) continue;
++            }
++
++            best_rank = rank;
++            snprintf(best, sizeof(best), "%s", name);
++        }
++
++        archive_read_free(a);
++        if (!best[0]) return 1;
++    }
++
++    FILE *fp = fopen(out_path, "w");
++    if (!fp) return 1;
++    fprintf(fp, "%s\n%lld\n%d\n", best, bytes, others);
++    return fclose(fp) == 0 ? 0 : 1;
++}
++
++static int cmd_extract(const char *archive_path, const char *entry_name, const char *dest, const int whole_dir) {
+     if (!safe_entry(entry_name)) return 1;
+ 
+     const char *base = strrchr(entry_name, '/');
+@@ -232,7 +310,9 @@ static int cmd_extract(const char *archive_path, const char *entry_name, const c
+         name_base = name_base ? name_base + 1 : name;
+ 
+         if (name_dir_len != dir_len || strncmp(name, entry_name, dir_len) != 0) continue;
+-        if (strncasecmp(name_base, stem, stem_len) != 0 || !strchr(". ([_-", name_base[stem_len])) continue;
++        if (whole_dir && is_extra(name)) continue;
++        if (!whole_dir && (strncasecmp(name_base, stem, stem_len) != 0 || !strchr(". ([_-", name_base[stem_len])))
++            continue;
+ 
+         char out[PATH_MAX];
+         if (snprintf(out, sizeof(out), "%s/%s", dest, name_base) >= (int) sizeof(out)) continue;
+@@ -295,7 +375,7 @@ static int cmd_resolve(const char *path, const char *dest) {
+ 
+     if (!split_path(path, archive_path, entry_name)) return 2;
+ 
+-    return cmd_extract(archive_path, entry_name, dest);
++    return cmd_extract(archive_path, entry_name, dest, 0);
+ }
+ 
+ static void usage(void) {
+@@ -303,12 +383,16 @@ static void usage(void) {
+         stderr, "Usage: muarchive list ARCHIVE OUT\n"
+                 "       muarchive extract ARCHIVE ENTRY DEST\n"
+                 "       muarchive resolve PATH DEST\n"
++                "       muarchive disc ARCHIVE OUT\n"
++                "       muarchive unpack ARCHIVE ENTRY DEST\n"
+     );
+ }
+ 
+ int main(const int argc, char *argv[]) {
+     if (argc == 4 && strcmp(argv[1], "list") == 0) return cmd_list(argv[2], argv[3]);
+-    if (argc == 5 && strcmp(argv[1], "extract") == 0) return cmd_extract(argv[2], argv[3], argv[4]);
++    if (argc == 5 && strcmp(argv[1], "extract") == 0) return cmd_extract(argv[2], argv[3], argv[4], 0);
++    if (argc == 5 && strcmp(argv[1], "unpack") == 0) return cmd_extract(argv[2], argv[3], argv[4], 1);
++    if (argc == 4 && strcmp(argv[1], "disc") == 0) return cmd_disc(argv[2], argv[3]);
+     if (argc == 4 && strcmp(argv[1], "resolve") == 0) return cmd_resolve(argv[2], argv[3]);
+ 
+     usage();
+diff --git a/module/muxcollect.c b/module/muxcollect.c
+index 5a9060b..0e35f51 100755
+--- a/module/muxcollect.c
++++ b/module/muxcollect.c
+@@ -619,7 +619,9 @@ static void process_load(const int from_start) {
+             goto load_end;
+         }
+ 
+-        if (ask_low_space(process_load, from_start)) return;
++        if (ask_unpack(process_load, from_start, items[current_item_index].extra_data)
++            || ask_low_space(process_load, from_start))
++            return;
+ 
+         write_text_to_file(MUOS_IDX_LOAD, "w", INT, content_strip_saved_index(current_item_index));
+ 
+diff --git a/module/muxhistory.c b/module/muxhistory.c
+index e2aeb5a..42a4f61 100755
+--- a/module/muxhistory.c
++++ b/module/muxhistory.c
+@@ -317,7 +317,7 @@ static void process_load(const int from_start) {
+         snprintf(items[current_item_index].extra_data, MAX_BUFFER_SIZE, "%s", resolved_path);
+     }
+ 
+-    if (ask_low_space(process_load, from_start)) return;
++    if (ask_unpack(process_load, from_start, resolved_path) || ask_low_space(process_load, from_start)) return;
+ 
+     play_sound(snd_confirm);
+ 
+diff --git a/module/muxplore.c b/module/muxplore.c
+index 7baea00..4dee3d2 100755
+--- a/module/muxplore.c
++++ b/module/muxplore.c
+@@ -1055,7 +1055,9 @@ static void process_load(const int from_start) {
+     }
+ 
+     if (items[current_item_index].content_type != content_type_menu
+-        && items[current_item_index].content_type != content_type_folder && ask_low_space(process_load, from_start))
++        && items[current_item_index].content_type != content_type_folder
++        && (ask_unpack(process_load, from_start, items[current_item_index].extra_data)
++            || ask_low_space(process_load, from_start)))
+         return;
+ 
+     play_sound(snd_confirm);
