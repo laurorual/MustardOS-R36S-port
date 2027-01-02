@@ -1,0 +1,18 @@
+The sound of every program stopped after a dozen short sounds of a game: see the PipeWire patch
+phase4-graphics/pipewire/0001-alsa-keep-active.patch. (muOS R35S port, GPL-3.0)
+
+diff --git a/src/libretro/freej2me_libretro.c b/src/libretro/freej2me_libretro.c
+index 8a34e37..472c12b 100644
+--- a/src/libretro/freej2me_libretro.c
++++ b/src/libretro/freej2me_libretro.c
+@@ -1634,6 +1634,10 @@ bool javaOpen(char *cmd, char **params)
+ 
+ 		chdir(systemPath);
+ 
++		/* Java pauses its sound stream after each sound; PipeWire's ALSA plugin would take the node away and bring it
++		 * back each time, until the whole sound stood still. This port's plugin keeps it, with silence. */
++		setenv("PIPEWIRE_ALSA", "{ alsa.keep-active = true }", 0);
++
+ 		execvp(cmd, params);
+ 
+ 		/* execvp failure! */

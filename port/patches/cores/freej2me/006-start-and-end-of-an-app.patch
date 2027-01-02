@@ -1,0 +1,151 @@
+The start and the end of an app. A jar with more than one MIDlet showed a black picture instead of its menu
+and no key worked: the menu waited for a key on the thread that reads the keys. So did an app that needs a
+class this emulator lacks: the error ended that thread and the core waited for a frame for ever. The app
+starts on a thread of its own; one that cannot start ends the Java side with an error (the frontend says
+what happened), and one that ends by itself ends the session, where it left a black picture.
+(muOS R35S port, GPL-3.0)
+
+diff --git a/src/libretro/freej2me_libretro.c b/src/libretro/freej2me_libretro.c
+index 6447aca..8a34e37 100644
+--- a/src/libretro/freej2me_libretro.c
++++ b/src/libretro/freej2me_libretro.c
+@@ -139,6 +139,7 @@ bool useAnalogAsEntireKeypad = false; // Enhancement for games like Time Crisis
+ float analogDeadzone = 0.10f; // Additional Deadzone over libretro for input reads
+ 
+ bool stoppedRunning = false;
++bool endedWell = false; // the Java side ended by itself, without an error
+ bool resetRequested = false;
+ unsigned int characterEncoding = 0; // Character encoding used by FreeJ2ME's app. Normally starts with UTF-8
+ 
+@@ -1459,6 +1460,9 @@ void retro_run(void)
+ 		}
+ 	}
+ 
++	/* The app ended by itself: end the session too. After a failure the frontend tells what happened. */
++	else if(endedWell) { Environ(RETRO_ENVIRONMENT_SHUTDOWN, NULL); }
++
+ 	/* send frame to libretro irrespective of FreeJ2ME running (for error messages) */
+ 	Video(frame, frameWidth, frameHeight, sizeof(unsigned int) * frameWidth);
+ 
+@@ -1774,7 +1778,9 @@ bool isRunning()
+ 	if(stoppedRunning) { return false; } // If the app is no longer running, only a core restart can solve it
+ #if defined(__linux__) || defined(__APPLE__)
+ 	int status;
+-	if(waitpid(javaProcess, &status, WNOHANG) == 0) { return true; }
++	pid_t pid = waitpid(javaProcess, &status, WNOHANG);
++	if(pid == 0) { return true; }
++	endedWell = pid == javaProcess && WIFEXITED(status) && WEXITSTATUS(status) == 0;
+ 
+ 	log_fn(RETRO_LOG_INFO, "Java app is not running! Last known PID=%d \n", javaProcess);
+ #elif _WIN32
+diff --git a/src/org/recompile/freej2me/Libretro.java b/src/org/recompile/freej2me/Libretro.java
+index d52eecf..a80f99d 100644
+--- a/src/org/recompile/freej2me/Libretro.java
++++ b/src/org/recompile/freej2me/Libretro.java
+@@ -209,7 +209,7 @@ public class Libretro
+ 								else
+ 								{
+ 									Mobile.log(Mobile.LOG_ERROR, Libretro.class.getName() + ": " + "Couldn't load jar...");
+-									System.exit(0);
++									System.exit(1);
+ 								}
+ 							break;
+ 
+@@ -338,7 +338,9 @@ public class Libretro
+ 							case 13: // Run jar
+ 								buffer = new byte[code];
+ 								bytesRead = System.in.read(buffer);
+-								Mobile.getPlatform().runJar();
++								// Not on this thread: it reads the keys and sends the frames, and the menu of a jar with more
++								// than one MIDlet waits for a key (a startApp() that never returns would stop it as well).
++								new Thread("App-Start") { public void run() { Mobile.getPlatform().runJar(); } }.start();
+ 							break;
+ 
+ 							case 15: // Libretro core requested a new frame.
+@@ -444,7 +446,8 @@ public class Libretro
+ 					}
+ 				}
+ 			}
+-			catch (Exception e) { System.exit(0); }
++			// Errors too: without this thread the core waits for a frame for ever.
++			catch (Throwable e) { e.printStackTrace(); System.exit(1); }
+ 		} // run()
+ 	} // LibretroIO
+ 	
+diff --git a/src/org/recompile/mobile/MIDletLoader.java b/src/org/recompile/mobile/MIDletLoader.java
+index 485fa28..f25f686 100644
+--- a/src/org/recompile/mobile/MIDletLoader.java
++++ b/src/org/recompile/mobile/MIDletLoader.java
+@@ -102,7 +102,7 @@ public class MIDletLoader extends URLClassLoader
+ 	private PlatformImage platformImage;
+ 	private Graphics graphics;
+ 	private static byte selectedMidlet = 0;
+-	public static boolean MIDletSelected = false;
++	public static volatile boolean MIDletSelected = false;
+ 
+ 	private static final String[] knownModelStrings =
+ 	{
+@@ -421,7 +421,7 @@ public class MIDletLoader extends URLClassLoader
+ 				platformImage = MobilePlatform.getLcdBackbuffer();
+ 				graphics = platformImage.getMIDPGraphics();
+ 
+-				while(!MIDletSelected) { render(); }
++				while(!MIDletSelected) { render(); Thread.sleep(30); }
+ 				// keyPress() will run until MIDletSelected becomes true
+ 			}
+ 
+@@ -457,11 +457,12 @@ public class MIDletLoader extends URLClassLoader
+ 			}
+ 
+ 		}
+-		catch (Exception e)
++		catch (Throwable e) // Also the errors of a jar that needs a class we don't have
+ 		{
+ 			Mobile.log(Mobile.LOG_ERROR, MIDletLoader.class.getName() + ": " + "Problem Constructing " + name + " class: " +className);
+ 			Mobile.log(Mobile.LOG_ERROR, MIDletLoader.class.getName() + ": " + "Reason: "+e.getMessage());
+ 			e.printStackTrace();
++			if (MobilePlatform.isLibretro) { System.exit(1); } // There is nothing to run: the frontend says so
+ 			return;
+ 		}
+ 
+@@ -498,7 +499,7 @@ public class MIDletLoader extends URLClassLoader
+ 				start.invoke(Mobile.isDoJa ? IAppliInst : midletInst);
+ 			}
+ 		}
+-		catch (Exception e)
++		catch (Throwable e)
+ 		{
+ 			Mobile.log(Mobile.LOG_ERROR, MIDletLoader.class.getName() + ": " + "Can't invoke startApp Method: " + e.getMessage());
+ 			e.printStackTrace();
+@@ -1602,7 +1603,7 @@ public class MIDletLoader extends URLClassLoader
+ 		else if (key == Canvas.DOWN || key == Canvas.KEY_NUM8)
+ 		{
+ 			selectedMidlet++;
+-			if(selectedMidlet > name.length || name[selectedMidlet] == null) { selectedMidlet--; }
++			if(selectedMidlet >= name.length || name[selectedMidlet] == null) { selectedMidlet--; }
+ 		}
+ 		else if (key == Canvas.FIRE || key == Canvas.KEY_NUM5) { MIDletSelected = true; }
+ 	}
+diff --git a/src/org/recompile/mobile/MobilePlatform.java b/src/org/recompile/mobile/MobilePlatform.java
+index 86aa8da..85d1dc1 100644
+--- a/src/org/recompile/mobile/MobilePlatform.java
++++ b/src/org/recompile/mobile/MobilePlatform.java
+@@ -1019,6 +1019,18 @@ public class MobilePlatform
+ 		{
+ 			gcFrontbuffer.setColor(0,0,0);
+ 			gcFrontbuffer.fillRect(0, 0, lcdWidth, lcdHeight);
++
++			// There is no other app to open here: end, and the core ends with us. The app gets a moment to finish its saves.
++			Thread end = new Thread("App-End")
++			{
++				public void run()
++				{
++					try { Thread.sleep(700); } catch (InterruptedException e) { }
++					System.exit(0);
++				}
++			};
++			end.setDaemon(true);
++			end.start();
+ 		}
+ 
+ 		appTerminated = true;

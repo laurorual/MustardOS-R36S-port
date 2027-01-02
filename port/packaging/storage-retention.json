@@ -29,15 +29,6 @@
         "build/m3a/test128-m25k.p2.img"
       ]
     },
-    "test128-m26b": {
-      "reason": "m25k + J2ME (core, jar, fonts) and Mupen64Plus-pirry 1.5.2 (decision 124); T2 passed, round 46 open",
-      "files": [
-        "dist/firmware/test128-m26b.img.zst",
-        "dist/firmware/test128-m26b.img.zst.sha256",
-        "dist/firmware/test128-m26b.manifest",
-        "build/m3a/test128-m26b.p2.img"
-      ]
-    },
     "test128-m26c": {
       "reason": "m26b + the fixes for issues 22, 24 and 25 (left stick, zipped discs and the BIOS search in DavStation, the Y3506 2601 panel model); round 46 open",
       "files": [

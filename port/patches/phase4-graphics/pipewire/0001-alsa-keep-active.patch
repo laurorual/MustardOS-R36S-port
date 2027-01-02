@@ -1,0 +1,33 @@
+alsa.keep-active (PIPEWIRE_ALSA, alsa.rules): a playback stream that is stopped or paused stays active and plays
+silence. Java pauses its stream after each sound; within a dozen sounds the node did not come back and the whole
+graph, every sound of the system, stood still until the program ended. Off by default. (muOS R35S port, MIT)
+
+--- a/pipewire-alsa/alsa-plugins/pcm_pipewire.c	2027-01-01 23:16:26.052644680 -0300
++++ b/pipewire-alsa/alsa-plugins/pcm_pipewire.c	2027-01-01 23:16:26.066865020 -0300
+@@ -57,6 +57,7 @@
+ 	unsigned int xrun_detected:1;
+ 	unsigned int hw_params_changed:1;
+ 	unsigned int negotiated:1;
++	unsigned int keep_active:1;	/* a stopped playback stream plays silence */
+ 
+ 	snd_pcm_uframes_t hw_ptr;
+ 	snd_pcm_uframes_t boundary;
+@@ -596,7 +597,7 @@
+ 	update_active(io);
+ 
+ 	pw_thread_loop_lock(pw->main_loop);
+-	if (pw->activated && pw->stream != NULL) {
++	if (pw->activated && pw->stream != NULL && !pw->keep_active) {
+ 		pw_stream_set_active(pw->stream, false);
+ 		pw->activated = false;
+ 	}
+@@ -1233,6 +1234,9 @@
+ 		goto error;
+ 	}
+ 
++	pw->keep_active = stream == SND_PCM_STREAM_PLAYBACK &&
++		pw_properties_get_bool(pw->props, "alsa.keep-active", false);
++
+ 	str = getenv("PIPEWIRE_NODE");
+ 	if (str != NULL && str[0])
+ 		pw_properties_set(pw->props, PW_KEY_TARGET_OBJECT, str);

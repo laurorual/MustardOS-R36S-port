@@ -372,6 +372,13 @@ The open problems behind each "partial" are in STATUS.
   for 0.1 s before each game and runs `S80pipewire.sh restart` if stuck.
   Root cause open (the trigger is likely a menu instance killed during
   its audio setup).
+- **Java stops the whole sound (2027-01-01, v2.0.1):** Java pauses its ALSA stream after each
+  sound. PipeWire's ALSA plugin (1.2.8) then takes the node out of the graph and brings it
+  back; within about a dozen short sounds the graph stood still (`hw_ptr` a few hundred frames
+  forth and back, `pw-record` gives 44 bytes) until the program ended. `alsa.keep-active`
+  (our patch, `phase4-graphics/pipewire/0001`) keeps the node with silence; FreeJ2ME's core sets
+  it through `PIPEWIRE_ALSA` for its Java only. `trigger_time` of the PCM always moves and says
+  nothing: measure `hw_ptr` (44100 a second).
 - **Underruns (M7, muxretro's `audio_underrun_events`):** light systems
   0 in 75 s (6 of 7 new-system games; one had 2 events, 4 ms); CTR at
   1296 MHz 20 in the first 20 s (launch and state load), then 5 in 6
@@ -827,6 +834,11 @@ The open problems behind each "partial" are in STATUS.
     `root` on both image variants (developer images since m19c: dropbear
     refuses an empty one). The host key is generated on the device after
     the RNG is ready.
+  - 2612's `musftpjail` starts `/usr/libexec/sftp-server` (it was
+    `/opt/muos/bin/aarch64/sftp-server`) inside its chroot, which has no libraries:
+    that path must lead to the static server (a link in our rootfs since v2.0.1). In
+    v2.0.0 the login worked and the connection closed at once; `t2-sftp-jail.sh`
+    was not run on M25. Run it on every rebase.
   - Use `port/scripts/device.sh` (find/run/sh/push/pull/reboot/capture).
     It finds the device by the pinned fingerprint below, because DHCP
     changes the IP, and logs to `build/logs/device.log`.

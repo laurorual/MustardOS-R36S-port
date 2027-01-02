@@ -9,6 +9,10 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
   downloaded since v2.0.0). Put the `.jar` files in `ROMS/J2ME`; the first game offers to
   install Java (about 36 MB, needs Wi-Fi).
 - J2ME games no longer stop at "Loading content…".
+- J2ME sound no longer stops after a dozen sound effects, and games that use tone sequences
+  have sound.
+- A J2ME file with more than one game shows its menu instead of a black screen. A game that
+  cannot start says so, and one you leave through its own menu goes back to the list.
 - **Nintendo 64: Mupen64Plus-pirry 1.5.2**, by pirrypirrypirry. From its author's notes:
   games with heavy drops gain the most, Mario Tennis (USA) is smooth, no white flicker in Ocarina
   of Time, and no thin lines in the logos of 1080° Snowboarding.
@@ -19,6 +23,7 @@ team: https://github.com/laurorual/MustardOS-R36S-port/issues
   takes about half a minute (issue #25).
 - PlayStation games no longer stay black when `MUOS/bios` has another system's BIOS but none for
   the PlayStation.
+- **SFTP works again.** In v2.0.0 the login was accepted and the connection closed at once.
 - **New model to choose, for testing:** R36S-V12 2023-08-18 Variant 2, Y3506 2601 panel, for
   clones on which Variant 2 Panel 1 A shows no picture (issue #24).
 

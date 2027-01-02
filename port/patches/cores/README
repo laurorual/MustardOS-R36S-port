@@ -23,10 +23,12 @@ threads had taken the room) and the game ran in the interpreter.
 
 freej2me/ (decision 124): MustardOS's patches (roux, GPL-3.0), 000 to 005:
 whole reads of the pipe between the core and its Java side, the protocol on a
-stream of its own, no pause of its own (Pickles stops Java), the pointer cut
-at the picture's edge, the jar from /opt/muos/share/core, the backlight tint
-only when lit. 003 and 005 are rebased on the pinned commit (roux applies
-them with fuzz). The pin is roux's first one (2026-12-17): from 2026-12-18 to
--31 (roux's later pins) the Java side ends at its start (Mobile.config is null
-in Libretro.java) and the core waits for it for ever; check that before taking
-a newer one.
+stream of its own, no pause of its own (Pickles stops Java), the pointer cut at
+the picture's edge, the jar from /opt/muos/share/core, the backlight tint only
+when lit. 006 to 008 are the port's: the start and the end of an app (the menu
+of a jar with several MIDlets, a jar that cannot start), tone sequences, and a
+sound stream that stays (with phase4-graphics/pipewire). 003 and 005 are
+rebased on the pinned commit (roux applies them with fuzz). The pin is roux's
+first one (2026-12-17): from 2026-12-18 to -31 (roux's later pins) the Java
+side ends at its start (Mobile.config is null in Libretro.java) and the core
+waits for it for ever; check that before taking a newer one.

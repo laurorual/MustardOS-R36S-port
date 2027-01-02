@@ -1,0 +1,214 @@
+Tone sequences (ToneControl.setSequence, device://tone) play; they threw a NullPointerException.
+(muOS R35S port, GPL-3.0)
+
+diff --git a/src/org/recompile/mobile/PlatformPlayer.java b/src/org/recompile/mobile/PlatformPlayer.java
+index df48bfa..8dc69af 100644
+--- a/src/org/recompile/mobile/PlatformPlayer.java
++++ b/src/org/recompile/mobile/PlatformPlayer.java
+@@ -20,6 +20,7 @@ import java.io.ByteArrayInputStream;
+ import java.io.InputStream;
+ import java.io.IOException;
+ import java.util.ArrayList;
++import java.util.Arrays;
+ import java.util.Vector;
+ import java.util.concurrent.Executors;
+ import java.util.concurrent.ExecutorService;
+@@ -285,6 +286,7 @@ public class PlatformPlayer implements Player
+ 			controls = new Control[NUM_CONTROLS];
+ 			controls[0] = new volumeControl(this.player); // Midi Player with Tones might not use this
+ 			controls[3] = new toneControl((MIDIPlayer) this.player);
++			player.setPlatform(this);
+ 		}
+ 		else
+ 		{
+@@ -293,7 +295,8 @@ public class PlatformPlayer implements Player
+ 			listeners = new Vector<PlayerListener>();
+ 			siemensListeners = new Vector<com.siemens.mp.media.PlayerListener>();
+ 			kddiListeners = new Vector<com.kddi.media.MediaEventListener>();
+-			controls = new Control[3];
++			controls = new Control[NUM_CONTROLS];
++			player.setPlatform(this);
+ 		}
+ 	}
+ 
+@@ -1209,107 +1212,80 @@ public class PlatformPlayer implements Player
+ 			{
+ 				player.setSequence(new ByteArrayInputStream(sequence));
+ 			}
+-			else // TODO: For J2ME's ToneControl Augmented BNF tone format, if anything out there even uses it.
++			else
+ 			{
+-				/* This should show up in the case a jar tries to use it... just so we can find a jar that can test this */
+-				Mobile.log(Mobile.LOG_WARNING, PlatformPlayer.class.getName() + ": " + "setSequence() for A-BNF Tones not implemented");
+-				try
+-				{
+-					Sequence toneSequence = new Sequence(Sequence.PPQ, 24);
+-					Track track = toneSequence.createTrack();
+-
+-					setupSequence(sequence, track);
+-
+-					//player.setSequence(toneSequence);
+-					//player.midi.setSequence(toneSequence);
+-				} catch (InvalidMidiDataException e) {Mobile.log(Mobile.LOG_ERROR, PlatformPlayer.class.getName() + ": " + "Can't parse tone sequence: " + e.getMessage());}
++				try { player.setSequence(toneSequence(sequence)); }
++				catch (InvalidMidiDataException e) { throw new IllegalArgumentException("ToneControl: " + e.getMessage()); }
++				catch (IndexOutOfBoundsException e) { throw new IllegalArgumentException("ToneControl: the sequence is cut short"); }
+ 			}
+ 		}
+ 
+-		private void setupSequence(byte[] sequence, Track track) // This tries to parse the default
++		/*
++		 * JSR-135's tone sequence: VERSION 1, [TEMPO t], [RESOLUTION r], blocks, then events, all pairs of bytes except
++		 * REPEAT n, which goes before a note. A note lasts duration * 240000 / (4t * r) ms. The MIDI sequence counts in
++		 * milliseconds (500 ticks a beat at MIDI's default of 120 beats a minute).
++		 */
++		private int tempo, resolution, volume;
++		private double time;
++		private final int[] blocks = new int[128];
++
++		private Sequence toneSequence(byte[] data) throws InvalidMidiDataException
+ 		{
+-			if (sequence.length == 0 || sequence[0] != 1) { throw new IllegalArgumentException("ToneControl: Invalid sequence"); }
++			if (data.length < 4 || data[0] != ToneControl.VERSION || data[1] != 1) { throw new IllegalArgumentException("ToneControl: Invalid sequence"); }
++
++			Sequence result = new Sequence(Sequence.PPQ, 500);
++			Track track = result.createTrack();
++			track.add(new MidiEvent(new ShortMessage(ShortMessage.PROGRAM_CHANGE, 0, 80, 0), 0)); // Square wave, close to a phone's buzzer
++			tempo = 30; resolution = 64; volume = 100; time = 0;
++			Arrays.fill(blocks, -1);
++			events(data, 2, track, 0);
++			track.add(new MidiEvent(new ShortMessage(ShortMessage.CONTROL_CHANGE, 0, 123, 0), (long) time)); // Keeps a silence at the end
++			return result;
++		}
+ 
+-			/* We start a MIDI sequence setup like this: */
+-			int index = 1; // the very first index is just the VERSION number, so skip it
+-			int tempo = 120; // Default MIDI tempo in BPM
+-			int currentTick = 0; // This is used to keep track of the current tick, used by SetVolume and Tempo events
+-			int noteVolume = 127; // Start sending notes at the max volume by default
++		private void events(byte[] data, int i, Track track, int depth) throws InvalidMidiDataException
++		{
++			if (depth > 16) { throw new IllegalArgumentException("ToneControl: blocks within blocks without end"); }
+ 
+-			while (index < sequence.length)
++			while (i < data.length)
+ 			{
+-				byte eventType = sequence[index++];
+-				if (eventType >= -1 && eventType <= 127) // We found a note (or SILENCE, -1)
+-				{
+-					byte note = sequence[index++];
+-					byte duration = sequence[index++];
+-					try { addNote(track, note, duration, noteVolume, currentTick); currentTick += duration; }
+-					catch (InvalidMidiDataException e) {Mobile.log(Mobile.LOG_ERROR, PlatformPlayer.class.getName() + ": " + "Invalid note: " + e.getMessage());}
+-
+-				}
+-				else if (eventType == ToneControl.REPEAT)
++				int type = data[i], value = data[i+1];
++				i += 2;
++				switch (type)
+ 				{
+-					byte numRepeats = sequence[index++];
+-					byte noteToRepeat = sequence[index++];
+-					byte repeatNoteDuration = sequence[index++];
+-					for (int i = 0; i < numRepeats; i++)
+-					{
+-						try {addNote(track, noteToRepeat, repeatNoteDuration, noteVolume, currentTick); }
+-						catch (InvalidMidiDataException e) {Mobile.log(Mobile.LOG_ERROR, PlatformPlayer.class.getName() + ": " + "Invalid repeated note: " + e.getMessage());}
+-						currentTick += repeatNoteDuration;
+-					}
++					case ToneControl.TEMPO:       tempo = Math.max(value, 1); break;
++					case ToneControl.RESOLUTION:  resolution = Math.max(value, 1); break;
++					case ToneControl.SET_VOLUME:  volume = Math.max(0, Math.min(value, 100)); break;
++					case ToneControl.BLOCK_START: // Only learn where it is: it plays with PLAY_BLOCK
++						blocks[value] = i;
++						while (data[i] != ToneControl.BLOCK_END) { i += 2; }
++						i += 2;
++					break;
++					case ToneControl.BLOCK_END: return; // The end of the block that PLAY_BLOCK plays
++					case ToneControl.PLAY_BLOCK:
++						if (blocks[value] < 0) { throw new IllegalArgumentException("ToneControl: unknown block " + value); }
++						events(data, blocks[value], track, depth+1);
++					break;
++					case ToneControl.REPEAT:
++						for (int n = 0; n < value; n++) { note(track, data[i], data[i+1]); }
++						i += 2;
++					break;
++					default:
++						if (type < ToneControl.SILENCE) { throw new IllegalArgumentException("ToneControl: unknown event " + type); }
++						note(track, type, value);
+ 				}
+-				else if (eventType == ToneControl.SET_VOLUME)
+-				{
+-					noteVolume = sequence[index++];
+-					try
+-					{
+-						ShortMessage volumeMessage = new ShortMessage();
+-						volumeMessage.setMessage(ShortMessage.CONTROL_CHANGE, 0, 7, noteVolume);
+-						track.add(new MidiEvent(volumeMessage, currentTick));
+-					}
+-					catch (InvalidMidiDataException e) {Mobile.log(Mobile.LOG_ERROR, PlatformPlayer.class.getName() + ": " + "Invalid SET_VOLUME event: " + e.getMessage());}
+-				}
+-				else if(eventType == ToneControl.TEMPO)
+-				{
+-					tempo = sequence[index++];
+-					int microsecondsPerBeat = 60000000 / (tempo * 4);
+-					try
+-					{
+-						byte[] tempoData = new byte[]
+-						{
+-							(byte)(microsecondsPerBeat >> 16),
+-							(byte)(microsecondsPerBeat >> 8),
+-							(byte)(microsecondsPerBeat)
+-						};
+-
+-						MetaMessage metaMessage = new MetaMessage();
+-						metaMessage.setMessage(0x51, tempoData, 3);
+-						track.add(new MidiEvent(metaMessage, currentTick));
+-					}
+-					catch (InvalidMidiDataException e) {Mobile.log(Mobile.LOG_ERROR, PlatformPlayer.class.getName() + ": " + "Invalid TEMPO event: " + e.getMessage());}
+-				}
+-				else if(eventType == ToneControl.RESOLUTION ||
+-						eventType == ToneControl.BLOCK_START ||
+-						eventType == ToneControl.BLOCK_END) { /* These events don't need to be added to the midi sequence */ }
+-				else { throw new IllegalArgumentException("Unknown event type."); }
+ 			}
+ 		}
+ 
+-		private void addNote(Track track, byte note, byte duration, int volume, int tick) throws InvalidMidiDataException
++		private void note(Track track, int note, int duration) throws InvalidMidiDataException
+ 		{
+-			int midiNote = note + 60; // Convert to MIDI note (C4 = MIDI 60)
+-			int noteDuration = duration; // Use duration directly as tick increment
+-
+-			// Note on event with velocity set to currentVolume
+-			ShortMessage noteOn = new ShortMessage();
+-			noteOn.setMessage(ShortMessage.NOTE_ON, 0, midiNote, volume);
+-			track.add(new MidiEvent(noteOn, tick)); // Start immediately
+-
+-			// Note off event
+-			ShortMessage noteOff = new ShortMessage();
+-			noteOff.setMessage(ShortMessage.NOTE_OFF, 0, midiNote, 0);
+-			track.add(new MidiEvent(noteOff, tick + noteDuration)); // End after the duration
++			double end = time + duration * 60000.0 / (tempo * resolution);
++			if (note != ToneControl.SILENCE)
++			{
++				track.add(new MidiEvent(new ShortMessage(ShortMessage.NOTE_ON, 0, note, volume * 127 / 100), (long) time));
++				track.add(new MidiEvent(new ShortMessage(ShortMessage.NOTE_OFF, 0, note, 0), (long) end));
++			}
++			time = end;
+ 		}
+ 	}
+ }
+diff --git a/src/org/recompile/mobile/players/MIDIPlayer.java b/src/org/recompile/mobile/players/MIDIPlayer.java
+index 5eaac70..8dc7c78 100644
+--- a/src/org/recompile/mobile/players/MIDIPlayer.java
++++ b/src/org/recompile/mobile/players/MIDIPlayer.java
+@@ -255,6 +255,8 @@ public class MIDIPlayer extends BasicPlayer implements MetaEventListener
+ 
+ 	public Sequence getSequence() { return midiSequence; }
+ 
++	public void setSequence(Sequence sequence) { midiSequence = sequence; curTime = 0; }
++
+ 	public void setSequence(InputStream sequence)
+ 	{
+ 		try { midiSequence = MidiSystem.getSequence(sequence); }
