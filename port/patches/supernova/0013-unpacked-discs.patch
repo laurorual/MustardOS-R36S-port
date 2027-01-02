@@ -1,6 +1,6 @@
 Port, zipped disc games (issue #25): DavStation and YabaSanshiro open no .zip or
 .7z. muarchive finds the disc of an archive (disc) and unpacks its whole folder
-(unpack); the menu asks once whether the archive stays (muxshare.c ask_unpack).
+(unpack); the menu asks once whether the archive goes (muxshare.c ask_unpack).
 
 diff --git a/common/storage/rom_archive.c b/common/storage/rom_archive.c
 index f5c41f8..b0983ac 100755

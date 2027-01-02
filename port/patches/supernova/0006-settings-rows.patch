@@ -499,7 +499,7 @@ index bd4acce..2c29887 100755
      char *battery_pct = generate_number_string(0, 100, 1, NULL, "%", NULL, 1);
      apply_theme_list_drop_down(&theme, ui_lbl_battery_power, ui_dro_battery_power, battery_pct);
 diff --git a/module/muxshare.c b/module/muxshare.c
-index a6493a1..f963122 100755
+index a6493a1..3824c84 100755
 --- a/module/muxshare.c
 +++ b/module/muxshare.c
 @@ -348,9 +348,90 @@ int ask_low_space(void (*launch)(int from_start), const int from_start) {
@@ -518,7 +518,7 @@ index a6493a1..f963122 100755
 +static char disc_answered[PATH_MAX];
 +
 +static void disc_answer(const int selected) {
-+    if (selected) {
++    if (selected == 0) {
 +        write_text_to_file(DISC_REMOVE, "w", CHAR, disc_path);
 +    } else {
 +        remove(DISC_REMOVE);
@@ -568,7 +568,7 @@ index a6493a1..f963122 100755
 +        mux_remove(disc_dlg.panel);
 +    }
 +
-+    const char *options[] = {lang.generic.unpack_keep, drop};
++    const char *options[] = {drop, lang.generic.unpack_keep};
 +    dialogue_init(
 +        &disc_dlg, &theme, ui_screen, lang.generic.unpack_title, lang.generic.unpack_ask, options, A_SIZE(options),
 +        lang.generic.select, lang.generic.cancel

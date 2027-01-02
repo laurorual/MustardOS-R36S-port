@@ -178,14 +178,17 @@ v2.0.0 as templates; Portuguese notes in `docs/releases/`.
 2. **A second emulator in Pickles?** (emulator-survey "Moving the other
    standalones into Pickles"). Recommended: try Flycast as an experiment only;
    it replaces the standalone if it is as fast.
+3. **Kept the archive, deleted it later** (asked 2027-01-02): today the game leaves the lists and its copy goes
+   without a word at the next unpacking (`disc_room`). Recommended: ask when the system's list opens, "keep the
+   game" (default, the copy takes the archive's place) or "delete the game too"; an archive that only got another
+   name (same size and date in `.source`) keeps its copy.
 The latest answered: 125 and 124 (M26), 118 to 123 (M25), 117 to 115 (v1.3.4.3), 113 (the installer's
 log): decisions.md.
 
 ## T3 queue
 
-Round 48 (m26f), a zipped PS1 game (Explorar -> Sony PlayStation -> Spyro the Dragon):
-1. The first time a question comes up; Manter: "Descompactando o jogo" for up to a minute and a half, the game opens.
-2. Fn+Start, open it again: no question, it opens at once.
+Round 48 (m26f): the question and the second start work (2027-01-02, seen in the log too). Delete is the
+default now (source only, next image).
 
 Round 47 (m26e): J2ME and SFTP passed (2027-01-02).
 
