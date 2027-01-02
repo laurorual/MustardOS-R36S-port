@@ -30,12 +30,21 @@
       ]
     },
     "test128-m26c": {
-      "reason": "m26b + the fixes for issues 22, 24 and 25 (left stick, zipped discs and the BIOS search in DavStation, the Y3506 2601 panel model); round 46 open",
+      "reason": "m26b + the fixes for issues 22, 24 and 25 (left stick, zipped discs and the BIOS search in DavStation, the Y3506 2601 panel model); round 46 passed but for SFTP and J2ME",
       "files": [
         "dist/firmware/test128-m26c.img.zst",
         "dist/firmware/test128-m26c.img.zst.sha256",
         "dist/firmware/test128-m26c.manifest",
         "build/m3a/test128-m26c.p2.img"
+      ]
+    },
+    "test128-m26e": {
+      "reason": "m26c + the findings of round 46: SFTP (static server), J2ME sound that does not stop, tone sequences, jars with a menu or that cannot start; round 47 open",
+      "files": [
+        "dist/firmware/test128-m26e.img.zst",
+        "dist/firmware/test128-m26e.img.zst.sha256",
+        "dist/firmware/test128-m26e.manifest",
+        "build/m3a/test128-m26e.p2.img"
       ]
     }
   },

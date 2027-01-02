@@ -24,19 +24,22 @@ milestones "M25". Left: the second card (the user has none yet).
   the only public file kept here; delete it afterwards. On Linux the app
   offers the same version again; the console's own online update would say up to date.
 - How trials work: `build-frontend.sh build 2` -> `stage-supernova.sh 2` ->
-  `build-image.sh prepare; build; image NAME` -> `t2-supernova-root.sh image
+  `build-image.sh prepare; build` (detached: wait for `status` exit=0), `image NAME` -> `t2-supernova-root.sh image
   NAME`, `boot`; a plain reboot returns to p2. Edit the frontend in
   `build/m25/src-sdl2`, then `build-frontend.sh mkpatch`.
 
-**M26, v2.0.1 (decision 124), in test:** `test128-m26c` has the J2ME core (FreeJ2ME-Plus of
+**M26, v2.0.1 (decision 124), in test:** `test128-m26e` has the J2ME core (FreeJ2ME-Plus of
 2026-12-17; newer ones don't start: `port/patches/cores/README`), the fonts Java needs (`/etc/fonts/conf.d/50-mustardos.conf`)
 and Mupen64Plus-pirry 1.5.2, whose source is public now (source bundle: `build/mupen64plus-pirry-src`). T2 passed:
 Java installed by the first game, MustardOS's test game at 60 fps (keys, pause, exit, saved data), a real 2006 game;
-N64 in emulator-survey. Next: round 46, then the release files and the publish script.
+N64 in emulator-survey. Next: round 47, then the release files and the publish script; the replies to the issues
+wait for it (user, 2027-01-01).
 The new issues, fixed in m26c (details and reply drafts in the local `docs/issues.md`, nothing posted yet):
 #22 the left stick moves the menus (`sticknav` 3, migrated once); #24 a model for the friend's clone
 (`models.txt` "@panel", never on a real console); #25 DavStation starts `.zip`/`.7z` games (unpacked first) and
 no longer takes another system's file for the PS1 BIOS. #23 needs no change (Customisation -> Folders -> Empty Folders).
+Round 46 found, fixed in m26e: the menu's SFTP closed after the login (since v2.0.0, public); J2ME sound stopped after
+a dozen effects (hardware-findings, Audio), no tone sequences, a jar with a menu or a missing class stayed black.
 
 **Issue #19:** the % after a charge with the console off is confirmed right (cbox93,
 2026-12-30). The LED is fixed since m25g; `muos-led` was never seen on a clone by us.
@@ -105,15 +108,15 @@ card, bootloader included (procedures.md).
 
 | Image | Content | State |
 |---|---|---|
-| `dist/firmware/test128-m26c.img.zst` (raw `60c612cb…`, p2 `e862c492…`; `build/m3a/test128-m26c.p2.img`) | m26b + the fixes for issues 22, 24, 25 | on test128 since 2027-01-01; round 46 open |
-| `dist/firmware/test128-m26b.img.zst` (raw `3290f196…`, p2 `43196a9b…`; `build/m3a/test128-m26b.p2.img`) | m25k + J2ME and Mupen64Plus-pirry 1.5.2 | replaced by m26c the same day |
+| `dist/firmware/test128-m26e.img.zst` (raw `3cd107aa…`, p2 `e2b1269c…`; `build/m3a/test128-m26e.p2.img`) | m26c + SFTP, J2ME sound and starts | on test128 since 2027-01-01; round 47 open |
+| `dist/firmware/test128-m26c.img.zst` (raw `60c612cb…`, p2 `e862c492…`; `build/m3a/test128-m26c.p2.img`) | m26b + the fixes for issues 22, 24, 25 | round 46 passed but for SFTP and J2ME; replaced by m26e the same day |
 | `dist/firmware/test128-m25k.img.zst` (raw `35b52828…`, p2 `01221a08…`; `build/m3a/test128-m25k.p2.img`) | m25j + RetroArch's shortcuts and bars, the rootfs of v2.0.0 | round 45 passed: **recovery since 2026-12-30** |
 | `dist/firmware/test128-m25j.img.zst` (raw `04d3e7a7…`, p2 `6fa87faa…`) | m25i + the answers to round 43 | round 44 passed but for RetroArch's menu; replaced by m25k |
 | `dist/recovery/test128-m2-20261111.img.zst` (raw `34beb417…`) | M2 | **base of every image build**; never retire |
 | v1.0.0-rc2 … v2.0.0 public | on GitHub (v2.0.0 = latest, 2026-12-30, the tree of m25k); local files deleted, but v2.0.0's `.img.xz` until original32 is updated | T3 ok |
 
 `port/packaging/storage-retention.json`: 5 of 5 versions (M2,
-m25j, m25k, m26b, m26c; m26b goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
+m25j, m25k, m26c, m26e; m25j goes next). `build/release` keeps the notes and publish scripts of v1.3.1.1 to
 v2.0.0 as templates; Portuguese notes in `docs/releases/`.
 
 ## Open problems
@@ -180,13 +183,13 @@ log): decisions.md.
 
 ## T3 queue
 
-Round 46 (m26c, 2027-01-01):
-1. Explorar -> Java J2ME-Platform -> Shooter: opens, plays, has sound.
-2. One or two of the user's own J2ME games in `ROMS/J2ME`: open, buttons, sound, exit, open again.
-3. Nintendo 64: a game with an automatic save goes on where it was; play a few minutes.
-4. Left stick: moves the main menu, a games list and Configuração, like the D-pad.
-5. PlayStation: a usual game opens, goes on where it was, plays, exits. Optional: one game inside a `.zip`
-   ("Unpacking the game" for about half a minute, then it opens; at once the second time).
+Round 47 (m26e):
+1. Explorar -> Java J2ME-Platform -> Hit The Bird: a menu with two names; the second, A: a bird, and a sound that
+   repeats without stopping for a minute or more; Fn+Start goes back to the list.
+2. SFTP from the PC (port 2022, user and password `muos`): connects, lists the folders, copies a file.
+
+Round 46 (m26c, 2027-01-01): N64, left stick and PS1 (also a `.7z`) OK. J2ME: Shooter plays (it has no sound of its
+own); SFTP did not connect. The user has no J2ME games: free ones only.
 
 When there is a second card: its games appear in Conteúdo and open.
 
