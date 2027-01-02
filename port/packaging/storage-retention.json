@@ -11,17 +11,8 @@
         "dist/recovery/test128-m2-20261111.manifest"
       ]
     },
-    "test128-m25j": {
-      "reason": "m25i + the answers to round 43 (Doom, EasyRPG states, one Flycast, battery, RetroArch quit); round 44 passed but for RetroArch's menu",
-      "files": [
-        "dist/firmware/test128-m25j.img.zst",
-        "dist/firmware/test128-m25j.img.zst.sha256",
-        "dist/firmware/test128-m25j.manifest",
-        "build/m3a/test128-m25j.p2.img"
-      ]
-    },
     "test128-m25k": {
-      "reason": "m25j + RetroArch with Pickles' shortcuts and the bars over its menu; the rootfs for v2.0.0; RECOVERY since 2026-12-30 (round 45 passed)",
+      "reason": "m25j + RetroArch with Pickles' shortcuts and the bars over its menu; the rootfs for v2.0.0; round 45 passed, recovery until 2027-01-02",
       "files": [
         "dist/firmware/test128-m25k.img.zst",
         "dist/firmware/test128-m25k.img.zst.sha256",
@@ -39,7 +30,7 @@
       ]
     },
     "test128-m26e": {
-      "reason": "m26c + the findings of round 46: SFTP (static server), J2ME sound that does not stop, tone sequences, jars with a menu or that cannot start; round 47 open",
+      "reason": "m26c + the findings of round 46: SFTP (static server), J2ME sound that does not stop, tone sequences, jars with a menu or that cannot start; RECOVERY since 2027-01-02 (round 47 passed)",
       "files": [
         "dist/firmware/test128-m26e.img.zst",
         "dist/firmware/test128-m26e.img.zst.sha256",
